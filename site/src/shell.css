@@ -1,0 +1,24 @@
+/* The shell around the pages. Page styles come from web/style.css. */
+#out.stale{opacity:.45;pointer-events:none}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;max-width:1048px;margin:0 auto;padding:8px 16px 0}
+nav strong{margin-right:10px}
+nav a{color:var(--dim);text-decoration:none;padding:8px 10px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+#loading{max-width:1048px;margin:12px auto;padding:0 16px}
+a{color:inherit}
+.fields{display:flex;flex-wrap:wrap;gap:10px 16px;margin:8px 0}
+.field{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);max-width:100%}
+.field input,.field select,textarea{font:16px system-ui,sans-serif;width:150px;max-width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.field input[type=file]{width:auto}
+textarea{display:block;width:100%;margin:6px 0}
+.confirm,.problem{border:1px solid var(--S);border-radius:10px;padding:6px 10px;margin:8px 0;color:var(--ink)}
+.sure{font:800 10px/14px system-ui,sans-serif;display:inline-block;min-width:14px;text-align:center;border:1px solid currentColor;border-radius:4px;text-decoration:none;vertical-align:2px;cursor:help}
+.sure-T{color:var(--B)}.sure-M{color:var(--C)}.sure-A{color:var(--A)}
+.owned{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
+.own{display:inline-flex;align-items:center;gap:4px;font-size:14px}
+.own select{font:14px system-ui,sans-serif}
+progress{vertical-align:middle;margin-left:10px;width:160px}
+main table{border-collapse:collapse;font-size:13px;margin:6px 0;max-width:100%}
+main th,main td{text-align:left;padding:4px 10px;border-bottom:1px solid var(--line)}
+main caption{caption-side:bottom;text-align:left;padding-top:4px}
+.fields.wide .field{flex:1 1 280px}.fields.wide select{width:100%}

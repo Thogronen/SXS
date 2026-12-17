@@ -1,0 +1,5 @@
+﻿name_en,Id,TempEntityId,GroundType,DestoryOnOwnerDie,DestoryOnOwnerDestory,DestoryDelayTime,ActionBehOfSameStatus,CheckGridCanStand
+T1 Sapphire,5401,5401,None,False,False,0,Discard,False
+T2 Sapphire,5402,5402,None,False,False,0,Discard,False
+T3 Sapphire,5403,5403,None,False,False,0,Discard,False
+T4 Sapphire,5404,5404,None,False,False,0,Discard,False

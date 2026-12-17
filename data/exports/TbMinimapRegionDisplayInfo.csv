@@ -1,0 +1,8 @@
+﻿name_en,MapClassId,Region,CenterOffsetX,CenterOffsetY,LinePrefabPath,HighlightPrefabPath,HighlightScaleX,HighlightScaleY,NameFormat
+Abundance Leaf,11,10,0,1,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,1.56,1.56,<color=#FFE50E>{0}</color>
+Alloy Gear,12,17,0,-2,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,1.56,1.56,<color=#FFE50E>{0}</color>
+Shimmer Scale,13,38,0,0,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,1.56,1.56,<color=#FFE50E>{0}</color>
+Blade Coin,14,21,3,2,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,1.73,1.73,<color=#FFE50E>{0}</color>
+Auroradrasil Energy,17,21,0,0,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,2.08,2.08,<color=#FFE50E>{0}</color>
+Frostflame Coin,21,15,0,0,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,2.08,2.08,<color=#FFE50E>{0}</color>
+Wheel Ticket,23,101,0,0,Map/Common/MiniMap/RegionDisplay/MinimapLineForVillage,Map/Common/MiniMap/RegionDisplay/MinimapHighlightForVillage,2.08,2.08,<color=#FFE50E>{0}</color>

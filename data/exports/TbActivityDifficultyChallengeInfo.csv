@@ -1,0 +1,4 @@
+﻿name_en,ActivityId,StageId,Name,StepAwardId,SpecialStepAwardId,DailyAward,DailyAwardLimitCount,ScoreBase,RemainRoundExtraScore,BuffList,HotValueId
+Gilded Depths,207,21151,无限挑战,301,302,"{""36"":200}",1,100000,3000,"[1,2,3,4,5,6,7,8,9]",1
+Gilded Depths,213,21190,发艺对决,303,304,"{""3028"":200}",1,100000,3000,"[11,12,13,14,15,16,17,18,19]",2
+Gilded Depths,222,21270,神王试炼,305,0,"{""3037"":200}",1,100000,3000,"[20,21,22,23,24,25,26,27,28]",3

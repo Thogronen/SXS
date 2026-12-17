@@ -1,0 +1,18 @@
+﻿name_en,SkillPlanGroupId,StageTypes,BaseIndex,Hide
+,0,"[""None""]",0,False
+Rolla,1,"[""Main"",""NormalMaterial"",""StoneCastle"",""Ruin"",""BattleStele"",""MapTreasureBattle"",""Emergency"",""Arrest"",""ChallengeStory""]",0,False
+Dawnium,2,"[""DemonBattlefield"",""MapDemonBattle""]",0,False
+Affection Token,3,"[""DailyDungeon""]",0,False
+Skill Shard Voucher,4,"[""SecretArea""]",0,False
+Guild Token,5,"[""VoidFissure""]",0,False
+Balanced,6,"[""DemonInvade"",""DemonKing""]",0,False
+Arena Token,7,"[""MapExploreBoss""]",0,False
+Whispering Path,8,"[""LegionBoss""]",0,False
+Land of Sleeping Stars,9,"[""PlayerDuel""]",0,False
+Land of Sleeping Stars,10,"[""Arena""]",0,False
+Abundance Leaf,11,"[""TeamChallenge4V4"",""TeamChallenge2V2"",""DomainTeamChallenge4V4"",""DomainTeamChallenge2V2""]",0,False
+Alloy Gear,12,"[""LegionFight""]",0,False
+Shimmer Scale,13,"[""ActivityFestivalBoss""]",0,False
+Blade Coin,14,"[""JointStrike""]",0,False
+Luminium,15,"[""NpcAdventure""]",0,False
+Voucher,16,"[""LegionPlunder""]",0,False

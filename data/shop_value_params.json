@@ -1,0 +1,24 @@
+{
+ "user": {
+  "rank": "Bronze1",
+  "level": 42,
+  "server_day": 4,
+  "maps_assumed_open": [
+   11,
+   12
+  ]
+ },
+ "D_to_R_par_bronze1": 207.5,
+ "stamina_R": 804,
+ "rank_multiplier": 3.35,
+ "daily_dawnium_income": 437,
+ "daily_dawnium_income_no_pass": 237,
+ "value_R_per_unit": {
+  "57": 804,
+  "41300": 10,
+  "41400": 12,
+  "41401": 60,
+  "42200": 8,
+  "1": 1
+ }
+}

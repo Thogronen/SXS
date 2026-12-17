@@ -1,0 +1,108 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-16T22:03:27Z"
+ },
+ "title": "SxS planner pages",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1650,
+   "title": "Character",
+   "expand": "fill"
+  },
+  "Relics.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1660,
+   "title": "Relic tier list",
+   "expand": "fill"
+  },
+  "RelicsPhone.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 390,
+   "h": 2400,
+   "title": "Relic tier list, phone"
+  },
+  "Map.dc.html": {
+   "x": 0,
+   "y": 1820,
+   "w": 1280,
+   "h": 2000,
+   "title": "Map",
+   "expand": "fill"
+  },
+  "Daily.dc.html": {
+   "x": 1360,
+   "y": 1820,
+   "w": 390,
+   "h": 844,
+   "title": "Stamina pop-up, phone"
+  },
+  "Inventory.dc.html": {
+   "x": 1830,
+   "y": 1820,
+   "w": 1280,
+   "h": 760,
+   "title": "Inventory",
+   "expand": "fill"
+  },
+  "Sim.dc.html": {
+   "x": 0,
+   "y": 3940,
+   "w": 1280,
+   "h": 1720,
+   "title": "Simulator",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Relics.dc.html",
+  "RelicsPhone.dc.html",
+  "Map.dc.html",
+  "Daily.dc.html",
+  "Inventory.dc.html",
+  "Sim.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "SxS Planner: page designs (round 5)",
+   "kind": "title1",
+   "maxW": 3110
+  },
+  "words": {
+   "x": 3190,
+   "y": 0,
+   "w": 380,
+   "text": "Words follow the game's English text: Character, Stats, Character Level, Rank (Apprentice, Elite, Expert, Champion, Master, Paragon, Saint, Ethereal, Ascendant, each I to III), Power, Relic, Relic Set, Star Level, Companion, Class, Affinity, Stamina, Rcmd Power, Weapon / Off-Hand / Helmet / Armor / Boots, Primary Stat, Secondary Stats, ATK / DEF / HP / SPD, Crit Rate, Crit DMG, Effect Hit Rate, Effect RES, Elemental Mastery.",
+   "fill": "blue"
+  },
+  "changes": {
+   "x": 3190,
+   "y": 560,
+   "w": 380,
+   "text": "Round 2: boxes you can type in look like inputs; gear shows Primary and Secondary Stats; relics are 4 slots per element; companions show their class; the Daily tab became a Stamina pop-up (bottom right, +5 an hour); Gallery and the T/M/A marks are gone; Map is now a region list with entry needs and boss win chances. All numbers are examples.",
+   "fill": "orange"
+  },
+  "open": {
+   "x": 3190,
+   "y": 1060,
+   "w": 380,
+   "text": "Round 3: gear stat names are drop-downs; the Stamina pop-up shows the calculated plan, which needs your Inventory, so Inventory got its own page. Waiting on: the pets screen. Items now show their game icons; the Stamina bolt is still drawn. Maps show the minimap terrain, north up.",
+   "fill": "gray"
+  }
+ },
+ "designSystems": []
+}

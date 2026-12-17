@@ -1,0 +1,17 @@
+﻿name_en,Id,SortOrder,AssetName,Icon,ForceShowCondition,Desc
+Rolla,1,1,Emoji0,1,"{""Jumpable"":null}",史莱姆表情
+Dawnium,2,2,,101,"{""Jumpable"":null}",绯乐的日常
+Whispering Path,8,3,,423,"{""ActivityType"":""LinkageActivity"",""Id"":208,""AheadTime"":0,""Jumpable"":null}",坎斯汀日常
+Arena Token,7,4,,400,"{""ActivityType"":""LinkageActivity"",""Id"":207,""AheadTime"":0,""Jumpable"":null}",罗小黑战记
+Balanced,6,5,,380,"{""ActivityType"":""LinkageActivity"",""Id"":206,""AheadTime"":0,""Jumpable"":null}",洛天依
+Affection Token,3,6,,202,"{""ActivityType"":""LinkageActivity"",""Id"":201,""AheadTime"":0,""Jumpable"":null}",蔬菜精灵·第1弹
+Skill Shard Voucher,4,7,,302,"{""ActivityType"":""LinkageActivity"",""Id"":200,""AheadTime"":0,""Jumpable"":null}",为美好的世界献上祝福
+Guild Token,5,8,,351,"{""ActivityType"":""LinkageActivity"",""Id"":204,""AheadTime"":0,""Jumpable"":null}",蔬菜精灵·第2弹
+Land of Sleeping Stars,9,9,,445,"{""ActivityType"":""LinkageActivity"",""Id"":212,""AheadTime"":0,""Jumpable"":null}",灯明千霄
+Land of Sleeping Stars,10,10,,460,"{""ActivityType"":""LinkageActivity"",""Id"":213,""AheadTime"":0,""Jumpable"":null}",伍六七
+Abundance Leaf,11,11,BDuck,480,"{""ActivityType"":""LinkageActivity"",""Id"":215,""AheadTime"":0,""Jumpable"":null}",B.Duck小黄鸭
+Alloy Gear,12,12,,501,"{""ActivityType"":""LinkageActivity"",""Id"":216,""AheadTime"":0,""Jumpable"":null}",关于我转生变成史莱姆这档事
+Shimmer Scale,13,13,,520,"{""ActivityType"":""LinkageActivity"",""Id"":220,""AheadTime"":0,""Jumpable"":null}",大话西游
+Blade Coin,14,14,,541,"{""ActivityType"":""LinkageActivity"",""Id"":223,""AheadTime"":0,""Jumpable"":null}",孤独摇滚
+Luminium,15,15,,560,"{""ActivityType"":""LinkageActivity"",""Id"":224,""AheadTime"":0,""Jumpable"":null}",非人哉
+Aethyrine Crest,18,18,,620,"{""ActivityType"":""ActivityPiggyBank"",""Id"":232,""AheadTime"":0,""Jumpable"":null}",大力招财猫

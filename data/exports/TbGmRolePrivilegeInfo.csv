@@ -1,0 +1,5 @@
+﻿name_en,Role,Privileges
+,Manager,"{""Player"":true,""Home"":true,""Map"":true,""Note"":true,""Legion"":true,""Server"":true,""Operation"":true,""Test"":true,""Shortcut"":true}"
+,Developer,"{""Player"":true,""Home"":true,""Map"":true,""Note"":true,""Legion"":true,""Server"":true,""Operation"":false,""Test"":true,""Shortcut"":true}"
+,Tester,"{""Player"":true,""Home"":true,""Map"":true,""Note"":true,""Legion"":true,""Server"":true,""Operation"":true,""Test"":true,""Shortcut"":true}"
+,Servicer,"{""Player"":true,""Home"":false,""Map"":true,""Note"":true,""Legion"":true,""Server"":false,""Operation"":true,""Test"":false,""Shortcut"":false}"

@@ -1,0 +1,4 @@
+﻿name_en,EggId,RuleIds,EggPrefabPath,EggImagePath
+Rolla,1,[841],UI/MapGalaxy/Egg/MapGalaxyEggIcon,UI/GalaxyShip/Img_Space_Meteorite
+Dawnium,2,[842],UI/MapGalaxy/Egg/MapGalaxyEggIcon,UI/GalaxyShip/Img_Space_Wreckage_01
+Affection Token,3,[843],UI/MapGalaxy/Egg/MapGalaxyEggIcon,UI/GalaxyShip/Img_Space_Wreckage_02

@@ -1,0 +1,8 @@
+﻿name_en,Id,BenefitType,BenefitParamJson
+Rolla,1,DailyDungeonExtraClaim,"{""ExtraClaimCount"":1}"
+Dawnium,2,DailyDungeonExtraClaim,"{""ExtraClaimCount"":1}"
+Affection Token,3,TrialRewardUnlock,"{""Count"":1}"
+Skill Shard Voucher,4,TrialRewardUnlock,"{""Count"":1}"
+Guild Token,5,ItemAward,"{""RewardRuleIds"":[75900]}"
+Balanced,6,ItemAward,"{""RewardRuleIds"":[75901]}"
+Arena Token,7,ItemAward,"{""RewardRuleIds"":[75902]}"

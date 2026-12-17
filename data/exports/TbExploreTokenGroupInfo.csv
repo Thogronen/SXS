@@ -1,0 +1,8 @@
+﻿name_en,ItemId,RequireType,ExploreGroups,ExploreWeights,ExploreMininums,ExplorePriorities,ExploreGuaranteeds,ExploreRecordSharedId,ExploreRecordIndexes,PityProbabilitys
+,0,None,"[1,2,3,4,5,6,7]","[7300,1360,811,505,23,1,600]","[0,0,0,110,2000,20000,0]","[0,0,0,110,2000,20000,0]","[[],[],[],[],[],[],[]]",,,"[7300,1360,811,505,23,1,600]"
+Challenger's Token,2011,None,[15],[10000],[0],[0],[],,,[10000]
+Elite Hunter's Token,2012,None,[16],[10000],[0],[0],[],,,[10000]
+Sovereign Hunter's Token,2013,None,[17],[10000],[0],[0],[],,,[10000]
+Molly's Token,2014,None,[18],[10000],[0],[0],[],,,[10000]
+Mysterious Merchant's Token,2015,None,[19],[10000],[0],[0],[],,,[10000]
+Lost Goddess Statue's Token,2016,None,[20],[10000],[0],[0],[],,,[10000]

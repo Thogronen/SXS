@@ -1,0 +1,169 @@
+﻿name_en,Id,Difficulty,Arrows,WinActionId,WinActionDuration,LoseActionId,LoseActionDuration
+Rolla,1,1,"[0,0,0,0]",dance_01,4,fail_1,4
+Dawnium,2,1,"[0,1,2,3]",dance_02,4,fail_1,4
+Affection Token,3,1,"[3,2,1,0]",dance_03,4,fail_1,4
+Skill Shard Voucher,4,1,"[1,1,2,0]",dance_04,4,fail_1,4
+Guild Token,5,1,"[2,3,2,1]",dance_05,4,fail_1,4
+Balanced,6,1,"[3,3,0,1]",dance_06,4,fail_1,4
+Arena Token,7,1,"[1,0,1,2]",dance_07,4,fail_1,4
+Whispering Path,8,1,"[2,2,3,0]",dance_08,4,fail_1,4
+Land of Sleeping Stars,9,1,"[0,3,1,1]",dance_09,4,fail_1,4
+Land of Sleeping Stars,10,1,"[1,2,0,3]",dance_10,4,fail_1,4
+Abundance Leaf,11,1,"[2,0,2,2]",dance_11,4,fail_1,4
+Alloy Gear,12,1,"[3,1,3,0]",dance_12,4,fail_1,4
+Shimmer Scale,13,1,"[0,2,2,1]",dance_13,4,fail_1,4
+Blade Coin,14,1,"[1,3,0,0]",dance_01,4,fail_1,4
+Luminium,15,1,"[2,1,1,3]",dance_02,4,fail_1,4
+Voucher,16,1,"[3,0,3,2]",dance_03,4,fail_1,4
+Auroradrasil Energy,17,1,"[0,1,1,0]",dance_04,4,fail_1,4
+Aethyrine Crest,18,1,"[1,2,3,1]",dance_05,4,fail_1,4
+Points,19,1,"[2,3,0,2]",dance_06,4,fail_1,4
+Starfall Echo,20,1,"[3,1,2,3]",dance_07,4,fail_1,4
+Frostflame Coin,21,1,"[0,2,3,3]",dance_08,4,fail_1,4
+Eidolon,22,1,"[1,0,0,2]",dance_09,4,fail_1,4
+Wheel Ticket,23,1,"[2,1,3,1]",dance_10,4,fail_1,4
+Mystery Coin,24,1,"[3,2,0,0]",dance_11,4,fail_1,4
+Summon Crystal,25,1,"[0,3,2,2]",dance_12,4,fail_1,4
+Veggie Coin,26,1,"[1,1,0,3]",dance_13,4,fail_1,4
+Iridescent Seashell,27,1,"[2,2,1,2]",dance_01,4,fail_1,4
+Beach Shovel,28,1,"[3,3,2,1]",dance_02,4,fail_1,4
+Otherworldly Crystal,29,1,"[0,0,3,1]",dance_03,4,fail_1,4
+Chromite,30,1,"[1,3,1,2]",dance_04,4,fail_1,4
+Fatum Sigil,31,1,"[2,0,0,1]",dance_05,4,fail_1,4
+Golden Veggie Coin,32,1,"[3,1,1,1]",dance_06,4,fail_1,4
+Medal of Honor,33,1,"[0,2,0,2]",dance_07,4,fail_1,4
+Affection Token,34,1,"[1,0,2,1]",dance_08,4,fail_1,4
+Digital Record,35,1,"[2,3,3,0]",dance_09,4,fail_1,4
+DNTxiaohei_240,36,1,"[3,2,3,2]",dance_10,4,fail_1,4
+Like Token,37,1,"[0,1,3,2]",dance_11,4,fail_1,4
+Overture Ticket,38,1,"[1,2,1,0]",dance_12,4,fail_1,4
+Overture Badge,39,1,"[2,1,0,2]",dance_13,4,fail_1,4
+Watchwood,40,1,"[3,0,1,3]",dance_01,4,fail_1,4
+Divination,41,1,"[0,3,0,1]",dance_02,4,fail_1,4
+Thorn Lash,42,1,"[1,3,2,0]",dance_03,4,fail_1,4
+Insight,43,2,"[0,0,0,0,0]",dance_04,4,fail_1,4
+Fortitude,44,2,"[0,1,2,3,0]",dance_05,4,fail_1,4
+Resonance,45,2,"[3,2,1,0,3]",dance_06,4,fail_1,4
+Wind Slash,46,2,"[1,1,2,0,2]",dance_07,4,fail_1,4
+Backlash,47,2,"[2,3,2,1,0]",dance_08,4,fail_1,4
+Story - Hui's Shield,48,2,"[3,3,0,1,1]",dance_09,4,fail_1,4
+Story - Rescue Hui and Suimo,49,2,"[1,0,1,2,3]",dance_10,4,fail_1,4
+EXP,50,2,"[2,2,3,0,1]",dance_11,4,fail_1,4
+Story - Acme Nexus Showdown,51,2,"[0,3,1,1,2]",dance_12,4,fail_1,4
+Contribution Point,52,2,"[1,2,0,3,2]",dance_13,4,fail_1,4
+Story - Hui Disrupts the Summoning,53,2,"[2,0,2,2,1]",dance_01,4,fail_1,4
+Story - Dawn Woods: Wolf Pack,54,2,"[3,1,3,0,0]",dance_02,4,fail_1,4
+Story - The Riddle-Monolith,55,2,"[0,2,2,1,3]",dance_03,4,fail_1,4
+Primal Destiny Fruit,56,2,"[1,3,0,0,2]",dance_04,4,fail_1,4
+Stamina,57,2,"[2,1,1,3,0]",dance_05,4,fail_1,4
+Pilgrimage Point,58,2,"[3,0,3,2,1]",dance_06,4,fail_1,4
+Seasonal Pilgrimage Point,59,2,"[0,1,1,0,3]",dance_07,4,fail_1,4
+EXP,60,2,"[1,2,3,1,2]",dance_08,4,fail_1,4
+Primostar,61,2,"[2,3,0,2,0]",dance_09,4,fail_1,4
+DNTxiaohei_242,62,2,"[3,1,2,3,1]",dance_10,4,fail_1,4
+DNTwuliuqi_0525035,63,2,"[0,2,3,3,0]",dance_11,4,fail_1,4
+Story - Avenue of Gods,64,2,"[1,0,0,2,1]",dance_12,4,fail_1,4
+Story - Regal Lair: Phase 1,65,2,"[2,1,3,1,3]",dance_13,4,fail_1,4
+Story - Isla's Assembly,66,2,"[3,2,0,0,2]",dance_01,4,fail_1,4
+Whispering Candle,67,2,"[0,3,2,2,1]",dance_02,4,fail_1,4
+Story - Regal Lair: Phase 3,68,2,"[1,1,0,3,0]",dance_03,4,fail_1,4
+Story - Gerald's Assembly,69,2,"[2,2,1,2,3]",dance_04,4,fail_1,4
+Story - Ambushed by the Chariot,70,2,"[3,3,2,1,0]",dance_05,4,fail_1,4
+Story - Save Lillie Under Siege,71,2,"[0,0,3,1,2]",dance_06,4,fail_1,4
+Story - Pirate Ship Minion,72,2,"[1,3,1,2,1]",dance_07,4,fail_1,4
+Story - Pirate Ship Boss,73,2,"[2,0,0,1,3]",dance_08,4,fail_1,4
+Story - Beat Mynn and Alice,74,2,"[3,1,1,1,2]",dance_09,4,fail_1,4
+Story - Help Alice,75,2,"[0,2,0,2,0]",dance_10,4,fail_1,4
+Story - Help Mynn,76,2,"[1,0,2,1,3]",dance_11,4,fail_1,4
+Story - Beat the Prototype,77,2,"[2,3,3,0,1]",dance_12,4,fail_1,4
+Story - First Encounter with the Prototype,78,2,"[3,2,3,2,0]",dance_13,4,fail_1,4
+Story - Challenge Dorra,79,2,"[0,1,3,2,1]",dance_01,4,fail_1,4
+Story - Chaos Toys have Belric cornered,80,2,"[1,2,1,0,0]",dance_02,4,fail_1,4
+Story - Luther and Riven Surrounded by Chaos,81,2,"[2,1,0,2,2]",dance_03,4,fail_1,4
+Story - Astrarex Phase 1,82,2,"[3,0,1,3,3]",dance_04,4,fail_1,4
+Story - Astrarex Phase 2,83,2,"[0,3,0,1,1]",dance_05,4,fail_1,4
+Ignis - Shire Fails Taming,84,2,"[1,3,2,0,2]",dance_06,4,fail_1,4
+Ignis - Assist Cassandra,85,3,"[3,1,2,0,3,2]",dance_07,4,fail_1,4
+Ignis - Arrest Ylgr,86,3,"[2,3,2,3,2,3]",dance_08,4,fail_1,4
+Story - Main XV Chaos Fiend,87,3,"[3,0,2,1,2,0]",dance_09,4,fail_1,4
+Sanctuary of Life,88,3,"[1,2,2,0,3,0]",dance_10,4,fail_1,4
+Elderwood's Rest,89,3,"[3,3,3,1,2,0]",dance_11,4,fail_1,4
+Elderwood's Rest,90,3,"[3,0,2,1,0,3]",dance_12,4,fail_1,4
+Elderwood's Rest,91,3,"[0,0,2,3,0,0]",dance_13,4,fail_1,4
+Elderwood's Rest,92,3,"[3,0,1,2,0,1]",dance_01,4,fail_1,4
+Solo Water Light Hybrid,93,3,"[0,0,3,0,0,0]",dance_02,4,fail_1,4
+Quickcast Light,94,3,"[3,0,2,1,3,1]",dance_03,4,fail_1,4
+Formation Break Fire AoE,95,3,"[2,2,1,0,3,1]",dance_04,4,fail_1,4
+Laceration Wind,96,3,"[1,2,0,1,0,2]",dance_05,4,fail_1,4
+Sylvan Veins,97,3,"[3,0,3,0,3,1]",dance_06,4,fail_1,4
+Sylvan Veins,98,3,"[2,0,2,3,0,3]",dance_07,4,fail_1,4
+Sylvan Veins,99,3,"[2,2,0,0,2,0]",dance_08,4,fail_1,4
+Iron Hammer,100,3,"[3,0,3,2,0,2]",dance_09,4,fail_1,4
+Gold Pickaxe,101,3,"[0,2,1,1,0,1]",dance_10,4,fail_1,4
+Worn Knuckles,102,3,"[0,1,3,0,3,0]",dance_11,4,fail_1,4
+Sand Shovel,103,3,"[3,2,1,0,3,0]",dance_12,4,fail_1,4
+Greenwood Steps,104,3,"[2,1,2,2,1,3]",dance_13,4,fail_1,4
+Verdant Ridge,105,3,"[0,0,2,0,1,0]",dance_01,4,fail_1,4
+Bond Sigil,106,3,"[1,2,0,3,1,3]",dance_02,4,fail_1,4
+Bond Trinket,107,3,"[2,1,2,2,2,3]",dance_03,4,fail_1,4
+Arena Reset Attempt,108,3,"[3,3,2,2,0,0]",dance_04,4,fail_1,4
+Arena Ticket,109,3,"[1,3,2,1,1,3]",dance_05,4,fail_1,4
+Stellatie,110,3,"[0,2,0,0,2,2]",dance_06,4,fail_1,4
+Void Pass,111,3,"[1,3,0,2,0,0]",dance_07,4,fail_1,4
+Lucky Ticket,112,3,"[3,0,0,3,2,0]",dance_08,4,fail_1,4
+Windleaf Shoal,113,3,"[1,3,1,0,2,2]",dance_09,4,fail_1,4
+Rename Card,114,3,"[0,1,1,3,1,1]",dance_10,4,fail_1,4
+Destiny Fruit,115,3,"[1,2,3,2,2,2]",dance_11,4,fail_1,4
+Guild Rename Card,116,3,"[1,2,0,1,3,0]",dance_12,4,fail_1,4
+Quest Scroll,117,3,"[3,3,2,0,3,1]",dance_13,4,fail_1,4
+Covenite,118,3,"[1,1,3,3,3,3]",dance_01,4,fail_1,4
+Shapeshifting Mirror,119,3,"[2,0,0,2,2,1]",dance_02,4,fail_1,4
+Temporal Crystal,120,3,"[0,0,1,1,0,2]",dance_03,4,fail_1,4
+Class Shifter,121,3,"[0,0,2,3,2,1]",dance_04,4,fail_1,4
+Note #1,122,3,"[0,2,3,3,2,3]",dance_05,4,fail_1,4
+Note #2,123,3,"[2,1,3,1,2,2]",dance_06,4,fail_1,4
+Note #3,124,3,"[1,0,0,0,1,0]",dance_07,4,fail_1,4
+Note #4,125,3,"[0,1,0,0,2,0]",dance_08,4,fail_1,4
+Classic Physical,126,3,"[0,3,3,2,1,2]",dance_09,4,fail_1,4
+Divine Physical,127,4,"[3,3,1,2,3,1,0]",dance_10,4,fail_1,4
+Note #5,128,4,"[3,0,3,3,2,1,1]",dance_11,4,fail_1,4
+Rainbow Soundwave Chest,129,4,"[2,2,1,0,2,0,3]",dance_12,4,fail_1,4
+Rhythm Note Chest,130,4,"[2,0,0,2,0,1,3]",dance_13,4,fail_1,4
+Curtain of Willows,131,4,"[3,2,3,3,0,1,3]",dance_01,4,fail_1,4
+Curtain of Willows,132,4,"[3,0,3,2,0,1,1]",dance_02,4,fail_1,4
+Silent Glade,133,4,"[2,3,3,3,2,2,3]",dance_03,4,fail_1,4
+Silent Glade,134,4,"[2,1,3,1,3,0,0]",dance_04,4,fail_1,4
+Silent Glade,135,4,"[3,2,2,0,0,1,1]",dance_05,4,fail_1,4
+Silent Glade,136,4,"[3,0,1,3,0,2,1]",dance_06,4,fail_1,4
+Sunbeam Woodland,137,4,"[1,0,2,3,0,0,2]",dance_07,4,fail_1,4
+Sunbeam Woodland,138,4,"[1,0,1,1,0,1,0]",dance_08,4,fail_1,4
+Sunbeam Woodland,139,4,"[0,1,3,2,0,2,2]",dance_09,4,fail_1,4
+Primordial Whetstone - ATK,140,4,"[1,0,0,0,3,3,2]",dance_10,4,fail_1,4
+Dread Hollow,141,4,"[0,3,3,3,3,2,3]",dance_11,4,fail_1,4
+Dread Hollow,142,4,"[3,2,0,2,0,3,1]",dance_12,4,fail_1,4
+Dread Hollow,143,4,"[1,0,1,1,2,0,2]",dance_13,4,fail_1,4
+Dread Hollow,144,4,"[2,1,0,0,0,3,2]",dance_01,4,fail_1,4
+Dread Hollow,145,4,"[1,2,0,3,1,2,1]",dance_02,4,fail_1,4
+Dread Hollow,146,4,"[0,0,0,2,0,1,1]",dance_03,4,fail_1,4
+Dread Hollow,147,4,"[2,3,2,2,3,3,1]",dance_04,4,fail_1,4
+Dread Hollow,148,4,"[1,3,2,2,1,1,3]",dance_05,4,fail_1,4
+Dread Hollow,149,4,"[0,1,2,0,1,0,2]",dance_06,4,fail_1,4
+Dread Hollow,150,4,"[3,2,0,2,2,0,3]",dance_07,4,fail_1,4
+Dread Hollow,151,4,"[0,3,0,1,2,3,3]",dance_08,4,fail_1,4
+Dread Hollow,152,4,"[0,2,0,0,3,2,0]",dance_09,4,fail_1,4
+Dread Hollow,153,4,"[3,1,0,0,0,1,2]",dance_10,4,fail_1,4
+Dread Hollow,154,4,"[2,2,3,3,0,0,3]",dance_11,4,fail_1,4
+Dread Hollow,155,4,"[1,2,2,0,0,0,2]",dance_12,4,fail_1,4
+Dread Hollow,156,4,"[1,3,2,1,3,1,3]",dance_13,4,fail_1,4
+Dread Hollow,157,4,"[3,0,3,0,3,0,3]",dance_01,4,fail_1,4
+Dread Hollow,158,4,"[0,2,2,1,1,3,3]",dance_02,4,fail_1,4
+Dread Hollow,159,4,"[0,3,2,3,1,0,1]",dance_03,4,fail_1,4
+Dread Hollow,160,4,"[3,1,1,3,1,2,2]",dance_04,4,fail_1,4
+Dread Hollow,161,4,"[3,3,1,0,0,2,2]",dance_05,4,fail_1,4
+Dread Hollow,162,4,"[1,3,2,2,0,3,2]",dance_06,4,fail_1,4
+Dread Hollow,163,4,"[3,2,0,3,2,3,3]",dance_07,4,fail_1,4
+Dread Hollow,164,4,"[0,2,3,0,1,1,3]",dance_08,4,fail_1,4
+Dread Hollow,165,4,"[0,3,3,3,1,1,0]",dance_09,4,fail_1,4
+Dread Hollow,166,4,"[3,3,2,1,0,0,0]",dance_10,4,fail_1,4
+Dread Hollow,167,4,"[1,1,2,3,1,2,1]",dance_11,4,fail_1,4
+Dread Hollow,168,4,"[0,1,0,2,0,3,3]",dance_12,4,fail_1,4

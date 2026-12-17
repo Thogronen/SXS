@@ -1,0 +1,210 @@
+﻿name_en,ExtraDataHandler,ActivityClassId,ActivityEntityType,SpawnEntityClassId,CanUsePointClass,MapClassIds,ExtraDataInfos,RefreshUseAction,EntityDuration,IsNotMoveEntity
+Rolla,{},1,Emergency,5032,[11],[11],"[{""StageIdsList"":[[7600],[7601],[7602],[7603]],""StageIdWights"":[400,300,200,100]}]",22125,300,False
+Dawnium,{},2,Emergency,5032,[11],[12],"[{""StageIdsList"":[[7605],[7606],[7607],[7608]],""StageIdWights"":[400,300,200,100]}]",22125,300,False
+Affection Token,{},3,Emergency,5032,[11],[13],"[{""StageIdsList"":[[7610],[7611],[7612],[7613]],""StageIdWights"":[400,300,200,100]}]",22125,300,False
+Skill Shard Voucher,{},4,Emergency,5032,[11],[14],"[{""StageIdsList"":[[7615],[7616],[7617],[7618]],""StageIdWights"":[400,300,200,100]}]",22125,300,False
+Guild Token,{},5,Emergency,5032,[11],[17],"[{""StageIdsList"":[[7620],[7621],[7622],[7623]],""StageIdWights"":[400,300,200,100]}]",22125,300,False
+Balanced,{},6,Emergency,5032,[11],[19],"[{""StageIdsList"":[[7625],[7626],[7627],[7628]],""StageIdWights"":[400,300,200,100]}]",22125,300,False
+Arena Token,{},7,Emergency,5032,[11],[21],"[{""StageIdsByAreaTagDict"":{""IgnoreKey"":{""StageIdsList"":[[7629],[7630],[7631],[7632]],""StageIdWights"":[400,300,200,100]},""Fireruins"":{""StageIdsList"":[[7641],[7642],[7643],[7644]],""StageIdWights"":[400,300,200,100]},""Ice"":{""StageIdsList"":[[7637],[7638],[7639],[7640]],""StageIdWights"":[400,300,200,100]}}}]",22125,300,False
+Whispering Path,{},8,Emergency,5032,[11],[23],"[{""StageIdsByAreaTagDict"":{""IgnoreKey"":{""StageIdsList"":[[7633],[7634],[7635],[7636]],""StageIdWights"":[400,300,200,100]},""Yellow"":{""StageIdsList"":[[7645],[7646],[7647],[7648]],""StageIdWights"":[400,300,200,100]},""Red"":{""StageIdsList"":[[7649],[7650],[7651],[7652]],""StageIdWights"":[400,300,200,100]},""Dark"":{""StageIdsList"":[[7653],[7654],[7655],[7656]],""StageIdWights"":[400,300,200,100]}}}]",22125,300,False
+Frostflame Coin,{},21,DemonInvade,5021,"[11,12]","[11,12,13,14,17,19,21,23]","[{""StageIdsList"":[[4801,4802,4803,4804]],""StageIdWights"":null}]",22097,0,False
+Eidolon,{},22,DemonInvade,5022,[13],"[11,12,13,14,17,19,21,23]","[{""StageIdsList"":[[4805,4805,4806,4806]],""StageIdWights"":null}]",22098,0,False
+Wheel Ticket,{},23,DemonInvade,5023,[14],"[11,12,13,14,17,19,21,23]","[{""StageIdsList"":[[4807,4807,4808,4808]],""StageIdWights"":null}]",22099,0,False
+Mystery Coin,{},24,DemonInvade,6020,[16],"[11,12,13,14,17,19,21,23]",[],0,0,False
+Iridescent Seashell,{},27,Emergency,8012,[11],"[11,12,13,14,17,19,21,23]","[{""ShareTimesList"":[1,2,3],""ShareTimesWights"":[100,160,40]}]",22124,600,False
+Beach Shovel,{},28,Emergency,8022,[11],"[11,12,13,14,17,19,21,23]","[{""ShareTimesList"":[1,2,3],""ShareTimesWights"":[100,160,40]}]",22124,600,False
+Otherworldly Crystal,{},29,Emergency,8027,[11],"[11,12,13,14,17,19,21,23]","[{""ShareTimesList"":[1,2,3],""ShareTimesWights"":[100,160,40]}]",22124,600,False
+Void Pass,{},111,VoidFissure,6025,"[12,13,14]",[11],"[{""StageIdsList"":[[7301],[7302],[7303],[7304],[7305]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Class Shifter,{},121,VoidFissure,6025,"[12,13,14]",[12],"[{""StageIdsList"":[[7331],[7332],[7333],[7334],[7335]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Curtain of Willows,{},131,VoidFissure,6025,"[12,13,14]",[13],"[{""StageIdsList"":[[7361],[7362],[7363],[7364],[7365]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Dread Hollow,{},141,VoidFissure,6025,"[12,13,14]",[14],"[{""StageIdsList"":[[7391],[7392],[7393],[7394],[7395]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Dread Hollow,{},151,VoidFissure,6025,"[12,13,14]",[17],"[{""StageIdsList"":[[7421],[7422],[7423],[7424],[7425]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Dread Hollow,{},155,VoidFissure,6025,"[12,13,14]",[19],"[{""StageIdsList"":[[7450],[7451],[7452],[7453],[7454]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Dread Hollow,{},156,VoidFissure,6025,"[12,13,14]",[21],"[{""StageIdsList"":[[7476],[7477],[7478],[7479],[7480]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Dread Hollow,{},157,VoidFissure,6025,"[12,13,14]",[23],"[{""StageIdsList"":[[7501],[7502],[7503],[7504],[7505]],""StageIdWights"":[1000,1000,1000,1000,1000]}]",0,0,False
+Gilded Depths,{},200,ArrestMonster,5030,[14],[11],"[{""StageIdsList"":[[7800]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},201,ArrestMonster,5030,[14],[11],"[{""StageIdsList"":[[7801]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},202,ArrestMonster,5030,[14],[11],"[{""StageIdsList"":[[7802]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},203,ArrestMonster,5030,[14],[11],"[{""StageIdsList"":[[7803]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},204,ArrestMonster,5030,[14],[12],"[{""StageIdsList"":[[7804]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},205,ArrestMonster,5030,[14],[12],"[{""StageIdsList"":[[7805]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},206,ArrestMonster,5030,[14],[12],"[{""StageIdsList"":[[7806]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},207,ArrestMonster,5030,[14],[12],"[{""StageIdsList"":[[7807]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},208,ArrestMonster,5030,[14],[13],"[{""StageIdsList"":[[7808]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},209,ArrestMonster,5030,[14],[13],"[{""StageIdsList"":[[7809]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},210,ArrestMonster,5030,[14],[13],"[{""StageIdsList"":[[7810]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},211,ArrestMonster,5030,[14],[13],"[{""StageIdsList"":[[7811]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},212,ArrestMonster,5030,[14],[13],"[{""StageIdsList"":[[7812]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},213,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7813]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},214,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7814]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},215,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7815]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},216,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7816]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},217,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7817]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},218,ArrestMonster,5030,[14],[17],"[{""StageIdsList"":[[7818]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},219,ArrestMonster,5030,[14],[17],"[{""StageIdsList"":[[7819]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},220,ArrestMonster,5030,[14],[17],"[{""StageIdsList"":[[7820]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},221,ArrestMonster,5030,[14],[17],"[{""StageIdsList"":[[7821]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},222,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7822]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},223,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7823]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},224,ArrestMonster,5030,[14],[14],"[{""StageIdsList"":[[7824]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},225,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7825]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},226,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7826]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},227,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7827]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},228,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7828]],""StageIdWights"":null}]",0,0,False
+Gilded Depths,{},229,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7829]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},230,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7830]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},231,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7831]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},232,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7832]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},233,ArrestMonster,5030,[14],[19],"[{""StageIdsList"":[[7833]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},234,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7834]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},235,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7835]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},236,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7836]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},237,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7837]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},238,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7838]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},239,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7839]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},240,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7840]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},241,ArrestMonster,5030,[14],[21],"[{""StageIdsList"":[[7841]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},242,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7842]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},243,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7843]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},244,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7844]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},245,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7845]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},246,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7846]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},247,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7847]],""StageIdWights"":null}]",0,0,False
+Ironvein Pit,{},248,ArrestMonster,5030,[14],[23],"[{""StageIdsList"":[[7848]],""StageIdWights"":null}]",0,0,False
+Singing Sands,{},300,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7700]],""StageIdWights"":null}]",0,0,False
+Rare Auroral Badge,{},301,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7701]],""StageIdWights"":null}]",0,0,False
+Epic Auroral Badge,{},302,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7702]],""StageIdWights"":null}]",0,0,False
+Legendary Auroral Badge,{},303,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7703]],""StageIdWights"":null}]",0,0,False
+Mythic Auroral Badge,{},304,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7705]],""StageIdWights"":null}]",0,0,False
+Ironblade Cliff,{},305,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7706]],""StageIdWights"":null}]",0,0,False
+Ironblade Cliff,{},306,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7708]],""StageIdWights"":null}]",0,0,False
+Ironblade Cliff,{},307,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7709]],""StageIdWights"":null}]",0,0,False
+Ironblade Cliff,{},308,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7710]],""StageIdWights"":null}]",0,0,False
+Honeycomb Bluffs,{},309,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[7704]],""StageIdWights"":null}]",0,0,False
+Honeycomb Bluffs,{},310,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7711]],""StageIdWights"":null}]",0,0,False
+Auroral Elemental Badge,{},311,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7712]],""StageIdWights"":null}]",0,0,False
+Honeycomb Bluffs,{},312,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7713]],""StageIdWights"":null}]",0,0,False
+Chasm of Warped Voices,{},313,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7714]],""StageIdWights"":null}]",0,0,False
+Chasm of Warped Voices,{},314,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7715]],""StageIdWights"":null}]",0,0,False
+Chasm of Warped Voices,{},315,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7716]],""StageIdWights"":null}]",0,0,False
+Chasm of Warped Voices,{},316,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7717]],""StageIdWights"":null}]",0,0,False
+DNT,{},317,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[7718]],""StageIdWights"":null}]",0,0,False
+DNT,{},318,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7719]],""StageIdWights"":null}]",0,0,False
+Frostflame Key,{},319,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7720]],""StageIdWights"":null}]",0,0,False
+Gateway Key,{},320,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7721]],""StageIdWights"":null}]",0,0,False
+Withering Potion,{},321,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7722]],""StageIdWights"":null}]",0,0,False
+Water Mine,{},323,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7724]],""StageIdWights"":null}]",0,0,False
+Cloud Jade,{},324,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7725]],""StageIdWights"":null}]",0,0,False
+Golden Beetle,{},325,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7726]],""StageIdWights"":null}]",0,0,False
+Purifying Hammer,{},326,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7727]],""StageIdWights"":null}]",0,0,False
+Brick Switch,{},327,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7728]],""StageIdWights"":null}]",0,0,False
+Flame Hammer,{},328,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[7729]],""StageIdWights"":null}]",0,0,False
+Frost Hammer,{},329,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7730]],""StageIdWights"":null}]",0,0,False
+Membership Badge,{},330,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7731]],""StageIdWights"":null}]",0,0,False
+Repair Kit,{},331,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7732]],""StageIdWights"":null}]",0,0,False
+Green Ruin,{},332,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7733]],""StageIdWights"":null}]",0,0,False
+DNT,{},333,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7734]],""StageIdWights"":null}]",0,0,False
+DNT,{},334,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7735]],""StageIdWights"":null}]",0,0,False
+DNT,{},335,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7736]],""StageIdWights"":null}]",0,0,False
+DNT,{},336,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7737]],""StageIdWights"":null}]",0,0,False
+Cinder Barrens,{},337,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7738]],""StageIdWights"":null}]",0,0,False
+Cinder Barrens,{},338,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7739]],""StageIdWights"":null}]",0,0,False
+Cinder Barrens,{},339,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7740]],""StageIdWights"":null}]",0,0,False
+Cinder Barrens,{},340,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7741]],""StageIdWights"":null}]",0,0,False
+Boneyard Wastes,{},341,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7742]],""StageIdWights"":null}]",0,0,False
+Boneyard Wastes,{},342,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[7743]],""StageIdWights"":null}]",0,0,False
+Boneyard Wastes,{},344,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7744]],""StageIdWights"":null}]",0,0,False
+Land of the Grinding Wind,{},345,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7745]],""StageIdWights"":null}]",0,0,False
+Land of the Grinding Wind,{},346,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7746]],""StageIdWights"":null}]",0,0,False
+Land of the Grinding Wind,{},347,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7747]],""StageIdWights"":null}]",0,0,False
+Land of the Grinding Wind,{},348,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7748]],""StageIdWights"":null}]",0,0,False
+DNT,{},349,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7749]],""StageIdWights"":null}]",0,0,False
+Warrior Badge,{},350,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7750]],""StageIdWights"":null}]",0,0,False
+Mage Badge,{},351,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7751]],""StageIdWights"":null}]",0,0,False
+Knight Badge,{},352,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[7752]],""StageIdWights"":null}]",0,0,False
+Duelist Badge,{},353,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7753]],""StageIdWights"":null}]",0,0,False
+Sorcerer Badge,{},354,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7754]],""StageIdWights"":null}]",0,0,False
+Sage Badge,{},355,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7755]],""StageIdWights"":null}]",0,0,False
+Paladin Badge,{},356,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7756]],""StageIdWights"":null}]",0,0,False
+Berserker Badge,{},357,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7757]],""StageIdWights"":null}]",0,0,False
+Archmage Badge,{},358,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7758]],""StageIdWights"":null}]",0,0,False
+Arcanist Badge,{},359,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7759]],""StageIdWights"":null}]",0,0,False
+Guardian Badge,{},360,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7760]],""StageIdWights"":null}]",0,0,False
+Conqueror Badge,{},361,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7761]],""StageIdWights"":null}]",0,0,False
+Destroyer Badge,{},362,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7762]],""StageIdWights"":null}]",0,0,False
+Dominator Badge,{},363,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7763]],""StageIdWights"":null}]",0,0,False
+Templar Badge,{},364,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7764]],""StageIdWights"":null}]",0,0,False
+Ravager Badge,{},365,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7765]],""StageIdWights"":null}]",0,0,False
+Magister Badge,{},366,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7766]],""StageIdWights"":null}]",0,0,False
+Prophet Badge,{},367,ArrestMonster,5031,"[13,14]",[19],"[{""StageIdsList"":[[7767]],""StageIdWights"":null}]",0,0,False
+Justicar Badge,{},368,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7768]],""StageIdWights"":null}]",0,0,False
+Marauder Badge,{},369,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7769]],""StageIdWights"":null}]",0,0,False
+Arcanarch Badge,{},370,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7770]],""StageIdWights"":null}]",0,0,False
+Hierarch Badge,{},371,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7771]],""StageIdWights"":null}]",0,0,False
+Vindicator Badge,{},372,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7772]],""StageIdWights"":null}]",0,0,False
+Doomreaver Badge,{},373,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7773]],""StageIdWights"":null}]",0,0,False
+Thaumaturge Badge,{},374,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7774]],""StageIdWights"":null}]",0,0,False
+Demiurge Badge,{},375,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7775]],""StageIdWights"":null}]",0,0,False
+Caelifer Badge,{},376,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7776]],""StageIdWights"":null}]",0,0,False
+Infernifer Badge,{},377,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7777]],""StageIdWights"":null}]",0,0,False
+Omnifex Badge,{},379,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7779]],""StageIdWights"":null}]",0,0,False
+Mirage Desert,{},380,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7780]],""StageIdWights"":null}]",0,0,False
+DNT,{},381,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7781]],""StageIdWights"":null}]",0,0,False
+DNT,{},382,ArrestMonster,5031,"[13,14]",[21],"[{""StageIdsList"":[[7782]],""StageIdWights"":null}]",0,0,False
+DNT,{},383,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7783]],""StageIdWights"":null}]",0,0,False
+DNT,{},384,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7784]],""StageIdWights"":null}]",0,0,False
+Sentinel Cliff,{},385,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7785]],""StageIdWights"":null}]",0,0,False
+Sentinel Cliff,{},386,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7786]],""StageIdWights"":null}]",0,0,False
+Sentinel Cliff,{},387,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7787]],""StageIdWights"":null}]",0,0,False
+Sentinel Cliff,{},388,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7788]],""StageIdWights"":null}]",0,0,False
+Quarry Cliff,{},389,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7789]],""StageIdWights"":null}]",0,0,False
+Quarry Cliff,{},390,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7790]],""StageIdWights"":null}]",0,0,False
+Quarry Cliff,{},391,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7791]],""StageIdWights"":null}]",0,0,False
+Quarry Cliff,{},392,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7792]],""StageIdWights"":null}]",0,0,False
+Vulture's Roost,{},393,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7793]],""StageIdWights"":null}]",0,0,False
+Vulture's Roost,{},394,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7794]],""StageIdWights"":null}]",0,0,False
+Vulture's Roost,{},395,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7795]],""StageIdWights"":null}]",0,0,False
+Vulture's Roost,{},396,ArrestMonster,5031,"[13,14]",[23],"[{""StageIdsList"":[[7796]],""StageIdWights"":null}]",0,0,False
+Burning Tread,{},500,ArrestMonster,5031,"[13,14]",[11],"[{""StageIdsList"":[[21124]],""StageIdWights"":null},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",0,0,False
+Ashflow Vale,{},501,ArrestMonster,5031,"[13,14]",[12],"[{""StageIdsList"":[[21125]],""StageIdWights"":null},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",0,0,False
+Ashflow Vale,{},502,ArrestMonster,5031,"[13,14]",[13],"[{""StageIdsList"":[[21126]],""StageIdWights"":null},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",0,0,False
+Ashflow Vale,{},503,ArrestMonster,5031,"[13,14]",[14],"[{""StageIdsList"":[[21127]],""StageIdWights"":null},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",0,0,False
+Ashflow Vale,{},504,ArrestMonster,5031,"[13,14]",[17],"[{""StageIdsList"":[[21129]],""StageIdWights"":null},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",0,0,False
+Winding Sands,{},1000,Emergency,5034,[11],[11],"[{""StageIdsList"":[[21120]],""StageIdWights"":[10000]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22097,300,False
+Skyward Plains,{},1001,Emergency,5034,[11],[12],"[{""StageIdsList"":[[21121]],""StageIdWights"":[10000]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22097,300,False
+Skyward Plains,{},1002,Emergency,5034,[11],[13],"[{""StageIdsList"":[[21122]],""StageIdWights"":[10000]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22097,300,False
+Skyward Plains,{},1003,Emergency,5034,[11],[14],"[{""StageIdsList"":[[21123]],""StageIdWights"":[10000]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22097,300,False
+Skyward Plains,{},1004,Emergency,8387,[11],[11],"[{""ActivityIds"":[[500]],""ActivityWights"":[1]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22149,300,False
+Crimson Abyss,{},1005,Emergency,8387,[11],[12],"[{""ActivityIds"":[[501]],""ActivityWights"":[1]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22149,300,False
+Crimson Abyss,{},1006,Emergency,8387,[11],[13],"[{""ActivityIds"":[[502]],""ActivityWights"":[1]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22149,300,False
+Crimson Abyss,{},1007,Emergency,8387,[11],[14],"[{""ActivityIds"":[[503]],""ActivityWights"":[1]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22149,300,False
+Hollow Beach,{},1011,Emergency,6579,[23],[11],"[{""State"":0}]",0,0,False
+Hollow Beach,{},1012,Emergency,6579,[23],[11],"[{""State"":1}]",0,0,False
+Coral Corridor,{},1013,Emergency,5034,[11],[17],"[{""StageIdsList"":[[21128]],""StageIdWights"":[10000]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22097,300,False
+Coral Corridor,{},1014,Emergency,8387,[11],[17],"[{""ActivityIds"":[[504]],""ActivityWights"":[1]},{""ActivityType"":""ActivityMapConsuming"",""ActivityId"":204}]",22149,300,False
+Twin Barriers,{},1021,ActivitySpawn,7024,[11],[96],"[{""AwardRuleIds"":[[73400]],""AwardSourceOperate"":null}]",23016,0,True
+Twin Barriers,{},1022,ActivitySpawn,7024,[11],[96],"[{""AwardRuleIds"":[[73401]],""AwardSourceOperate"":""MapSpringFestivalGrandPrize""}]",23016,0,True
+Twin Barriers,{},1023,ActivitySpawn,7024,[11],[96],"[{""AwardRuleIds"":[[73402]],""AwardSourceOperate"":""MapSpringFestivalGrandPrize""}]",23016,0,True
+Twin Barriers,{},1024,ActivitySpawn,7024,[11],[96],"[{""AwardRuleIds"":[[73406]],""AwardSourceOperate"":null}]",23016,0,True
+Hex Pedestal,{},1025,ActivitySpawn,7024,[11],[96],"[{""AwardRuleIds"":[[73407]],""AwardSourceOperate"":""MapSpringFestivalGrandPrize""}]",23016,0,True
+Abyssal Strata,{},1031,Emergency,5033,[11],[11],"[{""StageIdsList"":[[22601],[22602],[22603],[22604]],""StageIdWights"":[400,300,200,100]}]",22097,300,False
+Abyssal Strata,{},1032,Emergency,5033,[11],[12],"[{""StageIdsList"":[[22605],[22606],[22607],[22608]],""StageIdWights"":[400,300,200,100]}]",22097,300,False
+World's Edge,{},1033,Emergency,5033,[11],[13],"[{""StageIdsList"":[[22610],[22611],[22612],[22613]],""StageIdWights"":[400,300,200,100]}]",22097,300,False
+World's Edge,{},1034,Emergency,5033,[11],[14],"[{""StageIdsList"":[[22615],[22616],[22617],[22618]],""StageIdWights"":[400,300,200,100]}]",22097,300,False
+World's Edge,{},1035,Emergency,5033,[11],[17],"[{""StageIdsList"":[[22620],[22621],[22622],[22623]],""StageIdWights"":[400,300,200,100]}]",22097,300,False
+World's Edge,{},1036,Emergency,5033,[11],[19],"[{""StageIdsList"":[[22625],[22626],[22627],[22628]],""StageIdWights"":[400,300,200,100]}]",22097,300,False
+Crystal Grotto,{},1037,Emergency,5033,[11],[21],"[{""StageIdsByAreaTagDict"":{""IgnoreKey"":{""StageIdsList"":[[22629],[22630],[22631],[22632]],""StageIdWights"":[400,300,200,100]},""Fireruins"":{""StageIdsList"":[[22641],[22642],[22643],[22644]],""StageIdWights"":[400,300,200,100]},""Ice"":{""StageIdsList"":[[22637],[22638],[22639],[22640]],""StageIdWights"":[400,300,200,100]}}}]",22097,300,False
+Crystal Grotto,{},1038,Emergency,5033,[11],[23],"[{""StageIdsByAreaTagDict"":{""IgnoreKey"":{""StageIdsList"":[[22633],[22634],[22635],[22636]],""StageIdWights"":[400,300,200,100]},""Yellow"":{""StageIdsList"":[[22645],[22646],[22647],[22648]],""StageIdWights"":[400,300,200,100]},""Red"":{""StageIdsList"":[[22649],[22650],[22651],[22652]],""StageIdWights"":[400,300,200,100]},""Dark"":{""StageIdsList"":[[22653],[22654],[22655],[22656]],""StageIdWights"":[400,300,200,100]}}}]",22097,300,False
+Gorge Fort,{},1051,ActivitySpawn,7061,[11],[98],"[{""ActivityType"":""ActivityDreamDance"",""ActivityId"":226}]",23030,0,True
+Goddess Chronicles,{},1100,ActivitySpawn,7020,[11],"[41980,41981,41982,41983,41984]",[],22124,0,True
+Path to Immortality,{},1101,ActivitySpawn,7018,[11],"[41980,41981,41982,41983,41984]",[],22124,0,True
+Flavors of Kanstein,{},1103,ActivitySpawn,7018,[11],"[41980,41981,41982,41983,41984]",[],22124,0,True
+Jungle Fables,{},1104,ActivitySpawn,7018,[11],"[41980,41981,41982,41983,41984]",[],22124,0,True
+Jade Pavilion,{},1108,ActivitySpawn,7018,[11],"[41980,41981,41982,41983,41984]",[],22124,0,True
+Storm Griffin,{},7000,SecretArea,5007,[15],[11],"[{""StageIdsList"":[[7000]],""StageIdWights"":null}]",22014,0,False
+Flamoenix,{},7001,SecretArea,5007,[15],[12],"[{""StageIdsList"":[[7001]],""StageIdWights"":null}]",22015,0,False
+Yamata no Orochi,{},7002,SecretArea,5007,[15],[13],"[{""StageIdsList"":[[7002]],""StageIdWights"":null}]",22016,0,False
+Primordial Loong,{},7003,SecretArea,5007,[15],[14],"[{""StageIdsList"":[[7003]],""StageIdWights"":null}]",22017,0,False
+Galactic Mecha,{},7004,SecretArea,5017,[17],[19],"[{""StageIdsList"":[[7004]],""StageIdWights"":null}]",22019,0,False
+Yoldra,{},7005,SecretArea,5007,[15],[21],"[{""StageIdsList"":[[7005]],""StageIdWights"":null}]",22020,0,False
+Arcuryx,{},7006,SecretArea,5007,[15],[23],"[{""StageIdsList"":[[7006]],""StageIdWights"":null}]",22013,0,False

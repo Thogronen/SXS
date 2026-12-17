@@ -1,0 +1,7 @@
+﻿name_en,WorldStageType,EntityClassId,ServerFunctionType,Params
+,DailyDungeon,0,DailyDungeon,[]
+DNT,None,5021,PeriodicActivity,[0]
+DNT,None,5022,PeriodicActivity,[0]
+DNT,None,5023,PeriodicActivity,[0]
+DNT,None,5024,PeriodicActivity,[0]
+Gate of Chaos,None,6020,PeriodicActivity,[0]

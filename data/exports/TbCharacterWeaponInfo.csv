@@ -1,0 +1,14 @@
+﻿name_en,WeaponId,ItemId,IsDecoration
+Rolla,1,20000,False
+Dawnium,2,20001,False
+Affection Token,3,20002,False
+Skill Shard Voucher,4,20003,False
+Guild Token,5,20004,False
+Balanced,6,20005,False
+Arena Token,7,20006,False
+Whispering Path,8,20007,False
+Land of Sleeping Stars,9,20008,False
+Land of Sleeping Stars,10,20009,False
+Abundance Leaf,11,20010,False
+Alloy Gear,12,20011,False
+Iron Hammer,100,71000,True

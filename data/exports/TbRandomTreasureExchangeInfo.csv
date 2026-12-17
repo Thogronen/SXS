@@ -1,0 +1,7 @@
+﻿name_en,ItemId,RequireCount,RewardRuleIds
+Random Legendary Relic Chest,6542,1,[65420]
+Random Mythic Relic Chest,6543,1,[65430]
+Random Rare Relic Shard,720,20,[65440]
+Random Epic Relic Shard,721,30,[65450]
+Random Legendary Relic Shard,722,40,[65420]
+Random Mythic Relic Shard,723,60,[65430]

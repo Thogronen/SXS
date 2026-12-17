@@ -1,0 +1,5 @@
+﻿name_en,GroupId,FashionItemTypeList,FashionQualityList,FashionExpList
+Rolla,1,"[""MainWeaponAppearance"",""SecondWeaponAppearance"",""ClothesAppearance"",""HeadAppearance"",""BackAppearance"",""HairAppearance"",""FaceAppearance"",""FacePaintAppearance""]","[""White"",""Blue"",""Purple"",""Orange"",""Gold"",""Red"",""Rainbow""]","[20,40,70,100,250,400,800]"
+Dawnium,2,"[""HonorTitle""]","[""White"",""Blue"",""Purple"",""Orange"",""Gold"",""Red"",""Rainbow""]","[100,200,400,600,800,1000,1200]"
+Affection Token,3,"[""SkillSkin""]","[""White"",""Blue"",""Purple"",""Orange"",""Gold"",""Red"",""Rainbow""]","[50,100,200,300,600,1200,1800]"
+Skill Shard Voucher,4,"[""FurnitureSkin"",""HomeThemeSkin"",""HomeEnvironmentSkin""]","[""White"",""Blue"",""Purple"",""Orange"",""Gold"",""Red"",""Rainbow""]","[20,50,100,200,300,600,1200]"

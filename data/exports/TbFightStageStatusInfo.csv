@@ -1,0 +1,40 @@
+﻿name_en,ClassId,Status,CharacterStatus,GlobalRoundStatus,TargetIdStatus,FactionGlobalRoundStatus,GlobalRoundStatusDelay,ReleaseEveryGlobalRound,ViewStatusBlackList,ProfessionStatus
+Rolla,1,"[26004,26030]",{},"[26005,26025]",[],{},12,True,[26025],{}
+Dawnium,2,"[26004,26030]",{},"[26005,26025]",[],{},12,True,[26025],{}
+Affection Token,3,[],"{""Monster"":[26006]}",[],[],{},0,False,[],{}
+Skill Shard Voucher,4,[],"{""Monster"":[26006,26007]}",[],[],{},0,False,[],{}
+Guild Token,5,[],"{""Monster"":[26006,26007,26008]}",[],[],{},0,False,[],{}
+Balanced,6,[],"{""Monster"":[26009]}",[],[],{},0,False,[],{}
+Arena Token,7,[],{},[],[],"{""127"":[26010]}",5,True,[],{}
+Whispering Path,8,[26011],{},[26017],[],{},4,True,[],{}
+Land of Sleeping Stars,9,[],"{""Player"":[26012],""Summon"":[26012],""Npc"":[26012]}",[],[],{},0,False,[],{}
+Land of Sleeping Stars,10,[],"{""Player"":[26013],""Summon"":[26013],""Npc"":[26013]}",[],[],{},0,False,[],{}
+Abundance Leaf,11,[],"{""Player"":[26014],""Summon"":[26014],""Npc"":[26014]}",[],[],{},0,False,[],{}
+Alloy Gear,12,[],"{""Player"":[26015],""Summon"":[26015],""Npc"":[26015]}",[],[],{},0,False,[],{}
+Shimmer Scale,13,[],"{""Player"":[26016],""Summon"":[26016],""Npc"":[26016]}",[],[],{},0,False,[],{}
+Blade Coin,14,[],"{""Npc"":[26018]}",[],[],{},0,False,[],{}
+Luminium,15,[],{},[],[],{},0,False,[],"{""Zhanshi"":[26020],""Fashi"":[26019]}"
+Voucher,16,[],"{""Player"":[26021],""Summon"":[26021],""Npc"":[26021]}",[],[],{},0,False,[],{}
+Auroradrasil Energy,17,[],"{""Player"":[26022],""Summon"":[26022],""Npc"":[26022]}",[],[],{},0,False,[],{}
+Summon Crystal,25,[],"{""Monster"":[26026]}",[],[],{},0,False,[26026],{}
+Veggie Coin,26,[],"{""Summon"":[26024],""Npc"":[26024],""PetEntity"":[26024],""Monster"":[26023]}",[26032],[],{},8,True,[],"{""Huwei"":[26024],""Doushi"":[26024],""Shushi"":[26024],""Xianzhe"":[26036]}"
+Iridescent Seashell,27,[],"{""Summon"":[26029],""Npc"":[26029],""PetEntity"":[26029],""Monster"":[26028]}",[26032],[],{},8,True,[],"{""Huwei"":[26029],""Doushi"":[26029],""Shushi"":[26029],""Xianzhe"":[26037]}"
+Beach Shovel,28,[],{},[26032],[],{},8,True,[],{}
+Chromite,30,[],{},[],[],{},0,False,[],"{""Huwei"":[26031]}"
+Fatum Sigil,31,[],"{""Player"":[26035],""Summon"":[26035],""Npc"":[26035],""PetEntity"":[26035]}",[],[],{},0,False,[],{}
+Golden Veggie Coin,32,[],"{""Monster"":[26033]}",[],[],{},0,False,[],{}
+Medal of Honor,33,[],"{""Monster"":[26034]}",[],[],{},0,False,[],{}
+Affection Token,34,"[26004,26030]",{},"[26005,26025]",[],{},12,True,[],{}
+Digital Record,35,[],"{""Monster"":[26039]}",[],[],{},0,False,[],{}
+DNTxiaohei_240,36,[],"{""Player"":[24691]}",[],[],{},0,False,[],{}
+Iron Hammer,100,[],{},[],[26100],{},0,False,[],{}
+Gold Pickaxe,101,[],"{""Player"":[26101],""Summon"":[26101],""Npc"":[26101]}",[],[],{},0,False,[],{}
+Worn Knuckles,102,[],"{""Player"":[26102],""Summon"":[26102],""Npc"":[26102]}",[],[],{},0,False,[],{}
+Sand Shovel,103,[],"{""Player"":[26103],""Summon"":[26103],""Npc"":[26103]}",[],[],{},0,False,[],{}
+Greenwood Steps,104,[],"{""Player"":[26104],""Summon"":[26104],""Npc"":[26104]}",[],[],{},0,False,[],{}
+Verdant Ridge,105,[],"{""Player"":[26105],""Summon"":[26105],""Npc"":[26105]}",[],[],{},0,False,[],{}
+Bond Sigil,106,[],"{""Player"":[26106],""Summon"":[26106],""Npc"":[26106]}",[],[],{},0,False,[],{}
+Bond Trinket,107,[],"{""Player"":[26107],""Summon"":[26107],""Npc"":[26107]}",[],[],{},0,False,[],{}
+Arena Reset Attempt,108,[],"{""Player"":[26108],""Summon"":[26108],""Npc"":[26108]}",[],[],{},0,False,[],{}
+Arena Ticket,109,[],"{""Player"":[26109],""Summon"":[26109],""Npc"":[26109]}",[],[],{},0,False,[],{}
+Stellatie,110,[],"{""Player"":[26110],""Summon"":[26110],""Npc"":[26110]}",[],[],{},0,False,[],{}

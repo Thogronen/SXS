@@ -1,0 +1,6 @@
+﻿name_en,EntryType,Id,Order,PrefabPath
+,TopUpRebate,0,0,Home/Dynamic/Banner/ActivePayItem
+Iron Hammer,LinkageActivityPreview,100,1,Home/Dynamic/Banner/SeasonPreviewItem1
+Gold Pickaxe,LinkageActivityPreview,101,2,Home/Dynamic/Banner/SeasonPreviewItem2
+Gilded Depths,LinkageActivityPreview,200,3,Home/Dynamic/Banner/SimpleSunnyItemPreview
+Gilded Depths,LinkageActivityPreview,202,4,Home/Dynamic/Banner/ActivityEntrySummerItem

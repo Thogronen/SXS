@@ -1,0 +1,28 @@
+﻿name_en,BuffId,IconPath,IconColor
+Rolla,1,ItemIcon/Props/Legion_Atlas/Legion_KongFuMaster,#66b6ff
+Dawnium,2,ItemIcon/Props/Legion_Atlas/Legion_BlockPercent,#66b6ff
+Affection Token,3,ItemIcon/Props/Legion_Atlas/Legion_ElementMaster,#66b6ff
+Skill Shard Voucher,4,ItemIcon/Props/Legion_Atlas/Legion_Attack,#b16aff
+Guild Token,5,ItemIcon/Props/Legion_Atlas/Legion_CritPowerPercent,#b16aff
+Balanced,6,ItemIcon/Props/Legion_Atlas/Legion_Speed,#b16aff
+Arena Token,7,UI/Chat/Chat_Atlas/IconTeamChallenge,#ff9948
+Whispering Path,8,UI/Chat/Chat_Atlas/IconWorld,#ff9948
+Land of Sleeping Stars,9,UI/Chat/Chat_Atlas/IconBattlefield,#ff9948
+Abundance Leaf,11,ItemIcon/Props/Legion_Atlas/Legion_KongFuMaster,#66b6ff
+Alloy Gear,12,ItemIcon/Props/Legion_Atlas/Legion_BlockPercent,#66b6ff
+Shimmer Scale,13,ItemIcon/Props/Legion_Atlas/Legion_ElementMaster,#66b6ff
+Blade Coin,14,ItemIcon/Props/Legion_Atlas/Legion_Attack,#b16aff
+Luminium,15,ItemIcon/Props/Legion_Atlas/Legion_CritPowerPercent,#b16aff
+Voucher,16,ItemIcon/Props/Legion_Atlas/Legion_Speed,#b16aff
+Auroradrasil Energy,17,UI/Chat/Chat_Atlas/IconTeamChallenge,#ff9948
+Aethyrine Crest,18,UI/Chat/Chat_Atlas/IconWorld,#ff9948
+Points,19,UI/Chat/Chat_Atlas/IconBattlefield,#ff9948
+Starfall Echo,20,ItemIcon/Props/Legion_Atlas/Legion_KongFuMaster,#66b6ff
+Frostflame Coin,21,ItemIcon/Props/Legion_Atlas/Legion_BlockPercent,#66b6ff
+Eidolon,22,ItemIcon/Props/Legion_Atlas/Legion_ElementMaster,#66b6ff
+Wheel Ticket,23,ItemIcon/Props/Legion_Atlas/Legion_Attack,#b16aff
+Mystery Coin,24,ItemIcon/Props/Legion_Atlas/Legion_CritPowerPercent,#b16aff
+Summon Crystal,25,ItemIcon/Props/Legion_Atlas/Legion_Speed,#b16aff
+Veggie Coin,26,UI/Chat/Chat_Atlas/IconTeamChallenge,#ff9948
+Iridescent Seashell,27,UI/Chat/Chat_Atlas/IconLegion,#ff9948
+Beach Shovel,28,UI/Chat/Chat_Atlas/IconBattlefield,#ff9948

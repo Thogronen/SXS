@@ -1,0 +1,6 @@
+﻿name_en,Type,MailClassId
+Hollow Beach,DisableSelling,1010
+Hollow Beach,DisableBid,1011
+Hollow Beach,LockGoods,1012
+Coral Corridor,UnlockGoods,1013
+Coral Corridor,RemoveGoods,1014

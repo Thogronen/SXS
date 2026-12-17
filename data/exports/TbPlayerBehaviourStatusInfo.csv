@@ -1,0 +1,6 @@
+﻿name_en,StatusType,Trigger,RemoveWhenOffline
+,Chat,False,True
+,ChangeSkill,False,True
+,EatCooking,True,True
+,Battle,False,False
+,Spectating,False,True

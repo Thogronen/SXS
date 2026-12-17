@@ -1,0 +1,8 @@
+﻿name_en,ClassId,GroupId,Order,AdditionPropType,Probability,Guarantee,MinAccumulativeTili,PlayerActionId
+Iron Hammer,100,100,90,MapComsuingSlimeAwardAddPercent,0.004,0,0,0
+Gold Pickaxe,101,101,99,BigMineAwardAddPercent,0.01,75,0,22163
+Worn Knuckles,102,102,99,BigMineAwardAddPercent,0.01,75,0,22163
+Sand Shovel,103,103,99,BigMineAwardAddPercent,0.01,75,0,22163
+Gilded Depths,204,100,1,None,0.004,300,0,0
+Gilded Depths,205,205,0,None,0.001,1200,0,0
+Gilded Depths,226,100,1,MapComsuingSlimeAwardAddPercent,0.008,0,0,0

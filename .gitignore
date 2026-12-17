@@ -1,0 +1,21 @@
+﻿# Game-derived / large assets (regenerate locally)
+apk_pull/
+decompiled/
+data/icons/
+data/screens/
+data/fonts/
+data/entities/
+data/level_props.csv
+data/text/bundle_strings_full.txt
+data/text/resolved_keys.json
+*.db
+*.sqlite
+# Build / deps
+node_modules/
+dist/
+bin/
+obj/
+__pycache__/
+*.pyc
+.venv/
+.env

@@ -1,0 +1,4 @@
+﻿name_en,TriggerCondition,DiscardCondition,TipId,LogicId,MapClassId,TriggerConditionId,DiscardConditionId,InitStatus,ContentId,PlayTimes,PlayDeltaTime,IsInstantShow
+Rolla,,,1,502,10,3001,4063,False,10,-1,2,False
+Skyward Plains,,,1001,0,0,0,0,False,11,-1,2,False
+Skyward Plains,,,1002,122,41099,0,999999999,False,23,-1,5,True

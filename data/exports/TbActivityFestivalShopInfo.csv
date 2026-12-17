@@ -1,0 +1,25 @@
+﻿name_en,ActivityId,ShopId,ItemId,TalkIdList,ShowRedDotCurrencyAmount
+Gilded Depths,200,501,29,[1210],0
+Gilded Depths,201,502,26,[],1000
+Gilded Depths,202,503,27,[],0
+Gilded Depths,204,504,32,[],1800
+Gilded Depths,206,505,35,[],1800
+Gilded Depths,207,506,36,[1213],1800
+Gilded Depths,208,507,39,[],1800
+Gilded Depths,209,508,3006,[1214],1800
+Gilded Depths,210,509,3020,[],800
+Gilded Depths,211,509,3020,[],800
+Gilded Depths,212,510,3025,[1215],1800
+Gilded Depths,213,511,3028,[1217],1000
+Gilded Depths,214,512,3029,[1218],1800
+Gilded Depths,215,513,3030,[1219],1000
+Gilded Depths,216,516,3034,[1230],1800
+Gilded Depths,217,514,3032,"[1221,1222,1223,1224,1225]",600
+Gilded Depths,218,515,3033,[1226],1800
+Gilded Depths,221,517,3043,[],1800
+Gilded Depths,220,518,40,"[1232,1233]",1800
+Gilded Depths,223,519,3036,[1240],1800
+Gilded Depths,224,522,3039,[1252],1800
+Gilded Depths,222,520,3037,[1250],1800
+Gilded Depths,226,524,3044,[],600
+Gilded Depths,228,525,3046,[1254],600

@@ -1,0 +1,8 @@
+﻿name_en,CardId,ActivityId,Name,Weight,BenefitId,IconPath
+Rolla,1,224,事半功倍卡,10,1,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg01.png
+Dawnium,2,224,事半功倍卡,10,2,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg01.png
+Affection Token,3,224,光速下班卡,10,3,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg02.png
+Skill Shard Voucher,4,224,光速下班卡,10,4,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg02.png
+Guild Token,5,224,心想事成卡,10,5,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg03.png
+Balanced,6,224,心心相印卡,10,6,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg04.png
+Arena Token,7,224,萌宠同行卡,10,7,Assets/Image/Region/{0}/NonHuman/DailyFortune/ImgNonHumanDailyFortune_MainArtImg04.png

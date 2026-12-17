@@ -1,0 +1,3 @@
+﻿name_en,Id,MoneyCostId,PeriodicTime,AwardMultiple,FixAward,PeriodicDuration,PeriodicAward,TitleKey,RefundMailId,Discount,ExtraProps
+Rolla,1,3002,30,20,"{""15"":300}",1,"{""2"":200}",UI_Pay_PeriodicCard_PrivilegeTxt1,601,2100,"{""AddFinallyAwardExpPercent"":500,""HangUpCartAllPercent"":500}"
+Dawnium,2,6801,7,11,"{""15"":680}",1,"{""110"":10}",UI_Pay_PeriodicCard_PrivilegeTxt2,601,1100,

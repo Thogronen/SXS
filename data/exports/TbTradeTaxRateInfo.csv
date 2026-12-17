@@ -1,0 +1,10 @@
+﻿name_en,TradeSource,MoneyId,IncomeStart,IncomeEnd,NormalTaxRate,PrivilegeTaxRate
+Rolla,TradingPost,1,0,-1,10,5
+Dawnium,TradingPost,2,0,5000,10,5
+Dawnium,TradingPost,2,5001,20000,20,12
+Dawnium,TradingPost,2,20001,100000,30,20
+Dawnium,TradingPost,2,100001,200000,50,40
+Dawnium,TradingPost,2,200001,-1,70,60
+Dawnium,Auction,2,0,5000,10,5
+Dawnium,Auction,2,5001,20000,20,12
+Dawnium,Auction,2,20001,-1,30,20

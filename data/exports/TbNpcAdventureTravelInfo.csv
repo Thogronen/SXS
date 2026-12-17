@@ -1,0 +1,1729 @@
+﻿name_en,TravelId,MapGroupId,RegionId,PositionId,PositionNodeId,Quality,Weight,ProfessionDict,MapGroupDict,PreferenceDict,ExtraRewardRuleId
+Rolla,1,11,1,1,1,Blue,7000,"{""Huwei"":1}","{""11"":1}",{},3511
+Dawnium,2,11,1,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""11"":1}",{},3521
+Affection Token,3,11,1,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""11"":1}","{""Flower"":1}",3531
+Skill Shard Voucher,4,11,1,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""11"":1,""9"":1}","{""Flower"":1}",3541
+Guild Token,5,11,1,1,2,Blue,7000,"{""Doushi"":1}","{""11"":1}",{},3511
+Balanced,6,11,1,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""11"":1}",{},3521
+Arena Token,7,11,1,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""11"":1}","{""Book"":1}",3531
+Whispering Path,8,11,1,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""11"":1}","{""Book"":1,""Flower"":1}",3541
+Land of Sleeping Stars,9,11,1,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Land of Sleeping Stars,10,11,1,1,3,Purple,2600,"{""Shushi"":1}","{""11"":1}","{""Commodity"":1}",3521
+Abundance Leaf,11,11,1,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""11"":1}","{""Commodity"":1}",3531
+Alloy Gear,12,11,1,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""11"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Auroradrasil Energy,17,11,1,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Aethyrine Crest,18,11,1,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Points,19,11,1,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Starfall Echo,20,11,1,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Frostflame Coin,21,11,1,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Eidolon,22,11,1,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Wheel Ticket,23,11,1,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Mystery Coin,24,11,1,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Summon Crystal,25,11,1,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Veggie Coin,26,11,1,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Iridescent Seashell,27,11,1,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Beach Shovel,28,11,1,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Medal of Honor,33,11,1,3,1,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Affection Token,34,11,1,3,1,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Digital Record,35,11,1,3,1,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Book"":1}",3531
+DNTxiaohei_240,36,11,1,3,1,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Like Token,37,11,1,3,2,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Overture Ticket,38,11,1,3,2,Purple,2600,{},"{""14"":1,""12"":1}","{""Flower"":1}",3521
+Overture Badge,39,11,1,3,2,Orange,350,{},"{""14"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Watchwood,40,11,1,3,2,Gold,50,{},"{""14"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Divination,41,11,1,3,3,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Thorn Lash,42,11,1,3,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Insight,43,11,1,3,3,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Fortitude,44,11,1,3,3,Gold,50,{},"{""13"":1,""14"":1,""12"":1}","{""Book"":1,""Commodity"":1}",3541
+Story - Rescue Hui and Suimo,49,11,1,4,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+EXP,50,11,1,4,1,Purple,2600,"{""Huwei"":1}","{""12"":1}","{""Flower"":1}",3521
+Story - Acme Nexus Showdown,51,11,1,4,1,Orange,350,"{""Huwei"":1}","{""12"":1}","{""Flower"":1,""Book"":1}",3531
+Contribution Point,52,11,1,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Story - Hui Disrupts the Summoning,53,11,1,4,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Story - Dawn Woods: Wolf Pack,54,11,1,4,2,Purple,2600,"{""Doushi"":1}","{""14"":1}","{""Book"":1}",3521
+Story - The Riddle-Monolith,55,11,1,4,2,Orange,350,"{""Doushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3531
+Primal Destiny Fruit,56,11,1,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Stamina,57,11,1,4,3,Blue,7000,"{""Shushi"":1}","{""13"":1}",{},3511
+Pilgrimage Point,58,11,1,4,3,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1}",3521
+Seasonal Pilgrimage Point,59,11,1,4,3,Orange,350,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+EXP,60,11,1,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Story - Regal Lair: Phase 1,65,11,2,1,1,Blue,7000,"{""Xianzhe"":1}","{""11"":1}",{},3511
+Story - Isla's Assembly,66,11,2,1,1,Purple,2600,"{""Xianzhe"":1}","{""11"":1}","{""Commodity"":1}",3521
+Whispering Candle,67,11,2,1,1,Orange,350,"{""Xianzhe"":1}","{""11"":1}","{""Commodity"":1,""Flower"":1}",3531
+Story - Regal Lair: Phase 3,68,11,2,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Story - Gerald's Assembly,69,11,2,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Story - Ambushed by the Chariot,70,11,2,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Flower"":1}",3521
+Story - Save Lillie Under Siege,71,11,2,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Story - Pirate Ship Minion,72,11,2,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Story - Pirate Ship Boss,73,11,2,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Story - Beat Mynn and Alice,74,11,2,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Book"":1}",3521
+Story - Help Alice,75,11,2,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Story - Help Mynn,76,11,2,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Story - Luther and Riven Surrounded by Chaos,81,11,2,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Story - Astrarex Phase 1,82,11,2,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Story - Astrarex Phase 2,83,11,2,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Ignis - Shire Fails Taming,84,11,2,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Ignis - Assist Cassandra,85,11,2,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Ignis - Arrest Ylgr,86,11,2,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Commodity"":1}",3521
+Story - Main XV Chaos Fiend,87,11,2,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Sanctuary of Life,88,11,2,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Elderwood's Rest,89,11,2,2,3,Blue,7000,{},"{""11"":1}","{""Flower"":1}",3511
+Elderwood's Rest,90,11,2,2,3,Purple,2600,{},"{""11"":1,""12"":1}","{""Flower"":1}",3521
+Elderwood's Rest,91,11,2,2,3,Orange,350,{},"{""11"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Elderwood's Rest,92,11,2,2,3,Gold,50,{},"{""11"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Sylvan Veins,97,11,2,3,1,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Sylvan Veins,98,11,2,3,1,Purple,2600,{},"{""12"":1,""13"":1}","{""Book"":1}",3521
+Sylvan Veins,99,11,2,3,1,Orange,350,{},"{""12"":1,""13"":1}","{""Book"":1,""Flower"":1}",3531
+Iron Hammer,100,11,2,3,1,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Gold Pickaxe,101,11,2,3,2,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Worn Knuckles,102,11,2,3,2,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Sand Shovel,103,11,2,3,2,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Greenwood Steps,104,11,2,3,2,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Verdant Ridge,105,11,2,3,3,Blue,7000,{},"{""14"":1}","{""Commodity"":1}",3511
+Bond Sigil,106,11,2,3,3,Purple,2600,{},"{""14"":1,""11"":1}","{""Commodity"":1}",3521
+Bond Trinket,107,11,2,3,3,Orange,350,{},"{""14"":1,""11"":1}","{""Commodity"":1,""Flower"":1}",3531
+Arena Reset Attempt,108,11,2,3,3,Gold,50,{},"{""14"":1,""11"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Windleaf Shoal,113,11,2,4,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Rename Card,114,11,2,4,1,Purple,2600,{},"{""11"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Destiny Fruit,115,11,2,4,1,Orange,350,{},"{""11"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Guild Rename Card,116,11,2,4,1,Gold,50,{},"{""11"":1,""12"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Quest Scroll,117,11,2,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Covenite,118,11,2,4,2,Purple,2600,{},"{""12"":1}","{""Commodity"":1,""Flower"":1}",3521
+Shapeshifting Mirror,119,11,2,4,2,Orange,350,{},"{""12"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Temporal Crystal,120,11,2,4,2,Gold,50,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Class Shifter,121,11,2,4,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Note #1,122,11,2,4,3,Purple,2600,{},"{""13"":1}","{""Flower"":1,""Book"":1}",3521
+Note #2,123,11,2,4,3,Orange,350,{},"{""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Note #3,124,11,2,4,3,Gold,50,{},"{""13"":1,""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Rainbow Soundwave Chest,129,11,3,1,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Rhythm Note Chest,130,11,3,1,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Curtain of Willows,131,11,3,1,1,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Curtain of Willows,132,11,3,1,1,Gold,50,{},"{""13"":1,""14"":1,""12"":1}","{""Book"":1,""Commodity"":1}",3541
+Silent Glade,133,11,3,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Silent Glade,134,11,3,1,2,Purple,2600,"{""Shushi"":1}","{""11"":1}","{""Commodity"":1}",3521
+Silent Glade,135,11,3,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""11"":1}","{""Commodity"":1}",3531
+Silent Glade,136,11,3,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""11"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Sunbeam Woodland,137,11,3,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Sunbeam Woodland,138,11,3,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Sunbeam Woodland,139,11,3,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Primordial Whetstone - ATK,140,11,3,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Dread Hollow,145,11,3,2,1,Blue,7000,"{""Huwei"":1}","{""11"":1}",{},3511
+Dread Hollow,146,11,3,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""11"":1}",{},3521
+Dread Hollow,147,11,3,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""11"":1}","{""Flower"":1}",3531
+Dread Hollow,148,11,3,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""11"":1,""9"":1}","{""Flower"":1}",3541
+Dread Hollow,149,11,3,2,2,Blue,7000,"{""Doushi"":1}","{""11"":1}",{},3511
+Dread Hollow,150,11,3,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""11"":1}",{},3521
+Dread Hollow,151,11,3,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""11"":1}","{""Book"":1}",3531
+Dread Hollow,152,11,3,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""11"":1}","{""Book"":1,""Flower"":1}",3541
+Dread Hollow,153,11,3,2,3,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Dread Hollow,154,11,3,2,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Dread Hollow,155,11,3,2,3,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Book"":1}",3531
+Dread Hollow,156,11,3,2,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Dread Hollow,161,11,3,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Dread Hollow,162,11,3,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Dread Hollow,163,11,3,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Dread Hollow,164,11,3,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Dread Hollow,165,11,3,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Dread Hollow,166,11,3,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Dread Hollow,167,11,3,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Dread Hollow,168,11,3,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Dread Hollow,169,11,3,3,3,Blue,7000,{},"{""11"":1}","{""Flower"":1}",3511
+Ancient Fortress,170,11,3,3,3,Purple,2600,{},"{""11"":1,""12"":1}","{""Flower"":1}",3521
+Ancient Fortress,171,11,3,3,3,Orange,350,{},"{""11"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Ancient Fortress,172,11,3,3,3,Gold,50,{},"{""11"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Ancient Fortress,177,11,3,4,1,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Ancient Fortress,178,11,3,4,1,Purple,2600,{},"{""12"":1,""13"":1}","{""Book"":1}",3521
+Ancient Fortress,179,11,3,4,1,Orange,350,{},"{""12"":1,""13"":1}","{""Book"":1,""Flower"":1}",3531
+Ancient Fortress,180,11,3,4,1,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Ancient Fortress,181,11,3,4,2,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Ancient Fortress,182,11,3,4,2,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Ancient Fortress,183,11,3,4,2,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Ancient Fortress,184,11,3,4,2,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Ancient Fortress,185,11,3,4,3,Blue,7000,{},"{""14"":1}","{""Commodity"":1}",3511
+Ancient Fortress,186,11,3,4,3,Purple,2600,{},"{""14"":1,""11"":1}","{""Commodity"":1}",3521
+Ancient Fortress,187,11,3,4,3,Orange,350,{},"{""14"":1,""11"":1}","{""Commodity"":1,""Flower"":1}",3531
+Ancient Fortress,188,11,3,4,3,Gold,50,{},"{""14"":1,""11"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Green Court,193,11,4,1,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Green Court,194,11,4,1,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Green Court,195,11,4,1,1,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Green Court,196,11,4,1,1,Gold,50,{},"{""13"":1,""14"":1,""12"":1}","{""Book"":1,""Commodity"":1}",3541
+Runewood,197,11,4,1,2,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Runewood,198,11,4,1,2,Purple,2600,"{""Huwei"":1}","{""12"":1}","{""Flower"":1}",3521
+Runewood,199,11,4,1,2,Orange,350,"{""Huwei"":1}","{""12"":1}","{""Flower"":1,""Book"":1}",3531
+Gilded Depths,200,11,4,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Gilded Depths,201,11,4,1,3,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Gilded Depths,202,11,4,1,3,Purple,2600,"{""Doushi"":1}","{""14"":1}","{""Book"":1}",3521
+Gilded Depths,203,11,4,1,3,Orange,350,"{""Doushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3531
+Gilded Depths,204,11,4,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Gilded Depths,209,11,4,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Gilded Depths,210,11,4,2,1,Purple,2600,{},"{""11"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Gilded Depths,211,11,4,2,1,Orange,350,{},"{""11"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Gilded Depths,212,11,4,2,1,Gold,50,{},"{""11"":1,""12"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Gilded Depths,213,11,4,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Gilded Depths,214,11,4,2,2,Purple,2600,{},"{""12"":1}","{""Commodity"":1,""Flower"":1}",3521
+Gilded Depths,215,11,4,2,2,Orange,350,{},"{""12"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Gilded Depths,216,11,4,2,2,Gold,50,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Gilded Depths,217,11,4,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Gilded Depths,218,11,4,2,3,Purple,2600,{},"{""13"":1}","{""Flower"":1,""Book"":1}",3521
+Gilded Depths,219,11,4,2,3,Orange,350,{},"{""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Gilded Depths,220,11,4,2,3,Gold,50,{},"{""13"":1,""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Gilded Depths,225,11,4,3,1,Blue,7000,"{""Shushi"":1}","{""13"":1}",{},3511
+Gilded Depths,226,11,4,3,1,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1}",3521
+Gilded Depths,227,11,4,3,1,Orange,350,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Gilded Depths,228,11,4,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Gilded Depths,229,11,4,3,2,Blue,7000,"{""Xianzhe"":1}","{""11"":1}",{},3511
+Ironvein Pit,230,11,4,3,2,Purple,2600,"{""Xianzhe"":1}","{""11"":1}","{""Commodity"":1}",3521
+Ironvein Pit,231,11,4,3,2,Orange,350,"{""Xianzhe"":1}","{""11"":1}","{""Commodity"":1,""Flower"":1}",3531
+Ironvein Pit,232,11,4,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Ironvein Pit,233,11,4,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Ironvein Pit,234,11,4,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Book"":1}",3521
+Ironvein Pit,235,11,4,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Ironvein Pit,236,11,4,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Ironvein Pit,241,11,4,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Ironvein Pit,242,11,4,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Ironvein Pit,243,11,4,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Ironvein Pit,244,11,4,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Ironvein Pit,245,11,4,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Ironvein Pit,246,11,4,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Flower"":1}",3521
+Ironvein Pit,247,11,4,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Ironvein Pit,248,11,4,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Ironvein Pit,249,11,4,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Collection Box Pts,250,11,4,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Commodity"":1}",3521
+Skill Prayer Pts,251,11,4,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Affection Prayer Pts,252,11,4,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Ironvein Pit,257,12,1,1,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Ironvein Pit,258,12,1,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""12"":1}",{},3521
+Ironvein Pit,259,12,1,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""12"":1}","{""Flower"":1}",3531
+Growth Certificate,260,12,1,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""12"":1,""9"":1}","{""Flower"":1}",3541
+Witching Emblem,261,12,1,1,2,Blue,7000,"{""Doushi"":1}","{""12"":1}",{},3511
+Emblem of Crossed Paths,262,12,1,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""12"":1}",{},3521
+Endbane Pass,263,12,1,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1}",3531
+Bizarre Token,264,12,1,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1,""Flower"":1}",3541
+Frostflame Seal,265,12,1,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Luminous Crest,266,12,1,1,3,Purple,2600,"{""Shushi"":1}","{""12"":1}","{""Commodity"":1}",3521
+Dustfall Dune,267,12,1,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1}",3531
+Dustfall Dune,268,12,1,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Dustfall Dune,273,12,1,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Dustfall Dune,274,12,1,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Dustfall Dune,275,12,1,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Dustfall Dune,276,12,1,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Dustfall Dune,277,12,1,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Dustfall Dune,278,12,1,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Dustfall Dune,279,12,1,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Dustfall Dune,280,12,1,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Dustfall Dune,281,12,1,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Dustfall Dune,282,12,1,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Dustfall Dune,283,12,1,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Dustfall Dune,284,12,1,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Dustfall Dune,289,12,1,3,1,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Azure Verge,290,12,1,3,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Azure Verge,291,12,1,3,1,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Book"":1}",3531
+Azure Verge,292,12,1,3,1,Gold,50,{},"{""13"":1,""14"":1,""12"":1}","{""Valuables"":1,""Book"":1}",3541
+Windswept Gap,293,12,1,3,2,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Windswept Gap,294,12,1,3,2,Purple,2600,{},"{""14"":1,""12"":1}","{""Flower"":1}",3521
+Windswept Gap,295,12,1,3,2,Orange,350,{},"{""14"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Windswept Gap,296,12,1,3,2,Gold,50,{},"{""14"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Singing Sands,297,12,1,3,3,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Singing Sands,298,12,1,3,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Book"":1}",3521
+Singing Sands,299,12,1,3,3,Orange,350,{},"{""12"":1,""13"":1}","{""Book"":1,""Commodity"":1}",3531
+Singing Sands,300,12,1,3,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Ironblade Cliff,305,12,1,4,1,Blue,7000,"{""Huwei"":1}","{""11"":1}",{},3511
+Ironblade Cliff,306,12,1,4,1,Purple,2600,"{""Huwei"":1}","{""11"":1}","{""Flower"":1}",3521
+Ironblade Cliff,307,12,1,4,1,Orange,350,"{""Huwei"":1}","{""11"":1}","{""Flower"":1,""Book"":1}",3531
+Ironblade Cliff,308,12,1,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Honeycomb Bluffs,309,12,1,4,2,Blue,7000,"{""Doushi"":1}","{""12"":1}",{},3511
+Honeycomb Bluffs,310,12,1,4,2,Purple,2600,"{""Doushi"":1}","{""12"":1}","{""Book"":1}",3521
+Auroral Elemental Badge,311,12,1,4,2,Orange,350,"{""Doushi"":1}","{""12"":1}","{""Book"":1,""Flower"":1}",3531
+Honeycomb Bluffs,312,12,1,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Chasm of Warped Voices,313,12,1,4,3,Blue,7000,"{""Shushi"":1}","{""13"":1}",{},3511
+Chasm of Warped Voices,314,12,1,4,3,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1}",3521
+Chasm of Warped Voices,315,12,1,4,3,Orange,350,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Chasm of Warped Voices,316,12,1,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Withering Potion,321,12,2,1,1,Blue,7000,"{""Xianzhe"":1}","{""14"":1}",{},3511
+Magic Drill,322,12,2,1,1,Purple,2600,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3521
+Water Mine,323,12,2,1,1,Orange,350,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Cloud Jade,324,12,2,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Golden Beetle,325,12,2,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Purifying Hammer,326,12,2,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Brick Switch,327,12,2,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Flame Hammer,328,12,2,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Frost Hammer,329,12,2,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Membership Badge,330,12,2,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Repair Kit,331,12,2,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Green Ruin,332,12,2,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Cinder Barrens,337,12,2,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Cinder Barrens,338,12,2,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Cinder Barrens,339,12,2,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Cinder Barrens,340,12,2,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Boneyard Wastes,341,12,2,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Boneyard Wastes,342,12,2,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Boneyard Wastes,343,12,2,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Boneyard Wastes,344,12,2,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Land of the Grinding Wind,345,12,2,2,3,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Land of the Grinding Wind,346,12,2,2,3,Purple,2600,{},"{""14"":1,""11"":1}","{""Flower"":1}",3521
+Land of the Grinding Wind,347,12,2,2,3,Orange,350,{},"{""14"":1,""11"":1}","{""Flower"":1,""Book"":1}",3531
+Land of the Grinding Wind,348,12,2,2,3,Gold,50,{},"{""14"":1,""11"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Duelist Badge,353,12,2,3,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Sorcerer Badge,354,12,2,3,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Sage Badge,355,12,2,3,1,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Flower"":1}",3531
+Paladin Badge,356,12,2,3,1,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Berserker Badge,357,12,2,3,2,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Archmage Badge,358,12,2,3,2,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Arcanist Badge,359,12,2,3,2,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Guardian Badge,360,12,2,3,2,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Conqueror Badge,361,12,2,3,3,Blue,7000,{},"{""11"":1}","{""Commodity"":1}",3511
+Destroyer Badge,362,12,2,3,3,Purple,2600,{},"{""11"":1,""12"":1}","{""Commodity"":1}",3521
+Dominator Badge,363,12,2,3,3,Orange,350,{},"{""11"":1,""12"":1}","{""Commodity"":1,""Flower"":1}",3531
+Templar Badge,364,12,2,3,3,Gold,50,{},"{""11"":1,""12"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Marauder Badge,369,12,2,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Arcanarch Badge,370,12,2,4,1,Purple,2600,{},"{""11"":1}","{""Flower"":1,""Book"":1}",3521
+Hierarch Badge,371,12,2,4,1,Orange,350,{},"{""11"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Vindicator Badge,372,12,2,4,1,Gold,50,{},"{""11"":1,""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Doomreaver Badge,373,12,2,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Thaumaturge Badge,374,12,2,4,2,Purple,2600,{},"{""12"":1}","{""Commodity"":1,""Flower"":1}",3521
+Demiurge Badge,375,12,2,4,2,Orange,350,{},"{""12"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Caelifer Badge,376,12,2,4,2,Gold,50,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Infernifer Badge,377,12,2,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Entropist Badge,378,12,2,4,3,Purple,2600,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Omnifex Badge,379,12,2,4,3,Orange,350,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Mirage Desert,380,12,2,4,3,Gold,50,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Sentinel Cliff,385,12,3,1,1,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Sentinel Cliff,386,12,3,1,1,Purple,2600,{},"{""12"":1,""14"":1}","{""Book"":1}",3521
+Sentinel Cliff,387,12,3,1,1,Orange,350,{},"{""12"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Sentinel Cliff,388,12,3,1,1,Gold,50,{},"{""12"":1,""14"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Quarry Cliff,389,12,3,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Quarry Cliff,390,12,3,1,2,Purple,2600,"{""Shushi"":1}","{""12"":1}","{""Commodity"":1}",3521
+Quarry Cliff,391,12,3,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1}",3531
+Quarry Cliff,392,12,3,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Vulture's Roost,393,12,3,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Vulture's Roost,394,12,3,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Vulture's Roost,395,12,3,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Vulture's Roost,396,12,3,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Kanstein Cell,401,12,3,2,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Mana Cluster,402,12,3,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""12"":1}",{},3521
+Building Point,403,12,3,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""12"":1}","{""Flower"":1}",3531
+Research Point,404,12,3,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""12"":1,""9"":1}","{""Flower"":1}",3541
+Chronergy,405,12,3,2,2,Blue,7000,"{""Doushi"":1}","{""12"":1}",{},3511
+Camel Alley,406,12,3,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""12"":1}",{},3521
+Camel Alley,407,12,3,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1}",3531
+Camel Alley,408,12,3,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1,""Flower"":1}",3541
+Stonewall,409,12,3,2,3,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Resilient Sprout,410,12,3,2,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Hopeful Bud,411,12,3,2,3,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Book"":1}",3531
+Lunar Heart,412,12,3,2,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Sandship Pastures,417,12,3,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Sandship Pastures,418,12,3,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Sandship Pastures,419,12,3,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Stone Sheep,420,12,3,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Cotton Sheep,421,12,3,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Lunar Sheep,422,12,3,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Solar Sheep,423,12,3,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Caravan Hub,424,12,3,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Oasis Heart,425,12,3,3,3,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Oasis Heart,426,12,3,3,3,Purple,2600,{},"{""14"":1,""11"":1}","{""Flower"":1}",3521
+Oasis Heart,427,12,3,3,3,Orange,350,{},"{""14"":1,""11"":1}","{""Flower"":1,""Book"":1}",3531
+Oasis Heart,428,12,3,3,3,Gold,50,{},"{""14"":1,""11"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Solar Chicken,433,12,3,4,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Emerald Cave,434,12,3,4,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Emerald Cave,435,12,3,4,1,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Flower"":1}",3531
+Emerald Cave,436,12,3,4,1,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Palm Court,437,12,3,4,2,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Palm Court,438,12,3,4,2,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Palm Court,439,12,3,4,2,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Drizzle Sprayer,440,12,3,4,2,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Dew Sprayer,441,12,3,4,3,Blue,7000,{},"{""11"":1}","{""Commodity"":1}",3511
+Lunar Sprayer,442,12,3,4,3,Purple,2600,{},"{""11"":1,""12"":1}","{""Commodity"":1}",3521
+Solar Sprayer,443,12,3,4,3,Orange,350,{},"{""11"":1,""12"":1}","{""Commodity"":1,""Flower"":1}",3531
+Vital Sprayer,444,12,3,4,3,Gold,50,{},"{""11"":1,""12"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Obelisk's Silence,449,12,4,1,1,Blue,7000,{},"{""11"":1}","{""Book"":1}",3511
+Wide Comb,450,12,4,1,1,Purple,2600,{},"{""11"":1,""14"":1}","{""Book"":1}",3521
+Tender Comb,451,12,4,1,1,Orange,350,{},"{""11"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Lunar Comb,452,12,4,1,1,Gold,50,{},"{""11"":1,""14"":1,""12"":1}","{""Book"":1,""Commodity"":1}",3541
+Solar Comb,453,12,4,1,2,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Dreamy Comb,454,12,4,1,2,Purple,2600,"{""Huwei"":1}","{""12"":1}","{""Flower"":1}",3521
+Ashen Scar,455,12,4,1,2,Orange,350,"{""Huwei"":1}","{""12"":1}","{""Flower"":1,""Book"":1}",3531
+Ashen Scar,456,12,4,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Infernal Perch,457,12,4,1,3,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Infernal Perch,458,12,4,1,3,Purple,2600,"{""Doushi"":1}","{""14"":1}","{""Book"":1}",3521
+Infernal Perch,459,12,4,1,3,Orange,350,"{""Doushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3531
+Stiff Broom,460,12,4,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Sanguine Passage,465,12,4,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Sanguine Passage,466,12,4,2,1,Purple,2600,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Sanguine Passage,467,12,4,2,1,Orange,350,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Sanguine Passage,468,12,4,2,1,Gold,50,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Fevered Maw,469,12,4,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Iron Pickaxe,470,12,4,2,2,Purple,2600,{},"{""12"":1}","{""Commodity"":1,""Flower"":1}",3521
+Gilded Pickaxe,471,12,4,2,2,Orange,350,{},"{""12"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Crystal Pickaxe,472,12,4,2,2,Gold,50,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Inferno Pass,473,12,4,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Inferno Pass,474,12,4,2,3,Purple,2600,{},"{""11"":1}","{""Flower"":1,""Book"":1}",3521
+Iron Forge,475,12,4,2,3,Orange,350,{},"{""11"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Gold Forge,476,12,4,2,3,Gold,50,{},"{""11"":1,""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Elemental Cell,481,12,4,3,1,Blue,7000,"{""Shushi"":1}","{""13"":1}",{},3511
+Stellar Cell,482,12,4,3,1,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1}",3521
+Boiling Blood,483,12,4,3,1,Orange,350,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Boiling Blood,484,12,4,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Iron Shovel,485,12,4,3,2,Blue,7000,"{""Xianzhe"":1}","{""12"":1}",{},3511
+Gold Shovel,486,12,4,3,2,Purple,2600,"{""Xianzhe"":1}","{""12"":1}","{""Commodity"":1}",3521
+Crystal Shovel,487,12,4,3,2,Orange,350,"{""Xianzhe"":1}","{""12"":1}","{""Commodity"":1,""Flower"":1}",3531
+World's Wound,488,12,4,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Pyre of Creation,489,12,4,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Oak Desk,490,12,4,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Gold Desk,491,12,4,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Crystal Desk,492,12,4,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Burning Tread,497,12,4,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Burning Tread,498,12,4,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Burning Tread,499,12,4,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Burning Tread,500,12,4,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Ashflow Vale,501,12,4,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Ashflow Vale,502,12,4,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Ashflow Vale,503,12,4,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Ashflow Vale,504,12,4,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Iron Veins,505,12,4,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Iron Veins,506,12,4,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Iron Veins,507,12,4,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Iron Veins,508,12,4,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Scarlet Sands,509,12,5,1,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Scarlet Sands,510,12,5,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""12"":1}",{},3521
+Scarlet Sands,511,12,5,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""12"":1}","{""Flower"":1}",3531
+Scarlet Sands,512,12,5,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""12"":1,""9"":1}","{""Flower"":1}",3541
+Windblown Barrens,513,12,5,1,2,Blue,7000,"{""Doushi"":1}","{""12"":1}",{},3511
+Windblown Barrens,514,12,5,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""12"":1}",{},3521
+Windblown Barrens,515,12,5,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1}",3531
+Windblown Barrens,516,12,5,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1,""Flower"":1}",3541
+Beastbone Flats,517,12,5,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Beastbone Flats,518,12,5,1,3,Purple,2600,"{""Shushi"":1}","{""12"":1}","{""Commodity"":1}",3521
+Beastbone Flats,519,12,5,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1}",3531
+Beastbone Flats,520,12,5,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Stillfall Wastes,521,12,5,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Stillfall Wastes,522,12,5,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Stillfall Wastes,523,12,5,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Stillfall Wastes,524,12,5,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Windscour Wilds,525,12,5,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Windscour Wilds,526,12,5,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Windscour Wilds,527,12,5,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Windscour Wilds,528,12,5,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Nightwail Wastes,529,12,5,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Nightwail Wastes,530,12,5,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Nightwail Wastes,531,12,5,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Nightwail Wastes,532,12,5,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Dragonbone Shore,533,12,5,3,1,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Dragonbone Shore,534,12,5,3,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Dragonbone Shore,535,12,5,3,1,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Book"":1}",3531
+Dragonbone Shore,536,12,5,3,1,Gold,50,{},"{""13"":1,""14"":1,""12"":1}","{""Valuables"":1,""Book"":1}",3541
+Saltcrystal Flats,537,12,5,3,2,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Saltcrystal Flats,538,12,5,3,2,Purple,2600,{},"{""14"":1,""12"":1}","{""Flower"":1}",3521
+Saltcrystal Flats,539,12,5,3,2,Orange,350,{},"{""14"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Saltcrystal Flats,540,12,5,3,2,Gold,50,{},"{""14"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Spring of Tears,541,12,5,3,3,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Spring of Tears,542,12,5,3,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Book"":1}",3521
+Spring of Tears,543,12,5,3,3,Orange,350,{},"{""12"":1,""13"":1}","{""Book"":1,""Commodity"":1}",3531
+Spring of Tears,544,12,5,3,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Wailing Bluff,545,12,5,4,1,Blue,7000,"{""Huwei"":1}","{""11"":1}",{},3511
+Wailing Bluff,546,12,5,4,1,Purple,2600,"{""Huwei"":1}","{""11"":1}","{""Flower"":1}",3521
+Wailing Bluff,547,12,5,4,1,Orange,350,"{""Huwei"":1}","{""11"":1}","{""Flower"":1,""Book"":1}",3531
+Wailing Bluff,548,12,5,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Ironblade Cliff,549,12,5,4,2,Blue,7000,"{""Doushi"":1}","{""12"":1}",{},3511
+Ironblade Cliff,550,12,5,4,2,Purple,2600,"{""Doushi"":1}","{""12"":1}","{""Book"":1}",3521
+Ironblade Cliff,551,12,5,4,2,Orange,350,"{""Doushi"":1}","{""12"":1}","{""Book"":1,""Flower"":1}",3531
+Ironblade Cliff,552,12,5,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Wall of Sighs,553,12,5,4,3,Blue,7000,"{""Shushi"":1}","{""13"":1}",{},3511
+Wall of Sighs,554,12,5,4,3,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1}",3521
+Wall of Sighs,555,12,5,4,3,Orange,350,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Wall of Sighs,556,12,5,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Ashen City Ruins,557,12,6,1,1,Blue,7000,"{""Xianzhe"":1}","{""14"":1}",{},3511
+Ashen City Ruins,558,12,6,1,1,Purple,2600,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3521
+Ashen City Ruins,559,12,6,1,1,Orange,350,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Ashen City Ruins,560,12,6,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Colossus Scrapfield,561,12,6,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Colossus Scrapfield,562,12,6,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Colossus Scrapfield,563,12,6,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Colossus Scrapfield,564,12,6,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Ancients' Passage,565,12,6,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Ancients' Passage,566,12,6,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Ancients' Passage,567,12,6,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Ancients' Passage,568,12,6,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Shatterstone Wilds,569,12,6,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Shatterstone Wilds,570,12,6,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Shatterstone Wilds,571,12,6,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Shatterstone Wilds,572,12,6,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Tarblack Wastes,573,12,6,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Tarblack Wastes,574,12,6,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Tarblack Wastes,575,12,6,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Tarblack Wastes,576,12,6,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Stonewind Array,577,12,6,2,3,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Stonewind Array,578,12,6,2,3,Purple,2600,{},"{""14"":1,""11"":1}","{""Flower"":1}",3521
+Stonewind Array,579,12,6,2,3,Orange,350,{},"{""14"":1,""11"":1}","{""Flower"":1,""Book"":1}",3531
+Stonewind Array,580,12,6,2,3,Gold,50,{},"{""14"":1,""11"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Boiling Oasis,581,12,6,3,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Boiling Oasis,582,12,6,3,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Boiling Oasis,583,12,6,3,1,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Flower"":1}",3531
+Boiling Oasis,584,12,6,3,1,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Rushwillow Enclosure,585,12,6,3,2,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Rushwillow Enclosure,586,12,6,3,2,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Rushwillow Enclosure,587,12,6,3,2,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Rushwillow Enclosure,588,12,6,3,2,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Whistling Dune Spring,589,12,6,3,3,Blue,7000,{},"{""11"":1}","{""Commodity"":1}",3511
+Whistling Dune Spring,590,12,6,3,3,Purple,2600,{},"{""11"":1,""12"":1}","{""Commodity"":1}",3521
+Whistling Dune Spring,591,12,6,3,3,Orange,350,{},"{""11"":1,""12"":1}","{""Commodity"":1,""Flower"":1}",3531
+Whistling Dune Spring,592,12,6,3,3,Gold,50,{},"{""11"":1,""12"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Mirage Desert,593,12,6,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Mirage Desert,594,12,6,4,1,Purple,2600,{},"{""11"":1}","{""Flower"":1,""Book"":1}",3521
+Mirage Desert,595,12,6,4,1,Orange,350,{},"{""11"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Mirage Desert,596,12,6,4,1,Gold,50,{},"{""11"":1,""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Sunblaze Dunes,597,12,6,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Sunblaze Dunes,598,12,6,4,2,Purple,2600,{},"{""12"":1}","{""Commodity"":1,""Flower"":1}",3521
+Sunblaze Dunes,599,12,6,4,2,Orange,350,{},"{""12"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Sunblaze Dunes,600,12,6,4,2,Gold,50,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Rubyheart Shard,601,12,6,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Sakura Shard,602,12,6,4,3,Purple,2600,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Thor Shard,603,12,6,4,3,Orange,350,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Scorchsand Expanse,604,12,6,4,3,Gold,50,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Inkmyth Shard,605,12,7,1,1,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Blessmist Shard,606,12,7,1,1,Purple,2600,{},"{""12"":1,""14"":1}","{""Book"":1}",3521
+Beakstone Cliffs,607,12,7,1,1,Orange,350,{},"{""12"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Redtide Shard,608,12,7,1,1,Gold,50,{},"{""12"":1,""14"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Crimson Wall,609,12,7,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Qilin Shard,610,12,7,1,2,Purple,2600,"{""Shushi"":1}","{""12"":1}","{""Commodity"":1}",3521
+Destiny Shard,611,12,7,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1}",3531
+Crimson Wall,612,12,7,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""12"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Meteoriron Barrens,613,12,7,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Meteoriron Barrens,614,12,7,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Meteoriron Barrens,615,12,7,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Meteoriron Barrens,616,12,7,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Smokestack Town,617,12,7,2,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Smokestack Town,618,12,7,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""12"":1}",{},3521
+Smokestack Town,619,12,7,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""12"":1}","{""Flower"":1}",3531
+Sylvan Shard,620,12,7,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""12"":1,""9"":1}","{""Flower"":1}",3541
+Lifespring Shard,621,12,7,2,2,Blue,7000,"{""Doushi"":1}","{""12"":1}",{},3511
+Nightshade Shard,622,12,7,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""12"":1}",{},3521
+Soulbinder Shard,623,12,7,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1}",3531
+Oathsworn Shard,624,12,7,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""12"":1}","{""Book"":1,""Flower"":1}",3541
+Solaris Shard,625,12,7,2,3,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Terrarend Shard,626,12,7,2,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Dustbound Trail,627,12,7,2,3,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Book"":1}",3531
+Dustbound Trail,628,12,7,2,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Quarry Works,629,12,7,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Quarry Works,630,12,7,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Lifespring Shard,631,12,7,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Nightshade Shard,632,12,7,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Soulbinder Shard,633,12,7,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Oathsworn Shard,634,12,7,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Solaris Shard,635,12,7,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Terrarend Shard,636,12,7,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Holyseal Shard,637,12,7,3,3,Blue,7000,{},"{""14"":1}","{""Flower"":1}",3511
+Desert Poplar Grove,638,12,7,3,3,Purple,2600,{},"{""14"":1,""11"":1}","{""Flower"":1}",3521
+Desert Poplar Grove,639,12,7,3,3,Orange,350,{},"{""14"":1,""11"":1}","{""Flower"":1,""Book"":1}",3531
+Everflow Shard,640,12,7,3,3,Gold,50,{},"{""14"":1,""11"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Tidebound Shard,641,12,7,4,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Thalasson Shard,642,12,7,4,1,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Wonderland Shard,643,12,7,4,1,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Flower"":1}",3531
+Empyrean Shard,644,12,7,4,1,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Nimbus Shard,645,12,7,4,2,Blue,7000,{},"{""12"":1}","{""Valuables"":1}",3511
+Nightfall Shard,646,12,7,4,2,Purple,2600,{},"{""12"":1,""13"":1}","{""Valuables"":1}",3521
+Moonlit Pool,647,12,7,4,2,Orange,350,{},"{""12"":1,""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Moonlit Pool,648,12,7,4,2,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Amber Oasis,649,12,7,4,3,Blue,7000,{},"{""11"":1}","{""Commodity"":1}",3511
+Amber Oasis,650,12,7,4,3,Purple,2600,{},"{""11"":1,""12"":1}","{""Commodity"":1}",3521
+Tidebound Shard,651,12,7,4,3,Orange,350,{},"{""11"":1,""12"":1}","{""Commodity"":1,""Flower"":1}",3531
+Thalasson Shard,652,12,7,4,3,Gold,50,{},"{""11"":1,""12"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Wonderland Shard,653,12,8,1,1,Blue,7000,{},"{""11"":1}","{""Book"":1}",3511
+Empyrean Shard,654,12,8,1,1,Purple,2600,{},"{""11"":1,""14"":1}","{""Book"":1}",3521
+Nimbus Shard,655,12,8,1,1,Orange,350,{},"{""11"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Nightfall Shard,656,12,8,1,1,Gold,50,{},"{""11"":1,""14"":1,""12"":1}","{""Book"":1,""Commodity"":1}",3541
+Phantasm Shard,657,12,8,1,2,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Starfall Pit,658,12,8,1,2,Purple,2600,"{""Huwei"":1}","{""12"":1}","{""Flower"":1}",3521
+Starfall Pit,659,12,8,1,2,Orange,350,"{""Huwei"":1}","{""12"":1}","{""Flower"":1,""Book"":1}",3531
+Icebound Shard,660,12,8,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Magma Shard,661,12,8,1,3,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Everfrost Shard,662,12,8,1,3,Purple,2600,"{""Doushi"":1}","{""14"":1}","{""Book"":1}",3521
+Inferno Shard,663,12,8,1,3,Orange,350,"{""Doushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3531
+Frostmoon Shard,664,12,8,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Sunflare Shard,665,12,8,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Frostflame Shard,666,12,8,2,1,Purple,2600,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Searing Pool,667,12,8,2,1,Orange,350,{},"{""13"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Searing Pool,668,12,8,2,1,Gold,50,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Boiling Lands,669,12,8,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Boiling Lands,670,12,8,2,2,Purple,2600,{},"{""12"":1}","{""Commodity"":1,""Flower"":1}",3521
+Magma Shard,671,12,8,2,2,Orange,350,{},"{""12"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Everfrost Shard,672,12,8,2,2,Gold,50,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Inferno Shard,673,12,8,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Frostmoon Shard,674,12,8,2,3,Purple,2600,{},"{""11"":1}","{""Flower"":1,""Book"":1}",3521
+Sunflare Shard,675,12,8,2,3,Orange,350,{},"{""11"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Frostflame Shard,676,12,8,2,3,Gold,50,{},"{""11"":1,""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Genesis Shard,677,12,8,3,1,Blue,7000,"{""Shushi"":1}","{""13"":1}",{},3511
+Obsidian Grove,678,12,8,3,1,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1}",3521
+Obsidian Grove,679,12,8,3,1,Orange,350,"{""Shushi"":1}","{""13"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Tempest Shard,680,12,8,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Tidal Shard,681,12,8,3,2,Blue,7000,"{""Xianzhe"":1}","{""12"":1}",{},3511
+Pyro Shard,682,12,8,3,2,Purple,2600,"{""Xianzhe"":1}","{""12"":1}","{""Commodity"":1}",3521
+Monolith Shard,683,12,8,3,2,Orange,350,"{""Xianzhe"":1}","{""12"":1}","{""Commodity"":1,""Flower"":1}",3531
+Corona Shard,684,12,8,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Eclipse Shard,685,12,8,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Aether Shard,686,12,8,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Extinction Grounds,687,12,8,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Extinction Grounds,688,12,8,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Earthrumble Rift,689,12,8,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Earthrumble Rift,690,12,8,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Tidal Shard,691,12,8,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Pyro Shard,692,12,8,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Monolith Shard,693,12,8,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Corona Shard,694,12,8,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Eclipse Shard,695,12,8,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Aether Shard,696,12,8,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Sanctity Shard,697,12,8,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Scorch Canyon,698,12,8,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Scorch Canyon,699,12,8,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Scorch Canyon,700,12,8,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Lavaborn Shard,701,13,1,1,1,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Thunder Shard,702,13,1,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""13"":1}",{},3521
+Jade Shard,703,13,1,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""13"":1}","{""Flower"":1}",3531
+Rubyheart Shard,704,13,1,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""13"":1,""9"":1}","{""Flower"":1}",3541
+Sakura Shard,705,13,1,1,2,Blue,7000,"{""Doushi"":1}","{""13"":1}",{},3511
+Inkmyth Shard,706,13,1,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""13"":1}",{},3521
+Blessmist Shard,707,13,1,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1}",3531
+Redtide Shard,708,13,1,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1,""Flower"":1}",3541
+Qilin Shard,709,13,1,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Shaded Shallows,710,13,1,1,3,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Commodity"":1}",3521
+Shaded Shallows,711,13,1,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1}",3531
+Shaded Shallows,712,13,1,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Divine Forecourt,713,13,1,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Divine Forecourt,714,13,1,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Divine Forecourt,715,13,1,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Divine Forecourt,716,13,1,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Ruin Steps,717,13,1,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Ruin Steps,718,13,1,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Ruin Steps,719,13,1,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Random Rare Relic Shard,720,13,1,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Random Epic Relic Shard,721,13,1,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Random Legendary Relic Shard,722,13,1,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Random Mythic Relic Shard,723,13,1,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Azure Sanctuary,724,13,1,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Azure Reef,725,13,1,3,1,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Azure Reef,726,13,1,3,1,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Azure Reef,727,13,1,3,1,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Book"":1}",3531
+Azure Reef,728,13,1,3,1,Gold,50,{},"{""14"":1,""17"":1,""13"":1}","{""Valuables"":1,""Book"":1}",3541
+Tidal Sandbar,729,13,1,3,2,Blue,7000,{},"{""17"":1}","{""Flower"":1}",3511
+Rare Universal Relic Shard,730,13,1,3,2,Purple,2600,{},"{""17"":1,""13"":1}","{""Flower"":1}",3521
+Epic Universal Relic Shard,731,13,1,3,2,Orange,350,{},"{""17"":1,""13"":1}","{""Flower"":1,""Book"":1}",3531
+Legendary Universal Relic Shard,732,13,1,3,2,Gold,50,{},"{""17"":1,""13"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Mythic Universal Relic Shard,733,13,1,3,3,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Azure Overlook,734,13,1,3,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Azure Overlook,735,13,1,3,3,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Azure Overlook,736,13,1,3,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Guiding Shallows,737,13,1,4,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Guiding Shallows,738,13,1,4,1,Purple,2600,"{""Huwei"":1}","{""12"":1}","{""Flower"":1}",3521
+Guiding Shallows,739,13,1,4,1,Orange,350,"{""Huwei"":1}","{""12"":1}","{""Flower"":1,""Book"":1}",3531
+Random Rare Skill Shard,740,13,1,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Random Epic Skill Shard,741,13,1,4,2,Blue,7000,"{""Doushi"":1}","{""13"":1}",{},3511
+Random Legendary Skill Shard,742,13,1,4,2,Purple,2600,"{""Doushi"":1}","{""13"":1}","{""Book"":1}",3521
+Traveler's Dune,743,13,1,4,2,Orange,350,"{""Doushi"":1}","{""13"":1}","{""Book"":1,""Flower"":1}",3531
+Traveler's Dune,744,13,1,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Beacon Shore,745,13,1,4,3,Blue,7000,"{""Shushi"":1}","{""14"":1}",{},3511
+Beacon Shore,746,13,1,4,3,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1}",3521
+Beacon Shore,747,13,1,4,3,Orange,350,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Beacon Shore,748,13,1,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Hidden Rockpath,749,13,2,1,1,Blue,7000,"{""Xianzhe"":1}","{""17"":1}",{},3511
+Hidden Rockpath,750,13,2,1,1,Purple,2600,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3521
+Hidden Rockpath,751,13,2,1,1,Orange,350,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Hidden Rockpath,752,13,2,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Crimson Cape,753,13,2,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Crimson Cape,754,13,2,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Crimson Cape,755,13,2,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Crimson Cape,756,13,2,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Hidden Gate,757,13,2,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Hidden Gate,758,13,2,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Hidden Gate,759,13,2,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Hidden Gate,760,13,2,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Monolith Pass,761,13,2,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Monolith Pass,762,13,2,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Monolith Pass,763,13,2,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Monolith Pass,764,13,2,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Hexstone Overlook,765,13,2,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Hexstone Overlook,766,13,2,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Hexstone Overlook,767,13,2,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Hexstone Overlook,768,13,2,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Pillared Corridor,769,13,2,2,3,Blue,7000,{},"{""17"":1}","{""Flower"":1}",3511
+Pillared Corridor,770,13,2,2,3,Purple,2600,{},"{""17"":1,""12"":1}","{""Flower"":1}",3521
+Pillared Corridor,771,13,2,2,3,Orange,350,{},"{""17"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Pillared Corridor,772,13,2,2,3,Gold,50,{},"{""17"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Rippleheart Cove,773,13,2,3,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Rippleheart Cove,774,13,2,3,1,Purple,2600,{},"{""14"":1,""17"":1}","{""Book"":1}",3521
+Rippleheart Cove,775,13,2,3,1,Orange,350,{},"{""14"":1,""17"":1}","{""Book"":1,""Flower"":1}",3531
+Rippleheart Cove,776,13,2,3,1,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Whispering Shore,777,13,2,3,2,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Whispering Shore,778,13,2,3,2,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Whispering Shore,779,13,2,3,2,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Whispering Shore,780,13,2,3,2,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Mirror Crossing,781,13,2,3,3,Blue,7000,{},"{""12"":1}","{""Commodity"":1}",3511
+Mirror Crossing,782,13,2,3,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Commodity"":1}",3521
+Mirror Crossing,783,13,2,3,3,Orange,350,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1}",3531
+Mirror Crossing,784,13,2,3,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Ruinlight Clearing,785,13,2,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Ruinlight Clearing,786,13,2,4,1,Purple,2600,{},"{""12"":1}","{""Flower"":1,""Book"":1}",3521
+Ruinlight Clearing,787,13,2,4,1,Orange,350,{},"{""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Ruinlight Clearing,788,13,2,4,1,Gold,50,{},"{""12"":1,""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Old Gate,789,13,2,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Old Gate,790,13,2,4,2,Purple,2600,{},"{""13"":1}","{""Commodity"":1,""Flower"":1}",3521
+Old Gate,791,13,2,4,2,Orange,350,{},"{""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Old Gate,792,13,2,4,2,Gold,50,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Relic Clearing,793,13,2,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Relic Clearing,794,13,2,4,3,Purple,2600,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Relic Clearing,795,13,2,4,3,Orange,350,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Relic Clearing,796,13,2,4,3,Gold,50,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Crimson Trail,797,13,3,1,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Crimson Trail,798,13,3,1,1,Purple,2600,{},"{""13"":1,""17"":1}","{""Book"":1}",3521
+Crimson Trail,799,13,3,1,1,Orange,350,{},"{""13"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3531
+Crimson Trail,800,13,3,1,1,Gold,50,{},"{""13"":1,""17"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Reef Rest,801,13,3,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Reef Rest,802,13,3,1,2,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Commodity"":1}",3521
+Reef Rest,803,13,3,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1}",3531
+Reef Rest,804,13,3,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Crysand Overlook,805,13,3,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Crysand Overlook,806,13,3,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Crysand Overlook,807,13,3,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Crysand Overlook,808,13,3,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Greystone Plains,809,13,3,2,1,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Greystone Plains,810,13,3,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""13"":1}",{},3521
+Greystone Plains,811,13,3,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""13"":1}","{""Flower"":1}",3531
+Greystone Plains,812,13,3,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""13"":1,""9"":1}","{""Flower"":1}",3541
+Red Reef,813,13,3,2,2,Blue,7000,"{""Doushi"":1}","{""13"":1}",{},3511
+Red Reef,814,13,3,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""13"":1}",{},3521
+Red Reef,815,13,3,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1}",3531
+Red Reef,816,13,3,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1,""Flower"":1}",3541
+Monolith Flank,817,13,3,2,3,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Monolith Flank,818,13,3,2,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Monolith Flank,819,13,3,2,3,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Book"":1}",3531
+Monolith Flank,820,13,3,2,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Stone Corridor,821,13,3,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Stone Corridor,822,13,3,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Stone Corridor,823,13,3,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Stone Corridor,824,13,3,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Pillar Narrows,825,13,3,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Pillar Narrows,826,13,3,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Pillar Narrows,827,13,3,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Pillar Narrows,828,13,3,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Sunbreak Trail,829,13,3,3,3,Blue,7000,{},"{""17"":1}","{""Flower"":1}",3511
+Sunbreak Trail,830,13,3,3,3,Purple,2600,{},"{""17"":1,""12"":1}","{""Flower"":1}",3521
+Sunbreak Trail,831,13,3,3,3,Orange,350,{},"{""17"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Sunbreak Trail,832,13,3,3,3,Gold,50,{},"{""17"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Terraced Base,833,13,3,4,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Terraced Base,834,13,3,4,1,Purple,2600,{},"{""14"":1,""17"":1}","{""Book"":1}",3521
+Terraced Base,835,13,3,4,1,Orange,350,{},"{""14"":1,""17"":1}","{""Book"":1,""Flower"":1}",3531
+Terraced Base,836,13,3,4,1,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Pillar Root,837,13,3,4,2,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Pillar Root,838,13,3,4,2,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Pillar Root,839,13,3,4,2,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Pillar Root,840,13,3,4,2,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Bedrock Base,841,13,3,4,3,Blue,7000,{},"{""12"":1}","{""Commodity"":1}",3511
+Bedrock Base,842,13,3,4,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Commodity"":1}",3521
+Bedrock Base,843,13,3,4,3,Orange,350,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1}",3531
+Bedrock Base,844,13,3,4,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Coral Corner,845,13,4,1,1,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Coral Corner,846,13,4,1,1,Purple,2600,{},"{""12"":1,""17"":1}","{""Book"":1}",3521
+Coral Corner,847,13,4,1,1,Orange,350,{},"{""12"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3531
+Coral Corner,848,13,4,1,1,Gold,50,{},"{""12"":1,""17"":1,""13"":1}","{""Book"":1,""Commodity"":1}",3541
+Hidden Corals,849,13,4,1,2,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Hidden Corals,850,13,4,1,2,Purple,2600,"{""Huwei"":1}","{""13"":1}","{""Flower"":1}",3521
+Hidden Corals,851,13,4,1,2,Orange,350,"{""Huwei"":1}","{""13"":1}","{""Flower"":1,""Book"":1}",3531
+Hidden Corals,852,13,4,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Cragshadow Nest,853,13,4,1,3,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Cragshadow Nest,854,13,4,1,3,Purple,2600,"{""Doushi"":1}","{""17"":1}","{""Book"":1}",3521
+Cragshadow Nest,855,13,4,1,3,Orange,350,"{""Doushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3531
+Cragshadow Nest,856,13,4,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Deepstone Valley,857,13,4,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Deepstone Valley,858,13,4,2,1,Purple,2600,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Deepstone Valley,859,13,4,2,1,Orange,350,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Deepstone Valley,860,13,4,2,1,Gold,50,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Megalith Core,861,13,4,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Megalith Core,862,13,4,2,2,Purple,2600,{},"{""13"":1}","{""Commodity"":1,""Flower"":1}",3521
+Megalith Core,863,13,4,2,2,Orange,350,{},"{""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Megalith Core,864,13,4,2,2,Gold,50,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Stone Abyss,865,13,4,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Stone Abyss,866,13,4,2,3,Purple,2600,{},"{""12"":1}","{""Flower"":1,""Book"":1}",3521
+Stone Abyss,867,13,4,2,3,Orange,350,{},"{""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Stone Abyss,868,13,4,2,3,Gold,50,{},"{""12"":1,""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Spiral Terrace,869,13,4,3,1,Blue,7000,"{""Shushi"":1}","{""14"":1}",{},3511
+Spiral Terrace,870,13,4,3,1,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1}",3521
+Spiral Terrace,871,13,4,3,1,Orange,350,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Spiral Terrace,872,13,4,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Strata Throne,873,13,4,3,2,Blue,7000,"{""Xianzhe"":1}","{""13"":1}",{},3511
+Strata Throne,874,13,4,3,2,Purple,2600,"{""Xianzhe"":1}","{""13"":1}","{""Commodity"":1}",3521
+Strata Throne,875,13,4,3,2,Orange,350,"{""Xianzhe"":1}","{""13"":1}","{""Commodity"":1,""Flower"":1}",3531
+Strata Throne,876,13,4,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Strata Shallows,877,13,4,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Strata Shallows,878,13,4,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Strata Shallows,879,13,4,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Strata Shallows,880,13,4,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Coral Fork,881,13,4,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Coral Fork,882,13,4,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Coral Fork,883,13,4,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Coral Fork,884,13,4,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Coral Trailmark,885,13,4,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Coral Trailmark,886,13,4,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Coral Trailmark,887,13,4,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Coral Trailmark,888,13,4,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Blooming Plains,889,13,4,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Blooming Plains,890,13,4,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Blooming Plains,891,13,4,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Blooming Plains,892,13,4,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Echoing Cliff,893,13,5,1,1,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Echoing Cliff,894,13,5,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""13"":1}",{},3521
+Echoing Cliff,895,13,5,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""13"":1}","{""Flower"":1}",3531
+Echoing Cliff,896,13,5,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""13"":1,""9"":1}","{""Flower"":1}",3541
+Roost Shallows,897,13,5,1,2,Blue,7000,"{""Doushi"":1}","{""13"":1}",{},3511
+Roost Shallows,898,13,5,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""13"":1}",{},3521
+Roost Shallows,899,13,5,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1}",3531
+Raw Ore Mine,900,13,5,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1,""Flower"":1}",3541
+Refined Ore Mine,901,13,5,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Mine: Ironvein Pit,902,13,5,1,3,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Commodity"":1}",3521
+Abandoned Ore Chest: Raw Ore,903,13,5,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1}",3531
+Hidden Shore,904,13,5,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Ember King,905,13,5,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Desert Stalker,906,13,5,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Cactus Legion,907,13,5,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Lava Kin,908,13,5,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Temple Plaza,909,13,5,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Rolla Mine,910,13,5,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Dawnium Mine,911,13,5,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Mine: Gilded Depths,912,13,5,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Abandoned Ore Chest: Rolla,913,13,5,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Ashen Corridor,914,13,5,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Earthly Puppet,915,13,5,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Aqua Beast,916,13,5,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Metalborn,917,13,5,3,1,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Snow Sprite,918,13,5,3,1,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Reef Isle,919,13,5,3,1,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Book"":1}",3531
+Gnoll Bruiser,920,13,5,3,1,Gold,50,{},"{""14"":1,""17"":1,""13"":1}","{""Valuables"":1,""Book"":1}",3541
+Gnoll Archor,921,13,5,3,2,Blue,7000,{},"{""17"":1}","{""Flower"":1}",3511
+Gnoll Shielder,922,13,5,3,2,Purple,2600,{},"{""17"":1,""13"":1}","{""Flower"":1}",3521
+Gnoll Sentinel,923,13,5,3,2,Orange,350,{},"{""17"":1,""13"":1}","{""Flower"":1,""Book"":1}",3531
+Gnoll Rider,924,13,5,3,2,Gold,50,{},"{""17"":1,""13"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Shielded Gnoll Warrior,925,13,5,3,3,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Star Slime,926,13,5,3,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Book"":1}",3521
+Abandoned Chest,927,13,5,3,3,Orange,350,{},"{""13"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3531
+Wavebreak Terrace,928,13,5,3,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Seasand Fork,929,13,5,4,1,Blue,7000,"{""Huwei"":1}","{""12"":1}",{},3511
+Chrono Sand Mine,930,13,5,4,1,Purple,2600,"{""Huwei"":1}","{""12"":1}","{""Flower"":1}",3521
+Moment Sand Mine,931,13,5,4,1,Orange,350,"{""Huwei"":1}","{""12"":1}","{""Flower"":1,""Book"":1}",3531
+Mine: Dustfall Dune,932,13,5,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Abandoned Ore Chest: Chrono Sand,933,13,5,4,2,Blue,7000,"{""Doushi"":1}","{""13"":1}",{},3511
+Boundary Cove,934,13,5,4,2,Purple,2600,"{""Doushi"":1}","{""13"":1}","{""Book"":1}",3521
+Waterling Legion,935,13,5,4,2,Orange,350,"{""Doushi"":1}","{""13"":1}","{""Book"":1,""Flower"":1}",3531
+Land and Sea,936,13,5,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+The Unholy Trio,937,13,5,4,3,Blue,7000,"{""Shushi"":1}","{""14"":1}",{},3511
+The Grim Clan,938,13,5,4,3,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1}",3521
+Destiny Shallows,939,13,5,4,3,Orange,350,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Quadrant Firefault,940,13,5,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+The Triple Curse,941,13,6,1,1,Blue,7000,"{""Xianzhe"":1}","{""17"":1}",{},3511
+Evil Queller,942,13,6,1,1,Purple,2600,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3521
+Dual Dominions,943,13,6,1,1,Orange,350,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Sunset Roost,944,13,6,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Aethyris Beast,945,13,6,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Fallen Legion,946,13,6,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Fallen Elite,947,13,6,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+War Colossus,948,13,6,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Chaos Demon,949,13,6,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Misty Pass,950,13,6,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+War Bear Legion,951,13,6,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Ocean Raiders,952,13,6,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Explosive Toy Squad,953,13,6,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Airstrike,954,13,6,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Pirate Legion,955,13,6,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Gear Elite,956,13,6,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Break & Repair,957,13,6,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Air Lineup,958,13,6,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Space Arsenal,959,13,6,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Nature's Forge,960,13,6,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Frost Predator,961,13,6,2,3,Blue,7000,{},"{""17"":1}","{""Flower"":1}",3511
+Dova Legion,962,13,6,2,3,Purple,2600,{},"{""17"":1,""12"":1}","{""Flower"":1}",3521
+Inferno Guard,963,13,6,2,3,Orange,350,{},"{""17"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Snow Brigade,964,13,6,2,3,Gold,50,{},"{""17"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Dova Cannoneers,965,13,6,3,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Arctic Fiend,966,13,6,3,1,Purple,2600,{},"{""14"":1,""17"":1}","{""Book"":1}",3521
+Glacial Hunter,967,13,6,3,1,Orange,350,{},"{""14"":1,""17"":1}","{""Book"":1,""Flower"":1}",3531
+Moltenborns,968,13,6,3,1,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Active Volcano,969,13,6,3,2,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Tempest on the Horizon,970,13,6,3,2,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Prismatic Onslaught,971,13,6,3,2,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Blazing Crystal Fury,972,13,6,3,2,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Thunder & Lightning,973,13,6,3,3,Blue,7000,{},"{""12"":1}","{""Commodity"":1}",3511
+Lair of Embers,974,13,6,3,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Commodity"":1}",3521
+Beast of Inferno,975,13,6,3,3,Orange,350,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1}",3531
+Searing Avalanche,976,13,6,3,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Crystalline Hive,977,13,6,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Crystalbane Front,978,13,6,4,1,Purple,2600,{},"{""12"":1}","{""Flower"":1,""Book"":1}",3521
+Silent Clearing,979,13,6,4,1,Orange,350,{},"{""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Silent Clearing,980,13,6,4,1,Gold,50,{},"{""12"":1,""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+River Courtyard,981,13,6,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+River Courtyard,982,13,6,4,2,Purple,2600,{},"{""13"":1}","{""Commodity"":1,""Flower"":1}",3521
+River Courtyard,983,13,6,4,2,Orange,350,{},"{""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+River Courtyard,984,13,6,4,2,Gold,50,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Memory Field,985,13,6,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Memory Field,986,13,6,4,3,Purple,2600,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Memory Field,987,13,6,4,3,Orange,350,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Memory Field,988,13,6,4,3,Gold,50,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Crysand Overlook,989,13,7,1,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Crysand Overlook,990,13,7,1,1,Purple,2600,{},"{""13"":1,""17"":1}","{""Book"":1}",3521
+Crysand Overlook,991,13,7,1,1,Orange,350,{},"{""13"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3531
+Crysand Overlook,992,13,7,1,1,Gold,50,{},"{""13"":1,""17"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Crimson Terminus,993,13,7,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Crimson Terminus,994,13,7,1,2,Purple,2600,"{""Shushi"":1}","{""13"":1}","{""Commodity"":1}",3521
+Crimson Terminus,995,13,7,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1}",3531
+Crimson Terminus,996,13,7,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""13"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Winding Sands,997,13,7,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Winding Sands,998,13,7,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Winding Sands,999,13,7,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Winding Sands,1000,13,7,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Skyward Plains,1001,13,7,2,1,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Skyward Plains,1002,13,7,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""13"":1}",{},3521
+Skyward Plains,1003,13,7,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""13"":1}","{""Flower"":1}",3531
+Skyward Plains,1004,13,7,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""13"":1,""9"":1}","{""Flower"":1}",3541
+Crimson Abyss,1005,13,7,2,2,Blue,7000,"{""Doushi"":1}","{""13"":1}",{},3511
+Crimson Abyss,1006,13,7,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""13"":1}",{},3521
+Crimson Abyss,1007,13,7,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1}",3531
+Crimson Abyss,1008,13,7,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""13"":1}","{""Book"":1,""Flower"":1}",3541
+Hollow Beach,1009,13,7,2,3,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Hollow Beach,1010,13,7,2,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Hollow Beach,1011,13,7,2,3,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Book"":1}",3531
+Hollow Beach,1012,13,7,2,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Coral Corridor,1013,13,7,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Coral Corridor,1014,13,7,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Coral Corridor,1015,13,7,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Coral Corridor,1016,13,7,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Hidden Tunnel,1017,13,7,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Hidden Tunnel,1018,13,7,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Hidden Tunnel,1019,13,7,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Hidden Tunnel,1020,13,7,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Twin Barriers,1021,13,7,3,3,Blue,7000,{},"{""17"":1}","{""Flower"":1}",3511
+Twin Barriers,1022,13,7,3,3,Purple,2600,{},"{""17"":1,""12"":1}","{""Flower"":1}",3521
+Twin Barriers,1023,13,7,3,3,Orange,350,{},"{""17"":1,""12"":1}","{""Flower"":1,""Book"":1}",3531
+Twin Barriers,1024,13,7,3,3,Gold,50,{},"{""17"":1,""12"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Hex Pedestal,1025,13,7,4,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Hex Pedestal,1026,13,7,4,1,Purple,2600,{},"{""14"":1,""17"":1}","{""Book"":1}",3521
+Hex Pedestal,1027,13,7,4,1,Orange,350,{},"{""14"":1,""17"":1}","{""Book"":1,""Flower"":1}",3531
+Hex Pedestal,1028,13,7,4,1,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Abyssal Strata,1029,13,7,4,2,Blue,7000,{},"{""13"":1}","{""Valuables"":1}",3511
+Abyssal Strata,1030,13,7,4,2,Purple,2600,{},"{""13"":1,""14"":1}","{""Valuables"":1}",3521
+Abyssal Strata,1031,13,7,4,2,Orange,350,{},"{""13"":1,""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Abyssal Strata,1032,13,7,4,2,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+World's Edge,1033,13,7,4,3,Blue,7000,{},"{""12"":1}","{""Commodity"":1}",3511
+World's Edge,1034,13,7,4,3,Purple,2600,{},"{""12"":1,""13"":1}","{""Commodity"":1}",3521
+World's Edge,1035,13,7,4,3,Orange,350,{},"{""12"":1,""13"":1}","{""Commodity"":1,""Flower"":1}",3531
+World's Edge,1036,13,7,4,3,Gold,50,{},"{""12"":1,""13"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Crystal Grotto,1037,13,8,1,1,Blue,7000,{},"{""12"":1}","{""Book"":1}",3511
+Crystal Grotto,1038,13,8,1,1,Purple,2600,{},"{""12"":1,""17"":1}","{""Book"":1}",3521
+Crystal Grotto,1039,13,8,1,1,Orange,350,{},"{""12"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3531
+Crystal Grotto,1040,13,8,1,1,Gold,50,{},"{""12"":1,""17"":1,""13"":1}","{""Book"":1,""Commodity"":1}",3541
+Coral Wall,1041,13,8,1,2,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Coral Wall,1042,13,8,1,2,Purple,2600,"{""Huwei"":1}","{""13"":1}","{""Flower"":1}",3521
+Coral Wall,1043,13,8,1,2,Orange,350,"{""Huwei"":1}","{""13"":1}","{""Flower"":1,""Book"":1}",3531
+Coral Wall,1044,13,8,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Hidden Colors,1045,13,8,1,3,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Hidden Colors,1046,13,8,1,3,Purple,2600,"{""Doushi"":1}","{""17"":1}","{""Book"":1}",3521
+Hidden Colors,1047,13,8,1,3,Orange,350,"{""Doushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3531
+Hidden Colors,1048,13,8,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Gorge Fort,1049,13,8,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Gorge Fort,1050,13,8,2,1,Purple,2600,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Gorge Fort,1051,13,8,2,1,Orange,350,{},"{""14"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Gorge Fort,1052,13,8,2,1,Gold,50,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Secret Courtyard,1053,13,8,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Secret Courtyard,1054,13,8,2,2,Purple,2600,{},"{""13"":1}","{""Commodity"":1,""Flower"":1}",3521
+Secret Courtyard,1055,13,8,2,2,Orange,350,{},"{""13"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Secret Courtyard,1056,13,8,2,2,Gold,50,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Stone Ravine,1057,13,8,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Stone Ravine,1058,13,8,2,3,Purple,2600,{},"{""12"":1}","{""Flower"":1,""Book"":1}",3521
+Stone Ravine,1059,13,8,2,3,Orange,350,{},"{""12"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Stone Ravine,1060,13,8,2,3,Gold,50,{},"{""12"":1,""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Spiral Plaza,1061,13,8,3,1,Blue,7000,"{""Shushi"":1}","{""14"":1}",{},3511
+Spiral Plaza,1062,13,8,3,1,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1}",3521
+Spiral Plaza,1063,13,8,3,1,Orange,350,"{""Shushi"":1}","{""14"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Spiral Plaza,1064,13,8,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Crystal Terrace,1065,13,8,3,2,Blue,7000,"{""Xianzhe"":1}","{""13"":1}",{},3511
+Crystal Terrace,1066,13,8,3,2,Purple,2600,"{""Xianzhe"":1}","{""13"":1}","{""Commodity"":1}",3521
+Crystal Terrace,1067,13,8,3,2,Orange,350,"{""Xianzhe"":1}","{""13"":1}","{""Commodity"":1,""Flower"":1}",3531
+Crystal Terrace,1068,13,8,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Tome Steps,1069,13,8,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Tome Steps,1070,13,8,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Tome Steps,1071,13,8,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Tome Steps,1072,13,8,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Coral Sea,1073,13,8,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Coral Sea,1074,13,8,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Coral Sea,1075,13,8,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Coral Sea,1076,13,8,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Lantern Plains,1077,13,8,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Lantern Plains,1078,13,8,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Lantern Plains,1079,13,8,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Lantern Plains,1080,13,8,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Azure Junction,1081,13,8,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Azure Junction,1082,13,8,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Azure Junction,1083,13,8,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Azure Junction,1084,13,8,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Whispering Spring,1085,14,1,1,1,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Whispering Spring,1086,14,1,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""14"":1}",{},3521
+Whispering Spring,1087,14,1,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""14"":1}","{""Flower"":1}",3531
+Whispering Spring,1088,14,1,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""14"":1,""9"":1}","{""Flower"":1}",3541
+Cliffside Stream,1089,14,1,1,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Cliffside Stream,1090,14,1,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""14"":1}",{},3521
+Cliffside Stream,1091,14,1,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1}",3531
+Cliffside Stream,1092,14,1,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3541
+Cloud Gorge,1093,14,1,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Hurricane Griffin Trial,1094,14,1,1,3,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Commodity"":1}",3521
+Cloud Gorge,1095,14,1,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3531
+Cloud Gorge,1096,14,1,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Windrider Cliff,1097,14,1,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Windrider Cliff,1098,14,1,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Windrider Cliff,1099,14,1,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Goddess Chronicles,1100,14,1,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Path to Immortality,1101,14,1,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Blazing Legends,1102,14,1,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Flavors of Kanstein,1103,14,1,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Jungle Fables,1104,14,1,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Rolla Management Made Easy,1105,14,1,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Jade Pavilion,1106,14,1,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Jade Pavilion,1107,14,1,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Jade Pavilion,1108,14,1,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Moonlit Islet,1109,14,1,3,1,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Glittering Diamond,1110,14,1,3,1,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Golden Crown,1111,14,1,3,1,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Book"":1}",3531
+Golden Ingot,1112,14,1,3,1,Gold,50,{},"{""17"":1,""19"":1,""14"":1}","{""Valuables"":1,""Book"":1}",3541
+Luminous Jade,1113,14,1,3,2,Blue,7000,{},"{""19"":1}","{""Flower"":1}",3511
+Silver Goblet,1114,14,1,3,2,Purple,2600,{},"{""19"":1,""14"":1}","{""Flower"":1}",3521
+Golden Leaf,1115,14,1,3,2,Orange,350,{},"{""19"":1,""14"":1}","{""Flower"":1,""Book"":1}",3531
+Jade Slope,1116,14,1,3,2,Gold,50,{},"{""19"":1,""14"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Spirit Pool,1117,14,1,3,3,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Spirit Pool,1118,14,1,3,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Book"":1}",3521
+Spirit Pool,1119,14,1,3,3,Orange,350,{},"{""14"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3531
+Jade Mirage,1120,14,1,3,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Fine Pocket Watch,1121,14,1,4,1,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Silken Dreams,1122,14,1,4,1,Purple,2600,"{""Huwei"":1}","{""13"":1}","{""Flower"":1}",3521
+Feather Quill,1123,14,1,4,1,Orange,350,"{""Huwei"":1}","{""13"":1}","{""Flower"":1,""Book"":1}",3531
+Teacup,1124,14,1,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Towel,1125,14,1,4,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Seeker's Courtyard,1126,14,1,4,2,Purple,2600,"{""Doushi"":1}","{""14"":1}","{""Book"":1}",3521
+Seeker's Courtyard,1127,14,1,4,2,Orange,350,"{""Doushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3531
+Seeker's Courtyard,1128,14,1,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Pinewind Court,1129,14,1,4,3,Blue,7000,"{""Shushi"":1}","{""17"":1}",{},3511
+Violet,1130,14,1,4,3,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1}",3521
+Crimson Rose,1131,14,1,4,3,Orange,350,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Mandrake,1132,14,1,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Sakura,1133,14,2,1,1,Blue,7000,"{""Xianzhe"":1}","{""19"":1}",{},3511
+Sunflower,1134,14,2,1,1,Purple,2600,"{""Xianzhe"":1}","{""19"":1}","{""Commodity"":1}",3521
+Iris,1135,14,2,1,1,Orange,350,"{""Xianzhe"":1}","{""19"":1}","{""Commodity"":1,""Flower"":1}",3531
+Misty Abyss,1136,14,2,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Coldwater Pool,1137,14,2,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Coldwater Pool,1138,14,2,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Coldwater Pool,1139,14,2,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Coldwater Pool,1140,14,2,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Cloudhidden Ravine,1141,14,2,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Cloudhidden Ravine,1142,14,2,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Cloudhidden Ravine,1143,14,2,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Cloudhidden Ravine,1144,14,2,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Pinewind Tavern,1145,14,2,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Pinewind Tavern,1146,14,2,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Pinewind Tavern,1147,14,2,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Pinewind Tavern,1148,14,2,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Cloudhidden Villa,1149,14,2,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Cloudhidden Villa,1150,14,2,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Cloudhidden Villa,1151,14,2,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Cloudhidden Villa,1152,14,2,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Riverview Outpost,1153,14,2,2,3,Blue,7000,{},"{""19"":1}","{""Flower"":1}",3511
+Riverview Outpost,1154,14,2,2,3,Purple,2600,{},"{""19"":1,""13"":1}","{""Flower"":1}",3521
+Riverview Outpost,1155,14,2,2,3,Orange,350,{},"{""19"":1,""13"":1}","{""Flower"":1,""Book"":1}",3531
+Riverview Outpost,1156,14,2,2,3,Gold,50,{},"{""19"":1,""13"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Broken Ridge,1157,14,2,3,1,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Broken Ridge,1158,14,2,3,1,Purple,2600,{},"{""17"":1,""19"":1}","{""Book"":1}",3521
+Broken Ridge,1159,14,2,3,1,Orange,350,{},"{""17"":1,""19"":1}","{""Book"":1,""Flower"":1}",3531
+Broken Ridge,1160,14,2,3,1,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Stone Cape,1161,14,2,3,2,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Stone Cape,1162,14,2,3,2,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Stone Cape,1163,14,2,3,2,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Stone Cape,1164,14,2,3,2,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Starfall Slope,1165,14,2,3,3,Blue,7000,{},"{""13"":1}","{""Commodity"":1}",3511
+Starfall Slope,1166,14,2,3,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Commodity"":1}",3521
+Starfall Slope,1167,14,2,3,3,Orange,350,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Starfall Slope,1168,14,2,3,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Deadwood Crossing,1169,14,2,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Deadwood Crossing,1170,14,2,4,1,Purple,2600,{},"{""13"":1}","{""Flower"":1,""Book"":1}",3521
+Deadwood Crossing,1171,14,2,4,1,Orange,350,{},"{""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Deadwood Crossing,1172,14,2,4,1,Gold,50,{},"{""13"":1,""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Proving Stone,1173,14,2,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Proving Stone,1174,14,2,4,2,Purple,2600,{},"{""14"":1}","{""Commodity"":1,""Flower"":1}",3521
+Proving Stone,1175,14,2,4,2,Orange,350,{},"{""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Proving Stone,1176,14,2,4,2,Gold,50,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Wave Listener,1177,14,2,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Wave Listener,1178,14,2,4,3,Purple,2600,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Wave Listener,1179,14,2,4,3,Orange,350,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Wave Listener,1180,14,2,4,3,Gold,50,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Layered Peaks,1181,14,3,1,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Layered Peaks,1182,14,3,1,1,Purple,2600,{},"{""14"":1,""19"":1}","{""Book"":1}",3521
+Layered Peaks,1183,14,3,1,1,Orange,350,{},"{""14"":1,""19"":1}","{""Book"":1,""Commodity"":1}",3531
+Layered Peaks,1184,14,3,1,1,Gold,50,{},"{""14"":1,""19"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Fathomless Cliff,1185,14,3,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Fathomless Cliff,1186,14,3,1,2,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Commodity"":1}",3521
+Fathomless Cliff,1187,14,3,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3531
+Fathomless Cliff,1188,14,3,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Cloud Roost,1189,14,3,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Cloud Roost,1190,14,3,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Cloud Roost,1191,14,3,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Cloud Roost,1192,14,3,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Dragonsight Pivot,1193,14,3,2,1,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Dragonsight Pivot,1194,14,3,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""14"":1}",{},3521
+Dragonsight Pivot,1195,14,3,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""14"":1}","{""Flower"":1}",3531
+Dragonsight Pivot,1196,14,3,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""14"":1,""9"":1}","{""Flower"":1}",3541
+Spirit Altar,1197,14,3,2,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Spirit Altar,1198,14,3,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""14"":1}",{},3521
+Spirit Altar,1199,14,3,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1}",3531
+Affinity: Reina,1200,14,3,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3541
+Affinity: Akane,1201,14,3,2,3,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Affinity: Chief,1202,14,3,2,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Affinity: Hermes,1203,14,3,2,3,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Book"":1}",3531
+Affinity: Black Cat,1204,14,3,2,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Affinity: Qin,1205,14,3,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Affinity: Killian,1206,14,3,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Affinity: Molly,1207,14,3,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Affinity: Mysterious Merchant,1208,14,3,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Sunset Wall,1209,14,3,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Affinity: Karlos,1210,14,3,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Affinity: Micaela,1211,14,3,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Affinity: Naira,1212,14,3,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Affinity: Mateo,1213,14,3,3,3,Blue,7000,{},"{""19"":1}","{""Flower"":1}",3511
+Affinity: Braulio,1214,14,3,3,3,Purple,2600,{},"{""19"":1,""13"":1}","{""Flower"":1}",3521
+Wind Whisperer,1215,14,3,3,3,Orange,350,{},"{""19"":1,""13"":1}","{""Flower"":1,""Book"":1}",3531
+Wind Whisperer,1216,14,3,3,3,Gold,50,{},"{""19"":1,""13"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Boneyard Plains,1217,14,3,4,1,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Boneyard Plains,1218,14,3,4,1,Purple,2600,{},"{""17"":1,""19"":1}","{""Book"":1}",3521
+Boneyard Plains,1219,14,3,4,1,Orange,350,{},"{""17"":1,""19"":1}","{""Book"":1,""Flower"":1}",3531
+Affinity: Eiichi,1220,14,3,4,1,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Affinity: Suzu,1221,14,3,4,2,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Affinity: Juubee,1222,14,3,4,2,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Affinity: Mio,1223,14,3,4,2,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Affinity: Mayoi,1224,14,3,4,2,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Tomb Sands,1225,14,3,4,3,Blue,7000,{},"{""13"":1}","{""Commodity"":1}",3511
+Tomb Sands,1226,14,3,4,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Commodity"":1}",3521
+Tomb Sands,1227,14,3,4,3,Orange,350,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Tomb Sands,1228,14,3,4,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Cloud Ruins,1229,14,4,1,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Affinity: Hui,1230,14,4,1,1,Purple,2600,{},"{""13"":1,""19"":1}","{""Book"":1}",3521
+Affinity: Ming,1231,14,4,1,1,Orange,350,{},"{""13"":1,""19"":1}","{""Book"":1,""Commodity"":1}",3531
+Affinity: Suimo,1232,14,4,1,1,Gold,50,{},"{""13"":1,""19"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3541
+Affinity: Wuji,1233,14,4,1,2,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Affinity: Jiangwang,1234,14,4,1,2,Purple,2600,"{""Huwei"":1}","{""14"":1}","{""Flower"":1}",3521
+Frostpillar Overlook,1235,14,4,1,2,Orange,350,"{""Huwei"":1}","{""14"":1}","{""Flower"":1,""Book"":1}",3531
+Frostpillar Overlook,1236,14,4,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Dragonspine Ruins,1237,14,4,1,3,Blue,7000,"{""Doushi"":1}","{""19"":1}",{},3511
+Dragonspine Ruins,1238,14,4,1,3,Purple,2600,"{""Doushi"":1}","{""19"":1}","{""Book"":1}",3521
+Dragonspine Ruins,1239,14,4,1,3,Orange,350,"{""Doushi"":1}","{""19"":1}","{""Book"":1,""Flower"":1}",3531
+Affinity: Gerald,1240,14,4,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Affinity: Astrid,1241,14,4,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Affinity: Sylvia,1242,14,4,2,1,Purple,2600,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Affinity: Isla,1243,14,4,2,1,Orange,350,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Affinity: Freya,1244,14,4,2,1,Gold,50,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Affinity: Ophelia,1245,14,4,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Affinity: Vigard,1246,14,4,2,2,Purple,2600,{},"{""14"":1}","{""Commodity"":1,""Flower"":1}",3521
+Snow Rite,1247,14,4,2,2,Orange,350,{},"{""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Snow Rite,1248,14,4,2,2,Gold,50,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Ring Dune,1249,14,4,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Affinity: Lillie,1250,14,4,2,3,Purple,2600,{},"{""13"":1}","{""Flower"":1,""Book"":1}",3521
+Affinity: Mynn,1251,14,4,2,3,Orange,350,{},"{""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Affinity: Belric,1252,14,4,2,3,Gold,50,{},"{""13"":1,""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Affinity: Luther,1253,14,4,3,1,Blue,7000,"{""Shushi"":1}","{""17"":1}",{},3511
+Affinity: Alice,1254,14,4,3,1,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1}",3521
+Affinity: Derrick,1255,14,4,3,1,Orange,350,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Affinity: Riven,1256,14,4,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Affinity: Dorra,1257,14,4,3,2,Blue,7000,"{""Xianzhe"":1}","{""14"":1}",{},3511
+Frost Wilds,1258,14,4,3,2,Purple,2600,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3521
+Frost Wilds,1259,14,4,3,2,Orange,350,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Affinity: Ymir the Mortal,1260,14,4,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Affinity: Skadi,1261,14,4,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Affinity: Surtr,1262,14,4,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Affinity: Shire,1263,14,4,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Affinity: Cassandra,1264,14,4,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Affinity: Rex,1265,14,4,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Affinity: Ylgr,1266,14,4,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Affinity: Ymir the Ascendant,1267,14,4,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Sword Crossing,1268,14,4,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Dragon Riverbend,1269,14,4,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Dragon Riverbend,1270,14,4,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Dragon Riverbend,1271,14,4,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Dragon Riverbend,1272,14,4,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Sentinel Estuary,1273,14,4,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Sentinel Estuary,1274,14,4,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Sentinel Estuary,1275,14,4,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Sentinel Estuary,1276,14,4,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Dragon's Maw,1277,14,5,1,1,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Dragon's Maw,1278,14,5,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""14"":1}",{},3521
+Dragon's Maw,1279,14,5,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""14"":1}","{""Flower"":1}",3531
+Dragon's Maw,1280,14,5,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""14"":1,""9"":1}","{""Flower"":1}",3541
+Jadewash Ravine,1281,14,5,1,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Jadewash Ravine,1282,14,5,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""14"":1}",{},3521
+Jadewash Ravine,1283,14,5,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1}",3531
+Jadewash Ravine,1284,14,5,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3541
+Mist Crossing,1285,14,5,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Mist Crossing,1286,14,5,1,3,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Commodity"":1}",3521
+Mist Crossing,1287,14,5,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3531
+Mist Crossing,1288,14,5,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Sunset Clearing,1289,14,5,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Flamoenix Trial,1290,14,5,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Sunset Clearing,1291,14,5,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Sunset Clearing,1292,14,5,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Starseeker Cliff,1293,14,5,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Starseeker Cliff,1294,14,5,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Starseeker Cliff,1295,14,5,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Starseeker Cliff,1296,14,5,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Quelling Stone,1297,14,5,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Quelling Stone,1298,14,5,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Quelling Stone,1299,14,5,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Reina's Journal,1300,14,5,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Stonewash Shallows,1301,14,5,3,1,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Chief's Journal,1302,14,5,3,1,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Hermes' Journal,1303,14,5,3,1,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Book"":1}",3531
+Carol's Journal,1304,14,5,3,1,Gold,50,{},"{""17"":1,""19"":1,""14"":1}","{""Valuables"":1,""Book"":1}",3541
+Misty Shore,1305,14,5,3,2,Blue,7000,{},"{""19"":1}","{""Flower"":1}",3511
+Misty Shore,1306,14,5,3,2,Purple,2600,{},"{""19"":1,""14"":1}","{""Flower"":1}",3521
+Molly's Journal,1307,14,5,3,2,Orange,350,{},"{""19"":1,""14"":1}","{""Flower"":1,""Book"":1}",3531
+Mysterious Merchant's Journal,1308,14,5,3,2,Gold,50,{},"{""19"":1,""14"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Dragon Shallows,1309,14,5,3,3,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Karlos's Journal,1310,14,5,3,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Book"":1}",3521
+Micaela's Journal,1311,14,5,3,3,Orange,350,{},"{""14"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3531
+Naira's Journal,1312,14,5,3,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Mateo's Journal,1313,14,5,4,1,Blue,7000,"{""Huwei"":1}","{""13"":1}",{},3511
+Braulio's Journal,1314,14,5,4,1,Purple,2600,"{""Huwei"":1}","{""13"":1}","{""Flower"":1}",3521
+Focus Altar,1315,14,5,4,1,Orange,350,"{""Huwei"":1}","{""13"":1}","{""Flower"":1,""Book"":1}",3531
+Focus Altar,1316,14,5,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Whetstone Clearing,1317,14,5,4,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Whetstone Clearing,1318,14,5,4,2,Purple,2600,"{""Doushi"":1}","{""14"":1}","{""Book"":1}",3521
+Whetstone Clearing,1319,14,5,4,2,Orange,350,"{""Doushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3531
+Eiichi's Journal,1320,14,5,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Suzu's Journal,1321,14,5,4,3,Blue,7000,"{""Shushi"":1}","{""17"":1}",{},3511
+Juubee's Journal,1322,14,5,4,3,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1}",3521
+Mio's Journal,1323,14,5,4,3,Orange,350,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Mayoi's Journal,1324,14,5,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Dragon Abyss,1325,14,6,1,1,Blue,7000,"{""Xianzhe"":1}","{""19"":1}",{},3511
+Dragon Abyss,1326,14,6,1,1,Purple,2600,"{""Xianzhe"":1}","{""19"":1}","{""Commodity"":1}",3521
+Dragon Abyss,1327,14,6,1,1,Orange,350,"{""Xianzhe"":1}","{""19"":1}","{""Commodity"":1,""Flower"":1}",3531
+Dragon Abyss,1328,14,6,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Emerald Mist,1329,14,6,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Hui's Journal,1330,14,6,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Ming's Journal,1331,14,6,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Suimo's Journal,1332,14,6,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Wuji's Journal,1333,14,6,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Jiangwang's Journal,1334,14,6,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Cranecry Ravine,1335,14,6,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Cranecry Ravine,1336,14,6,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Misty Pavilion,1337,14,6,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Misty Pavilion,1338,14,6,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Misty Pavilion,1339,14,6,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Gerald's Journal,1340,14,6,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Astrid's Journal,1341,14,6,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Sylvia's Journal,1342,14,6,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Isla's Journal,1343,14,6,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Freya's Journal,1344,14,6,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Ophelia's Journal,1345,14,6,2,3,Blue,7000,{},"{""19"":1}","{""Flower"":1}",3511
+Vigard's Journal,1346,14,6,2,3,Purple,2600,{},"{""19"":1,""13"":1}","{""Flower"":1}",3521
+Rider's Rest,1347,14,6,2,3,Orange,350,{},"{""19"":1,""13"":1}","{""Flower"":1,""Book"":1}",3531
+Rider's Rest,1348,14,6,2,3,Gold,50,{},"{""19"":1,""13"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Dragon Spine,1349,14,6,3,1,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Lillie's Journal,1350,14,6,3,1,Purple,2600,{},"{""17"":1,""19"":1}","{""Book"":1}",3521
+Mynn's Journal,1351,14,6,3,1,Orange,350,{},"{""17"":1,""19"":1}","{""Book"":1,""Flower"":1}",3531
+Belric's Journal,1352,14,6,3,1,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Luther's Journal,1353,14,6,3,2,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Alice's Journal,1354,14,6,3,2,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Derrick's Journal,1355,14,6,3,2,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Riven's Journal,1356,14,6,3,2,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Arcanabbit Doll,1357,14,6,3,3,Blue,7000,{},"{""13"":1}","{""Commodity"":1}",3511
+Valorabbit Doll,1358,14,6,3,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Commodity"":1}",3521
+Fortunabbit Doll,1359,14,6,3,3,Orange,350,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Ymir's Journal,1360,14,6,3,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Skadi's Journal,1361,14,6,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Surtr's Journal,1362,14,6,4,1,Purple,2600,{},"{""13"":1}","{""Flower"":1,""Book"":1}",3521
+Shire's Journal,1363,14,6,4,1,Orange,350,{},"{""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Cassandra's Journal,1364,14,6,4,1,Gold,50,{},"{""13"":1,""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Rex's Journal,1365,14,6,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Ylgr's Journal,1366,14,6,4,2,Purple,2600,{},"{""14"":1}","{""Commodity"":1,""Flower"":1}",3521
+Frostwolf Pendant,1367,14,6,4,2,Orange,350,{},"{""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Flamewolf Pendant,1368,14,6,4,2,Gold,50,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Equilibrium Pendant,1369,14,6,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Heart Mirror,1370,14,6,4,3,Purple,2600,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Heart Mirror,1371,14,6,4,3,Orange,350,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Heart Mirror,1372,14,6,4,3,Gold,50,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Beacon Terrace,1373,14,7,1,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Beacon Terrace,1374,14,7,1,1,Purple,2600,{},"{""14"":1,""19"":1}","{""Book"":1}",3521
+Beacon Terrace,1375,14,7,1,1,Orange,350,{},"{""14"":1,""19"":1}","{""Book"":1,""Commodity"":1}",3531
+Prismite Crest: Blue,1376,14,7,1,1,Gold,50,{},"{""14"":1,""19"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Prismite Crest: Green,1377,14,7,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Prismite Crest: Red,1378,14,7,1,2,Purple,2600,"{""Shushi"":1}","{""14"":1}","{""Commodity"":1}",3521
+Cloud Steps,1379,14,7,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3531
+Cloud Steps,1380,14,7,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Cleaver Terrace,1381,14,7,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Cleaver Terrace,1382,14,7,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Cleaver Terrace,1383,14,7,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Cleaver Terrace,1384,14,7,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Clockwork Ruins,1385,14,7,2,1,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Clockwork Ruins,1386,14,7,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""14"":1}",{},3521
+Clockwork Ruins,1387,14,7,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""14"":1}","{""Flower"":1}",3531
+Clockwork Ruins,1388,14,7,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""14"":1,""9"":1}","{""Flower"":1}",3541
+Mystic Array,1389,14,7,2,2,Blue,7000,"{""Doushi"":1}","{""14"":1}",{},3511
+Mystic Array,1390,14,7,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""14"":1}",{},3521
+Mystic Array,1391,14,7,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1}",3531
+Mystic Array,1392,14,7,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""14"":1}","{""Book"":1,""Flower"":1}",3541
+Dragon Shrine,1393,14,7,2,3,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+Dragon Shrine,1394,14,7,2,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+Dragon Shrine,1395,14,7,2,3,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Book"":1}",3531
+Dragon Shrine,1396,14,7,2,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Starfall Clearing,1397,14,7,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Starfall Clearing,1398,14,7,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Starfall Clearing,1399,14,7,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Affinity: Kazuma,1400,14,7,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Affinity: Aqua,1401,14,7,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Affinity: Darkness,1402,14,7,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Affinity: Megumin,1403,14,7,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Affinity: Luo Tianyi,1404,14,7,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Affinity: Yan He,1405,14,7,3,3,Blue,7000,{},"{""19"":1}","{""Flower"":1}",3511
+DNTxiaohei_244,1406,14,7,3,3,Purple,2600,{},"{""19"":1,""13"":1}","{""Flower"":1}",3521
+DNTxiaohei_245,1407,14,7,3,3,Orange,350,{},"{""19"":1,""13"":1}","{""Flower"":1,""Book"":1}",3531
+DNTxiaohei_246,1408,14,7,3,3,Gold,50,{},"{""19"":1,""13"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+DNTxiaohei_247,1409,14,7,4,1,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Affinity: Starfrost Santa - Chief,1410,14,7,4,1,Purple,2600,{},"{""17"":1,""19"":1}","{""Book"":1}",3521
+Affinity: Starfrost Wish - Molly,1411,14,7,4,1,Orange,350,{},"{""17"":1,""19"":1}","{""Book"":1,""Flower"":1}",3531
+DNTqianxiaojie_0525175,1412,14,7,4,1,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+DNTqianxiaojie_0525176,1413,14,7,4,2,Blue,7000,{},"{""14"":1}","{""Valuables"":1}",3511
+DNTqianxiaojie_0525177,1414,14,7,4,2,Purple,2600,{},"{""14"":1,""17"":1}","{""Valuables"":1}",3521
+DNTqianxiaojie_0525178,1415,14,7,4,2,Orange,350,{},"{""14"":1,""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+DNTwuliuqi_0525038,1416,14,7,4,2,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+DNTwuliuqi_0525039,1417,14,7,4,3,Blue,7000,{},"{""13"":1}","{""Commodity"":1}",3511
+DNTwuliuqi_0525040,1418,14,7,4,3,Purple,2600,{},"{""13"":1,""14"":1}","{""Commodity"":1}",3521
+DNTwuliuqi_0525041,1419,14,7,4,3,Orange,350,{},"{""13"":1,""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Affinity: Phantasm Witch - Carol,1420,14,7,4,3,Gold,50,{},"{""13"":1,""14"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Affinity: Wondrous Bloom - Akane,1421,14,8,1,1,Blue,7000,{},"{""13"":1}","{""Book"":1}",3511
+Affinity: Azure Fantasia - Reina,1422,14,8,1,1,Purple,2600,{},"{""13"":1,""19"":1}","{""Book"":1}",3521
+Affinity: Leap - Qin,1423,14,8,1,1,Orange,350,{},"{""13"":1,""19"":1}","{""Book"":1,""Commodity"":1}",3531
+Affinity: Triumph - Karlos,1424,14,8,1,1,Gold,50,{},"{""13"":1,""19"":1,""14"":1}","{""Book"":1,""Commodity"":1}",3541
+Affinity: Rimuru,1425,14,8,1,2,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Affinity: Milim,1426,14,8,1,2,Purple,2600,"{""Huwei"":1}","{""14"":1}","{""Flower"":1}",3521
+Affinity: Shuna,1427,14,8,1,2,Orange,350,"{""Huwei"":1}","{""14"":1}","{""Flower"":1,""Book"":1}",3531
+Affinity: Benimaru,1428,14,8,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Ruined Moon,1429,14,8,1,3,Blue,7000,"{""Doushi"":1}","{""19"":1}",{},3511
+Ruined Moon,1430,14,8,1,3,Purple,2600,"{""Doushi"":1}","{""19"":1}","{""Book"":1}",3521
+Ruined Moon,1431,14,8,1,3,Orange,350,"{""Doushi"":1}","{""19"":1}","{""Book"":1,""Flower"":1}",3531
+Ruined Moon,1432,14,8,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Swanflight Altar,1433,14,8,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Swanflight Altar,1434,14,8,2,1,Purple,2600,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Swanflight Altar,1435,14,8,2,1,Orange,350,{},"{""17"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Swanflight Altar,1436,14,8,2,1,Gold,50,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Blossom Sanctum,1437,14,8,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Affinity: Zeus,1438,14,8,2,2,Purple,2600,{},"{""14"":1}","{""Commodity"":1,""Flower"":1}",3521
+Blossom Sanctum,1439,14,8,2,2,Orange,350,{},"{""14"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Blossom Sanctum,1440,14,8,2,2,Gold,50,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Frost Ring,1441,14,8,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+DNTxiaohei_247,1442,14,8,2,3,Purple,2600,{},"{""13"":1}","{""Flower"":1,""Book"":1}",3521
+Affinity: Pera,1443,14,8,2,3,Orange,350,{},"{""13"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Frost Ring,1444,14,8,2,3,Gold,50,{},"{""13"":1,""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Icy Path,1445,14,8,3,1,Blue,7000,"{""Shushi"":1}","{""17"":1}",{},3511
+Icy Path,1446,14,8,3,1,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1}",3521
+Icy Path,1447,14,8,3,1,Orange,350,"{""Shushi"":1}","{""17"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Icy Path,1448,14,8,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Snow River,1449,14,8,3,2,Blue,7000,"{""Xianzhe"":1}","{""14"":1}",{},3511
+Kazuma's Journal,1450,14,8,3,2,Purple,2600,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1}",3521
+Aqua's Journal,1451,14,8,3,2,Orange,350,"{""Xianzhe"":1}","{""14"":1}","{""Commodity"":1,""Flower"":1}",3531
+Darkness's Journal,1452,14,8,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Megumin's Journal,1453,14,8,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Yan He's Journal,1454,14,8,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Luo Tianyi's Journal,1455,14,8,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+DNTxiaohei_248,1456,14,8,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+DNTxiaohei_251,1457,14,8,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+DNTxiaohei_254,1458,14,8,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+DNTxiaohei_257,1459,14,8,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Starfrost Santa - Chief's Journal,1460,14,8,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Starfrost Wish - Molly's Journal,1461,14,8,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+DNTqianxiaojie_0525179,1462,14,8,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+DNTqianxiaojie_0525182,1463,14,8,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+DNTqianxiaojie_0525185,1464,14,8,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+DNTqianxiaojie_0525188,1465,14,8,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+DNTwuliuqi_0525042,1466,14,8,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+DNTwuliuqi_0525045,1467,14,8,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+DNTwuliuqi_0525048,1468,14,8,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+DNTwuliuqi_0525051,1469,17,1,1,1,Blue,7000,"{""Huwei"":1}","{""17"":1}",{},3511
+Viridian Trail,1470,17,1,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""17"":1}",{},3521
+Viridian Trail,1471,17,1,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""17"":1}","{""Flower"":1}",3531
+Viridian Trail,1472,17,1,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""17"":1,""9"":1}","{""Flower"":1}",3541
+Leap - Qin's Journal,1473,17,1,1,2,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Triumph - Karlos' Journal,1474,17,1,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""17"":1}",{},3521
+Rimuru's Journal,1475,17,1,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1}",3531
+Milim's Journal,1476,17,1,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3541
+Shuna's Journal,1477,17,1,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Benimaru's Journal,1478,17,1,1,3,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Commodity"":1}",3521
+Cloudtrace Slope,1479,17,1,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3531
+Cloudtrace Slope,1480,17,1,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Skycrown Meadow,1481,17,1,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Skycrown Meadow,1482,17,1,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Skycrown Meadow,1483,17,1,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Skycrown Meadow,1484,17,1,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Suncrest Perch,1485,17,1,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Suncrest Perch,1486,17,1,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Suncrest Perch,1487,17,1,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Zeus's Journal,1488,17,1,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Leafcrest Lookout,1489,17,1,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Leafcrest Lookout,1490,17,1,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Leafcrest Lookout,1491,17,1,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+DNTxiaohei_257,1492,17,1,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Pera's Journal,1493,17,1,3,1,Blue,7000,{},"{""19"":1}","{""Valuables"":1}",3511
+Cloudfall Bluff,1494,17,1,3,1,Purple,2600,{},"{""19"":1,""21"":1}","{""Valuables"":1}",3521
+Cloudfall Bluff,1495,17,1,3,1,Orange,350,{},"{""19"":1,""21"":1}","{""Valuables"":1,""Book"":1}",3531
+Cloudfall Bluff,1496,17,1,3,1,Gold,50,{},"{""19"":1,""21"":1,""17"":1}","{""Valuables"":1,""Book"":1}",3541
+Wanderstone Heights,1497,17,1,3,2,Blue,7000,{},"{""21"":1}","{""Flower"":1}",3511
+Wanderstone Heights,1498,17,1,3,2,Purple,2600,{},"{""21"":1,""17"":1}","{""Flower"":1}",3521
+Wanderstone Heights,1499,17,1,3,2,Orange,350,{},"{""21"":1,""17"":1}","{""Flower"":1,""Book"":1}",3531
+Basic Treats,1500,17,1,3,2,Gold,50,{},"{""21"":1,""17"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Premium Treats,1501,17,1,3,3,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Deluxe Treats,1502,17,1,3,3,Purple,2600,{},"{""17"":1,""19"":1}","{""Book"":1}",3521
+Ivorywind Pass,1503,17,1,3,3,Orange,350,{},"{""17"":1,""19"":1}","{""Book"":1,""Commodity"":1}",3531
+Ivorywind Pass,1504,17,1,3,3,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Ancestral Grove,1505,17,1,4,1,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Ancestral Grove,1506,17,1,4,1,Purple,2600,"{""Huwei"":1}","{""14"":1}","{""Flower"":1}",3521
+Ancestral Grove,1507,17,1,4,1,Orange,350,"{""Huwei"":1}","{""14"":1}","{""Flower"":1,""Book"":1}",3531
+Ancestral Grove,1508,17,1,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Jadeveil Terrace,1509,17,1,4,2,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Jadeveil Terrace,1510,17,1,4,2,Purple,2600,"{""Doushi"":1}","{""17"":1}","{""Book"":1}",3521
+Jadeveil Terrace,1511,17,1,4,2,Orange,350,"{""Doushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3531
+Jadeveil Terrace,1512,17,1,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Bluebough Shrine,1513,17,1,4,3,Blue,7000,"{""Shushi"":1}","{""19"":1}",{},3511
+Bluebough Shrine,1514,17,1,4,3,Purple,2600,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1}",3521
+Bluebough Shrine,1515,17,1,4,3,Orange,350,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Bluebough Shrine,1516,17,1,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Cloudbridge Foothills,1517,17,2,1,1,Blue,7000,"{""Xianzhe"":1}","{""21"":1}",{},3511
+Cloudbridge Foothills,1518,17,2,1,1,Purple,2600,"{""Xianzhe"":1}","{""21"":1}","{""Commodity"":1}",3521
+Cloudbridge Foothills,1519,17,2,1,1,Orange,350,"{""Xianzhe"":1}","{""21"":1}","{""Commodity"":1,""Flower"":1}",3531
+Cloudbridge Foothills,1520,17,2,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Boughside Crossing,1521,17,2,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Boughside Crossing,1522,17,2,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Boughside Crossing,1523,17,2,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Boughside Crossing,1524,17,2,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Cascade Forecourt,1525,17,2,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Cascade Forecourt,1526,17,2,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Cascade Forecourt,1527,17,2,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Cascade Forecourt,1528,17,2,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Pillarstone Landing,1529,17,2,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Fresh Essence,1530,17,2,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Focus Essence,1531,17,2,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Inspiration Essence,1532,17,2,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Ivoryrise Court,1533,17,2,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Ivoryrise Court,1534,17,2,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Ivoryrise Court,1535,17,2,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Ivoryrise Court,1536,17,2,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Heavenreach Lookout,1537,17,2,2,3,Blue,7000,{},"{""21"":1}","{""Flower"":1}",3511
+Heavenreach Lookout,1538,17,2,2,3,Purple,2600,{},"{""21"":1,""14"":1}","{""Flower"":1}",3521
+Heavenreach Lookout,1539,17,2,2,3,Orange,350,{},"{""21"":1,""14"":1}","{""Flower"":1,""Book"":1}",3531
+Magic Wool,1540,17,2,2,3,Gold,50,{},"{""21"":1,""14"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Bronze Wool,1541,17,2,3,1,Blue,7000,{},"{""19"":1}","{""Book"":1}",3511
+Silver Wool,1542,17,2,3,1,Purple,2600,{},"{""19"":1,""21"":1}","{""Book"":1}",3521
+Eastfall Courtyard,1543,17,2,3,1,Orange,350,{},"{""19"":1,""21"":1}","{""Book"":1,""Flower"":1}",3531
+Eastfall Courtyard,1544,17,2,3,1,Gold,50,{},"{""19"":1,""21"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Mistwillow Cove,1545,17,2,3,2,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Mistwillow Cove,1546,17,2,3,2,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Mistwillow Cove,1547,17,2,3,2,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Mistwillow Cove,1548,17,2,3,2,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Jadefall Haven,1549,17,2,3,3,Blue,7000,{},"{""14"":1}","{""Commodity"":1}",3511
+Brown Egg,1550,17,2,3,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Commodity"":1}",3521
+Bronze Egg,1551,17,2,3,3,Orange,350,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Silver Egg,1552,17,2,3,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Skyweft Crossing,1553,17,2,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Skyweft Crossing,1554,17,2,4,1,Purple,2600,{},"{""14"":1}","{""Flower"":1,""Book"":1}",3521
+Skyweft Crossing,1555,17,2,4,1,Orange,350,{},"{""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Skyweft Crossing,1556,17,2,4,1,Gold,50,{},"{""14"":1,""17"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Cloudrift Haven,1557,17,2,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Cloudrift Haven,1558,17,2,4,2,Purple,2600,{},"{""17"":1}","{""Commodity"":1,""Flower"":1}",3521
+Cloudrift Haven,1559,17,2,4,2,Orange,350,{},"{""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Cloudrift Haven,1560,17,2,4,2,Gold,50,{},"{""17"":1,""19"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Skywater Shoals,1561,17,2,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Skywater Shoals,1562,17,2,4,3,Purple,2600,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Skywater Shoals,1563,17,2,4,3,Orange,350,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Skywater Shoals,1564,17,2,4,3,Gold,50,{},"{""19"":1,""21"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Oracle Rotunda,1565,17,3,1,1,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Oracle Rotunda,1566,17,3,1,1,Purple,2600,{},"{""17"":1,""21"":1}","{""Book"":1}",3521
+Oracle Rotunda,1567,17,3,1,1,Orange,350,{},"{""17"":1,""21"":1}","{""Book"":1,""Commodity"":1}",3531
+Oracle Rotunda,1568,17,3,1,1,Gold,50,{},"{""17"":1,""21"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Verdant Shrine,1569,17,3,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Verdant Shrine,1570,17,3,1,2,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Commodity"":1}",3521
+Verdant Shrine,1571,17,3,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3531
+Verdant Shrine,1572,17,3,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Hallowed Cloister,1573,17,3,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Hallowed Cloister,1574,17,3,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Hallowed Cloister,1575,17,3,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Hallowed Cloister,1576,17,3,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Auroral Ascent,1577,17,3,2,1,Blue,7000,"{""Huwei"":1}","{""17"":1}",{},3511
+Auroral Ascent,1578,17,3,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""17"":1}",{},3521
+Auroral Ascent,1579,17,3,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""17"":1}","{""Flower"":1}",3531
+Auroral Ascent,1580,17,3,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""17"":1,""9"":1}","{""Flower"":1}",3541
+Ivorylight Arcade,1581,17,3,2,2,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Ivorylight Arcade,1582,17,3,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""17"":1}",{},3521
+Ivorylight Arcade,1583,17,3,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1}",3531
+Ivorylight Arcade,1584,17,3,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3541
+Seraph Gate,1585,17,3,2,3,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Seraph Gate,1586,17,3,2,3,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Seraph Gate,1587,17,3,2,3,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Book"":1}",3531
+Seraph Gate,1588,17,3,2,3,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Ivoryreach Terrace,1589,17,3,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Ivoryreach Terrace,1590,17,3,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Ivoryreach Terrace,1591,17,3,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Ivoryreach Terrace,1592,17,3,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Timberline Rampart,1593,17,3,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Timberline Rampart,1594,17,3,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Timberline Rampart,1595,17,3,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Timberline Rampart,1596,17,3,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Aerie Court,1597,17,3,3,3,Blue,7000,{},"{""21"":1}","{""Flower"":1}",3511
+Aerie Court,1598,17,3,3,3,Purple,2600,{},"{""21"":1,""14"":1}","{""Flower"":1}",3521
+Aerie Court,1599,17,3,3,3,Orange,350,{},"{""21"":1,""14"":1}","{""Flower"":1,""Book"":1}",3531
+Falko,1600,17,3,3,3,Gold,50,{},"{""21"":1,""14"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Boaro,1601,17,3,4,1,Blue,7000,{},"{""19"":1}","{""Book"":1}",3511
+Mandragora,1602,17,3,4,1,Purple,2600,{},"{""19"":1,""21"":1}","{""Book"":1}",3521
+Zeioletus,1603,17,3,4,1,Orange,350,{},"{""19"":1,""21"":1}","{""Book"":1,""Flower"":1}",3531
+Terragon,1604,17,3,4,1,Gold,50,{},"{""19"":1,""21"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Sylvaerie,1605,17,3,4,2,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Kels,1606,17,3,4,2,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Armopi,1607,17,3,4,2,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Herbote,1608,17,3,4,2,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Nyxarchon,1609,17,3,4,3,Blue,7000,{},"{""14"":1}","{""Commodity"":1}",3511
+Aegiswing,1610,17,3,4,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Commodity"":1}",3521
+Pandarial,1611,17,3,4,3,Orange,350,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Chomusuke,1612,17,3,4,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Cabbage Dog,1613,17,4,1,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Prismora,1614,17,4,1,1,Purple,2600,{},"{""14"":1,""21"":1}","{""Book"":1}",3521
+Luminarch Steed,1615,17,4,1,1,Orange,350,{},"{""14"":1,""21"":1}","{""Book"":1,""Commodity"":1}",3531
+DNTwuliuqi_0525054,1616,17,4,1,1,Gold,50,{},"{""14"":1,""21"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3541
+DNTBDUCK-2607300001,1617,17,4,1,2,Blue,7000,"{""Huwei"":1}","{""17"":1}",{},3511
+Moonplume Garden,1618,17,4,1,2,Purple,2600,"{""Huwei"":1}","{""17"":1}","{""Flower"":1}",3521
+Yoldra,1619,17,4,1,2,Orange,350,"{""Huwei"":1}","{""17"":1}","{""Flower"":1,""Book"":1}",3531
+Hexitty,1620,17,4,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Orchidshade Court,1621,17,4,1,3,Blue,7000,"{""Doushi"":1}","{""21"":1}",{},3511
+Mumpkin,1622,17,4,1,3,Purple,2600,"{""Doushi"":1}","{""21"":1}","{""Book"":1}",3521
+Orchidshade Court,1623,17,4,1,3,Orange,350,"{""Doushi"":1}","{""21"":1}","{""Book"":1,""Flower"":1}",3531
+Orchidshade Court,1624,17,4,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Astralwing Altar,1625,17,4,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Astralwing Altar,1626,17,4,2,1,Purple,2600,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Astralwing Altar,1627,17,4,2,1,Orange,350,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Astralwing Altar,1628,17,4,2,1,Gold,50,{},"{""19"":1,""21"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Silvervow Altar,1629,17,4,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Silvervow Altar,1630,17,4,2,2,Purple,2600,{},"{""17"":1}","{""Commodity"":1,""Flower"":1}",3521
+Silvervow Altar,1631,17,4,2,2,Orange,350,{},"{""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Silvervow Altar,1632,17,4,2,2,Gold,50,{},"{""17"":1,""19"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Ivorywatch Observatory,1633,17,4,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Ivorywatch Observatory,1634,17,4,2,3,Purple,2600,{},"{""14"":1}","{""Flower"":1,""Book"":1}",3521
+Ivorywatch Observatory,1635,17,4,2,3,Orange,350,{},"{""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Ivorywatch Observatory,1636,17,4,2,3,Gold,50,{},"{""14"":1,""17"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Mistborne Sanctum,1637,17,4,3,1,Blue,7000,"{""Shushi"":1}","{""19"":1}",{},3511
+Mistborne Sanctum,1638,17,4,3,1,Purple,2600,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1}",3521
+Mistborne Sanctum,1639,17,4,3,1,Orange,350,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Mistborne Sanctum,1640,17,4,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Violetreach Palace,1641,17,4,3,2,Blue,7000,"{""Xianzhe"":1}","{""17"":1}",{},3511
+Violetreach Palace,1642,17,4,3,2,Purple,2600,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3521
+Violetreach Palace,1643,17,4,3,2,Orange,350,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Violetreach Palace,1644,17,4,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Gildspire Shrine,1645,17,4,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Gildspire Shrine,1646,17,4,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Gildspire Shrine,1647,17,4,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Gildspire Shrine,1648,17,4,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Plumefall Terrace,1649,17,4,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Plumefall Terrace,1650,17,4,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Plumefall Terrace,1651,17,4,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Plumefall Terrace,1652,17,4,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Moonrift Plaza,1653,17,4,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Moonrift Plaza,1654,17,4,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Moonrift Plaza,1655,17,4,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Moonrift Plaza,1656,17,4,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Afterglow Forum,1657,17,4,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Afterglow Forum,1658,17,4,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Afterglow Forum,1659,17,4,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Afterglow Forum,1660,17,4,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Plumewatch Trail,1661,17,5,1,1,Blue,7000,"{""Huwei"":1}","{""17"":1}",{},3511
+Plumewatch Trail,1662,17,5,1,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""17"":1}",{},3521
+Plumewatch Trail,1663,17,5,1,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""17"":1}","{""Flower"":1}",3531
+Plumewatch Trail,1664,17,5,1,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""17"":1,""9"":1}","{""Flower"":1}",3541
+Hoofsong Rise,1665,17,5,1,2,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Hoofsong Rise,1666,17,5,1,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""17"":1}",{},3521
+Hoofsong Rise,1667,17,5,1,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1}",3531
+Hoofsong Rise,1668,17,5,1,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3541
+Gloamwood Bend,1669,17,5,1,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Gloamwood Bend,1670,17,5,1,3,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Commodity"":1}",3521
+Gloamwood Bend,1671,17,5,1,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3531
+Gloamwood Bend,1672,17,5,1,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Jadehush Terrace,1673,17,5,2,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Jadehush Terrace,1674,17,5,2,1,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Jadehush Terrace,1675,17,5,2,1,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Jadehush Terrace,1676,17,5,2,1,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Skyroost Hill,1677,17,5,2,2,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Skyroost Hill,1678,17,5,2,2,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Skyroost Hill,1679,17,5,2,2,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Skyroost Hill,1680,17,5,2,2,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Windrest Grove,1681,17,5,2,3,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Windrest Grove,1682,17,5,2,3,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Windrest Grove,1683,17,5,2,3,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Windrest Grove,1684,17,5,2,3,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Windwhisper Cliff,1685,17,5,3,1,Blue,7000,{},"{""19"":1}","{""Valuables"":1}",3511
+Windwhisper Cliff,1686,17,5,3,1,Purple,2600,{},"{""19"":1,""21"":1}","{""Valuables"":1}",3521
+Windwhisper Cliff,1687,17,5,3,1,Orange,350,{},"{""19"":1,""21"":1}","{""Valuables"":1,""Book"":1}",3531
+Windwhisper Cliff,1688,17,5,3,1,Gold,50,{},"{""19"":1,""21"":1,""17"":1}","{""Valuables"":1,""Book"":1}",3541
+Skyborne Colonnade,1689,17,5,3,2,Blue,7000,{},"{""21"":1}","{""Flower"":1}",3511
+Skyborne Colonnade,1690,17,5,3,2,Purple,2600,{},"{""21"":1,""17"":1}","{""Flower"":1}",3521
+Skyborne Colonnade,1691,17,5,3,2,Orange,350,{},"{""21"":1,""17"":1}","{""Flower"":1,""Book"":1}",3531
+Skyborne Colonnade,1692,17,5,3,2,Gold,50,{},"{""21"":1,""17"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Azurecrest Ascent,1693,17,5,3,3,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Azurecrest Ascent,1694,17,5,3,3,Purple,2600,{},"{""17"":1,""19"":1}","{""Book"":1}",3521
+Azurecrest Ascent,1695,17,5,3,3,Orange,350,{},"{""17"":1,""19"":1}","{""Book"":1,""Commodity"":1}",3531
+Azurecrest Ascent,1696,17,5,3,3,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Elderbough Rotunda,1697,17,5,4,1,Blue,7000,"{""Huwei"":1}","{""14"":1}",{},3511
+Elderbough Rotunda,1698,17,5,4,1,Purple,2600,"{""Huwei"":1}","{""14"":1}","{""Flower"":1}",3521
+Elderbough Rotunda,1699,17,5,4,1,Orange,350,"{""Huwei"":1}","{""14"":1}","{""Flower"":1,""Book"":1}",3531
+Falko Shard,1700,17,5,4,1,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Boaro Shard,1701,17,5,4,2,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Mandragora Shard,1702,17,5,4,2,Purple,2600,"{""Doushi"":1}","{""17"":1}","{""Book"":1}",3521
+Zeioletus Shard,1703,17,5,4,2,Orange,350,"{""Doushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3531
+Terragon Shard,1704,17,5,4,2,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Sylvaerie Shard,1705,17,5,4,3,Blue,7000,"{""Shushi"":1}","{""19"":1}",{},3511
+Kels Shard,1706,17,5,4,3,Purple,2600,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1}",3521
+Armopi Shard,1707,17,5,4,3,Orange,350,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Herbote Shard,1708,17,5,4,3,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Nyxarchon Shard,1709,17,6,1,1,Blue,7000,"{""Xianzhe"":1}","{""21"":1}",{},3511
+Aegiswing Shard,1710,17,6,1,1,Purple,2600,"{""Xianzhe"":1}","{""21"":1}","{""Commodity"":1}",3521
+Pandarial Shard,1711,17,6,1,1,Orange,350,"{""Xianzhe"":1}","{""21"":1}","{""Commodity"":1,""Flower"":1}",3531
+Chomusuke Shard,1712,17,6,1,1,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Cabbage Dog Shard,1713,17,6,1,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Prismora Shard,1714,17,6,1,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Luminarch Steed Shard,1715,17,6,1,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+DNTwuliuqi_0525056,1716,17,6,1,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+DNTBDUCK-2607300004,1717,17,6,1,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Cloudweft Landing,1718,17,6,1,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Yoldra Shard,1719,17,6,1,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Hexitty Shard,1720,17,6,1,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Pillarcrest Vista,1721,17,6,2,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Mumpkin Shard,1722,17,6,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Pillarcrest Vista,1723,17,6,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Pillarcrest Vista,1724,17,6,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Riftbridge Gate,1725,17,6,2,2,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Riftbridge Gate,1726,17,6,2,2,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Riftbridge Gate,1727,17,6,2,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Riftbridge Gate,1728,17,6,2,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Palehaven Lookout,1729,17,6,2,3,Blue,7000,{},"{""21"":1}","{""Flower"":1}",3511
+Palehaven Lookout,1730,17,6,2,3,Purple,2600,{},"{""21"":1,""14"":1}","{""Flower"":1}",3521
+Palehaven Lookout,1731,17,6,2,3,Orange,350,{},"{""21"":1,""14"":1}","{""Flower"":1,""Book"":1}",3531
+Palehaven Lookout,1732,17,6,2,3,Gold,50,{},"{""21"":1,""14"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Dawncascade Grove,1733,17,6,3,1,Blue,7000,{},"{""19"":1}","{""Book"":1}",3511
+Dawncascade Grove,1734,17,6,3,1,Purple,2600,{},"{""19"":1,""21"":1}","{""Book"":1}",3521
+Dawncascade Grove,1735,17,6,3,1,Orange,350,{},"{""19"":1,""21"":1}","{""Book"":1,""Flower"":1}",3531
+Dawncascade Grove,1736,17,6,3,1,Gold,50,{},"{""19"":1,""21"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Azurehaven Cove,1737,17,6,3,2,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Azurehaven Cove,1738,17,6,3,2,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Azurehaven Cove,1739,17,6,3,2,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Azurehaven Cove,1740,17,6,3,2,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Bluehaze Garden,1741,17,6,3,3,Blue,7000,{},"{""14"":1}","{""Commodity"":1}",3511
+Bluehaze Garden,1742,17,6,3,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Commodity"":1}",3521
+Bluehaze Garden,1743,17,6,3,3,Orange,350,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Bluehaze Garden,1744,17,6,3,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Cloudmoor Bridge,1745,17,6,4,1,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Cloudmoor Bridge,1746,17,6,4,1,Purple,2600,{},"{""14"":1}","{""Flower"":1,""Book"":1}",3521
+Cloudmoor Bridge,1747,17,6,4,1,Orange,350,{},"{""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Cloudmoor Bridge,1748,17,6,4,1,Gold,50,{},"{""14"":1,""17"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Springveil Court,1749,17,6,4,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Springveil Court,1750,17,6,4,2,Purple,2600,{},"{""17"":1}","{""Commodity"":1,""Flower"":1}",3521
+Springveil Court,1751,17,6,4,2,Orange,350,{},"{""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Springveil Court,1752,17,6,4,2,Gold,50,{},"{""17"":1,""19"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Cascade Hollow,1753,17,6,4,3,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Cascade Hollow,1754,17,6,4,3,Purple,2600,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Cascade Hollow,1755,17,6,4,3,Orange,350,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Cascade Hollow,1756,17,6,4,3,Gold,50,{},"{""19"":1,""21"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Cloister Grove,1757,17,7,1,1,Blue,7000,{},"{""17"":1}","{""Book"":1}",3511
+Cloister Grove,1758,17,7,1,1,Purple,2600,{},"{""17"":1,""21"":1}","{""Book"":1}",3521
+Cloister Grove,1759,17,7,1,1,Orange,350,{},"{""17"":1,""21"":1}","{""Book"":1,""Commodity"":1}",3531
+Cloister Grove,1760,17,7,1,1,Gold,50,{},"{""17"":1,""21"":1,""9"":1}","{""Book"":1,""Commodity"":1}",3541
+Hallowbough Grove,1761,17,7,1,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Hallowbough Grove,1762,17,7,1,2,Purple,2600,"{""Shushi"":1}","{""17"":1}","{""Commodity"":1}",3521
+Hallowbough Grove,1763,17,7,1,2,Orange,350,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3531
+Hallowbough Grove,1764,17,7,1,2,Gold,50,"{""Shushi"":1,""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Valuables"":1}",3541
+Veilbough Court,1765,17,7,1,3,Blue,7000,"{""Xianzhe"":1}",{},"{""Book"":1}",3511
+Veilbough Court,1766,17,7,1,3,Purple,2600,"{""Xianzhe"":1,""Huwei"":1}",{},"{""Book"":1}",3521
+Veilbough Court,1767,17,7,1,3,Orange,350,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}",{},"{""Book"":1}",3531
+Veilbough Court,1768,17,7,1,3,Gold,50,"{""Xianzhe"":1,""Huwei"":1,""Doushi"":1}","{""9"":1}","{""Book"":1}",3541
+Featherlight Ascent,1769,17,7,2,1,Blue,7000,"{""Huwei"":1}","{""17"":1}",{},3511
+Featherlight Ascent,1770,17,7,2,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}","{""17"":1}",{},3521
+Featherlight Ascent,1771,17,7,2,1,Orange,350,"{""Huwei"":1,""Doushi"":1}","{""17"":1}","{""Flower"":1}",3531
+Featherlight Ascent,1772,17,7,2,1,Gold,50,"{""Huwei"":1,""Doushi"":1}","{""17"":1,""9"":1}","{""Flower"":1}",3541
+Astral Colonnade,1773,17,7,2,2,Blue,7000,"{""Doushi"":1}","{""17"":1}",{},3511
+Astral Colonnade,1774,17,7,2,2,Purple,2600,"{""Doushi"":1,""Shushi"":1}","{""17"":1}",{},3521
+Astral Colonnade,1775,17,7,2,2,Orange,350,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1}",3531
+Astral Colonnade,1776,17,7,2,2,Gold,50,"{""Doushi"":1,""Shushi"":1}","{""17"":1}","{""Book"":1,""Flower"":1}",3541
+Dawnhalo Ascent,1777,17,7,2,3,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Dawnhalo Ascent,1778,17,7,2,3,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Dawnhalo Ascent,1779,17,7,2,3,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Book"":1}",3531
+Dawnhalo Ascent,1780,17,7,2,3,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Valuables"":1,""Book"":1}",3541
+Cloudbound Annex,1781,17,7,3,1,Blue,7000,"{""Xianzhe"":1}",{},"{""Valuables"":1}",3511
+Cloudbound Annex,1782,17,7,3,1,Purple,2600,"{""Xianzhe"":1,""Doushi"":1}",{},"{""Valuables"":1}",3521
+Cloudbound Annex,1783,17,7,3,1,Orange,350,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}",{},"{""Valuables"":1}",3531
+Cloudbound Annex,1784,17,7,3,1,Gold,50,"{""Xianzhe"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Valuables"":1}",3541
+Ivoryshade Court,1785,17,7,3,2,Blue,7000,"{""Shushi"":1}",{},"{""Commodity"":1}",3511
+Ivoryshade Court,1786,17,7,3,2,Purple,2600,"{""Shushi"":1,""Doushi"":1}",{},"{""Commodity"":1}",3521
+Ivoryshade Court,1787,17,7,3,2,Orange,350,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}",{},"{""Commodity"":1}",3531
+Ivoryshade Court,1788,17,7,3,2,Gold,50,"{""Shushi"":1,""Doushi"":1,""Huwei"":1}","{""9"":1}","{""Commodity"":1}",3541
+Skyreach Court,1789,17,7,3,3,Blue,7000,{},"{""21"":1}","{""Flower"":1}",3511
+Skyreach Court,1790,17,7,3,3,Purple,2600,{},"{""21"":1,""14"":1}","{""Flower"":1}",3521
+Skyreach Court,1791,17,7,3,3,Orange,350,{},"{""21"":1,""14"":1}","{""Flower"":1,""Book"":1}",3531
+Skyreach Court,1792,17,7,3,3,Gold,50,{},"{""21"":1,""14"":1,""9"":1}","{""Flower"":1,""Book"":1}",3541
+Oathbound Span,1793,17,7,4,1,Blue,7000,{},"{""19"":1}","{""Book"":1}",3511
+Oathbound Span,1794,17,7,4,1,Purple,2600,{},"{""19"":1,""21"":1}","{""Book"":1}",3521
+Oathbound Span,1795,17,7,4,1,Orange,350,{},"{""19"":1,""21"":1}","{""Book"":1,""Flower"":1}",3531
+Oathbound Span,1796,17,7,4,1,Gold,50,{},"{""19"":1,""21"":1,""9"":1}","{""Book"":1,""Flower"":1}",3541
+Plumefall Quay,1797,17,7,4,2,Blue,7000,{},"{""17"":1}","{""Valuables"":1}",3511
+Universal Legendary Fantomon Shard,1798,17,7,4,2,Purple,2600,{},"{""17"":1,""19"":1}","{""Valuables"":1}",3521
+Universal Epic Fantomon Shard,1799,17,7,4,2,Orange,350,{},"{""17"":1,""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Plumefall Quay,1800,17,7,4,2,Gold,50,{},"{""17"":1,""19"":1,""9"":1}","{""Valuables"":1,""Commodity"":1}",3541
+Riftworn Road,1801,17,7,4,3,Blue,7000,{},"{""14"":1}","{""Commodity"":1}",3511
+Riftworn Road,1802,17,7,4,3,Purple,2600,{},"{""14"":1,""17"":1}","{""Commodity"":1}",3521
+Riftworn Road,1803,17,7,4,3,Orange,350,{},"{""14"":1,""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Riftworn Road,1804,17,7,4,3,Gold,50,{},"{""14"":1,""17"":1,""9"":1}","{""Commodity"":1,""Flower"":1}",3541
+Vespervine Perch,1805,17,8,1,1,Blue,7000,{},"{""14"":1}","{""Book"":1}",3511
+Vespervine Perch,1806,17,8,1,1,Purple,2600,{},"{""14"":1,""21"":1}","{""Book"":1}",3521
+Vespervine Perch,1807,17,8,1,1,Orange,350,{},"{""14"":1,""21"":1}","{""Book"":1,""Commodity"":1}",3531
+Vespervine Perch,1808,17,8,1,1,Gold,50,{},"{""14"":1,""21"":1,""17"":1}","{""Book"":1,""Commodity"":1}",3541
+Duskwing Cloister,1809,17,8,1,2,Blue,7000,"{""Huwei"":1}","{""17"":1}",{},3511
+Duskwing Cloister,1810,17,8,1,2,Purple,2600,"{""Huwei"":1}","{""17"":1}","{""Flower"":1}",3521
+Duskwing Cloister,1811,17,8,1,2,Orange,350,"{""Huwei"":1}","{""17"":1}","{""Flower"":1,""Book"":1}",3531
+Duskwing Cloister,1812,17,8,1,2,Gold,50,"{""Huwei"":1}","{""9"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Violetmist Walk,1813,17,8,1,3,Blue,7000,"{""Doushi"":1}","{""21"":1}",{},3511
+Violetmist Walk,1814,17,8,1,3,Purple,2600,"{""Doushi"":1}","{""21"":1}","{""Book"":1}",3521
+Violetmist Walk,1815,17,8,1,3,Orange,350,"{""Doushi"":1}","{""21"":1}","{""Book"":1,""Flower"":1}",3531
+Violetmist Walk,1816,17,8,1,3,Gold,50,"{""Doushi"":1}","{""9"":1}","{""Book"":1,""Flower"":1,""Commodity"":1}",3541
+Starcrown Terrace,1817,17,8,2,1,Blue,7000,{},{},"{""Valuables"":1,""Commodity"":1}",3511
+Starcrown Terrace,1818,17,8,2,1,Purple,2600,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1}",3521
+Starcrown Terrace,1819,17,8,2,1,Orange,350,{},"{""19"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3531
+Starcrown Terrace,1820,17,8,2,1,Gold,50,{},"{""19"":1,""21"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Moonveil Ascent,1821,17,8,2,2,Blue,7000,{},{},"{""Commodity"":1,""Flower"":1}",3511
+Moonveil Ascent,1822,17,8,2,2,Purple,2600,{},"{""17"":1}","{""Commodity"":1,""Flower"":1}",3521
+Moonveil Ascent,1823,17,8,2,2,Orange,350,{},"{""17"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3531
+Moonveil Ascent,1824,17,8,2,2,Gold,50,{},"{""17"":1,""19"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Cloudspire Altar,1825,17,8,2,3,Blue,7000,{},{},"{""Flower"":1,""Book"":1}",3511
+Cloudspire Altar,1826,17,8,2,3,Purple,2600,{},"{""14"":1}","{""Flower"":1,""Book"":1}",3521
+Cloudspire Altar,1827,17,8,2,3,Orange,350,{},"{""14"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3531
+Cloudspire Altar,1828,17,8,2,3,Gold,50,{},"{""14"":1,""17"":1}","{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Mistveil Sanctuary,1829,17,8,3,1,Blue,7000,"{""Shushi"":1}","{""19"":1}",{},3511
+Mistveil Sanctuary,1830,17,8,3,1,Purple,2600,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1}",3521
+Mistveil Sanctuary,1831,17,8,3,1,Orange,350,"{""Shushi"":1}","{""19"":1}","{""Valuables"":1,""Commodity"":1}",3531
+Mistveil Sanctuary,1832,17,8,3,1,Gold,50,"{""Shushi"":1}","{""9"":1}","{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Amethyst Pavilion,1833,17,8,3,2,Blue,7000,"{""Xianzhe"":1}","{""17"":1}",{},3511
+Amethyst Pavilion,1834,17,8,3,2,Purple,2600,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1}",3521
+Amethyst Pavilion,1835,17,8,3,2,Orange,350,"{""Xianzhe"":1}","{""17"":1}","{""Commodity"":1,""Flower"":1}",3531
+Amethyst Pavilion,1836,17,8,3,2,Gold,50,"{""Xianzhe"":1}","{""9"":1}","{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Sunquill Hall,1837,17,8,3,3,Blue,7000,"{""Doushi"":1,""Shushi"":1}",{},{},3511
+Sunquill Hall,1838,17,8,3,3,Purple,2600,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1}",3521
+Sunquill Hall,1839,17,8,3,3,Orange,350,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1}",3531
+Sunquill Hall,1840,17,8,3,3,Gold,50,"{""Doushi"":1,""Shushi"":1}",{},"{""Commodity"":1,""Flower"":1,""Book"":1}",3541
+Daybreak Court,1841,17,8,4,1,Blue,7000,"{""Huwei"":1,""Doushi"":1}",{},{},3511
+Daybreak Court,1842,17,8,4,1,Purple,2600,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1}",3521
+Daybreak Court,1843,17,8,4,1,Orange,350,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1}",3531
+Daybreak Court,1844,17,8,4,1,Gold,50,"{""Huwei"":1,""Doushi"":1}",{},"{""Flower"":1,""Book"":1,""Valuables"":1}",3541
+Cloudrift Grounds,1845,17,8,4,2,Blue,7000,"{""Huwei"":1,""Xianzhe"":1}",{},{},3511
+Cloudrift Grounds,1846,17,8,4,2,Purple,2600,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1}",3521
+Cloudrift Grounds,1847,17,8,4,2,Orange,350,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1}",3531
+Cloudrift Grounds,1848,17,8,4,2,Gold,50,"{""Huwei"":1,""Xianzhe"":1}",{},"{""Valuables"":1,""Commodity"":1,""Flower"":1}",3541
+Hushlight Court,1849,17,8,4,3,Blue,7000,"{""Shushi"":1,""Xianzhe"":1}",{},{},3511
+Hushlight Court,1850,17,8,4,3,Purple,2600,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1}",3521
+Hushlight Court,1851,17,8,4,3,Orange,350,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1}",3531
+Hushlight Court,1852,17,8,4,3,Gold,50,"{""Shushi"":1,""Xianzhe"":1}",{},"{""Book"":1,""Flower"":1,""Commodity"":1}",3541

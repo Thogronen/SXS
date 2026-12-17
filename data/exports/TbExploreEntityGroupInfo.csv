@@ -1,0 +1,19 @@
+﻿name_en,Id,GroupId,EntityGroups,Weights
+,0,0,[],[]
+Rolla,1,1,"[62,63,40,41,42,43]","[1250,1250,1200,1200,1200,1200]"
+Dawnium,2,2,"[50,1100,20]","[1000,160,200]"
+Affection Token,3,3,"[60,51,1101]","[601,160,50]"
+Skill Shard Voucher,4,4,"[52,1102,80,66,67,68]","[30,15,50,150,150,110]"
+Guild Token,5,5,"[53,1110,81]","[10,3,10]"
+Balanced,6,6,[65],[1]
+Arena Token,7,7,[54],[1]
+Abundance Leaf,11,11,[1100],[100]
+Alloy Gear,12,12,[1101],[100]
+Shimmer Scale,13,13,[1102],[100]
+Blade Coin,14,14,[1110],[100]
+Luminium,15,15,[68],[100]
+Voucher,16,16,[80],[100]
+Auroradrasil Energy,17,17,[81],[100]
+Aethyrine Crest,18,18,[66],[100]
+Points,19,19,[67],[100]
+Starfall Echo,20,20,[65],[100]

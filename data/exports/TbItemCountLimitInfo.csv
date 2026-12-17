@@ -1,0 +1,5 @@
+﻿name_en,ClassId,MaxCount,OverflowType,ItemInfo
+Primal Destiny Fruit,56,9223372036854775807,MoreDrop,
+Stamina,57,1200,MoreSendMail,
+Arena Reset Attempt,108,5,MoreDrop,
+Arena Ticket,109,30,MoreDrop,

@@ -1,0 +1,881 @@
+﻿name_en,MapGroupId,RegionId,NodeId,StageId,SeasonStageCombatRating,SeasonLevel,SeasonSubRank,DiffSeasonStageCombatRating,DiffSeasonLevel,DiffSeasonSubRank,Season,SeasonScore,TravelNodeBaseRewardAddCount,TravelNodeBaseRewardAddPercent,TravelNodeExtraRewardAddProbability,GeographyPath
+Abundance Leaf,11,1,1,15001,6190000,129,Saint1,6190000,129,Saint1,3,40,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,2,15002,6560000,133,Saint1,6560000,133,Saint1,3,80,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,3,15003,6960000,134,Saint1,6960000,134,Saint1,3,120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,4,15004,7310000,134,Saint1,7310000,134,Saint1,3,160,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,5,15005,7700000,136,Saint1,7700000,136,Saint1,3,200,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,6,15006,8100000,137,Saint1,8100000,137,Saint1,3,240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,7,15007,8530000,140,Saint1,8530000,140,Saint1,3,280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,8,15008,8990000,136,Saint1,8990000,136,Saint1,3,320,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,9,15009,9480000,144,Saint1,9480000,144,Saint1,3,360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,10,15010,10000000,148,Saint1,10000000,148,Saint1,3,400,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,11,15011,10550000,151,Saint1,10550000,151,Saint1,3,440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,12,15012,11140000,146,Saint1,11140000,146,Saint1,3,480,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,13,15013,11770000,156,Saint1,11770000,156,Saint1,3,520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,14,15014,12450000,156,Saint1,12450000,156,Saint1,3,560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,15,15015,13160000,159,Saint1,13160000,159,Saint1,3,600,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,16,15016,13930000,156,Saint1,13930000,156,Saint1,3,640,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,17,15017,14750000,166,Saint1,14750000,166,Saint1,3,680,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,18,15018,15630000,172,Saint1,15630000,172,Saint1,3,720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,19,15019,16570000,179,Saint1,16570000,179,Saint1,3,760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,1,20,15020,17580000,165,Saint1,17580000,165,Saint1,3,800,6,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,1,15021,18460000,187,Saint1,18460000,187,Saint1,3,840,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,2,15022,19410000,188,Saint1,19410000,188,Saint1,3,880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,3,15023,20410000,194,Saint1,20410000,194,Saint1,3,920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,4,15024,21470000,194,Saint1,21470000,194,Saint1,3,960,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,5,15025,22600000,202,Saint1,22600000,202,Saint1,3,1000,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,6,15026,23800000,205,Saint1,23800000,205,Saint1,3,1040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,7,15027,25080000,210,Saint1,25080000,210,Saint1,3,1080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,8,15028,26440000,210,Saint1,26440000,210,Saint1,3,1120,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,9,15029,27890000,219,Saint1,27890000,219,Saint1,3,1160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,10,15030,29430000,221,Saint1,29430000,221,Saint1,3,1200,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,11,15031,31080000,228,Saint1,31080000,228,Saint1,3,1240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,12,15032,32840000,227,Saint1,32840000,227,Saint1,3,1280,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,13,15033,34710000,234,Saint1,34710000,234,Saint1,3,1320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,14,15034,36720000,238,Saint1,36720000,238,Saint1,3,1360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,15,15035,38860000,242,Saint1,38860000,242,Saint1,3,1400,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,16,15036,41140000,241,Saint1,41140000,241,Saint1,3,1440,4,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,17,15037,43590000,250,Saint1,43590000,250,Saint1,3,1480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,18,15038,46210000,252,Saint1,46210000,252,Saint1,3,1520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,19,15039,49020000,258,Saint1,49020000,258,Saint1,3,1560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,2,20,15040,52030000,253,Saint1,52030000,253,Saint1,3,1600,6,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,1,15041,54650000,265,Saint1,54650000,265,Saint1,3,1640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,2,15042,57440000,268,Saint1,57440000,268,Saint1,3,1680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,3,15043,60400000,271,Saint1,60400000,271,Saint1,3,1720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,4,15044,63550000,265,Saint1,63550000,265,Saint1,3,1760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,5,15045,66900000,278,Saint1,66900000,278,Saint1,3,1800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,6,15046,70450000,280,Saint1,70450000,280,Saint1,3,1840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,7,15047,74230000,286,Saint1,74230000,286,Saint1,3,1880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,8,15048,78260000,279,Saint1,78260000,279,Saint1,3,1920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,9,15049,82550000,294,Saint1,82550000,294,Saint1,3,1960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,10,15050,87120000,296,Saint1,87120000,296,Saint1,3,2000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,11,15051,92000000,298,Saint1,92000000,298,Saint1,3,2040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,12,15052,97200000,295,Saint1,97200000,295,Saint1,3,2080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,13,15053,102750000,306,Saint1,102750000,306,Saint1,3,2120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,14,15054,108680000,308,Saint1,108680000,308,Saint1,3,2160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,15,15055,115010000,315,Saint1,115010000,315,Saint1,3,2200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,16,15056,121780000,315,Saint1,121780000,315,Saint1,3,2240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,17,15057,129030000,325,Saint1,129030000,325,Saint1,3,2280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,18,15058,136780000,327,Saint1,136780000,327,Saint1,3,2320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,19,15059,145080000,331,Saint1,145080000,331,Saint1,3,2360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,3,20,15060,153980000,326,Saint1,153980000,326,Saint1,3,2400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,1,15061,161820000,339,Saint1,161820000,339,Saint1,3,2440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,2,15062,170190000,341,Saint1,170190000,341,Saint1,3,2480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,3,15063,179160000,351,Saint1,179160000,351,Saint1,3,2520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,4,15064,188760000,339,Saint1,188760000,339,Saint1,3,2560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,5,15065,199050000,368,Saint1,199050000,368,Saint1,3,2600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,6,15066,210090000,377,Saint1,210090000,377,Saint1,3,2640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,7,15067,221940000,384,Saint1,221940000,384,Saint1,3,2680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,8,15068,234690000,369,Saint1,234690000,369,Saint1,3,2720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,9,15069,248400000,401,Saint1,248400000,401,Saint1,3,2760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,10,15070,263170000,405,Saint1,263170000,405,Saint1,3,2800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,11,15071,279090000,414,Saint1,279090000,414,Saint1,3,2840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,12,15072,296270000,404,Saint1,296270000,404,Saint1,3,2880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,13,15073,314820000,426,Saint1,314820000,426,Saint1,3,2920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,14,15074,334880000,433,Saint1,334880000,433,Saint1,3,2960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,15,15075,356600000,439,Saint1,356600000,439,Saint1,3,3000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,16,15076,380130000,440,Saint1,380130000,440,Saint1,3,3040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,17,15077,405650000,454,Saint1,405650000,454,Saint1,3,3080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,18,15078,433360000,459,Saint1,433360000,459,Saint1,3,3120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,19,15079,463490000,481,Saint1,463490000,481,Saint1,3,3160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Abundance Leaf,11,4,20,15080,496280000,452,Saint1,496280000,452,Saint1,3,3200,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Alloy Gear,12,1,1,15101,21130000,154,Legend1,521000000,505,Saint1,4,40,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,2,15102,21560000,161,Legend1,547000000,509,Saint1,4,80,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,3,15103,22000000,163,Legend1,576000000,511,Saint1,4,120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,4,15104,22460000,147,Legend1,606000000,505,Saint1,4,160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,5,15105,22930000,164,Legend1,638000000,517,Saint1,4,200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,6,15106,23410000,164,Legend1,672000000,519,Saint1,4,240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,7,15107,23920000,165,Legend1,708000000,524,Saint1,4,280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,8,15108,24440000,147,Legend1,746000000,518,Saint1,4,320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,9,15109,24980000,168,Legend1,787000000,530,Saint1,4,360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,10,15110,25530000,170,Legend1,831000000,533,Saint1,4,400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,11,15111,26110000,171,Legend1,877000000,536,Saint1,4,440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,12,15112,26710000,165,Legend1,927000000,531,Saint1,4,480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,13,15113,27320000,175,Legend1,980000000,543,Saint1,4,520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,14,15114,27960000,174,Legend1,1036000000,545,Saint1,4,560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,15,15115,28620000,176,Legend1,1097000000,550,Saint1,4,600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,16,15116,29310000,166,Legend1,1161000000,550,Saint1,4,640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,17,15117,30020000,178,Legend1,1230000000,557,Saint1,4,680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,18,15118,30760000,179,Legend1,1304000000,560,Saint1,4,720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,19,15119,31520000,179,Legend1,1383000000,564,Saint1,4,760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,1,20,15120,32320000,176,Legend1,1468000000,554,Saint1,4,800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,1,15121,32960000,180,Legend1,1513000000,569,Saint1,4,840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,2,15122,33630000,179,Legend1,1559000000,569,Saint1,4,880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,3,15123,34320000,183,Legend1,1607000000,573,Saint1,4,920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,4,15124,35030000,178,Legend1,1658000000,571,Saint1,4,960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,5,15125,35770000,186,Legend1,1710000000,576,Saint1,4,1000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,6,15126,36530000,187,Legend1,1764000000,578,Saint1,4,1040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,7,15127,37310000,187,Legend1,1821000000,580,Saint1,4,1080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,8,15128,38120000,179,Legend1,1881000000,578,Saint1,4,1120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,9,15129,38960000,188,Legend1,1942000000,584,Saint1,4,1160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,10,15130,39830000,188,Legend1,2007000000,584,Saint1,4,1200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,11,15131,40730000,191,Legend1,2074000000,588,Saint1,4,1240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,12,15132,41660000,186,Legend1,2144000000,586,Saint1,4,1280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,13,15133,42620000,195,Legend1,2218000000,592,Saint1,4,1320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,14,15134,43620000,197,Legend1,2294000000,594,Saint1,4,1360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,15,15135,44650000,197,Legend1,2375000000,596,Saint1,4,1400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,16,15136,45730000,188,Legend1,2458000000,589,Saint1,4,1440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,17,15137,46830000,199,Legend1,2546000000,600,Saint1,4,1480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,18,15138,47980000,198,Legend1,2638000000,600,Saint1,4,1520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,19,15139,49180000,200,Legend1,2733000000,604,Saint1,4,1560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,2,20,15140,50410000,197,Legend1,2834000000,594,Saint1,4,1600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,3,1,15141,51420000,203,Legend1,2939000000,609,Saint1,4,1640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,2,15142,52460000,205,Legend1,3049000000,611,Saint1,4,1680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,3,15143,53540000,206,Legend1,3165000000,613,Saint1,4,1720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,4,15144,54650000,199,Legend1,3286000000,606,Saint1,4,1760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,5,15145,55800000,209,Legend1,3413000000,618,Saint1,4,1800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,6,15146,56980000,208,Legend1,3546000000,618,Saint1,4,1840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,7,15147,58210000,213,Legend1,3686000000,622,Saint1,4,1880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,8,15148,59470000,203,Legend1,3832000000,615,Saint1,4,1920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,9,15149,60780000,217,Legend1,3987000000,627,Saint1,4,1960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,10,15150,62140000,220,Legend1,4149000000,629,Saint1,4,2000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,11,15151,63540000,222,Legend1,4319000000,632,Saint1,4,2040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,12,15152,64990000,205,Legend1,4498000000,631,Saint1,4,2080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,13,15153,66490000,228,Legend1,4687000000,637,Saint1,4,2120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,14,15154,68050000,227,Legend1,4885000000,637,Saint1,4,2160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,15,15155,69660000,231,Legend1,5094000000,640,Saint1,4,2200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,16,15156,71330000,229,Legend1,5314000000,640,Saint1,4,2240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,17,15157,73060000,234,Legend1,5546000000,640,Saint1,4,2280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,18,15158,74850000,236,Legend1,5791000000,640,Saint1,4,2320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,19,15159,76710000,237,Legend1,6049000000,640,Saint1,4,2360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,3,20,15160,78640000,222,Legend1,6321000000,640,Saint1,4,2400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,1,15161,80220000,240,Legend1,6608000000,640,Saint1,4,2440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,2,15162,81840000,239,Legend1,6912000000,640,Saint1,4,2480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,3,15163,83520000,243,Legend1,7232000000,640,Saint1,4,2520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,4,15164,85250000,234,Legend1,7571000000,640,Saint1,4,2560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,5,15165,87040000,247,Legend1,7930000000,640,Saint1,4,2600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,6,15166,88890000,250,Legend1,8309000000,640,Saint1,4,2640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,7,15167,90800000,252,Legend1,8710000000,640,Saint1,4,2680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,8,15168,92770000,240,Legend1,9135000000,640,Saint1,4,2720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,9,15169,94820000,256,Legend1,9586000000,640,Saint1,4,2760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,10,15170,96930000,256,Legend1,10063000000,640,Saint1,4,2800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,11,15171,99120000,261,Legend1,10570000000,640,Saint1,4,2840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,12,15172,101380000,247,Legend1,11107000000,640,Saint1,4,2880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,13,15173,103730000,263,Legend1,11678000000,640,Saint1,4,2920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,14,15174,106150000,264,Legend1,12284000000,640,Saint1,4,2960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,15,15175,108670000,265,Legend1,12928000000,640,Saint1,4,3000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,16,15176,111270000,257,Legend1,13612000000,640,Saint1,4,3040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,17,15177,113970000,268,Legend1,14341000000,640,Saint1,4,3080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,18,15178,116770000,267,Legend1,15116000000,640,Saint1,4,3120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,19,15179,119670000,270,Legend1,15941000000,640,Saint1,4,3160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,4,20,15180,122680000,260,Legend1,16821000000,640,Saint1,4,3200,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,5,1,15181,125000000,271,Legend1,16821000000,640,Saint1,4,3240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,2,15182,127000000,274,Legend1,16821000000,640,Saint1,4,3280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,3,15183,130000000,273,Legend1,16821000000,640,Saint1,4,3320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,4,15184,132000000,268,Legend1,16821000000,640,Saint1,4,3360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,5,15185,135000000,277,Legend1,16821000000,640,Saint1,4,3400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,6,15186,138000000,277,Legend1,16821000000,640,Saint1,4,3440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,7,15187,141000000,281,Legend1,16821000000,640,Saint1,4,3480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,8,15188,144000000,274,Legend1,16821000000,640,Saint1,4,3520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,9,15189,147000000,284,Legend1,16821000000,640,Saint1,4,3560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,10,15190,151000000,287,Legend1,16821000000,640,Saint1,4,3600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,11,15191,154000000,289,Legend1,16821000000,640,Saint1,4,3640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,12,15192,158000000,277,Legend1,16821000000,640,Saint1,4,3680,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,13,15193,161000000,295,Legend1,16821000000,640,Saint1,4,3720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,14,15194,165000000,295,Legend1,16821000000,640,Saint1,4,3760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,15,15195,169000000,297,Legend1,16821000000,640,Saint1,4,3800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,16,15196,173000000,292,Legend1,16821000000,640,Saint1,4,3840,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,17,15197,177000000,299,Legend1,16821000000,640,Saint1,4,3880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,18,15198,182000000,300,Legend1,16821000000,640,Saint1,4,3920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,19,15199,186000000,301,Legend1,16821000000,640,Saint1,4,3960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,5,20,15200,191000000,298,Legend1,16821000000,640,Saint1,4,4000,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,1,15201,195000000,306,Legend1,16821000000,640,Saint1,4,4040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,2,15202,199000000,305,Legend1,16821000000,640,Saint1,4,4080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,3,15203,203000000,308,Legend1,16821000000,640,Saint1,4,4120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,4,15204,207000000,300,Legend1,16821000000,640,Saint1,4,4160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,5,15205,211000000,310,Legend1,16821000000,640,Saint1,4,4200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,6,15206,216000000,317,Legend1,16821000000,640,Saint1,4,4240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,7,15207,220000000,315,Legend1,16821000000,640,Saint1,4,4280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,8,15208,225000000,308,Legend1,16821000000,640,Saint1,4,4320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,9,15209,230000000,323,Legend1,16821000000,640,Saint1,4,4360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,10,15210,235000000,323,Legend1,16821000000,640,Saint1,4,4400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,11,15211,241000000,327,Legend1,16821000000,640,Saint1,4,4440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,12,15212,246000000,308,Legend1,16821000000,640,Saint1,4,4480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,13,15213,252000000,328,Legend1,16821000000,640,Saint1,4,4520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,14,15214,258000000,329,Legend1,16821000000,640,Saint1,4,4560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,15,15215,264000000,330,Legend1,16821000000,640,Saint1,4,4600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,16,15216,270000000,327,Legend1,16821000000,640,Saint1,4,4640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,17,15217,277000000,334,Legend1,16821000000,640,Saint1,4,4680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,18,15218,284000000,334,Legend1,16821000000,640,Saint1,4,4720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,19,15219,291000000,337,Legend1,16821000000,640,Saint1,4,4760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,6,20,15220,298000000,326,Legend1,16821000000,640,Saint1,4,4800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Alloy Gear,12,7,1,15221,304000000,338,Legend1,16821000000,640,Saint1,4,4840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,2,15222,310000000,340,Legend1,16821000000,640,Saint1,4,4880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,3,15223,317000000,342,Legend1,16821000000,640,Saint1,4,4920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,4,15224,323000000,335,Legend1,16821000000,640,Saint1,4,4960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,5,15225,330000000,350,Legend1,16821000000,640,Saint1,4,5000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,6,15226,337000000,350,Legend1,16821000000,640,Saint1,4,5040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,7,15227,344000000,356,Legend1,16821000000,640,Saint1,4,5080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,8,15228,352000000,344,Legend1,16821000000,640,Saint1,4,5120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,9,15229,359000000,358,Legend1,16821000000,640,Saint1,4,5160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,10,15230,367000000,361,Legend1,16821000000,640,Saint1,4,5200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,11,15231,376000000,360,Legend1,16821000000,640,Saint1,4,5240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,12,15232,384000000,351,Legend1,16821000000,640,Saint1,4,5280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,13,15233,393000000,364,Legend1,16821000000,640,Saint1,4,5320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,14,15234,402000000,364,Legend1,16821000000,640,Saint1,4,5360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,15,15235,412000000,367,Legend1,16821000000,640,Saint1,4,5400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,16,15236,422000000,362,Legend1,16821000000,640,Saint1,4,5440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,17,15237,432000000,368,Legend1,16821000000,640,Saint1,4,5480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,18,15238,443000000,370,Legend1,16821000000,640,Saint1,4,5520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,19,15239,454000000,372,Legend1,16821000000,640,Saint1,4,5560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,7,20,15240,465000000,362,Legend1,16821000000,640,Saint1,4,5600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,1,15241,474000000,378,Legend1,16821000000,640,Saint1,4,5640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,2,15242,484000000,378,Legend1,16821000000,640,Saint1,4,5680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,3,15243,494000000,384,Legend1,16821000000,640,Saint1,4,5720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,4,15244,504000000,370,Legend1,16821000000,640,Saint1,4,5760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,5,15245,515000000,386,Legend1,16821000000,640,Saint1,4,5800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,6,15246,526000000,386,Legend1,16821000000,640,Saint1,4,5840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,7,15247,537000000,386,Legend1,16821000000,640,Saint1,4,5880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,8,15248,549000000,383,Legend1,16821000000,640,Saint1,4,5920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,9,15249,561000000,387,Legend1,16821000000,640,Saint1,4,5960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,10,15250,573000000,387,Legend1,16821000000,640,Saint1,4,6000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,11,15251,586000000,388,Legend1,16821000000,640,Saint1,4,6040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,12,15252,600000000,386,Legend1,16821000000,640,Saint1,4,6080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,13,15253,614000000,393,Legend1,16821000000,640,Saint1,4,6120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,14,15254,628000000,395,Legend1,16821000000,640,Saint1,4,6160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,15,15255,643000000,398,Legend1,16821000000,640,Saint1,4,6200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,16,15256,658000000,387,Legend1,16821000000,640,Saint1,4,6240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,17,15257,674000000,405,Legend1,16821000000,640,Saint1,4,6280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,18,15258,691000000,405,Legend1,16821000000,640,Saint1,4,6320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,19,15259,708000000,408,Legend1,16821000000,640,Saint1,4,6360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Alloy Gear,12,8,20,15260,726000000,391,Legend1,16821000000,640,Saint1,4,6400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Shimmer Scale,13,1,1,15301,67230000,181,Angel1,762000000,417,Legend1,5,40,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,2,15302,68600000,182,Angel1,801000000,419,Legend1,5,80,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,3,15303,70000000,191,Angel1,842000000,426,Legend1,5,120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,4,15304,71450000,172,Angel1,886000000,417,Legend1,5,160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,5,15305,72950000,193,Angel1,932000000,433,Legend1,5,200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,6,15306,74500000,194,Angel1,982000000,434,Legend1,5,240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,7,15307,76100000,195,Angel1,1035000000,440,Legend1,5,280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,8,15308,77760000,185,Angel1,1091000000,433,Legend1,5,320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,9,15309,79470000,197,Angel1,1151000000,445,Legend1,5,360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,10,15310,81240000,197,Angel1,1215000000,448,Legend1,5,400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,11,15311,83080000,202,Angel1,1284000000,459,Legend1,5,440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,12,15312,84970000,195,Angel1,1358000000,447,Legend1,5,480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,13,15313,86940000,203,Angel1,1436000000,471,Legend1,5,520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,14,15314,88970000,204,Angel1,1520000000,474,Legend1,5,560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,15,15315,91080000,206,Angel1,1611000000,483,Legend1,5,600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,16,15316,93260000,200,Angel1,1708000000,473,Legend1,5,640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,17,15317,95520000,206,Angel1,1811000000,494,Legend1,5,680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,18,15318,97870000,206,Angel1,1923000000,496,Legend1,5,720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,19,15319,100300000,209,Angel1,2043000000,506,Legend1,5,760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,1,20,15320,102830000,204,Angel1,2172000000,497,Legend1,5,800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,2,1,15321,104880000,211,Angel1,2281000000,517,Legend1,5,840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,2,15322,107000000,210,Angel1,2396000000,519,Legend1,5,880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,3,15323,109200000,215,Angel1,2519000000,527,Legend1,5,920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,4,15324,111460000,205,Angel1,2649000000,516,Legend1,5,960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,5,15325,113800000,214,Angel1,2789000000,536,Legend1,5,1000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,6,15326,116220000,214,Angel1,2937000000,538,Legend1,5,1040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,7,15327,118720000,216,Angel1,3095000000,546,Legend1,5,1080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,8,15328,121300000,210,Angel1,3264000000,537,Legend1,5,1120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,9,15329,123970000,218,Angel1,3444000000,556,Legend1,5,1160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,10,15330,126740000,217,Angel1,3636000000,558,Legend1,5,1200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,11,15331,129600000,223,Angel1,3841000000,566,Legend1,5,1240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,12,15332,132560000,213,Angel1,4061000000,557,Legend1,5,1280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,13,15333,135620000,224,Angel1,4296000000,575,Legend1,5,1320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,14,15334,138790000,224,Angel1,4548000000,577,Legend1,5,1360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,15,15335,142080000,225,Angel1,4818000000,585,Legend1,5,1400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,16,15336,145480000,219,Angel1,5108000000,577,Legend1,5,1440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,17,15337,149010000,228,Angel1,5418000000,594,Legend1,5,1480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,18,15338,152670000,227,Angel1,5752000000,596,Legend1,5,1520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,19,15339,156460000,231,Angel1,6111000000,604,Legend1,5,1560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,2,20,15340,160400000,225,Angel1,6496000000,597,Legend1,5,1600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,3,1,15341,163610000,233,Angel1,6821000000,612,Legend1,5,1640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,2,15342,166920000,232,Angel1,7167000000,614,Legend1,5,1680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,3,15343,170340000,238,Angel1,7534000000,620,Legend1,5,1720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,4,15344,173870000,227,Angel1,7925000000,612,Legend1,5,1760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,5,15345,177520000,240,Angel1,8341000000,627,Legend1,5,1800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,6,15346,181290000,239,Angel1,8784000000,629,Legend1,5,1840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,7,15347,185190000,246,Angel1,9257000000,635,Legend1,5,1880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,8,15348,189220000,232,Angel1,9761000000,628,Legend1,5,1920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,9,15349,193390000,250,Angel1,10299000000,642,Legend1,5,1960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,10,15350,197700000,248,Angel1,10874000000,644,Legend1,5,2000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,11,15351,202160000,254,Angel1,11489000000,650,Legend1,5,2040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,12,15352,206780000,239,Angel1,12146000000,643,Legend1,5,2080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,13,15353,211560000,256,Angel1,12849000000,657,Legend1,5,2120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,14,15354,216510000,255,Angel1,13603000000,659,Legend1,5,2160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,15,15355,221630000,260,Angel1,14410000000,665,Legend1,5,2200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,16,15356,226940000,250,Angel1,15276000000,659,Legend1,5,2240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,17,15357,232450000,262,Angel1,16205000000,672,Legend1,5,2280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,18,15358,238160000,262,Angel1,17203000000,674,Legend1,5,2320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,19,15359,244070000,268,Angel1,18276000000,680,Legend1,5,2360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,3,20,15360,250210000,258,Angel1,19429000000,675,Legend1,5,2400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,4,1,15361,255220000,272,Angel1,20401000000,686,Legend1,5,2440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,2,15362,260380000,270,Angel1,21433000000,688,Legend1,5,2480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,3,15363,265720000,277,Angel1,22532000000,693,Legend1,5,2520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,4,15364,271230000,263,Angel1,23700000000,686,Legend1,5,2560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,5,15365,276920000,280,Angel1,24945000000,698,Legend1,5,2600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,6,15366,282800000,279,Angel1,26271000000,700,Legend1,5,2640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,7,15367,288880000,284,Angel1,27684000000,700,Legend1,5,2680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,8,15368,295170000,271,Angel1,29192000000,699,Legend1,5,2720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,9,15369,301670000,286,Angel1,30802000000,700,Legend1,5,2760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,10,15370,308400000,285,Angel1,32521000000,700,Legend1,5,2800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,11,15371,315350000,289,Angel1,34359000000,700,Legend1,5,2840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,12,15372,322560000,280,Angel1,36325000000,700,Legend1,5,2880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,13,15373,330010000,291,Angel1,38429000000,700,Legend1,5,2920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,14,15374,337730000,290,Angel1,40682000000,700,Legend1,5,2960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,15,15375,345730000,294,Angel1,43096000000,700,Legend1,5,3000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,16,15376,354010000,286,Angel1,45686000000,700,Legend1,5,3040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,17,15377,362600000,297,Angel1,48465000000,700,Legend1,5,3080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,18,15378,371500000,295,Angel1,51449000000,700,Legend1,5,3120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,19,15379,380730000,302,Angel1,54657000000,700,Legend1,5,3160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,4,20,15380,390310000,289,Angel1,58106000000,700,Legend1,5,3200,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,5,1,15381,398000000,306,Angel1,58106000000,700,Legend1,5,3240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,2,15382,406000000,304,Angel1,58106000000,700,Legend1,5,3280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,3,15383,414000000,312,Angel1,58106000000,700,Legend1,5,3320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,4,15384,423000000,297,Angel1,58106000000,700,Legend1,5,3360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,5,15385,431000000,315,Angel1,58106000000,700,Legend1,5,3400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,6,15386,441000000,314,Angel1,58106000000,700,Legend1,5,3440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,7,15387,450000000,318,Angel1,58106000000,700,Legend1,5,3480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,8,15388,460000000,306,Angel1,58106000000,700,Legend1,5,3520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,9,15389,470000000,320,Angel1,58106000000,700,Legend1,5,3560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,10,15390,481000000,319,Angel1,58106000000,700,Legend1,5,3600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,11,15391,491000000,323,Angel1,58106000000,700,Legend1,5,3640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,12,15392,503000000,315,Angel1,58106000000,700,Legend1,5,3680,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,13,15393,514000000,326,Angel1,58106000000,700,Legend1,5,3720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,14,15394,526000000,325,Angel1,58106000000,700,Legend1,5,3760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,15,15395,539000000,330,Angel1,58106000000,700,Legend1,5,3800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,16,15396,552000000,320,Angel1,58106000000,700,Legend1,5,3840,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,17,15397,565000000,336,Angel1,58106000000,700,Legend1,5,3880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,18,15398,579000000,334,Angel1,58106000000,700,Legend1,5,3920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,19,15399,593000000,344,Angel1,58106000000,700,Legend1,5,3960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,5,20,15400,608000000,322,Angel1,58106000000,700,Legend1,5,4000,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_6_Down
+Shimmer Scale,13,6,1,15401,621000000,348,Angel1,58106000000,700,Legend1,5,4040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,2,15402,633000000,347,Angel1,58106000000,700,Legend1,5,4080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,3,15403,646000000,351,Angel1,58106000000,700,Legend1,5,4120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,4,15404,659000000,336,Angel1,58106000000,700,Legend1,5,4160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,5,15405,673000000,353,Angel1,58106000000,700,Legend1,5,4200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,6,15406,688000000,352,Angel1,58106000000,700,Legend1,5,4240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,7,15407,702000000,356,Angel1,58106000000,700,Legend1,5,4280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,8,15408,718000000,348,Angel1,58106000000,700,Legend1,5,4320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,9,15409,734000000,358,Angel1,58106000000,700,Legend1,5,4360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,10,15410,750000000,357,Angel1,58106000000,700,Legend1,5,4400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,11,15411,767000000,363,Angel1,58106000000,700,Legend1,5,4440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,12,15412,784000000,353,Angel1,58106000000,700,Legend1,5,4480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,13,15413,803000000,369,Angel1,58106000000,700,Legend1,5,4520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,14,15414,821000000,367,Angel1,58106000000,700,Legend1,5,4560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,15,15415,841000000,376,Angel1,58106000000,700,Legend1,5,4600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,16,15416,861000000,359,Angel1,58106000000,700,Legend1,5,4640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,17,15417,882000000,381,Angel1,58106000000,700,Legend1,5,4680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,18,15418,903000000,380,Angel1,58106000000,700,Legend1,5,4720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,19,15419,926000000,384,Angel1,58106000000,700,Legend1,5,4760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,6,20,15420,949000000,373,Angel1,58106000000,700,Legend1,5,4800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Shimmer Scale,13,7,1,15421,968000000,386,Angel1,58106000000,700,Legend1,5,4840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,2,15422,988000000,385,Angel1,58106000000,700,Legend1,5,4880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,3,15423,1008000000,389,Angel1,58106000000,700,Legend1,5,4920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,4,15424,1029000000,381,Angel1,58106000000,700,Legend1,5,4960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,5,15425,1051000000,391,Angel1,58106000000,700,Legend1,5,5000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,6,15426,1073000000,390,Angel1,58106000000,700,Legend1,5,5040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,7,15427,1096000000,396,Angel1,58106000000,700,Legend1,5,5080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,8,15428,1120000000,386,Angel1,58106000000,700,Legend1,5,5120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,9,15429,1145000000,400,Angel1,58106000000,700,Legend1,5,5160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,10,15430,1170000000,398,Angel1,58106000000,700,Legend1,5,5200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,11,15431,1197000000,407,Angel1,58106000000,700,Legend1,5,5240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,12,15432,1224000000,391,Angel1,58106000000,700,Legend1,5,5280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,13,15433,1252000000,408,Angel1,58106000000,700,Legend1,5,5320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,14,15434,1281000000,408,Angel1,58106000000,700,Legend1,5,5360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,15,15435,1312000000,409,Angel1,58106000000,700,Legend1,5,5400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,16,15436,1343000000,401,Angel1,58106000000,700,Legend1,5,5440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,17,15437,1376000000,411,Angel1,58106000000,700,Legend1,5,5480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,18,15438,1410000000,409,Angel1,58106000000,700,Legend1,5,5520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,19,15439,1445000000,418,Angel1,58106000000,700,Legend1,5,5560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,7,20,15440,1481000000,408,Angel1,58106000000,700,Legend1,5,5600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_5_Down
+Shimmer Scale,13,8,1,15441,1511000000,422,Angel1,58106000000,700,Legend1,5,5640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,2,15442,1541000000,420,Angel1,58106000000,700,Legend1,5,5680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,3,15443,1573000000,427,Angel1,58106000000,700,Legend1,5,5720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,4,15444,1605000000,411,Angel1,58106000000,700,Legend1,5,5760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,5,15445,1639000000,431,Angel1,58106000000,700,Legend1,5,5800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,6,15446,1674000000,429,Angel1,58106000000,700,Legend1,5,5840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,7,15447,1710000000,436,Angel1,58106000000,700,Legend1,5,5880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,8,15448,1747000000,421,Angel1,58106000000,700,Legend1,5,5920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,9,15449,1786000000,440,Angel1,58106000000,700,Legend1,5,5960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,10,15450,1826000000,439,Angel1,58106000000,700,Legend1,5,6000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,11,15451,1867000000,445,Angel1,58106000000,700,Legend1,5,6040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,12,15452,1909000000,431,Angel1,58106000000,700,Legend1,5,6080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,13,15453,1954000000,449,Angel1,58106000000,700,Legend1,5,6120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,14,15454,1999000000,448,Angel1,58106000000,700,Legend1,5,6160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,15,15455,2047000000,453,Angel1,58106000000,700,Legend1,5,6200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,16,15456,2096000000,441,Angel1,58106000000,700,Legend1,5,6240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,17,15457,2146000000,457,Angel1,58106000000,700,Legend1,5,6280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,18,15458,2199000000,456,Angel1,58106000000,700,Legend1,5,6320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,19,15459,2254000000,461,Angel1,58106000000,700,Legend1,5,6360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Shimmer Scale,13,8,20,15460,2311000000,444,Angel1,58106000000,700,Legend1,5,6400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_4_Down
+Blade Coin,14,1,1,15501,175840000,214,Godtouched1_1,2426000000,466,Angel1,6,40,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,2,15502,179400000,213,Godtouched1_1,2549000000,466,Angel1,6,80,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,3,15503,183080000,221,Godtouched1_1,2680000000,478,Angel1,6,120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,4,15504,186870000,206,Godtouched1_1,2819000000,465,Angel1,6,160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,5,15505,190790000,225,Godtouched1_1,2967000000,493,Angel1,6,200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,6,15506,194850000,225,Godtouched1_1,3124000000,494,Angel1,6,240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,7,15507,199040000,227,Godtouched1_1,3292000000,506,Angel1,6,280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,8,15508,203370000,218,Godtouched1_1,3472000000,493,Angel1,6,320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,9,15509,207850000,230,Godtouched1_1,3663000000,521,Angel1,6,360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,10,15510,212480000,230,Godtouched1_1,3868000000,523,Angel1,6,400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,11,15511,217270000,234,Godtouched1_1,4086000000,534,Angel1,6,440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,12,15512,222240000,229,Godtouched1_1,4320000000,522,Angel1,6,480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,13,15513,227370000,238,Godtouched1_1,4570000000,548,Angel1,6,520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,14,15514,232690000,238,Godtouched1_1,4838000000,550,Angel1,6,560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,15,15515,238200000,240,Godtouched1_1,5126000000,561,Angel1,6,600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,16,15516,243910000,235,Godtouched1_1,5434000000,550,Angel1,6,640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,17,15517,249830000,242,Godtouched1_1,5764000000,575,Angel1,6,680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,18,15518,255960000,242,Godtouched1_1,6119000000,577,Angel1,6,720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,19,15519,262320000,245,Godtouched1_1,6501000000,591,Angel1,6,760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,1,20,15520,268920000,241,Godtouched1_1,6911000000,583,Angel1,6,800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,2,1,15521,274300000,249,Godtouched1_1,7257000000,602,Angel1,6,840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,2,15522,279850000,247,Godtouched1_1,7624000000,603,Angel1,6,880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,3,15523,285580000,251,Godtouched1_1,8015000000,611,Angel1,6,920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,4,15524,291510000,242,Godtouched1_1,8430000000,602,Angel1,6,960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,5,15525,297620000,251,Godtouched1_1,8873000000,622,Angel1,6,1000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,6,15526,303950000,251,Godtouched1_1,9345000000,622,Angel1,6,1040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,7,15527,310480000,255,Godtouched1_1,9847000000,631,Angel1,6,1080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,8,15528,317240000,248,Godtouched1_1,10384000000,622,Angel1,6,1120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,9,15529,324220000,258,Godtouched1_1,10956000000,641,Angel1,6,1160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,10,15530,331450000,257,Godtouched1_1,11568000000,642,Angel1,6,1200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,11,15531,338930000,261,Godtouched1_1,12222000000,649,Angel1,6,1240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,12,15532,346670000,251,Godtouched1_1,12921000000,641,Angel1,6,1280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,13,15533,354680000,262,Godtouched1_1,13669000000,659,Angel1,6,1320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,14,15534,362980000,262,Godtouched1_1,14471000000,660,Angel1,6,1360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,15,15535,371580000,264,Godtouched1_1,15330000000,668,Angel1,6,1400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,16,15536,380480000,259,Godtouched1_1,16251000000,660,Angel1,6,1440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,17,15537,389710000,267,Godtouched1_1,17239000000,678,Angel1,6,1480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,18,15538,399280000,266,Godtouched1_1,18301000000,679,Angel1,6,1520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,19,15539,409200000,271,Godtouched1_1,19442000000,686,Angel1,6,1560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,2,20,15540,419490000,263,Godtouched1_1,20669000000,676,Angel1,6,1600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,3,1,15541,427880000,275,Godtouched1_1,21703000000,695,Angel1,6,1640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,2,15542,436540000,273,Godtouched1_1,22801000000,695,Angel1,6,1680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,3,15543,445490000,282,Godtouched1_1,23969000000,699,Angel1,6,1720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,4,15544,454720000,268,Godtouched1_1,25213000000,694,Angel1,6,1760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,5,15545,464270000,287,Godtouched1_1,26536000000,699,Angel1,6,1800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,6,15546,474130000,284,Godtouched1_1,27947000000,699,Angel1,6,1840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,7,15547,484320000,292,Godtouched1_1,29451000000,699,Angel1,6,1880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,8,15548,494860000,274,Godtouched1_1,31055000000,699,Angel1,6,1920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,9,15549,505760000,294,Godtouched1_1,32767000000,699,Angel1,6,1960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,10,15550,517040000,294,Godtouched1_1,34597000000,699,Angel1,6,2000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,11,15551,528700000,297,Godtouched1_1,36552000000,699,Angel1,6,2040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,12,15552,540780000,287,Godtouched1_1,38643000000,699,Angel1,6,2080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,13,15553,553270000,299,Godtouched1_1,40881000000,699,Angel1,6,2120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,14,15554,566220000,298,Godtouched1_1,43278000000,699,Angel1,6,2160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,15,15555,579630000,302,Godtouched1_1,45846000000,699,Angel1,6,2200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,16,15556,593520000,295,Godtouched1_1,48601000000,699,Angel1,6,2240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,17,15557,607910000,304,Godtouched1_1,51557000000,699,Angel1,6,2280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,18,15558,622840000,303,Godtouched1_1,54732000000,699,Angel1,6,2320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,19,15559,638310000,309,Godtouched1_1,58144000000,699,Angel1,6,2360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,3,20,15560,654370000,300,Godtouched1_1,61814000000,699,Angel1,6,2400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,4,1,15561,667460000,313,Godtouched1_1,64905000000,699,Angel1,6,2440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,2,15562,680970000,311,Godtouched1_1,68190000000,699,Angel1,6,2480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,3,15563,694920000,319,Godtouched1_1,71684000000,699,Angel1,6,2520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,4,15564,709330000,304,Godtouched1_1,75402000000,699,Angel1,6,2560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,5,15565,724220000,321,Godtouched1_1,79361000000,699,Angel1,6,2600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,6,15566,739600000,320,Godtouched1_1,83580000000,699,Angel1,6,2640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,7,15567,755500000,325,Godtouched1_1,88077000000,699,Angel1,6,2680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,8,15568,771940000,313,Godtouched1_1,92874000000,699,Angel1,6,2720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,9,15569,788940000,327,Godtouched1_1,97996000000,699,Angel1,6,2760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,10,15570,806530000,326,Godtouched1_1,103000000000,699,Angel1,6,2800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,11,15571,824730000,329,Godtouched1_1,109000000000,699,Angel1,6,2840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,12,15572,843560000,321,Godtouched1_1,116000000000,699,Angel1,6,2880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,13,15573,863060000,331,Godtouched1_1,122000000000,699,Angel1,6,2920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,14,15574,883250000,330,Godtouched1_1,129000000000,699,Angel1,6,2960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,15,15575,904160000,333,Godtouched1_1,137000000000,699,Angel1,6,3000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,16,15576,925830000,327,Godtouched1_1,145000000000,699,Angel1,6,3040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,17,15577,948290000,335,Godtouched1_1,154000000000,699,Angel1,6,3080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,18,15578,971570000,334,Godtouched1_1,164000000000,699,Angel1,6,3120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,19,15579,995710000,338,Godtouched1_1,174000000000,699,Angel1,6,3160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,4,20,15580,1020760000,329,Godtouched1_1,185000000000,699,Angel1,6,3200,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,5,1,15581,1041000000,342,Godtouched1_1,185000000000,699,Angel1,6,3240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,2,15582,1062000000,340,Godtouched1_1,185000000000,699,Angel1,6,3280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,3,15583,1084000000,348,Godtouched1_1,185000000000,699,Angel1,6,3320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,4,15584,1106000000,335,Godtouched1_1,185000000000,699,Angel1,6,3360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,5,15585,1129000000,353,Godtouched1_1,185000000000,699,Angel1,6,3400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,6,15586,1153000000,351,Godtouched1_1,185000000000,699,Angel1,6,3440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,7,15587,1178000000,358,Godtouched1_1,185000000000,699,Angel1,6,3480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,8,15588,1204000000,342,Godtouched1_1,185000000000,699,Angel1,6,3520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,9,15589,1230000000,359,Godtouched1_1,185000000000,699,Angel1,6,3560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,10,15590,1258000000,358,Godtouched1_1,185000000000,699,Angel1,6,3600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,11,15591,1286000000,361,Godtouched1_1,185000000000,699,Angel1,6,3640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,12,15592,1315000000,353,Godtouched1_1,185000000000,699,Angel1,6,3680,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,13,15593,1346000000,363,Godtouched1_1,185000000000,699,Angel1,6,3720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,14,15594,1377000000,362,Godtouched1_1,185000000000,699,Angel1,6,3760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,15,15595,1410000000,366,Godtouched1_1,185000000000,699,Angel1,6,3800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,16,15596,1444000000,359,Godtouched1_1,185000000000,699,Angel1,6,3840,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,17,15597,1479000000,368,Godtouched1_1,185000000000,699,Angel1,6,3880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,18,15598,1515000000,367,Godtouched1_1,185000000000,699,Angel1,6,3920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,19,15599,1553000000,372,Godtouched1_1,185000000000,699,Angel1,6,3960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,5,20,15600,1592000000,361,Godtouched1_1,185000000000,699,Angel1,6,4000,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Blade Coin,14,6,1,15601,1624000000,378,Godtouched1_1,185000000000,699,Angel1,6,4040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,2,15602,1657000000,376,Godtouched1_1,185000000000,699,Angel1,6,4080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,3,15603,1690000000,385,Godtouched1_1,185000000000,699,Angel1,6,4120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,4,15604,1726000000,368,Godtouched1_1,185000000000,699,Angel1,6,4160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,5,15605,1762000000,390,Godtouched1_1,185000000000,699,Angel1,6,4200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,6,15606,1799000000,388,Godtouched1_1,185000000000,699,Angel1,6,4240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,7,15607,1838000000,392,Godtouched1_1,185000000000,699,Angel1,6,4280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,8,15608,1878000000,377,Godtouched1_1,185000000000,699,Angel1,6,4320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,9,15609,1919000000,394,Godtouched1_1,185000000000,699,Angel1,6,4360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,10,15610,1962000000,393,Godtouched1_1,185000000000,699,Angel1,6,4400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,11,15611,2006000000,396,Godtouched1_1,185000000000,699,Angel1,6,4440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,12,15612,2052000000,390,Godtouched1_1,185000000000,699,Angel1,6,4480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,13,15613,2100000000,398,Godtouched1_1,185000000000,699,Angel1,6,4520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,14,15614,2149000000,397,Godtouched1_1,185000000000,699,Angel1,6,4560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,15,15615,2200000000,401,Godtouched1_1,185000000000,699,Angel1,6,4600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,16,15616,2252000000,394,Godtouched1_1,185000000000,699,Angel1,6,4640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,17,15617,2307000000,406,Godtouched1_1,185000000000,699,Angel1,6,4680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,18,15618,2364000000,404,Godtouched1_1,185000000000,699,Angel1,6,4720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,19,15619,2422000000,414,Godtouched1_1,185000000000,699,Angel1,6,4760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,6,20,15620,2483000000,399,Godtouched1_1,185000000000,699,Angel1,6,4800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Blade Coin,14,7,1,15621,2533000000,419,Godtouched1_1,185000000000,699,Angel1,6,4840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,2,15622,2584000000,417,Godtouched1_1,185000000000,699,Angel1,6,4880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,3,15623,2637000000,423,Godtouched1_1,185000000000,699,Angel1,6,4920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,4,15624,2692000000,407,Godtouched1_1,185000000000,699,Angel1,6,4960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,5,15625,2748000000,424,Godtouched1_1,185000000000,699,Angel1,6,5000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,6,15626,2807000000,423,Godtouched1_1,185000000000,699,Angel1,6,5040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,7,15627,2867000000,426,Godtouched1_1,185000000000,699,Angel1,6,5080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,8,15628,2930000000,418,Godtouched1_1,185000000000,699,Angel1,6,5120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,9,15629,2994000000,428,Godtouched1_1,185000000000,699,Angel1,6,5160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,10,15630,3061000000,427,Godtouched1_1,185000000000,699,Angel1,6,5200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,11,15631,3130000000,430,Godtouched1_1,185000000000,699,Angel1,6,5240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,12,15632,3201000000,424,Godtouched1_1,185000000000,699,Angel1,6,5280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,13,15633,3275000000,432,Godtouched1_1,185000000000,699,Angel1,6,5320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,14,15634,3352000000,431,Godtouched1_1,185000000000,699,Angel1,6,5360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,15,15635,3431000000,435,Godtouched1_1,185000000000,699,Angel1,6,5400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,16,15636,3514000000,428,Godtouched1_1,185000000000,699,Angel1,6,5440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,17,15637,3599000000,440,Godtouched1_1,185000000000,699,Angel1,6,5480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,18,15638,3687000000,438,Godtouched1_1,185000000000,699,Angel1,6,5520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,19,15639,3779000000,444,Godtouched1_1,185000000000,699,Angel1,6,5560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,7,20,15640,3874000000,431,Godtouched1_1,185000000000,699,Angel1,6,5600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Blade Coin,14,8,1,15641,3952000000,448,Godtouched1_1,185000000000,699,Angel1,6,5640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,2,15642,4032000000,446,Godtouched1_1,185000000000,699,Angel1,6,5680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,3,15643,4114000000,451,Godtouched1_1,185000000000,699,Angel1,6,5720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,4,15644,4199000000,440,Godtouched1_1,185000000000,699,Angel1,6,5760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,5,15645,4288000000,456,Godtouched1_1,185000000000,699,Angel1,6,5800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,6,15646,4379000000,453,Godtouched1_1,185000000000,699,Angel1,6,5840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,7,15647,4473000000,462,Godtouched1_1,185000000000,699,Angel1,6,5880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,8,15648,4570000000,447,Godtouched1_1,185000000000,699,Angel1,6,5920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,9,15649,4671000000,467,Godtouched1_1,185000000000,699,Angel1,6,5960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,10,15650,4775000000,465,Godtouched1_1,185000000000,699,Angel1,6,6000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,11,15651,4883000000,473,Godtouched1_1,185000000000,699,Angel1,6,6040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,12,15652,4994000000,456,Godtouched1_1,185000000000,699,Angel1,6,6080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,13,15653,5110000000,477,Godtouched1_1,185000000000,699,Angel1,6,6120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,14,15654,5229000000,476,Godtouched1_1,185000000000,699,Angel1,6,6160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,15,15655,5353000000,482,Godtouched1_1,185000000000,699,Angel1,6,6200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,16,15656,5481000000,468,Godtouched1_1,185000000000,699,Angel1,6,6240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,17,15657,5614000000,486,Godtouched1_1,185000000000,699,Angel1,6,6280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,18,15658,5752000000,485,Godtouched1_1,185000000000,699,Angel1,6,6320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,19,15659,5895000000,491,Godtouched1_1,185000000000,699,Angel1,6,6360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Blade Coin,14,8,20,15660,6043000000,472,Godtouched1_1,185000000000,699,Angel1,6,6400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Auroradrasil Energy,17,1,1,15701,21130000,154,Godtouched2_1,6346000000,485,Godtouched1_1,7,40,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,2,15702,21560000,161,Godtouched2_1,6667000000,486,Godtouched1_1,7,80,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,3,15703,22000000,163,Godtouched2_1,7008000000,492,Godtouched1_1,7,120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,4,15704,22460000,147,Godtouched2_1,7372000000,485,Godtouched1_1,7,160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,5,15705,22930000,164,Godtouched2_1,7759000000,501,Godtouched1_1,7,200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,6,15706,23410000,164,Godtouched2_1,8172000000,502,Godtouched1_1,7,240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,7,15707,23920000,165,Godtouched2_1,8611000000,516,Godtouched1_1,7,280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,8,15708,24440000,147,Godtouched2_1,9080000000,501,Godtouched1_1,7,320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,9,15709,24980000,168,Godtouched2_1,9581000000,532,Godtouched1_1,7,360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,10,15710,25530000,170,Godtouched2_1,10116000000,534,Godtouched1_1,7,400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,11,15711,26110000,171,Godtouched2_1,10688000000,548,Godtouched1_1,7,440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,12,15712,26710000,165,Godtouched2_1,11299000000,534,Godtouched1_1,7,480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,13,15713,27320000,175,Godtouched2_1,11953000000,564,Godtouched1_1,7,520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,14,15714,27960000,174,Godtouched2_1,12654000000,566,Godtouched1_1,7,560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,15,15715,28620000,176,Godtouched2_1,13405000000,579,Godtouched1_1,7,600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,16,15716,29310000,166,Godtouched2_1,14211000000,566,Godtouched1_1,7,640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,17,15717,30020000,178,Godtouched2_1,15075000000,594,Godtouched1_1,7,680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,18,15718,30760000,179,Godtouched2_1,16004000000,596,Godtouched1_1,7,720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,19,15719,31520000,179,Godtouched2_1,17001000000,608,Godtouched1_1,7,760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,1,20,15720,32320000,176,Godtouched2_1,18075000000,598,Godtouched1_1,7,800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,1,15721,32960000,180,Godtouched2_1,18978000000,621,Godtouched1_1,7,840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,2,15722,33630000,179,Godtouched2_1,19939000000,622,Godtouched1_1,7,880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,3,15723,34320000,183,Godtouched2_1,20961000000,632,Godtouched1_1,7,920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,4,15724,35030000,178,Godtouched2_1,22048000000,621,Godtouched1_1,7,960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,5,15725,35770000,186,Godtouched2_1,23205000000,643,Godtouched1_1,7,1000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,6,15726,36530000,187,Godtouched2_1,24439000000,644,Godtouched1_1,7,1040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,7,15727,37310000,187,Godtouched2_1,25754000000,654,Godtouched1_1,7,1080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,8,15728,38120000,179,Godtouched2_1,27157000000,643,Godtouched1_1,7,1120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,9,15729,38960000,188,Godtouched2_1,28654000000,665,Godtouched1_1,7,1160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,10,15730,39830000,188,Godtouched2_1,30254000000,666,Godtouched1_1,7,1200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,11,15731,40730000,191,Godtouched2_1,31964000000,675,Godtouched1_1,7,1240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,12,15732,41660000,186,Godtouched2_1,33792000000,666,Godtouched1_1,7,1280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,13,15733,42620000,195,Godtouched2_1,35749000000,686,Godtouched1_1,7,1320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,14,15734,43620000,197,Godtouched2_1,37845000000,687,Godtouched1_1,7,1360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,15,15735,44650000,197,Godtouched2_1,40091000000,695,Godtouched1_1,7,1400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,16,15736,45730000,188,Godtouched2_1,42500000000,687,Godtouched1_1,7,1440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,17,15737,46830000,199,Godtouched2_1,45086000000,706,Godtouched1_1,7,1480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,18,15738,47980000,198,Godtouched2_1,47862000000,707,Godtouched1_1,7,1520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,19,15739,49180000,200,Godtouched2_1,50846000000,715,Godtouched1_1,7,1560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,2,20,15740,50410000,197,Godtouched2_1,54055000000,704,Godtouched1_1,7,1600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,1,15741,51420000,203,Godtouched2_1,56758000000,725,Godtouched1_1,7,1640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,2,15742,52460000,205,Godtouched2_1,59631000000,725,Godtouched1_1,7,1680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,3,15743,53540000,206,Godtouched2_1,62686000000,732,Godtouched1_1,7,1720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,4,15744,54650000,199,Godtouched2_1,65937000000,724,Godtouched1_1,7,1760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,5,15745,55800000,209,Godtouched2_1,69400000000,740,Godtouched1_1,7,1800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,6,15746,56980000,208,Godtouched2_1,73088000000,740,Godtouched1_1,7,1840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,7,15747,58210000,213,Godtouched2_1,77021000000,747,Godtouched1_1,7,1880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,8,15748,59470000,203,Godtouched2_1,81217000000,740,Godtouched1_1,7,1920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,9,15749,60780000,217,Godtouched2_1,85695000000,757,Godtouched1_1,7,1960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,10,15750,62140000,220,Godtouched2_1,90479000000,758,Godtouched1_1,7,2000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,11,15751,63540000,222,Godtouched2_1,95592000000,764,Godtouched1_1,7,2040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,12,15752,64990000,205,Godtouched2_1,101060000000,758,Godtouched1_1,7,2080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,13,15753,66490000,228,Godtouched2_1,106913000000,772,Godtouched1_1,7,2120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,14,15754,68050000,227,Godtouched2_1,113181000000,773,Godtouched1_1,7,2160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,15,15755,69660000,231,Godtouched2_1,119899000000,779,Godtouched1_1,7,2200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,16,15756,71330000,229,Godtouched2_1,127103000000,773,Godtouched1_1,7,2240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,17,15757,73060000,234,Godtouched2_1,134835000000,786,Godtouched1_1,7,2280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,18,15758,74850000,236,Godtouched2_1,143138000000,787,Godtouched1_1,7,2320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,19,15759,76710000,237,Godtouched2_1,152061000000,793,Godtouched1_1,7,2360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,3,20,15760,78640000,222,Godtouched2_1,161659000000,788,Godtouched1_1,7,2400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,4,1,15761,80220000,240,Godtouched2_1,169742000000,799,Godtouched1_1,7,2440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,2,15762,81840000,239,Godtouched2_1,178333000000,799,Godtouched1_1,7,2480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,3,15763,83520000,243,Godtouched2_1,187470000000,799,Godtouched1_1,7,2520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,4,15764,85250000,234,Godtouched2_1,197194000000,799,Godtouched1_1,7,2560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,5,15765,87040000,247,Godtouched2_1,207548000000,799,Godtouched1_1,7,2600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,6,15766,88890000,250,Godtouched2_1,218580000000,799,Godtouched1_1,7,2640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,7,15767,90800000,252,Godtouched2_1,230341000000,799,Godtouched1_1,7,2680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,8,15768,92770000,240,Godtouched2_1,242888000000,799,Godtouched1_1,7,2720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,9,15769,94820000,256,Godtouched2_1,256282000000,799,Godtouched1_1,7,2760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,10,15770,96930000,256,Godtouched2_1,270588000000,799,Godtouched1_1,7,2800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,11,15771,99120000,261,Godtouched2_1,285879000000,799,Godtouched1_1,7,2840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,12,15772,101380000,247,Godtouched2_1,302234000000,799,Godtouched1_1,7,2880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,13,15773,103730000,263,Godtouched2_1,319737000000,799,Godtouched1_1,7,2920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,14,15774,106150000,264,Godtouched2_1,338483000000,799,Godtouched1_1,7,2960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,15,15775,108670000,265,Godtouched2_1,358573000000,799,Godtouched1_1,7,3000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,16,15776,111270000,257,Godtouched2_1,380118000000,799,Godtouched1_1,7,3040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,17,15777,113970000,268,Godtouched2_1,403240000000,799,Godtouched1_1,7,3080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,18,15778,116770000,267,Godtouched2_1,428071000000,799,Godtouched1_1,7,3120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,19,15779,119670000,270,Godtouched2_1,454758000000,799,Godtouched1_1,7,3160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,4,20,15780,122680000,260,Godtouched2_1,483459000000,799,Godtouched1_1,7,3200,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,5,1,15781,125000000,271,Godtouched2_1,483459000000,799,Godtouched1_1,7,3240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,2,15782,127000000,274,Godtouched2_1,483459000000,799,Godtouched1_1,7,3280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,3,15783,130000000,273,Godtouched2_1,483459000000,799,Godtouched1_1,7,3320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,4,15784,132000000,268,Godtouched2_1,483459000000,799,Godtouched1_1,7,3360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,5,15785,135000000,277,Godtouched2_1,483459000000,799,Godtouched1_1,7,3400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,6,15786,138000000,277,Godtouched2_1,483459000000,799,Godtouched1_1,7,3440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,7,15787,141000000,281,Godtouched2_1,483459000000,799,Godtouched1_1,7,3480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,8,15788,144000000,274,Godtouched2_1,483459000000,799,Godtouched1_1,7,3520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,9,15789,147000000,284,Godtouched2_1,483459000000,799,Godtouched1_1,7,3560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,10,15790,151000000,287,Godtouched2_1,483459000000,799,Godtouched1_1,7,3600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,11,15791,154000000,289,Godtouched2_1,483459000000,799,Godtouched1_1,7,3640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,12,15792,158000000,277,Godtouched2_1,483459000000,799,Godtouched1_1,7,3680,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,13,15793,161000000,295,Godtouched2_1,483459000000,799,Godtouched1_1,7,3720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,14,15794,165000000,295,Godtouched2_1,483459000000,799,Godtouched1_1,7,3760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,15,15795,169000000,297,Godtouched2_1,483459000000,799,Godtouched1_1,7,3800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,16,15796,173000000,292,Godtouched2_1,483459000000,799,Godtouched1_1,7,3840,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,17,15797,177000000,299,Godtouched2_1,483459000000,799,Godtouched1_1,7,3880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,18,15798,182000000,300,Godtouched2_1,483459000000,799,Godtouched1_1,7,3920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,19,15799,186000000,301,Godtouched2_1,483459000000,799,Godtouched1_1,7,3960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,5,20,15800,191000000,298,Godtouched2_1,483459000000,799,Godtouched1_1,7,4000,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,1,15801,195000000,306,Godtouched2_1,483459000000,799,Godtouched1_1,7,4040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,2,15802,199000000,305,Godtouched2_1,483459000000,799,Godtouched1_1,7,4080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,3,15803,203000000,308,Godtouched2_1,483459000000,799,Godtouched1_1,7,4120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,4,15804,207000000,300,Godtouched2_1,483459000000,799,Godtouched1_1,7,4160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,5,15805,211000000,310,Godtouched2_1,483459000000,799,Godtouched1_1,7,4200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,6,15806,216000000,317,Godtouched2_1,483459000000,799,Godtouched1_1,7,4240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,7,15807,220000000,315,Godtouched2_1,483459000000,799,Godtouched1_1,7,4280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,8,15808,225000000,308,Godtouched2_1,483459000000,799,Godtouched1_1,7,4320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,9,15809,230000000,323,Godtouched2_1,483459000000,799,Godtouched1_1,7,4360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,10,15810,235000000,323,Godtouched2_1,483459000000,799,Godtouched1_1,7,4400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,11,15811,241000000,327,Godtouched2_1,483459000000,799,Godtouched1_1,7,4440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,12,15812,246000000,308,Godtouched2_1,483459000000,799,Godtouched1_1,7,4480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,13,15813,252000000,328,Godtouched2_1,483459000000,799,Godtouched1_1,7,4520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,14,15814,258000000,329,Godtouched2_1,483459000000,799,Godtouched1_1,7,4560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,15,15815,264000000,330,Godtouched2_1,483459000000,799,Godtouched1_1,7,4600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,16,15816,270000000,327,Godtouched2_1,483459000000,799,Godtouched1_1,7,4640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,17,15817,277000000,334,Godtouched2_1,483459000000,799,Godtouched1_1,7,4680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,18,15818,284000000,334,Godtouched2_1,483459000000,799,Godtouched1_1,7,4720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,19,15819,291000000,337,Godtouched2_1,483459000000,799,Godtouched1_1,7,4760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,6,20,15820,298000000,326,Godtouched2_1,483459000000,799,Godtouched1_1,7,4800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,1,15821,304000000,338,Godtouched2_1,483459000000,799,Godtouched1_1,7,4840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,2,15822,310000000,340,Godtouched2_1,483459000000,799,Godtouched1_1,7,4880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,3,15823,317000000,342,Godtouched2_1,483459000000,799,Godtouched1_1,7,4920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,4,15824,323000000,335,Godtouched2_1,483459000000,799,Godtouched1_1,7,4960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,5,15825,330000000,350,Godtouched2_1,483459000000,799,Godtouched1_1,7,5000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,6,15826,337000000,350,Godtouched2_1,483459000000,799,Godtouched1_1,7,5040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,7,15827,344000000,356,Godtouched2_1,483459000000,799,Godtouched1_1,7,5080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,8,15828,352000000,344,Godtouched2_1,483459000000,799,Godtouched1_1,7,5120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,9,15829,359000000,358,Godtouched2_1,483459000000,799,Godtouched1_1,7,5160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,10,15830,367000000,361,Godtouched2_1,483459000000,799,Godtouched1_1,7,5200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,11,15831,376000000,360,Godtouched2_1,483459000000,799,Godtouched1_1,7,5240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,12,15832,384000000,351,Godtouched2_1,483459000000,799,Godtouched1_1,7,5280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,13,15833,393000000,364,Godtouched2_1,483459000000,799,Godtouched1_1,7,5320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,14,15834,402000000,364,Godtouched2_1,483459000000,799,Godtouched1_1,7,5360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,15,15835,412000000,367,Godtouched2_1,483459000000,799,Godtouched1_1,7,5400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,16,15836,422000000,362,Godtouched2_1,483459000000,799,Godtouched1_1,7,5440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,17,15837,432000000,368,Godtouched2_1,483459000000,799,Godtouched1_1,7,5480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,18,15838,443000000,370,Godtouched2_1,483459000000,799,Godtouched1_1,7,5520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,19,15839,454000000,372,Godtouched2_1,483459000000,799,Godtouched1_1,7,5560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,7,20,15840,465000000,362,Godtouched2_1,483459000000,799,Godtouched1_1,7,5600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Auroradrasil Energy,17,8,1,15841,474000000,378,Godtouched2_1,483459000000,799,Godtouched1_1,7,5640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,2,15842,484000000,378,Godtouched2_1,483459000000,799,Godtouched1_1,7,5680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,3,15843,494000000,384,Godtouched2_1,483459000000,799,Godtouched1_1,7,5720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,4,15844,504000000,370,Godtouched2_1,483459000000,799,Godtouched1_1,7,5760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,5,15845,515000000,386,Godtouched2_1,483459000000,799,Godtouched1_1,7,5800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,6,15846,526000000,386,Godtouched2_1,483459000000,799,Godtouched1_1,7,5840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,7,15847,537000000,386,Godtouched2_1,483459000000,799,Godtouched1_1,7,5880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,8,15848,549000000,383,Godtouched2_1,483459000000,799,Godtouched1_1,7,5920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,9,15849,561000000,387,Godtouched2_1,483459000000,799,Godtouched1_1,7,5960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,10,15850,573000000,387,Godtouched2_1,483459000000,799,Godtouched1_1,7,6000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,11,15851,586000000,388,Godtouched2_1,483459000000,799,Godtouched1_1,7,6040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,12,15852,600000000,386,Godtouched2_1,483459000000,799,Godtouched1_1,7,6080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,13,15853,614000000,393,Godtouched2_1,483459000000,799,Godtouched1_1,7,6120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,14,15854,628000000,395,Godtouched2_1,483459000000,799,Godtouched1_1,7,6160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,15,15855,643000000,398,Godtouched2_1,483459000000,799,Godtouched1_1,7,6200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,16,15856,658000000,387,Godtouched2_1,483459000000,799,Godtouched1_1,7,6240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,17,15857,674000000,405,Godtouched2_1,483459000000,799,Godtouched1_1,7,6280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,18,15858,691000000,405,Godtouched2_1,483459000000,799,Godtouched1_1,7,6320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,19,15859,708000000,408,Godtouched2_1,483459000000,799,Godtouched1_1,7,6360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Auroradrasil Energy,17,8,20,15860,726000000,391,Godtouched2_1,483459000000,799,Godtouched1_1,7,6400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_8_Down
+Points,19,1,1,15901,21130000,154,Godtouched3_1,2426000000,466,Godtouched2_1,8,40,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,2,15902,21560000,161,Godtouched3_1,2549000000,466,Godtouched2_1,8,80,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,3,15903,22000000,163,Godtouched3_1,2680000000,478,Godtouched2_1,8,120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,4,15904,22460000,147,Godtouched3_1,2819000000,465,Godtouched2_1,8,160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,5,15905,22930000,164,Godtouched3_1,2967000000,493,Godtouched2_1,8,200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,6,15906,23410000,164,Godtouched3_1,3124000000,494,Godtouched2_1,8,240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,7,15907,23920000,165,Godtouched3_1,3292000000,506,Godtouched2_1,8,280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,8,15908,24440000,147,Godtouched3_1,3472000000,493,Godtouched2_1,8,320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,9,15909,24980000,168,Godtouched3_1,3663000000,521,Godtouched2_1,8,360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,10,15910,25530000,170,Godtouched3_1,3868000000,523,Godtouched2_1,8,400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,11,15911,26110000,171,Godtouched3_1,4086000000,534,Godtouched2_1,8,440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,12,15912,26710000,165,Godtouched3_1,4320000000,522,Godtouched2_1,8,480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,13,15913,27320000,175,Godtouched3_1,4570000000,548,Godtouched2_1,8,520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,14,15914,27960000,174,Godtouched3_1,4838000000,550,Godtouched2_1,8,560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,15,15915,28620000,176,Godtouched3_1,5126000000,561,Godtouched2_1,8,600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,16,15916,29310000,166,Godtouched3_1,5434000000,550,Godtouched2_1,8,640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,17,15917,30020000,178,Godtouched3_1,5764000000,575,Godtouched2_1,8,680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,18,15918,30760000,179,Godtouched3_1,6119000000,577,Godtouched2_1,8,720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,19,15919,31520000,179,Godtouched3_1,6501000000,591,Godtouched2_1,8,760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,1,20,15920,32320000,176,Godtouched3_1,6911000000,583,Godtouched2_1,8,800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,2,1,15921,32960000,180,Godtouched3_1,7257000000,602,Godtouched2_1,8,840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,2,15922,33630000,179,Godtouched3_1,7624000000,603,Godtouched2_1,8,880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,3,15923,34320000,183,Godtouched3_1,8015000000,611,Godtouched2_1,8,920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,4,15924,35030000,178,Godtouched3_1,8430000000,602,Godtouched2_1,8,960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,5,15925,35770000,186,Godtouched3_1,8873000000,622,Godtouched2_1,8,1000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,6,15926,36530000,187,Godtouched3_1,9345000000,622,Godtouched2_1,8,1040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,7,15927,37310000,187,Godtouched3_1,9847000000,631,Godtouched2_1,8,1080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,8,15928,38120000,179,Godtouched3_1,10384000000,622,Godtouched2_1,8,1120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,9,15929,38960000,188,Godtouched3_1,10956000000,641,Godtouched2_1,8,1160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,10,15930,39830000,188,Godtouched3_1,11568000000,642,Godtouched2_1,8,1200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,11,15931,40730000,191,Godtouched3_1,12222000000,649,Godtouched2_1,8,1240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,12,15932,41660000,186,Godtouched3_1,12921000000,641,Godtouched2_1,8,1280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,13,15933,42620000,195,Godtouched3_1,13669000000,659,Godtouched2_1,8,1320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,14,15934,43620000,197,Godtouched3_1,14471000000,660,Godtouched2_1,8,1360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,15,15935,44650000,197,Godtouched3_1,15330000000,668,Godtouched2_1,8,1400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,16,15936,45730000,188,Godtouched3_1,16251000000,660,Godtouched2_1,8,1440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,17,15937,46830000,199,Godtouched3_1,17239000000,678,Godtouched2_1,8,1480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,18,15938,47980000,198,Godtouched3_1,18301000000,679,Godtouched2_1,8,1520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,19,15939,49180000,200,Godtouched3_1,19442000000,686,Godtouched2_1,8,1560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,2,20,15940,50410000,197,Godtouched3_1,20669000000,676,Godtouched2_1,8,1600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,3,1,15941,51420000,203,Godtouched3_1,21703000000,695,Godtouched2_1,8,1640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,2,15942,52460000,205,Godtouched3_1,22801000000,695,Godtouched2_1,8,1680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,3,15943,53540000,206,Godtouched3_1,23969000000,699,Godtouched2_1,8,1720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,4,15944,54650000,199,Godtouched3_1,25213000000,694,Godtouched2_1,8,1760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,5,15945,55800000,209,Godtouched3_1,26536000000,699,Godtouched2_1,8,1800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,6,15946,56980000,208,Godtouched3_1,27947000000,699,Godtouched2_1,8,1840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,7,15947,58210000,213,Godtouched3_1,29451000000,699,Godtouched2_1,8,1880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,8,15948,59470000,203,Godtouched3_1,31055000000,699,Godtouched2_1,8,1920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,9,15949,60780000,217,Godtouched3_1,32767000000,699,Godtouched2_1,8,1960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,10,15950,62140000,220,Godtouched3_1,34597000000,699,Godtouched2_1,8,2000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,11,15951,63540000,222,Godtouched3_1,36552000000,699,Godtouched2_1,8,2040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,12,15952,64990000,205,Godtouched3_1,38643000000,699,Godtouched2_1,8,2080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,13,15953,66490000,228,Godtouched3_1,40881000000,699,Godtouched2_1,8,2120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,14,15954,68050000,227,Godtouched3_1,43278000000,699,Godtouched2_1,8,2160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,15,15955,69660000,231,Godtouched3_1,45846000000,699,Godtouched2_1,8,2200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,16,15956,71330000,229,Godtouched3_1,48601000000,699,Godtouched2_1,8,2240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,17,15957,73060000,234,Godtouched3_1,51557000000,699,Godtouched2_1,8,2280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,18,15958,74850000,236,Godtouched3_1,54732000000,699,Godtouched2_1,8,2320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,19,15959,76710000,237,Godtouched3_1,58144000000,699,Godtouched2_1,8,2360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,3,20,15960,78640000,222,Godtouched3_1,61814000000,699,Godtouched2_1,8,2400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,4,1,15961,80220000,240,Godtouched3_1,64905000000,699,Godtouched2_1,8,2440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,2,15962,81840000,239,Godtouched3_1,68190000000,699,Godtouched2_1,8,2480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,3,15963,83520000,243,Godtouched3_1,71684000000,699,Godtouched2_1,8,2520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,4,15964,85250000,234,Godtouched3_1,75402000000,699,Godtouched2_1,8,2560,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,5,15965,87040000,247,Godtouched3_1,79361000000,699,Godtouched2_1,8,2600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,6,15966,88890000,250,Godtouched3_1,83580000000,699,Godtouched2_1,8,2640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,7,15967,90800000,252,Godtouched3_1,88077000000,699,Godtouched2_1,8,2680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,8,15968,92770000,240,Godtouched3_1,92874000000,699,Godtouched2_1,8,2720,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,9,15969,94820000,256,Godtouched3_1,97996000000,699,Godtouched2_1,8,2760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,10,15970,96930000,256,Godtouched3_1,103000000000,699,Godtouched2_1,8,2800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,11,15971,99120000,261,Godtouched3_1,109000000000,699,Godtouched2_1,8,2840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,12,15972,101380000,247,Godtouched3_1,116000000000,699,Godtouched2_1,8,2880,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,13,15973,103730000,263,Godtouched3_1,122000000000,699,Godtouched2_1,8,2920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,14,15974,106150000,264,Godtouched3_1,129000000000,699,Godtouched2_1,8,2960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,15,15975,108670000,265,Godtouched3_1,137000000000,699,Godtouched2_1,8,3000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,16,15976,111270000,257,Godtouched3_1,145000000000,699,Godtouched2_1,8,3040,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,17,15977,113970000,268,Godtouched3_1,154000000000,699,Godtouched2_1,8,3080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,18,15978,116770000,267,Godtouched3_1,164000000000,699,Godtouched2_1,8,3120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,19,15979,119670000,270,Godtouched3_1,174000000000,699,Godtouched2_1,8,3160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,4,20,15980,122680000,260,Godtouched3_1,185000000000,699,Godtouched2_1,8,3200,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,5,1,15981,125000000,271,Godtouched3_1,185000000000,699,Godtouched2_1,8,3240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,2,15982,127000000,274,Godtouched3_1,185000000000,699,Godtouched2_1,8,3280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,3,15983,130000000,273,Godtouched3_1,185000000000,699,Godtouched2_1,8,3320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,4,15984,132000000,268,Godtouched3_1,185000000000,699,Godtouched2_1,8,3360,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,5,15985,135000000,277,Godtouched3_1,185000000000,699,Godtouched2_1,8,3400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,6,15986,138000000,277,Godtouched3_1,185000000000,699,Godtouched2_1,8,3440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,7,15987,141000000,281,Godtouched3_1,185000000000,699,Godtouched2_1,8,3480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,8,15988,144000000,274,Godtouched3_1,185000000000,699,Godtouched2_1,8,3520,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,9,15989,147000000,284,Godtouched3_1,185000000000,699,Godtouched2_1,8,3560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,10,15990,151000000,287,Godtouched3_1,185000000000,699,Godtouched2_1,8,3600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,11,15991,154000000,289,Godtouched3_1,185000000000,699,Godtouched2_1,8,3640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,12,15992,158000000,277,Godtouched3_1,185000000000,699,Godtouched2_1,8,3680,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,13,15993,161000000,295,Godtouched3_1,185000000000,699,Godtouched2_1,8,3720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,14,15994,165000000,295,Godtouched3_1,185000000000,699,Godtouched2_1,8,3760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,15,15995,169000000,297,Godtouched3_1,185000000000,699,Godtouched2_1,8,3800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,16,15996,173000000,292,Godtouched3_1,185000000000,699,Godtouched2_1,8,3840,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,17,15997,177000000,299,Godtouched3_1,185000000000,699,Godtouched2_1,8,3880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,18,15998,182000000,300,Godtouched3_1,185000000000,699,Godtouched2_1,8,3920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,19,15999,186000000,301,Godtouched3_1,185000000000,699,Godtouched2_1,8,3960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,5,20,16000,191000000,298,Godtouched3_1,185000000000,699,Godtouched2_1,8,4000,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_1_Down
+Points,19,6,1,16001,195000000,306,Godtouched3_1,185000000000,699,Godtouched2_1,8,4040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,2,16002,199000000,305,Godtouched3_1,185000000000,699,Godtouched2_1,8,4080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,3,16003,203000000,308,Godtouched3_1,185000000000,699,Godtouched2_1,8,4120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,4,16004,207000000,300,Godtouched3_1,185000000000,699,Godtouched2_1,8,4160,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,5,16005,211000000,310,Godtouched3_1,185000000000,699,Godtouched2_1,8,4200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,6,16006,216000000,317,Godtouched3_1,185000000000,699,Godtouched2_1,8,4240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,7,16007,220000000,315,Godtouched3_1,185000000000,699,Godtouched2_1,8,4280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,8,16008,225000000,308,Godtouched3_1,185000000000,699,Godtouched2_1,8,4320,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,9,16009,230000000,323,Godtouched3_1,185000000000,699,Godtouched2_1,8,4360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,10,16010,235000000,323,Godtouched3_1,185000000000,699,Godtouched2_1,8,4400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,11,16011,241000000,327,Godtouched3_1,185000000000,699,Godtouched2_1,8,4440,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,12,16012,246000000,308,Godtouched3_1,185000000000,699,Godtouched2_1,8,4480,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,13,16013,252000000,328,Godtouched3_1,185000000000,699,Godtouched2_1,8,4520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,14,16014,258000000,329,Godtouched3_1,185000000000,699,Godtouched2_1,8,4560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,15,16015,264000000,330,Godtouched3_1,185000000000,699,Godtouched2_1,8,4600,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,16,16016,270000000,327,Godtouched3_1,185000000000,699,Godtouched2_1,8,4640,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,17,16017,277000000,334,Godtouched3_1,185000000000,699,Godtouched2_1,8,4680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,18,16018,284000000,334,Godtouched3_1,185000000000,699,Godtouched2_1,8,4720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,19,16019,291000000,337,Godtouched3_1,185000000000,699,Godtouched2_1,8,4760,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,6,20,16020,298000000,326,Godtouched3_1,185000000000,699,Godtouched2_1,8,4800,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_7_Down
+Points,19,7,1,16021,304000000,338,Godtouched3_1,185000000000,699,Godtouched2_1,8,4840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,2,16022,310000000,340,Godtouched3_1,185000000000,699,Godtouched2_1,8,4880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,3,16023,317000000,342,Godtouched3_1,185000000000,699,Godtouched2_1,8,4920,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,4,16024,323000000,335,Godtouched3_1,185000000000,699,Godtouched2_1,8,4960,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,5,16025,330000000,350,Godtouched3_1,185000000000,699,Godtouched2_1,8,5000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,6,16026,337000000,350,Godtouched3_1,185000000000,699,Godtouched2_1,8,5040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,7,16027,344000000,356,Godtouched3_1,185000000000,699,Godtouched2_1,8,5080,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,8,16028,352000000,344,Godtouched3_1,185000000000,699,Godtouched2_1,8,5120,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,9,16029,359000000,358,Godtouched3_1,185000000000,699,Godtouched2_1,8,5160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,10,16030,367000000,361,Godtouched3_1,185000000000,699,Godtouched2_1,8,5200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,11,16031,376000000,360,Godtouched3_1,185000000000,699,Godtouched2_1,8,5240,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,12,16032,384000000,351,Godtouched3_1,185000000000,699,Godtouched2_1,8,5280,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,13,16033,393000000,364,Godtouched3_1,185000000000,699,Godtouched2_1,8,5320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,14,16034,402000000,364,Godtouched3_1,185000000000,699,Godtouched2_1,8,5360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,15,16035,412000000,367,Godtouched3_1,185000000000,699,Godtouched2_1,8,5400,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,16,16036,422000000,362,Godtouched3_1,185000000000,699,Godtouched2_1,8,5440,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,17,16037,432000000,368,Godtouched3_1,185000000000,699,Godtouched2_1,8,5480,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,18,16038,443000000,370,Godtouched3_1,185000000000,699,Godtouched2_1,8,5520,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,19,16039,454000000,372,Godtouched3_1,185000000000,699,Godtouched2_1,8,5560,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,7,20,16040,465000000,362,Godtouched3_1,185000000000,699,Godtouched2_1,8,5600,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_3_Down
+Points,19,8,1,16041,474000000,378,Godtouched3_1,185000000000,699,Godtouched2_1,8,5640,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,2,16042,484000000,378,Godtouched3_1,185000000000,699,Godtouched2_1,8,5680,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,3,16043,494000000,384,Godtouched3_1,185000000000,699,Godtouched2_1,8,5720,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,4,16044,504000000,370,Godtouched3_1,185000000000,699,Godtouched2_1,8,5760,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,5,16045,515000000,386,Godtouched3_1,185000000000,699,Godtouched2_1,8,5800,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,6,16046,526000000,386,Godtouched3_1,185000000000,699,Godtouched2_1,8,5840,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,7,16047,537000000,386,Godtouched3_1,185000000000,699,Godtouched2_1,8,5880,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,8,16048,549000000,383,Godtouched3_1,185000000000,699,Godtouched2_1,8,5920,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,9,16049,561000000,387,Godtouched3_1,185000000000,699,Godtouched2_1,8,5960,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,10,16050,573000000,387,Godtouched3_1,185000000000,699,Godtouched2_1,8,6000,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,11,16051,586000000,388,Godtouched3_1,185000000000,699,Godtouched2_1,8,6040,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,12,16052,600000000,386,Godtouched3_1,185000000000,699,Godtouched2_1,8,6080,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,13,16053,614000000,393,Godtouched3_1,185000000000,699,Godtouched2_1,8,6120,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,14,16054,628000000,395,Godtouched3_1,185000000000,699,Godtouched2_1,8,6160,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,15,16055,643000000,398,Godtouched3_1,185000000000,699,Godtouched2_1,8,6200,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,16,16056,658000000,387,Godtouched3_1,185000000000,699,Godtouched2_1,8,6240,2,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,17,16057,674000000,405,Godtouched3_1,185000000000,699,Godtouched2_1,8,6280,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,18,16058,691000000,405,Godtouched3_1,185000000000,699,Godtouched2_1,8,6320,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,19,16059,708000000,408,Godtouched3_1,185000000000,699,Godtouched2_1,8,6360,1,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down
+Points,19,8,20,16060,726000000,391,Godtouched3_1,185000000000,699,Godtouched2_1,8,6400,3,0,0,UI/NpcAdventure/NpcAdventureGeography/NpcAdventureGeography_2_Down

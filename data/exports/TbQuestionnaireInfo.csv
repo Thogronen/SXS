@@ -1,0 +1,29 @@
+﻿name_en,Id,Title,Questionnaires,Reward,StartTime,EndTime,Unique
+Rolla,1,questionnaire_title_1,"{""CN"":1001}","{""110"":2}",,,False
+Dawnium,2,questionnaire_title_2,"{""CN"":1002}","{""110"":2}",,,False
+Affection Token,3,questionnaire_title_3,"{""CN"":1003}","{""110"":2}",,,False
+Skill Shard Voucher,4,questionnaire_title_4,"{""CN"":1004}","{""110"":2}",,,False
+Guild Token,5,questionnaire_title_5,"{""CN"":1005}","{""110"":2}",,,False
+Balanced,6,questionnaire_title_6,"{""CN"":1006}","{""110"":2}",,,False
+Arena Token,7,questionnaire_title_7,"{""CN"":1007}","{""110"":2}",,,False
+Whispering Path,8,questionnaire_title_2,"{""CN"":1008}","{""110"":2}",,,False
+Land of Sleeping Stars,9,questionnaire_title_4,"{""CN"":1009}","{""110"":2}",,,False
+Land of Sleeping Stars,10,questionnaire_title_3,"{""CN"":1010}","{""110"":2}",,,False
+Abundance Leaf,11,questionnaire_title_10,"{""CN"":1011}","{""110"":2}",,,True
+Alloy Gear,12,questionnaire_title_5,"{""CN"":1012}","{""110"":2}",,,False
+Worn Knuckles,102,questionnaire_title_102,"{""HKMOT"":1102}","{""110"":2}",,,False
+Sand Shovel,103,questionnaire_title_103,"{""HKMOT"":1103}","{""110"":2}",,,False
+Bond Sigil,106,questionnaire_title_106,"{""HKMOT"":1106}","{""110"":2}",,,False
+Gilded Depths,201,questionnaire_title_201,"{""JP"":1201}","{""110"":2}",,,False
+Gilded Depths,202,questionnaire_title_202,"{""JP"":1202}","{""110"":2}",,,False
+Gilded Depths,203,questionnaire_title_203,"{""JP"":1203}","{""110"":2}",,,False
+Gilded Depths,204,questionnaire_title_204,"{""JP"":1204}","{""110"":2}",,,False
+Gilded Depths,205,questionnaire_title_205,"{""JP"":1205}","{""110"":2}",,,False
+Rare Auroral Badge,301,questionnaire_title_1,"{""US"":1301}","{""110"":2}",,,False
+Epic Auroral Badge,302,questionnaire_title_2,"{""US"":1302}","{""110"":2}",,,False
+Legendary Auroral Badge,303,questionnaire_title_3,"{""US"":1303}","{""110"":2}",,,False
+Mythic Auroral Badge,304,questionnaire_title_304,"{""US"":1304}","{""110"":2}",(2026-12-23 10:00:00),,False
+Kanstein Cell,401,questionnaire_title_1,"{""KR"":1401}","{""110"":2}",,,False
+Mana Cluster,402,questionnaire_title_2,"{""KR"":1402}","{""110"":2}",,,False
+Building Point,403,questionnaire_title_3,"{""KR"":1403}","{""110"":2}",,,False
+Research Point,404,questionnaire_title_4,"{""KR"":1404}","{""110"":2}",,,False

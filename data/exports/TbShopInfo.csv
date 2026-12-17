@@ -1,0 +1,503 @@
+﻿name_en,Id,Type,TraderClassId,NpcId,GroupIdList,GroupRandomCounts,FixedGoodsList,RefreshCurrency,RefreshPriceBase,RefreshPriceFactor,Duration,RefreshCountsLimit,RefreshBySubRank,RefreshByProfession,AutoCreate,AutoUseAfterBuying,Unique,UserRefresh,RefreshCycleType,SortByQuality,FilterCondition,CanPreview,ShowNewMark
+Rolla,1,Normal,0,0,"[12001,12002,12003,10301,10401,10501,10601,14001]","[1,1,1,1,1,1,1,2]","[10701,10702,10703,10704,10705,10706,10707,10708]","[1,1,1,1,1,1,1,1,1,1]","[4000,8000,12000,20000,30000,48000,80000,120000,160000,240000]",0,0,10,False,False,True,False,True,True,Daily,False,,False,False
+Dawnium,2,Normal,0,0,"[20101,21801,20201,20501,20401,20701,20601,20801,21501,21401,21301]","[1,1,1,2,1,1,1,1,1,1,1]",,[],[],0,0,0,False,False,True,False,True,True,Daily,False,,False,False
+Skill Shard Voucher,4,Normal,0,0,[],[],"[2500,2501,2502,2503,2504,2505,2506,2507,2508,2509,2510,2511,2512,2513,2514,2515,2516,2517,2518,2519,2520,2521,2522,2523,2524,2525,2526,2527,2528,2529,2530,2531,2532,2533,2534,2535,2536,2537,2538,2539,2540,2541,2542,2543,2544,2545,2546,2547,2548,2549,2550,2551,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2568,2569,2570,2571,2572,2573,2574,2575,2576,2577,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2593,2594,2595,2596,2597,2598,2599,2600,2601,2602,2603,2604,2605,2606,2607,2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2732,2733,2734,2735,2736,2737,2738,2739,2740,2741,2742,2743,2744,2745,2746,2747,2748,2749,2750,2751,2752,2753,2754,2755,2804,2805,2806,2807,2808,2809,2810,2811,2812,2813,2814,2815,2816,2817,2818,2819,2820,2821,2822,2823,2824,2825,2826,2827,2864,2865,2852,2853,2854,2855,2856,2857,2828,2829,2830,2831,2832,2833,2866,2867,2868,2869,2840,2841,2842,2843,2844,2845,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628,2629,2630,2631,2632,2633,2634,2635,2636,2637,2638,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2659,2660,2661,2662,2663,2664,2665,2666,2667,2668,2669,2670,2671,2672,2673,2674,2675,2676,2677,2678,2679,2680,2681,2682,2683,2684,2685,2686,2687,2688,2689,2690,2691,2692,2693,2694,2695,2696,2697,2698,2699,2700,2701,2702,2703,2704,2705,2706,2707,2708,2709,2710,2711,2712,2713,2714,2715,2716,2717,2718,2719,2720,2721,2722,2723,2724,2725,2726,2727,2728,2729,2730,2731,2756,2757,2758,2759,2760,2761,2762,2763,2764,2765,2766,2767,2768,2769,2770,2771,2772,2773,2774,2775,2776,2777,2778,2779,2780,2781,2782,2783,2784,2785,2786,2787,2788,2789,2790,2791,2792,2793,2794,2795,2796,2797,2798,2799,2800,2801,2802,2803,2870,2871,2872,2873,2874,2875,2858,2859,2860,2861,2862,2863,2834,2835,2836,2837,2838,2839,2846,2847,2848,2849,2850,2851]",[],[],0,0,0,False,True,True,False,True,True,None,True,,False,False
+Guild Token,5,Normal,0,0,"[54001,53001,52001]","[1,2,6]",,"[2,2,2,2,2,2,2,2,2,2]","[50,100,100,150,150,200,200,200,200,200]",0,0,10,False,True,True,False,True,True,Daily,True,,False,False
+Balanced,6,Normal,0,0,[],[],,[],[],0,0,0,False,True,True,False,True,True,Daily,True,,False,False
+Arena Token,7,Normal,0,0,"[60001,60002,60101,60200,60201,60202,60203,60207,60204,60205,60206,60003,60004,60005,60006,60007]","[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]",,[],[],0,0,0,False,True,True,False,True,True,Weekly,True,,False,True
+Whispering Path,8,Normal,0,0,"[7001,7002,7003,7004,7024,7025,7026,7027,7031,7032,7033,7034,7016,7017,7028,7029,7030,7023,7021,7022,7020,7018,7019,7014,7015,7005,7006,7007,7008,7009,7010,7011,7012,7013]","[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]",,[],[],0,0,0,False,False,True,False,True,True,None,False,,False,True
+Starfall Echo,20,Legion,0,0,[],[],"[30601,30602,30603,30604,30605,30606,30607,30608,30609,30610,30611,30612,30613,30614,30615,30616,30617,30618,30619,30620,30621,30622,30623,30624,30625,30626,30627,30628,30629,30630,30631,30632,30633,30634,30635,30636,30637,30638,30639,30640,30641,30642,30643,30644,30645,30646,30647,30648,30649,30650,30651,30652,30653,30654,30655,30656]",[],[],0,0,0,False,False,True,False,True,True,Weekly,False,,False,False
+Chromite,30,Normal,0,0,"[6001,6003,6005,6050,6002,6004,6006,6007]","[1,1,1,1,1,1,1,3]",,[],[],0,0,0,False,False,False,False,True,True,Weekly,False,,False,False
+Fatum Sigil,31,Normal,0,0,[],[],"[61001,61002,61011,61016,61017,61018,61019,61020,61021,61022,61023,61012,61013,61014,61015,61031,61036,61037,61038,61039,61040,61041,61042,61043,61032,61033,61034,61035]",[],[],0,0,0,False,False,False,False,True,True,Monthly,False,,False,False
+EXP,50,Map,8411,8411,"[3000,3010,3020]","[1,1,1]",,[],[],0,3600,0,False,False,False,False,False,False,None,False,,False,False
+Story - Acme Nexus Showdown,51,Map,8411,8411,"[3100,3110,3120]","[1,1,1]",,[],[],0,3600,0,False,False,False,False,False,False,None,False,,False,False
+Contribution Point,52,Map,8411,8411,"[3200,3201]","[2,1]",,[],[],0,3600,0,False,False,False,False,False,False,None,False,,False,False
+Story - The Riddle-Monolith,55,Map,8416,8416,[4000],[1],,[],[],0,3600,0,False,False,False,False,False,False,None,False,"{""ClassId"":4007,""Jumpable"":null}",False,False
+Primal Destiny Fruit,56,Map,8416,8416,[4100],[1],,[],[],0,3600,0,False,False,False,False,False,False,None,False,,False,False
+Pilgrimage Point,58,Map,8416,8416,"[4300,4360]","[1,2]",,[],[],0,3600,0,False,False,False,False,False,False,None,False,,False,False
+Worn Knuckles,102,DemonInvade,8416,8416,"[5100,5101,5102,5103,5110,5125,5140,5155,5170,5185,5200]","[1,1,1,1,1,1,1,1,1,1,1]",,[],[],0,86400,0,False,False,False,False,True,False,None,False,,False,False
+Void Pass,111,Normal,0,0,[],[],"[30101,30102,30103,30104,30105,30106,30107,30108,30109,30110,30111,30112]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Lucky Ticket,112,Normal,0,0,[],[],"[30201,30202,30203,30204,30205,30206,30207,30208,30209,30210]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Windleaf Shoal,113,Normal,0,0,[],[],"[30301,30302,30303,30304,30305,30306,30307,30308,30309,30310]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Rename Card,114,Normal,0,0,[],[],"[30401,30402,30403,30404,30405,30406,30407,30408,30409,30410,30411]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Class Shifter,121,Normal,0,0,[],[],"[31101,31102,31103,31104,31105,31106,31107,31108,31109,31110]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Note #1,122,Normal,0,0,[],[],"[31201,31202,31203,31204,31205,31206,31207,31208,31209,31210,31211,31212,31213]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Note #2,123,Normal,0,0,[],[],"[31301,31302,31303,31304,31305,31306,31307,31308,31309,31310,31311]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Note #3,124,Normal,0,0,[],[],"[31401,31402,31403,31404,31405,31406,31407,31408,31409]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Curtain of Willows,131,Normal,0,0,[],[],"[32101,32102,32103,32104,32105,32106,32107,32108,32109,32110]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Curtain of Willows,132,Normal,0,0,[],[],"[32201,32202,32203,32204,32205,32206,32207,32208,32209,32210]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Silent Glade,133,Normal,0,0,[],[],"[32301,32302,32303,32304,32305,32306,32307,32308,32309,32310,32311]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Silent Glade,134,Normal,0,0,[],[],"[32401,32402,32403,32404,32405,32406,32407,32408]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,141,Normal,0,0,[],[],"[33101,33102,33103,33104,33105,33106,33107,33108,33109,33110]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,142,Normal,0,0,[],[],"[33201,33202,33203,33204,33205,33206,33207,33208,33209,33210,33211,33212]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,143,Normal,0,0,[],[],"[33301,33302,33303,33304,33305,33306,33307,33308,33309,33310]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,144,Normal,0,0,[],[],"[33401,33402,33403,33404,33405,33406,33407,33408]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,151,Normal,0,0,[],[],"[34101,34102,34103,34104,34105,34106,34107,34108,34109,34110]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,152,Normal,0,0,[],[],"[34201,34202,34203,34204,34205,34206,34207,34208,34209,34210,34211]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,153,Normal,0,0,[],[],"[34301,34302,34303,34304,34305,34306,34307,34308,34309,34310]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,154,Normal,0,0,[],[],"[34401,34402,34403,34404,34405,34406,34407,34408,34409,34410,34411]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,155,Normal,0,0,[],[],"[34501,34502,34503,34504,34505,34506,34507,34508,34509,34510]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,156,Normal,0,0,[],[],"[34601,34602,34603,34604,34605,34606,34607,34608,34609,34610,34611]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,157,Normal,0,0,[],[],"[34701,34702,34703,34704,34705,34706,34707,34708,34709,34710]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,158,Normal,0,0,[],[],"[34801,34802,34803,34804,34805,34806,34807,34808,34809]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,159,Normal,0,0,[],[],"[34901,34902,34903,34904,34905,34906,34907,34908,34909,34910]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,160,Normal,0,0,[],[],"[35001,35002,35003,35004,35005,35006,35007,35008,35009,35010,35011]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,161,Normal,0,0,[],[],"[35101,35102,35103,35104,35105,35106,35107,35108,35109,35110]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,162,Normal,0,0,[],[],"[35201,35202,35203,35204,35205,35206,35207,35208,35209,35210]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,163,Normal,0,0,[],[],"[35301,35302,35303,35304,35305,35306,35307,35308,35309,35310]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,164,Normal,0,0,[],[],"[35401,35402,35403,35404,35405,35406,35407,35408,35409,35410,35411]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,165,Normal,0,0,[],[],"[35501,35502,35503,35504,35505,35506,35507,35508,35509,35510]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Dread Hollow,166,Normal,0,0,[],[],"[35601,35602,35603,35604,35605,35606,35607,35608,35609,35610]",[],[],0,0,0,False,False,True,False,True,True,None,False,,True,False
+Gilded Depths,201,ActivePay,0,0,[],[],"[40101,40102,40103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,202,ActivePay,0,0,[],[],"[40201,40202,40203]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,203,ActivePay,0,0,[],[],"[40301,40302,40303]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,204,ActivePay,0,0,[],[],"[40401,40402,40403]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,205,ActivePay,0,0,[],[],"[40501,40502,40503]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,211,ActivePay,0,0,[],[],"[41101,41102,41103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,212,ActivePay,0,0,[],[],"[41201,41202,41203]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,213,ActivePay,0,0,[],[],"[41301,41302,41303]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,214,ActivePay,0,0,[],[],"[41401,41402,41403]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,215,ActivePay,0,0,[],[],"[41501,41502,41503]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,221,ActivePay,0,0,[],[],"[42101,42102,42103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,222,ActivePay,0,0,[],[],"[42201,42202,42203]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,223,ActivePay,0,0,[],[],"[42301,42302,42303]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,224,ActivePay,0,0,[],[],"[42401,42402,42403]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Depths,225,ActivePay,0,0,[],[],"[42501,42502,42503]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,231,ActivePay,0,0,[],[],"[43101,43102,43103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,232,ActivePay,0,0,[],[],"[43201,43202,43203]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,233,ActivePay,0,0,[],[],"[43301,43302,43303]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,234,ActivePay,0,0,[],[],"[43401,43402,43403]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,235,ActivePay,0,0,[],[],"[43501,43502,43503]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,241,ActivePay,0,0,[],[],"[44101,44102,44103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,242,ActivePay,0,0,[],[],"[44201,44202,44203]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,243,ActivePay,0,0,[],[],"[44301,44302,44303]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,244,ActivePay,0,0,[],[],"[44401,44402,44403]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,245,ActivePay,0,0,[],[],"[44501,44502,44503]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skill Prayer Pts,251,ActivePay,0,0,[],[],"[45011,45012,45013]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affection Prayer Pts,252,ActivePay,0,0,[],[],"[45021,45022,45023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Blessing Prayer Pts,253,ActivePay,0,0,[],[],"[45031,45032,45033]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Fantomon Prayer Pts,254,ActivePay,0,0,[],[],"[45041,45042,45043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironvein Pit,255,ActivePay,0,0,[],[],"[45051,45052,45053]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Witching Emblem,261,ActivePay,0,0,[],[],"[45111,45112,45113]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Emblem of Crossed Paths,262,ActivePay,0,0,[],[],"[45121,45122,45123]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Endbane Pass,263,ActivePay,0,0,[],[],"[45131,45132,45133]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Bizarre Token,264,ActivePay,0,0,[],[],"[45141,45142,45143]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Frostflame Seal,265,ActivePay,0,0,[],[],"[45151,45152,45153]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,271,ActivePay,0,0,[],[],"[45211,45212,45213]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,272,ActivePay,0,0,[],[],"[45221,45222,45223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,273,ActivePay,0,0,[],[],"[45231,45232,45233]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,274,ActivePay,0,0,[],[],"[45241,45242,45243]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,275,ActivePay,0,0,[],[],"[45251,45252,45253]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,281,ActivePay,0,0,[],[],"[45311,45312,45313]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,282,ActivePay,0,0,[],[],"[45321,45322,45323]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,283,ActivePay,0,0,[],[],"[45331,45332,45333]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,284,ActivePay,0,0,[],[],"[45341,45342,45343]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dustfall Dune,285,ActivePay,0,0,[],[],"[45351,45352,45353]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Azure Verge,291,ActivePay,0,0,[],[],"[45411,45412,45413]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Azure Verge,292,ActivePay,0,0,[],[],"[45421,45422,45423]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Windswept Gap,293,ActivePay,0,0,[],[],"[45431,45432,45433]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Windswept Gap,294,ActivePay,0,0,[],[],"[45441,45442,45443]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Windswept Gap,295,ActivePay,0,0,[],[],"[45451,45452,45453]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Rare Auroral Badge,301,ActivePay,0,0,[],[],"[45511,45512,45513]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Epic Auroral Badge,302,ActivePay,0,0,[],[],"[45521,45522,45523]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Legendary Auroral Badge,303,ActivePay,0,0,[],[],"[45531,45532,45533]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mythic Auroral Badge,304,ActivePay,0,0,[],[],"[45541,45542,45543]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ironblade Cliff,305,ActivePay,0,0,[],[],"[45551,45552,45553]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Auroral Elemental Badge,311,ActivePay,0,0,[],[],"[45611,45612,45613]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Honeycomb Bluffs,312,ActivePay,0,0,[],[],"[45621,45622,45623]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Chasm of Warped Voices,313,ActivePay,0,0,[],[],"[45631,45632,45633]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Chasm of Warped Voices,314,ActivePay,0,0,[],[],"[45641,45642,45643]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Chasm of Warped Voices,315,ActivePay,0,0,[],[],"[45651,45652,45653]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Withering Potion,321,ActivePay,0,0,[],[],"[45711,45712,45713]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Magic Drill,322,ActivePay,0,0,[],[],"[45721,45722,45723]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Water Mine,323,ActivePay,0,0,[],[],"[45731,45732,45733]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloud Jade,324,ActivePay,0,0,[],[],"[45741,45742,45743]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Golden Beetle,325,ActivePay,0,0,[],[],"[45751,45752,45753]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Repair Kit,331,ActivePay,0,0,[],[],"[45811,45812,45813]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Green Ruin,332,ActivePay,0,0,[],[],"[45821,45822,45823]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,333,ActivePay,0,0,[],[],"[45831,45832,45833]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,334,ActivePay,0,0,[],[],"[45841,45842,45843]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,335,ActivePay,0,0,[],[],"[45851,45852,45853]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boneyard Wastes,341,ActivePay,0,0,[],[],"[45911,45912,45913]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boneyard Wastes,342,ActivePay,0,0,[],[],"[45921,45922,45923]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boneyard Wastes,343,ActivePay,0,0,[],[],"[45931,45932,45933]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boneyard Wastes,344,ActivePay,0,0,[],[],"[45941,45942,45943]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Land of the Grinding Wind,345,ActivePay,0,0,[],[],"[45951,45952,45953]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mage Badge,351,ActivePay,0,0,[],[],"[46011,46012,46013]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Knight Badge,352,ActivePay,0,0,[],[],"[46021,46022,46023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Duelist Badge,353,ActivePay,0,0,[],[],"[46031,46032,46033]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sorcerer Badge,354,ActivePay,0,0,[],[],"[46041,46042,46043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sage Badge,355,ActivePay,0,0,[],[],"[46051,46052,46053]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Conqueror Badge,361,ActivePay,0,0,[],[],"[46111,46112,46113]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Destroyer Badge,362,ActivePay,0,0,[],[],"[46121,46122,46123]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dominator Badge,363,ActivePay,0,0,[],[],"[46131,46132,46133]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Templar Badge,364,ActivePay,0,0,[],[],"[46141,46142,46143]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ravager Badge,365,ActivePay,0,0,[],[],"[46151,46152,46153]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hierarch Badge,371,ActivePay,0,0,[],[],"[46211,46212,46213]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Vindicator Badge,372,ActivePay,0,0,[],[],"[46221,46222,46223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Doomreaver Badge,373,ActivePay,0,0,[],[],"[46231,46232,46233]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Thaumaturge Badge,374,ActivePay,0,0,[],[],"[46241,46242,46243]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Demiurge Badge,375,ActivePay,0,0,[],[],"[46251,46252,46253]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Tempest Sphere,10001,ActivePay,0,0,[],[],"[100001,100002,100003]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Starlight Burst,10002,ActivePay,0,0,[],[],"[100011,100012,100013]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Water Assault,10003,ActivePay,0,0,[],[],"[100021,100022,100023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Flickering Stars,10004,ActivePay,0,0,[],[],"[100041,100042,100043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Iron Thorn,10005,ActivePay,0,0,[],[],"[100051,100052,100053]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lion Combo,10011,ActivePay,0,0,[],[],"[100061,100062,100063]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Wind Blade Slash,10012,ActivePay,0,0,[],[],"[100071,100072,100073]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Quadrant Slash,10013,ActivePay,0,0,[],[],"[100081,100082,100083]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Whirlwind Slash,10014,ActivePay,0,0,[],[],"[100091,100092,100093]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Leap Attack,10015,ActivePay,0,0,[],[],"[100101,100102,100103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,381,ActivePay,0,0,[],[],"[46311,46312,46313]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,382,ActivePay,0,0,[],[],"[46321,46322,46323]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,383,ActivePay,0,0,[],[],"[46331,46332,46333]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,384,ActivePay,0,0,[],[],"[46341,46342,46343]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sentinel Cliff,385,ActivePay,0,0,[],[],"[46351,46352,46353]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Quarry Cliff,391,ActivePay,0,0,[],[],"[46411,46412,46413]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Quarry Cliff,392,ActivePay,0,0,[],[],"[46421,46422,46423]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Vulture's Roost,393,ActivePay,0,0,[],[],"[46431,46432,46433]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Vulture's Roost,394,ActivePay,0,0,[],[],"[46441,46442,46443]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Vulture's Roost,395,ActivePay,0,0,[],[],"[46451,46452,46453]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Kanstein Cell,401,ActivePay,0,0,[],[],"[46511,46512,46513]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mana Cluster,402,ActivePay,0,0,[],[],"[46521,46522,46523]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Building Point,403,ActivePay,0,0,[],[],"[46531,46532,46533]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Research Point,404,ActivePay,0,0,[],[],"[46541,46542,46543]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Chronergy,405,ActivePay,0,0,[],[],"[46551,46552,46553]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hopeful Bud,411,ActivePay,0,0,[],[],"[46611,46612,46613]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lunar Heart,412,ActivePay,0,0,[],[],"[46621,46622,46623]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Solar Bloom,413,ActivePay,0,0,[],[],"[46631,46632,46633]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,414,ActivePay,0,0,[],[],"[46641,46642,46643]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,415,ActivePay,0,0,[],[],"[46651,46652,46653]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cotton Sheep,421,ActivePay,0,0,[],[],"[46711,46712,46713]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lunar Sheep,422,ActivePay,0,0,[],[],"[46721,46722,46723]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Solar Sheep,423,ActivePay,0,0,[],[],"[46731,46732,46733]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Caravan Hub,424,ActivePay,0,0,[],[],"[46741,46742,46743]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Oasis Heart,425,ActivePay,0,0,[],[],"[46751,46752,46753]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dawn Chicken,431,ActivePay,0,0,[],[],"[46811,46812,46813]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lunar Chicken,432,ActivePay,0,0,[],[],"[46821,46822,46823]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Solar Chicken,433,ActivePay,0,0,[],[],"[46831,46832,46833]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Emerald Cave,434,ActivePay,0,0,[],[],"[46841,46842,46843]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Emerald Cave,435,ActivePay,0,0,[],[],"[46851,46852,46853]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dew Sprayer,441,ActivePay,0,0,[],[],"[46911,46912,46913]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lunar Sprayer,442,ActivePay,0,0,[],[],"[46921,46922,46923]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Solar Sprayer,443,ActivePay,0,0,[],[],"[46931,46932,46933]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Vital Sprayer,444,ActivePay,0,0,[],[],"[46941,46942,46943]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+,445,ActivePay,0,0,[],[],"[46951,46952,46953]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Tender Comb,451,ActivePay,0,0,[],[],"[47011,47012,47013]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lunar Comb,452,ActivePay,0,0,[],[],"[47021,47022,47023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Solar Comb,453,ActivePay,0,0,[],[],"[47031,47032,47033]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dreamy Comb,454,ActivePay,0,0,[],[],"[47041,47042,47043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ashen Scar,455,ActivePay,0,0,[],[],"[47051,47052,47053]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Soft Broom,461,ActivePay,0,0,[],[],"[47111,47112,47113]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Lunar Broom,462,ActivePay,0,0,[],[],"[47121,47122,47123]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Solar Broom,463,ActivePay,0,0,[],[],"[47131,47132,47133]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dreamy Broom,464,ActivePay,0,0,[],[],"[47141,47142,47143]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sanguine Passage,465,ActivePay,0,0,[],[],"[47151,47152,47153]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gilded Pickaxe,471,ActivePay,0,0,[],[],"[47211,47212,47213]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Crystal Pickaxe,472,ActivePay,0,0,[],[],"[47221,47222,47223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Inferno Pass,473,ActivePay,0,0,[],[],"[47231,47232,47233]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Inferno Pass,474,ActivePay,0,0,[],[],"[47241,47242,47243]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Iron Forge,475,ActivePay,0,0,[],[],"[47251,47252,47253]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyward Plains,1001,ActivePay,0,0,[],[],"[47311,47312,47313]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyward Plains,1002,ActivePay,0,0,[],[],"[47321,47322,47323]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyward Plains,1003,ActivePay,0,0,[],[],"[47331,47332,47333]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyward Plains,1004,ActivePay,0,0,[],[],"[47341,47342,47343]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Crimson Abyss,1005,ActivePay,0,0,[],[],"[47351,47352,47353]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hollow Beach,1011,ActivePay,0,0,[],[],"[47411,47412,47413]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hollow Beach,1012,ActivePay,0,0,[],[],"[47421,47422,47423]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Corridor,1013,ActivePay,0,0,[],[],"[47431,47432,47433]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Corridor,1014,ActivePay,0,0,[],[],"[47441,47442,47443]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Corridor,1015,ActivePay,0,0,[],[],"[47451,47452,47453]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Twin Barriers,1021,ActivePay,0,0,[],[],"[47511,47512,47513]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Twin Barriers,1022,ActivePay,0,0,[],[],"[47521,47522,47523]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Twin Barriers,1023,ActivePay,0,0,[],[],"[47531,47532,47533]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Twin Barriers,1024,ActivePay,0,0,[],[],"[47541,47542,47543]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hex Pedestal,1025,ActivePay,0,0,[],[],"[47551,47552,47553]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Abyssal Strata,1031,ActivePay,0,0,[],[],"[47611,47612,47613]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Abyssal Strata,1032,ActivePay,0,0,[],[],"[47621,47622,47623]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+World's Edge,1033,ActivePay,0,0,[],[],"[47631,47632,47633]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+World's Edge,1034,ActivePay,0,0,[],[],"[47641,47642,47643]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+World's Edge,1035,ActivePay,0,0,[],[],"[47651,47652,47653]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Wall,1041,ActivePay,0,0,[],[],"[47711,47712,47713]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Wall,1042,ActivePay,0,0,[],[],"[47721,47722,47723]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Wall,1043,ActivePay,0,0,[],[],"[47731,47732,47733]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Wall,1044,ActivePay,0,0,[],[],"[47741,47742,47743]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hidden Colors,1045,ActivePay,0,0,[],[],"[47751,47752,47753]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gorge Fort,1051,ActivePay,0,0,[],[],"[47811,47812,47813]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Gorge Fort,1052,ActivePay,0,0,[],[],"[47821,47822,47823]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Secret Courtyard,1053,ActivePay,0,0,[],[],"[47831,47832,47833]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Secret Courtyard,1054,ActivePay,0,0,[],[],"[47841,47842,47843]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Secret Courtyard,1055,ActivePay,0,0,[],[],"[47851,47852,47853]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Spiral Plaza,1061,ActivePay,0,0,[],[],"[47911,47912,47913]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Spiral Plaza,1062,ActivePay,0,0,[],[],"[47921,47922,47923]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Spiral Plaza,1063,ActivePay,0,0,[],[],"[47931,47932,47933]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Spiral Plaza,1064,ActivePay,0,0,[],[],"[47941,47942,47943]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Crystal Terrace,1065,ActivePay,0,0,[],[],"[47951,47952,47953]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Tome Steps,1071,ActivePay,0,0,[],[],"[48011,48012,48013]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Tome Steps,1072,ActivePay,0,0,[],[],"[48021,48022,48023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Sea,1073,ActivePay,0,0,[],[],"[48031,48032,48033]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Sea,1074,ActivePay,0,0,[],[],"[48041,48042,48043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Coral Sea,1075,ActivePay,0,0,[],[],"[48051,48052,48053]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Azure Junction,1081,ActivePay,0,0,[],[],"[48111,48112,48113]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Azure Junction,1082,ActivePay,0,0,[],[],"[48121,48122,48123]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Azure Junction,1083,ActivePay,0,0,[],[],"[48131,48132,48133]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Azure Junction,1084,ActivePay,0,0,[],[],"[48141,48142,48143]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Whispering Spring,1085,ActivePay,0,0,[],[],"[48151,48152,48153]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cliffside Stream,1091,ActivePay,0,0,[],[],"[48211,48212,48213]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cliffside Stream,1092,ActivePay,0,0,[],[],"[48221,48222,48223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloud Gorge,1093,ActivePay,0,0,[],[],"[48231,48232,48233]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hurricane Griffin Trial,1094,ActivePay,0,0,[],[],"[48241,48242,48243]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloud Gorge,1095,ActivePay,0,0,[],[],"[48251,48252,48253]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Path to Immortality,1101,ActivePay,0,0,[],[],"[48311,48312,48313]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Blazing Legends,1102,ActivePay,0,0,[],[],"[48321,48322,48323]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Flavors of Kanstein,1103,ActivePay,0,0,[],[],"[48331,48332,48333]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jungle Fables,1104,ActivePay,0,0,[],[],"[48341,48342,48343]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Rolla Management Made Easy,1105,ActivePay,0,0,[],[],"[48351,48352,48353]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Golden Crown,1111,ActivePay,0,0,[],[],"[48411,48412,48413]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Golden Ingot,1112,ActivePay,0,0,[],[],"[48421,48422,48423]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Luminous Jade,1113,ActivePay,0,0,[],[],"[48431,48432,48433]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Silver Goblet,1114,ActivePay,0,0,[],[],"[48441,48442,48443]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Golden Leaf,1115,ActivePay,0,0,[],[],"[48451,48452,48453]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Fine Pocket Watch,1121,ActivePay,0,0,[],[],"[48511,48512,48513]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Silken Dreams,1122,ActivePay,0,0,[],[],"[48521,48522,48523]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Feather Quill,1123,ActivePay,0,0,[],[],"[48531,48532,48533]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Teacup,1124,ActivePay,0,0,[],[],"[48541,48542,48543]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Towel,1125,ActivePay,0,0,[],[],"[48551,48552,48553]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Crimson Rose,1131,ActivePay,0,0,[],[],"[48611,48612,48613]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mandrake,1132,ActivePay,0,0,[],[],"[48621,48622,48623]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sakura,1133,ActivePay,0,0,[],[],"[48631,48632,48633]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sunflower,1134,ActivePay,0,0,[],[],"[48641,48642,48643]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Iris,1135,ActivePay,0,0,[],[],"[48651,48652,48653]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudhidden Ravine,1141,ActivePay,0,0,[],[],"[48711,48712,48713]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudhidden Ravine,1142,ActivePay,0,0,[],[],"[48721,48722,48723]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudhidden Ravine,1143,ActivePay,0,0,[],[],"[48731,48732,48733]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudhidden Ravine,1144,ActivePay,0,0,[],[],"[48741,48742,48743]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Pinewind Tavern,1145,ActivePay,0,0,[],[],"[48751,48752,48753]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudhidden Villa,1151,ActivePay,0,0,[],[],"[48811,48812,48813]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudhidden Villa,1152,ActivePay,0,0,[],[],"[48821,48822,48823]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Riverview Outpost,1153,ActivePay,0,0,[],[],"[48831,48832,48833]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Riverview Outpost,1154,ActivePay,0,0,[],[],"[48841,48842,48843]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Riverview Outpost,1155,ActivePay,0,0,[],[],"[48851,48852,48853]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Stone Cape,1161,ActivePay,0,0,[],[],"[48911,48912,48913]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Stone Cape,1162,ActivePay,0,0,[],[],"[48921,48922,48923]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Stone Cape,1163,ActivePay,0,0,[],[],"[48931,48932,48933]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Stone Cape,1164,ActivePay,0,0,[],[],"[48941,48942,48943]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Starfall Slope,1165,ActivePay,0,0,[],[],"[48951,48952,48953]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Deadwood Crossing,1171,ActivePay,0,0,[],[],"[49011,49012,49013]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Deadwood Crossing,1172,ActivePay,0,0,[],[],"[49021,49022,49023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Proving Stone,1173,ActivePay,0,0,[],[],"[49031,49032,49033]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Proving Stone,1174,ActivePay,0,0,[],[],"[49041,49042,49043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Proving Stone,1175,ActivePay,0,0,[],[],"[49051,49052,49053]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Layered Peaks,1181,ActivePay,0,0,[],[],"[49111,49112,49113]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Layered Peaks,1182,ActivePay,0,0,[],[],"[49121,49122,49123]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Layered Peaks,1183,ActivePay,0,0,[],[],"[49131,49132,49133]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Layered Peaks,1184,ActivePay,0,0,[],[],"[49141,49142,49143]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Fathomless Cliff,1185,ActivePay,0,0,[],[],"[49151,49152,49153]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloud Roost,1191,ActivePay,0,0,[],[],"[49211,49212,49213]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloud Roost,1192,ActivePay,0,0,[],[],"[49221,49222,49223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragonsight Pivot,1193,ActivePay,0,0,[],[],"[49231,49232,49233]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragonsight Pivot,1194,ActivePay,0,0,[],[],"[49241,49242,49243]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragonsight Pivot,1195,ActivePay,0,0,[],[],"[49251,49252,49253]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Akane,1201,ActivePay,0,0,[],[],"[49311,49312,49313]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Chief,1202,ActivePay,0,0,[],[],"[49321,49322,49323]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Hermes,1203,ActivePay,0,0,[],[],"[49331,49332,49333]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Black Cat,1204,ActivePay,0,0,[],[],"[49341,49342,49343]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Qin,1205,ActivePay,0,0,[],[],"[49351,49352,49353]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Micaela,1211,ActivePay,0,0,[],[],"[49411,49412,49413]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Naira,1212,ActivePay,0,0,[],[],"[49421,49422,49423]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Mateo,1213,ActivePay,0,0,[],[],"[49431,49432,49433]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Braulio,1214,ActivePay,0,0,[],[],"[49441,49442,49443]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Wind Whisperer,1215,ActivePay,0,0,[],[],"[49451,49452,49453]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Suzu,1221,ActivePay,0,0,[],[],"[62001,62002,62003]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Juubee,1222,ActivePay,0,0,[],[],"[62004,62005,62006]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Mio,1223,ActivePay,0,0,[],[],"[62007,62008,62009]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Mayoi,1224,ActivePay,0,0,[],[],"[62010,62011,62012]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Tomb Sands,1225,ActivePay,0,0,[],[],"[62013,62014,62015]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Ming,1231,ActivePay,0,0,[],[],"[62021,62022,62023]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Suimo,1232,ActivePay,0,0,[],[],"[62024,62025,62026]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Wuji,1233,ActivePay,0,0,[],[],"[62027,62028,62029]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Jiangwang,1234,ActivePay,0,0,[],[],"[62030,62031,62032]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Frostpillar Overlook,1235,ActivePay,0,0,[],[],"[62033,62034,62035]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Astrid,1241,ActivePay,0,0,[],[],"[62041,62042,62043]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Sylvia,1242,ActivePay,0,0,[],[],"[62044,62045,62046]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Isla,1243,ActivePay,0,0,[],[],"[62047,62048,62049]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Freya,1244,ActivePay,0,0,[],[],"[62050,62051,62052]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Ophelia,1245,ActivePay,0,0,[],[],"[62053,62054,62055]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Mynn,1251,ActivePay,0,0,[],[],"[62061,62062,62063]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Belric,1252,ActivePay,0,0,[],[],"[62064,62065,62066]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Luther,1253,ActivePay,0,0,[],[],"[62067,62068,62069]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Alice,1254,ActivePay,0,0,[],[],"[62070,62071,62072]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Derrick,1255,ActivePay,0,0,[],[],"[62073,62074,62075]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Skadi,1261,ActivePay,0,0,[],[],"[62081,62082,62083]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Surtr,1262,ActivePay,0,0,[],[],"[62084,62085,62086]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Shire,1263,ActivePay,0,0,[],[],"[62087,62088,62089]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Cassandra,1264,ActivePay,0,0,[],[],"[62090,62091,62092]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Rex,1265,ActivePay,0,0,[],[],"[62093,62094,62095]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragon Riverbend,1271,ActivePay,0,0,[],[],"[62101,62102,62103]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragon Riverbend,1272,ActivePay,0,0,[],[],"[62104,62105,62106]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sentinel Estuary,1273,ActivePay,0,0,[],[],"[62107,62108,62109]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sentinel Estuary,1274,ActivePay,0,0,[],[],"[62110,62111,62112]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sentinel Estuary,1275,ActivePay,0,0,[],[],"[62113,62114,62115]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jadewash Ravine,1281,ActivePay,0,0,[],[],"[62121,62122,62123]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jadewash Ravine,1282,ActivePay,0,0,[],[],"[62124,62125,62126]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jadewash Ravine,1283,ActivePay,0,0,[],[],"[62127,62128,62129]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jadewash Ravine,1284,ActivePay,0,0,[],[],"[62130,62131,62132]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mist Crossing,1285,ActivePay,0,0,[],[],"[62133,62134,62135]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sunset Clearing,1291,ActivePay,0,0,[],[],"[62141,62142,62143]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sunset Clearing,1292,ActivePay,0,0,[],[],"[62144,62145,62146]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Starseeker Cliff,1293,ActivePay,0,0,[],[],"[62147,62148,62149]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Starseeker Cliff,1294,ActivePay,0,0,[],[],"[62150,62151,62152]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Starseeker Cliff,1295,ActivePay,0,0,[],[],"[62153,62154,62155]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Stonewash Shallows,1301,ActivePay,0,0,[],[],"[62161,62162,62163]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Chief's Journal,1302,ActivePay,0,0,[],[],"[62164,62165,62166]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Hermes' Journal,1303,ActivePay,0,0,[],[],"[62167,62168,62169]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Carol's Journal,1304,ActivePay,0,0,[],[],"[62170,62171,62172]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Misty Shore,1305,ActivePay,0,0,[],[],"[62173,62174,62175]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Micaela's Journal,1311,ActivePay,0,0,[],[],"[62181,62182,62183]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Naira's Journal,1312,ActivePay,0,0,[],[],"[62184,62185,62186]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mateo's Journal,1313,ActivePay,0,0,[],[],"[62187,62188,62189]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Braulio's Journal,1314,ActivePay,0,0,[],[],"[62190,62191,62192]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Focus Altar,1315,ActivePay,0,0,[],[],"[62193,62194,62195]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Suzu's Journal,1321,ActivePay,0,0,[],[],"[62201,62202,62203]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Juubee's Journal,1322,ActivePay,0,0,[],[],"[62204,62205,62206]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mio's Journal,1323,ActivePay,0,0,[],[],"[62207,62208,62209]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mayoi's Journal,1324,ActivePay,0,0,[],[],"[62210,62211,62212]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragon Abyss,1325,ActivePay,0,0,[],[],"[62213,62214,62215]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ming's Journal,1331,ActivePay,0,0,[],[],"[62221,62222,62223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Suimo's Journal,1332,ActivePay,0,0,[],[],"[62224,62225,62226]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Wuji's Journal,1333,ActivePay,0,0,[],[],"[62227,62228,62229]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jiangwang's Journal,1334,ActivePay,0,0,[],[],"[62230,62231,62232]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cranecry Ravine,1335,ActivePay,0,0,[],[],"[62233,62234,62235]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Astrid's Journal,1341,ActivePay,0,0,[],[],"[62241,62242,62243]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Sylvia's Journal,1342,ActivePay,0,0,[],[],"[62244,62245,62246]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Isla's Journal,1343,ActivePay,0,0,[],[],"[62247,62248,62249]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Freya's Journal,1344,ActivePay,0,0,[],[],"[62250,62251,62252]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ophelia's Journal,1345,ActivePay,0,0,[],[],"[62253,62254,62255]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mynn's Journal,1351,ActivePay,0,0,[],[],"[62261,62262,62263]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Belric's Journal,1352,ActivePay,0,0,[],[],"[62264,62265,62266]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Luther's Journal,1353,ActivePay,0,0,[],[],"[62267,62268,62269]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Alice's Journal,1354,ActivePay,0,0,[],[],"[62270,62271,62272]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Derrick's Journal,1355,ActivePay,0,0,[],[],"[62273,62274,62275]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skadi's Journal,1361,ActivePay,0,0,[],[],"[62281,62282,62283]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Surtr's Journal,1362,ActivePay,0,0,[],[],"[62284,62285,62286]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Shire's Journal,1363,ActivePay,0,0,[],[],"[62287,62288,62289]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cassandra's Journal,1364,ActivePay,0,0,[],[],"[62290,62291,62292]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Rex's Journal,1365,ActivePay,0,0,[],[],"[62293,62294,62295]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Heart Mirror,1371,ActivePay,0,0,[],[],"[62301,62302,62303]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Heart Mirror,1372,ActivePay,0,0,[],[],"[62304,62305,62306]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Beacon Terrace,1373,ActivePay,0,0,[],[],"[62307,62308,62309]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Beacon Terrace,1374,ActivePay,0,0,[],[],"[62310,62311,62312]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Beacon Terrace,1375,ActivePay,0,0,[],[],"[62313,62314,62315]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cleaver Terrace,1381,ActivePay,0,0,[],[],"[62321,62322,62323]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cleaver Terrace,1382,ActivePay,0,0,[],[],"[62324,62325,62326]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cleaver Terrace,1383,ActivePay,0,0,[],[],"[62327,62328,62329]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cleaver Terrace,1384,ActivePay,0,0,[],[],"[62330,62331,62332]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Clockwork Ruins,1385,ActivePay,0,0,[],[],"[62333,62334,62335]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mystic Array,1391,ActivePay,0,0,[],[],"[62341,62342,62343]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mystic Array,1392,ActivePay,0,0,[],[],"[62344,62345,62346]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragon Shrine,1393,ActivePay,0,0,[],[],"[62347,62348,62349]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragon Shrine,1394,ActivePay,0,0,[],[],"[62350,62351,62352]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Dragon Shrine,1395,ActivePay,0,0,[],[],"[62353,62354,62355]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Aqua,1401,ActivePay,0,0,[],[],"[62361,62362,62363]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Darkness,1402,ActivePay,0,0,[],[],"[62364,62365,62366]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Megumin,1403,ActivePay,0,0,[],[],"[62367,62368,62369]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Luo Tianyi,1404,ActivePay,0,0,[],[],"[62370,62371,62372]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Yan He,1405,ActivePay,0,0,[],[],"[62373,62374,62375]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Starfrost Wish - Molly,1411,ActivePay,0,0,[],[],"[62381,62382,62383]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525175,1412,ActivePay,0,0,[],[],"[62384,62385,62386]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525176,1413,ActivePay,0,0,[],[],"[62387,62388,62389]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525177,1414,ActivePay,0,0,[],[],"[62390,62391,62392]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525178,1415,ActivePay,0,0,[],[],"[62393,62394,62395]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Wondrous Bloom - Akane,1421,ActivePay,0,0,[],[],"[62401,62402,62403]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Azure Fantasia - Reina,1422,ActivePay,0,0,[],[],"[62404,62405,62406]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Leap - Qin,1423,ActivePay,0,0,[],[],"[62407,62408,62409]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Triumph - Karlos,1424,ActivePay,0,0,[],[],"[62410,62411,62412]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Rimuru,1425,ActivePay,0,0,[],[],"[62413,62414,62415]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ruined Moon,1431,ActivePay,0,0,[],[],"[62421,62422,62423]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ruined Moon,1432,ActivePay,0,0,[],[],"[62424,62425,62426]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Swanflight Altar,1433,ActivePay,0,0,[],[],"[62427,62428,62429]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Swanflight Altar,1434,ActivePay,0,0,[],[],"[62430,62431,62432]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Swanflight Altar,1435,ActivePay,0,0,[],[],"[62433,62434,62435]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Frost Ring,1441,ActivePay,0,0,[],[],"[62441,62442,62443]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTxiaohei_247,1442,ActivePay,0,0,[],[],"[62444,62445,62446]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Affinity: Pera,1443,ActivePay,0,0,[],[],"[62447,62448,62449]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Frost Ring,1444,ActivePay,0,0,[],[],"[62450,62451,62452]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Icy Path,1445,ActivePay,0,0,[],[],"[62453,62454,62455]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Aqua's Journal,1451,ActivePay,0,0,[],[],"[62461,62462,62463]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Darkness's Journal,1452,ActivePay,0,0,[],[],"[62464,62465,62466]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Megumin's Journal,1453,ActivePay,0,0,[],[],"[62467,62468,62469]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Yan He's Journal,1454,ActivePay,0,0,[],[],"[62470,62471,62472]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Luo Tianyi's Journal,1455,ActivePay,0,0,[],[],"[62473,62474,62475]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Starfrost Wish - Molly's Journal,1461,ActivePay,0,0,[],[],"[62481,62482,62483]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525179,1462,ActivePay,0,0,[],[],"[62484,62485,62486]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525182,1463,ActivePay,0,0,[],[],"[62487,62488,62489]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525185,1464,ActivePay,0,0,[],[],"[62490,62491,62492]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTqianxiaojie_0525188,1465,ActivePay,0,0,[],[],"[62493,62494,62495]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Viridian Trail,1471,ActivePay,0,0,[],[],"[62501,62502,62503]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Viridian Trail,1472,ActivePay,0,0,[],[],"[62504,62505,62506]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Leap - Qin's Journal,1473,ActivePay,0,0,[],[],"[62507,62508,62509]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Triumph - Karlos' Journal,1474,ActivePay,0,0,[],[],"[62510,62511,62512]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Rimuru's Journal,1475,ActivePay,0,0,[],[],"[62513,62514,62515]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skycrown Meadow,1481,ActivePay,0,0,[],[],"[62521,62522,62523]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skycrown Meadow,1482,ActivePay,0,0,[],[],"[62524,62525,62526]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skycrown Meadow,1483,ActivePay,0,0,[],[],"[62527,62528,62529]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skycrown Meadow,1484,ActivePay,0,0,[],[],"[62530,62531,62532]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Suncrest Perch,1485,ActivePay,0,0,[],[],"[62533,62534,62535]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Leafcrest Lookout,1491,ActivePay,0,0,[],[],"[62541,62542,62543]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+DNTxiaohei_257,1492,ActivePay,0,0,[],[],"[62544,62545,62546]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Pera's Journal,1493,ActivePay,0,0,[],[],"[62547,62548,62549]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudfall Bluff,1494,ActivePay,0,0,[],[],"[62550,62551,62552]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cloudfall Bluff,1495,ActivePay,0,0,[],[],"[62553,62554,62555]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Premium Treats,1501,ActivePay,0,0,[],[],"[62561,62562,62563]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Deluxe Treats,1502,ActivePay,0,0,[],[],"[62564,62565,62566]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ivorywind Pass,1503,ActivePay,0,0,[],[],"[62567,62568,62569]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ivorywind Pass,1504,ActivePay,0,0,[],[],"[62570,62571,62572]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ancestral Grove,1505,ActivePay,0,0,[],[],"[62573,62574,62575]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jadeveil Terrace,1511,ActivePay,0,0,[],[],"[62581,62582,62583]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Jadeveil Terrace,1512,ActivePay,0,0,[],[],"[62584,62585,62586]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Bluebough Shrine,1513,ActivePay,0,0,[],[],"[62587,62588,62589]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Bluebough Shrine,1514,ActivePay,0,0,[],[],"[62590,62591,62592]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Bluebough Shrine,1515,ActivePay,0,0,[],[],"[62593,62594,62595]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boughside Crossing,1521,ActivePay,0,0,[],[],"[62601,62602,62603]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boughside Crossing,1522,ActivePay,0,0,[],[],"[62604,62605,62606]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boughside Crossing,1523,ActivePay,0,0,[],[],"[62607,62608,62609]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Boughside Crossing,1524,ActivePay,0,0,[],[],"[62610,62611,62612]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Cascade Forecourt,1525,ActivePay,0,0,[],[],"[62613,62614,62615]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Focus Essence,1531,ActivePay,0,0,[],[],"[62621,62622,62623]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Inspiration Essence,1532,ActivePay,0,0,[],[],"[62624,62625,62626]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ivoryrise Court,1533,ActivePay,0,0,[],[],"[62627,62628,62629]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ivoryrise Court,1534,ActivePay,0,0,[],[],"[62630,62631,62632]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ivoryrise Court,1535,ActivePay,0,0,[],[],"[62633,62634,62635]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Bronze Wool,1541,ActivePay,0,0,[],[],"[62641,62642,62643]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Silver Wool,1542,ActivePay,0,0,[],[],"[62644,62645,62646]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Eastfall Courtyard,1543,ActivePay,0,0,[],[],"[62647,62648,62649]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Eastfall Courtyard,1544,ActivePay,0,0,[],[],"[62650,62651,62652]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Mistwillow Cove,1545,ActivePay,0,0,[],[],"[62653,62654,62655]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Bronze Egg,1551,ActivePay,0,0,[],[],"[62661,62662,62663]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Silver Egg,1552,ActivePay,0,0,[],[],"[62664,62665,62666]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyweft Crossing,1553,ActivePay,0,0,[],[],"[62667,62668,62669]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyweft Crossing,1554,ActivePay,0,0,[],[],"[62670,62671,62672]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Skyweft Crossing,1555,ActivePay,0,0,[],[],"[62673,62674,62675]",[],[],0,0,0,False,False,False,False,True,True,None,False,,True,False
+Ashflow Vale,501,ActivityFestivalShop,0,0,[],[],"[71051,71052,71053,71054,71055,71056,71057,71058,71059,71060,71061,71062,71063,71064,71065,71066,71067,71068,71069,71070,71071]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Ashflow Vale,502,ActivityFestivalShop,0,0,[],[],"[70200,70203,70204,70001,70002,70003,70004,70101,70102,70103,70104,70105,70106,70107,70108,70109,70110,70111,70112,70201,70202]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Ashflow Vale,503,ActivityFestivalShop,0,0,[],[],"[71001,71002,71003,71004,71005,71006,71007,71008,71009,71010,71011,71012]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Ashflow Vale,504,ActivityFestivalShop,0,0,[],[],"[71101,71102,71103,71104,71105,71106,71107,71108,71109,71110,71111,71112,71113,71114,71115]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Iron Veins,505,ActivityFestivalShop,0,0,[],[],"[71151,71152,71153,71154,71155,71156,71157,71158,71159,71160,71161,71162,71163,71164,71165]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Iron Veins,506,ActivityFestivalShop,0,0,[],[],"[71201,71202,71203,71204,71205,71206,71207,71208,71209,71210,71211,71212,71213,71214,71215,71216,71217,71218]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Iron Veins,507,ActivityFestivalShop,0,0,[],[],"[71251,71252,71253,71254,71255,71256,71257,71258,71259,71260,71261,71262,71263,71264,71265,71266,71267,71268]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Iron Veins,508,ActivityFestivalShop,0,0,[],[],"[71301,71302,71303,71304,71305,71306,71307,71308,71309,71310,71311,71312,71313,71314,71315]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Scarlet Sands,509,ActivityFestivalShop,0,0,[],[],"[71351,71352,71353,71354,71355,71356,71357,71358,71359,71360,71361,71362]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Scarlet Sands,510,ActivityFestivalShop,0,0,[],[],"[71401,71402,71403,71404,71405,71406,71407,71408,71409,71410,71411,71412,71413,71414,71415,71416,71417,71418,71419,71420,71422,71423,71424,71421]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Scarlet Sands,511,ActivityFestivalShop,0,0,[],[],"[71501,71502,71503,71504,71505,71506,71507,71508,71509,71510,71511,71512,71513,71514,71515,71516,71517,71518,71519,71520,71521,71522,71523,71524]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Scarlet Sands,512,ActivityFestivalShop,0,0,[],[],"[71601,71602,71603,71604,71605,71606,71607,71608,71609,71610,71611,71612]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Windblown Barrens,513,ActivityFestivalShop,0,0,[],[],"[71701,71702,71703,71704,71705,71706,71707,71708,71709,71710,71711,71712,71713,71714,71715,71716,71717,71718,71719]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Windblown Barrens,514,ActivityFestivalShop,0,0,[],[],"[71801,71802,71803,71804,71813,71805,71806,71807,71808,71809,71810,71811,71812,71815,71816,71817,71818,71819,71820]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Windblown Barrens,515,ActivityFestivalShop,0,0,[],[],"[71901,71902,71903,71904,71905,71906,71907,71908,71909,71910,71911,71912,71913,71914]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Windblown Barrens,516,ActivityFestivalShop,0,0,[],[],"[72001,72002,72003,72004,72017,72005,72006,72007,72008,72009,72010,72011,72012,72013,72014,72015,72016]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Beastbone Flats,517,ActivityFestivalShop,0,0,[],[],"[73001,73002,73003,73004,73005,73006,73007,73008,73009,73010,73011,73012,73013,73014,73015,73016,73017,73018,73019,73020]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Beastbone Flats,518,ActivityFestivalShop,0,0,[],[],"[72101,72102,72103,72104,72105,72122,72106,72121,72107,72108,72109,72110,72111,72112,72113,72114,72115,72116,72117,72118,72119,72120]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Beastbone Flats,519,ActivityFestivalShop,0,0,[],[],"[72201,72203,72202,72204,72205,72206,72207,72208,72209,72210,72211,72212,72213,72214,72215,72216,72217,72218,72219,72220,72221,72222,72223]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Stillfall Wastes,522,ActivityFestivalShop,0,0,[],[],"[72501,72503,72502,72504,72505,72506,72507,72508,72523,72509,72510,72511,72512,72513,72514,72515,72516,72517,72518,72519,72520,72521,72522]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Beastbone Flats,520,ActivityFestivalShop,0,0,[],[],"[72301,72302,72303,72304,72308,72309,72310,72311,72305,72312,72306,72307,72313,72314]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Stillfall Wastes,524,ActivityFestivalShop,0,0,[],[],"[73101,73105,73102,73106,73123,73124,73125,73126,73127,73112,73113,73114,73122,73115,73116,73117,73118,73119,73120,73121]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False
+Windscour Wilds,525,ActivityFestivalShop,0,0,[],[],"[73201,73202,73203,73204,73205,73206,73208,73209,73210,73211,73212,73213,73214,73215]",[],[],0,0,0,False,False,False,False,True,True,None,False,,False,False

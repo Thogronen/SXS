@@ -1,0 +1,45 @@
+﻿name_en,BadgeId,Icon,BadgeType,Quality,Profession,ScoreType,SurpassPercent
+Rolla,1,UI/Profession/356,DataBadge,Gold,Zhanshi,BattleScore,0.8
+Dawnium,2,UI/Profession/352,DataBadge,Silver,Zhanshi,BattleScore,0.5
+Affection Token,3,UI/Profession/358,DataBadge,Gold,Fashi,BattleScore,0.8
+Skill Shard Voucher,4,UI/Profession/354,DataBadge,Silver,Fashi,BattleScore,0.5
+Guild Token,5,UI/Profession/356,DataBadge,Gold,Huwei,BattleScore,0.8
+Balanced,6,UI/Profession/352,DataBadge,Silver,Huwei,BattleScore,0.5
+Arena Token,7,UI/Profession/357,DataBadge,Gold,Doushi,BattleScore,0.8
+Whispering Path,8,UI/Profession/353,DataBadge,Silver,Doushi,BattleScore,0.5
+Land of Sleeping Stars,9,UI/Profession/358,DataBadge,Gold,Shushi,BattleScore,0.8
+Land of Sleeping Stars,10,UI/Profession/354,DataBadge,Silver,Shushi,BattleScore,0.5
+Abundance Leaf,11,UI/Profession/359,DataBadge,Gold,Xianzhe,BattleScore,0.8
+Alloy Gear,12,UI/Profession/355,DataBadge,Silver,Xianzhe,BattleScore,0.5
+Shimmer Scale,13,UI/Profession/356,DataBadge,Gold,Dunjiashi,BattleScore,0.8
+Blade Coin,14,UI/Profession/352,DataBadge,Silver,Dunjiashi,BattleScore,0.5
+Luminium,15,UI/Profession/357,DataBadge,Gold,Kuangzhanshi,BattleScore,0.8
+Voucher,16,UI/Profession/353,DataBadge,Silver,Kuangzhanshi,BattleScore,0.5
+Auroradrasil Energy,17,UI/Profession/358,DataBadge,Gold,Modaoshi,BattleScore,0.8
+Aethyrine Crest,18,UI/Profession/354,DataBadge,Silver,Modaoshi,BattleScore,0.5
+Points,19,UI/Profession/359,DataBadge,Gold,Mishushi,BattleScore,0.8
+Starfall Echo,20,UI/Profession/355,DataBadge,Silver,Mishushi,BattleScore,0.5
+Iron Hammer,100,UI/Profession/356,ProfessionBadge,Gold,Zhanshi,Damage,0.8
+Gold Pickaxe,101,UI/Profession/352,ProfessionBadge,Silver,Zhanshi,Damage,0.5
+Worn Knuckles,102,UI/Profession/356,ProfessionBadge,Gold,Zhanshi,BeDamage,0.8
+Sand Shovel,103,UI/Profession/352,ProfessionBadge,Silver,Zhanshi,BeDamage,0.5
+Greenwood Steps,104,UI/Profession/358,ProfessionBadge,Gold,Fashi,Damage,0.8
+Verdant Ridge,105,UI/Profession/354,ProfessionBadge,Silver,Fashi,Damage,0.5
+Bond Sigil,106,UI/Profession/358,ProfessionBadge,Gold,Fashi,Cure,0.8
+Bond Trinket,107,UI/Profession/354,ProfessionBadge,Silver,Fashi,Cure,0.5
+Arena Reset Attempt,108,UI/Profession/356,ProfessionBadge,Gold,Huwei,BeDamage,0.8
+Arena Ticket,109,UI/Profession/352,ProfessionBadge,Silver,Huwei,BeDamage,0.5
+Stellatie,110,UI/Profession/356,ProfessionBadge,Gold,Huwei,ApplyStatus,0.8
+Void Pass,111,UI/Profession/352,ProfessionBadge,Silver,Huwei,ApplyStatus,0.5
+Lucky Ticket,112,UI/Profession/357,ProfessionBadge,Gold,Doushi,Damage,0.8
+Windleaf Shoal,113,UI/Profession/353,ProfessionBadge,Silver,Doushi,Damage,0.5
+Rename Card,114,UI/Profession/357,ProfessionBadge,Gold,Doushi,Cure,0.8
+Destiny Fruit,115,UI/Profession/353,ProfessionBadge,Silver,Doushi,Cure,0.5
+Guild Rename Card,116,UI/Profession/358,ProfessionBadge,Gold,Shushi,Damage,0.8
+Quest Scroll,117,UI/Profession/354,ProfessionBadge,Silver,Shushi,Damage,0.5
+Covenite,118,UI/Profession/358,ProfessionBadge,Gold,Shushi,ApplyStatus,0.8
+Shapeshifting Mirror,119,UI/Profession/354,ProfessionBadge,Silver,Shushi,ApplyStatus,0.5
+Temporal Crystal,120,UI/Profession/359,ProfessionBadge,Gold,Xianzhe,Cure,0.8
+Class Shifter,121,UI/Profession/355,ProfessionBadge,Silver,Xianzhe,Cure,0.5
+Note #1,122,UI/Profession/359,ProfessionBadge,Gold,Xianzhe,ApplyStatus,0.8
+Note #2,123,UI/Profession/355,ProfessionBadge,Silver,Xianzhe,ApplyStatus,0.5

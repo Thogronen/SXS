@@ -1,0 +1,352 @@
+﻿group,file_name,game_name,source_key
+class,Doushi,Duelist,profession_name_Doushi
+class,Dunjiashi,Paladin,profession_name_Dunjiashi
+class,Fashi,Mage,profession_name_Fashi
+class,Huimiezhe,Destroyer,profession_name_Huimiezhe
+class,Huimiezhe6,Arcanarch,profession_name_Huimiezhe6
+class,Huimiezhe7,Thaumaturge,profession_name_Huimiezhe7
+class,Huimiezhe8,Entropist,profession_name_Huimiezhe8
+class,Huwei,Knight,profession_name_Huwei
+class,Kuangzhanshi,Berserker,profession_name_Kuangzhanshi
+class,LegendHuimiezhe,Magister,profession_name_LegendHuimiezhe
+class,LegendShouhuzhe,Templar,profession_name_LegendShouhuzhe
+class,LegendZhangkongzhe,Prophet,profession_name_LegendZhangkongzhe
+class,LegendZhengfuzhe,Ravager,profession_name_LegendZhengfuzhe
+class,Mishushi,Arcanist,profession_name_Mishushi
+class,Modaoshi,Archmage,profession_name_Modaoshi
+class,None,No Class,profession_name_None
+class,Shouhuzhe,Guardian,profession_name_Shouhuzhe
+class,Shouhuzhe6,Justicar,profession_name_Shouhuzhe6
+class,Shouhuzhe7,Vindicator,profession_name_Shouhuzhe7
+class,Shouhuzhe8,Caelifer,profession_name_Shouhuzhe8
+class,Shushi,Sorcerer,profession_name_Shushi
+class,Xianzhe,Sage,profession_name_Xianzhe
+class,Zhangkongzhe,Dominator,profession_name_Zhangkongzhe
+class,Zhangkongzhe6,Hierarch,profession_name_Zhangkongzhe6
+class,Zhangkongzhe7,Demiurge,profession_name_Zhangkongzhe7
+class,Zhangkongzhe8,Omnifex,profession_name_Zhangkongzhe8
+class,Zhanshi,Warrior,profession_name_Zhanshi
+class,Zhengfuzhe,Conqueror,profession_name_Zhengfuzhe
+class,Zhengfuzhe6,Marauder,profession_name_Zhengfuzhe6
+class,Zhengfuzhe7,Doomreaver,profession_name_Zhengfuzhe7
+class,Zhengfuzhe8,Infernifer,profession_name_Zhengfuzhe8
+element,Dark,Dark,ElementType.Dark
+element,Fire,Fire,ElementType.Fire
+element,Light,Light,ElementType.Light
+element,Water,Water,ElementType.Water
+element,Wind,Wind,ElementType.Wind
+gear_slot,Boot,Boots,EquipPos.Boot
+gear_slot,Clothes,Armor,EquipPos.Clothes
+gear_slot,Helmet,Helmet,EquipPos.Helmet
+gear_slot,SecondWeapon,Off-Hand,EquipPos.SecondWeapon
+gear_slot,Weapon,Main,EquipPos.Weapon
+item_type,ActiveSkill,Technique,ItemType.ActiveSkill
+item_type,All,All,ItemType.All
+item_type,Cooking,Dish,ItemType.Cooking
+item_type,Equip,Gear,ItemType.Equip
+item_type,Gem,Gem,ItemType.Gem
+item_type,Helmet,Helmet,ItemType.Helmet
+item_type,LimitedTreasure,Exclusive Relic,ItemType.LimitedTreasure
+item_type,LimitedTreasurePiece,Exclusive Relic Shard,ItemType.LimitedTreasurePiece
+item_type,Other,Item,ItemType.Other
+item_type,PassiveSkill,Charm,ItemType.PassiveSkill
+item_type,Sword,Sword,ItemType.Sword
+item_type,TreasurePiece,Relic Shard,ItemType.TreasurePiece
+quality,Gold,Mythic,Quality.Gold
+quality,Red,Divine,Quality.Red
+rank,Angel1,Saint I,Rank.Angel + 下位/中位/上位
+rank,Angel2,Saint II,Rank.Angel + 下位/中位/上位
+rank,Angel3,Saint III,Rank.Angel + 下位/中位/上位
+rank,Blackiron1,Apprentice I,Rank.Blackiron + 下位/中位/上位
+rank,Blackiron2,Apprentice II,Rank.Blackiron + 下位/中位/上位
+rank,Blackiron3,Apprentice III,Rank.Blackiron + 下位/中位/上位
+rank,Bronze1,Elite I,Rank.Bronze + 下位/中位/上位
+rank,Bronze2,Elite II,Rank.Bronze + 下位/中位/上位
+rank,Bronze3,Elite III,Rank.Bronze + 下位/中位/上位
+rank,Demigod1_1,Ascendant I (I),Rank.Demigod1 + step 1 (format unverified)
+rank,Demigod1_2,Ascendant I (II),Rank.Demigod1 + step 2 (format unverified)
+rank,Demigod1_3,Ascendant I (III),Rank.Demigod1 + step 3 (format unverified)
+rank,Demigod2_1,Ascendant II (I),Rank.Demigod2 + step 1 (format unverified)
+rank,Demigod2_2,Ascendant II (II),Rank.Demigod2 + step 2 (format unverified)
+rank,Demigod2_3,Ascendant II (III),Rank.Demigod2 + step 3 (format unverified)
+rank,Demigod3_1,Ascendant III (I),Rank.Demigod3 + step 1 (format unverified)
+rank,Demigod3_2,Ascendant III (II),Rank.Demigod3 + step 2 (format unverified)
+rank,Demigod3_3,Ascendant III (III),Rank.Demigod3 + step 3 (format unverified)
+rank,Godtouched1_1,Ethereal I (I),Rank.Godtouched1 + step 1 (format unverified)
+rank,Godtouched1_2,Ethereal I (II),Rank.Godtouched1 + step 2 (format unverified)
+rank,Godtouched1_3,Ethereal I (III),Rank.Godtouched1 + step 3 (format unverified)
+rank,Godtouched2_1,Ethereal II (I),Rank.Godtouched2 + step 1 (format unverified)
+rank,Godtouched2_2,Ethereal II (II),Rank.Godtouched2 + step 2 (format unverified)
+rank,Godtouched2_3,Ethereal II (III),Rank.Godtouched2 + step 3 (format unverified)
+rank,Godtouched3_1,Ethereal III (I),Rank.Godtouched3 + step 1 (format unverified)
+rank,Godtouched3_2,Ethereal III (II),Rank.Godtouched3 + step 2 (format unverified)
+rank,Godtouched3_3,Ethereal III (III),Rank.Godtouched3 + step 3 (format unverified)
+rank,Gold1,Champion I,Rank.Gold + 下位/中位/上位
+rank,Gold2,Champion II,Rank.Gold + 下位/中位/上位
+rank,Gold3,Champion III,Rank.Gold + 下位/中位/上位
+rank,Legend1,Paragon I,Rank.Legend + 下位/中位/上位
+rank,Legend2,Paragon II,Rank.Legend + 下位/中位/上位
+rank,Legend3,Paragon III,Rank.Legend + 下位/中位/上位
+rank,Norank,No Rank,Rank.Norank
+rank,Saint1,Master I,Rank.Saint + 下位/中位/上位
+rank,Saint2,Master II,Rank.Saint + 下位/中位/上位
+rank,Saint3,Master III,Rank.Saint + 下位/中位/上位
+rank,Silver1,Expert I,Rank.Silver + 下位/中位/上位
+rank,Silver2,Expert II,Rank.Silver + 下位/中位/上位
+rank,Silver3,Expert III,Rank.Silver + 下位/中位/上位
+rank_tier,Angel,Saint,Rank.Angel
+rank_tier,Blackiron,Apprentice,Rank.Blackiron
+rank_tier,Bronze,Elite,Rank.Bronze
+rank_tier,Demigod1,Ascendant I,Rank.Demigod1
+rank_tier,Demigod2,Ascendant II,Rank.Demigod2
+rank_tier,Demigod3,Ascendant III,Rank.Demigod3
+rank_tier,Godtouched1,Ethereal I,Rank.Godtouched1
+rank_tier,Godtouched2,Ethereal II,Rank.Godtouched2
+rank_tier,Godtouched3,Ethereal III,Rank.Godtouched3
+rank_tier,Gold,Champion,Rank.Gold
+rank_tier,Legend,Paragon,Rank.Legend
+rank_tier,Norank,No Rank,Rank.Norank
+rank_tier,Saint,Master,Rank.Saint
+rank_tier,Silver,Expert,Rank.Silver
+stat,AddFinallyAwardExpPercent,EXP Gain Boost,PropType.AddFinallyAwardExpPercent
+stat,AllMopUpOutputAddRate,Material Realms Yield Boost,PropType.AllMopUpOutputAddRate
+stat,Attack,ATK,PropType.Attack
+stat,AttackPercent,Final ATK,PropType.AttackPercent
+stat,AttackScale,ATK Boost,PropType.AttackScale
+stat,BaseAttack,Base ATK,PropType.BaseAttack
+stat,BaseAttackPercent,ATK,PropType.BaseAttackPercent
+stat,BaseAttackRate,Base ATK,PropType.BaseAttackRate
+stat,BaseBlockAvoidPercentValue,Base Accuracy,PropType.BaseBlockAvoidPercentValue
+stat,BaseBlockPercentValue,Base Block,PropType.BaseBlockPercentValue
+stat,BaseCritAvoidPercentValue,Base Crit RES,PropType.BaseCritAvoidPercentValue
+stat,BaseCritRatePercentValue,Base Crit Rate,PropType.BaseCritRatePercentValue
+stat,BaseDefence,Base DEF,PropType.BaseDefence
+stat,BaseDefencePercent,DEF,PropType.BaseDefencePercent
+stat,BaseDefenceRate,Base DEF,PropType.BaseDefenceRate
+stat,BaseEffectDodge,Base Effect RES,PropType.BaseEffectDodge
+stat,BaseMaxHp,Base HP,PropType.BaseMaxHp
+stat,BaseMaxHpPercent,HP,PropType.BaseMaxHpPercent
+stat,BaseMaxHpRate,Base HP,PropType.BaseMaxHpRate
+stat,BaseSpeed,Base SPD,PropType.BaseSpeed
+stat,BaseSpeedPercent,SPD,PropType.BaseSpeedPercent
+stat,BaseSpeedRate,Base SPD,PropType.BaseSpeedRate
+stat,Block,Block,PropType.Block
+stat,BlockAvoidPercent,Accuracy,PropType.BlockAvoidPercent
+stat,BlockAvoidPercentValue,Accuracy,PropType.BlockAvoidPercentValue
+stat,BlockPenetratePercent,Accurate PEN,PropType.BlockPenetratePercent
+stat,BlockPercent,Block Rate,PropType.BlockPercent
+stat,BlockPercentValue,Block,PropType.BlockPercentValue
+stat,BlockValue,Block Efficiency,PropType.BlockValue
+stat,BlockValuePercent,Block Efficiency,PropType.BlockValuePercent
+stat,BlueStrengthenMatAdditionPercentSplit,Refined Ore,PropType.BlueStrengthenMatAdditionPercentSplit
+stat,BreakResiliencePercent,Sunder Efficiency,PropType.BreakResiliencePercent
+stat,CD,CD,PropType.CD
+stat,CookFinalDarkDmgAddPercent,Dish Dark DMG Boost,PropType.CookFinalDarkDmgAddPercent
+stat,CookFinalDarkDmgReducePercent,Dish Dark DMG RES,PropType.CookFinalDarkDmgReducePercent
+stat,CookFinalDmgAddPercent,Dish DMG Boost,PropType.CookFinalDmgAddPercent
+stat,CookFinalDmgReducePercent,Dish DMG RES,PropType.CookFinalDmgReducePercent
+stat,CookFinalFireDmgAddPercent,Dish Fire DMG Boost,PropType.CookFinalFireDmgAddPercent
+stat,CookFinalFireDmgReducePercent,Dish Fire DMG RES,PropType.CookFinalFireDmgReducePercent
+stat,CookFinalLightDmgAddPercent,Dish Light DMG Boost,PropType.CookFinalLightDmgAddPercent
+stat,CookFinalLightDmgReducePercent,Dish Light DMG RES,PropType.CookFinalLightDmgReducePercent
+stat,CookFinalWaterDmgAddPercent,Dish Water DMG Boost,PropType.CookFinalWaterDmgAddPercent
+stat,CookFinalWaterDmgReducePercent,Dish Water DMG RES,PropType.CookFinalWaterDmgReducePercent
+stat,CookFinalWindDmgAddPercent,Dish Wind DMG Boost,PropType.CookFinalWindDmgAddPercent
+stat,CookFinalWindDmgReducePercent,Dish Wind DMG RES,PropType.CookFinalWindDmgReducePercent
+stat,CritAvoidPercent,Crit RES,PropType.CritAvoidPercent
+stat,CritAvoidPercentValue,Crit RES,PropType.CritAvoidPercentValue
+stat,CritDefPercent,Crit RES,PropType.CritDefPercent
+stat,CritPower,Crit DMG,PropType.CritPower
+stat,CritPowerPercent,Crit DMG,PropType.CritPowerPercent
+stat,CritRatePercent,Crit Rate,PropType.CritRatePercent
+stat,CritRatePercentValue,Crit Rate,PropType.CritRatePercentValue
+stat,CureAdd,Bonus Healing,PropType.CureAdd
+stat,CureAddPercent,Healing Boost,PropType.CureAddPercent
+stat,DailyDungeonDropAwardProp,Dungeon: Gear Drop Ascension Rate,PropType.DailyDungeonDropAwardProp
+stat,DailyDungeonDropAwardProp1,Verdantglade Dungeon: Gear Drop Promotion Rate,PropType.DailyDungeonDropAwardProp1
+stat,DailyDungeonDropAwardProp2,Cinder Ridge Dungeon: Gear Drop Promotion Rate,PropType.DailyDungeonDropAwardProp2
+stat,DailyDungeonDropAwardProp3,Aqualis Dungeon: Gear Drop Promotion Rate,PropType.DailyDungeonDropAwardProp3
+stat,DailyDungeonDropAwardProp4,Loong Haven Dungeon: Gear Drop Promotion Rate,PropType.DailyDungeonDropAwardProp4
+stat,DailyDungeonDropAwardProp5,Aethyris Dungeon: Gear Drop Promotion Rate,PropType.DailyDungeonDropAwardProp5
+stat,DailyDungeonDropAwardProp6,Harpadia Dungeon: Gear Drop Ascension Rate,PropType.DailyDungeonDropAwardProp6
+stat,DailyDungeonDropAwardProp7,Ignis Dungeon: Gear Drop Ascension Rate,PropType.DailyDungeonDropAwardProp7
+stat,DailyDungeonDropAwardProp8,Aeperis Dungeon: Gear Drop Ascension Rate,PropType.DailyDungeonDropAwardProp8
+stat,DamageByDamage,DMG Percentage,PropType.DamageByDamage
+stat,DarkDamageAdd,Dark Affinity,PropType.DarkDamageAdd
+stat,DarkDamageAddPercent,Dark DMG,PropType.DarkDamageAddPercent
+stat,DarkDamageReduce,Dark Aegis,PropType.DarkDamageReduce
+stat,DarkDamageReducePercent,Dark RES,PropType.DarkDamageReducePercent
+stat,Defence,DEF,PropType.Defence
+stat,DefencePercent,Final DEF,PropType.DefencePercent
+stat,DefenceScale,DEF Boost,PropType.DefenceScale
+stat,DmgAdd,Bonus DMG,PropType.DmgAdd
+stat,DmgAddPercent,DMG Boost,PropType.DmgAddPercent
+stat,DmgReduce,Bonus DMG Reduction,PropType.DmgReduce
+stat,DmgReducePercent,DMG RES,PropType.DmgReducePercent
+stat,DodgePercent,Dodge Rate,PropType.DodgePercent
+stat,DoushiDmgAddScale,DMG Boost against Duelists,PropType.DoushiDmgAddScale
+stat,DoushiDmgReduceScale,RES to Duelist DMG,PropType.DoushiDmgReduceScale
+stat,EffectDodge,Effect RES,PropType.EffectDodge
+stat,EffectDodgePercent,Effect RES,PropType.EffectDodgePercent
+stat,EffectRate,Effect Hit Rate,PropType.EffectRate
+stat,EffectRatePercent,Effect Hit Rate,PropType.EffectRatePercent
+stat,ElementMaster,Elemental Mastery,PropType.ElementMaster
+stat,ElementMasterPercent,Base Elemental Mastery,PropType.ElementMasterPercent
+stat,ElementResistance,Elemental RES,PropType.ElementResistance
+stat,ElementResistancePercent,Base Elemental RES,PropType.ElementResistancePercent
+stat,ExpAdditionAwardPercent,EXP Boost,PropType.ExpAdditionAwardPercent
+stat,FashiDmgAddScale,DMG Boost against Mages,PropType.FashiDmgAddScale
+stat,FashiDmgReduceScale,RES to Mage DMG,PropType.FashiDmgReduceScale
+stat,FinalDamageReducePercent,Bonus DMG Reduction,PropType.FinalDamageReducePercent
+stat,FinalDamageScale,DMG,PropType.FinalDamageScale
+stat,FinalHpScale,HP,PropType.FinalHpScale
+stat,FireDamageAdd,Fire Affinity,PropType.FireDamageAdd
+stat,FireDamageAddPercent,Fire DMG,PropType.FireDamageAddPercent
+stat,FireDamageReduce,Fire Aegis,PropType.FireDamageReduce
+stat,FireDamageReducePercent,Fire RES,PropType.FireDamageReducePercent
+stat,FixedAttack,ATK,PropType.FixedAttack
+stat,FixedBlockValue,Block Efficiency,PropType.FixedBlockValue
+stat,FixedCritPower,Crit DMG,PropType.FixedCritPower
+stat,FixedDefence,DEF,PropType.FixedDefence
+stat,FixedDmgAdd,Bonus DMG,PropType.FixedDmgAdd
+stat,FixedDmgReduce,Bonus DMG Reduction,PropType.FixedDmgReduce
+stat,FixedFinalDamageReduce,Bonus DMG Reduction,PropType.FixedFinalDamageReduce
+stat,FixedMaxHp,HP,PropType.FixedMaxHp
+stat,FixedSpeed,SPD,PropType.FixedSpeed
+stat,FixedStatusTypeDmgAdd,DMG Boost,PropType.FixedStatusTypeDmgAdd
+stat,GameFastForward,Quick Battle Overpower,PropType.GameFastForward
+stat,GemAwardProp,Gem Drop Rate,PropType.GemAwardProp
+stat,HangUpCartAllPercent,Cart Yield Boost,PropType.HangUpCartAllPercent
+stat,HangUpEquipAdd,Gear/Hr,PropType.HangUpEquipAdd
+stat,HangUpEquipAddPercent,Home Gear Yield Rate,PropType.HangUpEquipAddPercent
+stat,HangUpEquipMaxStore,Gear Reserve,PropType.HangUpEquipMaxStore
+stat,HangUpExpAdd,EXP/Hr,PropType.HangUpExpAdd
+stat,HangUpExpAddPercent,Home EXP Yield Boost,PropType.HangUpExpAddPercent
+stat,HangUpExpMaxStore,EXP Reserve,PropType.HangUpExpMaxStore
+stat,HangUpFateFruitAdd,Destiny Fruit Growth SPD,PropType.HangUpFateFruitAdd
+stat,HangUpFateFruitAddPercent,Destiny Fruit Growth SPD,PropType.HangUpFateFruitAddPercent
+stat,HangUpGanwuAdd,Battle Essence/Hr,PropType.HangUpGanwuAdd
+stat,HangUpGanwuAddPercent,Home Battle Essence Yield Boost,PropType.HangUpGanwuAddPercent
+stat,HangUpGanwuMaxStore,Battle Essence Reserve,PropType.HangUpGanwuMaxStore
+stat,HangUpHpAdd,Bonus Home HP Regen,PropType.HangUpHpAdd
+stat,HangUpHpAddPercent,Home HP Regen Boost,PropType.HangUpHpAddPercent
+stat,HangUpMoneyAdd,Rolla/Hr,PropType.HangUpMoneyAdd
+stat,HangUpMoneyAddPercent,Home {item_1_name} Yield Boost,PropType.HangUpMoneyAddPercent
+stat,HangUpMoneyMaxStore,{item_1_name} Reserve,PropType.HangUpMoneyMaxStore
+stat,HangUpPetFoodAdd,Treats/Hr,PropType.HangUpPetFoodAdd
+stat,HangUpPetFoodAddPercent,Home Treats Yield Boost,PropType.HangUpPetFoodAddPercent
+stat,HangUpPetFoodMaxStore,Treats Reserve,PropType.HangUpPetFoodMaxStore
+stat,HangUpRoughStoneAdd,Raw Ore/Hr,PropType.HangUpRoughStoneAdd
+stat,HangUpRoughStoneAddPercent,Home Raw Ore Yield Boost,PropType.HangUpRoughStoneAddPercent
+stat,HangUpRoughStoneMaxStore,Raw Ore Reserve,PropType.HangUpRoughStoneMaxStore
+stat,HangUpSandAdd,Chrono Sand/Hr,PropType.HangUpSandAdd
+stat,HangUpSandAddPercent,Home Chrono Sand Yield Boost,PropType.HangUpSandAddPercent
+stat,HangUpSandMaxStore,Chrono Sand Reserve,PropType.HangUpSandMaxStore
+stat,HangUpStoneAdd,Stone/Hr,PropType.HangUpStoneAdd
+stat,HangUpStoneAddPercent,Home Stone Yield Boost,PropType.HangUpStoneAddPercent
+stat,HangUpStoneMaxStore,Stone Reserve,PropType.HangUpStoneMaxStore
+stat,HangUpTiliAdd,Stamina Regen,PropType.HangUpTiliAdd
+stat,HangUpTiliAddPercent,Home Stamina Regen SPD,PropType.HangUpTiliAddPercent
+stat,HangUpTiliMaxStore,Stamina Reserve,PropType.HangUpTiliMaxStore
+stat,HangUpWoodAdd,Wood/Hr,PropType.HangUpWoodAdd
+stat,HangUpWoodAddPercent,Home Wood Yield Boost,PropType.HangUpWoodAddPercent
+stat,HangUpWoodMaxStore,Wood Reserve,PropType.HangUpWoodMaxStore
+stat,HuweiDmgAddScale,DMG Boost against Knights,PropType.HuweiDmgAddScale
+stat,HuweiDmgReduceScale,RES to Knight DMG,PropType.HuweiDmgReduceScale
+stat,KongFuMaster,Physical Mastery,PropType.KongFuMaster
+stat,KongFuMasterPercent,Base Physical Mastery,PropType.KongFuMasterPercent
+stat,KongFuResistance,Physical RES,PropType.KongFuResistance
+stat,KongFuResistancePercent,Base Physical RES,PropType.KongFuResistancePercent
+stat,LightDamageAdd,Light Affinity,PropType.LightDamageAdd
+stat,LightDamageAddPercent,Light DMG,PropType.LightDamageAddPercent
+stat,LightDamageReduce,Light Aegis,PropType.LightDamageReduce
+stat,LightDamageReducePercent,Light RES,PropType.LightDamageReducePercent
+stat,LingShiAdditionAwardPercent,{item_1_name} Boost,PropType.LingShiAdditionAwardPercent
+stat,MaxHp,HP,PropType.MaxHp
+stat,MaxHpPercent,Final HP,PropType.MaxHpPercent
+stat,MaxHpScale,HP Boost,PropType.MaxHpScale
+stat,MaxMp,MP,PropType.MaxMp
+stat,MonsterDmgAddScale,PvE Bonus DMG,PropType.MonsterDmgAddScale
+stat,MonsterDmgReduceScale,PvE DMG RES,PropType.MonsterDmgReduceScale
+stat,MonsterSpecialProp1,Bonus DMG against Storm Griffin,PropType.MonsterSpecialProp1
+stat,MonsterSpecialProp10,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp10
+stat,MonsterSpecialProp11,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp11
+stat,MonsterSpecialProp12,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp12
+stat,MonsterSpecialProp13,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp13
+stat,MonsterSpecialProp14,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp14
+stat,MonsterSpecialProp15,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp15
+stat,MonsterSpecialProp16,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp16
+stat,MonsterSpecialProp17,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp17
+stat,MonsterSpecialProp18,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp18
+stat,MonsterSpecialProp19,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp19
+stat,MonsterSpecialProp2,Bonus DMG against Flamoenix,PropType.MonsterSpecialProp2
+stat,MonsterSpecialProp20,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp20
+stat,MonsterSpecialProp3,Bonus DMG against Yamata no Orochi,PropType.MonsterSpecialProp3
+stat,MonsterSpecialProp4,Bonus DMG against Primordial Loong,PropType.MonsterSpecialProp4
+stat,MonsterSpecialProp5,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp5
+stat,MonsterSpecialProp6,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp6
+stat,MonsterSpecialProp7,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp7
+stat,MonsterSpecialProp8,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp8
+stat,MonsterSpecialProp9,Monster Exclusive Bonus Stats,PropType.MonsterSpecialProp9
+stat,MoveDist,Movement,PropType.MoveDist
+stat,OnceHitHemophagiaPer,Lifesteal,PropType.OnceHitHemophagiaPer
+stat,PlayerDmgAddScale,PvP Bonus DMG,PropType.PlayerDmgAddScale
+stat,PlayerDmgReduceScale,PvP DMG RES,PropType.PlayerDmgReduceScale
+stat,PlayerLevelLimit,Max Character Level,PropType.PlayerLevelLimit
+stat,RecoverHp,HP Regen,PropType.RecoverHp
+stat,Reflect,Reflection,PropType.Reflect
+stat,Resilience,Resilience,PropType.Resilience
+stat,RoughRefineStoneOutputAddRate,Ironvein Pit Yield Boost,PropType.RoughRefineStoneOutputAddRate
+stat,SandsOfTimeMopUpOutputAddRate,Dustfall Dune Yield Boost,PropType.SandsOfTimeMopUpOutputAddRate
+stat,Shield,Shield,PropType.Shield
+stat,ShieldByConvertedCurHp,Shield,PropType.ShieldByConvertedCurHp
+stat,ShieldByDefence,Shield,PropType.ShieldByDefence
+stat,ShieldByTargetHp,Shield,PropType.ShieldByTargetHp
+stat,ShushiDmgAddScale,DMG Boost against Sorcerers,PropType.ShushiDmgAddScale
+stat,ShushiDmgReduceScale,RES to Sorcerer DMG,PropType.ShushiDmgReduceScale
+stat,SilverCoinMopUpOutputAddRate,Gilded Depths Yield Boost,PropType.SilverCoinMopUpOutputAddRate
+stat,SkillAttack1,DMG,PropType.SkillAttack1
+stat,SkillAttack2,DMG,PropType.SkillAttack2
+stat,SkillAttack3,DMG,PropType.SkillAttack3
+stat,SkillAttack4,DMG,PropType.SkillAttack4
+stat,SkillCureByAttack,Healing Power,PropType.SkillCureByAttack
+stat,SkillCureByHp,Healing Power,PropType.SkillCureByHp
+stat,SkillMaterialOutputAddRate,Dread Hollow Yield Boost,PropType.SkillMaterialOutputAddRate
+stat,Speed,SPD,PropType.Speed
+stat,SpeedPercent,Final SPD,PropType.SpeedPercent
+stat,SpeedScale,SPD Boost,PropType.SpeedScale
+stat,StatusAdd1,Status Effect,PropType.StatusAdd1
+stat,StatusDmgAddPer,DMG Bonus,PropType.StatusDmgAddPer
+stat,StatusDmgReducePer,Bonus DMG Reduction,PropType.StatusDmgReducePer
+stat,StatusDmgVulnerablePer,Increased DMG Taken,PropType.StatusDmgVulnerablePer
+stat,StatusFixedShieldAdd,Shield Strength Boost,PropType.StatusFixedShieldAdd
+stat,StatusIgnoreDefence,DEF Ignorance,PropType.StatusIgnoreDefence
+stat,StatusShieldAddPercent,Shield Strength Boost,PropType.StatusShieldAddPercent
+stat,StatusTypeDmgAddPer,DMG Boost,PropType.StatusTypeDmgAddPer
+stat,SuckHp,Lifesteal,PropType.SuckHp
+stat,SystemAttackPercent,ATK,PropType.SystemAttackPercent
+stat,SystemDefencePercent,DEF,PropType.SystemDefencePercent
+stat,SystemMaxHpPercent,HP,PropType.SystemMaxHpPercent
+stat,SystemSpeedPercent,SPD,PropType.SystemSpeedPercent
+stat,TravelNodeBaseRewardAddCount,Dispatch Rewards +{0},PropType.TravelNodeBaseRewardAddCount
+stat,TravelNodeBaseRewardAddPercent,Dispatch Rewards +{0},PropType.TravelNodeBaseRewardAddPercent
+stat,TravelNodeExtraRewardAddProbability,Major Success +{0},PropType.TravelNodeExtraRewardAddProbability
+stat,TravelNpcBaseRewardAddCount,Dispatch Rewards,PropType.TravelNpcBaseRewardAddCount
+stat,TravelNpcBaseRewardAddPercent,Dispatch Rewards,PropType.TravelNpcBaseRewardAddPercent
+stat,TravelNpcExtraRewardAddProbability,Dispatch Major Success,PropType.TravelNpcExtraRewardAddProbability
+stat,TravelTreasureBaseRewardAddCount,Basic Dispatch Rewards,PropType.TravelTreasureBaseRewardAddCount
+stat,TravelTreasureBaseRewardAddPercent,Basic Dispatch Rewards,PropType.TravelTreasureBaseRewardAddPercent
+stat,TravelTreasureExtraRewardAddProbability,Vista Dispatch Default Major Success,PropType.TravelTreasureExtraRewardAddProbability
+stat,WaterDamageAdd,Water Affinity,PropType.WaterDamageAdd
+stat,WaterDamageAddPercent,Water DMG,PropType.WaterDamageAddPercent
+stat,WaterDamageReduce,Water Aegis,PropType.WaterDamageReduce
+stat,WaterDamageReducePercent,Water RES,PropType.WaterDamageReducePercent
+stat,WhiteStrengthenMatAdditionPercentSplit,Raw Ore,PropType.WhiteStrengthenMatAdditionPercentSplit
+stat,WindDamageAdd,Wind Affinity,PropType.WindDamageAdd
+stat,WindDamageAddPercent,Wind DMG,PropType.WindDamageAddPercent
+stat,WindDamageReduce,Wind Aegis,PropType.WindDamageReduce
+stat,WindDamageReducePercent,Wind RES,PropType.WindDamageReducePercent
+stat,XianzheDmgAddScale,DMG Boost against Sages,PropType.XianzheDmgAddScale
+stat,XianzheDmgReduceScale,RES to Sage DMG,PropType.XianzheDmgReduceScale
+stat,ZhanshiDmgAddScale,DMG Boost against Warriors,PropType.ZhanshiDmgAddScale
+stat,ZhanshiDmgReduceScale,RES to Warrior DMG,PropType.ZhanshiDmgReduceScale

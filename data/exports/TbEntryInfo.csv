@@ -1,0 +1,893 @@
+﻿name_en,Id,Icon,Bg
+Rolla,1,,
+Dawnium,2,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Affection Token,3,,
+Skill Shard Voucher,4,,
+Guild Token,5,,
+Balanced,6,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Arena Token,7,,
+Whispering Path,8,,
+Land of Sleeping Stars,9,,
+Land of Sleeping Stars,10,,
+Abundance Leaf,11,ItemIcon/Props/P_Shield,
+Alloy Gear,12,,
+Shimmer Scale,13,,
+Blade Coin,14,,
+Luminium,15,,
+Voucher,16,,
+Auroradrasil Energy,17,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+Aethyrine Crest,18,,
+Points,19,,
+Starfall Echo,20,,
+Frostflame Coin,21,,
+Eidolon,22,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+Wheel Ticket,23,,
+Mystery Coin,24,,
+Summon Crystal,25,,
+Veggie Coin,26,ItemIcon/Props/P_Attack,
+Iridescent Seashell,27,ItemIcon/Props/P_Defence,
+Beach Shovel,28,ItemIcon/Props/P_MaxHp,
+Otherworldly Crystal,29,ItemIcon/Props/P_Speed,
+Chromite,30,ItemIcon/Props/P_CritRate,
+Fatum Sigil,31,ItemIcon/Props/P_CritPower,
+Golden Veggie Coin,32,ItemIcon/Props/P_CritAvoid,
+Medal of Honor,33,ItemIcon/Props/P_BlockRate,
+Affection Token,34,ItemIcon/Props/P_BlockValue,
+Digital Record,35,ItemIcon/Props/P_BlockAvoid,
+DNTxiaohei_240,36,ItemIcon/Props/P_DmgAdd,
+Like Token,37,ItemIcon/Props/P_DmgReduce,
+Overture Ticket,38,ItemIcon/Props/P_CureAdd,
+Overture Badge,39,ItemIcon/Props/P_DmgAdd,
+Watchwood,40,ItemIcon/Props/P_DmgReduce,
+Divination,41,ItemIcon/Props/P_CureAdd,
+Thorn Lash,42,ItemIcon/Props/P_CureAdd,
+Insight,43,ItemIcon/Props/P_PlayerDmgAdd,
+Fortitude,44,ItemIcon/Props/P_PlayerDmgReduce,
+Resonance,45,ItemIcon/Props/P_MonsterDmgAdd,
+Wind Slash,46,ItemIcon/Props/P_MonsterDmgReduce,
+Backlash,47,ItemIcon/Props/P_EffectRate,
+Story - Hui's Shield,48,ItemIcon/Props/P_EffectResistance,
+Story - Rescue Hui and Suimo,49,ItemIcon/Props/P_ElementMaster,
+EXP,50,ItemIcon/Props/P_ElementResistance,
+Story - Acme Nexus Showdown,51,ItemIcon/Props/P_KongFuMaster,
+Contribution Point,52,ItemIcon/Props/P_KongFuResistance,
+Story - Hui Disrupts the Summoning,53,ItemIcon/Props/P_Element_Wind,
+Story - Dawn Woods: Wolf Pack,54,ItemIcon/Props/P_Element_Water,
+Story - The Riddle-Monolith,55,ItemIcon/Props/P_Element_Fire,
+Primal Destiny Fruit,56,ItemIcon/Props/P_Element_Light,
+Stamina,57,ItemIcon/Props/P_Element_Dark,
+Pilgrimage Point,58,,
+Seasonal Pilgrimage Point,59,ItemIcon/Props/P_CureAdd,
+EXP,60,,
+Primostar,61,,
+DNTxiaohei_242,62,ItemIcon/Props/P_Speed,
+DNTwuliuqi_0525035,63,,
+Story - Avenue of Gods,64,,
+Story - Regal Lair: Phase 1,65,ItemIcon/Props/P_WindDamageAdd,
+Story - Isla's Assembly,66,ItemIcon/Props/P_WaterDamageAdd,
+Whispering Candle,67,ItemIcon/Props/P_FireDamageAdd,
+Story - Regal Lair: Phase 3,68,ItemIcon/Props/P_LightDamageAdd,
+Story - Gerald's Assembly,69,ItemIcon/Props/P_DarkDamageAdd,
+Story - Ambushed by the Chariot,70,ItemIcon/Props/P_WindDamageReduce,
+Story - Save Lillie Under Siege,71,ItemIcon/Props/P_WaterDamageReduce,
+Story - Pirate Ship Minion,72,ItemIcon/Props/P_FireDamageReduce,
+Story - Pirate Ship Boss,73,ItemIcon/Props/P_LightDamageReduce,
+Story - Beat Mynn and Alice,74,ItemIcon/Props/P_DarkDamageReduce,
+Story - Help Alice,75,,
+Story - Help Mynn,76,,
+Story - Beat the Prototype,77,,
+Story - First Encounter with the Prototype,78,,
+Story - Challenge Dorra,79,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Debuff
+Story - Chaos Toys have Belric cornered,80,,
+Story - Luther and Riven Surrounded by Chaos,81,,
+Story - Astrarex Phase 1,82,,
+Story - Astrarex Phase 2,83,,
+Ignis - Shire Fails Taming,84,,
+Ignis - Assist Cassandra,85,ItemIcon/Props/P_PlayerDmgAdd,
+Ignis - Arrest Ylgr,86,ItemIcon/Props/P_PlayerDmgAdd,
+Story - Main XV Chaos Fiend,87,ItemIcon/Props/P_PlayerDmgAdd,
+Sanctuary of Life,88,ItemIcon/Props/P_PlayerDmgAdd,
+Elderwood's Rest,89,ItemIcon/Props/P_PlayerDmgAdd,
+Elderwood's Rest,90,ItemIcon/Props/P_PlayerDmgAdd,
+Elderwood's Rest,91,ItemIcon/Props/P_PlayerDmgReduce,
+Elderwood's Rest,92,ItemIcon/Props/P_PlayerDmgReduce,
+Solo Water Light Hybrid,93,ItemIcon/Props/P_PlayerDmgReduce,
+Quickcast Light,94,ItemIcon/Props/P_PlayerDmgReduce,
+Formation Break Fire AoE,95,ItemIcon/Props/P_PlayerDmgReduce,
+Laceration Wind,96,ItemIcon/Props/P_PlayerDmgReduce,
+Sylvan Veins,97,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Sylvan Veins,98,,
+Iron Hammer,100,,
+Gold Pickaxe,101,,
+Worn Knuckles,102,,
+Sand Shovel,103,,
+Greenwood Steps,104,,
+Verdant Ridge,105,,
+Bond Sigil,106,,
+Bond Trinket,107,,
+Arena Reset Attempt,108,,
+Arena Ticket,109,,
+Stellatie,110,,
+Void Pass,111,,
+Lucky Ticket,112,,
+Windleaf Shoal,113,,
+Rename Card,114,,
+Destiny Fruit,115,,
+Guild Rename Card,116,,
+Quest Scroll,117,,
+Covenite,118,,
+Shapeshifting Mirror,119,,
+Temporal Crystal,120,,
+Class Shifter,121,,
+Note #1,122,,
+Note #2,123,,
+Note #3,124,,
+Raw Ore Mine,900,,
+Refined Ore Mine,901,,
+Mine: Ironvein Pit,902,,
+Abandoned Ore Chest: Raw Ore,903,,
+Hidden Shore,904,,
+Ember King,905,,
+Desert Stalker,906,,
+Cactus Legion,907,,
+Lava Kin,908,,
+Temple Plaza,909,,
+Rolla Mine,910,,
+Winding Sands,998,,
+Winding Sands,999,,
+Winding Sands,1000,,
+Skyward Plains,1001,,
+Path to Immortality,1101,ItemIcon/Props/Buff_Atlas/Abnormal_Chill,ItemIcon/Props/Buff_Atlas/BG_Debuff
+Blazing Legends,1102,ItemIcon/Props/Buff_Atlas/Abnormal_SlowAction,ItemIcon/Props/Buff_Atlas/BG_Debuff
+Flavors of Kanstein,1103,ItemIcon/Props/Props_Atlas/P_Speed,ItemIcon/Props/Buff_Atlas/BG_Buff
+Jungle Fables,1104,ItemIcon/Props/Buff_Atlas/Buff_HolyLight,ItemIcon/Props/Buff_Atlas/BG_Buff
+Rolla Management Made Easy,1105,ItemIcon/Props/Buff_Atlas/Abnormal_Blinding,ItemIcon/Props/Buff_Atlas/BG_Debuff
+Jade Pavilion,1106,ItemIcon/Props/Buff_Atlas/Abnormal_Poisoned,ItemIcon/Props/Buff_Atlas/BG_Debuff
+Jade Pavilion,1107,ItemIcon/Props/Props_Atlas/P_Shield,ItemIcon/Props/Buff_Atlas/BG_Buff
+Mist Embrace,24008,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Holy
+,24009,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+Fists of Fiery Courage,24010,ItemIcon/Props/Abnormal_Stun,ItemIcon/Props/BG_Abnormal
+Fists of Fiery Courage,24011,ItemIcon/Props/Abnormal_Stun,ItemIcon/Props/BG_Abnormal
+,24012,ItemIcon/Props/Abnorma_Damp,ItemIcon/Props/BG_Debuff
+Qilin's Divine Gauntlets,24013,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Buff
+Branch Gauntlets,24020,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+Pure Grasp,24021,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+Eclipse Gloves,24022,ItemIcon/Props/P_WaterDamageAdd,ItemIcon/Props/BG_Buff
+Wraith Hold,24023,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Buff
+Promising Clasp,24024,ItemIcon/Props/P_WindDamageAdd,ItemIcon/Props/BG_Buff
+Molten Gauntlets,24025,ItemIcon/Props/P_LightDamageAdd,ItemIcon/Props/BG_Buff
+,24030,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+Pure Grasp,24031,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Holy
+Eclipse Gloves,24032,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Wraith Hold,24033,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Promising Clasp,24034,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Buff
+Molten Gauntlets,24035,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Wrath of Genesis,24037,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24038,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Temporal Punch,24040,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+Pirate Hook,24041,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+Clockwork Zenith,24044,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Starfall Stream,24045,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Riddleclaw,24046,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24050,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+Sharkfist Gloves,24052,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+Regal Gauntlet,24053,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Clockwork Zenith,24054,ItemIcon/Props/P_WaterDamageAdd,ItemIcon/Props/BG_Buff
+Starfall Stream,24055,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Buff
+Riddleclaw,24056,ItemIcon/Props/P_WindDamageAdd,ItemIcon/Props/BG_Buff
+Oblivion Grasp,24057,ItemIcon/Props/P_LightDamageAdd,ItemIcon/Props/BG_Buff
+,24058,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Holy
+,24059,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+Winter's Grasp,24062,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+Lunar Gloves,24064,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Solar Grips,24065,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24067,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24068,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+Lavaquartz Gauntlet,24082,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Bouldercrush Gauntlet,24083,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Umbral Starshatter,24085,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24087,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24088,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24089,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,24105,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24108,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24110,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24111,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24112,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24113,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24114,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24115,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24116,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24117,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24119,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24121,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24122,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24130,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24131,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24132,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24133,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24135,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24136,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24137,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24138,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24139,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Holy
+,24140,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24141,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Holy
+,24143,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24144,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24145,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Holy
+,24146,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24147,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24148,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24149,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24150,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24151,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24152,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24153,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24154,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Holy
+,24156,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Buff
+,24158,ItemIcon/Props/P_KongFuResistance,ItemIcon/Props/BG_Debuff
+,24160,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24161,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24162,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24163,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24164,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24168,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24178,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24179,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24181,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24183,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24186,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24187,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24189,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24190,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,24191,ItemIcon/Props/P_BlockAvoid,ItemIcon/Props/BG_Buff
+,24192,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24193,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24194,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Debuff
+,24195,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,24198,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24199,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24197,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24200,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24695,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24201,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24204,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24206,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24208,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Holy
+,24209,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24212,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24214,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24215,ItemIcon/Props/Abnormal_Frozen,ItemIcon/Props/BG_Abnormal
+,24216,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24217,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Abnormal
+,24218,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Debuff
+,24219,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24220,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24221,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24222,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24223,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Debuff
+,24226,ItemIcon/Props/Abnormal_Frozen,ItemIcon/Props/BG_Abnormal
+,24227,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24229,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24230,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24234,ItemIcon/Props/Abnormal_Blinding,ItemIcon/Props/BG_Debuff
+,24235,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24237,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24241,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24242,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24243,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24244,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24246,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24248,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24256,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24265,ItemIcon/Props/P_BlockValue,ItemIcon/Props/BG_Buff
+,24266,ItemIcon/Props/Abnorma_Chill,ItemIcon/Props/BG_Debuff
+,24267,ItemIcon/Props/Abnormal_SlowAction,ItemIcon/Props/BG_Debuff
+,24268,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24271,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24274,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24275,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24276,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24277,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24278,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24279,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24280,ItemIcon/Props/P_BlockValue,ItemIcon/Props/BG_Buff
+,24282,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24284,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24286,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24287,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24288,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24289,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24290,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24291,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24292,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24297,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24298,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24299,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24300,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24303,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,24308,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24315,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24316,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24317,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24318,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24319,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24320,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24321,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24322,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24323,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24324,ItemIcon/Props/P_BlockValue,ItemIcon/Props/BG_Buff
+,24325,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24326,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24330,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24331,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24334,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24335,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24337,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24338,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24339,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24340,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24341,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24342,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24343,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24345,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24346,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24347,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24348,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24362,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24367,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24369,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24370,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24371,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24372,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24373,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24374,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24375,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24376,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24379,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24380,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24381,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24386,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24388,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24390,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24392,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24393,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24394,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24395,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24396,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24397,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24398,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,24399,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24401,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24402,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24403,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24404,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24405,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24407,ItemIcon/Props/Abnormal_Stun,ItemIcon/Props/BG_Abnormal
+,24408,ItemIcon/Props/Abnormal_Stun,ItemIcon/Props/BG_Debuff
+,24410,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24411,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Abnormal
+,24412,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24415,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+Lithograph Tome,24416,ItemIcon/Props/Abnormal_Frozen,ItemIcon/Props/BG_Abnormal
+Lithograph Tome,24419,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Gear Codex,24423,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24424,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24426,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Lavaborn Gear Codex,24427,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Debuff
+Drifting Scroll,24428,ItemIcon/Props/P_EffectResistance,ItemIcon/Props/BG_Debuff
+Drifting Scroll,24429,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+Drifting Scroll,24430,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+Drifting Scroll,24431,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Tsunami Tome,24432,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Tsunami Tome,24433,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24436,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24437,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24438,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Thunder Summon Codex,24439,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Recluse's Codex,24441,ItemIcon/Props/Abnormal_Blinding,ItemIcon/Props/BG_Debuff
+Recluse's Codex,24442,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Cyan Codex,24444,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+Cyan Codex,24445,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+Cyan Codex,24446,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+Cyan Codex,24447,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Debuff
+Recluse's Codex,24443,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24450,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+Petra Spellbook,24452,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Petra Spellbook,24455,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Stellar Guide,24456,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Abnormal
+Stellar Guide,24458,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+Stellar Guide,24459,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+Brickcraft Manual,24460,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+Brickcraft Manual,24462,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+Meow Dossier,24465,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+Meow Dossier,24466,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+Meow Dossier,24467,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+War Chronicle,24468,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+War Chronicle,24469,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Runemarked Grimoire,24472,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Runemarked Grimoire,24473,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Runemarked Grimoire,24474,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Ritewood Codex,24477,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Holy
+Ritewood Codex,24479,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Sableglyph Grimoire,24480,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+Sableglyph Grimoire,24481,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+Sableglyph Grimoire,24482,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+Sableglyph Grimoire,24483,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24485,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24486,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24488,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24491,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24492,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24493,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24494,,
+,24496,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24497,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24498,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24499,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Vermilion Grimoire,24501,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Blazing Sakura Tome,24503,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Tome of Thunder Pack,24504,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+Scholar's Inkscroll,24506,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+Heavenly Script,24507,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+Heavenly Script,24508,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24509,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Qilin's Codex,24513,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Holy
+,24518,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+Spiritwood Codex,24520,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Clearheart Codex,24521,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Darkbond Tome,24522,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Soulbond Grimoire,24523,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Faith Codex,24524,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Pyrolight Codex,24525,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Deconstructive Tome,24526,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24527,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24528,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24529,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24530,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Clearheart Codex,24531,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Darkbond Tome,24532,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Soulbond Grimoire,24533,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+Faith Codex,24534,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+Deconstructive Tome,24536,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+Exalted Grimoire,24537,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24538,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Everflow Grimoire,24540,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Sea Chart,24541,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Moonlit Tale,24546,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24547,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24548,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24549,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24550,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+Sharktail Log,24552,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+Moonlit Tale,24556,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Absurd Script,24557,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Solar Grimoire,24565,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Frostflame Codex,24566,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24568,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24569,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24570,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Obsidian Tablet,24571,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Winter's Lexicon,24572,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Hellforge Cipher,24573,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Lunar Codex,24574,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Solar Grimoire,24575,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Frostflame Codex,24576,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24578,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24579,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Windborne Codex,24580,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Pyroglyph Tome,24582,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Haloed Scripture,24584,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+Gloomhex Codex,24585,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+Pearlcrest Codex,24581,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Cragspirit Scroll,24583,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Matrix Codex,24586,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24589,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24590,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Pyroglyph Tome,24592,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Cragspirit Scroll,24593,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+Haloed Scripture,24594,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24602,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24604,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24605,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Holy
+,24612,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24615,ItemIcon/Props/P_BlockAvoid,ItemIcon/Props/BG_Buff
+,24616,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24617,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Debuff
+,24618,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24599,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24601,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24608,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24613,,
+,24619,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24629,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24631,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24633,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24637,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24645,,
+,24640,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24647,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24648,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24660,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24763,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24765,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24766,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24767,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24768,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24769,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24670,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24671,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24672,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24669,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,24679,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24680,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,24681,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24684,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24685,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24686,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24687,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24688,ItemIcon/Props/P_ElementMaster,ItemIcon/Props/BG_Holy
+,24689,ItemIcon/Props/P_ElementMaster,ItemIcon/Props/BG_Holy
+,24691,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Holy
+,24692,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24693,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Holy
+,24694,ItemIcon/Props/Abnorma_Chill,ItemIcon/Props/BG_Debuff
+,24696,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24697,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24698,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24716,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Holy
+,24717,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Holy
+,24719,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24721,,
+,24722,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24723,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24724,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24727,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24733,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24734,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24735,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24736,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Debuff
+,24737,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24738,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24750,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24752,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24753,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24778,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24779,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+Genesis Core,25077,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,25090,ItemIcon/Props/Abnormal_Poisoned,ItemIcon/Props/BG_Debuff
+,25108,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24653,,
+,24656,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24657,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24663,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24665,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Holy
+,24667,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24683,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24702,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24710,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24711,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24712,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24713,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Debuff
+,24714,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Holy
+,24715,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24703,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Buff
+,24728,ItemIcon/Props/Abnormal_Blinding,ItemIcon/Props/BG_Debuff
+,24740,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,25181,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Buff
+,24673,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24674,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+,24675,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24676,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24677,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Debuff
+,24678,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24761,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24762,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24743,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24777,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24754,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24755,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24756,ItemIcon/Props/Abnorma_Tear,ItemIcon/Props/BG_Debuff
+,24758,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24759,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24772,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24773,ItemIcon/Props/Abnormal_Ridicule,ItemIcon/Props/BG_Debuff
+,24793,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24794,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24796,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24786,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24787,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24788,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24789,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Debuff
+,24790,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Debuff
+,24798,,
+,24799,,
+,24800,,
+,24801,,
+,24802,,
+,24806,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24808,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24810,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24811,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24813,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,24815,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24816,ItemIcon/Props/Abnormal_Restrict,ItemIcon/Props/BG_Abnormal
+,24820,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24821,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24822,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24880,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24881,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24882,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24883,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24850,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,24851,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24852,ItemIcon/Props/P_KongFuMaster,ItemIcon/Props/BG_Holy
+,24853,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24854,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,24855,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24856,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24857,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24350,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24352,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24353,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24355,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,24357,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24359,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24360,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,24361,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,24413,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,24414,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,25125,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,24406,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+Pirate Hook,24051,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+Gear Codex,24421,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+Gear Codex,24422,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+Book of Crimson Clouds,24511,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,24650,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,24651,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,24654,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,24658,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,24823,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,24824,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,25190,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,26004,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Holy
+,26005,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Holy
+,26006,ItemIcon/Props/P_KongFuDamageAdd,ItemIcon/Props/BG_Buff
+,26007,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,26008,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,26009,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26010,ItemIcon/Props/P_KongFuDamageAdd,ItemIcon/Props/BG_Buff
+,26011,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26012,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,26013,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26014,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26015,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26016,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26017,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,26018,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26021,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,26022,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26023,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,26024,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Debuff
+,26025,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Holy
+,26028,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,26029,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Debuff
+,26030,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Holy
+,26031,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26032,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,26033,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,26034,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26035,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26038,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Debuff
+,26039,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,26071,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26040,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26041,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26042,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26043,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26044,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26045,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26046,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26047,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26048,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26049,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26050,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26052,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26054,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,26055,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,26051,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,26053,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,26056,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,26057,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Debuff
+,26058,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,26059,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,26060,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26100,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26101,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26102,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26103,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,26104,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,26105,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,26106,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,26107,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,26108,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,26109,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,26110,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27520,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27521,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27522,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27523,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,27524,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27525,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27526,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27527,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27550,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27551,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27552,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27553,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27554,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27555,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27556,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27557,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27558,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27559,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27560,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27561,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+,27600,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27601,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27602,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27603,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27604,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+,27605,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,27606,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27607,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27608,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27609,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27610,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27611,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27650,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27651,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27652,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27653,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27654,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27655,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27656,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27657,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27658,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+,27659,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27660,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27661,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27700,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27701,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27702,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27703,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27704,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27705,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27706,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27707,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27708,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27709,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+,27710,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,27711,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27750,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27751,ItemIcon/Props/P_CritPower,ItemIcon/Props/BG_Buff
+,27752,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27753,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27754,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,27755,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27756,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,27757,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27758,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,27759,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27760,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27761,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27800,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27801,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27802,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27803,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27804,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27805,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27806,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,27807,ItemIcon/Props/P_CureAdd,ItemIcon/Props/BG_Buff
+,27808,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27809,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27810,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27811,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27850,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27851,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27852,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27853,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27854,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,27855,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,27856,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27857,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,27858,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27859,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,27860,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,27861,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27900,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27901,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27902,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27903,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27904,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27905,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27906,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,27907,ItemIcon/Props/P_BlockRate,ItemIcon/Props/BG_Buff
+,27908,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Buff
+,27909,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,27910,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,27911,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Buff
+,28500,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,28501,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,28502,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Debuff
+,28503,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,28504,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Debuff
+,28505,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,28510,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Debuff
+,28511,ItemIcon/Props/P_Defence,ItemIcon/Props/BG_Debuff
+,28512,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Debuff
+,28513,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Debuff
+,28520,ItemIcon/Props/Buff_Thunder,ItemIcon/Props/BG_Debuff
+,28523,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Debuff
+,28530,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Debuff
+,28531,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Debuff
+,28532,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Debuff
+,28533,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Debuff
+,28534,ItemIcon/Props/P_WaterDamageAdd,ItemIcon/Props/BG_Buff
+,28535,ItemIcon/Props/P_MaxHp,ItemIcon/Props/BG_Debuff
+,28536,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Debuff
+,28600,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28601,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28602,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28603,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28604,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28605,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28606,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28610,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28611,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28612,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28613,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28614,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28615,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28616,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28620,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28621,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28622,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28623,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28624,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28625,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28626,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28627,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28628,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28629,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28630,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28631,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28632,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28633,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28634,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28635,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28636,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28637,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+,28638,ItemIcon/Props/Buff_HolyLight,ItemIcon/Props/BG_Holy
+Rolla,50001,,
+{PropType1} {SignedPropValue1},60054,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+Illusory Ascension,60421,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+Ink Elegance,60441,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,60521,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,60522,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,60541,ItemIcon/Props/P_BlockAvoid,ItemIcon/Props/BG_Buff
+,60551,ItemIcon/Props/P_CritAvoid,ItemIcon/Props/BG_Buff
+,60561,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,60594,ItemIcon/Props/P_Attack,ItemIcon/Props/BG_Buff
+,60611,ItemIcon/Props/P_FireDamageAdd,ItemIcon/Props/BG_Buff
+,60681,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,60711,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,60721,ItemIcon/Props/P_CritRate,ItemIcon/Props/BG_Buff
+,60761,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,60781,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff
+,60791,ItemIcon/Props/P_Speed,ItemIcon/Props/BG_Buff
+,60821,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,60841,ItemIcon/Props/P_DmgAdd,ItemIcon/Props/BG_Buff
+,60851,ItemIcon/Props/Abnormal_Confusion,ItemIcon/Props/BG_Buff
+,60861,ItemIcon/Props/P_DmgReduce,ItemIcon/Props/BG_Buff

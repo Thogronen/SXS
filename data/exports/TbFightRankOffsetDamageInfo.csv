@@ -1,0 +1,15 @@
+﻿name_en,Rank,DamageScale,SpeedScale
+,Norank,0,1
+,Blackiron,7000,1
+,Bronze,7000,1
+,Silver,7000,1
+,Gold,150000,1
+,Saint,950000,1
+,Legend,3000000,10
+,Angel,7000000,150
+,Godtouched1,9000000,1500
+,Godtouched2,15000000,1500
+,Godtouched3,20000000,1500
+,Demigod1,25000000,1500
+,Demigod2,30000000,1500
+,Demigod3,35000000,1500

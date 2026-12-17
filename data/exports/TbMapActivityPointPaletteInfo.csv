@@ -1,0 +1,10 @@
+﻿name_en,Path,PointClass,ImagePath,StartLoId,EndLoId
+Steel,活动点位/1*1,11,Assets/Image/MapEditor/WorldOverride/entity_ap_21.png,400,499
+Singing Sands,活动点位/1*2,12,Assets/Image/MapEditor/WorldOverride/entity_ap_22.png,300,499
+Gilded Depths,活动点位/2*2,13,Assets/Image/MapEditor/WorldOverride/entity_ap_23.png,200,299
+Iron Hammer,活动点位/3*3,14,Assets/Image/MapEditor/WorldOverride/entity_ap_24.png,100,199
+Watchwood,活动点位/4*4,15,Assets/Image/MapEditor/WorldOverride/entity_ap_25.png,40,99
+Land of Sleeping Stars,活动点位/5*3,16,Assets/Image/MapEditor/WorldOverride/entity_invention.png,10,39
+Watchwood,活动点位/5*5,17,Assets/Image/MapEditor/WorldOverride/entity_ap_25.png,40,99
+Points,活动点位/菜狗专用,23,Assets/Image/MapEditor/WorldOverride/entity_ap_23.png,19,29
+Burning Tread,活动点位/1*1万圣节拍照,27,Assets/Image/MapEditor/WorldOverride/entity_ap_11.png,500,599

@@ -1,0 +1,11 @@
+﻿name_en,Id,Index,ConditionId,PackageId,IsDefaultFavorite,MapCharActionId,ResourcePath,SubResourcePath,SubResourceGrayPath,UnlockCondition,UnlockNavigateKey
+Rolla,1,0,0,1,True,10,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_1,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_1,"{""Jumpable"":null}",
+Dawnium,2,0,0,1,True,20,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_2,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_2,"{""Jumpable"":null}",
+Affection Token,3,0,0,1,True,30,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_3,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_3,"{""Jumpable"":null}",
+Skill Shard Voucher,4,0,0,1,True,40,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_4,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_4,"{""Jumpable"":null}",
+Guild Token,5,0,0,1,True,50,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_5,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_5,"{""Jumpable"":null}",
+Balanced,6,0,0,1,True,60,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_6,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_6,"{""Jumpable"":null}",
+Arena Token,7,0,254,1,True,70,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_7_0,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_7_0,"{""Jumpable"":null}",
+Arena Token,7,1,255,1,True,71,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_7_1,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_7_1,"{""Jumpable"":null}",
+Land of Sleeping Stars,9,0,0,1,True,90,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_9,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_9,"{""Jumpable"":null}",
+Land of Sleeping Stars,10,0,0,1,True,100,UI/Chat/ActionIcon/Static/ChatActionUIStaticImgWithTxt101,UI/Chat/ChatAction/Default_Atlas/ChatAction_10,UI/Chat/ChatAction/Default_Atlas/B_ChatAction_10,"{""Jumpable"":null}",

@@ -1,0 +1,15 @@
+{
+  "_comment": "Your companions. Read by battle_sim.py and grid_sim.py. Explained in notes/companions.md.",
+
+  "_pet": "User's screen 2026-12-16: NO pets yet. Set name (e.g. Falko) only for a what-if. A what-if pet adds its stats too, because they are not on your stat panel yet.",
+  "pet": {"name": null, "level": 30, "skill_rank": null, "skill_level": 38},
+
+  "_partners": "Affinity levels from the user's Companion screen 2026-12-16. Their affinity stats are ALREADY in the panel numbers, so nothing is added.",
+  "partners": {"Killian": 20, "Hermes": 20, "Qin": 20, "Akane": 17, "Karlos": 2, "Chief": 1},
+
+  "_party": "ASSUMED, NOT SEEN: which partners you actually field is unknown. This is the best of the 20 possible trios in the model (battle_sim.py --parties). Used only where a stage allows a team (the Geocrusher daily dungeon).",
+  "party": ["Killian", "Hermes", "Qin"],
+
+  "_partner_level": "ASSUMED equal to your level; the game computes it on the server.",
+  "partner_level": 44
+}

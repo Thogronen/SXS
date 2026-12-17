@@ -1,0 +1,55 @@
+﻿name_en,BuffId,FightStatusIds,Order,ScoreAdd
+Rolla,1,[24520],1,4000
+Rolla,1,[24521],2,8000
+Rolla,1,[24522],3,12000
+Dawnium,2,[24523],1,4000
+Dawnium,2,[24524],2,8000
+Dawnium,2,[24525],3,12000
+Affection Token,3,[24526],1,4000
+Affection Token,3,[24527],2,8000
+Affection Token,3,[24528],3,12000
+Skill Shard Voucher,4,[24529],1,8000
+Skill Shard Voucher,4,[24530],2,16000
+Guild Token,5,[24531],1,8000
+Guild Token,5,[24532],2,16000
+Balanced,6,[24533],1,8000
+Balanced,6,[24534],2,16000
+Arena Token,7,[24535],1,12000
+Whispering Path,8,[24539],1,12000
+Land of Sleeping Stars,9,[24538],1,12000
+Abundance Leaf,11,[24568],1,4000
+Abundance Leaf,11,[24569],2,8000
+Abundance Leaf,11,[24570],3,12000
+Alloy Gear,12,[24571],1,4000
+Alloy Gear,12,[24572],2,8000
+Alloy Gear,12,[24573],3,12000
+Shimmer Scale,13,[24574],1,4000
+Shimmer Scale,13,[24575],2,8000
+Shimmer Scale,13,[24576],3,12000
+Blade Coin,14,[24578],1,8000
+Blade Coin,14,[24579],2,16000
+Luminium,15,[24580],1,8000
+Luminium,15,[24582],2,16000
+Voucher,16,[24584],1,8000
+Voucher,16,[24585],2,16000
+Auroradrasil Energy,17,[24586],1,12000
+Aethyrine Crest,18,[24589],1,12000
+Points,19,[24590],1,12000
+Starfall Echo,20,[26071],1,4000
+Starfall Echo,20,[26040],2,8000
+Starfall Echo,20,[26041],3,12000
+Frostflame Coin,21,[26042],1,4000
+Frostflame Coin,21,[26043],2,8000
+Frostflame Coin,21,[26044],3,12000
+Eidolon,22,[26045],1,4000
+Eidolon,22,[26046],2,8000
+Eidolon,22,[26047],3,12000
+Wheel Ticket,23,[26048],1,8000
+Wheel Ticket,23,[26049],2,16000
+Mystery Coin,24,[26050],1,8000
+Mystery Coin,24,[26052],2,16000
+Summon Crystal,25,[26054],1,8000
+Summon Crystal,25,[26055],2,16000
+Veggie Coin,26,[26056],1,12000
+Iridescent Seashell,27,[26058],1,12000
+Beach Shovel,28,[26060],1,12000

@@ -1,0 +1,238 @@
+{
+ "skills": {
+  "kind": "skills",
+  "size": [
+   1080,
+   2400
+  ],
+  "level": 50,
+  "power": 128000,
+  "slots": [
+   {
+    "i": 0,
+    "where": "equipped Technique",
+    "id": 10031,
+    "name": "Blazing Fire Ring",
+    "match": 0.86,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 41
+   },
+   {
+    "i": 1,
+    "where": "equipped Technique",
+    "id": 10072,
+    "name": "Flame Jet",
+    "match": 0.86,
+    "border": "orange",
+    "stars": 1,
+    "rank": 7,
+    "lv": 41
+   },
+   {
+    "i": 2,
+    "where": "equipped Technique",
+    "id": 10036,
+    "name": "Wind's Delight",
+    "match": 0.83,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 41
+   },
+   {
+    "i": 3,
+    "where": "equipped Technique",
+    "id": 10001,
+    "name": "Tempest Sphere",
+    "match": 0.77,
+    "border": "purple",
+    "stars": 2,
+    "rank": 5,
+    "lv": 41
+   },
+   {
+    "i": 4,
+    "where": "equipped Charm",
+    "id": 10555,
+    "name": "Elemental Mystery",
+    "match": 0.84,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 41
+   },
+   {
+    "i": 5,
+    "where": "equipped Charm",
+    "id": 10512,
+    "name": "Unstable Aura",
+    "match": 0.77,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 6,
+    "where": "equipped Charm",
+    "id": 10502,
+    "name": "Lightning Mystery",
+    "match": 0.83,
+    "border": "purple",
+    "stars": 2,
+    "rank": 5,
+    "lv": 40
+   },
+   {
+    "i": 7,
+    "where": "equipped Charm",
+    "id": 10554,
+    "name": "Mana Surge",
+    "match": 0.83,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 8,
+    "where": "owned",
+    "id": 10550,
+    "name": "Tough Soul",
+    "match": 0.82,
+    "border": "orange",
+    "stars": 2,
+    "rank": 8,
+    "lv": 40
+   },
+   {
+    "i": 9,
+    "where": "owned",
+    "id": 10561,
+    "name": "Flaming Path",
+    "match": 0.86,
+    "border": "orange",
+    "stars": 2,
+    "rank": 8,
+    "lv": 40
+   },
+   {
+    "i": 10,
+    "where": "owned",
+    "id": 10583,
+    "name": "Elemental Body",
+    "match": 0.76,
+    "border": "orange",
+    "stars": 1,
+    "rank": 7,
+    "lv": 40
+   },
+   {
+    "i": 11,
+    "where": "owned",
+    "id": 10602,
+    "name": "Elemental Harmony",
+    "match": 0.85,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 12,
+    "where": "owned",
+    "id": 10513,
+    "name": "Gale Shield",
+    "match": 0.73,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 13,
+    "where": "owned",
+    "id": 10520,
+    "name": "Heart of Flame",
+    "match": 0.84,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 14,
+    "where": "owned",
+    "id": 10521,
+    "name": "Dew's Blessing",
+    "match": 0.87,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 15,
+    "where": "owned",
+    "id": 10522,
+    "name": "Wind's Whisper",
+    "match": 0.88,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 16,
+    "where": "owned",
+    "id": 10559,
+    "name": "Insight",
+    "match": 0.78,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 17,
+    "where": "owned",
+    "id": 10578,
+    "name": "Curse Resonance",
+    "match": 0.85,
+    "border": "orange",
+    "stars": 0,
+    "rank": 6,
+    "lv": 40
+   },
+   {
+    "i": 18,
+    "where": "owned",
+    "id": 10569,
+    "name": "Wind's Shadow",
+    "match": 0.77,
+    "border": "purple",
+    "stars": 2,
+    "rank": 5,
+    "lv": 40
+   }
+  ]
+ },
+ "profile": {
+  "kind": "profile",
+  "size": [
+   1080,
+   2400
+  ],
+  "power": 135000,
+  "level": 50,
+  "stats": {
+   "Attack": 9280,
+   "Defence": 7310,
+   "MaxHp": 33300,
+   "Speed": 5640
+  },
+  "slots": []
+ }
+}

@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Luban"><HintPath>C:\Users\Thomas\ClaudeSecond\scratch-workspaces\8873d8ea-87d2-4f48-bc5e-dd2e382d86f2\4452b97f-1ea7-48fa-a30b-fa464ce8a8af\scratch-2026-12-15-05a798\dlls_dec\Luban.dll</HintPath></Reference>
+    <Reference Include="Console"><HintPath>C:\Users\Thomas\ClaudeSecond\scratch-workspaces\8873d8ea-87d2-4f48-bc5e-dd2e382d86f2\4452b97f-1ea7-48fa-a30b-fa464ce8a8af\scratch-2026-12-15-05a798\dlls_dec\Console.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

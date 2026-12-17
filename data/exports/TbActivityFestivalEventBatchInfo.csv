@@ -1,0 +1,869 @@
+﻿name_en,BatchId,EventId,EventTimeOffsetS,EventData
+Rolla,1,1,0,{}
+Rolla,1,2,0,"{""BgmId"":206,""MusicDurationS"":184}"
+Rolla,1,3,0,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Rolla,1,4,10,"{""QuizDiffculty"":1}"
+Rolla,1,5,15,{}
+Rolla,1,6,20,"{""QuizDiffculty"":1}"
+Rolla,1,7,25,{}
+Rolla,1,8,30,"{""QuizDiffculty"":1}"
+Rolla,1,9,35,{}
+Rolla,1,10,40,"{""QuizDiffculty"":1}"
+Rolla,1,11,45,{}
+Rolla,1,12,50,"{""QuizDiffculty"":2}"
+Rolla,1,13,55,{}
+Rolla,1,14,60,"{""QuizDiffculty"":2}"
+Rolla,1,15,65,{}
+Rolla,1,16,70,"{""QuizDiffculty"":2}"
+Rolla,1,17,75,{}
+Rolla,1,18,80,"{""QuizDiffculty"":2}"
+Rolla,1,19,85,{}
+Rolla,1,20,90,"{""QuizDiffculty"":3}"
+Rolla,1,21,95,{}
+Rolla,1,22,100,"{""QuizDiffculty"":3}"
+Rolla,1,23,105,{}
+Rolla,1,24,110,"{""QuizDiffculty"":3}"
+Rolla,1,25,115,{}
+Rolla,1,26,120,"{""QuizDiffculty"":3}"
+Rolla,1,27,125,{}
+Rolla,1,28,130,"{""QuizDiffculty"":4}"
+Rolla,1,29,135,{}
+Rolla,1,30,140,"{""QuizDiffculty"":4}"
+Rolla,1,31,145,{}
+Rolla,1,32,150,"{""QuizDiffculty"":4}"
+Rolla,1,33,155,{}
+Rolla,1,34,160,"{""QuizDiffculty"":4}"
+Rolla,1,35,165,{}
+Rolla,1,36,170,"{""QuizDiffculty"":4}"
+Rolla,1,37,175,{}
+Rolla,1,38,184,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Rolla,1,39,184,{}
+Dawnium,2,1,0,{}
+Dawnium,2,2,0,"{""BgmId"":207,""MusicDurationS"":160}"
+Dawnium,2,3,0,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Dawnium,2,4,7,"{""QuizDiffculty"":1}"
+Dawnium,2,5,12,{}
+Dawnium,2,6,17,"{""QuizDiffculty"":1}"
+Dawnium,2,7,22,{}
+Dawnium,2,8,27,"{""QuizDiffculty"":1}"
+Dawnium,2,9,32,{}
+Dawnium,2,10,37,"{""QuizDiffculty"":1}"
+Dawnium,2,11,42,{}
+Dawnium,2,12,47,"{""QuizDiffculty"":2}"
+Dawnium,2,13,52,{}
+Dawnium,2,14,57,"{""QuizDiffculty"":2}"
+Dawnium,2,15,62,{}
+Dawnium,2,16,67,"{""QuizDiffculty"":2}"
+Dawnium,2,17,72,{}
+Dawnium,2,18,77,"{""QuizDiffculty"":2}"
+Dawnium,2,19,82,{}
+Dawnium,2,20,87,"{""QuizDiffculty"":3}"
+Dawnium,2,21,92,{}
+Dawnium,2,22,97,"{""QuizDiffculty"":3}"
+Dawnium,2,23,102,{}
+Dawnium,2,24,107,"{""QuizDiffculty"":3}"
+Dawnium,2,25,112,{}
+Dawnium,2,26,117,"{""QuizDiffculty"":3}"
+Dawnium,2,27,122,{}
+Dawnium,2,28,127,"{""QuizDiffculty"":4}"
+Dawnium,2,29,132,{}
+Dawnium,2,30,137,"{""QuizDiffculty"":4}"
+Dawnium,2,31,142,{}
+Dawnium,2,32,147,"{""QuizDiffculty"":4}"
+Dawnium,2,33,152,{}
+Dawnium,2,34,160,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Dawnium,2,35,160,{}
+Affection Token,3,1,0,{}
+Affection Token,3,2,0,"{""BgmId"":208,""MusicDurationS"":146}"
+Affection Token,3,3,0,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Affection Token,3,4,10,"{""QuizDiffculty"":1}"
+Affection Token,3,5,15,{}
+Affection Token,3,6,20,"{""QuizDiffculty"":1}"
+Affection Token,3,7,25,{}
+Affection Token,3,8,30,"{""QuizDiffculty"":1}"
+Affection Token,3,9,35,{}
+Affection Token,3,10,40,"{""QuizDiffculty"":1}"
+Affection Token,3,11,45,{}
+Affection Token,3,12,50,"{""QuizDiffculty"":2}"
+Affection Token,3,13,55,{}
+Affection Token,3,14,60,"{""QuizDiffculty"":2}"
+Affection Token,3,15,65,{}
+Affection Token,3,16,70,"{""QuizDiffculty"":2}"
+Affection Token,3,17,75,{}
+Affection Token,3,18,80,"{""QuizDiffculty"":2}"
+Affection Token,3,19,85,{}
+Affection Token,3,20,90,"{""QuizDiffculty"":3}"
+Affection Token,3,21,95,{}
+Affection Token,3,22,100,"{""QuizDiffculty"":3}"
+Affection Token,3,23,105,{}
+Affection Token,3,24,110,"{""QuizDiffculty"":3}"
+Affection Token,3,25,115,{}
+Affection Token,3,26,120,"{""QuizDiffculty"":4}"
+Affection Token,3,27,125,{}
+Affection Token,3,28,130,"{""QuizDiffculty"":4}"
+Affection Token,3,29,135,{}
+Affection Token,3,30,146,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Affection Token,3,31,146,{}
+Skill Shard Voucher,4,1,0,{}
+Skill Shard Voucher,4,2,0,"{""BgmId"":209,""MusicDurationS"":155}"
+Skill Shard Voucher,4,3,0,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Skill Shard Voucher,4,4,10,"{""QuizDiffculty"":1}"
+Skill Shard Voucher,4,5,15,{}
+Skill Shard Voucher,4,6,20,"{""QuizDiffculty"":1}"
+Skill Shard Voucher,4,7,25,{}
+Skill Shard Voucher,4,8,30,"{""QuizDiffculty"":1}"
+Skill Shard Voucher,4,9,35,{}
+Skill Shard Voucher,4,10,40,"{""QuizDiffculty"":1}"
+Skill Shard Voucher,4,11,45,{}
+Skill Shard Voucher,4,12,50,"{""QuizDiffculty"":2}"
+Skill Shard Voucher,4,13,55,{}
+Skill Shard Voucher,4,14,60,"{""QuizDiffculty"":2}"
+Skill Shard Voucher,4,15,65,{}
+Skill Shard Voucher,4,16,70,"{""QuizDiffculty"":2}"
+Skill Shard Voucher,4,17,75,{}
+Skill Shard Voucher,4,18,80,"{""QuizDiffculty"":2}"
+Skill Shard Voucher,4,19,85,{}
+Skill Shard Voucher,4,20,90,"{""QuizDiffculty"":3}"
+Skill Shard Voucher,4,21,95,{}
+Skill Shard Voucher,4,22,100,"{""QuizDiffculty"":3}"
+Skill Shard Voucher,4,23,105,{}
+Skill Shard Voucher,4,24,110,"{""QuizDiffculty"":3}"
+Skill Shard Voucher,4,25,115,{}
+Skill Shard Voucher,4,26,120,"{""QuizDiffculty"":3}"
+Skill Shard Voucher,4,27,125,{}
+Skill Shard Voucher,4,28,130,"{""QuizDiffculty"":4}"
+Skill Shard Voucher,4,29,135,{}
+Skill Shard Voucher,4,30,140,"{""QuizDiffculty"":4}"
+Skill Shard Voucher,4,31,145,{}
+Skill Shard Voucher,4,32,155,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Skill Shard Voucher,4,33,155,{}
+Guild Token,5,1,0,{}
+Guild Token,5,2,0,"{""BgmId"":210,""MusicDurationS"":155}"
+Guild Token,5,3,0,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Guild Token,5,4,10,"{""QuizDiffculty"":1}"
+Guild Token,5,5,15,{}
+Guild Token,5,6,20,"{""QuizDiffculty"":1}"
+Guild Token,5,7,25,{}
+Guild Token,5,8,30,"{""QuizDiffculty"":1}"
+Guild Token,5,9,35,{}
+Guild Token,5,10,40,"{""QuizDiffculty"":1}"
+Guild Token,5,11,45,{}
+Guild Token,5,12,50,"{""QuizDiffculty"":2}"
+Guild Token,5,13,55,{}
+Guild Token,5,14,60,"{""QuizDiffculty"":2}"
+Guild Token,5,15,65,{}
+Guild Token,5,16,70,"{""QuizDiffculty"":2}"
+Guild Token,5,17,75,{}
+Guild Token,5,18,80,"{""QuizDiffculty"":2}"
+Guild Token,5,19,85,{}
+Guild Token,5,20,90,"{""QuizDiffculty"":3}"
+Guild Token,5,21,95,{}
+Guild Token,5,22,100,"{""QuizDiffculty"":3}"
+Guild Token,5,23,105,{}
+Guild Token,5,24,110,"{""QuizDiffculty"":3}"
+Guild Token,5,25,115,{}
+Guild Token,5,26,120,"{""QuizDiffculty"":3}"
+Guild Token,5,27,125,{}
+Guild Token,5,28,130,"{""QuizDiffculty"":4}"
+Guild Token,5,29,135,{}
+Guild Token,5,30,140,"{""QuizDiffculty"":4}"
+Guild Token,5,31,145,{}
+Guild Token,5,32,155,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Guild Token,5,33,155,{}
+Balanced,6,1,0,{}
+Balanced,6,2,0,"{""BgmId"":211,""MusicDurationS"":144}"
+Balanced,6,3,0,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Balanced,6,4,10,"{""QuizDiffculty"":1}"
+Balanced,6,5,15,{}
+Balanced,6,6,20,"{""QuizDiffculty"":1}"
+Balanced,6,7,25,{}
+Balanced,6,8,30,"{""QuizDiffculty"":1}"
+Balanced,6,9,35,{}
+Balanced,6,10,40,"{""QuizDiffculty"":1}"
+Balanced,6,11,45,{}
+Balanced,6,12,50,"{""QuizDiffculty"":2}"
+Balanced,6,13,55,{}
+Balanced,6,14,60,"{""QuizDiffculty"":2}"
+Balanced,6,15,65,{}
+Balanced,6,16,70,"{""QuizDiffculty"":2}"
+Balanced,6,17,75,{}
+Balanced,6,18,80,"{""QuizDiffculty"":2}"
+Balanced,6,19,85,{}
+Balanced,6,20,90,"{""QuizDiffculty"":3}"
+Balanced,6,21,95,{}
+Balanced,6,22,100,"{""QuizDiffculty"":3}"
+Balanced,6,23,105,{}
+Balanced,6,24,110,"{""QuizDiffculty"":3}"
+Balanced,6,25,115,{}
+Balanced,6,26,120,"{""QuizDiffculty"":4}"
+Balanced,6,27,125,{}
+Balanced,6,28,130,"{""QuizDiffculty"":4}"
+Balanced,6,29,135,{}
+Balanced,6,30,144,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Balanced,6,31,144,{}
+Arena Token,7,1,0,{}
+Arena Token,7,2,0,"{""BgmId"":212,""MusicDurationS"":130}"
+Arena Token,7,3,0,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Arena Token,7,4,7,"{""QuizDiffculty"":1}"
+Arena Token,7,5,12,{}
+Arena Token,7,6,17,"{""QuizDiffculty"":1}"
+Arena Token,7,7,22,{}
+Arena Token,7,8,27,"{""QuizDiffculty"":1}"
+Arena Token,7,9,32,{}
+Arena Token,7,10,37,"{""QuizDiffculty"":2}"
+Arena Token,7,11,42,{}
+Arena Token,7,12,47,"{""QuizDiffculty"":2}"
+Arena Token,7,13,52,{}
+Arena Token,7,14,57,"{""QuizDiffculty"":2}"
+Arena Token,7,15,62,{}
+Arena Token,7,16,67,"{""QuizDiffculty"":3}"
+Arena Token,7,17,72,{}
+Arena Token,7,18,77,"{""QuizDiffculty"":3}"
+Arena Token,7,19,82,{}
+Arena Token,7,20,87,"{""QuizDiffculty"":3}"
+Arena Token,7,21,92,{}
+Arena Token,7,22,97,"{""QuizDiffculty"":4}"
+Arena Token,7,23,102,{}
+Arena Token,7,24,107,"{""QuizDiffculty"":4}"
+Arena Token,7,25,112,{}
+Arena Token,7,26,117,"{""QuizDiffculty"":4}"
+Arena Token,7,27,122,{}
+Arena Token,7,28,130,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Arena Token,7,29,130,{}
+Whispering Path,8,1,0,{}
+Whispering Path,8,2,0,"{""BgmId"":213,""MusicDurationS"":180}"
+Whispering Path,8,3,0,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Whispering Path,8,4,7,"{""QuizDiffculty"":1}"
+Whispering Path,8,5,12,{}
+Whispering Path,8,6,17,"{""QuizDiffculty"":1}"
+Whispering Path,8,7,22,{}
+Whispering Path,8,8,27,"{""QuizDiffculty"":1}"
+Whispering Path,8,9,32,{}
+Whispering Path,8,10,37,"{""QuizDiffculty"":1}"
+Whispering Path,8,11,42,{}
+Whispering Path,8,12,47,"{""QuizDiffculty"":2}"
+Whispering Path,8,13,52,{}
+Whispering Path,8,14,57,"{""QuizDiffculty"":2}"
+Whispering Path,8,15,62,{}
+Whispering Path,8,16,67,"{""QuizDiffculty"":2}"
+Whispering Path,8,17,72,{}
+Whispering Path,8,18,77,"{""QuizDiffculty"":2}"
+Whispering Path,8,19,82,{}
+Whispering Path,8,20,87,"{""QuizDiffculty"":3}"
+Whispering Path,8,21,92,{}
+Whispering Path,8,22,97,"{""QuizDiffculty"":3}"
+Whispering Path,8,23,102,{}
+Whispering Path,8,24,107,"{""QuizDiffculty"":3}"
+Whispering Path,8,25,112,{}
+Whispering Path,8,26,117,"{""QuizDiffculty"":3}"
+Whispering Path,8,27,122,{}
+Whispering Path,8,28,127,"{""QuizDiffculty"":4}"
+Whispering Path,8,29,132,{}
+Whispering Path,8,30,137,"{""QuizDiffculty"":4}"
+Whispering Path,8,31,142,{}
+Whispering Path,8,32,147,"{""QuizDiffculty"":4}"
+Whispering Path,8,33,152,{}
+Whispering Path,8,34,157,"{""QuizDiffculty"":4}"
+Whispering Path,8,35,162,{}
+Whispering Path,8,36,167,"{""QuizDiffculty"":4}"
+Whispering Path,8,37,172,{}
+Whispering Path,8,38,180,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Whispering Path,8,39,180,{}
+Land of Sleeping Stars,9,1,0,{}
+Land of Sleeping Stars,9,2,0,"{""BgmId"":214,""MusicDurationS"":223}"
+Land of Sleeping Stars,9,3,0,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Land of Sleeping Stars,9,4,10,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,9,5,15,{}
+Land of Sleeping Stars,9,6,20,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,9,7,25,{}
+Land of Sleeping Stars,9,8,30,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,9,9,35,{}
+Land of Sleeping Stars,9,10,40,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,9,11,45,{}
+Land of Sleeping Stars,9,12,50,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,9,13,55,{}
+Land of Sleeping Stars,9,14,60,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,9,15,65,{}
+Land of Sleeping Stars,9,16,70,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,9,17,75,{}
+Land of Sleeping Stars,9,18,80,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,9,19,85,{}
+Land of Sleeping Stars,9,20,90,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,9,21,95,{}
+Land of Sleeping Stars,9,22,100,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,9,23,105,{}
+Land of Sleeping Stars,9,24,110,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,9,25,115,{}
+Land of Sleeping Stars,9,26,120,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,9,27,125,{}
+Land of Sleeping Stars,9,28,130,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,9,29,135,{}
+Land of Sleeping Stars,9,30,140,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,9,31,145,{}
+Land of Sleeping Stars,9,32,150,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,33,155,{}
+Land of Sleeping Stars,9,34,160,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,35,165,{}
+Land of Sleeping Stars,9,36,170,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,37,175,{}
+Land of Sleeping Stars,9,38,180,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,39,185,{}
+Land of Sleeping Stars,9,40,190,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,41,195,{}
+Land of Sleeping Stars,9,42,200,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,43,205,{}
+Land of Sleeping Stars,9,44,210,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,9,45,215,{}
+Land of Sleeping Stars,9,46,223,"{""NpcList"":[{""NpcClassId"":7041,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Land of Sleeping Stars,9,47,223,{}
+Land of Sleeping Stars,10,1,0,{}
+Land of Sleeping Stars,10,2,0,"{""BgmId"":214,""MusicDurationS"":223}"
+Land of Sleeping Stars,10,3,0,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Land of Sleeping Stars,10,4,10,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,10,5,15,{}
+Land of Sleeping Stars,10,6,20,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,10,7,25,{}
+Land of Sleeping Stars,10,8,30,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,10,9,35,{}
+Land of Sleeping Stars,10,10,40,"{""QuizDiffculty"":1}"
+Land of Sleeping Stars,10,11,45,{}
+Land of Sleeping Stars,10,12,50,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,10,13,55,{}
+Land of Sleeping Stars,10,14,60,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,10,15,65,{}
+Land of Sleeping Stars,10,16,70,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,10,17,75,{}
+Land of Sleeping Stars,10,18,80,"{""QuizDiffculty"":2}"
+Land of Sleeping Stars,10,19,85,{}
+Land of Sleeping Stars,10,20,90,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,10,21,95,{}
+Land of Sleeping Stars,10,22,100,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,10,23,105,{}
+Land of Sleeping Stars,10,24,110,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,10,25,115,{}
+Land of Sleeping Stars,10,26,120,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,10,27,125,{}
+Land of Sleeping Stars,10,28,130,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,10,29,135,{}
+Land of Sleeping Stars,10,30,140,"{""QuizDiffculty"":3}"
+Land of Sleeping Stars,10,31,145,{}
+Land of Sleeping Stars,10,32,150,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,33,155,{}
+Land of Sleeping Stars,10,34,160,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,35,165,{}
+Land of Sleeping Stars,10,36,170,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,37,175,{}
+Land of Sleeping Stars,10,38,180,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,39,185,{}
+Land of Sleeping Stars,10,40,190,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,41,195,{}
+Land of Sleeping Stars,10,42,200,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,43,205,{}
+Land of Sleeping Stars,10,44,210,"{""QuizDiffculty"":4}"
+Land of Sleeping Stars,10,45,215,{}
+Land of Sleeping Stars,10,46,223,"{""NpcList"":[{""NpcClassId"":7042,""ActionId"":23002,""Pos"":{""X"":34,""Y"":37}}]}"
+Land of Sleeping Stars,10,47,223,{}
+Abundance Leaf,11,1,0,"{""BgmId"":222,""MusicDurationS"":176}"
+Abundance Leaf,11,2,2,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,3,11,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,4,15,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,5,19,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,6,23,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,7,31,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,8,39,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,9,43,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,10,51,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,11,59,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,12,60,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,13,63,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,14,71,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,15,75,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,16,79,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,17,83,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,18,91,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,19,95,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,20,99,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,21,103,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,22,111,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,23,115,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,24,119,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,25,120,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,26,128,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,27,132,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,28,136,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,29,140,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,30,148,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,31,152,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,32,156,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,33,160,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,34,164,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,35,170,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,36,175,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Abundance Leaf,11,37,176,"{""BgmId"":223,""MusicDurationS"":154}"
+Abundance Leaf,11,38,178,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,39,188,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,40,190,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,41,192,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,42,200,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,43,204,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,44,208,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,45,212,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,46,220,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,47,224,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,48,232,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,49,240,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,50,240,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,51,248,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,52,252,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,53,261,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,54,268,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,55,274,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,56,282,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,57,286,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,58,290,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,59,298,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,60,300,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,61,302,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,62,310,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,63,314,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,64,318,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,65,322,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,66,328,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Abundance Leaf,11,67,330,"{""BgmId"":225,""MusicDurationS"":175}"
+Abundance Leaf,11,68,332,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,69,336,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,70,340,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,71,344,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,72,354,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,73,360,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,74,364,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,75,368,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,76,372,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,77,378,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,78,382,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,79,390,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,80,394,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,81,398,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,82,402,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,83,410,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,84,414,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,85,418,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,86,420,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,87,426,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,88,430,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,89,438,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,90,442,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,91,450,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,92,454,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,93,462,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,94,470,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,95,474,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,96,478,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,97,480,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,98,482,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,99,486,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,100,494,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,101,498,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,102,503,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Abundance Leaf,11,103,505,"{""BgmId"":221,""MusicDurationS"":93}"
+Abundance Leaf,11,104,506,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,105,512,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,106,518,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,107,522,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,108,524,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,109,528,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,110,536,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,111,544,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,112,548,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,113,550,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Abundance Leaf,11,114,552,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,115,560,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,116,568,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,117,572,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,118,576,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Abundance Leaf,11,119,580,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,120,584,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Abundance Leaf,11,121,588,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Abundance Leaf,11,122,598,{}
+Alloy Gear,12,1,0,"{""BgmId"":224,""MusicDurationS"":164}"
+Alloy Gear,12,2,2,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,3,11,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,4,15,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,5,19,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,6,23,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,7,31,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,8,35,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,9,39,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,10,47,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,11,51,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,12,59,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,13,60,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,14,63,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,15,67,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,16,75,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,17,79,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,18,87,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,19,91,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,20,99,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,21,103,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,22,107,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,23,111,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,24,119,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,25,120,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,26,123,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,27,127,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,28,135,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,29,139,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,30,143,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,31,147,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,32,155,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,33,162,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Alloy Gear,12,34,164,"{""BgmId"":221,""MusicDurationS"":93}"
+Alloy Gear,12,35,166,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,36,170,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,37,174,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,38,178,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,39,183,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,40,187,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,41,195,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,42,198,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,43,203,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,44,207,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,45,211,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,46,219,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,47,223,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,48,227,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,49,235,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,50,239,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,51,240,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,52,247,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,53,251,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,54,255,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Alloy Gear,12,55,257,"{""BgmId"":225,""MusicDurationS"":175}"
+Alloy Gear,12,56,259,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,57,267,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,58,271,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,59,279,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,60,283,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,61,287,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,62,295,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,63,299,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,64,300,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,65,303,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,66,307,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,67,311,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,68,319,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,69,323,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,70,331,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,71,335,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,72,339,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,73,347,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,74,353,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,75,361,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,76,367,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,77,371,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,78,373,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,79,379,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,80,383,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,81,391,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,82,395,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,83,399,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,84,403,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,85,411,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,86,415,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,87,419,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,88,420,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,89,423,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,90,430,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Alloy Gear,12,91,432,"{""BgmId"":224,""MusicDurationS"":164}"
+Alloy Gear,12,92,434,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,93,438,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,94,443,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,95,451,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,96,455,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,97,463,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,98,467,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,99,475,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,100,479,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,101,480,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,102,483,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,103,491,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,104,495,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,105,503,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,106,507,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,107,511,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,108,519,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,109,523,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,110,527,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,111,531,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,112,535,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,113,539,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,114,540,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Alloy Gear,12,115,547,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,116,551,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,117,555,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,118,563,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,119,567,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,120,571,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,121,575,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,122,583,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Alloy Gear,12,123,587,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Alloy Gear,12,124,591,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Alloy Gear,12,125,596,{}
+Shimmer Scale,13,1,0,"{""BgmId"":222,""MusicDurationS"":176}"
+Shimmer Scale,13,2,2,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,3,11,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,4,15,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,5,19,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,6,23,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,7,31,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,8,35,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,9,39,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,10,47,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,11,51,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,12,59,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,13,60,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,14,63,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,15,67,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,16,75,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,17,79,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,18,87,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,19,91,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,20,99,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,21,103,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,22,107,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,23,111,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,24,119,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,25,120,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,26,123,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,27,127,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,28,135,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,29,139,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,30,143,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,31,147,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,32,155,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,33,166,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,34,174,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Shimmer Scale,13,35,176,"{""BgmId"":223,""MusicDurationS"":154}"
+Shimmer Scale,13,36,178,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,37,180,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,38,185,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,39,188,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,40,193,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,41,197,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,42,201,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,43,209,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,44,213,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,45,217,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,46,225,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,47,229,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,48,237,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,49,240,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,50,241,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,51,245,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,52,253,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,53,257,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,54,261,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,55,269,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,56,273,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,57,277,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,58,285,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,59,289,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,60,293,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,61,297,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,62,300,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,63,301,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,64,309,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,65,313,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,66,321,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,67,325,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,68,329,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Shimmer Scale,13,69,330,"{""BgmId"":221,""MusicDurationS"":93}"
+Shimmer Scale,13,70,331,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,71,335,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,72,341,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,73,349,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,74,355,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,75,359,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,76,363,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,77,367,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,78,370,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,79,371,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,80,373,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,81,379,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,82,383,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,83,391,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,84,395,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,85,399,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,86,403,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,87,411,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,88,415,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,89,416,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,90,419,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,91,422,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Shimmer Scale,13,92,423,"{""BgmId"":222,""MusicDurationS"":176}"
+Shimmer Scale,13,93,424,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,94,431,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,95,435,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,96,439,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,97,443,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,98,451,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,99,455,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,100,463,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,101,467,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,102,475,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,103,479,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,104,480,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,105,483,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,106,487,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,107,495,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,108,499,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,109,503,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,110,507,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,111,511,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,112,517,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,113,523,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,114,531,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,115,537,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,116,540,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Shimmer Scale,13,117,545,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,118,549,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,119,553,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,120,557,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,121,565,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,122,569,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,123,573,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,124,577,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,125,585,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Shimmer Scale,13,126,589,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Shimmer Scale,13,127,593,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Shimmer Scale,13,128,599,{}
+Blade Coin,14,1,0,"{""BgmId"":223,""MusicDurationS"":154}"
+Blade Coin,14,2,2,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,3,11,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,4,15,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,5,19,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,6,23,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,7,31,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,8,35,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,9,39,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,10,47,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,11,51,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,12,59,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,13,60,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,14,63,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,15,67,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,16,75,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,17,79,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,18,85,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,19,91,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,20,99,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,21,103,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,22,107,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,23,111,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,24,119,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,25,120,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,26,123,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,27,127,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,28,135,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,29,139,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,30,143,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,31,147,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,32,152,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Blade Coin,14,33,154,"{""BgmId"":225,""MusicDurationS"":175}"
+Blade Coin,14,34,155,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,35,159,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,36,169,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,37,173,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,38,177,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,39,180,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,40,185,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,41,188,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,42,193,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,43,197,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,44,201,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,45,209,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,46,213,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,47,217,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,48,225,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,49,229,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,50,237,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,51,240,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,52,241,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,53,245,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,54,253,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,55,260,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,56,265,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,57,269,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,58,273,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,59,277,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,60,285,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,61,289,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,62,293,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,63,297,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,64,300,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,65,301,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,66,309,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,67,313,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,68,313,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,69,321,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,70,327,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Blade Coin,14,71,329,"{""BgmId"":221,""MusicDurationS"":93}"
+Blade Coin,14,72,330,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,73,333,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,74,337,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,75,339,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,76,353,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,77,357,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,78,361,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,79,365,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,80,370,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,81,371,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,82,373,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,83,379,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,84,383,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,85,391,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,86,395,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,87,399,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,88,403,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,89,411,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,90,415,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,91,420,"{""OneStateDurationS"":4,""DanceName"":""idle""}"
+Blade Coin,14,92,422,"{""BgmId"":222,""MusicDurationS"":176}"
+Blade Coin,14,93,423,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,94,430,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,95,431,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,96,435,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,97,439,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,98,443,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,99,451,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,100,455,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,101,463,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,102,467,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,103,475,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,104,479,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,105,480,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,106,483,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,107,487,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,108,495,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,109,499,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,110,503,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,111,507,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,112,515,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,113,519,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,114,523,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,115,529,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,116,533,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,117,545,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,118,549,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,119,550,"{""ApplyEntityClassId"":7012,""ActionId"":23029}"
+Blade Coin,14,120,553,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,121,557,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,122,565,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,123,569,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,124,573,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,125,577,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,126,585,"{""OneStateDurationS"":4,""DanceName"":""dance_01""}"
+Blade Coin,14,127,589,"{""OneStateDurationS"":4,""DanceName"":""dance_02""}"
+Blade Coin,14,128,593,"{""OneStateDurationS"":4,""DanceName"":""dance_03""}"
+Blade Coin,14,129,598,{}

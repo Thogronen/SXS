@@ -1,0 +1,164 @@
+﻿name_en,ClassId,FightStatusIds,MapStatusIds,EffectType,MaxActivateTimes,EntryId,ActivateModeType,Scopes,NotifyStatusUpdateType,Params,LimitCondition,Duration,IconType,IsReduceOncePerPlay
+,0,[28500],[28010],Debuff,1,28500,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Rolla,1,[28501],[28010],Debuff,1,28501,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Dawnium,2,[28502],[28010],Debuff,1,28502,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Affection Token,3,[28503],[28010],Debuff,1,28503,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Skill Shard Voucher,4,[28504],[28010],Debuff,1,28504,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Guild Token,5,[28505],[28010],Debuff,1,28505,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Balanced,6,[28500],[28010],Debuff,1,28500,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Land of Sleeping Stars,10,[28510],[28010],Debuff,1,28510,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Abundance Leaf,11,[28511],[28011],Debuff,1,28511,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Alloy Gear,12,[28512],[28012],Debuff,1,28512,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Shimmer Scale,13,[28513],[28013],Debuff,1,28513,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Starfall Echo,20,[28520],[28021],Debuff,1,28520,ActivateOnly,"[2,3,4,7,8]",CharacterDie,{},,0,Normal,False
+Wheel Ticket,23,[28523],[28023],Debuff,-1,28523,ActivateOnly,[2],None,,,0,Normal,False
+Chromite,30,[],[28022],Debuff,-1,28530,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[12]}"",""Condition"":""{}""}}","{""ClassId"":61928,""Count"":1,""Op"":"">="",""Jumpable"":null}",0,Normal,False
+Fatum Sigil,31,[],[28027],Debuff,-1,28533,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[21]}"",""Duration"":""{}""}}",,36,Duration,False
+Golden Veggie Coin,32,[],[28028],Debuff,-1,28534,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[21]}"",""Duration"":""{}""}}",,36,Duration,False
+Medal of Honor,33,[],[28024],Debuff,-1,28531,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[21]}"",""Condition"":""{}""}}","{""StatusClassId"":32,""Jumpable"":null}",0,Normal,False
+Affection Token,34,[],[28025],Debuff,-1,28532,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[21]}"",""Condition"":""{}""}}","{""Ids"":[4456,4459],""Jumpable"":null}",0,Normal,False
+Digital Record,35,[],[28027],Debuff,-1,28536,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[21]}"",""Duration"":""{}""}}",,36,Duration,False
+DNTxiaohei_240,36,[],[28029],Debuff,-1,28535,DeactivateOnly,"[1,98]",Combina,"{SubHandlers:{""LeaveMap"":""{MapClassList:[21]}"",""Condition"":""{}""}}","{""Ids"":[4456,4459],""Jumpable"":null}",0,Normal,False
+Iron Hammer,100,[28600],[28100],Buff,1,28600,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Gold Pickaxe,101,[28601],[28101],Buff,1,28601,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Worn Knuckles,102,[28602],[28102],Buff,1,28602,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Sand Shovel,103,[28603],[28103],Buff,1,28603,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Greenwood Steps,104,[28604],[28104],Buff,1,28604,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Verdant Ridge,105,[28605],[28105],Buff,1,28605,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Bond Sigil,106,[28606],[28110],Buff,1,28606,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Stellatie,110,[28610],[28110],Buff,1,28610,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Void Pass,111,[28611],[28110],Buff,1,28611,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Lucky Ticket,112,[28612],[28110],Buff,1,28612,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Windleaf Shoal,113,[28613],[28110],Buff,1,28613,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Rename Card,114,[28614],[28110],Buff,1,28614,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Destiny Fruit,115,[28615],[28110],Buff,1,28615,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Guild Rename Card,116,[28616],[28110],Buff,1,28616,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Temporal Crystal,120,[28620],[],Buff,1,28620,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Class Shifter,121,[28621],[],Buff,1,28621,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Note #1,122,[28622],[],Buff,1,28622,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Note #2,123,[28623],[],Buff,1,28623,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Note #3,124,[28624],[],Buff,1,28624,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Note #4,125,[28625],[],Buff,1,28625,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Classic Physical,126,[28626],[],Buff,1,28626,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Divine Physical,127,[28601],[28116],Buff,1,28627,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Note #5,128,[28611],[28110],Buff,1,28628,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Rainbow Soundwave Chest,129,[28621],[],Buff,1,28629,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Rhythm Note Chest,130,[28603],[28118],Buff,1,28630,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Curtain of Willows,131,[28613],[28110],Buff,1,28631,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Curtain of Willows,132,[28623],[],Buff,1,28632,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Silent Glade,133,[28602],[28117],Buff,1,28633,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Silent Glade,134,[28612],[28110],Buff,1,28634,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Silent Glade,135,[28622],[],Buff,1,28635,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Silent Glade,136,[28605],[28120],Buff,1,28636,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Sunbeam Woodland,137,[28615],[28110],Buff,1,28637,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Sunbeam Woodland,138,[28625],[],Buff,1,28638,DeactivateOnly,"[1,98]",None,,,0,Normal,False
+Path to Immortality,1101,[],[23031],Debuff,-1,1101,All,[],None,,,5,Duration,False
+Blazing Legends,1102,[],[23032],Debuff,-1,0,All,[],None,,,5,Duration,False
+Flavors of Kanstein,1103,[],[23033],Buff,-1,0,All,[],None,,,5,Duration,False
+Jungle Fables,1104,[],[23034],Buff,-1,0,All,[],None,,,5,Duration,False
+Rolla Management Made Easy,1105,[],[23035],Debuff,-1,0,All,[],None,,,5,Duration,False
+Jade Pavilion,1106,[],[23036],Debuff,-1,0,All,[],None,,,5,Duration,False
+Jade Pavilion,1107,[],[23037],Buff,-1,0,All,[],None,,,5,Duration,False
+Jade Pavilion,1108,[],[23038],Buff,-1,0,All,[],None,,,1,Normal,False
+Stir-Fried Cabbage,7520,[27520],[],Buff,1,27520,ActivateOnly,[2],None,,,0,Normal,False
+Adventurer's Special Platter,7521,[27521],[],Buff,1,27521,ActivateOnly,[2],None,,,0,Normal,False
+Wonder Skewers,7522,[27522],[],Buff,2,27522,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Wonder Hotpot,7523,[27523],[],Buff,2,27523,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Skyreach Jelly,7524,[27524],[],Buff,2,27524,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Void Rift,7525,[27525],[],Buff,1,27525,ActivateOnly,[2],None,,,0,Normal,False
+Imperial Green Zongzi,7526,[27526],[],Buff,1,27526,ActivateOnly,[2],None,,,0,Normal,False
+Gilded Mooncake,7527,[27527],[],Buff,1,27527,ActivateOnly,[2],None,,,0,Normal,False
+Jelly Bean Pals,7550,[27550],[],Buff,1,27550,ActivateOnly,[2],None,,,0,Normal,False
+Cheerful Greens,7551,[27551],[],Buff,1,27551,ActivateOnly,[4],None,,,0,Normal,True
+Stewed Meat and Potatoes,7552,[27552],[],Buff,2,27552,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Meat & Veggie Pot,7553,[27553],[],Buff,1,27553,ActivateOnly,[2],None,,,0,Normal,False
+Honeyed Roast,7554,[27554],[],Buff,1,27554,ActivateOnly,[2],None,,,0,Normal,False
+Kanstein Burger,7555,[27555],[],Buff,1,27555,ActivateOnly,[2],None,,,0,Normal,False
+Sweet 'n' Sour Meat,7556,[27556],[],Buff,1,27556,ActivateOnly,[2],None,,,0,Normal,False
+Rounberry Wine,7557,[27557],[],Buff,1,27557,ActivateOnly,[4],None,,,0,Normal,True
+Sunshine Scramble,7558,[27558],[],Buff,1,27558,ActivateOnly,[2],None,,,0,Normal,False
+Rounberry Cake,7559,[27559],[],Buff,1,27559,ActivateOnly,[2],None,,,0,Normal,False
+Royal Meat Pizza,7560,[27560],[],Buff,1,27560,ActivateOnly,[2],None,,,0,Normal,False
+Truffle Cake,7561,[27561],[],Buff,1,27561,ActivateOnly,[2],None,,,0,Normal,False
+Mushroom & Meat Skewers,7600,[27600],[],Buff,1,27600,ActivateOnly,[2],None,,,0,Normal,False
+Mushroom Soup,7601,[27601],[],Buff,2,27601,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Prickly Refresher,7602,[27602],[],Buff,1,27602,ActivateOnly,[2],None,,,0,Normal,False
+Classic Steak,7603,[27603],[],Buff,1,27603,ActivateOnly,[4],None,,,0,Normal,True
+Fruit-Glazed Stew,7604,[27604],[],Buff,1,27604,ActivateOnly,[2],None,,,0,Normal,False
+Tagine Pot Stew,7605,[27605],[],Buff,1,27605,ActivateOnly,[2],None,,,0,Normal,False
+Roast Meat with Chestnuts,7606,[27606],[],Buff,1,27606,ActivateOnly,[2],None,,,0,Normal,False
+Toasted Sweet Nut,7607,[27607],[],Buff,1,27607,ActivateOnly,[2],None,,,0,Normal,False
+Solar Halo,7608,[27608],[],Buff,1,27608,ActivateOnly,[4],None,,,0,Normal,True
+Curry Feast,7609,[27609],[],Buff,1,27609,ActivateOnly,[2],None,,,0,Normal,False
+Dance of Transcendence,7610,[27610],[],Buff,1,27610,ActivateOnly,[2],None,,,0,Normal,False
+Moonlight Delight,7611,[27611],[],Buff,1,27611,ActivateOnly,[2],None,,,0,Normal,False
+Ocean Greens,7650,[27650],[],Buff,1,27650,ActivateOnly,[2],None,,,0,Normal,False
+Verdant Sushi,7651,[27651],[],Buff,2,27651,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Oden,7652,[27652],[],Buff,1,27652,ActivateOnly,[6],None,,,0,Normal,False
+Classic Ramen Bowl,7654,[27654],[],Buff,1,27654,ActivateOnly,[2],None,,,0,Normal,False
+Ocean's Bounty Platter,7655,[27655],[],Buff,1,27655,ActivateOnly,[4],None,,,0,Normal,True
+Fish Tempura,7656,[27656],[],Buff,1,27656,ActivateOnly,[2],None,,,0,Normal,False
+Classic Takoyaki,7658,[27658],[],Buff,1,27658,ActivateOnly,[2],None,,,0,Normal,False
+Lucky Sashimi,7659,[27659],[],Buff,1,27659,ActivateOnly,[2],None,,,0,Normal,False
+Ocean Gem Sashimi,7660,[27660],[],Buff,1,27660,ActivateOnly,[2],None,,,0,Normal,False
+Buttery Lobster Bake,7661,[27661],[],Buff,1,27661,ActivateOnly,[2],None,,,0,Normal,False
+Grilled Flatbread,7700,[27700],[],Buff,1,27700,ActivateOnly,[2],None,,,0,Normal,False
+Braised Meat and Beans,7701,[27701],[],Buff,2,27701,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Brined Tofu,7702,[27702],[],Buff,1,27702,ActivateOnly,[4],None,,,0,Normal,True
+Emerald Noodles,7703,[27703],[],Buff,1,27703,ActivateOnly,[5],None,,,0,Normal,False
+Honeyed Bean Cake,7704,[27704],[],Buff,1,27704,ActivateOnly,[4],None,,,0,Normal,True
+Soy-Braised Meat,7705,[27705],[],Buff,2,27705,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Braised Meat & Tender Bamboo,7706,[27706],[],Buff,1,27706,ActivateOnly,[4],None,,,0,Normal,True
+Braised Meatballs,7707,[27707],[],Buff,2,27707,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Victory Feast,7708,[27708],[],Buff,1,27708,ActivateOnly,[2],None,,,0,Normal,False
+Crispy Gold,7709,[27709],[],Buff,1,27709,ActivateOnly,[4],None,,,0,Normal,True
+Surf & Turf Hotpot,7710,[27710],[],Buff,1,27710,ActivateOnly,[2],None,,,0,Normal,False
+Golden Dumplings,7711,[27711],[],Buff,1,27711,ActivateOnly,[2],None,,,0,Normal,False
+Starlit Greens,7750,[27750],[],Buff,1,27750,ActivateOnly,[2],None,,,0,Normal,False
+Cloud Sauté,7751,[27751],[],Buff,1,27751,ActivateOnly,[4],None,,,0,Normal,True
+Fruit Soup,7752,[27752],[],Buff,1,27752,ActivateOnly,[2],None,,,0,Normal,False
+Sky Roll,7753,[27753],[],Buff,6,27753,ActivateOnly,[7],None,,,0,Normal,False
+Legion Roast,7754,[27754],[],Buff,1,27754,ActivateOnly,[2],None,,,0,Normal,False
+Floral Meat Roll,7755,[27755],[],Buff,1,27755,ActivateOnly,[2],None,,,0,Normal,False
+Runic Conch Slices,7756,[27756],[],Buff,6,27756,ActivateOnly,[7],None,,,0,Normal,False
+Cloudfruit Tart,7757,[27757],[],Buff,1,27757,ActivateOnly,[4],None,,,0,Normal,True
+Sunny Stew,7758,[27758],[],Buff,1,27758,ActivateOnly,[6],None,,,0,Normal,False
+Caramelized Radiance,7759,[27759],[],Buff,1,27759,ActivateOnly,[2],None,,,0,Normal,False
+Radiant Parfait,7760,[27760],[],Buff,1,27760,ActivateOnly,[2],None,,,0,Normal,False
+Dream Cake,7761,[27761],[],Buff,1,27761,ActivateOnly,[4],None,,,0,Normal,True
+Ocean Jelly Delight,7800,[27800],[],Buff,1,27800,ActivateOnly,[2],None,,,0,Normal,False
+Sweet Sandwich Cookie,7801,[27801],[],Buff,1,27801,ActivateOnly,[4],None,,,0,Normal,True
+Golden Pumpkin Pie,7802,[27802],[],Buff,1,27802,ActivateOnly,[2],None,,,0,Normal,False
+Plush Pudding,7803,[27803],[],Buff,1,27803,ActivateOnly,[6],None,,,0,Normal,False
+Chocolate Lava Bites,7804,[27804],[],Buff,1,27804,ActivateOnly,[2],None,,,0,Normal,False
+Pop Soda,7805,[27805],[],Buff,1,27805,ActivateOnly,[2],None,,,0,Normal,False
+Pumpkin Honey Jelly,7806,[27806],[],Buff,1,27806,ActivateOnly,[6],None,,,0,Normal,False
+Snowcap Float,7807,[27807],[],Buff,1,27807,ActivateOnly,[4],None,,,0,Normal,True
+Crystal Milkshake,7808,[27808],[],Buff,1,27808,ActivateOnly,[6],None,,,0,Normal,False
+Pineapple Hot Dog,7809,[27809],[],Buff,2,27809,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Meteor Splash,7810,[27810],[],Buff,1,27810,ActivateOnly,[6],None,,,0,Normal,False
+Starry Mousse,7811,[27811],[],Buff,2,27811,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Dragon Fruit Salad,7850,[27850],[],Buff,1,27850,ActivateOnly,[6],None,,,0,Normal,False
+Dragon Fruit Bisque,7851,[27851],[],Buff,2,27851,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Vanilla Ice Cream,7852,[27852],[],Buff,2,27852,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Sizzling Fruit Jam,7853,[27853],[],Buff,1,27853,ActivateOnly,[2],None,,,0,Normal,False
+Spicy Prawns,7854,[27854],[],Buff,2,27854,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Volcano Broth,7855,[27855],[],Buff,1,27855,ActivateOnly,[4],None,,,0,Normal,True
+Golden Shrimp Balls,7856,[27856],[],Buff,1,27856,ActivateOnly,[6],None,,,0,Normal,False
+Dragonfire Grilled Shrimp,7857,[27857],[],Buff,1,27857,ActivateOnly,[2],None,,,0,Normal,False
+Arctic Shrimp Medley,7858,[27858],[],Buff,1,27858,ActivateOnly,[4],None,,,0,Normal,True
+Crystal Fruit Roll,7859,[27859],[],Buff,2,27859,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Frostflame Dance,7860,[27860],[],Buff,2,27860,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Frostflame Fusion,7861,[27861],[],Buff,1,27861,ActivateOnly,[6],None,,,0,Normal,False
+Apple Tart,7900,[27900],[],Buff,1,27900,ActivateOnly,[2],None,,,0,Normal,False
+Prismo Platter,7901,[27901],[],Buff,2,27901,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Diced Fruit Pilaf,7902,[27902],[],Buff,1,27902,ActivateOnly,[4],None,,,0,Normal,True
+Azurite Riceball,7903,[27903],[],Buff,1,27903,ActivateOnly,[6],None,,,0,Normal,False
+Amber Jam Cake,7904,[27904],[],Buff,1,27904,ActivateOnly,[2],None,,,0,Normal,False
+Amber Cucumber Soup,7905,[27905],[],Buff,2,27905,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Blue Crystal Drops,7906,[27906],[],Buff,1,27906,ActivateOnly,[6],None,,,0,Normal,False
+Amber Cheese Casserole,7907,[27907],[],Buff,1,27907,ActivateOnly,[4],None,,,0,Normal,True
+Pink Diamond Pork,7908,[27908],[],Buff,2,27908,ActivateOnly,"[3,8]",None,,,0,Normal,False
+Pink Diamond Cucumber,7909,[27909],[],Buff,1,27909,ActivateOnly,[6],None,,,0,Normal,False
+Moon Amid Stars,7910,[27910],[],Buff,1,27910,ActivateOnly,[4],None,,,0,Normal,True
+Prismo Medley,7911,[27911],[],Buff,1,27911,ActivateOnly,[2],None,,,0,Normal,False

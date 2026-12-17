@@ -1,0 +1,16 @@
+﻿name_en,PushType,PushUserKey,Title,Content,Icon,DisplayDuration,ClickActionType,ClickActionParam,DisplayConditionType,DisplayConditionParam
+,Chat,,冒险者名称,其他冒险者发来通讯信息,UI/Notice/Img_default,6,None,,UI,"{""WindowName"":""ChatPanel"",""IsShow"":false}"
+,HangUp,HangUpCart1,该收取资源了,小推车中的挂机资源即将达到上限~快去领取吧,UI/Notice/Img_icon8,6,Navigate,"{""NavigateKey"":""FurnitureCartDialog""}",UI,"{""WindowName"":""FurnitureCartDialog"",""IsShow"":false}"
+,HangUp,HangUpCart2,小推车装不下啦,小推车中的挂机资源已达到上限~快去领取吧,UI/Notice/Img_icon8,6,Navigate,"{""NavigateKey"":""FurnitureCartDialog""}",UI,"{""WindowName"":""FurnitureCartDialog"",""IsShow"":false}"
+,HangUp,HangUpBed1,床：快来点我吧,床产生的挂机经验即将达到上限~快去领取吧,UI/Notice/Img_icon6,6,Navigate,"{""NavigateKey"":""FurnitureBedDialog""}",UI,"{""WindowName"":""FurnitureBedDialog"",""IsShow"":false}"
+,HangUp,HangUpBed2,睡觉变强的极限,床产生的挂机经验已达到上限~快去领取吧,UI/Notice/Img_icon6,6,Navigate,"{""NavigateKey"":""FurnitureBedDialog""}",UI,"{""WindowName"":""FurnitureBedDialog"",""IsShow"":false}"
+,HangUp,HangUpPower1,体力使用提醒,体力值即将达到上限~快去大地图采集资源吧,UI/Notice/Img_icon5,6,Navigate,"{""NavigateKey"":""MapGamePlayPanel""}",UI,"{""WindowName"":""MapGamePlayPanel"",""IsShow"":false}"
+,HangUp,HangUpPower2,体力溢出提醒,体力值已达到上限~快去大地图采集资源吧,UI/Notice/Img_icon5,6,Navigate,"{""NavigateKey"":""MapGamePlayPanel""}",UI,"{""WindowName"":""MapGamePlayPanel"",""IsShow"":false}"
+,TeamChallenge,TeamChallengePrepare,备战挑战赛,与队友沟通一下，调整阵型和技能搭配吧~,UI/Notice/Img_icon2,6,Navigate,"{""NavigateKey"":""TeamChallenge""}",UI,"{""WindowName"":""TeamChallengePanel"",""IsShow"":false}"
+,TeamChallenge,TeamChallengeGuess,挑战赛竞猜,竞猜开始啦，来为你支持的队伍点赞吧~,UI/Notice/Img_icon2,6,Navigate,"{""NavigateKey"":""TeamChallenge""}",UI,"{""WindowName"":""TeamChallengePanel"",""IsShow"":false}"
+,DomainTeamChallenge,DomainTeamChallengePrepare,备战界域挑战赛,与队友沟通一下，调整阵型和技能搭配吧~,UI/Notice/Img_icon4,6,Navigate,"{""NavigateKey"":""DomainTeamChallenge""}",UI,"{""WindowName"":""DomainTeamChallengeEntryPanel"",""IsShow"":false}"
+,DomainTeamChallenge,DomainTeamChallengeGuess,界域挑战赛竞猜,竞猜开始啦，来为你支持的队伍点赞吧~,UI/Notice/Img_icon4,6,Navigate,"{""NavigateKey"":""DomainTeamChallenge""}",UI,"{""WindowName"":""DomainTeamChallengeEntryPanel"",""IsShow"":false}"
+,Auction,AuctionPriceExceed,拍卖出价被超越,冒险者的出价被超越了，快去拍卖行看看吧！,UI/Notice/Img_icon1,6,Navigate,"{""NavigateKey"":""AuctionPanel""}",None,{}
+,Activity,2026SpringFestival01,红包雨预告啦,距离千霄节红包雨开始还有5分钟，冒险者记得不要错过呦~,UI/Notice/Img_default,6,Navigate,"{""NavigateKey"":""2601ActivityFestivalSpringActivityMap""}",None,{}
+,Activity,2026SpringFestival02,红包雨开始啦,千霄节红包雨已经开始啦，冒险者快来一起来抢晨星、代金券吧~,UI/Notice/Img_default,6,Navigate,"{""NavigateKey"":""2601ActivityFestivalSpringActivityMap""}",None,{}
+,Custom,Custom,请输入文本,请输入文本,UI/Notice/Img_default,6,None,,None,{}

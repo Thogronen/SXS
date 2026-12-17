@@ -1,0 +1,1 @@
+[{"ScoreStart":0,"ScoreEnd":500,"GradeType":"D","AddActivity":50},{"ScoreStart":501,"ScoreEnd":2000,"GradeType":"C","AddActivity":60},{"ScoreStart":2001,"ScoreEnd":6000,"GradeType":"B","AddActivity":70},{"ScoreStart":6001,"ScoreEnd":10000,"GradeType":"A","AddActivity":80},{"ScoreStart":10001,"ScoreEnd":-1,"GradeType":"S","AddActivity":100}]

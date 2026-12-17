@@ -1,0 +1,6 @@
+﻿name_en,ScoreStart,ScoreEnd,GradeType,AddActivity
+,0,500,D,50
+,501,2000,C,60
+,2001,6000,B,70
+,6001,10000,A,80
+,10001,-1,S,100

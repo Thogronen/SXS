@@ -1,0 +1,277 @@
+﻿name_en,DevelopType,SeasonId,Level,LimitLevel,IsOpen
+Dawnium,Skill,2,130,130,True
+Dawnium,Skill,2,140,140,True
+Dawnium,Skill,2,150,150,True
+Dawnium,Skill,2,160,160,True
+Dawnium,Skill,2,170,170,True
+Dawnium,Skill,2,180,180,True
+Dawnium,Skill,2,190,190,True
+Dawnium,Skill,2,200,200,True
+Dawnium,Skill,2,210,210,True
+Dawnium,Skill,2,220,220,True
+Dawnium,Skill,2,230,230,True
+Dawnium,Skill,2,240,240,True
+Dawnium,Skill,2,250,250,True
+Dawnium,Skill,2,260,260,True
+Dawnium,Skill,2,270,270,True
+Dawnium,Skill,2,280,280,True
+Affection Token,Skill,3,160,160,True
+Affection Token,Skill,3,170,170,True
+Affection Token,Skill,3,180,180,True
+Affection Token,Skill,3,190,190,True
+Affection Token,Skill,3,200,200,True
+Affection Token,Skill,3,210,210,True
+Affection Token,Skill,3,220,220,True
+Affection Token,Skill,3,230,230,True
+Affection Token,Skill,3,240,240,True
+Affection Token,Skill,3,250,250,True
+Affection Token,Skill,3,260,260,True
+Affection Token,Skill,3,270,270,True
+Affection Token,Skill,3,280,280,True
+Affection Token,Skill,3,290,290,True
+Affection Token,Skill,3,300,300,True
+Affection Token,Skill,3,310,310,True
+Affection Token,Skill,3,320,320,True
+Affection Token,Skill,3,330,330,True
+Affection Token,Skill,3,340,340,True
+Skill Shard Voucher,Skill,4,190,190,True
+Skill Shard Voucher,Skill,4,200,200,True
+Skill Shard Voucher,Skill,4,210,210,True
+Skill Shard Voucher,Skill,4,220,220,True
+Skill Shard Voucher,Skill,4,230,230,True
+Skill Shard Voucher,Skill,4,240,240,True
+Skill Shard Voucher,Skill,4,250,250,True
+Skill Shard Voucher,Skill,4,260,260,True
+Skill Shard Voucher,Skill,4,270,270,True
+Skill Shard Voucher,Skill,4,280,280,True
+Skill Shard Voucher,Skill,4,290,290,True
+Skill Shard Voucher,Skill,4,300,300,True
+Skill Shard Voucher,Skill,4,310,310,True
+Skill Shard Voucher,Skill,4,320,320,True
+Skill Shard Voucher,Skill,4,330,330,True
+Skill Shard Voucher,Skill,4,340,340,True
+Skill Shard Voucher,Skill,4,350,350,True
+Skill Shard Voucher,Skill,4,360,360,True
+Skill Shard Voucher,Skill,4,370,370,True
+Guild Token,Skill,5,220,220,True
+Guild Token,Skill,5,230,230,True
+Guild Token,Skill,5,240,240,True
+Guild Token,Skill,5,250,250,True
+Guild Token,Skill,5,260,260,True
+Guild Token,Skill,5,270,270,True
+Guild Token,Skill,5,280,280,True
+Guild Token,Skill,5,290,290,True
+Guild Token,Skill,5,300,300,True
+Guild Token,Skill,5,310,310,True
+Guild Token,Skill,5,320,320,True
+Guild Token,Skill,5,330,330,True
+Guild Token,Skill,5,340,340,True
+Guild Token,Skill,5,350,350,True
+Guild Token,Skill,5,360,360,True
+Guild Token,Skill,5,370,370,True
+Guild Token,Skill,5,380,380,True
+Guild Token,Skill,5,390,390,True
+Guild Token,Skill,5,400,400,True
+Balanced,Skill,6,250,250,True
+Balanced,Skill,6,260,260,True
+Balanced,Skill,6,270,270,True
+Balanced,Skill,6,280,280,True
+Balanced,Skill,6,290,290,True
+Balanced,Skill,6,300,300,True
+Balanced,Skill,6,310,310,True
+Balanced,Skill,6,320,320,True
+Balanced,Skill,6,330,330,True
+Balanced,Skill,6,340,340,True
+Balanced,Skill,6,350,350,True
+Balanced,Skill,6,360,360,True
+Balanced,Skill,6,370,370,True
+Balanced,Skill,6,380,380,True
+Balanced,Skill,6,390,390,True
+Balanced,Skill,6,400,400,True
+Balanced,Skill,6,410,410,True
+Balanced,Skill,6,420,420,True
+Balanced,Skill,6,430,430,True
+Dawnium,Treasure,2,13,13,True
+Dawnium,Treasure,2,14,14,True
+Dawnium,Treasure,2,15,15,True
+Dawnium,Treasure,2,16,16,True
+Dawnium,Treasure,2,17,17,True
+Dawnium,Treasure,2,18,18,True
+Dawnium,Treasure,2,19,19,True
+Dawnium,Treasure,2,20,20,True
+Dawnium,Treasure,2,21,21,True
+Dawnium,Treasure,2,22,22,True
+Dawnium,Treasure,2,23,23,True
+Dawnium,Treasure,2,24,24,True
+Dawnium,Treasure,2,25,25,True
+Dawnium,Treasure,2,26,26,True
+Dawnium,Treasure,2,27,27,True
+Dawnium,Treasure,2,28,28,True
+Affection Token,Treasure,3,16,16,True
+Affection Token,Treasure,3,17,17,True
+Affection Token,Treasure,3,18,18,True
+Affection Token,Treasure,3,19,19,True
+Affection Token,Treasure,3,20,20,True
+Affection Token,Treasure,3,21,21,True
+Affection Token,Treasure,3,22,22,True
+Affection Token,Treasure,3,23,23,True
+Affection Token,Treasure,3,24,24,True
+Affection Token,Treasure,3,25,25,True
+Affection Token,Treasure,3,26,26,True
+Affection Token,Treasure,3,27,27,True
+Affection Token,Treasure,3,28,28,True
+Affection Token,Treasure,3,29,29,True
+Affection Token,Treasure,3,30,30,True
+Affection Token,Treasure,3,31,31,True
+Affection Token,Treasure,3,32,32,True
+Affection Token,Treasure,3,33,33,True
+Affection Token,Treasure,3,34,34,True
+Skill Shard Voucher,Treasure,4,19,19,True
+Skill Shard Voucher,Treasure,4,20,20,True
+Skill Shard Voucher,Treasure,4,21,21,True
+Skill Shard Voucher,Treasure,4,22,22,True
+Skill Shard Voucher,Treasure,4,23,23,True
+Skill Shard Voucher,Treasure,4,24,24,True
+Skill Shard Voucher,Treasure,4,25,25,True
+Skill Shard Voucher,Treasure,4,26,26,True
+Skill Shard Voucher,Treasure,4,27,27,True
+Skill Shard Voucher,Treasure,4,28,28,True
+Skill Shard Voucher,Treasure,4,29,29,True
+Skill Shard Voucher,Treasure,4,30,30,True
+Skill Shard Voucher,Treasure,4,31,31,True
+Skill Shard Voucher,Treasure,4,32,32,True
+Skill Shard Voucher,Treasure,4,33,33,True
+Skill Shard Voucher,Treasure,4,34,34,True
+Skill Shard Voucher,Treasure,4,35,35,True
+Skill Shard Voucher,Treasure,4,36,36,True
+Skill Shard Voucher,Treasure,4,37,37,True
+Guild Token,Treasure,5,22,22,True
+Guild Token,Treasure,5,23,23,True
+Guild Token,Treasure,5,24,24,True
+Guild Token,Treasure,5,25,25,True
+Guild Token,Treasure,5,26,26,True
+Guild Token,Treasure,5,27,27,True
+Guild Token,Treasure,5,28,28,True
+Guild Token,Treasure,5,29,29,True
+Guild Token,Treasure,5,30,30,True
+Guild Token,Treasure,5,31,31,True
+Guild Token,Treasure,5,32,32,True
+Guild Token,Treasure,5,33,33,True
+Guild Token,Treasure,5,34,34,True
+Guild Token,Treasure,5,35,35,True
+Guild Token,Treasure,5,36,36,True
+Guild Token,Treasure,5,37,37,True
+Guild Token,Treasure,5,38,38,True
+Guild Token,Treasure,5,39,39,True
+Guild Token,Treasure,5,40,40,True
+Balanced,Treasure,6,25,25,True
+Balanced,Treasure,6,26,26,True
+Balanced,Treasure,6,27,27,True
+Balanced,Treasure,6,28,28,True
+Balanced,Treasure,6,29,29,True
+Balanced,Treasure,6,30,30,True
+Balanced,Treasure,6,31,31,True
+Balanced,Treasure,6,32,32,True
+Balanced,Treasure,6,33,33,True
+Balanced,Treasure,6,34,34,True
+Balanced,Treasure,6,35,35,True
+Balanced,Treasure,6,36,36,True
+Balanced,Treasure,6,37,37,True
+Balanced,Treasure,6,38,38,True
+Balanced,Treasure,6,39,39,True
+Balanced,Treasure,6,40,40,True
+Balanced,Treasure,6,41,41,True
+Balanced,Treasure,6,42,42,True
+Balanced,Treasure,6,43,43,True
+Dawnium,Pet,2,130,130,True
+Dawnium,Pet,2,140,140,True
+Dawnium,Pet,2,150,150,True
+Dawnium,Pet,2,160,160,True
+Dawnium,Pet,2,170,170,True
+Dawnium,Pet,2,180,180,True
+Dawnium,Pet,2,190,190,True
+Dawnium,Pet,2,200,200,True
+Dawnium,Pet,2,210,210,True
+Dawnium,Pet,2,220,220,True
+Dawnium,Pet,2,230,230,True
+Dawnium,Pet,2,240,240,True
+Dawnium,Pet,2,250,250,True
+Dawnium,Pet,2,260,260,True
+Dawnium,Pet,2,270,270,True
+Dawnium,Pet,2,280,280,True
+Affection Token,Pet,3,160,160,True
+Affection Token,Pet,3,170,170,True
+Affection Token,Pet,3,180,180,True
+Affection Token,Pet,3,190,190,True
+Affection Token,Pet,3,200,200,True
+Affection Token,Pet,3,210,210,True
+Affection Token,Pet,3,220,220,True
+Affection Token,Pet,3,230,230,True
+Affection Token,Pet,3,240,240,True
+Affection Token,Pet,3,250,250,True
+Affection Token,Pet,3,260,260,True
+Affection Token,Pet,3,270,270,True
+Affection Token,Pet,3,280,280,True
+Affection Token,Pet,3,290,290,True
+Affection Token,Pet,3,300,300,True
+Affection Token,Pet,3,310,310,True
+Affection Token,Pet,3,320,320,True
+Affection Token,Pet,3,330,330,True
+Affection Token,Pet,3,340,340,True
+Skill Shard Voucher,Pet,4,190,190,True
+Skill Shard Voucher,Pet,4,200,200,True
+Skill Shard Voucher,Pet,4,210,210,True
+Skill Shard Voucher,Pet,4,220,220,True
+Skill Shard Voucher,Pet,4,230,230,True
+Skill Shard Voucher,Pet,4,240,240,True
+Skill Shard Voucher,Pet,4,250,250,True
+Skill Shard Voucher,Pet,4,260,260,True
+Skill Shard Voucher,Pet,4,270,270,True
+Skill Shard Voucher,Pet,4,280,280,True
+Skill Shard Voucher,Pet,4,290,290,True
+Skill Shard Voucher,Pet,4,300,300,True
+Skill Shard Voucher,Pet,4,310,310,True
+Skill Shard Voucher,Pet,4,320,320,True
+Skill Shard Voucher,Pet,4,330,330,True
+Skill Shard Voucher,Pet,4,340,340,True
+Skill Shard Voucher,Pet,4,350,350,True
+Skill Shard Voucher,Pet,4,360,360,True
+Skill Shard Voucher,Pet,4,370,370,True
+Guild Token,Pet,5,220,220,True
+Guild Token,Pet,5,230,230,True
+Guild Token,Pet,5,240,240,True
+Guild Token,Pet,5,250,250,True
+Guild Token,Pet,5,260,260,True
+Guild Token,Pet,5,270,270,True
+Guild Token,Pet,5,280,280,True
+Guild Token,Pet,5,290,290,True
+Guild Token,Pet,5,300,300,True
+Guild Token,Pet,5,310,310,True
+Guild Token,Pet,5,320,320,True
+Guild Token,Pet,5,330,330,True
+Guild Token,Pet,5,340,340,True
+Guild Token,Pet,5,350,350,True
+Guild Token,Pet,5,360,360,True
+Guild Token,Pet,5,370,370,True
+Guild Token,Pet,5,380,380,True
+Guild Token,Pet,5,390,390,True
+Guild Token,Pet,5,400,400,True
+Balanced,Pet,6,250,250,True
+Balanced,Pet,6,260,260,True
+Balanced,Pet,6,270,270,True
+Balanced,Pet,6,280,280,True
+Balanced,Pet,6,290,290,True
+Balanced,Pet,6,300,300,True
+Balanced,Pet,6,310,310,True
+Balanced,Pet,6,320,320,True
+Balanced,Pet,6,330,330,True
+Balanced,Pet,6,340,340,True
+Balanced,Pet,6,350,350,True
+Balanced,Pet,6,360,360,True
+Balanced,Pet,6,370,370,True
+Balanced,Pet,6,380,380,True
+Balanced,Pet,6,390,390,True
+Balanced,Pet,6,400,400,True
+Balanced,Pet,6,410,410,True
+Balanced,Pet,6,420,420,True
+Balanced,Pet,6,430,430,True

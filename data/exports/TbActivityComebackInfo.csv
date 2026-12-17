@@ -1,0 +1,9 @@
+﻿name_en,Id,SeasonId,TemplateActivityId,SubActivityDict,LimitedTimeGiftCollectionId
+Rolla,1,-1,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Dawnium,2,1,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Affection Token,3,2,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Skill Shard Voucher,4,3,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Guild Token,5,4,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Balanced,6,5,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Arena Token,7,6,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301
+Whispering Path,8,7,1,"{""ActivitySign"":2,""ActivityOutputAddition"":2}",301

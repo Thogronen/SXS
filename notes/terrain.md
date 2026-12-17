@@ -1,0 +1,22 @@
+# World-map terrain and map colours (asset extraction, 2026-12-16)
+
+Rebuild: `python scripts\extract_terrain.py` (maps 10 11 12 13 14 16 17 19 21 23 by default, or pass ids), then `python scripts\extract_ui_colors.py`. Item icons: `python scripts\extract_item_icons.py`. All read-only on the APK; outputs are game art/data, keep local.
+
+## Terrain: `data\entities\terrain\<map>.json` and `<map>.png`
+- **Ground truth** = `work\cfg\lite\<map>.g.bin` (MapRootEntityLite config, already dumped by `entity_decode.py`). The game reads it in `MapRootEntityLiteInfoPackParser.GetMapGridGroundType`: `PosDataArray[y][x] = [area, GroundType]`, size `MapGroundSize` (map 12: 280 x 210). The file's Vector3 field uses a non-standard msgpack encoding, so the script jumps straight to the rows array.
+- GroundType (`src_Console/Common/GroundType.cs`): 0 None, 1 Wall, 2 Block, 3 Water, 4 Tree, 5 Hill, 6 Shallow, 7 Around, 8 HyalineBlock. In `ground_rows`: `.` None, `W` Wall, `#` Block, `~` Water, `T` Tree, `^` Hill, `,` Shallow, `a` Around, `h` HyalineBlock.
+- **Walkable for the player:** character entities 3001/3002 (the lite file's CharacterClassId/MemberClassId) have GridMoverComponent WalkableGroundTypeKey 3. TbEntityGridMoverInfo row 3 = None, Shallow. The server override key is 1 = Around. So walls/blocked cells are Wall, Block, Tree, Hill, HyalineBlock and deep Water. Block is also the default outside the island.
+- **Cell alignment:** the lite grid uses the same x,y as the unlock region grid (`work\cfg\unlock\<map>.g.bin`) and `map_instances.jsonl` pos. `rows[i][j]` is cell x=j, y=H-1-i, and PNG pixel (j,i) is the same cell (north up). Check: on 22,239 entity placements across the 10 maps, 99.5% sit on floor or water minimap cells and 0.5% on wall/hyaline cells, though walls are over half the island.
+- **Colours / PNG:** the minimap prefab `Assets/Prefabs/Map/Map_<id>/MiniMap/MiniMap_<id>.prefab` has one Tilemap per region, `RegionGround_<region>`, with tiles `ground_type_<map>_<kind>[_<biome>]` (block, none, water, shallow, deepwater, hyaline; biomes such as lava, oasis, hell, snow). Each tile has the colour the minimap draws. Tilemap cell + `minimap_tile_to_unlock_shift` = unlock cell (map 12: +141, +111). Region ids agree on 99.95-100% of tiles, and walkability agrees with the lite grid on 99.94-100%. The PNG shows the tile colour, transparent where there is no tile. `minimap_rows` gives the tile per cell and `minimap_legend` its colour. 945-4,211 region cells per map (border cells) have no minimap tile.
+- Not used: the 3D ground chunks (`Assets/Partition/MapGround_<id>/Chunks`). The lite grid and minimap already give the cell-level data. `area` (TbMapAreaInfo id) per cell is in the lite file but not exported.
+
+## Colours: `data\ui_colors.json`
+- `combat_rating`: CombatRatingConfig.asset parsed by hand (no type tree). Theme per CombatRateingColorType, levels 0-4. Level = Formula.GetCombatRatingLevel(player rating, TbMapRegionInfo.CombatRatingLevelValues): 4 thresholds, so 0 = at or above all of them (grey) and 4 = below all (red). 1,441 regions have thresholds; 598 have none (StrengthDisplayType None).
+  - Normal (BattleStele): 0 #7d7d7d, 1 #9ea323, 2 #e0be00, 3 #e89351, 4 #e35353.
+  - Map (world-map region label MapRegionExtendUI): #00000096, #62a44b96, #a9983896, #a56c3996, #a5463996 (alpha 150).
+  - MiniMap (minimap region list): #c3c3c3e6, #c3fa56e6, #ffcd16e6, #ff7c04e6, #e45252e6.
+  - StageDemonBattlefield (also road progress entries), LegionFight, NpcAdventure: #e2e2e2, #cbe554, #e0d04c, #e58837, #e45252.
+  - TaskWindow: #bbbbbb, #b4e161, #eec62d, #e57f2b, #cd5654, and -1 (rank suppressed) #b4e263. HyperLink: #a7a7a7, #cbd066, #e8c151, #e89351, #e35353.
+  - Which UI uses which type was read from the UIColorByLevel components in the prefabs (privateregion, ui_map_minimap, ui_iceandfireroad, ui_task bundles).
+- `map_regions`: the minimap covers unexplored cells with mask tile `ground_type_mask` (#000000) through MinimapMask.mat. Whether that shows as an opaque cover or a stencil was not verified. The minimap camera background is #314d79 with alpha 0. The island-select world fog is a cloud texture (FogMap material `_Color` #fffffffa). **No flat "cleared vs uncleared region" colour was found**: cleared regions show their terrain tiles and locked ones are masked (minimap) or dissolved (3D map).
+- `terrain_palette`: the minimap tile colours per map and kind.

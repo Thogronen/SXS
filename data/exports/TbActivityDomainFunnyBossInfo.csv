@@ -1,0 +1,2 @@
+﻿name_en,ActivityId,MapClassId,DailyStepRewardId,ChestId,StageId,TalkIdList,DailyMaxKillCount,ReissueRewardMailId,OuterBossHpScale,ReissueDailyRewardMailId
+Gilded Depths,217,95,1010,6525,72100,"[2021,2022,2023,2024,2025]",3,1101,200000,1404

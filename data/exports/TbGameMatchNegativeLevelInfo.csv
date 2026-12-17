@@ -1,0 +1,13 @@
+﻿name_en,IllegalType,Level,ObservationTime,MaxIllegalTimes,BanTime
+,Match,1,10,3,1
+,Match,2,20,1,2
+,Match,3,30,1,5
+,Match,4,60,1,10
+,Match,5,60,1,30
+,Match,6,60,1,60
+,Match,7,120,1,120
+,Battle,1,60,1,10
+,Battle,2,120,1,30
+,Battle,3,120,1,60
+,Battle,4,240,1,240
+,Battle,5,720,1,720

@@ -1,0 +1,12 @@
+﻿name_en,ChannelType,SendTimeInterval,NeedSaveToDB,NeedRecordNewMsg,SubscribeHistoryMsg,HistoryMsgShowLimit,WordLimitDict,MsgDateTimeDisplayThreshold,ShowTabWhenChannelNotExist,ShowBubble,ShowPlanesInfo,Scope,MsgTypesShowInMiniPanel,RemoveMsgAfterLeave,ChannelExpireTime
+,World,5,False,True,True,100,"{""CN"":100,""US"":300}",10,True,False,False,Planes,"[""Normal"",""System""]",True,-1
+,Private,0,True,True,False,100,"{""CN"":100,""US"":300}",30,True,True,False,Domain,[],True,-1
+,Team,3,False,True,False,100,"{""CN"":100,""US"":300}",10,False,True,False,Domain,"[""Normal"",""System""]",True,10
+,Current,5,False,False,False,100,"{""CN"":100,""US"":300}",10,False,True,True,Domain,"[""Normal"",""System""]",True,-1
+,Legion,3,False,True,True,100,"{""CN"":100,""US"":300}",30,False,False,False,Domain,"[""Normal""]",True,-1
+,TeamChallenge,3,False,True,True,100,"{""CN"":100,""US"":300}",30,False,True,False,Planes,"[""Normal"",""System""]",True,-1
+,DomainTeamChallenge,3,False,True,True,100,"{""CN"":100,""US"":300}",30,False,True,False,Domain,"[""Normal"",""System""]",True,-1
+,Fight,3,False,True,False,100,"{""CN"":100,""US"":300}",30,False,True,False,Global,"[""Normal"",""System""]",True,10
+,Domain,5,False,True,True,100,"{""CN"":100,""US"":300}",10,False,False,True,Domain,"[""Normal"",""System""]",True,-1
+,Room,3,False,True,False,100,"{""CN"":100,""US"":300}",10,False,True,False,Domain,"[""Normal"",""System""]",True,10
+,HideAndSeek,0,False,False,False,100,"{""CN"":100,""US"":300}",10,False,True,False,Global,"[""Normal"",""System""]",True,10

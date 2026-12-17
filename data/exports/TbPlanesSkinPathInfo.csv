@@ -1,0 +1,63 @@
+﻿name_en,Id,PlanesSkinType,IconPath,AppearancePath,LimitConditionId
+Skyward Plains,1001,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_1,UI/PlanesMerge/Select_Normal/Sphere/Sphere_1,0
+Skyward Plains,1002,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_2,UI/PlanesMerge/Select_Normal/Sphere/Sphere_2,0
+Skyward Plains,1003,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_3,UI/PlanesMerge/Select_Normal/Sphere/Sphere_3,0
+Skyward Plains,1004,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_4,UI/PlanesMerge/Select_Normal/Sphere/Sphere_4,0
+Crimson Abyss,1005,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_5,UI/PlanesMerge/Select_Normal/Sphere/Sphere_5,0
+Crimson Abyss,1006,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_6,UI/PlanesMerge/Select_Normal/Sphere/Sphere_6,0
+Crimson Abyss,1007,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_7,UI/PlanesMerge/Select_Normal/Sphere/Sphere_7,0
+Crimson Abyss,1008,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_8,UI/PlanesMerge/Select_Normal/Sphere/Sphere_8,0
+Hollow Beach,1009,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_9,UI/PlanesMerge/Select_Normal/Sphere/Sphere_9,0
+Hollow Beach,1010,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_10,UI/PlanesMerge/Select_Normal/Sphere/Sphere_10,0
+Hollow Beach,1011,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_11,UI/PlanesMerge/Select_Normal/Sphere/Sphere_11,0
+Hollow Beach,1012,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_12,UI/PlanesMerge/Select_Normal/Sphere/Sphere_12,0
+Coral Corridor,1013,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_13,UI/PlanesMerge/Select_Normal/Sphere/Sphere_13,0
+Coral Corridor,1014,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_14,UI/PlanesMerge/Select_Normal/Sphere/Sphere_14,0
+Coral Corridor,1015,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_15,UI/PlanesMerge/Select_Normal/Sphere/Sphere_15,0
+Coral Corridor,1016,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_16,UI/PlanesMerge/Select_Normal/Sphere/Sphere_16,0
+Hidden Tunnel,1017,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_17,UI/PlanesMerge/Select_Normal/Sphere/Sphere_17,0
+Hidden Tunnel,1018,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_18,UI/PlanesMerge/Select_Normal/Sphere/Sphere_18,0
+Hidden Tunnel,1019,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_19,UI/PlanesMerge/Select_Normal/Sphere/Sphere_19,0
+Hidden Tunnel,1020,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_20,UI/PlanesMerge/Select_Normal/Sphere/Sphere_20,0
+Twin Barriers,1021,Sphere,UI/PlanesMerge/Select_Small/Sphere/Sphere_21,UI/PlanesMerge/Select_Normal/Sphere/Sphere_21,30110
+,2000,StellarRing,UI/PlanesMerge/Img_none,UI/PlanesMerge/Select_Normal/Empty,0
+,2001,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_1,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_1,0
+,2002,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_2,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_2,0
+,2003,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_3,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_3,0
+,2004,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_4,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_4,0
+,2005,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_5,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_5,0
+,2006,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_6,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_6,0
+,2007,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_7,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_7,0
+,2008,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_8,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_8,0
+,2009,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_9,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_9,0
+,2010,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_10,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_10,0
+Challenger's Token,2011,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_11,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_11,0
+Elite Hunter's Token,2012,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_12,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_12,0
+Sovereign Hunter's Token,2013,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_13,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_13,0
+Molly's Token,2014,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_14,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_14,0
+Mysterious Merchant's Token,2015,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_15,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_15,0
+Lost Goddess Statue's Token,2016,StellarRing,UI/PlanesMerge/Select_Small/StellarRing/StellarRing_16,UI/PlanesMerge/Select_Normal/StellarRing/StellarRing_16,30110
+Bingo Ticket,3000,Decoration,UI/PlanesMerge/Img_none,UI/PlanesMerge/Select_Normal/Empty,0
+,3001,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_1,UI/PlanesMerge/Select_Normal/Decoration/Decoration_1,0
+Scratch Card,3002,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_2,UI/PlanesMerge/Select_Normal/Decoration/Decoration_2,0
+Scratch Card,3003,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_3,UI/PlanesMerge/Select_Normal/Decoration/Decoration_3,0
+Scratch Card,3004,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_4,UI/PlanesMerge/Select_Normal/Decoration/Decoration_4,0
+Random Scratch Card,3005,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_5,UI/PlanesMerge/Select_Normal/Decoration/Decoration_5,0
+Starfrost Crest,3006,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_6,UI/PlanesMerge/Select_Normal/Decoration/Decoration_6,0
+Starfrost Gift Card,3007,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_7,UI/PlanesMerge/Select_Normal/Decoration/Decoration_7,0
+Heart Shell,3008,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_8,UI/PlanesMerge/Select_Normal/Decoration/Decoration_8,0
+Spiral Shell,3009,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_9,UI/PlanesMerge/Select_Normal/Decoration/Decoration_9,0
+Rainbow Shell,3010,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_10,UI/PlanesMerge/Select_Normal/Decoration/Decoration_10,0
+Random Shell,3011,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_11,UI/PlanesMerge/Select_Normal/Decoration/Decoration_11,0
+,3012,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_12,UI/PlanesMerge/Select_Normal/Decoration/Decoration_12,0
+,3013,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_13,UI/PlanesMerge/Select_Normal/Decoration/Decoration_13,0
+,3014,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_14,UI/PlanesMerge/Select_Normal/Decoration/Decoration_14,0
+,3015,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_15,UI/PlanesMerge/Select_Normal/Decoration/Decoration_15,0
+,3016,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_16,UI/PlanesMerge/Select_Normal/Decoration/Decoration_16,0
+,3017,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_17,UI/PlanesMerge/Select_Normal/Decoration/Decoration_17,0
+,3018,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_18,UI/PlanesMerge/Select_Normal/Decoration/Decoration_18,0
+,3019,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_19,UI/PlanesMerge/Select_Normal/Decoration/Decoration_19,0
+Wonder Ticket,3020,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_20,UI/PlanesMerge/Select_Normal/Decoration/Decoration_20,0
+,3021,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_21,UI/PlanesMerge/Select_Normal/Decoration/Decoration_21,0
+,3022,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_22,UI/PlanesMerge/Select_Normal/Decoration/Decoration_22,0
+Flame Blade,3023,Decoration,UI/PlanesMerge/Select_Small/Decoration/Decoration_23,UI/PlanesMerge/Select_Normal/Decoration/Decoration_23,30110

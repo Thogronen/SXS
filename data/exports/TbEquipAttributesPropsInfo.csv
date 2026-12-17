@@ -1,0 +1,229 @@
+﻿name_en,Id,Props,PropBlessScaleFactorId
+Water Shot,10000,"[{""BaseAttackPercent"":1500},{""BaseAttackPercent"":3000},{""BaseAttackPercent"":4000}]",1001
+Tempest Sphere,10001,"[{""BaseDefencePercent"":2000},{""BaseDefencePercent"":3000},{""BaseDefencePercent"":4000}]",1001
+Starlight Burst,10002,"[{""BaseMaxHpPercent"":2000},{""BaseMaxHpPercent"":3000},{""BaseMaxHpPercent"":4000}]",1001
+Water Assault,10003,"[{""BaseSpeedPercent"":2000},{""BaseSpeedPercent"":3000},{""BaseSpeedPercent"":4000}]",1001
+Flickering Stars,10004,"[{""CritRatePercent"":800},{""CritRatePercent"":1200},{""CritRatePercent"":1600}]",1001
+Iron Thorn,10005,"[{""BlockPercent"":800},{""BlockPercent"":1200},{""BlockPercent"":1600}]",1001
+Cyclone,10006,"[{""CritAvoidPercent"":800},{""CritAvoidPercent"":1200},{""CritAvoidPercent"":1600}]",1001
+{PropType1} {SignedPropValue1},10007,"[{""BlockAvoidPercent"":800},{""BlockAvoidPercent"":1200},{""BlockAvoidPercent"":1600}]",1001
+Novice's Longsword,20000,"[{""CritRatePercent"":320,""CritPowerPercent"":480},{""CritRatePercent"":416,""CritPowerPercent"":624},{""CritRatePercent"":512,""CritPowerPercent"":768}]",1001
+Novice's Longsword,20001,"[{""BlockPercent"":320,""BlockValuePercent"":480},{""BlockPercent"":416,""BlockValuePercent"":624},{""BlockPercent"":512,""BlockValuePercent"":768}]",1001
+Novice's Longsword,20002,"[{""CritRatePercent"":320,""BlockAvoidPercent"":320},{""CritRatePercent"":416,""BlockAvoidPercent"":416},{""CritRatePercent"":512,""BlockAvoidPercent"":512}]",1001
+Novice's Longsword,20003,"[{""CritAvoidPercent"":320,""BlockPercent"":320},{""CritAvoidPercent"":416,""BlockPercent"":416},{""CritAvoidPercent"":512,""BlockPercent"":512}]",1001
+Explorer's Blade,20004,"[{""DmgReducePercent"":160,""CureAddPercent"":640},{""DmgReducePercent"":208,""CureAddPercent"":832},{""DmgReducePercent"":256,""CureAddPercent"":1024}]",1001
+Explorer's Blade,20005,"[{""PlayerDmgAddScale"":320,""PlayerDmgReduceScale"":320},{""PlayerDmgAddScale"":416,""PlayerDmgReduceScale"":416},{""PlayerDmgAddScale"":512,""PlayerDmgReduceScale"":512}]",1001
+Explorer's Blade,20006,"[{""MonsterDmgAddScale"":320,""MonsterDmgReduceScale"":320},{""MonsterDmgAddScale"":416,""MonsterDmgReduceScale"":416},{""MonsterDmgAddScale"":512,""MonsterDmgReduceScale"":512}]",1001
+Explorer's Blade,20007,"[{""DailyDungeonDropAwardProp"":1000},{""DailyDungeonDropAwardProp"":1000},{""DailyDungeonDropAwardProp"":1000}]",0
+Beastfang Sword,20008,"[{""DailyDungeonFinalyAwardProp"":500},{""DailyDungeonFinalyAwardProp"":500},{""DailyDungeonFinalyAwardProp"":500}]",0
+Beastfang Sword,20009,"[{""DailyDungeonDropAwardProp1"":1000},{""DailyDungeonDropAwardProp1"":1000},{""DailyDungeonDropAwardProp1"":1000}]",0
+Beastfang Sword,20010,"[{""DailyDungeonFinalyAwardProp1"":500},{""DailyDungeonFinalyAwardProp1"":500},{""DailyDungeonFinalyAwardProp1"":500}]",0
+Beastfang Sword,20011,"[{""DailyDungeonDropAwardProp2"":1000},{""DailyDungeonDropAwardProp2"":1000},{""DailyDungeonDropAwardProp2"":1000}]",0
+Cinder Ridge Dungeons - 2× Rating Reward Rate: {SignedPropValue1},20012,"[{""DailyDungeonFinalyAwardProp2"":500},{""DailyDungeonFinalyAwardProp2"":500},{""DailyDungeonFinalyAwardProp2"":500}]",0
+Aqualis Dungeons - Gear Drop Quality Ascension Rate {SignedPropValue1},20013,"[{""DailyDungeonDropAwardProp3"":1000},{""DailyDungeonDropAwardProp3"":1000},{""DailyDungeonDropAwardProp3"":1000}]",0
+Aqualis Dungeons - 2× Rating Reward Rate: {SignedPropValue1},20014,"[{""DailyDungeonFinalyAwardProp3"":500},{""DailyDungeonFinalyAwardProp3"":500},{""DailyDungeonFinalyAwardProp3"":500}]",0
+Loong Haven Dungeons - Gear Drop Quality Ascension Rate {SignedPropValue1},20015,"[{""DailyDungeonDropAwardProp4"":1000},{""DailyDungeonDropAwardProp4"":1000},{""DailyDungeonDropAwardProp4"":1000}]",0
+Stone Blade,20016,"[{""DailyDungeonFinalyAwardProp4"":500},{""DailyDungeonFinalyAwardProp4"":500},{""DailyDungeonFinalyAwardProp4"":500}]",0
+Stone Blade,20017,"[{""DailyDungeonDropAwardProp5"":1000},{""DailyDungeonDropAwardProp5"":1000},{""DailyDungeonDropAwardProp5"":1000}]",0
+Stone Blade,20018,"[{""DailyDungeonFinalyAwardProp5"":500},{""DailyDungeonFinalyAwardProp5"":500},{""DailyDungeonFinalyAwardProp5"":500}]",0
+Stone Blade,20019,"[{""DailyDungeonDropAwardProp1"":1000},{""DailyDungeonDropAwardProp1"":1000},{""DailyDungeonDropAwardProp1"":1000}]",0
+Mech Saber,20020,"[{""DailyDungeonFinalyAwardProp1"":500},{""DailyDungeonFinalyAwardProp1"":500},{""DailyDungeonFinalyAwardProp1"":500}]",0
+Mech Saber,20021,"[{""DailyDungeonDropAwardProp2"":1000},{""DailyDungeonDropAwardProp2"":1000},{""DailyDungeonDropAwardProp2"":1000}]",0
+Mech Saber,20022,"[{""DailyDungeonFinalyAwardProp2"":500},{""DailyDungeonFinalyAwardProp2"":500},{""DailyDungeonFinalyAwardProp2"":500}]",0
+Mech Saber,20023,"[{""DailyDungeonDropAwardProp3"":1000},{""DailyDungeonDropAwardProp3"":1000},{""DailyDungeonDropAwardProp3"":1000}]",0
+Aqualis Dungeons - 2× Rating Reward Rate: {SignedPropValue1},20024,"[{""DailyDungeonFinalyAwardProp3"":500},{""DailyDungeonFinalyAwardProp3"":500},{""DailyDungeonFinalyAwardProp3"":500}]",0
+Loong Haven Dungeons - Gear Drop Quality Ascension Rate {SignedPropValue1},20025,"[{""DailyDungeonDropAwardProp4"":2000},{""DailyDungeonDropAwardProp4"":2000},{""DailyDungeonDropAwardProp4"":2000}]",0
+Loong Haven Dungeons - 2× Rating Reward Rate: {SignedPropValue1},20026,"[{""DailyDungeonFinalyAwardProp4"":1000},{""DailyDungeonFinalyAwardProp4"":1000},{""DailyDungeonFinalyAwardProp4"":1000}]",0
+Lavaborn Mech Saber,20027,"[{""DailyDungeonDropAwardProp5"":2000},{""DailyDungeonDropAwardProp5"":2000},{""DailyDungeonDropAwardProp5"":2000}]",0
+Lone Wolf's Blade,20028,"[{""DailyDungeonFinalyAwardProp5"":1000},{""DailyDungeonFinalyAwardProp5"":1000},{""DailyDungeonFinalyAwardProp5"":1000}]",0
+Lone Wolf's Blade,20029,"[{""DailyDungeonDropAwardProp6"":2000},{""DailyDungeonDropAwardProp6"":2000},{""DailyDungeonDropAwardProp6"":2000}]",0
+Lone Wolf's Blade,20030,"[{""DailyDungeonFinalyAwardProp6"":1000},{""DailyDungeonFinalyAwardProp6"":1000},{""DailyDungeonFinalyAwardProp6"":1000}]",0
+Lone Wolf's Blade,20031,"[{""DailyDungeonDropAwardProp7"":2000},{""DailyDungeonDropAwardProp7"":2000},{""DailyDungeonDropAwardProp7"":2000}]",0
+Tide Katana,20032,"[{""DailyDungeonFinalyAwardProp7"":1000},{""DailyDungeonFinalyAwardProp7"":1000},{""DailyDungeonFinalyAwardProp7"":1000}]",0
+Tide Katana,20033,"[{""DailyDungeonDropAwardProp8"":2000},{""DailyDungeonDropAwardProp8"":2000},{""DailyDungeonDropAwardProp8"":2000}]",0
+Tide Katana,20034,"[{""DailyDungeonFinalyAwardProp8"":1000},{""DailyDungeonFinalyAwardProp8"":1000},{""DailyDungeonFinalyAwardProp8"":1000}]",0
+Rolla,50001,"[{""BaseAttackPercent"":2000,""BaseDefencePercent"":2000}]",0
+Rolla,50003,"[{""BaseMaxHpPercent"":2000,""BaseSpeedPercent"":2000}]",0
+Rolla,50005,"[{""DmgAddPercent"":400,""BaseAttackPercent"":2000}]",0
+Rolla,50007,"[{""CritRatePercent"":800,""BaseAttackPercent"":2000}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50009,"[{""CritRatePercent"":800,""CritPowerPercent"":1200}]",0
+Dawnium,50011,"[{""BaseAttackPercent"":2000,""BaseDefencePercent"":2000}]",0
+Dawnium,50012,"[{""CritRatePercent"":800,""BlockPercent"":800}]",0
+Refined Ore,50031,"[{""DmgReducePercent"":400,""BaseDefencePercent"":2000}]",0
+Refined Ore,50033,"[{""DmgAddPercent"":400,""BaseAttackPercent"":2000}]",0
+Refined Ore,50035,"[{""BaseAttackPercent"":2000,""BaseSpeedPercent"":2000}]",0
+Refined Ore,50037,"[{""BaseDefencePercent"":2000,""BaseMaxHpPercent"":2000}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50039,"[{""BlockAvoidPercent"":800,""BaseSpeedPercent"":2000}]",0
+Chrono Sand,50041,"[{""CritRatePercent"":800,""BaseSpeedPercent"":2000}]",0
+Chrono Sand,50043,"[{""BlockPercent"":800,""BaseSpeedPercent"":2000}]",0
+Chrono Sand,50045,"[{""BlockPercent"":800,""BaseMaxHpPercent"":2000}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50047,"[{""CritRatePercent"":800,""CritPowerPercent"":1200}]",0
+Rare Chrono Sand,50051,"[{""BlockPercent"":1000,""BaseDefencePercent"":2500}]",0
+Rare Chrono Sand,50053,"[{""BaseMaxHpPercent"":2500,""BaseSpeedPercent"":2500}]",0
+Rare Chrono Sand,50055,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50057,"[{""BaseAttackPercent"":2500,""BaseDefencePercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50059,"[{""BlockAvoidPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+Epic Chrono Sand,50061,"[{""CritRatePercent"":1000,""BaseSpeedPercent"":2500}]",0
+Epic Chrono Sand,50063,"[{""BaseMaxHpPercent"":2500,""BaseSpeedPercent"":2500}]",0
+Epic Chrono Sand,50065,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50067,"[{""BaseDefencePercent"":2500,""BaseSpeedPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50069,"[{""DmgReducePercent"":500,""BaseMaxHpPercent"":2500}]",0
+Legendary Chrono Sand,50071,"[{""BaseAttackPercent"":2500,""BaseSpeedPercent"":2500}]",0
+Legendary Chrono Sand,50073,"[{""BlockPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50075,"[{""DmgAddPercent"":500,""DmgReducePercent"":500}]",0
+Mythic Chrono Sand,50081,"[{""BaseAttackPercent"":2500,""BaseSpeedPercent"":2500}]",0
+Mythic Chrono Sand,50083,"[{""BlockPercent"":1000,""BaseDefencePercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50085,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50087,"[{""BlockPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50089,"[{""BaseMaxHpPercent"":2500,""BaseSpeedPercent"":2500}]",0
+Random Epic Ingredient,50091,"[{""BlockAvoidPercent"":1000,""BaseDefencePercent"":2500}]",0
+Random Mythic Ingredient,50093,"[{""CritAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+Random Rare Dish,50095,"[{""BaseMaxHpPercent"":2500,""BaseSpeedPercent"":2500}]",0
+Random Legendary Dish,50097,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50099,"[{""BlockAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+Stone,50101,"[{""BaseAttackPercent"":2500,""BaseDefencePercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50103,"[{""CritAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50105,"[{""DmgAddPercent"":500,""DmgReducePercent"":500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50109,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+Wood,50111,"[{""BlockPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50113,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50115,"[{""BaseAttackPercent"":2500,""BaseSpeedPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50117,"[{""CritAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50119,"[{""BlockAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+Mini Hourglass ×2,50121,"[{""BlockPercent"":1000,""BaseDefencePercent"":2500}]",0
+Mini Hourglass ×5,50123,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50125,"[{""BlockAvoidPercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50127,"[{""CritAvoidPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50129,"[{""DmgAddPercent"":500,""DmgReducePercent"":500}]",0
+Regular Hourglass ×2,50131,"[{""BlockPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+Regular Hourglass ×5,50133,"[{""BlockAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50135,"[{""BaseAttackPercent"":2500,""BaseSpeedPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50137,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50139,"[{""CritAvoidPercent"":1000,""BaseSpeedPercent"":2500}]",0
+Large Hourglass ×2,50141,"[{""BlockPercent"":1000,""BaseDefencePercent"":2500}]",0
+Large Hourglass ×5,50143,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50145,"[{""CritRatePercent"":1000,""BaseAttackPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50147,"[{""CritAvoidPercent"":1000,""BaseMaxHpPercent"":2500}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",50149,"[{""BlockAvoidPercent"":1000,""BaseAttackPercent"":2500}]",0
+Battle Essence,50151,"[{""DmgAddPercent"":500,""DmgReducePercent"":500}]",0
+Battle Essence,50153,"[{""DmgAddPercent"":500,""DmgReducePercent"":500}]",0
+Eternal Darkness,60001,"[{""BaseAttackPercent"":150}]",0
+Wind of Unchained Horizons,60002,"[{""BaseAttackPercent"":300}]",0
+Spring of Life's Flux,60003,"[{""BaseAttackPercent"":600}]",0
+Pyre of Dooming World,60004,"[{""BaseAttackPercent"":1200}]",0
+{PropType1} {SignedPropValue1},60005,"[{""BaseAttackPercent"":1800}]",0
+{PropType1} {SignedPropValue1},60006,"[{""BaseAttackPercent"":2700}]",0
+{PropType1} {SignedPropValue1},60007,"[{""BaseAttackPercent"":4050}]",0
+{PropType1} {SignedPropValue1},60008,"[{""BaseAttackPercent"":6075}]",0
+{PropType1} {SignedPropValue1},60009,"[{""BaseAttackPercent"":9112}]",0
+Omnipresent Light,60010,"[{""BaseAttackPercent"":13668}]",0
+Endless Cycle,60011,"[{""BaseAttackPercent"":20503}]",0
+Zephyr Ascendant,60012,"[{""BaseAttackPercent"":30754}]",0
+Solaris Tide,60013,"[{""BaseAttackPercent"":46132}]",0
+Cosmic Forge,60014,"[{""BaseAttackPercent"":69198}]",0
+Primordial Dawn,60015,"[{""BaseAttackPercent"":103797}]",0
+{PropType1} {SignedPropValue1},60021,"[{""BaseDefencePercent"":150}]",0
+{PropType1} {SignedPropValue1},60022,"[{""BaseDefencePercent"":300}]",0
+{PropType1} {SignedPropValue1},60023,"[{""BaseDefencePercent"":600}]",0
+{PropType1} {SignedPropValue1},60024,"[{""BaseDefencePercent"":1200}]",0
+{PropType1} {SignedPropValue1},60025,"[{""BaseDefencePercent"":1800}]",0
+{PropType1} {SignedPropValue1},60026,"[{""BaseDefencePercent"":2700}]",0
+{PropType1} {SignedPropValue1},60027,"[{""BaseDefencePercent"":4050}]",0
+{PropType1} {SignedPropValue1},60028,"[{""BaseDefencePercent"":6075}]",0
+{PropType1} {SignedPropValue1},60029,"[{""BaseDefencePercent"":9112}]",0
+{PropType1} {SignedPropValue1},60030,"[{""BaseDefencePercent"":13668}]",0
+{PropType1} {SignedPropValue1},60031,"[{""BaseDefencePercent"":20503}]",0
+{PropType1} {SignedPropValue1},60032,"[{""BaseDefencePercent"":30754}]",0
+{PropType1} {SignedPropValue1},60033,"[{""BaseDefencePercent"":46132}]",0
+{PropType1} {SignedPropValue1},60034,"[{""BaseDefencePercent"":69198}]",0
+{PropType1} {SignedPropValue1},60035,"[{""BaseDefencePercent"":103797}]",0
+{PropType1} {SignedPropValue1},60041,"[{""BaseMaxHpPercent"":150}]",0
+{PropType1} {SignedPropValue1},60042,"[{""BaseMaxHpPercent"":300}]",0
+{PropType1} {SignedPropValue1},60043,"[{""BaseMaxHpPercent"":600}]",0
+{PropType1} {SignedPropValue1},60044,"[{""BaseMaxHpPercent"":1200}]",0
+{PropType1} {SignedPropValue1},60045,"[{""BaseMaxHpPercent"":1800}]",0
+{PropType1} {SignedPropValue1},60046,"[{""BaseMaxHpPercent"":2700}]",0
+{PropType1} {SignedPropValue1},60047,"[{""BaseMaxHpPercent"":4050}]",0
+{PropType1} {SignedPropValue1},60048,"[{""BaseMaxHpPercent"":6075}]",0
+{PropType1} {SignedPropValue1},60049,"[{""BaseMaxHpPercent"":9112}]",0
+{PropType1} {SignedPropValue1},60050,"[{""BaseMaxHpPercent"":13668}]",0
+Four Kingdoms' Resolve,60051,"[{""BaseMaxHpPercent"":20503}]",0
+{PropType1} {SignedPropValue1},60052,"[{""BaseMaxHpPercent"":30754}]",0
+{PropType1} {SignedPropValue1},60053,"[{""BaseMaxHpPercent"":46132}]",0
+{PropType1} {SignedPropValue1},60054,"[{""BaseMaxHpPercent"":69198}]",0
+{PropType1} {SignedPropValue1},60055,"[{""BaseMaxHpPercent"":103797}]",0
+{PropType1} {SignedPropValue1},60061,"[{""BaseSpeedPercent"":150}]",0
+{PropType1} {SignedPropValue1},60062,"[{""BaseSpeedPercent"":300}]",0
+{PropType1} {SignedPropValue1},60063,"[{""BaseSpeedPercent"":600}]",0
+{PropType1} {SignedPropValue1},60064,"[{""BaseSpeedPercent"":1200}]",0
+{PropType1} {SignedPropValue1},60065,"[{""BaseSpeedPercent"":1800}]",0
+{PropType1} {SignedPropValue1},60066,"[{""BaseSpeedPercent"":2700}]",0
+{PropType1} {SignedPropValue1},60067,"[{""BaseSpeedPercent"":4050}]",0
+{PropType1} {SignedPropValue1},60068,"[{""BaseSpeedPercent"":6075}]",0
+{PropType1} {SignedPropValue1},60069,"[{""BaseSpeedPercent"":9112}]",0
+{PropType1} {SignedPropValue1},60070,"[{""BaseSpeedPercent"":13668}]",0
+{PropType1} {SignedPropValue1},60071,"[{""BaseSpeedPercent"":20503}]",0
+{PropType1} {SignedPropValue1},60072,"[{""BaseSpeedPercent"":30754}]",0
+{PropType1} {SignedPropValue1},60073,"[{""BaseSpeedPercent"":46132}]",0
+{PropType1} {SignedPropValue1},60074,"[{""BaseSpeedPercent"":69198}]",0
+{PropType1} {SignedPropValue1},60075,"[{""BaseSpeedPercent"":103797}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60081,"[{""BaseAttackPercent"":100,""DmgAddPercent"":10}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60082,"[{""BaseAttackPercent"":200,""DmgAddPercent"":20}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60083,"[{""BaseAttackPercent"":450,""DmgAddPercent"":30}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60084,"[{""BaseAttackPercent"":1000,""DmgAddPercent"":40}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60085,"[{""BaseAttackPercent"":1550,""DmgAddPercent"":50}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60086,"[{""BaseAttackPercent"":2400,""DmgAddPercent"":60}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60087,"[{""BaseAttackPercent"":3700,""DmgAddPercent"":70}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60088,"[{""BaseAttackPercent"":5675,""DmgAddPercent"":80}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60089,"[{""BaseAttackPercent"":8662,""DmgAddPercent"":90}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60090,"[{""BaseAttackPercent"":13168,""DmgAddPercent"":100}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60091,"[{""BaseAttackPercent"":19953,""DmgAddPercent"":110}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60092,"[{""BaseAttackPercent"":30154,""DmgAddPercent"":120}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60093,"[{""BaseAttackPercent"":45482,""DmgAddPercent"":130}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60094,"[{""BaseAttackPercent"":68498,""DmgAddPercent"":140}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60095,"[{""BaseAttackPercent"":103047,""DmgAddPercent"":150}]",0
+Requiem of Endless Night,60101,"[{""BaseDefencePercent"":100,""DmgReducePercent"":10}]",0
+Ode to Zephyr,60102,"[{""BaseDefencePercent"":200,""DmgReducePercent"":20}]",0
+Idle Afternoon,60103,"[{""BaseDefencePercent"":450,""DmgReducePercent"":30}]",0
+Ember Waltz,60104,"[{""BaseDefencePercent"":1000,""DmgReducePercent"":40}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60105,"[{""BaseDefencePercent"":1550,""DmgReducePercent"":50}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60106,"[{""BaseDefencePercent"":2400,""DmgReducePercent"":60}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60107,"[{""BaseDefencePercent"":3700,""DmgReducePercent"":70}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60108,"[{""BaseDefencePercent"":5675,""DmgReducePercent"":80}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60109,"[{""BaseDefencePercent"":8662,""DmgReducePercent"":90}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60110,"[{""BaseDefencePercent"":13168,""DmgReducePercent"":100}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60111,"[{""BaseDefencePercent"":19953,""DmgReducePercent"":110}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60112,"[{""BaseDefencePercent"":30154,""DmgReducePercent"":120}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60113,"[{""BaseDefencePercent"":45482,""DmgReducePercent"":130}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60114,"[{""BaseDefencePercent"":68498,""DmgReducePercent"":140}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60115,"[{""BaseDefencePercent"":103047,""DmgReducePercent"":150}]",0
+Nocturne's Cadence,60121,"[{""BaseMaxHpPercent"":100,""CureAddPercent"":40}]",0
+Predator or Prey,60122,"[{""BaseMaxHpPercent"":200,""CureAddPercent"":80}]",0
+Pristine Waters,60123,"[{""BaseMaxHpPercent"":450,""CureAddPercent"":120}]",0
+Fiery Heartbeat,60124,"[{""BaseMaxHpPercent"":1000,""CureAddPercent"":160}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60125,"[{""BaseMaxHpPercent"":1550,""CureAddPercent"":200}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60126,"[{""BaseMaxHpPercent"":2400,""CureAddPercent"":240}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60127,"[{""BaseMaxHpPercent"":3700,""CureAddPercent"":280}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60128,"[{""BaseMaxHpPercent"":5675,""CureAddPercent"":320}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60129,"[{""BaseMaxHpPercent"":8662,""CureAddPercent"":360}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60130,"[{""BaseMaxHpPercent"":13168,""CureAddPercent"":400}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60131,"[{""BaseMaxHpPercent"":19953,""CureAddPercent"":440}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60132,"[{""BaseMaxHpPercent"":30154,""CureAddPercent"":480}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60133,"[{""BaseMaxHpPercent"":45482,""CureAddPercent"":520}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60134,"[{""BaseMaxHpPercent"":68498,""CureAddPercent"":560}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60135,"[{""BaseMaxHpPercent"":103047,""CureAddPercent"":600}]",0
+Legend of the Goblin Sages,60141,"[{""BaseSpeedPercent"":100,""CritRatePercent"":20}]",0
+Guarding Winds,60142,"[{""BaseSpeedPercent"":200,""CritRatePercent"":40}]",0
+Crystal Ripples,60143,"[{""BaseSpeedPercent"":450,""CritRatePercent"":60}]",0
+Searing Marks,60144,"[{""BaseSpeedPercent"":1000,""CritRatePercent"":80}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60145,"[{""BaseSpeedPercent"":1550,""CritRatePercent"":100}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60146,"[{""BaseSpeedPercent"":2400,""CritRatePercent"":120}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60147,"[{""BaseSpeedPercent"":3700,""CritRatePercent"":140}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60148,"[{""BaseSpeedPercent"":5675,""CritRatePercent"":160}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60149,"[{""BaseSpeedPercent"":8662,""CritRatePercent"":180}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60150,"[{""BaseSpeedPercent"":13168,""CritRatePercent"":200}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60151,"[{""BaseSpeedPercent"":19953,""CritRatePercent"":220}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60152,"[{""BaseSpeedPercent"":30154,""CritRatePercent"":240}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60153,"[{""BaseSpeedPercent"":45482,""CritRatePercent"":260}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60154,"[{""BaseSpeedPercent"":68498,""CritRatePercent"":280}]",0
+"{PropType1} {SignedPropValue1}, {PropType2} {SignedPropValue2}",60155,"[{""BaseSpeedPercent"":103047,""CritRatePercent"":300}]",0

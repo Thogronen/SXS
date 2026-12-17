@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stamina pop-up (phone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e2b54a;text-decoration:none}a:hover{color:#f3d488}
+</style>
+</helmet>
+<div style="width:390px;height:844px;overflow:hidden;position:relative;box-sizing:border-box;background:#11141b;color:#eee9dd;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45">
+<header style="background:#1a1f2b;border-bottom:1px solid #2e3548">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 16px 4px"><span style="font:700 18px Cinzel,serif;color:#e2b54a">SxS Planner</span><span style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:#a9a398"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#658BFA;flex:none"><img src="/_blob/1d67f483dfdcf6de92f1a1dfc9bf0dd0" alt="Sorcerer" style="width:16px;height:16px"></span> Lv 45</span></div>
+<nav aria-label="Pages" style="display:flex;justify-content:space-between;padding:0 4px;font-size:13px"><a href="#" style="flex:none;padding:10px 6px;color:#a9a398;font-weight:500;border-bottom:3px solid transparent">Character</a><a href="#" style="flex:none;padding:10px 6px;color:#a9a398;font-weight:500;border-bottom:3px solid transparent">Inventory</a><a href="#" style="flex:none;padding:10px 6px;color:#eee9dd;font-weight:700;border-bottom:3px solid #e2b54a">Relics</a><a href="#" style="flex:none;padding:10px 6px;color:#a9a398;font-weight:500;border-bottom:3px solid transparent">Map</a><a href="#" style="flex:none;padding:10px 6px;color:#a9a398;font-weight:500;border-bottom:3px solid transparent">Simulator</a></nav></header>
+<main style="padding:16px;display:flex;flex-direction:column;gap:12px;opacity:.35">
+<h1 style="margin:0;font:700 24px Cinzel,serif">Relic tier list</h1>
+<div style="height:120px;border-radius:14px;background:#1a1f2b"></div><div style="height:300px;border-radius:14px;background:#1a1f2b"></div></main>
+<div role="dialog" aria-label="Stamina plan" style="position:absolute;right:12px;bottom:84px;width:calc(100% - 24px);box-sizing:border-box;background:#1a1f2b;border:1px solid #e2b54a88;border-radius:16px;padding:14px 16px;box-shadow:0 14px 40px #000a;z-index:5">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#e2b54a" stroke="#8a6a1c" stroke-width="1"/></svg><b style="font:700 16px Cinzel,serif">Stamina</b><button type="button" aria-label="Close" style="margin-left:auto;width:30px;height:30px;border:0;border-radius:8px;background:#222838;color:#eee9dd;cursor:pointer">×</button></div>
+<div style="display:flex;align-items:center;gap:8px"><input type="text" inputmode="numeric" value="212" aria-label="value" style="width:70px;box-sizing:border-box;padding:5px 8px;border:1px solid #4a5370;border-bottom:2px solid #e2b54a99;border-radius:7px;background:#0f1219;color:#eee9dd;font:600 14px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums"><span style="color:#a9a398">/ 300</span><span style="margin-left:auto;padding:2px 8px;border-radius:999px;background:#e2b54a22;color:#e2b54a;font-weight:700;font-size:12px">+5 an hour</span></div>
+<div style="margin:6px 0 12px;font-size:12px;color:#a9a398">Full in 17 h 36 m · at 05:12 tomorrow</div>
+<div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:13px">Today's plan</b><span style="margin-left:auto;font-size:12px;color:#a9a398">190 Stamina</span></div>
+<ol style="list-style:none;margin:4px 0 8px;padding:0;font-size:13px"><li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1px solid #2e3548">
+<b style="font-weight:600">Minion Monster <span style="font-weight:500;color:#a9a398">× 11</span></b><span style="color:#e2b54a;font-weight:700">55 ⚡</span>
+<span style="grid-column:1/3;font-size:11px;color:#a9a398">Battle Essence for skill slots, Depleted Core 3 of 5 for Elite II</span></li><li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1px solid #2e3548">
+<b style="font-weight:600">Steel Ore <span style="font-weight:500;color:#a9a398">× 22</span></b><span style="color:#e2b54a;font-weight:700">110 ⚡</span>
+<span style="grid-column:1/3;font-size:11px;color:#a9a398">Raw Ore: gear to Level 52 needs 41,200, you have 18,600</span></li><li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1px solid #2e3548">
+<b style="font-weight:600">Gold Ore <span style="font-weight:500;color:#a9a398">× 5</span></b><span style="color:#e2b54a;font-weight:700">25 ⚡</span>
+<span style="grid-column:1/3;font-size:11px;color:#a9a398">Rolla for the gear levels above</span></li><li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1px solid #2e3548">
+<b style="font-weight:600">Ironvein Pit (Material Realm) <span style="font-weight:500;color:#a9a398">× 25</span></b><span style="color:#e2b54a;font-weight:700">free</span>
+<span style="grid-column:1/3;font-size:11px;color:#a9a398">free tools, no Stamina</span></li></ol>
+<div style="padding:8px 10px;border-radius:10px;background:#222838;font-size:12px;color:#a9a398">Worked out from your Character, gear and Inventory. <a href="#">Update Inventory →</a></div>
+</div><button type="button" aria-label="Stamina plan" style="position:absolute;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:6px;height:56px;padding:0 16px 0 12px;border:1px solid #e2b54a;border-radius:999px;background:#1a1f2b;color:#eee9dd;font:700 14px Inter;cursor:pointer;box-shadow:0 0 0 3px #e2b54a66,0 8px 24px #0009"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#e2b54a" stroke="#8a6a1c" stroke-width="1"/></svg>212/300</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

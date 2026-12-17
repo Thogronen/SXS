@@ -1,0 +1,650 @@
+{
+ "combat_rating": {
+  "source": "Assets/ScriptableConfig/Modules/CombatRating/CombatRatingConfig.asset (CombatRatingConfig.cs: mTypeToThemes, mColorTemplates)",
+  "status": "table-verified (read from the asset)",
+  "level_rule": "Formula.GetCombatRatingLevel(rating, region.CombatRatingLevelValues) (src_Console/Common/FormulaHandler.cs:1354): level = count - (number of thresholds the player rating reaches). With 4 thresholds: 0 = rating >= all (easy, grey), 4 = below the first (hardest, red). Thresholds are TbMapRegionInfo CombatRatingLevelValues per region. Level -1 is used by TaskListRecommendCombatRatingItem when the region rank suppresses you (CalcRankSuppression > 0).",
+  "color_format": "#rrggbb or #rrggbbaa (aa = alpha when not opaque)",
+  "type_to_theme_index": {
+   "BattleStele": 0,
+   "HyperLink": 1,
+   "TaskWindow": 2,
+   "StageDemonBattlefield": 3,
+   "Map": 4,
+   "MiniMap": 5,
+   "LegionFight": 6,
+   "NpcAdventure": 7
+  },
+  "themes": {
+   "Normal": {
+    "0": "#7d7d7d",
+    "1": "#9ea323",
+    "2": "#e0be00",
+    "3": "#e89351",
+    "4": "#e35353"
+   },
+   "HyperLink": {
+    "0": "#a7a7a7",
+    "1": "#cbd066",
+    "2": "#e8c151",
+    "3": "#e89351",
+    "4": "#e35353"
+   },
+   "TaskWindow": {
+    "0": "#bbbbbb",
+    "1": "#b4e161",
+    "2": "#eec62d",
+    "3": "#e57f2b",
+    "4": "#cd5654",
+    "-1": "#b4e263"
+   },
+   "StageDemonBattlefield": {
+    "0": "#e2e2e2",
+    "1": "#cbe554",
+    "2": "#e0d04c",
+    "3": "#e58837",
+    "4": "#e45252"
+   },
+   "Map": {
+    "0": "#00000096",
+    "1": "#62a44b96",
+    "2": "#a9983896",
+    "3": "#a56c3996",
+    "4": "#a5463996"
+   },
+   "MiniMap": {
+    "0": "#c3c3c3e6",
+    "1": "#c3fa56e6",
+    "2": "#ffcd16e6",
+    "3": "#ff7c04e6",
+    "4": "#e45252e6"
+   },
+   "LegionFight": {
+    "0": "#e2e2e2",
+    "1": "#cbe554",
+    "2": "#e0d04c",
+    "3": "#e58837",
+    "4": "#e45252"
+   },
+   "NpcAdventure": {
+    "0": "#e2e2e2",
+    "1": "#cbe554",
+    "2": "#e0d04c",
+    "3": "#e58837",
+    "4": "#e45252"
+   }
+  },
+  "theme_by_type": {
+   "BattleStele": "Normal",
+   "HyperLink": "HyperLink",
+   "TaskWindow": "TaskWindow",
+   "StageDemonBattlefield": "StageDemonBattlefield",
+   "Map": "Map",
+   "MiniMap": "MiniMap",
+   "LegionFight": "LegionFight",
+   "NpcAdventure": "NpcAdventure"
+  },
+  "ui_usage": [
+   {
+    "ui": "world-map region label (MapRegionExtendUI, holds MapRegionStrengthDisplayUI)",
+    "gameobject": "MapRegionExtendUI",
+    "count": 17,
+    "color_type": "Map",
+    "theme": "Map",
+    "bundle": "defaultpackage_assets_prefabs_map_common_privateregion.bundle"
+   },
+   {
+    "ui": "minimap region description item (MiniMapMainRegionDescItem/BranchRegionDescItem)",
+    "gameobject": "Extend",
+    "count": 2,
+    "color_type": "MiniMap",
+    "theme": "MiniMap",
+    "bundle": "defaultpackage_assets_prefabs_ui_map_minimap.bundle"
+   },
+   {
+    "ui": "map-group road progress entry (MapGroupRoadProgressEntryItem)",
+    "gameobject": "FireRoadProgressEntryItem",
+    "count": 2,
+    "color_type": "StageDemonBattlefield",
+    "theme": "StageDemonBattlefield",
+    "bundle": "defaultpackage_assets_prefabs_ui_iceandfireroad.bundle"
+   },
+   {
+    "ui": "map-group road progress entry (MapGroupRoadProgressEntryItem)",
+    "gameobject": "IceRoadProgressEntryItem",
+    "count": 2,
+    "color_type": "StageDemonBattlefield",
+    "theme": "StageDemonBattlefield",
+    "bundle": "defaultpackage_assets_prefabs_ui_iceandfireroad.bundle"
+   },
+   {
+    "ui": "map-group road progress entry (MapGroupRoadProgressEntryItem)",
+    "gameobject": "RoadProgressEntryItem",
+    "count": 1,
+    "color_type": "StageDemonBattlefield",
+    "theme": "StageDemonBattlefield",
+    "bundle": "defaultpackage_assets_prefabs_ui_iceandfireroad.bundle"
+   },
+   {
+    "ui": "task list recommended combat rating (TaskListRecommendCombatRatingItem)",
+    "gameobject": "RecommendCombatRating",
+    "count": 1,
+    "color_type": "TaskWindow",
+    "theme": "TaskWindow",
+    "bundle": "defaultpackage_assets_prefabs_ui_task.bundle"
+   }
+  ],
+  "rcmd_power_on_map": "World-map region labels use theme \"Map\" (semi-transparent fills, alpha 0x96); the minimap region list uses \"MiniMap\"; RecommendCombatPower text elsewhere passes its own type (StageDemonBattlefield, LegionFight, NpcAdventure). For a planner, \"Normal\"/\"StageDemonBattlefield\" give opaque text colours."
+ },
+ "map_regions": {
+  "explored_region_ground": {
+   "value": "per-cell terrain tile colours, see terrain_palette",
+   "status": "table-verified (minimap Tilemap colours)"
+  },
+  "unexplored_region_mask": {
+   "value": "#000000",
+   "source": "Assets/Image/MapWorld/MiniMap_Special/ground_type_mask.asset (ground_type_mask), drawn by MiniMapMaskManager on GroundMaskTilemap with material Assets/Materials/Minimap/MinimapMask.mat",
+   "status": "colour table-verified; how it renders (opaque cover vs. stencil that hides the region tiles) not verified. MiniMapPrivateRegionMaskManager.UnlockRegion moves a locked region tilemap to z=-1 and an active (cleared) one to z=0."
+  },
+  "minimap_camera_background": {
+   "value": "#314d7900",
+   "source": "MiniMap_12.prefab Camera m_BackGroundColor (alpha 0: transparent, so the UI behind shows)",
+   "status": "table-verified"
+  },
+  "world_select_fog": {
+   "value": {
+    "_Color": "#fffffffa",
+    "_MainColor": "#ffffff",
+    "_lineColor": "#ff0808"
+   },
+   "source": "Assets/Prefabs/UI/MainlandPanel (FogMap material, Image tint #ffffff); the fog is a cloud texture with a RenderTexture mask (_MaskTex), not a flat colour",
+   "status": "table-verified values; this is the island-select world map, not the per-region map"
+  },
+  "region_strength": {
+   "value": "CombatRatingConfig theme \"Map\" (world labels) / \"MiniMap\" (minimap list), by combat-rating level",
+   "status": "table-verified"
+  },
+  "cleared_vs_uncleared": "No separate flat colour found for cleared vs. uncleared regions: uncleared private regions are masked (unexplored_region_mask) and cleared ones show the terrain tiles; on the 3D world map locked regions dissolve in (PartitionRegionTilemapDissolver, MapRegionDissolveHandler). Unverified beyond the code reading."
+ },
+ "terrain_palette": {
+  "source": "minimap Tile assets Assets/Image/MapWorld/MiniMapTile/ground_type_<map>_<kind>.asset, colour as drawn (Tilemap m_TileColorArray)",
+  "status": "table-verified",
+  "walk_meaning": "wall = block tile (GroundType Hill/Tree/Wall/Block), floor = none tile (GroundType None), water = water/shallow/deepwater, clear = hyaline (HyalineBlock, invisible wall)",
+  "maps": {
+   "10": {
+    "none": {
+     "color": "#84946a",
+     "walk": "floor",
+     "tile": "ground_type_11_none"
+    },
+    "block": {
+     "color": "#456d3b",
+     "walk": "wall",
+     "tile": "ground_type_11_block"
+    }
+   },
+   "11": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none": {
+     "color": "#84946a",
+     "walk": "floor",
+     "tile": "ground_type_11_none"
+    },
+    "none_spider": {
+     "color": "#827a60",
+     "walk": "floor",
+     "tile": "ground_type_11_none_spider"
+    },
+    "block": {
+     "color": "#456d3b",
+     "walk": "wall",
+     "tile": "ground_type_11_block"
+    },
+    "block_spider": {
+     "color": "#adadad",
+     "walk": "wall",
+     "tile": "ground_type_11_block_spider"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    },
+    "shallow": {
+     "color": "#7daed5",
+     "walk": "water",
+     "tile": "ground_type_default_shallow"
+    }
+   },
+   "12": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none": {
+     "color": "#947e62",
+     "walk": "floor",
+     "tile": "ground_type_12_none"
+    },
+    "none_lava": {
+     "color": "#856b59",
+     "walk": "floor",
+     "tile": "ground_type_12_none_lava"
+    },
+    "none_oasis": {
+     "color": "#898c5c",
+     "walk": "floor",
+     "tile": "ground_type_12_none_oasis"
+    },
+    "block": {
+     "color": "#735944",
+     "walk": "wall",
+     "tile": "ground_type_12_block"
+    },
+    "block_lava": {
+     "color": "#59433b",
+     "walk": "wall",
+     "tile": "ground_type_12_block_lava"
+    },
+    "block_oasis": {
+     "color": "#4e6937",
+     "walk": "wall",
+     "tile": "ground_type_12_block_oasis"
+    },
+    "water_lava": {
+     "color": "#fd9236",
+     "walk": "water",
+     "tile": "ground_type_12_water_lava"
+    },
+    "water_oasis": {
+     "color": "#46647b",
+     "walk": "water",
+     "tile": "ground_type_12_water_oasis"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    },
+    "shallow": {
+     "color": "#7daed5",
+     "walk": "water",
+     "tile": "ground_type_default_shallow"
+    }
+   },
+   "13": {
+    "none": {
+     "color": "#a6a592",
+     "walk": "floor",
+     "tile": "ground_type_13_none"
+    },
+    "none_hell": {
+     "color": "#847594",
+     "walk": "floor",
+     "tile": "ground_type_13_none_hell"
+    },
+    "none_yaoqi": {
+     "color": "#737694",
+     "walk": "floor",
+     "tile": "ground_type_13_none_yaoqi"
+    },
+    "block": {
+     "color": "#65864c",
+     "walk": "wall",
+     "tile": "ground_type_13_block"
+    },
+    "block_hell": {
+     "color": "#724c76",
+     "walk": "wall",
+     "tile": "ground_type_13_block_hell"
+    },
+    "block_yaoqi": {
+     "color": "#3c457d",
+     "walk": "wall",
+     "tile": "ground_type_13_block_yaoqi"
+    },
+    "shallow": {
+     "color": "#7ba6e7",
+     "walk": "water",
+     "tile": "ground_type_13_shallow"
+    },
+    "shallow_hell": {
+     "color": "#5b326e",
+     "walk": "water",
+     "tile": "ground_type_13_shallow_hell"
+    },
+    "shallow_yaoqi": {
+     "color": "#3d6095",
+     "walk": "water",
+     "tile": "ground_type_13_shallow_yaoqi"
+    },
+    "water_hell": {
+     "color": "#5c316f",
+     "walk": "water",
+     "tile": "ground_type_13_water_hell"
+    },
+    "water_yaoqi": {
+     "color": "#223b54",
+     "walk": "water",
+     "tile": "ground_type_13_water_yaoqi"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    }
+   },
+   "14": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none": {
+     "color": "#9abe77",
+     "walk": "floor",
+     "tile": "ground_type_14_none"
+    },
+    "none_bamboo": {
+     "color": "#7daba8",
+     "walk": "floor",
+     "tile": "ground_type_14_none_bamboo"
+    },
+    "none_bronze": {
+     "color": "#948464",
+     "walk": "floor",
+     "tile": "ground_type_14_none_bronze"
+    },
+    "none_lake": {
+     "color": "#77be95",
+     "walk": "floor",
+     "tile": "ground_type_14_none_lake"
+    },
+    "none_rotten": {
+     "color": "#83765e",
+     "walk": "floor",
+     "tile": "ground_type_14_none_rotten"
+    },
+    "none_snow": {
+     "color": "#bfd0db",
+     "walk": "floor",
+     "tile": "ground_type_14_none_snow"
+    },
+    "block": {
+     "color": "#4e845e",
+     "walk": "wall",
+     "tile": "ground_type_14_block"
+    },
+    "block_bamboo": {
+     "color": "#296f78",
+     "walk": "wall",
+     "tile": "ground_type_14_block_bamboo"
+    },
+    "block_bronze": {
+     "color": "#795c41",
+     "walk": "wall",
+     "tile": "ground_type_14_block_bronze"
+    },
+    "block_lake": {
+     "color": "#277b5d",
+     "walk": "wall",
+     "tile": "ground_type_14_block_lake"
+    },
+    "block_rotten": {
+     "color": "#574638",
+     "walk": "wall",
+     "tile": "ground_type_14_block_rotten"
+    },
+    "block_snow": {
+     "color": "#7da4be",
+     "walk": "wall",
+     "tile": "ground_type_14_block_snow"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    },
+    "shallow": {
+     "color": "#7daed5",
+     "walk": "water",
+     "tile": "ground_type_default_shallow"
+    }
+   },
+   "16": {
+    "none": {
+     "color": "#a6a592",
+     "walk": "floor",
+     "tile": "ground_type_13_none"
+    },
+    "block": {
+     "color": "#65864c",
+     "walk": "wall",
+     "tile": "ground_type_13_block"
+    },
+    "shallow": {
+     "color": "#7ba6e7",
+     "walk": "water",
+     "tile": "ground_type_13_shallow"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    }
+   },
+   "17": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none": {
+     "color": "#a5c3a1",
+     "walk": "floor",
+     "tile": "ground_type_17_none"
+    },
+    "none_dirt": {
+     "color": "#9db0a7",
+     "walk": "floor",
+     "tile": "ground_type_17_none_dirt"
+    },
+    "none_ruins": {
+     "color": "#96a1ac",
+     "walk": "floor",
+     "tile": "ground_type_17_none_ruins"
+    },
+    "block": {
+     "color": "#5797a4",
+     "walk": "wall",
+     "tile": "ground_type_17_block"
+    },
+    "block_dirt": {
+     "color": "#677b80",
+     "walk": "wall",
+     "tile": "ground_type_17_block_dirt"
+    },
+    "block_ruins": {
+     "color": "#72748c",
+     "walk": "wall",
+     "tile": "ground_type_17_block_ruins"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    },
+    "shallow": {
+     "color": "#7daed5",
+     "walk": "water",
+     "tile": "ground_type_default_shallow"
+    }
+   },
+   "19": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none_beach": {
+     "color": "#d1c097",
+     "walk": "floor",
+     "tile": "ground_type_19_none_beach"
+    },
+    "none_factory": {
+     "color": "#d9d9d7",
+     "walk": "floor",
+     "tile": "ground_type_19_none_factory"
+    },
+    "none_field": {
+     "color": "#62c49c",
+     "walk": "floor",
+     "tile": "ground_type_19_none_field"
+    },
+    "none_sky": {
+     "color": "#d2c266",
+     "walk": "floor",
+     "tile": "ground_type_19_none_sky"
+    },
+    "block_beach": {
+     "color": "#9aaf65",
+     "walk": "wall",
+     "tile": "ground_type_19_block_beach"
+    },
+    "block_factory": {
+     "color": "#acbcbd",
+     "walk": "wall",
+     "tile": "ground_type_19_block_factory"
+    },
+    "block_field": {
+     "color": "#21b598",
+     "walk": "wall",
+     "tile": "ground_type_19_block_field"
+    },
+    "block_sky": {
+     "color": "#b5a27c",
+     "walk": "wall",
+     "tile": "ground_type_19_block_sky"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    },
+    "shallow": {
+     "color": "#7daed5",
+     "walk": "water",
+     "tile": "ground_type_default_shallow"
+    }
+   },
+   "21": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none_fire": {
+     "color": "#905b69",
+     "walk": "floor",
+     "tile": "ground_type_21_none_fire"
+    },
+    "none_fireruins": {
+     "color": "#8e92a7",
+     "walk": "floor",
+     "tile": "ground_type_21_none_fireruins"
+    },
+    "none_ice": {
+     "color": "#b2c7e4",
+     "walk": "floor",
+     "tile": "ground_type_21_none_ice"
+    },
+    "block_fire": {
+     "color": "#763e4f",
+     "walk": "wall",
+     "tile": "ground_type_21_block_fire"
+    },
+    "block_fireruins": {
+     "color": "#6b6c7f",
+     "walk": "wall",
+     "tile": "ground_type_21_block_fireruins"
+    },
+    "block_ice": {
+     "color": "#7384b4",
+     "walk": "wall",
+     "tile": "ground_type_21_block_ice"
+    }
+   },
+   "23": {
+    "hyaline": {
+     "color": "#ffffff",
+     "walk": "clear",
+     "tile": "ground_type_default_hyaline"
+    },
+    "none_blue": {
+     "color": "#87b8b5",
+     "walk": "floor",
+     "tile": "ground_type_23_none_blue"
+    },
+    "none_dark": {
+     "color": "#7450bf",
+     "walk": "floor",
+     "tile": "ground_type_23_none_dark"
+    },
+    "none_green": {
+     "color": "#879c76",
+     "walk": "floor",
+     "tile": "ground_type_23_none_green"
+    },
+    "none_red": {
+     "color": "#a46d69",
+     "walk": "floor",
+     "tile": "ground_type_23_none_red"
+    },
+    "none_yellow": {
+     "color": "#d2c266",
+     "walk": "floor",
+     "tile": "ground_type_23_none_yellow"
+    },
+    "block_blue": {
+     "color": "#4e83be",
+     "walk": "wall",
+     "tile": "ground_type_23_block_blue"
+    },
+    "block_dark": {
+     "color": "#433068",
+     "walk": "wall",
+     "tile": "ground_type_23_block_dark"
+    },
+    "block_green": {
+     "color": "#517249",
+     "walk": "wall",
+     "tile": "ground_type_23_block_green"
+    },
+    "block_red": {
+     "color": "#80514c",
+     "walk": "wall",
+     "tile": "ground_type_23_block_red"
+    },
+    "block_yellow": {
+     "color": "#b5a27c",
+     "walk": "wall",
+     "tile": "ground_type_23_block_yellow"
+    },
+    "deepwater": {
+     "color": "#2c4b7a",
+     "walk": "water",
+     "tile": "ground_type_default_deepwater"
+    },
+    "shallow": {
+     "color": "#7daed5",
+     "walk": "water",
+     "tile": "ground_type_default_shallow"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+﻿name_en,MapClassId,EntityClassId,TimeCycleProvider,Order,ActionId,Duration
+Quickcast Light,94,7012,"{""StartReleaseTimeId"":64,""EndReleaseTimeId"":65,""EveryDayStartTime"":""(00:00:01)""}",1,23011,300
+Quickcast Light,94,7012,"{""StartReleaseTimeId"":64,""EndReleaseTimeId"":65,""EveryDayStartTime"":""(21:00:00)""}",1,23011,300
+Quickcast Light,94,7012,"{""StartReleaseTimeId"":64,""EndReleaseTimeId"":65,""EveryDayStartTime"":""(22:00:00)""}",1,23011,300
+Quickcast Light,94,7012,"{""StartReleaseTimeId"":64,""EndReleaseTimeId"":65,""EveryDayStartTime"":""(23:00:00)""}",1,23011,300
+Laceration Wind,96,7012,"{""ReleaseTimeId"":90}",1,23017,930
+Laceration Wind,96,7012,"{""ReleaseTimeId"":91}",1,23017,930

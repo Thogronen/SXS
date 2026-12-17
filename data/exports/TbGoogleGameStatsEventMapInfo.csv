@@ -1,0 +1,8 @@
+﻿name_en,StatKey,StatCategory,EmitMode,PgsEventName,TriggerParams
+,stat_secret_area_reward_accept,Counter,Delta,SecretAreaReward,{}
+,stat_fate_fruit_cost,Counter,Delta,FateFruitCost,"{""ItemId"":115,""ItemId_Ref"":null,""SourceOperateWhitelist"":null,""SourceOperateBlacklist"":null}"
+,stat_arena_win,Counter,Delta,ArenaWin,"{""StageType"":""Arena"",""Result"":""Win"",""ExcludeFastVictory"":true}"
+,stat_tili_cost,Counter,Delta,TiliCost,"{""ItemId"":57,""ItemId_Ref"":null,""SourceOperateWhitelist"":null,""SourceOperateBlacklist"":null}"
+,stat_daily_dungeon_reward,Counter,Delta,DailyDungeonReward,{}
+,progress_player_level,Progression,Snapshot,progressUpdate,
+,stat_treasure_own_count,Counter,Snapshot,OwnTreasureCount,{}

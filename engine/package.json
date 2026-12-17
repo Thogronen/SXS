@@ -1,0 +1,8 @@
+{
+  "name": "sxs-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/compare.mjs"
+  }
+}

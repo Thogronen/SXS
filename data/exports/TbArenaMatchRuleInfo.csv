@@ -1,0 +1,11 @@
+﻿name_en,Id,Type,IsAhead,Percent,Range
+Rolla,1,Range,True,,"[1,11]"
+Dawnium,2,Range,False,,"[1,11]"
+Affection Token,3,Range,True,,"[16,21]"
+Skill Shard Voucher,4,Range,True,,"[11,16]"
+Guild Token,5,Range,True,,"[1,11]"
+Balanced,6,Range,False,,"[10,21]"
+Arena Token,7,Percent,True,"[20,25]",
+Whispering Path,8,Percent,True,"[10,20]",
+Land of Sleeping Stars,9,Percent,True,"[5,10]",
+Land of Sleeping Stars,10,Range,False,,"[1,100]"

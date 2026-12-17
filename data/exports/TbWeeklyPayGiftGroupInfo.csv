@@ -1,0 +1,86 @@
+﻿name_en,GroupId,GroupType,SeasonId,SeasonStartDay
+Rolla,1,Loop,0,0
+Dawnium,2,Loop,0,7
+Affection Token,3,Loop,1,0
+Skill Shard Voucher,4,Loop,1,7
+Guild Token,5,Loop,1,14
+Balanced,6,Loop,1,21
+Arena Token,7,Loop,1,28
+Whispering Path,8,Loop,2,0
+Land of Sleeping Stars,9,Loop,2,7
+Land of Sleeping Stars,10,Loop,2,14
+Abundance Leaf,11,Loop,2,21
+Alloy Gear,12,Loop,2,28
+Shimmer Scale,13,Loop,2,35
+Blade Coin,14,Loop,2,42
+Luminium,15,Loop,2,49
+Voucher,16,Loop,2,56
+Auroradrasil Energy,17,Loop,2,63
+Aethyrine Crest,18,Loop,3,0
+Points,19,Loop,3,7
+Starfall Echo,20,Loop,3,14
+Frostflame Coin,21,Loop,3,21
+Eidolon,22,Loop,3,28
+Wheel Ticket,23,Loop,3,35
+Mystery Coin,24,Loop,3,42
+Summon Crystal,25,Loop,3,49
+Veggie Coin,26,Loop,3,56
+Iridescent Seashell,27,Loop,3,63
+Beach Shovel,28,Loop,3,70
+Otherworldly Crystal,29,Loop,3,77
+Chromite,30,Loop,3,84
+Fatum Sigil,31,Loop,3,91
+Golden Veggie Coin,32,Loop,3,98
+Medal of Honor,33,Loop,3,105
+Affection Token,34,Loop,3,112
+Digital Record,35,Loop,4,0
+DNTxiaohei_240,36,Loop,4,7
+Like Token,37,Loop,4,14
+Overture Ticket,38,Loop,4,21
+Overture Badge,39,Loop,4,28
+Watchwood,40,Loop,4,35
+Divination,41,Loop,4,42
+Thorn Lash,42,Loop,4,49
+Insight,43,Loop,4,56
+Fortitude,44,Loop,4,63
+Resonance,45,Loop,4,70
+Wind Slash,46,Loop,4,77
+Backlash,47,Loop,4,84
+Story - Hui's Shield,48,Loop,4,91
+Story - Rescue Hui and Suimo,49,Loop,4,98
+EXP,50,Loop,4,105
+Story - Acme Nexus Showdown,51,Loop,4,112
+Contribution Point,52,Loop,5,0
+Story - Hui Disrupts the Summoning,53,Loop,5,7
+Story - Dawn Woods: Wolf Pack,54,Loop,5,14
+Story - The Riddle-Monolith,55,Loop,5,21
+Primal Destiny Fruit,56,Loop,5,28
+Stamina,57,Loop,5,35
+Pilgrimage Point,58,Loop,5,42
+Seasonal Pilgrimage Point,59,Loop,5,49
+EXP,60,Loop,5,56
+Primostar,61,Loop,5,63
+DNTxiaohei_242,62,Loop,5,70
+DNTwuliuqi_0525035,63,Loop,5,77
+Story - Avenue of Gods,64,Loop,5,84
+Story - Regal Lair: Phase 1,65,Loop,5,91
+Story - Isla's Assembly,66,Loop,5,98
+Whispering Candle,67,Loop,5,105
+Story - Regal Lair: Phase 3,68,Loop,5,112
+Story - Gerald's Assembly,69,Loop,6,0
+Story - Ambushed by the Chariot,70,Loop,6,7
+Story - Save Lillie Under Siege,71,Loop,6,14
+Story - Pirate Ship Minion,72,Loop,6,21
+Story - Pirate Ship Boss,73,Loop,6,28
+Story - Beat Mynn and Alice,74,Loop,6,35
+Story - Help Alice,75,Loop,6,42
+Story - Help Mynn,76,Loop,6,49
+Story - Beat the Prototype,77,Loop,6,56
+Story - First Encounter with the Prototype,78,Loop,6,63
+Story - Challenge Dorra,79,Loop,6,70
+Story - Chaos Toys have Belric cornered,80,Loop,6,77
+Story - Luther and Riven Surrounded by Chaos,81,Loop,6,84
+Story - Astrarex Phase 1,82,Loop,6,91
+Story - Astrarex Phase 2,83,Loop,6,98
+Ignis - Shire Fails Taming,84,Loop,6,105
+Ignis - Assist Cassandra,85,Loop,6,112

@@ -1,0 +1,721 @@
+﻿name_en,ClassId,Price,FirstCatalog,OrderInCatalog
+Lavaborn Mech Saber,20027,100,Catalog0,1
+Lavaborn Mech Staff,20527,100,Catalog0,1
+Lavaborn Mech Helmet,22027,100,Catalog0,1
+Lavaborn Mech Armor,22527,100,Catalog0,1
+Lavaborn Mech Boots,23027,100,Catalog0,1
+Lavaborn Mech Shield,23427,100,Catalog0,1
+Lavaborn Mech Gauntlets,23927,100,Catalog0,1
+Lavaborn Gear Codex,24427,100,Catalog0,1
+Lavaborn Mech Core,24927,100,Catalog0,1
+Thunderbolt Blade,20039,100,Catalog0,2
+Thunderclap Rod,20539,100,Catalog0,2
+Thunderstrike Helm,22039,100,Catalog0,2
+Thundercloud Cuirass,22539,100,Catalog0,2
+Stormstrider,23039,100,Catalog0,2
+Thunderclap Shield,23439,100,Catalog0,2
+Storm Fists,23939,100,Catalog0,2
+Thunder Summon Codex,24439,100,Catalog0,2
+Raimei Gem,24939,100,Catalog0,2
+Soulflare Blade,20100,100,Catalog0,3
+Soulflare Blade,20101,100,Catalog0,4
+Rubywind Scepter,20600,100,Catalog0,3
+Rubywind Scepter,20601,100,Catalog0,4
+Bloodplume Circlet,22100,100,Catalog0,3
+Bloodplume Circlet,22101,100,Catalog0,4
+Vermilion Scale Mail,22600,100,Catalog0,3
+Vermilion Scale Mail,22601,100,Catalog0,4
+Bloodtide Treads,23100,100,Catalog0,3
+Bloodtide Treads,23101,100,Catalog0,4
+Scorchstone Rock Shield,23500,100,Catalog0,3
+Scorchstone Rock Shield,23501,100,Catalog0,4
+Scarlet Star Knuckles,24000,100,Catalog0,3
+Scarlet Star Knuckles,24001,100,Catalog0,4
+Vermilion Grimoire,24500,100,Catalog0,3
+Vermilion Grimoire,24501,100,Catalog0,4
+Flawed Ruby Orb,25000,100,Catalog0,3
+Flawed Ruby Orb,25001,100,Catalog0,4
+Valiant Sakura Blade,20102,100,Catalog0,5
+Valiant Sakura Blade,20103,100,Catalog0,6
+Blightbane Blade,20104,100,Catalog0,7
+Serene Sakura Staff,20602,100,Catalog0,5
+Serene Sakura Staff,20603,100,Catalog0,6
+Sinpurge Staff,20604,100,Catalog0,7
+Silent Sakura Headguard,22102,100,Catalog0,5
+Silent Sakura Headguard,22103,100,Catalog0,6
+Thundering Halo,22104,100,Catalog0,7
+Eternal Sakura Armor,22602,100,Catalog0,5
+Eternal Sakura Armor,22603,100,Catalog0,6
+Serenity Cloak,22604,100,Catalog0,7
+Wandering Sakura Boots,23102,100,Catalog0,5
+Wandering Sakura Boots,23103,100,Catalog0,6
+Godspeed Sabatons,23104,100,Catalog0,7
+Brave Sakura Shield,23502,100,Catalog0,5
+Brave Sakura Shield,23503,100,Catalog0,6
+Storm Aegis,23504,100,Catalog0,7
+Wild Sakura Fists,24002,100,Catalog0,5
+Wild Sakura Fists,24003,100,Catalog0,6
+Thunder Pulverizers,24004,100,Catalog0,7
+Blazing Sakura Tome,24502,100,Catalog0,5
+Blazing Sakura Tome,24503,100,Catalog0,6
+Tome of Thunder Pack,24504,100,Catalog0,7
+Crystal Sakura Orb,25002,100,Catalog0,5
+Crystal Sakura Orb,25003,100,Catalog0,6
+Orb of Thunder Wielder,25004,100,Catalog0,7
+Jade Sword,20051,100,Catalog0,8
+Jade Staff,20551,100,Catalog0,8
+Jade Crest,22051,100,Catalog0,8
+Jade Silk Robe,22551,100,Catalog0,8
+Jade Boots,23051,100,Catalog0,8
+Thorned Barrier,23451,100,Catalog0,8
+Jade Knuckles,23951,100,Catalog0,8
+Jade Codex,24451,100,Catalog0,8
+Golden Jade,24951,100,Catalog0,8
+Ink Blade,20105,100,Catalog0,9
+Ink Blade,20106,100,Catalog0,10
+Calligrapher's Wand,20605,100,Catalog0,9
+Calligrapher's Wand,20606,100,Catalog0,10
+Inkserpent Circlet,22105,100,Catalog0,9
+Inkserpent Circlet,22106,100,Catalog0,10
+Shadowy Armor,22605,100,Catalog0,9
+Shadowy Armor,22606,100,Catalog0,10
+Darkink Boots,23105,100,Catalog0,9
+Darkink Boots,23106,100,Catalog0,10
+Ink Guardian,23505,100,Catalog0,9
+Ink Guardian,23506,100,Catalog0,10
+Frenzied Ink Gauntlets,24005,100,Catalog0,9
+Frenzied Ink Gauntlets,24006,100,Catalog0,10
+Scholar's Inkscroll,24505,100,Catalog0,9
+Scholar's Inkscroll,24506,100,Catalog0,10
+Inkmyth Soulstone,25005,100,Catalog0,9
+Inkmyth Soulstone,25006,100,Catalog0,10
+Blessed Divider,20107,100,Catalog0,11
+Blessed Divider,20108,100,Catalog0,12
+Celestial Staff,20607,100,Catalog0,11
+Celestial Staff,20608,100,Catalog0,12
+Cloudrider's Diadem,22107,100,Catalog0,11
+Cloudrider's Diadem,22108,100,Catalog0,12
+Silken Cloud Raiment,22607,100,Catalog0,11
+Silken Cloud Raiment,22608,100,Catalog0,12
+Cloudwalker Boots,23107,100,Catalog0,11
+Cloudwalker Boots,23108,100,Catalog0,12
+Cloud Greatshield,23507,100,Catalog0,11
+Cloud Greatshield,23508,100,Catalog0,12
+Mist Embrace,24007,100,Catalog0,11
+Mist Embrace,24008,100,Catalog0,12
+Heavenly Script,24507,100,Catalog0,11
+Heavenly Script,24508,100,Catalog0,12
+Ethereal Orb,25007,100,Catalog0,11
+Ethereal Orb,25008,100,Catalog0,12
+Flame Blade,20110,100,Catalog0,13
+Flame Blade,20111,100,Catalog0,14
+Crimson Maple Staff,20610,100,Catalog0,13
+Crimson Maple Staff,20611,100,Catalog0,14
+Bloodhelm,22110,100,Catalog0,13
+Bloodhelm,22111,100,Catalog0,14
+Crimson Valor Armor,22610,100,Catalog0,13
+Crimson Valor Armor,22611,100,Catalog0,14
+Vermilion Boots,23110,100,Catalog0,13
+Vermilion Boots,23111,100,Catalog0,14
+Shield of the Redguard,23510,100,Catalog0,13
+Shield of the Redguard,23511,100,Catalog0,14
+Fists of Fiery Courage,24010,100,Catalog0,13
+Fists of Fiery Courage,24011,100,Catalog0,14
+Book of Crimson Clouds,24510,100,Catalog0,13
+Book of Crimson Clouds,24511,100,Catalog0,14
+Orb of Inferno,25010,100,Catalog0,13
+Orb of Inferno,25011,100,Catalog0,14
+Qilin's Holy Sword,20113,100,Catalog0,15
+Qilin's Holy Sword,20114,100,Catalog0,16
+Blade of Divine Light,20115,100,Catalog0,17
+Qilin's Oracle Staff,20613,100,Catalog0,15
+Qilin's Oracle Staff,20614,100,Catalog0,16
+Staff of Celestial Plumage,20615,100,Catalog0,17
+Qilin's Horn Headguard,22113,100,Catalog0,15
+Qilin's Horn Headguard,22114,100,Catalog0,16
+Helm of Feathered Aegis,22115,100,Catalog0,17
+Qilin's Cloud Aegis,22613,100,Catalog0,15
+Qilin's Cloud Aegis,22614,100,Catalog0,16
+Robe of Iridescent Flow,22615,100,Catalog0,17
+Qilin's War Boots,23113,100,Catalog0,15
+Qilin's War Boots,23114,100,Catalog0,16
+Boots of the Skystrider,23115,100,Catalog0,17
+Qilin's Arcane Shield,23513,100,Catalog0,15
+Qilin's Arcane Shield,23514,100,Catalog0,16
+Shield of Heavenly Tribulation,23515,100,Catalog0,17
+Qilin's Divine Gauntlets,24013,100,Catalog0,15
+Qilin's Divine Gauntlets,24014,100,Catalog0,16
+Breaker of the Primal Cosmos,24015,100,Catalog0,17
+Qilin's Codex,24513,100,Catalog0,15
+Qilin's Codex,24514,100,Catalog0,16
+Tome of Universal Secrets,24515,100,Catalog0,17
+Qilin's Mirror,25013,100,Catalog0,15
+Qilin's Mirror,25014,100,Catalog0,16
+Orb of Celestial Pivot,25015,100,Catalog0,17
+Vined Blade,20120,100,Catalog0,18
+Twiggy Staff,20620,100,Catalog0,18
+Spiritwood Circlet,22120,100,Catalog0,18
+Verdant Armor,22620,100,Catalog0,18
+Holywood Boots,23120,100,Catalog0,18
+Sylvan Bastion,23520,100,Catalog0,18
+Branch Gauntlets,24020,100,Catalog0,18
+Spiritwood Codex,24520,100,Catalog0,18
+Forest Crystal,25020,100,Catalog0,18
+Clear Edge,20121,100,Catalog0,19
+Cleansing Staff,20621,100,Catalog0,19
+Hallowed Helm,22121,100,Catalog0,19
+Soulwashed Robe,22621,100,Catalog0,19
+Streamwalk Boots,23121,100,Catalog0,19
+Sanctified Shield,23521,100,Catalog0,19
+Pure Grasp,24021,100,Catalog0,19
+Clearheart Codex,24521,100,Catalog0,19
+Pellucid Stone,25021,100,Catalog0,19
+Clear Edge,20131,100,Catalog0,20
+Cleansing Staff,20631,100,Catalog0,20
+Hallowed Helm,22131,100,Catalog0,20
+Soulwashed Robe,22631,100,Catalog0,20
+Streamwalk Boots,23131,100,Catalog0,20
+Sanctified Shield,23531,100,Catalog0,20
+Pure Grasp,24031,100,Catalog0,20
+Clearheart Codex,24531,100,Catalog0,20
+Pellucid Stone,25031,100,Catalog0,20
+Ebony Blade,20122,100,Catalog0,21
+Obsidian Staff,20622,100,Catalog0,21
+Shadow Circlet,22122,100,Catalog0,21
+Umbral Garb,22622,100,Catalog0,21
+Stealthy Boots,23122,100,Catalog0,21
+Phantom Shield,23522,100,Catalog0,21
+Eclipse Gloves,24022,100,Catalog0,21
+Darkbond Tome,24522,100,Catalog0,21
+Gloomeye Crystal,25022,100,Catalog0,21
+Ebony Blade,20132,100,Catalog0,22
+Obsidian Staff,20632,100,Catalog0,22
+Shadow Circlet,22132,100,Catalog0,22
+Umbral Garb,22632,100,Catalog0,22
+Stealthy Boots,23132,100,Catalog0,22
+Phantom Shield,23532,100,Catalog0,22
+Eclipse Gloves,24032,100,Catalog0,22
+Darkbond Tome,24532,100,Catalog0,22
+Gloomeye Crystal,25032,100,Catalog0,22
+Soulbound Blade,20123,100,Catalog0,23
+Soullock Staff,20623,100,Catalog0,23
+Soulward Circlet,22123,100,Catalog0,23
+Soulchain Robe,22623,100,Catalog0,23
+Shackled Boots,23123,100,Catalog0,23
+Confining Shield,23523,100,Catalog0,23
+Wraith Hold,24023,100,Catalog0,23
+Soulbond Grimoire,24523,100,Catalog0,23
+Soulbinder Orb,25023,100,Catalog0,23
+Soulbound Blade,20133,100,Catalog0,24
+Soullock Staff,20633,100,Catalog0,24
+Soulward Circlet,22133,100,Catalog0,24
+Soulchain Robe,22633,100,Catalog0,24
+Shackled Boots,23133,100,Catalog0,24
+Confining Shield,23533,100,Catalog0,24
+Wraith Hold,24033,100,Catalog0,24
+Soulbond Grimoire,24533,100,Catalog0,24
+Soulbinder Orb,25033,100,Catalog0,24
+Oathbound Blade,20124,100,Catalog0,25
+Vowing Staff,20624,100,Catalog0,25
+Pledger's Helm,22124,100,Catalog0,25
+Feathered Vowplate,22624,100,Catalog0,25
+Unwavering Boots,23124,100,Catalog0,25
+Unfailing Wall,23524,100,Catalog0,25
+Promising Clasp,24024,100,Catalog0,25
+Faith Codex,24524,100,Catalog0,25
+Devotion Orb,25024,100,Catalog0,25
+Oathbound Blade,20134,100,Catalog0,26
+Vowing Staff,20634,100,Catalog0,26
+Pledger's Helm,22134,100,Catalog0,26
+Feathered Vowplate,22634,100,Catalog0,26
+Unwavering Boots,23134,100,Catalog0,26
+Unfailing Wall,23534,100,Catalog0,26
+Promising Clasp,24034,100,Catalog0,26
+Faith Codex,24534,100,Catalog0,26
+Devotion Orb,25034,100,Catalog0,26
+Blazing Greatsword,20125,100,Catalog0,27
+Solaris Scepter,20625,100,Catalog0,27
+Solar Crown,22125,100,Catalog0,27
+Flaming Armor,22625,100,Catalog0,27
+Sunfire Boots,23125,100,Catalog0,27
+Incandescent Shield,23525,100,Catalog0,27
+Molten Gauntlets,24025,100,Catalog0,27
+Pyrolight Codex,24525,100,Catalog0,27
+Everburn Orb,25025,100,Catalog0,27
+Blazing Greatsword,20135,100,Catalog0,28
+Solaris Scepter,20635,100,Catalog0,28
+Solar Crown,22135,100,Catalog0,28
+Flaming Armor,22635,100,Catalog0,28
+Sunfire Boots,23135,100,Catalog0,28
+Incandescent Shield,23535,100,Catalog0,28
+Molten Gauntlets,24035,100,Catalog0,28
+Pyrolight Codex,24535,100,Catalog0,28
+Everburn Orb,25035,100,Catalog0,28
+Disrupting Blade,20126,100,Catalog0,29
+Nuclear Staff,20626,100,Catalog0,29
+Deconstructive Helm,22126,100,Catalog0,29
+Worldsplit Armor,22626,100,Catalog0,29
+Propelling Boots,23126,100,Catalog0,29
+Impact Shield,23526,100,Catalog0,29
+Disorder Fists,24026,100,Catalog0,29
+Deconstructive Tome,24526,100,Catalog0,29
+Rupture Core,25026,100,Catalog0,29
+Disrupting Blade,20136,100,Catalog0,30
+Nuclear Staff,20636,100,Catalog0,30
+Deconstructive Helm,22136,100,Catalog0,30
+Worldsplit Armor,22636,100,Catalog0,30
+Propelling Boots,23136,100,Catalog0,30
+Impact Shield,23536,100,Catalog0,30
+Disorder Fists,24036,100,Catalog0,30
+Deconstructive Tome,24536,100,Catalog0,30
+Rupture Core,25036,100,Catalog0,30
+Sacred Sigilblade,20137,100,Catalog0,31
+Eternal Sigilstaff,20637,100,Catalog0,31
+Dawnwarden Helm,22137,100,Catalog0,31
+Dominion Armor,22637,100,Catalog0,31
+Hallowstride Boots,23137,100,Catalog0,31
+Soulward Aegis,23537,100,Catalog0,31
+Wrath of Genesis,24037,100,Catalog0,31
+Exalted Grimoire,24537,100,Catalog0,31
+Empyrean Prism,25037,100,Catalog0,31
+Chrono Edge,20140,100,Catalog0,32
+Clock Core,20640,100,Catalog0,32
+Timehunter Hat,22140,100,Catalog0,32
+Clockwork Moment,22640,100,Catalog0,32
+Rewind Boots,23140,100,Catalog0,32
+Timekeeper Shield,23540,100,Catalog0,32
+Temporal Punch,24040,100,Catalog0,32
+Everflow Grimoire,24540,100,Catalog0,32
+Ticking Clock,25040,100,Catalog0,32
+Drowned Anchor,20141,100,Catalog0,33
+Tidebound Wheel,20641,100,Catalog0,33
+Captain Hat,22141,100,Catalog0,33
+Deepsea Voyage,22641,100,Catalog0,33
+Seawalk Boots,23141,100,Catalog0,33
+Stormrest Shield,23541,100,Catalog0,33
+Pirate Hook,24041,100,Catalog0,33
+Sea Chart,24541,100,Catalog0,33
+Atlas Sphere,25041,100,Catalog0,33
+Drowned Anchor,20151,100,Catalog0,34
+Tidebound Wheel,20651,100,Catalog0,34
+Captain Hat,22151,100,Catalog0,34
+Deepsea Voyage,22651,100,Catalog0,34
+Seawalk Boots,23151,100,Catalog0,34
+Stormrest Shield,23551,100,Catalog0,34
+Pirate Hook,24051,100,Catalog0,34
+Sea Chart,24551,100,Catalog0,34
+Atlas Sphere,25051,100,Catalog0,34
+Thalasson Fang,20142,100,Catalog0,35
+Deepsea Fin,20642,100,Catalog0,35
+Sharkeye,22142,100,Catalog0,35
+Razorfin Mantle,22642,100,Catalog0,35
+Sharkstride Boots,23142,100,Catalog0,35
+Fangguard,23542,100,Catalog0,35
+Sharkfist Gloves,24042,100,Catalog0,35
+Sharktail Log,24542,100,Catalog0,35
+Shark Oathsworn,25042,100,Catalog0,35
+Thalasson Fang,20152,100,Catalog0,36
+Deepsea Fin,20652,100,Catalog0,36
+Sharkeye,22152,100,Catalog0,36
+Razorfin Mantle,22652,100,Catalog0,36
+Sharkstride Boots,23152,100,Catalog0,36
+Fangguard,23552,100,Catalog0,36
+Sharkfist Gloves,24052,100,Catalog0,36
+Sharktail Log,24552,100,Catalog0,36
+Shark Oathsworn,25052,100,Catalog0,36
+Royal Oathblade,20143,100,Catalog0,37
+Wonderland Core,20643,100,Catalog0,37
+Royal Crown,22143,100,Catalog0,37
+Wonderland Cavalry,22643,100,Catalog0,37
+Royal Greaves,23143,100,Catalog0,37
+Royal Sentinel,23543,100,Catalog0,37
+Regal Gauntlet,24043,100,Catalog0,37
+Royal Oath,24543,100,Catalog0,37
+Imperium Nexus,25043,100,Catalog0,37
+Royal Oathblade,20153,100,Catalog0,38
+Wonderland Core,20653,100,Catalog0,38
+Royal Crown,22153,100,Catalog0,38
+Wonderland Cavalry,22653,100,Catalog0,38
+Royal Greaves,23153,100,Catalog0,38
+Royal Sentinel,23553,100,Catalog0,38
+Regal Gauntlet,24053,100,Catalog0,38
+Royal Oath,24553,100,Catalog0,38
+Imperium Nexus,25053,100,Catalog0,38
+Sunshimmer Edge,20144,100,Catalog0,39
+Astral Globe,20644,100,Catalog0,39
+Celestial Hat,22144,100,Catalog0,39
+Horizon Seeker,22644,100,Catalog0,39
+Sunny Blessing,23144,100,Catalog0,39
+Starward Shield,23544,100,Catalog0,39
+Clockwork Zenith,24044,100,Catalog0,39
+Empyrean Omens,24544,100,Catalog0,39
+Empyrean Scope,25044,100,Catalog0,39
+Sunshimmer Edge,20154,100,Catalog0,40
+Astral Globe,20654,100,Catalog0,40
+Celestial Hat,22154,100,Catalog0,40
+Horizon Seeker,22654,100,Catalog0,40
+Sunny Blessing,23154,100,Catalog0,40
+Starward Shield,23554,100,Catalog0,40
+Clockwork Zenith,24054,100,Catalog0,40
+Empyrean Omens,24554,100,Catalog0,40
+Empyrean Scope,25054,100,Catalog0,40
+Starmoon Shears,20145,100,Catalog0,41
+Nebula Surge,20645,100,Catalog0,41
+Starry Soiree,22145,100,Catalog0,41
+Dreamcloud Veil,22645,100,Catalog0,41
+Nimbus Boots,23145,100,Catalog0,41
+Starbound Bond,23545,100,Catalog0,41
+Starfall Stream,24045,100,Catalog0,41
+Starmallow Tome,24545,100,Catalog0,41
+Crescent Lullaby,25045,100,Catalog0,41
+Starmoon Shears,20155,100,Catalog0,42
+Nebula Surge,20655,100,Catalog0,42
+Starry Soiree,22155,100,Catalog0,42
+Dreamcloud Veil,22655,100,Catalog0,42
+Nimbus Boots,23155,100,Catalog0,42
+Starbound Bond,23555,100,Catalog0,42
+Starfall Stream,24055,100,Catalog0,42
+Starmallow Tome,24555,100,Catalog0,42
+Crescent Lullaby,25055,100,Catalog0,42
+Jeering Nightveil,20146,100,Catalog0,43
+Midnight Grin,20646,100,Catalog0,43
+Banquet Smile,22146,100,Catalog0,43
+Starnight Attire,22646,100,Catalog0,43
+Nightfall Boots,23146,100,Catalog0,43
+Nightstar Aegis,23546,100,Catalog0,43
+Riddleclaw,24046,100,Catalog0,43
+Moonlit Tale,24546,100,Catalog0,43
+Starry Banter,25046,100,Catalog0,43
+Jeering Nightveil,20156,100,Catalog0,44
+Midnight Grin,20656,100,Catalog0,44
+Banquet Smile,22156,100,Catalog0,44
+Starnight Attire,22656,100,Catalog0,44
+Nightfall Boots,23156,100,Catalog0,44
+Nightstar Aegis,23556,100,Catalog0,44
+Riddleclaw,24056,100,Catalog0,44
+Moonlit Tale,24556,100,Catalog0,44
+Starry Banter,25056,100,Catalog0,44
+Endless Voidglow,20157,100,Catalog0,45
+Starblaze Cadenza,20657,100,Catalog0,45
+Grand Masquerade,22157,100,Catalog0,45
+Encore Regalia,22657,100,Catalog0,45
+Endless Revelry,23157,100,Catalog0,45
+Curtainfall Aegis,23557,100,Catalog0,45
+Oblivion Grasp,24057,100,Catalog0,45
+Absurd Script,24557,100,Catalog0,45
+Opening Act,25057,100,Catalog0,45
+Glacial Antiquity,20160,100,Catalog0,46
+Glacial Scepter,20660,100,Catalog0,46
+Frostguard Helm,22160,100,Catalog0,46
+Cryo Armor,22660,100,Catalog0,46
+Frostbite Greaves,23160,100,Catalog0,46
+Tundra Aegis,23560,100,Catalog0,46
+Glacial Grips,24060,100,Catalog0,46
+Glacial Tome,24560,100,Catalog0,46
+Glacial Heart,25060,100,Catalog0,46
+Hellforge Blade,20161,100,Catalog0,47
+Magmacore Staff,20661,100,Catalog0,47
+Obsidian Coronet,22161,100,Catalog0,47
+Hellforge Cuirass,22661,100,Catalog0,47
+Ember Treads,23161,100,Catalog0,47
+Hellforge Aegis,23561,100,Catalog0,47
+Magmacore Grips,24061,100,Catalog0,47
+Obsidian Tablet,24561,100,Catalog0,47
+Magma Eye,25061,100,Catalog0,47
+Hellforge Blade,20171,100,Catalog0,48
+Magmacore Staff,20671,100,Catalog0,48
+Obsidian Coronet,22171,100,Catalog0,48
+Hellforge Cuirass,22671,100,Catalog0,48
+Ember Treads,23171,100,Catalog0,48
+Hellforge Aegis,23571,100,Catalog0,48
+Magmacore Grips,24071,100,Catalog0,48
+Obsidian Tablet,24571,100,Catalog0,48
+Magma Eye,25071,100,Catalog0,48
+Winter's Bite,20162,100,Catalog0,49
+Hoarfrost Crozier,20662,100,Catalog0,49
+Everfrost Coronet,22162,100,Catalog0,49
+Winter's Vestment,22662,100,Catalog0,49
+Everfrost Sabatons,23162,100,Catalog0,49
+Winter's Ward,23562,100,Catalog0,49
+Winter's Grasp,24062,100,Catalog0,49
+Winter's Lexicon,24562,100,Catalog0,49
+Winter's Core,25062,100,Catalog0,49
+Winter's Bite,20172,100,Catalog0,50
+Hoarfrost Crozier,20672,100,Catalog0,50
+Everfrost Coronet,22172,100,Catalog0,50
+Winter's Vestment,22672,100,Catalog0,50
+Everfrost Sabatons,23172,100,Catalog0,50
+Winter's Ward,23572,100,Catalog0,50
+Winter's Grasp,24072,100,Catalog0,50
+Winter's Lexicon,24572,100,Catalog0,50
+Winter's Core,25072,100,Catalog0,50
+Brimstone Cleaver,20163,100,Catalog0,51
+Firethorn Scepter,20663,100,Catalog0,51
+Hellforge Crown,22163,100,Catalog0,51
+Brimstone Plate,22663,100,Catalog0,51
+Hellforge Greaves,23163,100,Catalog0,51
+Cinderhorn Bulwark,23563,100,Catalog0,51
+Brimstone Brawlers,24063,100,Catalog0,51
+Hellforge Cipher,24563,100,Catalog0,51
+Hellforge Core,25063,100,Catalog0,51
+Brimstone Cleaver,20173,100,Catalog0,52
+Firethorn Scepter,20673,100,Catalog0,52
+Hellforge Crown,22173,100,Catalog0,52
+Brimstone Plate,22673,100,Catalog0,52
+Hellforge Greaves,23173,100,Catalog0,52
+Cinderhorn Bulwark,23573,100,Catalog0,52
+Brimstone Brawlers,24073,100,Catalog0,52
+Hellforge Cipher,24573,100,Catalog0,52
+Hellforge Core,25073,100,Catalog0,52
+Lunar Edge,20164,100,Catalog0,53
+Lunar Scepter,20664,100,Catalog0,53
+Wintermoon Helm,22164,100,Catalog0,53
+Lunar Cuirass,22664,100,Catalog0,53
+Lunar Treads,23164,100,Catalog0,53
+Lunar Aegis,23564,100,Catalog0,53
+Lunar Gloves,24064,100,Catalog0,53
+Lunar Codex,24564,100,Catalog0,53
+Lunar Orb,25064,100,Catalog0,53
+Lunar Edge,20174,100,Catalog0,54
+Lunar Scepter,20674,100,Catalog0,54
+Wintermoon Helm,22174,100,Catalog0,54
+Lunar Cuirass,22674,100,Catalog0,54
+Lunar Treads,23174,100,Catalog0,54
+Lunar Aegis,23574,100,Catalog0,54
+Lunar Gloves,24074,100,Catalog0,54
+Lunar Codex,24574,100,Catalog0,54
+Lunar Orb,25074,100,Catalog0,54
+Sunflare Longsword,20165,100,Catalog0,55
+Sunburst Scepter,20665,100,Catalog0,55
+Solar Crest,22165,100,Catalog0,55
+Solar Raiment,22665,100,Catalog0,55
+Solar Sabatons,23165,100,Catalog0,55
+Solar Bulwark,23565,100,Catalog0,55
+Solar Grips,24065,100,Catalog0,55
+Solar Grimoire,24565,100,Catalog0,55
+Solaris Orb,25065,100,Catalog0,55
+Sunflare Longsword,20175,100,Catalog0,56
+Sunburst Scepter,20675,100,Catalog0,56
+Solar Crest,22175,100,Catalog0,56
+Solar Raiment,22675,100,Catalog0,56
+Solar Sabatons,23175,100,Catalog0,56
+Solar Bulwark,23575,100,Catalog0,56
+Solar Grips,24075,100,Catalog0,56
+Solar Grimoire,24575,100,Catalog0,56
+Solaris Orb,25075,100,Catalog0,56
+Frostflame Twins,20166,100,Catalog0,57
+Frostflame Spire,20666,100,Catalog0,57
+Frostflame Visage,22166,100,Catalog0,57
+Frostflame Raiment,22666,100,Catalog0,57
+Frostflame Striders,23166,100,Catalog0,57
+Frostflame Aegis,23566,100,Catalog0,57
+Frostflame Fists,24066,100,Catalog0,57
+Frostflame Codex,24566,100,Catalog0,57
+Paradox Heart,25066,100,Catalog0,57
+Frostflame Twins,20176,100,Catalog0,58
+Frostflame Spire,20676,100,Catalog0,58
+Frostflame Visage,22176,100,Catalog0,58
+Frostflame Raiment,22676,100,Catalog0,58
+Frostflame Striders,23176,100,Catalog0,58
+Frostflame Aegis,23576,100,Catalog0,58
+Frostflame Fists,24076,100,Catalog0,58
+Frostflame Codex,24576,100,Catalog0,58
+Paradox Heart,25076,100,Catalog0,58
+Genesis Primeblade,20177,100,Catalog0,59
+Genesis Scepter,20677,100,Catalog0,59
+Genesis Diadem,22177,100,Catalog0,59
+Genesis Regalia,22677,100,Catalog0,59
+Genesis Sabatons,23177,100,Catalog0,59
+Genesis Bulwark,23577,100,Catalog0,59
+Genesis Brawlers,24077,100,Catalog0,59
+Genesis Grimoire,24577,100,Catalog0,59
+Genesis Core,25077,100,Catalog0,59
+Galeshear Blade,20180,100,Catalog0,60
+Whisperwind Scepter,20680,100,Catalog0,60
+Frostwind Circlet,22180,100,Catalog0,60
+Zephyrwoven Attire,22680,100,Catalog0,60
+Breezewaltz Boots,23180,100,Catalog0,60
+Windwisp Aegis,23580,100,Catalog0,60
+Whirlrend Gauntlet,24080,100,Catalog0,60
+Windborne Codex,24580,100,Catalog0,60
+Zephyr Sprout,25080,100,Catalog0,60
+Riptide Edge,20181,100,Catalog0,61
+Tidegaze Staff,20681,100,Catalog0,61
+Tidewisp Circlet,22181,100,Catalog0,61
+Tideflow Mantle,22681,100,Catalog0,61
+Tidewhorl Boots,23181,100,Catalog0,61
+Tideveil Shield,23581,100,Catalog0,61
+Tidebreaker Gauntlet,24081,100,Catalog0,61
+Pearlcrest Codex,24581,100,Catalog0,61
+Tidehymn Pearl,25081,100,Catalog0,61
+Riptide Edge,20191,100,Catalog0,62
+Tidegaze Staff,20691,100,Catalog0,62
+Tidewisp Circlet,22191,100,Catalog0,62
+Tideflow Mantle,22691,100,Catalog0,62
+Tidewhorl Boots,23191,100,Catalog0,62
+Tideveil Shield,23591,100,Catalog0,62
+Tidebreaker Gauntlet,24091,100,Catalog0,62
+Pearlcrest Codex,24591,100,Catalog0,62
+Tidehymn Pearl,25091,100,Catalog0,62
+Cinderquartz Blade,20182,100,Catalog0,63
+Pyroquartz Staff,20682,100,Catalog0,63
+Cinderprism Diadem,22182,100,Catalog0,63
+Sparkloom Tunic,22682,100,Catalog0,63
+Ashwander Boots,23182,100,Catalog0,63
+Garnet Shield,23582,100,Catalog0,63
+Lavaquartz Gauntlet,24082,100,Catalog0,63
+Pyroglyph Tome,24582,100,Catalog0,63
+Sunsunder Nucleus,25082,100,Catalog0,63
+Cinderquartz Blade,20192,100,Catalog0,64
+Pyroquartz Staff,20692,100,Catalog0,64
+Cinderprism Diadem,22192,100,Catalog0,64
+Sparkloom Tunic,22692,100,Catalog0,64
+Ashwander Boots,23192,100,Catalog0,64
+Garnet Shield,23592,100,Catalog0,64
+Lavaquartz Gauntlet,24092,100,Catalog0,64
+Pyroglyph Tome,24592,100,Catalog0,64
+Sunsunder Nucleus,25092,100,Catalog0,64
+Cragfall Greatsword,20183,100,Catalog0,65
+Monolith Staff,20683,100,Catalog0,65
+Cragcrest Coronet,22183,100,Catalog0,65
+Cragbound Robe,22683,100,Catalog0,65
+Valorcrag Boots,23183,100,Catalog0,65
+Adamant Bastion,23583,100,Catalog0,65
+Bouldercrush Gauntlet,24083,100,Catalog0,65
+Cragspirit Scroll,24583,100,Catalog0,65
+Terraheart Nucleus,25083,100,Catalog0,65
+Cragfall Greatsword,20193,100,Catalog0,66
+Monolith Staff,20693,100,Catalog0,66
+Cragcrest Coronet,22193,100,Catalog0,66
+Cragbound Robe,22693,100,Catalog0,66
+Valorcrag Boots,23193,100,Catalog0,66
+Adamant Bastion,23593,100,Catalog0,66
+Bouldercrush Gauntlet,24093,100,Catalog0,66
+Cragspirit Scroll,24593,100,Catalog0,66
+Terraheart Nucleus,25093,100,Catalog0,66
+Aurora Verdict,20184,100,Catalog0,67
+Daybreak Scepter,20684,100,Catalog0,67
+Sunspire Crown,22184,100,Catalog0,67
+Luminforge Surcoat,22684,100,Catalog0,67
+Dawnchaser Boots,23184,100,Catalog0,67
+Hallowed Shield,23584,100,Catalog0,67
+Sunbreak Gauntlet,24084,100,Catalog0,67
+Haloed Scripture,24584,100,Catalog0,67
+Lumenflare Orb,25084,100,Catalog0,67
+Aurora Verdict,20194,100,Catalog0,68
+Daybreak Scepter,20694,100,Catalog0,68
+Sunspire Crown,22194,100,Catalog0,68
+Luminforge Surcoat,22694,100,Catalog0,68
+Dawnchaser Boots,23194,100,Catalog0,68
+Hallowed Shield,23594,100,Catalog0,68
+Sunbreak Gauntlet,24094,100,Catalog0,68
+Haloed Scripture,24594,100,Catalog0,68
+Lumenflare Orb,25094,100,Catalog0,68
+Nightfall Reaver,20185,100,Catalog0,69
+Netherpath Scepter,20685,100,Catalog0,69
+Netherveil Diadem,22185,100,Catalog0,69
+Gloamveil Garb,22685,100,Catalog0,69
+Phantomwake Boots,23185,100,Catalog0,69
+Abyssal Rampart,23585,100,Catalog0,69
+Umbral Starshatter,24085,100,Catalog0,69
+Gloomhex Codex,24585,100,Catalog0,69
+Voidmoon Sphere,25085,100,Catalog0,69
+Nightfall Reaver,20195,100,Catalog0,70
+Netherpath Scepter,20695,100,Catalog0,70
+Netherveil Diadem,22195,100,Catalog0,70
+Gloamveil Garb,22695,100,Catalog0,70
+Phantomwake Boots,23195,100,Catalog0,70
+Abyssal Rampart,23595,100,Catalog0,70
+Umbral Starshatter,24095,100,Catalog0,70
+Gloomhex Codex,24595,100,Catalog0,70
+Voidmoon Sphere,25095,100,Catalog0,70
+Spellscar Cleaver,20186,100,Catalog0,71
+Aethercore Staff,20686,100,Catalog0,71
+Echochant Helm,22186,100,Catalog0,71
+Aetherlink Raiment,22686,100,Catalog0,71
+Runic Boots,23186,100,Catalog0,71
+Mana Greatshield,23586,100,Catalog0,71
+Arcaneflare Crusher,24086,100,Catalog0,71
+Matrix Codex,24586,100,Catalog0,71
+Hexprism Orb,25086,100,Catalog0,71
+Spellscar Cleaver,20196,100,Catalog0,72
+Aethercore Staff,20696,100,Catalog0,72
+Echochant Helm,22196,100,Catalog0,72
+Aetherlink Raiment,22696,100,Catalog0,72
+Runic Boots,23196,100,Catalog0,72
+Mana Greatshield,23596,100,Catalog0,72
+Arcaneflare Crusher,24096,100,Catalog0,72
+Matrix Codex,24596,100,Catalog0,72
+Hexprism Orb,25096,100,Catalog0,72
+Evershine Oathblade,20197,100,Catalog0,73
+Haloprism Scepter,20697,100,Catalog0,73
+Eonlight Crown,22197,100,Catalog0,73
+Astralglint Regalia,22697,100,Catalog0,73
+Ascendant Greaves,23197,100,Catalog0,73
+Everprism Aegis,23597,100,Catalog0,73
+Gloryreign Grasp,24097,100,Catalog0,73
+Fateprism Codex,24597,100,Catalog0,73
+Iridescent Genesis,25097,100,Catalog0,73
+Recipe: Honeyed Roast,7054,100,CatalogCookingFormula,1
+Recipe: Kanstein Burger,7055,100,CatalogCookingFormula,1
+Recipe: Sweet 'n' Sour Meat,7056,100,CatalogCookingFormula,1
+Recipe: Rounberry Wine,7057,100,CatalogCookingFormula,1
+Recipe: Sunshine Scramble,7058,200,CatalogCookingFormula,1
+Recipe: Rounberry Cake,7059,200,CatalogCookingFormula,1
+Recipe: Royal Meat Pizza,7060,600,CatalogCookingFormula,1
+Recipe: Truffle Cake,7061,1200,CatalogCookingFormula,1
+Recipe: Fruit-Glazed Stew,7104,100,CatalogCookingFormula,1
+Recipe: Tagine Pot Stew,7105,100,CatalogCookingFormula,1
+Recipe: Roast Meat with Chestnuts,7106,100,CatalogCookingFormula,1
+Recipe: Toasted Sweet Nut,7107,100,CatalogCookingFormula,1
+Recipe: Solar Halo,7108,200,CatalogCookingFormula,1
+Recipe: Curry Feast,7109,200,CatalogCookingFormula,1
+Recipe: Dance of Transcendence,7110,600,CatalogCookingFormula,1
+Recipe: Moonlight Delight,7111,1200,CatalogCookingFormula,1
+Recipe: Classic Ramen Bowl,7154,100,CatalogCookingFormula,1
+Recipe: Ocean's Bounty Platter,7155,100,CatalogCookingFormula,1
+Recipe: Fish Tempura,7156,100,CatalogCookingFormula,1
+Recipe: Classic Takoyaki,7158,200,CatalogCookingFormula,1
+Recipe: Lucky Sashimi,7159,200,CatalogCookingFormula,1
+Recipe: Ocean Gem Sashimi,7160,600,CatalogCookingFormula,1
+Recipe: Buttery Lobster Bake,7161,1200,CatalogCookingFormula,1
+Recipe: Honeyed Bean Cake,7204,100,CatalogCookingFormula,1
+Recipe: Soy-Braised Meat,7205,100,CatalogCookingFormula,1
+Recipe: Braised Meat & Tender Bamboo,7206,100,CatalogCookingFormula,1
+Recipe: Braised Meatballs,7207,100,CatalogCookingFormula,1
+Recipe: Victory Feast,7208,200,CatalogCookingFormula,1
+Recipe: Crispy Gold,7209,200,CatalogCookingFormula,1
+Recipe: Surf & Turf Hotpot,7210,600,CatalogCookingFormula,1
+Recipe: Golden Dumplings,7211,1200,CatalogCookingFormula,1
+Recipe: Legion Roast,7254,100,CatalogCookingFormula,1
+Recipe: Floral Meat Roll,7255,100,CatalogCookingFormula,1
+Recipe: Runic Conch Slices,7256,100,CatalogCookingFormula,1
+Recipe: Cloudfruit Tart,7257,100,CatalogCookingFormula,1
+Recipe: Sunny Stew,7258,200,CatalogCookingFormula,1
+Recipe: Caramelized Radiance,7259,200,CatalogCookingFormula,1
+Recipe: Radiant Parfait,7260,600,CatalogCookingFormula,1
+Recipe: Dream Cake,7261,1200,CatalogCookingFormula,1
+Recipe: Chocolate Lava Bites,7304,100,CatalogCookingFormula,1
+Recipe: Pop Soda,7305,100,CatalogCookingFormula,1
+Recipe: Pumpkin Honey Jelly,7306,100,CatalogCookingFormula,1
+Recipe: Snowcap Float,7307,100,CatalogCookingFormula,1
+Recipe: Crystal Milkshake,7308,200,CatalogCookingFormula,1
+Recipe: Pineapple Hot Dog,7309,200,CatalogCookingFormula,1
+Recipe: Meteor Splash,7310,600,CatalogCookingFormula,1
+Recipe: Starry Mousse,7311,1200,CatalogCookingFormula,1
+Recipe: Spicy Prawns,7354,100,CatalogCookingFormula,1
+Recipe: Volcano Broth,7355,100,CatalogCookingFormula,1
+Recipe: Golden Shrimp Balls,7356,100,CatalogCookingFormula,1
+Recipe: Dragonfire Grilled Shrimp,7357,100,CatalogCookingFormula,1
+Recipe: Arctic Shrimp Medley,7358,200,CatalogCookingFormula,1
+Recipe: Crystal Fruit Roll,7359,200,CatalogCookingFormula,1
+Recipe: Frostflame Dance,7360,600,CatalogCookingFormula,1
+Recipe: Frostflame Fusion,7361,1200,CatalogCookingFormula,1
+Recipe: Amber Jam Cake,7404,100,CatalogCookingFormula,1
+Recipe: Amber Cucumber Soup,7405,100,CatalogCookingFormula,1
+Recipe: Blue Crystal Drops,7406,100,CatalogCookingFormula,1
+Recipe: Amber Cheese Casserole,7407,100,CatalogCookingFormula,1
+Recipe: Pink Diamond Pork,7408,200,CatalogCookingFormula,1
+Recipe: Pink Diamond Cucumber,7409,200,CatalogCookingFormula,1
+Recipe: Moon Amid Stars,7410,600,CatalogCookingFormula,1
+Recipe: Prismo Medley,7411,1200,CatalogCookingFormula,1

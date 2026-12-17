@@ -1,0 +1,225 @@
+﻿name_en,Id,Score,Rewards,IsMainReward
+Rolla,1,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Dawnium,2,200,"{""Zhanshi"":{""6500"":1},""Fashi"":{""6500"":1}}",False
+Affection Token,3,300,"{""Zhanshi"":{""6550"":1},""Fashi"":{""6550"":1}}",False
+Skill Shard Voucher,4,400,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Guild Token,5,500,"{""Zhanshi"":{""301"":50},""Fashi"":{""301"":50}}",False
+Balanced,6,600,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Arena Token,7,700,"{""Zhanshi"":{""6954"":1},""Fashi"":{""6954"":1}}",True
+Whispering Path,8,800,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Land of Sleeping Stars,9,900,"{""Zhanshi"":{""301"":50},""Fashi"":{""301"":50}}",False
+Land of Sleeping Stars,10,1000,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Abundance Leaf,11,1100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Alloy Gear,12,1200,"{""Zhanshi"":{""301"":50},""Fashi"":{""301"":50}}",False
+Shimmer Scale,13,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Blade Coin,14,1400,"{""Zhanshi"":{""6561"":1},""Fashi"":{""6561"":1}}",True
+Gold Pickaxe,101,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Worn Knuckles,102,200,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Sand Shovel,103,300,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Greenwood Steps,104,400,"{""Zhanshi"":{""6552"":1},""Fashi"":{""6552"":1}}",False
+Verdant Ridge,105,500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Bond Sigil,106,600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Bond Trinket,107,700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Arena Reset Attempt,108,800,"{""Zhanshi"":{""6802"":1},""Fashi"":{""6802"":1}}",False
+Arena Ticket,109,900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Stellatie,110,1000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Void Pass,111,1100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Lucky Ticket,112,1200,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Windleaf Shoal,113,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Rename Card,114,1400,"{""Zhanshi"":{""6562"":1},""Fashi"":{""6562"":1}}",True
+Gilded Depths,201,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gilded Depths,202,200,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Gilded Depths,203,300,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Gilded Depths,204,400,"{""Zhanshi"":{""6553"":1},""Fashi"":{""6553"":1}}",False
+Gilded Depths,205,500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gilded Depths,206,600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Gilded Depths,207,700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Gilded Depths,208,800,"{""Zhanshi"":{""6803"":1},""Fashi"":{""6803"":1}}",False
+Gilded Depths,209,900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gilded Depths,210,1000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Gilded Depths,211,1100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Gilded Depths,212,1200,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Gilded Depths,213,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Gilded Depths,214,1400,"{""Zhanshi"":{""6563"":1},""Fashi"":{""6563"":1}}",True
+Gilded Depths,215,1500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gilded Depths,216,1600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Gilded Depths,217,1700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Gilded Depths,218,1800,"{""Zhanshi"":{""6553"":1},""Fashi"":{""6553"":1}}",False
+Gilded Depths,219,1900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gilded Depths,220,2000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Gilded Depths,221,2100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Gilded Depths,222,2200,"{""Zhanshi"":{""6803"":1},""Fashi"":{""6803"":1}}",False
+Gilded Depths,223,2300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gilded Depths,224,2400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Gilded Depths,225,2500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Gilded Depths,226,2600,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Gilded Depths,227,2700,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Gilded Depths,228,2800,"{""Zhanshi"":{""6563"":1},""Fashi"":{""6563"":1}}",True
+Rare Auroral Badge,301,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Epic Auroral Badge,302,200,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Legendary Auroral Badge,303,300,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Mythic Auroral Badge,304,400,"{""Zhanshi"":{""6555"":1},""Fashi"":{""6555"":1}}",False
+Ironblade Cliff,305,500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Ironblade Cliff,306,600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Ironblade Cliff,307,700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Ironblade Cliff,308,800,"{""Zhanshi"":{""6804"":1},""Fashi"":{""6804"":1}}",False
+Honeycomb Bluffs,309,900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Honeycomb Bluffs,310,1000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Auroral Elemental Badge,311,1100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Honeycomb Bluffs,312,1200,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Chasm of Warped Voices,313,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Chasm of Warped Voices,314,1400,"{""Zhanshi"":{""6565"":1},""Fashi"":{""6565"":1}}",True
+Chasm of Warped Voices,315,1500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Chasm of Warped Voices,316,1600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+,317,1700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+,318,1800,"{""Zhanshi"":{""6555"":1},""Fashi"":{""6555"":1}}",False
+Frostflame Key,319,1900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Gateway Key,320,2000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Withering Potion,321,2100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Magic Drill,322,2200,"{""Zhanshi"":{""6804"":1},""Fashi"":{""6804"":1}}",False
+Water Mine,323,2300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Cloud Jade,324,2400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Golden Beetle,325,2500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Purifying Hammer,326,2600,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Brick Switch,327,2700,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Flame Hammer,328,2800,"{""Zhanshi"":{""6566"":1},""Fashi"":{""6566"":1}}",True
+Frost Hammer,329,2900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Membership Badge,330,3000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Repair Kit,331,3100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Green Ruin,332,3200,"{""Zhanshi"":{""6555"":1},""Fashi"":{""6555"":1}}",False
+,333,3300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+,334,3400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+,335,3500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+,336,3600,"{""Zhanshi"":{""6804"":1},""Fashi"":{""6804"":1}}",False
+Cinder Barrens,337,3700,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Cinder Barrens,338,3800,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Cinder Barrens,339,3900,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Cinder Barrens,340,4000,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Boneyard Wastes,341,4100,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Boneyard Wastes,342,4200,"{""Zhanshi"":{""6567"":1},""Fashi"":{""6567"":1}}",True
+Kanstein Cell,401,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Mana Cluster,402,200,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Building Point,403,300,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Research Point,404,400,"{""Zhanshi"":{""6570"":1},""Fashi"":{""6570"":1}}",False
+Chronergy,405,500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Camel Alley,406,600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Camel Alley,407,700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Camel Alley,408,800,"{""Zhanshi"":{""6805"":1},""Fashi"":{""6805"":1}}",False
+Stonewall,409,900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Resilient Sprout,410,1000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Hopeful Bud,411,1100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Lunar Heart,412,1200,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Solar Bloom,413,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+,414,1400,"{""Zhanshi"":{""6903"":1},""Fashi"":{""6903"":1}}",True
+,415,1500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+,416,1600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Sandship Pastures,417,1700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Sandship Pastures,418,1800,"{""Zhanshi"":{""6571"":1},""Fashi"":{""6571"":1}}",False
+Sandship Pastures,419,1900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Stone Sheep,420,2000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Cotton Sheep,421,2100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Lunar Sheep,422,2200,"{""Zhanshi"":{""6805"":1},""Fashi"":{""6805"":1}}",False
+Solar Sheep,423,2300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Caravan Hub,424,2400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Oasis Heart,425,2500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Oasis Heart,426,2600,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Oasis Heart,427,2700,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Oasis Heart,428,2800,"{""Zhanshi"":{""6904"":1},""Fashi"":{""6904"":1}}",True
+,429,2900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Steely Chicken,430,3000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Dawn Chicken,431,3100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Lunar Chicken,432,3200,"{""Zhanshi"":{""6572"":1},""Fashi"":{""6572"":1}}",False
+Solar Chicken,433,3300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Emerald Cave,434,3400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Emerald Cave,435,3500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Emerald Cave,436,3600,"{""Zhanshi"":{""6805"":1},""Fashi"":{""6805"":1}}",False
+Palm Court,437,3700,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Palm Court,438,3800,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Palm Court,439,3900,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Drizzle Sprayer,440,4000,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Dew Sprayer,441,4100,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Lunar Sprayer,442,4200,"{""Zhanshi"":{""6905"":1},""Fashi"":{""6905"":1}}",True
+Ashflow Vale,501,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Ashflow Vale,502,200,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Ashflow Vale,503,300,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Ashflow Vale,504,400,"{""Zhanshi"":{""6576"":1},""Fashi"":{""6576"":1}}",False
+Iron Veins,505,500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Iron Veins,506,600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Iron Veins,507,700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Iron Veins,508,800,"{""Zhanshi"":{""6806"":1},""Fashi"":{""6806"":1}}",False
+Scarlet Sands,509,900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Scarlet Sands,510,1000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Scarlet Sands,511,1100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Scarlet Sands,512,1200,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Windblown Barrens,513,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Windblown Barrens,514,1400,"{""Zhanshi"":{""6909"":1},""Fashi"":{""6909"":1}}",True
+Windblown Barrens,515,1500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Windblown Barrens,516,1600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Beastbone Flats,517,1700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Beastbone Flats,518,1800,"{""Zhanshi"":{""6577"":1},""Fashi"":{""6577"":1}}",False
+Beastbone Flats,519,1900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Beastbone Flats,520,2000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Stillfall Wastes,521,2100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Stillfall Wastes,522,2200,"{""Zhanshi"":{""6806"":1},""Fashi"":{""6806"":1}}",False
+Stillfall Wastes,523,2300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Stillfall Wastes,524,2400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Windscour Wilds,525,2500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Windscour Wilds,526,2600,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Windscour Wilds,527,2700,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Windscour Wilds,528,2800,"{""Zhanshi"":{""6910"":1},""Fashi"":{""6910"":1}}",True
+Nightwail Wastes,529,2900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Nightwail Wastes,530,3000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Nightwail Wastes,531,3100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Nightwail Wastes,532,3200,"{""Zhanshi"":{""6578"":1},""Fashi"":{""6578"":1}}",False
+Dragonbone Shore,533,3300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Dragonbone Shore,534,3400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Dragonbone Shore,535,3500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Dragonbone Shore,536,3600,"{""Zhanshi"":{""6806"":1},""Fashi"":{""6806"":1}}",False
+Saltcrystal Flats,537,3700,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Saltcrystal Flats,538,3800,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Saltcrystal Flats,539,3900,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Saltcrystal Flats,540,4000,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Spring of Tears,541,4100,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Spring of Tears,542,4200,"{""Zhanshi"":{""6911"":1},""Fashi"":{""6911"":1}}",True
+Rubyheart Shard,601,100,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Sakura Shard,602,200,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Thor Shard,603,300,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Scorchsand Expanse,604,400,"{""Zhanshi"":{""6582"":1},""Fashi"":{""6582"":1}}",False
+Inkmyth Shard,605,500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Blessmist Shard,606,600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Beakstone Cliffs,607,700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Redtide Shard,608,800,"{""Zhanshi"":{""6807"":1},""Fashi"":{""6807"":1}}",False
+Crimson Wall,609,900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Qilin Shard,610,1000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Destiny Shard,611,1100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Crimson Wall,612,1200,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Meteoriron Barrens,613,1300,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Meteoriron Barrens,614,1400,"{""Zhanshi"":{""6915"":1},""Fashi"":{""6915"":1}}",True
+Meteoriron Barrens,615,1500,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Meteoriron Barrens,616,1600,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Smokestack Town,617,1700,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Smokestack Town,618,1800,"{""Zhanshi"":{""6583"":1},""Fashi"":{""6583"":1}}",False
+Smokestack Town,619,1900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Sylvan Shard,620,2000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Lifespring Shard,621,2100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Nightshade Shard,622,2200,"{""Zhanshi"":{""6807"":1},""Fashi"":{""6807"":1}}",False
+Soulbinder Shard,623,2300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Oathsworn Shard,624,2400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Solaris Shard,625,2500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Terrarend Shard,626,2600,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Dustbound Trail,627,2700,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Dustbound Trail,628,2800,"{""Zhanshi"":{""6916"":1},""Fashi"":{""6916"":1}}",True
+Quarry Works,629,2900,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Quarry Works,630,3000,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Lifespring Shard,631,3100,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Nightshade Shard,632,3200,"{""Zhanshi"":{""6584"":1},""Fashi"":{""6584"":1}}",False
+Soulbinder Shard,633,3300,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Oathsworn Shard,634,3400,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Solaris Shard,635,3500,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Terrarend Shard,636,3600,"{""Zhanshi"":{""6807"":1},""Fashi"":{""6807"":1}}",False
+Holyseal Shard,637,3700,"{""Zhanshi"":{""110"":5},""Fashi"":{""110"":5}}",False
+Desert Poplar Grove,638,3800,"{""Zhanshi"":{""302"":30},""Fashi"":{""302"":30}}",False
+Desert Poplar Grove,639,3900,"{""Zhanshi"":{""107"":3},""Fashi"":{""107"":3}}",False
+Everflow Shard,640,4000,"{""Zhanshi"":{""110"":8},""Fashi"":{""110"":8}}",False
+Tidebound Shard,641,4100,"{""Zhanshi"":{""107"":5},""Fashi"":{""107"":5}}",False
+Thalasson Shard,642,4200,"{""Zhanshi"":{""6917"":1},""Fashi"":{""6917"":1}}",True

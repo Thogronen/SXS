@@ -1,0 +1,26 @@
+﻿name_en,Condition,EquipPos,Index,Costs,IsDefaultUnlock,CondtionId
+Inkmyth Shard,,Weapon,0,{},False,706
+Blessmist Shard,,Weapon,1,{},False,707
+Redtide Shard,,Weapon,2,{},False,708
+Qilin Shard,,Weapon,3,{},False,709
+Hexstone Overlook,,Weapon,4,{},False,766
+Shaded Shallows,,SecondWeapon,0,{},False,710
+Shaded Shallows,,SecondWeapon,1,{},False,711
+Shaded Shallows,,SecondWeapon,2,{},False,712
+Divine Forecourt,,SecondWeapon,3,{},False,713
+Hexstone Overlook,,SecondWeapon,4,{},False,767
+Divine Forecourt,,Helmet,0,{},False,714
+Divine Forecourt,,Helmet,1,{},False,715
+Divine Forecourt,,Helmet,2,{},False,716
+Ruin Steps,,Helmet,3,{},False,717
+Hexstone Overlook,,Helmet,4,{},False,768
+Ruin Steps,,Clothes,0,{},False,718
+Ruin Steps,,Clothes,1,{},False,719
+Random Rare Relic Shard,,Clothes,2,{},False,720
+Random Epic Relic Shard,,Clothes,3,{},False,721
+Pillared Corridor,,Clothes,4,{},False,769
+Random Legendary Relic Shard,,Boot,0,{},False,722
+Random Mythic Relic Shard,,Boot,1,{},False,723
+Azure Sanctuary,,Boot,2,{},False,724
+Azure Reef,,Boot,3,{},False,725
+Pillared Corridor,,Boot,4,{},False,770

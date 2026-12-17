@@ -1,0 +1,658 @@
+﻿name_en,ClassId,RootEntityClassId
+Land of Sleeping Stars,10,10
+Abundance Leaf,11,11
+Alloy Gear,12,12
+Shimmer Scale,13,13
+Blade Coin,14,14
+Luminium,15,15
+Voucher,16,16
+Auroradrasil Energy,17,17
+Aethyrine Crest,18,18
+Points,19,19
+Starfall Echo,20,20
+Frostflame Coin,21,21
+Eidolon,22,22
+Wheel Ticket,23,23
+Mystery Coin,24,24
+Story - Luther and Riven Surrounded by Chaos,81,81
+Story - Astrarex Phase 1,82,82
+Elderwood's Rest,91,91
+Elderwood's Rest,92,92
+Solo Water Light Hybrid,93,93
+Quickcast Light,94,94
+Formation Break Fire AoE,95,95
+Laceration Wind,96,96
+Sylvan Veins,97,97
+Sylvan Veins,98,98
+Sylvan Veins,99,99
+Iron Hammer,100,100
+Arena Reset Attempt,108,108
+Gilded Depths,201,201
+Gilded Depths,202,202
+Gilded Depths,203,203
+Gilded Depths,204,204
+Raw Ore Mine,900,900
+Refined Ore Mine,901,901
+Mine: Ironvein Pit,902,902
+Abandoned Ore Chest: Raw Ore,903,903
+Hidden Shore,904,904
+Ember King,905,905
+Rolla Mine,910,910
+Dawnium Mine,911,911
+Mine: Gilded Depths,912,912
+Abandoned Ore Chest: Rolla,913,913
+Gnoll Bruiser,920,920
+Chrono Sand Mine,930,930
+Mine: Dustfall Dune,932,932
+Boundary Cove,934,934
+Land and Sea,936,936
+The Grim Clan,938,938
+Nature's Forge,960,960
+Frost Predator,961,961
+Dova Legion,962,962
+Inferno Guard,963,963
+Snow Brigade,964,964
+Dova Cannoneers,965,965
+Arctic Fiend,966,966
+Glacial Hunter,967,967
+Moltenborns,968,968
+Active Volcano,969,969
+Tempest on the Horizon,970,970
+Prismatic Onslaught,971,971
+Blazing Crystal Fury,972,972
+Thunder & Lightning,973,973
+Lair of Embers,974,974
+Beast of Inferno,975,975
+Searing Avalanche,976,976
+Crystalline Hive,977,977
+Crystalbane Front,978,978
+Silent Clearing,979,979
+Silent Clearing,980,980
+River Courtyard,981,981
+River Courtyard,982,982
+River Courtyard,983,983
+River Courtyard,984,984
+Crimson Terminus,996,996
+Winding Sands,997,997
+Winding Sands,998,998
+Winding Sands,999,999
+Winding Sands,1000,1000
+Skyward Plains,1002,1002
+Skyward Plains,1004,1004
+Crimson Abyss,1006,1006
+Crimson Abyss,1008,1008
+Hollow Beach,1010,1010
+Hollow Beach,1011,1011
+Hollow Beach,1012,1012
+Coral Corridor,1013,1013
+Coral Corridor,1014,1014
+Coral Corridor,1015,1015
+Coral Corridor,1016,1016
+Hidden Tunnel,1017,1017
+Hidden Tunnel,1020,1020
+Twin Barriers,1022,1022
+Twin Barriers,1024,1024
+Hex Pedestal,1026,1026
+Hex Pedestal,1028,1028
+Abyssal Strata,1030,1030
+Abyssal Strata,1032,1032
+Crystal Grotto,1040,1040
+Coral Wall,1041,1041
+Gorge Fort,1050,1050
+Stone Ravine,1060,1060
+Spiral Plaza,1061,1061
+Spiral Plaza,1062,1062
+Tome Steps,1070,1070
+Tome Steps,1071,1071
+Tome Steps,1072,1072
+Coral Sea,1075,1075
+Lantern Plains,1080,1080
+Goddess Chronicles,1100,1100
+Blazing Legends,1102,1102
+Jungle Fables,1104,1104
+Glittering Diamond,1110,1110
+Golden Crown,1111,1111
+Golden Ingot,1112,1112
+Silver Goblet,1114,1114
+Golden Leaf,1115,1115
+Jade Slope,1116,1116
+Jade Mirage,1120,1120
+Silken Dreams,1122,1122
+Teacup,1124,1124
+Violet,1130,1130
+Mandrake,1132,1132
+Sunflower,1134,1134
+Coldwater Pool,1140,1140
+Cloudhidden Ravine,1141,1141
+Cloudhidden Ravine,1142,1142
+Cloudhidden Villa,1150,1150
+Cloudhidden Villa,1152,1152
+Riverview Outpost,1154,1154
+Broken Ridge,1160,1160
+Deadwood Crossing,1170,1170
+Affinity: Reina,1200,1200
+Affinity: Akane,1201,1201
+Affinity: Hermes,1203,1203
+Affinity: Black Cat,1204,1204
+Affinity: Karlos,1210,1210
+Affinity: Micaela,1211,1211
+Affinity: Braulio,1214,1214
+Wind Whisperer,1215,1215
+Wind Whisperer,1216,1216
+Affinity: Eiichi,1220,1220
+Affinity: Gerald,1240,1240
+Affinity: Astrid,1241,1241
+Affinity: Sylvia,1242,1242
+Affinity: Isla,1243,1243
+Affinity: Freya,1244,1244
+Affinity: Ophelia,1245,1245
+Affinity: Vigard,1246,1246
+Snow Rite,1247,1247
+Snow Rite,1248,1248
+Affinity: Lillie,1250,1250
+Affinity: Derrick,1255,1255
+Affinity: Ymir the Mortal,1260,1260
+Dragon Riverbend,1270,1270
+Sentinel Estuary,1275,1275
+Reina's Journal,1300,1300
+Stonewash Shallows,1301,1301
+Chief's Journal,1302,1302
+Karlos's Journal,1310,1310
+Micaela's Journal,1311,1311
+Naira's Journal,1312,1312
+Eiichi's Journal,1320,1320
+Hui's Journal,1330,1330
+Gerald's Journal,1340,1340
+Astrid's Journal,1341,1341
+Sylvia's Journal,1342,1342
+Isla's Journal,1343,1343
+Freya's Journal,1344,1344
+Ophelia's Journal,1345,1345
+Vigard's Journal,1346,1346
+Rider's Rest,1347,1347
+Rider's Rest,1348,1348
+Dragon Spine,1349,1349
+Lillie's Journal,1350,1350
+Mynn's Journal,1351,1351
+Belric's Journal,1352,1352
+Luther's Journal,1353,1353
+Alice's Journal,1354,1354
+Ymir's Journal,1360,1360
+Rex's Journal,1365,1365
+Heart Mirror,1370,1370
+Heart Mirror,1372,1372
+Affinity: Kazuma,1400,1400
+Affinity: Megumin,1403,1403
+Affinity: Luo Tianyi,1404,1404
+Affinity: Yan He,1405,1405
+DNTxiaohei_244,1406,1406
+DNTxiaohei_245,1407,1407
+DNTxiaohei_246,1408,1408
+Affinity: Starfrost Santa - Chief,1410,1410
+Affinity: Starfrost Wish - Molly,1411,1411
+DNTqianxiaojie_0525175,1412,1412
+Affinity: Rimuru,1425,1425
+Affinity: Milim,1426,1426
+Affinity: Shuna,1427,1427
+Ruined Moon,1430,1430
+Ruined Moon,1431,1431
+Ruined Moon,1432,1432
+Swanflight Altar,1435,1435
+Swanflight Altar,1436,1436
+Blossom Sanctum,1437,1437
+Blossom Sanctum,1440,1440
+Frost Ring,1441,1441
+DNTxiaohei_247,1442,1442
+Icy Path,1445,1445
+Icy Path,1446,1446
+Icy Path,1447,1447
+Kazuma's Journal,1450,1450
+Aqua's Journal,1451,1451
+Darkness's Journal,1452,1452
+Luo Tianyi's Journal,1455,1455
+DNTxiaohei_248,1456,1456
+DNTxiaohei_251,1457,1457
+DNTxiaohei_254,1458,1458
+Starfrost Santa - Chief's Journal,1460,1460
+Starfrost Wish - Molly's Journal,1461,1461
+Basic Treats,1500,1500
+Premium Treats,1501,1501
+Ivorywind Pass,1503,1503
+Ancestral Grove,1506,1506
+Ancestral Grove,1507,1507
+Jadeveil Terrace,1510,1510
+Bluebough Shrine,1515,1515
+Cloudbridge Foothills,1520,1520
+Boughside Crossing,1521,1521
+Boughside Crossing,1522,1522
+Cascade Forecourt,1525,1525
+Cascade Forecourt,1526,1526
+Cascade Forecourt,1527,1527
+Cascade Forecourt,1528,1528
+Fresh Essence,1530,1530
+Focus Essence,1531,1531
+Inspiration Essence,1532,1532
+Ivoryrise Court,1535,1535
+Ivoryrise Court,1536,1536
+Heavenreach Lookout,1537,1537
+Magic Wool,1540,1540
+Bronze Wool,1541,1541
+Silver Wool,1542,1542
+Mistwillow Cove,1545,1545
+Mistwillow Cove,1546,1546
+Mistwillow Cove,1547,1547
+Brown Egg,1550,1550
+Bronze Egg,1551,1551
+Silver Egg,1552,1552
+Skyweft Crossing,1553,1553
+Falko,1600,1600
+Boaro,1601,1601
+Terragon,1604,1604
+Sylvaerie,1605,1605
+Kels,1606,1606
+Armopi,1607,1607
+Herbote,1608,1608
+Nyxarchon,1609,1609
+Prismora,1614,1614
+Luminarch Steed,1615,1615
+DNTwuliuqi_0525054,1616,1616
+Hexitty,1620,1620
+Orchidshade Court,1621,1621
+Mumpkin,1622,1622
+Astralwing Altar,1625,1625
+Astralwing Altar,1626,1626
+Astralwing Altar,1627,1627
+Silvervow Altar,1630,1630
+Silvervow Altar,1631,1631
+Silvervow Altar,1632,1632
+Ivorywatch Observatory,1635,1635
+Ivorywatch Observatory,1636,1636
+Mistborne Sanctum,1637,1637
+Mistborne Sanctum,1640,1640
+Violetreach Palace,1641,1641
+Violetreach Palace,1642,1642
+Gildspire Shrine,1645,1645
+Gildspire Shrine,1646,1646
+Gildspire Shrine,1647,1647
+Plumefall Terrace,1650,1650
+Plumefall Terrace,1651,1651
+Plumefall Terrace,1652,1652
+Falko Shard,1700,1700
+Boaro Shard,1701,1701
+Mandragora Shard,1702,1702
+Zeioletus Shard,1703,1703
+Terragon Shard,1704,1704
+Sylvaerie Shard,1705,1705
+Nyxarchon Shard,1709,1709
+Hexitty Shard,1720,1720
+Pillarcrest Vista,1721,1721
+Mumpkin Shard,1722,1722
+Riftbridge Gate,1725,1725
+Riftbridge Gate,1726,1726
+Riftbridge Gate,1727,1727
+Palehaven Lookout,1730,1730
+Palehaven Lookout,1731,1731
+Palehaven Lookout,1732,1732
+Dawncascade Grove,1733,1733
+Dawncascade Grove,1735,1735
+Dawncascade Grove,1736,1736
+Azurehaven Cove,1737,1737
+Azurehaven Cove,1740,1740
+Bluehaze Garden,1741,1741
+Bluehaze Garden,1742,1742
+Cloudmoor Bridge,1745,1745
+Cloudmoor Bridge,1746,1746
+Cloudmoor Bridge,1747,1747
+Springveil Court,1750,1750
+Springveil Court,1751,1751
+Springveil Court,1752,1752
+,2000,2000
+,41001,41001
+,41002,41002
+,41003,41003
+,41004,41004
+,41005,41005
+,41006,41006
+,41011,41011
+,41012,41012
+,41013,41013
+,41014,41014
+,41015,41015
+,41016,41016
+Chaos Crystal,41021,41021
+,41022,41022
+,41023,41023
+,41024,41024
+,41025,41025
+,41026,41026
+,41031,41031
+,41032,41032
+,41033,41033
+,41034,41034
+,41035,41035
+,41036,41036
+,41041,41041
+,41042,41042
+,41043,41043
+,41044,41044
+,41045,41045
+,41046,41046
+,41099,41099
+,41107,41107
+,41108,41108
+,41109,41109
+,41110,41110
+,41111,41111
+,41112,41112
+,41113,41113
+,41114,41114
+,41115,41115
+,41116,41116
+,41117,41117
+,41118,41118
+,41119,41119
+,41120,41120
+,41121,41121
+,41122,41122
+,41123,41123
+,41124,41124
+,41125,41125
+,41126,41126
+,41127,41127
+,41128,41128
+,41129,41129
+,41130,41130
+,41131,41131
+,41132,41132
+,41133,41133
+,41134,41134
+,41135,41135
+,41136,41136
+,41207,41207
+,41208,41208
+,41209,41209
+,41210,41210
+,41211,41211
+,41212,41212
+,41213,41213
+,41214,41214
+,41215,41215
+,41216,41216
+,41217,41217
+,41218,41218
+,41307,41307
+,41308,41308
+,41309,41309
+,41310,41310
+,41311,41311
+,41312,41312
+,41313,41313
+,41314,41314
+,41315,41315
+,41316,41316
+,41317,41317
+,41318,41318
+,41319,41319
+,41320,41320
+,41321,41321
+,41322,41322
+,41323,41323
+,41324,41324
+,41325,41325
+,41326,41326
+,41327,41327
+,41328,41328
+,41329,41329
+,41330,41330
+,41507,41507
+,41508,41508
+,41509,41509
+,41510,41510
+,41511,41511
+,41512,41512
+,41513,41513
+,41514,41514
+,41515,41515
+,41516,41516
+,41517,41517
+,41518,41518
+,41519,41519
+,41520,41520
+,41521,41521
+,41522,41522
+,41523,41523
+,41524,41524
+,41601,41601
+,41602,41602
+,41603,41603
+,41604,41604
+,41605,41605
+,41606,41606
+,41607,41607
+,41608,41608
+,41609,41609
+,41610,41610
+,41611,41611
+,41612,41612
+,41613,41613
+,41614,41614
+,41615,41615
+,41616,41616
+,41617,41617
+,41618,41618
+,41619,41619
+,41620,41620
+,41621,41621
+,41622,41622
+,41623,41623
+,41624,41624
+,41625,41625
+,41626,41626
+,41627,41627
+,41628,41628
+,41629,41629
+,41630,41630
+,41980,41980
+,41981,41981
+,41982,41982
+,41983,41983
+,41984,41984
+,41991,41991
+,41992,41992
+,41993,41993
+,41994,41994
+,41995,41995
+,41996,41996
+,41997,41997
+Wood,42001,42001
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42002,42002
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42003,42003
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42004,42004
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42005,42005
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42006,42006
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42007,42007
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42008,42008
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42009,42009
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42010,42010
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42011,42011
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42012,42012
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42013,42013
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42014,42014
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42015,42015
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42016,42016
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42017,42017
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42018,42018
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42019,42019
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42020,42020
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42021,42021
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42022,42022
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42023,42023
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42024,42024
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42025,42025
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42026,42026
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42027,42027
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42028,42028
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42029,42029
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42030,42030
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42031,42031
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42032,42032
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42033,42033
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42034,42034
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42035,42035
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42036,42036
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42037,42037
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42038,42038
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42039,42039
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42040,42040
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42041,42041
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42042,42042
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42043,42043
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42044,42044
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42045,42045
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42046,42046
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42047,42047
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42048,42048
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42049,42049
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42050,42050
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42051,42051
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42052,42052
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42053,42053
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42061,42061
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42062,42062
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42063,42063
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42064,42064
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42065,42065
+"Thanks to everyone's effort, the Acme Nexus is now whole again. Dozens of floors, full of challenges, await inside. Let's dive in together!",42066,42066
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42067,42067
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42068,42068
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42069,42069
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42070,42070
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42071,42071
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42072,42072
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42073,42073
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42074,42074
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42075,42075
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42076,42076
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42077,42077
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42078,42078
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42079,42079
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42080,42080
+"The hunt is over, and a new hope begins to rise. The Goddess scattered precious parts across Whimsy World. Perhaps they can send the ship soaring back into the stars.",42081,42081
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42088,42088
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42089,42089
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42090,42090
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42091,42091
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42092,42092
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42093,42093
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42094,42094
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42095,42095
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42096,42096
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42097,42097
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42098,42098
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42099,42099
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42101,42101
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42102,42102
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42103,42103
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42105,42105
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42106,42106
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42107,42107
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42109,42109
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42110,42110
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42111,42111
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42117,42117
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42118,42118
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42121,42121
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42122,42122
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42123,42123
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42125,42125
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42126,42126
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42127,42127
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42128,42128
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42129,42129
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42130,42130
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42131,42131
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42132,42132
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42133,42133
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42134,42134
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42135,42135
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42136,42136
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42137,42137
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42138,42138
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42139,42139
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42140,42140
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42141,42141
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42142,42142
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42143,42143
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42144,42144
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42145,42145
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42146,42146
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42147,42147
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42148,42148
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42149,42149
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42150,42150
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42151,42151
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42152,42152
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42153,42153
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42154,42154
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42155,42155
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42156,42156
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42157,42157
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42158,42158
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42159,42159
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42160,42160
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42161,42161
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42162,42162
+,42171,42171
+,42172,42172
+,42173,42173
+,42174,42174
+,42178,42178
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42181,42181
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42182,42182
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42183,42183
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42184,42184
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42185,42185
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42186,42186
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42187,42187
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42188,42188
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42189,42189
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42190,42190
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42191,42191
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42192,42192
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42193,42193
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42201,42201
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42202,42202
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42203,42203
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42204,42204
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42205,42205
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42206,42206
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42207,42207
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42208,42208
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42209,42209
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42210,42210
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42211,42211
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42212,42212
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42213,42213
+"Beneath endless snow, the divine power of Equilibrium burns on. Adventurer, a journey through the frozen wilds awaits!",42214,42214
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42216,42216
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42217,42217
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42218,42218
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42219,42219
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42220,42220
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42221,42221
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42222,42222
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42223,42223
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42224,42224
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42225,42225
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42226,42226
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42227,42227
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42228,42228
+"Amid raging flames, the divine power of Equilibrium endures. Adventurer, venture forth into a land of everlasting fire!",42229,42229
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42231,42231
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42232,42232
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42233,42233
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42234,42234
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42235,42235
+"The Aetherwing breaches the clouds, carrying Adventurers into a boundless sea of stars. In the profound quiet of the void, memories of realms scarred by Chaos drift past every milestone. Let's begin our exploration!",42236,42236
+A world of wonder and danger awaits beyond the mist. Uncover forgotten treasures and restore their lost brilliance!,42238,42238
+A world of wonder and danger awaits beyond the mist. Uncover forgotten treasures and restore their lost brilliance!,42239,42239

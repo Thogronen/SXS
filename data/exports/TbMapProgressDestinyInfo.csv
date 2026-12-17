@@ -1,0 +1,11 @@
+﻿name_en,Season,MapGroupId,ProgressBtm,ProgressTop,DestinyScoreMin,DestinyScoreMax
+Voucher,1,16,0,10,0,200
+Voucher,1,16,11,20,220,400
+Voucher,1,16,21,30,420,600
+Voucher,1,16,31,40,620,800
+Voucher,1,16,41,50,820,1000
+Voucher,1,16,51,60,1020,1200
+Voucher,1,16,61,70,1220,1400
+Voucher,1,16,71,80,1420,1600
+Voucher,1,16,81,90,1620,1800
+Voucher,1,16,91,100,1820,2000

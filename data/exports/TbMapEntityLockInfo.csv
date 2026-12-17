@@ -1,0 +1,5 @@
+﻿name_en,LockEntityClassId,LockedEntityClassId,OverrideLockEffectPath,IsIgnoreClick
+Amber - Monster,8366,-1,EC/ActionWorld/playables/player_shupo_loop,True
+Inkmyth Gear Selection,6705,-1,,True
+,8397,-1,,True
+,8398,-1,,True

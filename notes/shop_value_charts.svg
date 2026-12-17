@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="720" font-family="Segoe UI,Arial,sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="28" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Tool packs: swings per hit you need for a pack to be worth its Dawnium price</text>
+<text x="70" y="46" font-size="11" text-anchor="start" fill="#555" font-weight="normal">worth it if swings per hit >= price / 8 (4.8 D per stamina, about 270 R per swing; same at every rank)</text>
+<polygon points="70.0,310.0 490.0,60.0 490.0,60.0 70.0,60.0" fill="#e3f1e3"/>
+<polygon points="70.0,310.0 490.0,60.0 490.0,310.0" fill="#f6e1de"/>
+<line x1="70.0" y1="310.0" x2="490.0" y2="60.0" stroke="#333" stroke-width="2"/>
+<text x="70.0" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">0</text>
+<line x1="70.0" y1="60" x2="70.0" y2="310" stroke="#ddd"/>
+<text x="122.5" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">40</text>
+<line x1="122.5" y1="60" x2="122.5" y2="310" stroke="#ddd"/>
+<text x="175.0" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">80</text>
+<line x1="175.0" y1="60" x2="175.0" y2="310" stroke="#ddd"/>
+<text x="227.5" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">120</text>
+<line x1="227.5" y1="60" x2="227.5" y2="310" stroke="#ddd"/>
+<text x="280.0" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">160</text>
+<line x1="280.0" y1="60" x2="280.0" y2="310" stroke="#ddd"/>
+<text x="332.5" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">200</text>
+<line x1="332.5" y1="60" x2="332.5" y2="310" stroke="#ddd"/>
+<text x="385.0" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">240</text>
+<line x1="385.0" y1="60" x2="385.0" y2="310" stroke="#ddd"/>
+<text x="437.5" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">280</text>
+<line x1="437.5" y1="60" x2="437.5" y2="310" stroke="#ddd"/>
+<text x="490.0" y="326" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">320</text>
+<line x1="490.0" y1="60" x2="490.0" y2="310" stroke="#ddd"/>
+<text x="62" y="314.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">0</text>
+<line x1="70" y1="310.0" x2="490" y2="310.0" stroke="#ddd"/>
+<text x="62" y="282.75" font-size="11" text-anchor="end" fill="#222" font-weight="normal">5</text>
+<line x1="70" y1="278.75" x2="490" y2="278.75" stroke="#ddd"/>
+<text x="62" y="251.5" font-size="11" text-anchor="end" fill="#222" font-weight="normal">10</text>
+<line x1="70" y1="247.5" x2="490" y2="247.5" stroke="#ddd"/>
+<text x="62" y="220.25" font-size="11" text-anchor="end" fill="#222" font-weight="normal">15</text>
+<line x1="70" y1="216.25" x2="490" y2="216.25" stroke="#ddd"/>
+<text x="62" y="189.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">20</text>
+<line x1="70" y1="185.0" x2="490" y2="185.0" stroke="#ddd"/>
+<text x="62" y="157.75" font-size="11" text-anchor="end" fill="#222" font-weight="normal">25</text>
+<line x1="70" y1="153.75" x2="490" y2="153.75" stroke="#ddd"/>
+<text x="62" y="126.5" font-size="11" text-anchor="end" fill="#222" font-weight="normal">30</text>
+<line x1="70" y1="122.5" x2="490" y2="122.5" stroke="#ddd"/>
+<text x="62" y="95.25" font-size="11" text-anchor="end" fill="#222" font-weight="normal">35</text>
+<line x1="70" y1="91.25" x2="490" y2="91.25" stroke="#ddd"/>
+<text x="62" y="64.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">40</text>
+<line x1="70" y1="60.0" x2="490" y2="60.0" stroke="#ddd"/>
+<text x="280.0" y="344" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">pack price in Dawnium (5 tools)</text>
+<text transform="rotate(-90 18 185.0)" x="18" y="185.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">swings/hit</text>
+<text x="148.75" y="103.75" font-size="13" text-anchor="middle" fill="#2a7a2a" font-weight="bold">WORTH IT (above the line)</text>
+<text x="378.4375" y="253.75" font-size="13" text-anchor="middle" fill="#b03a2e" font-weight="bold">NOT WORTH IT</text>
+<circle cx="122.5" cy="278.75" r="4" fill="#1f77b4"/>
+<text x="122.5" y="270.75" font-size="10" text-anchor="middle" fill="#1f77b4" font-weight="normal">5.0</text>
+<circle cx="135.625" cy="270.9375" r="4" fill="#1f77b4"/>
+<text x="135.625" y="262.9375" font-size="10" text-anchor="middle" fill="#1f77b4" font-weight="normal">6.2</text>
+<circle cx="148.75" cy="263.125" r="4" fill="#1f77b4"/>
+<text x="148.75" y="255.125" font-size="10" text-anchor="middle" fill="#1f77b4" font-weight="normal">7.5</text>
+<circle cx="201.25" cy="231.875" r="4" fill="#ff7f0e"/>
+<text x="201.25" y="223.875" font-size="10" text-anchor="middle" fill="#ff7f0e" font-weight="normal">12.5</text>
+<circle cx="266.875" cy="192.8125" r="4" fill="#ff7f0e"/>
+<text x="266.875" y="184.8125" font-size="10" text-anchor="middle" fill="#ff7f0e" font-weight="normal">18.8</text>
+<circle cx="332.5" cy="153.75" r="4" fill="#ff7f0e"/>
+<text x="332.5" y="145.75" font-size="10" text-anchor="middle" fill="#ff7f0e" font-weight="normal">25.0</text>
+<circle cx="398.125" cy="114.6875" r="4" fill="#ff7f0e"/>
+<text x="398.125" y="106.6875" font-size="10" text-anchor="middle" fill="#ff7f0e" font-weight="normal">31.2</text>
+<circle cx="463.75" cy="75.625" r="4" fill="#ff7f0e"/>
+<text x="463.75" y="67.625" font-size="10" text-anchor="middle" fill="#ff7f0e" font-weight="normal">37.5</text>
+<text x="78" y="362" font-size="11" text-anchor="start" fill="#555" font-weight="normal">blue = Vault packs (40/50/60 D)   orange = quick-buy tiers (60,100,150,200,250,300 D)</text>
+<text x="560" y="28" font-size="14" text-anchor="start" fill="#222" font-weight="bold">General shop refresh #1: cost vs expected saving, in stamina</text>
+<text x="552" y="314.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">0</text>
+<line x1="560" y1="310.0" x2="940" y2="310.0" stroke="#ddd"/>
+<text x="552" y="272.3333333333333" font-size="11" text-anchor="end" fill="#222" font-weight="normal">2</text>
+<line x1="560" y1="268.3333333333333" x2="940" y2="268.3333333333333" stroke="#ddd"/>
+<text x="552" y="230.66666666666669" font-size="11" text-anchor="end" fill="#222" font-weight="normal">4</text>
+<line x1="560" y1="226.66666666666669" x2="940" y2="226.66666666666669" stroke="#ddd"/>
+<text x="552" y="189.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">6</text>
+<line x1="560" y1="185.0" x2="940" y2="185.0" stroke="#ddd"/>
+<text x="552" y="147.33333333333334" font-size="11" text-anchor="end" fill="#222" font-weight="normal">8</text>
+<line x1="560" y1="143.33333333333334" x2="940" y2="143.33333333333334" stroke="#ddd"/>
+<text x="552" y="105.66666666666666" font-size="11" text-anchor="end" fill="#222" font-weight="normal">10</text>
+<line x1="560" y1="101.66666666666666" x2="940" y2="101.66666666666666" stroke="#ddd"/>
+<text x="552" y="64.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">12</text>
+<line x1="560" y1="60.0" x2="940" y2="60.0" stroke="#ddd"/>
+<rect x="565.1428571428571" y="206.25" width="20" height="103.75" fill="#b03a2e"/><rect x="589.1428571428571" y="146.04166666666666" width="20" height="163.95833333333334" fill="#2a7a2a"/>
+<text x="575.1428571428571" y="202.25" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">5.0</text>
+<text x="599.1428571428571" y="142.04166666666666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7.9</text>
+<text x="587.1428571428571" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Bronze1</text>
+<rect x="619.4285714285714" y="239.79166666666669" width="20" height="70.20833333333331" fill="#b03a2e"/><rect x="643.4285714285714" y="199.16666666666666" width="20" height="110.83333333333334" fill="#2a7a2a"/>
+<text x="629.4285714285714" y="235.79166666666669" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">3.4</text>
+<text x="653.4285714285714" y="195.16666666666666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">5.3</text>
+<text x="641.4285714285714" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Bronze3</text>
+<rect x="673.7142857142857" y="249.58333333333334" width="20" height="60.41666666666666" fill="#b03a2e"/><rect x="697.7142857142857" y="152.08333333333331" width="20" height="157.91666666666669" fill="#2a7a2a"/>
+<text x="683.7142857142857" y="245.58333333333334" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">2.9</text>
+<text x="707.7142857142857" y="148.08333333333331" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7.6</text>
+<text x="695.7142857142857" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Silver1</text>
+<rect x="728.0" y="275.2083333333333" width="20" height="34.791666666666686" fill="#b03a2e"/><rect x="752.0" y="173.75" width="20" height="136.25" fill="#2a7a2a"/>
+<text x="738.0" y="271.2083333333333" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">1.7</text>
+<text x="762.0" y="169.75" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">6.5</text>
+<text x="750.0" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Gold1</text>
+<rect x="782.2857142857142" y="291.6666666666667" width="20" height="18.333333333333314" fill="#b03a2e"/><rect x="806.2857142857142" y="167.91666666666666" width="20" height="142.08333333333334" fill="#2a7a2a"/>
+<text x="792.2857142857142" y="287.6666666666667" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">0.9</text>
+<text x="816.2857142857142" y="163.91666666666666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">6.8</text>
+<text x="804.2857142857142" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Saint1</text>
+<rect x="836.5714285714286" y="301.25" width="20" height="8.75" fill="#b03a2e"/><rect x="860.5714285714286" y="170.625" width="20" height="139.375" fill="#2a7a2a"/>
+<text x="846.5714285714286" y="297.25" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">0.4</text>
+<text x="870.5714285714286" y="166.625" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">6.7</text>
+<text x="858.5714285714286" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Legend1</text>
+<rect x="890.8571428571429" y="305.0" width="20" height="5.0" fill="#b03a2e"/><rect x="914.8571428571429" y="162.08333333333334" width="20" height="147.91666666666666" fill="#2a7a2a"/>
+<text x="900.8571428571429" y="301.0" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">0.2</text>
+<text x="924.8571428571429" y="158.08333333333334" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7.1</text>
+<text x="912.8571428571429" y="326" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Angel1</text>
+<text x="750.0" y="344" font-size="11" text-anchor="middle" fill="#555" font-weight="normal">red = 4,000 R refresh in stamina, green = expected saving of one new roll</text>
+<text x="70" y="408" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Rolla shop daily bundle (largest size at the rank) in stamina-equivalents, and the Stellatie price there</text>
+<text x="62" y="654.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">0</text>
+<line x1="70" y1="650.0" x2="930" y2="650.0" stroke="#ddd"/>
+<text x="62" y="599.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">10</text>
+<line x1="70" y1="595.0" x2="930" y2="595.0" stroke="#ddd"/>
+<text x="62" y="544.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">20</text>
+<line x1="70" y1="540.0" x2="930" y2="540.0" stroke="#ddd"/>
+<text x="62" y="489.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">30</text>
+<line x1="70" y1="485.0" x2="930" y2="485.0" stroke="#ddd"/>
+<text x="62" y="434.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal">40</text>
+<line x1="70" y1="430.0" x2="930" y2="430.0" stroke="#ddd"/>
+<rect x="79.83333333333334" y="599.95" width="24" height="50.049999999999955" fill="#1f77b4"/><rect x="107.83333333333334" y="590.05" width="24" height="59.950000000000045" fill="#9467bd"/>
+<text x="91.83333333333334" y="595.95" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">9</text>
+<text x="119.83333333333334" y="586.05" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">11</text>
+<text x="105.83333333333334" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Blackiron1</text>
+<rect x="151.50000000000003" y="619.75" width="24" height="30.25" fill="#1f77b4"/><rect x="179.50000000000003" y="613.7" width="24" height="36.299999999999955" fill="#9467bd"/>
+<text x="163.50000000000003" y="615.75" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">6</text>
+<text x="191.50000000000003" y="609.7" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7</text>
+<text x="177.50000000000003" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Blackiron3</text>
+<rect x="223.16666666666669" y="595.0" width="24" height="55.0" fill="#1f77b4"/><rect x="251.16666666666669" y="593.35" width="24" height="56.64999999999998" fill="#9467bd"/>
+<text x="235.16666666666669" y="591.0" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">10</text>
+<text x="263.1666666666667" y="589.35" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">10</text>
+<text x="249.16666666666669" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Bronze1</text>
+<rect x="294.8333333333333" y="606.0" width="24" height="44.0" fill="#1f77b4"/><rect x="322.8333333333333" y="604.35" width="24" height="45.64999999999998" fill="#9467bd"/>
+<text x="306.8333333333333" y="602.0" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="334.8333333333333" y="600.35" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="320.8333333333333" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Bronze2</text>
+<rect x="366.5" y="613.15" width="24" height="36.85000000000002" fill="#1f77b4"/><rect x="394.5" y="611.5" width="24" height="38.5" fill="#9467bd"/>
+<text x="378.5" y="609.15" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7</text>
+<text x="406.5" y="607.5" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7</text>
+<text x="392.5" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Bronze3</text>
+<rect x="438.1666666666667" y="602.15" width="24" height="47.85000000000002" fill="#1f77b4"/><rect x="466.1666666666667" y="597.2" width="24" height="52.799999999999955" fill="#9467bd"/>
+<text x="450.1666666666667" y="598.15" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">9</text>
+<text x="478.1666666666667" y="593.2" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">10</text>
+<text x="464.1666666666667" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Silver1</text>
+<rect x="509.83333333333337" y="614.25" width="24" height="35.75" fill="#1f77b4"/><rect x="537.8333333333334" y="610.4" width="24" height="39.60000000000002" fill="#9467bd"/>
+<text x="521.8333333333334" y="610.25" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">6</text>
+<text x="549.8333333333334" y="606.4" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7</text>
+<text x="535.8333333333334" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Silver3</text>
+<rect x="581.5000000000001" y="608.75" width="24" height="41.25" fill="#1f77b4"/><rect x="609.5000000000001" y="604.35" width="24" height="45.64999999999998" fill="#9467bd"/>
+<text x="593.5000000000001" y="604.75" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="621.5000000000001" y="600.35" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="607.5000000000001" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Gold1</text>
+<rect x="653.1666666666667" y="614.8" width="24" height="35.200000000000045" fill="#1f77b4"/><rect x="681.1666666666667" y="610.95" width="24" height="39.049999999999955" fill="#9467bd"/>
+<text x="665.1666666666667" y="610.8" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">6</text>
+<text x="693.1666666666667" y="606.95" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">7</text>
+<text x="679.1666666666667" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Gold3</text>
+<rect x="724.8333333333334" y="608.75" width="24" height="41.25" fill="#1f77b4"/><rect x="752.8333333333334" y="604.35" width="24" height="45.64999999999998" fill="#9467bd"/>
+<text x="736.8333333333334" y="604.75" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="764.8333333333334" y="600.35" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="750.8333333333334" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Saint1</text>
+<rect x="796.5000000000001" y="607.1" width="24" height="42.89999999999998" fill="#1f77b4"/><rect x="824.5000000000001" y="604.35" width="24" height="45.64999999999998" fill="#9467bd"/>
+<text x="808.5000000000001" y="603.1" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="836.5000000000001" y="600.35" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="822.5000000000001" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Legend1</text>
+<rect x="868.1666666666667" y="607.65" width="24" height="42.35000000000002" fill="#1f77b4"/><rect x="896.1666666666667" y="604.35" width="24" height="45.64999999999998" fill="#9467bd"/>
+<text x="880.1666666666667" y="603.65" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="908.1666666666667" y="600.35" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">8</text>
+<text x="894.1666666666667" y="666" font-size="10" text-anchor="middle" fill="#222" font-weight="normal">Angel1</text>
+<text x="500.0" y="686" font-size="11" text-anchor="middle" fill="#555" font-weight="normal">blue = Raw Ore bundle (largest size), purple = Stellatie at the mean Rolla discount (0.4), both in stamina-equivalents (stamina = 240 x multiplier R)</text>
+</svg>

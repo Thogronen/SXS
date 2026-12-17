@@ -1,0 +1,13 @@
+﻿name_en,GroupId,AppearanceIdList,ItemIdDict,TryOnConditionId
+Rolla,1,[35506],"{""Male"":35506}",0
+Dawnium,2,"[35599,35601]","{""Male"":35599}",0
+Affection Token,3,"[36008,36808,37008]","{""Male"":36008}",0
+Skill Shard Voucher,4,"[36001,36801,37001,37401]","{""Male"":36001}",0
+Guild Token,5,"[35891,35894,35912]","{""Male"":35891}",30110
+Balanced,6,"[39815,39825]","{""Male"":39815}",30110
+Abundance Leaf,11,[35556],"{""Female"":35556}",0
+Alloy Gear,12,"[35600,35601]","{""Female"":35600}",0
+Shimmer Scale,13,"[36108,36908,37108]","{""Female"":36108}",0
+Blade Coin,14,"[36101,36901,37101,37401]","{""Female"":36101}",0
+Luminium,15,"[35893,35895,35914]","{""Female"":35893}",30110
+Voucher,16,"[39816,39826]","{""Female"":39816}",30110

@@ -1,0 +1,34 @@
+﻿name_en,SkinItemId,UISkinType,LoadUISkinType,IsDefault,AssetPath,ProfessionAssetPath
+Owl,4213,MailMessenger,ImageType,True,UI/Maill/ImgOwl,
+DNTxiaohei_1128,4214,MailMessenger,ImageType,False,UI/Maill/ImgLuoXiaoHei,
+Conquest F155,4255,MailMessenger,ImageType,False,UI/Maill/ImgJinDouYun,
+Goddess Statue,4203,StatueOfGodBg,PrefabType,True,UI/GachaPanel/NormalGachaBgImg,
+Goddess Statue,4203,StatueOfGodBgSenior,PrefabType,True,UI/GachaPanel/NormalSeniorGachaBgImg,UI/GachaPanel/GoddnessProfessionIcon
+Goddess Statue,4203,StatueOfGodBtnBg,ImageType,True,UI/Pray/ImgPray_Permanent,
+Goddess Statue,4203,StatueOfGodBtnBgSenior,ImageType,True,UI/Pray/ImgPray_Career,
+Goddess Statue,4203,StatueOfGodBtnSelectedBg,ImageType,True,UI/Pray/Pray_Atlas/ImgSel1,
+Goddess Statue,4203,StatueOfGodBtnSelectedBgSenior,ImageType,True,UI/Pray/Pray_Atlas/ImgSel,
+Statue of Dorra,4229,StatueOfGodBg,PrefabType,False,UI/GachaPanel/DuolaGachaBgImg,
+Statue of Dorra,4229,StatueOfGodBgSenior,PrefabType,False,UI/GachaPanel/DuolaSeniorGachaBgImg,UI/GachaPanel/GoddnessProfessionIcon
+Statue of Dorra,4229,StatueOfGodBtnBg,ImageType,False,UI/Pray/ImgPray_Permanent_Duola,
+Statue of Dorra,4229,StatueOfGodBtnBgSenior,ImageType,False,UI/Pray/ImgPray_Career_Duola,
+Statue of Dorra,4229,StatueOfGodBtnSelectedBg,ImageType,False,UI/Pray/Pray_Atlas/ImgSel,
+Statue of Dorra,4229,StatueOfGodBtnSelectedBgSenior,ImageType,False,UI/Pray/Pray_Atlas/ImgSel3,
+Equilibrium Statue,4233,StatueOfGodBg,PrefabType,False,UI/GachaPanel/YmirGachaBgImg,
+Equilibrium Statue,4233,StatueOfGodBgSenior,PrefabType,False,UI/GachaPanel/YmirSeniorGachaBgImg,UI/GachaPanel/GoddnessProfessionIcon
+Equilibrium Statue,4233,StatueOfGodBtnBg,ImageType,False,UI/Pray/ImgPray_Permanent_YiMiEr,
+Equilibrium Statue,4233,StatueOfGodBtnBgSenior,ImageType,False,UI/Pray/ImgPray_Career_YiMiEr,
+Equilibrium Statue,4233,StatueOfGodBtnSelectedBg,ImageType,False,UI/Pray/Pray_Atlas/ImgSel,
+Equilibrium Statue,4233,StatueOfGodBtnSelectedBgSenior,ImageType,False,UI/Pray/Pray_Atlas/ImgSel4,
+Conquest F152,4252,StatueOfGodBg,PrefabType,False,UI/GachaPanel/BaoShiGachaBgImg,
+Conquest F152,4252,StatueOfGodBgSenior,PrefabType,False,UI/GachaPanel/BaoShiSeniorGachaBgImg,UI/GachaPanel/GoddnessProfessionIcon
+Conquest F152,4252,StatueOfGodBtnBg,ImageType,False,UI/Pray/ImgPray_Permanent_BaoShi,
+Conquest F152,4252,StatueOfGodBtnBgSenior,ImageType,False,UI/Pray/ImgPray_Career_BaoShi,
+Conquest F152,4252,StatueOfGodBtnSelectedBg,ImageType,False,UI/Pray/Pray_Atlas/ImgSel,
+Conquest F152,4252,StatueOfGodBtnSelectedBgSenior,ImageType,False,UI/Pray/Pray_Atlas/ImgSel4,
+Zeus Statue,4253,StatueOfGodBg,PrefabType,False,UI/GachaPanel/ZhouSiGachaBgImg,
+Zeus Statue,4253,StatueOfGodBgSenior,PrefabType,False,UI/GachaPanel/ZhouSiSeniorGachaBgImg,UI/GachaPanel/GoddnessProfessionIcon_ZhouSi
+Zeus Statue,4253,StatueOfGodBtnBg,ImageType,False,UI/Pray/ImgPray_Permanent_ZhouSi,
+Zeus Statue,4253,StatueOfGodBtnBgSenior,ImageType,False,UI/Pray/ImgPray_Career_ZhouSi,
+Zeus Statue,4253,StatueOfGodBtnSelectedBg,ImageType,False,UI/Pray/Pray_Atlas/ImgSel3,
+Zeus Statue,4253,StatueOfGodBtnSelectedBgSenior,ImageType,False,UI/Pray/Pray_Atlas/ImgSel3,

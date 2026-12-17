@@ -1,0 +1,3 @@
+﻿name_en,LevelId,MapClassId,LevelType,TargetScore,GameTime,GamePrepareTime
+Gold Pickaxe,101,41099,NormalLevel,1500,120,5
+Skyward Plains,1001,41099,Endless,0,120,5

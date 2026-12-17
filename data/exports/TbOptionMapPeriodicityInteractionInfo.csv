@@ -1,0 +1,8 @@
+﻿name_en,ClassId,PeriodicityGroupId,AwardGroupId,Costs,ActivityId
+Rolla,1,3,1,"{""8101"":3}",204
+Dawnium,2,3,1,"{""8102"":3}",204
+Affection Token,3,3,1,"{""8124"":3}",204
+Skill Shard Voucher,4,3,1,"{""8145"":3}",204
+Guild Token,5,3,1,"{""8125"":1}",204
+Balanced,6,3,1,"{""8126"":1}",204
+Arena Token,7,3,1,"{""8146"":1}",204

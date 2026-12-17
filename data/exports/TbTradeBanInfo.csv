@@ -1,0 +1,6 @@
+﻿name_en,Type,MailId
+Winding Sands,TradingPostFunction,1000
+Skyward Plains,TradingPostList,1001
+Skyward Plains,TradingPostBuy,1002
+Skyward Plains,TradingPostRequest,1003
+Skyward Plains,LedgerFunction,1004

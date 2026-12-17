@@ -1,0 +1,109 @@
+﻿name_en,ClassId,OutputActionType,OutputGroupType,ShowGroupKey,OutputAdditionPropType,OutputAdditionPropVal,ShowKey
+Rolla,1,Test,Card,All,HangUpCartAllPercent,10000,1
+Dawnium,2,Test,Card,All,HangUpCartAllMaxStore,10000,2
+Affection Token,3,Test,Card,Money,HangUpMoneyAddPercent,10000,1
+Skill Shard Voucher,4,Test,Card,Money,HangUpMoneyMaxStore,10000,2
+Guild Token,5,Test,Card,Wood,HangUpWoodAddPercent,10000,1
+Balanced,6,Test,Card,Wood,HangUpWoodMaxStore,10000,2
+Arena Token,7,Test,Card,Stone,HangUpStoneAddPercent,10000,1
+Whispering Path,8,Test,Card,Stone,HangUpStoneMaxStore,10000,2
+Land of Sleeping Stars,9,Test,Card,RoughStone,HangUpRoughStoneAddPercent,10000,1
+Land of Sleeping Stars,10,Test,Card,RoughStone,HangUpRoughStoneMaxStore,10000,2
+Abundance Leaf,11,Test,Card,Ganwu,HangUpGanwuAddPercent,10000,1
+Alloy Gear,12,Test,Card,Ganwu,HangUpGanwuMaxStore,10000,2
+Shimmer Scale,13,Test,Card,Equip,HangUpEquipAddPercent,10000,1
+Blade Coin,14,Test,Card,Equip,HangUpEquipMaxStore,10000,2
+Luminium,15,Test,Card,Sand,HangUpSandAddPercent,10000,1
+Voucher,16,Test,Card,Sand,HangUpSandMaxStore,10000,2
+Auroradrasil Energy,17,Test,Card,PetFood,HangUpPetFoodAddPercent,10000,1
+Aethyrine Crest,18,Test,Card,PetFood,HangUpPetFoodMaxStore,10000,2
+Fatum Sigil,31,Test,Bed,All,HangUpExpAddPercent,10000,1
+Golden Veggie Coin,32,Test,Bed,All,HangUpExpMaxStore,10000,2
+Divination,41,Test,Fruit,All,FruitSpeedAddPercent,10000,1
+Thorn Lash,42,Test,Fruit,All,FruitMaxCountAddPercent,10000,2
+Story - Acme Nexus Showdown,51,Test,Tili,All,TiliSpeedAddPercent,10000,1
+Contribution Point,52,Test,Tili,All,TiliMaxCountAddPercent,10000,2
+Primostar,61,Test,Legion,All,HangUpLegionAwardAddPercent,10000,1
+Gold Pickaxe,101,Test,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+Worn Knuckles,102,Test,DailyDungeon,All,DailyDungeonMonsterAwardAddPercent,10000,1
+Void Pass,111,Test,SecretArea,All,SecretAreaAwardAddPercent,10000,1
+Class Shifter,121,Test,JointStrike,All,JointStrikeAwardAddPercent,10000,1
+Curtain of Willows,131,Test,NpcAdventure,All,NpcAdventureAwardAddPercent,10000,1
+Dread Hollow,141,Test,LegionBoss,All,LegionBossAwardAddPercent,10000,1
+Dread Hollow,142,Test,LegionFight,All,LegionFightAwardAddPercent,10000,1
+Dread Hollow,151,Test,Arena,All,ArenaAwardAddPercent,10000,1
+Gilded Depths,201,Test,MapExplore,TiliCostEntity,TiliCostEntityAwardAddPercent,10000,1
+Gilded Depths,202,Test,MapExplore,BigMine,BigMineAwardAddPercent,10000,2
+Gilded Depths,203,Test,MapExplore,MapComsuingSlime,MapComsuingSlimeAwardAddPercent,10000,3
+Rare Auroral Badge,301,Test,FriendCoin,All,FriendCoinAddPercent,10000,1
+Epic Auroral Badge,302,Test,FriendCoin,All,FriendCoinWeeklyClaimedNum,10000,2
+Skyward Plains,1001,GrowthAcceleration,Card,All,HangUpCartAllPercent,10000,1
+Skyward Plains,1002,GrowthAcceleration,Card,All,HangUpCartAllMaxStore,10000,2
+Abyssal Strata,1031,GrowthAcceleration,Bed,All,HangUpExpAddPercent,10000,1
+Abyssal Strata,1032,GrowthAcceleration,Bed,All,HangUpExpMaxStore,10000,2
+Coral Wall,1041,GrowthAcceleration,Fruit,All,FruitSpeedAddPercent,10000,1
+Coral Wall,1042,GrowthAcceleration,Fruit,All,FruitMaxCountAddPercent,10000,2
+Gorge Fort,1051,GrowthAcceleration,Tili,All,TiliSpeedAddPercent,10000,1
+Gorge Fort,1052,GrowthAcceleration,Tili,All,TiliMaxCountAddPercent,10000,2
+Spiral Plaza,1061,GrowthAcceleration,Legion,All,HangUpLegionAwardAddPercent,10000,1
+Path to Immortality,1101,GrowthAcceleration,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+Blazing Legends,1102,GrowthAcceleration,DailyDungeon,All,DailyDungeonMonsterAwardAddPercent,10000,1
+Golden Crown,1111,GrowthAcceleration,SecretArea,All,SecretAreaAwardAddPercent,10000,1
+Fine Pocket Watch,1121,GrowthAcceleration,JointStrike,All,JointStrikeAwardAddPercent,10000,1
+Crimson Rose,1131,GrowthAcceleration,NpcAdventure,All,NpcAdventureAwardAddPercent,10000,1
+Cloudhidden Ravine,1141,GrowthAcceleration,LegionBoss,All,LegionBossAwardAddPercent,10000,1
+Cloudhidden Ravine,1142,GrowthAcceleration,LegionFight,All,LegionFightAwardAddPercent,10000,1
+Cloudhidden Villa,1151,GrowthAcceleration,Arena,All,ArenaAwardAddPercent,10000,1
+,2001,PlanesMergeActivity,Card,All,HangUpCartAllPercent,10000,1
+,2002,PlanesMergeActivity,Card,All,HangUpCartAllMaxStore,10000,2
+,2031,PlanesMergeActivity,Bed,All,HangUpExpAddPercent,10000,1
+,2032,PlanesMergeActivity,Bed,All,HangUpExpMaxStore,10000,2
+,2041,PlanesMergeActivity,Fruit,All,FruitSpeedAddPercent,10000,1
+,2042,PlanesMergeActivity,Fruit,All,FruitMaxCountAddPercent,10000,2
+,2051,PlanesMergeActivity,Tili,All,TiliSpeedAddPercent,10000,1
+,2052,PlanesMergeActivity,Tili,All,TiliMaxCountAddPercent,10000,2
+,2061,PlanesMergeActivity,Legion,All,HangUpLegionAwardAddPercent,10000,1
+,2101,PlanesMergeActivity,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+,2102,PlanesMergeActivity,DailyDungeon,All,DailyDungeonMonsterAwardAddPercent,10000,1
+,2111,PlanesMergeActivity,SecretArea,All,SecretAreaAwardAddPercent,10000,1
+,2121,PlanesMergeActivity,JointStrike,All,JointStrikeAwardAddPercent,10000,1
+,2131,PlanesMergeActivity,NpcAdventure,All,NpcAdventureAwardAddPercent,10000,1
+,2141,PlanesMergeActivity,LegionBoss,All,LegionBossAwardAddPercent,10000,1
+,2142,PlanesMergeActivity,LegionFight,All,LegionFightAwardAddPercent,10000,1
+,2151,PlanesMergeActivity,Arena,All,ArenaAwardAddPercent,10000,1
+,3001,ActivityComeback,Card,All,HangUpCartAllPercent,10000,1
+Scratch Card,3002,ActivityComeback,Card,All,HangUpCartAllMaxStore,10000,2
+Joy Ticket,3031,ActivityComeback,Bed,All,HangUpExpAddPercent,10000,1
+Reverly Cheer Ticket,3032,ActivityComeback,Bed,All,HangUpExpMaxStore,10000,2
+Ghost Shell,3041,ActivityComeback,Fruit,All,FruitSpeedAddPercent,10000,1
+Witchy Shell,3042,ActivityComeback,Fruit,All,FruitMaxCountAddPercent,10000,2
+,3051,ActivityComeback,Tili,All,TiliSpeedAddPercent,10000,1
+,3052,ActivityComeback,Tili,All,TiliMaxCountAddPercent,10000,2
+,3061,ActivityComeback,Legion,All,HangUpLegionAwardAddPercent,10000,1
+7-Day Prayer Pass,3101,ActivityComeback,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+,3102,ActivityComeback,DailyDungeon,All,DailyDungeonMonsterAwardAddPercent,10000,1
+,3111,ActivityComeback,SecretArea,All,SecretAreaAwardAddPercent,10000,1
+,3121,ActivityComeback,JointStrike,All,JointStrikeAwardAddPercent,10000,1
+,3131,ActivityComeback,NpcAdventure,All,NpcAdventureAwardAddPercent,10000,1
+,3141,ActivityComeback,LegionBoss,All,LegionBossAwardAddPercent,10000,1
+,3142,ActivityComeback,LegionFight,All,LegionFightAwardAddPercent,10000,1
+,3151,ActivityComeback,Arena,All,ArenaAwardAddPercent,10000,1
+Workbench,4001,ActivityFestivalSpring,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+,4002,ActivityFestivalSpring,MapExplore,BigMine,BigMineAwardAddPercent,10000,2
+,4003,ActivityFestivalSpring,MapExplore,MapComsuingSlime,MapComsuingSlimeAwardAddPercent,10000,3
+Goddess Statue,4004,ActivityFestivalSpring,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+,4005,ActivityFestivalSpring,DailyDungeon,All,DailyDungeonMonsterAwardAddPercent,10000,1
+,4006,ActivityFestivalSpring,MapExplore,BigMine,BigMineAwardAddPercent,10000,2
+Aeonic Gacha,4007,ActivityFestivalSpring,MapExplore,MapComsuingSlime,MapComsuingSlimeAwardAddPercent,10000,3
+,4008,ActivityFestivalSpring,MapExplore,BigMine,BigMineAwardAddPercent,10000,2
+Telephone,4009,ActivityFestivalSpring,MapExplore,MapComsuingSlime,MapComsuingSlimeAwardAddPercent,10000,3
+,4010,ActivityFestivalSpring,FriendCoin,All,FriendCoinAddPercent,10000,1
+Cart,4011,ActivityFestivalSpring,FriendCoin,All,FriendCoinWeeklyClaimedNum,10000,2
+,4012,ActivityFestivalSpring,DailyDungeon,All,DailyDungeonGradeAwardAddPercent,10000,1
+Vendor Booth,4013,ActivityFestivalSpring,DailyDungeon,All,DailyDungeonMonsterAwardAddPercent,10000,1
+,4014,ActivityFestivalSpring,MapExplore,TiliCostEntity,TiliCostEntityAwardAddPercent,10000,1
+Alchemy Pot,4015,ActivityFestivalSpring,SecretArea,All,SecretAreaAwardAddPercent,10000,1
+T1 Ruby,5001,ActivityCompanion,ActivityCompanion,FriendCoin,ActivityCompanionFriendCoinAddPercent,10000,1
+T2 Ruby,5002,ActivityCompanion,ActivityCompanion,BlessingCard,ActivityCompanionBlessingCardAwardAddPercent,10000,1
+T3 Ruby,5003,ActivityCompanion,ActivityCompanion,DualChest,ActivityCompanionDualChestAwardAddPercent,2000,1
+Arborisfatum,4016,NormalActivity,FriendCoin,All,FriendCoinAddPercent,10000,1

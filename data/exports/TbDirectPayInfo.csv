@@ -1,0 +1,7 @@
+﻿name_en,Id,Icon,TitleKey,MoneyCostId,FixAward,FirstExtraAward,NotFirstExtraAwardPercent,NotFirstExtraAward
+Rolla,1,UI/Pay/DirectPay/ImgIcon_DirectPayIcon_1,UI_Pay_DirectPay_Title1,601,"{""15"":60}","{""2"":60}",10,"{""2"":6}"
+Dawnium,2,UI/Pay/DirectPay/ImgIcon_DirectPayIcon_2,UI_Pay_DirectPay_Title2,3001,"{""15"":300}","{""2"":300}",15,"{""2"":45}"
+Affection Token,3,UI/Pay/DirectPay/ImgIcon_DirectPayIcon_3,UI_Pay_DirectPay_Title3,9801,"{""15"":980}","{""2"":980}",15,"{""2"":150}"
+Skill Shard Voucher,4,UI/Pay/DirectPay/ImgIcon_DirectPayIcon_4,UI_Pay_DirectPay_Title4,19801,"{""15"":1980}","{""2"":1980}",20,"{""2"":400}"
+Guild Token,5,UI/Pay/DirectPay/ImgIcon_DirectPayIcon_5,UI_Pay_DirectPay_Title5,32801,"{""15"":3280}","{""2"":3280}",25,"{""2"":820}"
+Balanced,6,UI/Pay/DirectPay/ImgIcon_DirectPayIcon_6,UI_Pay_DirectPay_Title6,64801,"{""15"":6480}","{""2"":6480}",30,"{""2"":1960}"

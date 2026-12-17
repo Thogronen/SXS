@@ -1,0 +1,52 @@
+212/300
+All
+BE
+Battle Essence
+CR
+CS
+Character
+Chrono Sand
+Copper Rose
+Currency
+D
+DC
+Dawnium
+Depleted Core
+Elite II
+Elite II needs 5
+GP
+Gold Pickaxe
+IH
+Inventory
+Iron Hammer
+Item
+L
+Last updated today 14:20. Counts you leave empty count as zero. Reading them from a screenshot comes later.
+Luminium
+Lv 45 · Elite I
+Map
+Material
+Only items the planner uses
+R
+RC
+RO
+Rare Chrono Sand
+Raw Ore
+Realm
+Realm: Ironvein Pit
+Relics
+Rolla
+S
+SS
+Sand Shovel
+Simulator
+Stellatie
+SxS Planner
+TC
+Temporal Crystal
+Type in what your Inventory holds. The Stamina plan, gear and relic costs and the Map use these counts.
+gear and relic levels
+gear levels
+relic levels
+shop, tools
+skill slots

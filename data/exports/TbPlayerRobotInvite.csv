@@ -1,0 +1,8 @@
+﻿name_en,PlayType,OnePlayerMaxInviteCount,MaxInviteCount,CdType,MaxPlayer,NeedTeam,RewardCoin
+,All,1,-1,Daily,3,False,1
+,PropGate,1,-1,Daily,3,False,1
+,SecretArea,1,-1,Daily,5,False,1
+,ExploreBoss,1,-1,Daily,3,False,1
+,JointStrike,1,-1,Daily,1,False,1
+,ActivityFestivalBoss,-1,-1,Daily,3,False,1
+,NpcAdventure,-1,-1,Daily,3,False,1

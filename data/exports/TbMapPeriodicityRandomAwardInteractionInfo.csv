@@ -1,0 +1,14 @@
+﻿name_en,StageCompCfgs,PeriodicityId,PeriodicityGroupId,AwardGroupId,StageResultComps,Action,ActionTime,Weight,IsFirstReward
+Rolla,,1,1,1,"{""ResultAward"":5}",22092,3.2,2,True
+Dawnium,,2,1,1,"{""ResultAwardStatusEffect"":4}",22093,2.5,16,True
+Affection Token,,3,1,1,"{""ResultAwardStatusEffect"":5}",22093,2.5,16,True
+Skill Shard Voucher,,4,1,1,"{""ResultAwardStatusEffect"":6}",22093,2.5,16,True
+Guild Token,,5,1,1,"{""ResultAwardStatusEffect"":7}",22093,2.5,16,True
+Balanced,,6,1,1,"{""ResultAwardStatusEffect"":8}",22094,2.5,14,True
+Arena Token,,7,1,1,"{""ResultAward"":6}",22092,3.2,20,True
+Iron Hammer,,100,1,2,"{""ResultAwardStatusEffect"":0}",22089,4.4,5,True
+Gold Pickaxe,,101,1,2,"{""ResultAwardStatusEffect"":1}",22090,3.8,25,True
+Worn Knuckles,,102,1,2,"{""ResultAwardStatusEffect"":2}",22091,3.8,70,True
+Sand Shovel,,103,3,1,"{""ResultAward"":0}",22089,4.4,5,True
+Greenwood Steps,,104,3,1,"{""ResultAward"":1}",22090,3.8,35,True
+Verdant Ridge,,105,3,1,"{""ResultAward"":2}",22091,3.8,60,True

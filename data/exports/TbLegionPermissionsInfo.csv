@@ -1,0 +1,5 @@
+﻿name_en,Permissions,LimitNumber,ImpeachPresidentActivity,ImpeachPresidentOfflineD,OperablePermissionsList,Icon
+,Normal,-1,0,4,[],
+,Manager,4,0,4,"[""Normal""]",UI/Legion/l_bg_post_manager
+,VicePresident,2,0,3,"[""Normal"",""Manager""]",UI/Legion/l_bg_post_vice-president
+,President,1,0,0,"[""Normal"",""Manager"",""VicePresident""]",UI/Legion/l_bg_post_president

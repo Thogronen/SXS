@@ -1,0 +1,14 @@
+﻿name_en,GachaType,ChestId,CostItemId,RewardScoreId,SourceOperate,ScoreRuleText,CountAchievementType,ScoreAchievementType,RecordHistory,ShowRedDotMinCount,GachaClassType
+Skill Chest,Skill,6000,110,251,SkillGacha,ui_skill_gacha_score_rule_text,SkillGacha,SkillGachaScoreCount,True,10,GoddessGacha
+Affection Chest,Friend,6001,3,252,FriendGacha,ui_friend_gacha_score_rule_text,FriendGacha,FriendGachaScoreCount,True,1,GoddessGacha
+Premium Skill Chest,SkillSenior,6002,118,253,SkillSeniorGacha,ui_skill_senior_gacha_score_rule_text,SkillSeniorGacha,SkillSeniorGachaScoreCount,True,10,GoddessGacha
+Fantomon Chest,Pet,6003,107,254,PetGacha,ui_pet_gacha_score_rule_text,PetGacha,PetGachaScoreCount,True,10,PetGacha
+Fine Chest,BlueTreasure,6201,301,250,BlueTreasureGacha,ui_open_precious_chest_get_score_rule_text,PreciousChestGacha,PreciousChestScoreCount,True,10,TreasureGacha
+Epic Chest,PurpleTreasure,6202,302,250,PurpleTreasureGacha,ui_open_precious_chest_get_score_rule_text,PreciousChestGacha,PreciousChestScoreCount,True,10,TreasureGacha
+Legendary Chest,OrangeTreasure,6203,303,250,OrangeTreasureGacha,ui_open_precious_chest_get_score_rule_text,PreciousChestGacha,PreciousChestScoreCount,True,10,TreasureGacha
+Mythic Chest,GoldTreasure,6204,304,250,GoldTreasureGacha,ui_open_precious_chest_get_score_rule_text,PreciousChestGacha,PreciousChestScoreCount,True,10,TreasureGacha
+Fire Chest,FireTreasure,6300,311,0,FireTreasureGacha,,OpenElementChestCount,None,True,10,TreasureGacha
+Water Chest,WaterTreasure,6301,311,0,WaterTreasureGacha,,OpenElementChestCount,None,True,10,TreasureGacha
+Wind Chest,WindTreasure,6302,311,0,WindTreasureGacha,,OpenElementChestCount,None,True,10,TreasureGacha
+Light Chest,LightTreasure,6303,311,0,LightTreasureGacha,,OpenElementChestCount,None,True,10,TreasureGacha
+Dark Chest,DarkTreasure,6304,311,0,DarkTreasureGacha,,OpenElementChestCount,None,True,10,TreasureGacha

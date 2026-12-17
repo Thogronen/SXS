@@ -1,0 +1,44 @@
+﻿name_en,EntityClassId,GroupId,MapClassId,AreaTag,GroundType,Tag,State,InteractionActionId,InteractionEntityActionId,RegionActivateActionId
+T2 Obsidian,5102,0,13,IgnoreKey,IgnoreKey,,0,22140,0,0
+Affection Chest,6001,0,0,IgnoreKey,IgnoreKey,,0,22031,0,0
+Premium Skill Chest,6002,0,0,IgnoreKey,IgnoreKey,,0,22031,0,0
+Stairway,6004,0,0,TowerA2,IgnoreKey,,0,22027,0,0
+Stairway,6004,0,0,TowerA2,IgnoreKey,,1,22027,0,0
+Mecha Summit,6103,0,0,IgnoreKey,IgnoreKey,,0,22039,0,0
+Aquorigin Shrine,6104,0,0,IgnoreKey,IgnoreKey,,0,22078,0,0
+Warlord's Rest,6107,0,0,IgnoreKey,IgnoreKey,,0,22037,0,0
+Nether Flame,6153,0,0,IgnoreKey,IgnoreKey,,0,22139,0,0
+Lotus Lamp,6154,0,0,IgnoreKey,IgnoreKey,,0,22027,0,0
+Aetherwing,6156,0,0,IgnoreKey,IgnoreKey,,1,22162,0,0
+Aetherwing,6158,0,0,IgnoreKey,IgnoreKey,,2,22177,0,0
+Stormy Altar,6690,0,12,IgnoreKey,IgnoreKey,,-1,22106,0,0
+Stormy Altar,6690,0,13,IgnoreKey,IgnoreKey,,-1,22107,0,0
+Recipe: Cheerful Greens,7051,0,0,IgnoreKey,IgnoreKey,,0,23021,23022,0
+Recipe: Cheerful Greens,7051,0,0,KitchenB,IgnoreKey,,0,23021,23025,0
+Amber - Reward,8365,0,0,IgnoreKey,IgnoreKey,,0,22088,22083,0
+Amber - Reward,8365,0,14,IgnoreKey,IgnoreKey,,0,22088,22083,0
+Sealed Stone Gate,8620,0,0,IgnoreKey,IgnoreKey,,0,22027,22029,0
+Sealed Stone Gate,8620,0,14,IgnoreKey,IgnoreKey,,0,22027,22144,0
+Vending Machine,8393,0,19,IgnoreKey,IgnoreKey,,0,22164,22166,0
+Vending Machine,8393,0,19,IgnoreKey,IgnoreKey,,1,22164,22167,0
+Vending Machine,8393,0,19,IgnoreKey,IgnoreKey,,2,22164,22175,0
+Vending Machine,8393,0,19,IgnoreKey,IgnoreKey,,3,22164,22168,0
+Vending Machine,8393,0,19,IgnoreKey,IgnoreKey,,4,22164,22176,0
+Vending Machine,8394,0,19,IgnoreKey,IgnoreKey,,0,22164,22168,0
+Vending Machine,8394,0,19,IgnoreKey,IgnoreKey,,1,22164,22174,0
+Vending Machine,8394,0,19,IgnoreKey,IgnoreKey,,2,22164,22166,0
+Vending Machine,8394,0,19,IgnoreKey,IgnoreKey,,3,22164,22176,0
+Vending Machine,8394,0,19,IgnoreKey,IgnoreKey,,4,22164,22175,0
+Vending Machine,8394,0,19,IgnoreKey,IgnoreKey,,5,22164,22176,0
+Hyper Portal,8655,0,19,IgnoreKey,IgnoreKey,,0,22101,0,0
+Hyper Portal,8655,0,19,IgnoreKey,IgnoreKey,,1,0,0,0
+Random Mythic Relic Chest - Ignis II,6580,0,21,IgnoreKey,IgnoreKey,,0,22203,0,0
+Random Mythic Relic Chest - Ignis III,6581,0,21,IgnoreKey,IgnoreKey,,0,22203,0,0
+Random Legendary Relic Chest - Aeperis I,6582,0,21,IgnoreKey,IgnoreKey,,0,22203,0,0
+Random Legendary Relic Chest - Aeperis II,6583,0,21,IgnoreKey,IgnoreKey,,0,22203,0,0
+Aeolian Prismite,8666,0,0,IgnoreKey,IgnoreKey,,0,22170,0,0
+Aeolian Prismite,8666,0,0,IgnoreKey,IgnoreKey,,1,22170,0,0
+Lumen Prismite,8673,0,0,IgnoreKey,IgnoreKey,,0,22170,0,0
+Lumen Prismite,8673,0,0,IgnoreKey,IgnoreKey,,1,22170,22213,0
+Pyro Prismite,8674,0,0,IgnoreKey,IgnoreKey,,0,22170,0,0
+Pyro Prismite,8674,0,0,IgnoreKey,IgnoreKey,,1,22170,22211,0

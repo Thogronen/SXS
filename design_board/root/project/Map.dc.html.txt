@@ -1,0 +1,414 @@
+% to win: only shown when you would not clear it for sure
++
+0.3
+0.4
+0.6
+1 of 4
+1,000
+1,005
+1,005 Rolla, 84 Raw Ore, 15 Dawnium, 5 Refined Ore
+1,080
+1,155
+1,180
+1,200
+1,296
+1,416
+1,500
+1,620
+1,709
+1,770
+1,900
+1,920
+1,950
+1.2
+10,000
+10,500
+100% explored
+102K
+1052K
+106K
+107K
+1084K
+11,000
+11,250
+114K
+12,000
+12,960
+120,000
+120K
+126K
+13,200
+130K
+132,000
+136K
+14,160
+14,400
+142K
+144,000
+146K
+15
+15,000
+152K
+156K
+16,415
+16,500
+160
+161K
+164K
+168K
+170K
+176K
+18,000
+181K
+187K
+191K
+192
+195K
+2 of 4
+2,000
+2,280
+2,340
+2,400
+2,520
+2,850
+2,925
+2.7
+202K
+21% explored
+210
+210K
+212/300
+218K
+22,800
+23,400
+230K
+237K
+24,000
+240
+242K
+248K
+252
+254K
+257K
+26% to win
+262K
+265
+270K
+274K
+276K
+280K
+284K
+286K
+292K
+297K
+3
+3 of 4
+3 pieces
+3% to win
+3,000
+3,180
+3,350 Rolla, 419 Raw Ore
+304K
+309K
+313K
+315
+315K
+318
+319K
+326K
+329K
+335
+335 Chrono Sand
+336K
+34
+350K
+368K
+375K
+384K
+398
+4,000
+4,020
+4,020 Rolla
+4,250
+4,500
+4,800
+4,980
+401K
+402
+415
+418K
+434K
+454K
+48,000
+495
+498
+5
+5,100
+5,400
+5,940
+502
+503 Battle Essence
+51,000
+54,000
+575
+594
+6
+6,000
+6,375
+6,750
+6,900
+622
+65.5K
+665
+690
+7,000
+7,500
+7,980
+742
+770
+798
+8,000
+8,400
+831
+84,000
+86% to win
+862
+9,000
+9,240
+9,600
+90,000
+924
+93.5K
+96,000
+97K
+998
+Abandoned Mine
+Aeperis
+Aethyris
+Apprentice I
+Apprentice II
+Apprentice III
+Aqualis
+Basic Treats
+Battle Essence
+Blighted Altar
+Blissisle
+Boulder Peninsula
+Boulder Plain
+Boulder Settlement
+Cactus Cliff
+Chalk Stone Shard
+Champion I
+Champion II
+Champion III
+Character
+Chestnut Cliff
+Chests
+Chrono Sand
+Cinder Ridge
+Cinder Ridge I
+Cinder Ridge II
+Cinder Ridge III
+Cinder Ridge IV
+Cinder Ridge IX
+Cinder Ridge V
+Cinder Ridge VI
+Cinder Ridge VII
+Cinder Ridge VIII
+Cinder Ridge X
+Cinder Ridge XI
+Cinder Ridge XII
+Cinder Ridge XIII
+Cinder Ridge XIV
+Cinder Ridge XV
+Cinder Ridge XVI
+Cinder Ridge XVII
+Cinder Ridge XVIII
+Cleared
+Cliff Camp
+Cliff Trove
+Coal Ball Mine
+Colossus Ruins
+Crate Highland
+Crate Hill
+Crate Ruins I
+Crate Ruins II
+Crate Ruins III
+Crate Ruins IV
+Crate Ruins V
+Dawnium
+Deluxe Treats
+Depleted Core
+Desert Oasis
+Detached Tail
+Elite I
+Elite II
+Elite III
+Enigma Abyss
+Enigma Gorge
+Eroded Isle
+Eroded Pillars
+Ethereal I
+Ethereal II
+Ethereal III
+Expert I
+Expert II
+Expert III
+Fortburg
+Gear (Rare)
+Gnoll Ridge
+Gold Mining
+Gold Mining ×1
+Gorge Guard
+Grand Arena
+Harpadia
+Hill Guard
+Ignis
+Inventory
+Iron Mining
+Jagged Gorge
+Jagged Wilds
+Lava Trove
+Lines: which regions connect
+Lizard Isle
+Loong Haven
+Loot
+Lost Vale
+Lumiriver
+Lv 45 · Elite I
+Lv 48
+Mantis Scythe
+Map
+Master I
+Master II
+Master III
+Mecha Summit
+Mine Chest
+Molten Stronghold
+Monster drops
+Mount Chestnut
+Mount Molten
+Needs Gateway Key
+Needs Golden Beetle
+Needs Lv 46
+Needs Lv 48
+Needs Lv 50
+Needs Lv 52
+Needs Lv 54
+Needs Lv 56
+Needs Lv 58
+Needs Lv 60
+Needs Lv 62
+Needs Lv 64
+Needs Lv 66
+Needs …: what blocks it
+Nimbus Isle
+No EXP here: EXP comes from the Bed and quests. Underlined amounts are for your Rank (Elite I); hover one to see every Rank.
+Not reached yet
+Oasis Ruins
+Oasis Throne
+Obsidian Guard
+Ocean Cliff
+Orchard Settlement
+Originisle
+Paragon I
+Paragon II
+Paragon III
+Passion Orchard
+Rank
+Rare Auroral Badge
+Raw Ore
+Rcmd Power 107,000
+Rcmd Power, coloured by how you compare:
+Reachable, not cleared
+Refined Ore
+Refuge Camp
+Region shapes, names, links, levels, Rcmd Power and blocks are the game's own. Which regions are cleared and the win chances are examples.
+Relics
+Repose Settlement
+Rift Riverbank
+Riskland Trove
+Roaming monster
+Roaming monster ×5
+Rolla
+Ruin Cluster
+Saint I
+Saint II
+Saint III
+Sand Cluster
+Sand Mining
+Sand Mining ×2
+Sand Vale
+Scaled Tail
+Searing Cliff
+Seaway
+Set where you are
+Shadow Gorge
+Simulator
+Skyfire Cliff
+Skyward Watchtower
+Small Chest
+Solar Highland
+Spawns
+Spawns by Rank
+Stone
+Stone Ruins I
+Stone Ruins II
+Stone Ruins IV
+Stormcliff
+Sunlit Wilderness
+Sunset Isle
+Sunset Wilderness
+SxS Planner
+Titan Mine
+Trove Guard
+Undercliff Gravel Beach
+Undercliff Ruins
+Vale Settlement
+Vale Trove
+Verdantglade
+Vine Corner
+Vine Wilderness
+Volcano Rift
+Volcano Watchtower
+Voyage Obelisk
+Vulture Cliff
+Watcher's Vale
+Water Supply Area
+Whaleback
+Wild Vale
+Wood
+You are in
+Your Rank is highlighted. Loot amounts that are underlined scale the same way.
+above all 4 steps
+below all
+not reached
+per 5⚡
+· Character Level 45 · Power 98,400
+· Rolla, Raw Ore, Chrono Sand, Battle Essence per 5⚡
+×1.6
+×10
+×10.8
+×100
+×11.8
+×110
+×120
+×19
+×19.5
+×2.1
+×2.65
+×20
+×3.35
+×4.15
+×4.95
+×40
+×42.5
+×45
+×5.75
+×6.65
+×7.7
+×70
+×75
+×80
+−
+▼ from Verdantglade

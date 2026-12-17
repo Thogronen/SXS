@@ -1,0 +1,13 @@
+﻿name_en,ClassId,SexClassId,FullBodyImageDict,HalfBodyImageDict,BgImage1,BgImage2,BgImage3,IsFlipShow
+Pristine Formal Attire,36001,36101,"{""Male"":""UI/Role/ImgNan_Fashion_3""}",,UI/PlayerInformation/PopUps/ImgFashion3_PopUps,UI/Team/TeamFashion/ImgFashion3_Team,,False
+High-Tech Combat Suit,36005,36105,"{""Male"":""UI/Role/ImgNan_Fashion_4""}",,UI/PlayerInformation/PopUps/ImgFashion4_PopUps,UI/Team/TeamFashion/ImgFashion4_Team,,False
+Oath of Valor,36009,36109,"{""Male"":""UI/Role/ImgNan_Fashion_2""}",,UI/PlayerInformation/PopUps/ImgFashion2_PopUps,UI/Team/TeamFashion/ImgFashion2_Team,,False
+Duke of Eternal Night,36010,36110,"{""Male"":""UI/Role/ImgNan_Fashion_5""}",,UI/PlayerInformation/PopUps/ImgFashion5_PopUps,UI/Team/TeamFashion/ImgFashion5_Team,,False
+Stellar Rite,36016,36116,"{""Male"":""UI/Role/ImgNan_Fashion_1""}","{""Male"":""UI/Role/ImgNan_Fashion_Banner_1""}",UI/PlayerInformation/PopUps/ImgFashion1_PopUps,UI/Team/TeamFashion/ImgFashion1_Team,UI/Team/TeamFashion/ImgFashion1_Team_Front,True
+Aether Mecha,36031,36131,"{""Male"":""UI/Role/ImgNan_Fashion_6""}","{""Male"":""UI/Role/ImgNan_Fashion_Banner_6""}",UI/PlayerInformation/PopUps/ImgFashion6_PopUps,UI/Team/TeamFashion/ImgFashion6_Team,UI/Team/TeamFashion/ImgFashion6_Team_Front,False
+Pristine Formal Attire,36101,36001,"{""Female"":""UI/Role/ImgNv_Fashion_3""}",,UI/PlayerInformation/PopUps/ImgFashion3_PopUps,UI/Team/TeamFashion/ImgFashion3_Team,,True
+High-Tech Combat Suit,36105,36005,"{""Female"":""UI/Role/ImgNv_Fashion_4""}",,UI/PlayerInformation/PopUps/ImgFashion4_PopUps,UI/Team/TeamFashion/ImgFashion4_Team,,False
+Oath of Valor,36109,36009,"{""Female"":""UI/Role/ImgNv_Fashion_2""}",,UI/PlayerInformation/PopUps/ImgFashion2_PopUps,UI/Team/TeamFashion/ImgFashion2_Team,,True
+Duke of Eternal Night,36110,36010,"{""Female"":""UI/Role/ImgNv_Fashion_5""}",,UI/PlayerInformation/PopUps/ImgFashion5_PopUps,UI/Team/TeamFashion/ImgFashion5_Team,,False
+Stellar Rite,36116,36016,"{""Female"":""UI/Role/ImgNv_Fashion_1""}","{""Female"":""UI/Role/ImgNv_Fashion_Banner_1""}",UI/PlayerInformation/PopUps/ImgFashion1_PopUps,UI/Team/TeamFashion/ImgFashion1_Team,UI/Team/TeamFashion/ImgFashion1_Team_Front,True
+Aether Mecha,36131,36031,"{""Female"":""UI/Role/ImgNv_Fashion_6""}","{""Female"":""UI/Role/ImgNv_Fashion_Banner_6""}",UI/PlayerInformation/PopUps/ImgFashion6_PopUps,UI/Team/TeamFashion/ImgFashion6_Team,UI/Team/TeamFashion/ImgFashion6_Team_Front,False

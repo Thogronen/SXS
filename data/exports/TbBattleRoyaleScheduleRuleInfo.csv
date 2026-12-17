@@ -1,0 +1,13 @@
+﻿name_en,RuleId,BattleRoyaleScheduleRuleType
+Rolla,1,AddBuff
+Dawnium,2,AddBuff
+Affection Token,3,VoteTime
+Skill Shard Voucher,4,VoteTime
+Guild Token,5,MonsterGroup
+Balanced,6,MonsterGroup
+Arena Token,7,FailureDownTimes
+Whispering Path,8,FailureDownTimes
+Land of Sleeping Stars,9,FailureDownTimes
+Land of Sleeping Stars,10,RecoverSeqSuccess
+Abundance Leaf,11,RecoverStaticRound
+Alloy Gear,12,RecoverSuccessTimes

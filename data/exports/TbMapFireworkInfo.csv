@@ -1,0 +1,7 @@
+﻿name_en,Id,EntityClassId,CostItems,RuleIds,ActionId,Order
+Rolla,1,7011,"{""3008"":1}",[73360],23007,2
+Dawnium,2,7011,"{""3009"":1}",[73360],23008,2
+Affection Token,3,7011,"{""3010"":1}",[73360],23009,2
+Skill Shard Voucher,4,7011,"{""3040"":1}",[73360],23026,1
+Guild Token,5,7011,"{""3041"":1}",[73360],23027,1
+Balanced,6,7011,"{""3042"":1}",[73360],23028,1
