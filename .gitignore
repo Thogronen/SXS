@@ -33,3 +33,7 @@ engine/test/*.rgba
 engine/test/search_cases.json
 engine/test/_tmp_*.json
 data/skills_import_*.json
+
+# Full game text (strings): from the game itself
+data/strings_en_zh.csv
+data/text/
