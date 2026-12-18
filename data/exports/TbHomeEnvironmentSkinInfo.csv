@@ -1,4 +1,0 @@
-﻿name_en,SkinItemId,EnvironmentType,PrefabName,IsDefault,Order,AppearanceBlackboardImagePath,ItemInfo
-Default Weather,4900,Weather,WeatherNormal,True,0,,
-Silver Winter,4901,Weather,WeatherSnow,False,1,,
-Evernight Mayhem,4902,Weather,WeatherNormal,False,2,,

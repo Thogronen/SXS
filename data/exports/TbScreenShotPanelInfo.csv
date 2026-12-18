@@ -1,3 +1,0 @@
-﻿name_en,Id,ConditionId,Priority,PrefabPath,IsDefault
-Rolla,1,0,0,UI/ScreenShot/ScreenShotPanel,True
-Dawnium,2,60000,100,UI/Activity/Halloween/Photo/HalloweenScreenShotPanel,False

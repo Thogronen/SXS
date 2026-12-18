@@ -1,2 +1,0 @@
-﻿name_en,FightThemeId,ConditionId,StageTypes,TriggerPercent,RtpcName,RtpcValue,UIPrefabPath,BgmConfigPath
-Rolla,1,30110,"[""DailyDungeon"",""SecretArea""]",0,BattleMusic,Activity_LuoTianYi_1,UI/Fight/FightMainPanel/ThemeNpc/FightThemeNpcLuoTianYi,

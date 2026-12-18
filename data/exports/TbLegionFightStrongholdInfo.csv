@@ -1,4 +1,0 @@
-﻿name_en,Type,Count,DestroyScore,AttackFixedContributionScore,AttackPermillageContributionScore,DestroyContributionScore
-,High,3,100,200,10,1000
-,Middle,6,50,200,6,600
-,Low,-1,10,200,3,300

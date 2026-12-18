@@ -1,4 +1,0 @@
-﻿name_en,DyeType,BaseH,BaseS,BaseV,HSVRangeList,FixedColorIdList,RandomWeightList,DyeSkinTypeInfoList
-,Complexion,30,32,96,"[0,360,0,100,0,100]","[1,2,3,4,5,6,7,8,9]","[10,10,10,10,1,1,1,1,1]","[{""SkinType"":""body"",""Channel"":1,""Index"":0,""VOffset"":0},{""SkinType"":""eye"",""Channel"":2,""Index"":0,""VOffset"":0},{""SkinType"":""ethnicity"",""Channel"":1,""Index"":0,""VOffset"":0}]"
-,Hair,45,25,99,"[0,360,0,100,0,100]","[101,102,103,104,105,106,107]","[10,10,10,10,10,10,10]","[{""SkinType"":""hair"",""Channel"":1,""Index"":0,""VOffset"":0},{""SkinType"":""ethnicity"",""Channel"":2,""Index"":0,""VOffset"":0},{""SkinType"":""ethnicity"",""Channel"":3,""Index"":0,""VOffset"":60}]"
-,Eye,206,48,90,"[0,360,0,100,0,100]","[201,202,203,204,205,206,207]","[10,10,10,10,10,10,10]","[{""SkinType"":""eye"",""Channel"":1,""Index"":0,""VOffset"":0}]"

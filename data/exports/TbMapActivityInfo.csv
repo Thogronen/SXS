@@ -1,5 +1,0 @@
-﻿name_en,MapDefaultStatus,SupportMapPublicRegion,SupportMapPrivateRegion,AllowPublicTeam,AllowPrivateTeam,BackEnterPreMap,ClassId,AccessibleCondition,DefEntryId,GmOnly
-Elderwood's Rest,Public,False,True,True,True,True,91,,101,False
-Quickcast Light,Public,True,False,True,True,True,94,,101,False
-Gold Pickaxe,Private,False,True,False,False,False,41099,,101,False
-Sylvan Veins,Public,True,False,True,False,True,98,,101,False

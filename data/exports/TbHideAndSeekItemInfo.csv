@@ -1,6 +1,0 @@
-﻿name_en,ItemId,SkillType,StatusEffectId,CanPickCamp,ActivityEntityClassId,ActivityEntityClassId_Ref,Icon,SkillNameKey
-Goddess Chronicles,1100,None,0,Hider,1100,,,
-Path to Immortality,1101,Buff,1101,Hider,1101,,UI/Halloween/ActivitySkill_1101,hide_and_seek_skill_name_1101
-Flavors of Kanstein,1103,Buff,1103,Hider,1103,,UI/Halloween/ActivitySkill_1103,hide_and_seek_skill_name_1103
-Jungle Fables,1104,Buff,1104,Hider,1104,,UI/Halloween/ActivitySkill_1104,hide_and_seek_skill_name_1104
-Jade Pavilion,1108,Buff,1108,Hider,1108,,UI/Halloween/ActivitySkill_1108,hide_and_seek_skill_name_1108

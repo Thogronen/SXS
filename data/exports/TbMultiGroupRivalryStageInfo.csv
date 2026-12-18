@@ -1,4 +1,0 @@
-﻿name_en,Id,StageId,UpArrayId,UpMonsterId,UpGuardId,UpGroupId,DownArrayId,DownMonsterId,DownGuardId,DownGroupId
-Conquest F200,21000,21000,4300,"[3245,3245,3246]",,"[1,2,3,4]",4300,"[3247,3247,3247]",,"[1,2,3,4]"
-Conquest F201,21001,21001,4301,"[3401,3404]",,"[1,2]",4302,"[3245,3246]",,"[1,2]"
-Conquest F202,21002,21002,4302,"[3245,3246]",,"[1,2]",4302,"[3245,3246]",,"[1,2]"

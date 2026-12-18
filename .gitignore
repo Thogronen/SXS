@@ -19,3 +19,17 @@ __pycache__/
 *.pyc
 .venv/
 .env
+
+# Never publish: decompiled game code, raw game binaries/dumps, and the user's own account data
+decompiled/
+apk_pull/
+work/
+data/json/
+data/exports/
+data/screens/
+data/fonts/
+notes/screenshots/
+engine/test/*.rgba
+engine/test/search_cases.json
+engine/test/_tmp_*.json
+data/skills_import_*.json

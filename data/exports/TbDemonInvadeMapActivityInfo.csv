@@ -1,4 +1,0 @@
-﻿name_en,DemonActivityClassId,DemonEntityClassId,MapCount,RandomProportion,DemonAppearProportions,DemonAppearDelay,LevelPlus,WithDirectionGuider,DirectionGuiderConditionId
-Frostflame Coin,21,5021,"{""11"":80,""12"":80,""13"":110,""14"":110,""17"":110,""19"":110,""21"":110,""23"":110}",0.5,"[0.5,0.6]","[2,4]",-3,False,0
-Eidolon,22,5022,"{""11"":30,""12"":35,""13"":40,""14"":40,""17"":40,""19"":40,""21"":40,""23"":40}",0.5,"[0.3,0.5]","[4,6]",1,False,0
-Wheel Ticket,23,5023,"{""11"":15,""12"":20,""13"":25,""14"":25,""17"":25,""19"":25,""21"":25,""23"":25}",0.5,"[0.3,0.5]","[6,8]",5,True,6003

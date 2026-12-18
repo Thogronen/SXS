@@ -1,2 +1,0 @@
-﻿name_en,GroupId,Memo,Tag,JsonPath,BodyPosList
-Rolla,1,森之国大豺狼加小豺狼,Test,Assets/Config/RawFile/MapPalette/GroupData/map_entity_group_1.json,"[{""X"":0,""Y"":0},{""X"":0,""Y"":1},{""X"":1,""Y"":0},{""X"":1,""Y"":1},{""X"":0,""Y"":-1},{""X"":2,""Y"":-1}]"

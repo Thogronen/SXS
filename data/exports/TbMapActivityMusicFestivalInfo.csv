@@ -1,4 +1,0 @@
-﻿name_en,TrackTag,SupportStageRegion,SupportScoringRegionSet,SupportActionWaitingTimeS,SupportScoringDurationS,StageRegion,StagePointEntityClassId,ClassId,AccessibleCondition,DefEntryId,GmOnly
-Primordial Loong,秦_音浪活动,2,[2],3,29.9,1,7003,92,"{""Ids"":[111,3020],""Jumpable"":null}",101,False
-Primordial Loong,秦_洛天依活动,2,"[1,2]",3,29.9,1,7003,93,"{""Ids"":[111,3020],""Jumpable"":null}",101,False
-Primordial Loong,秦_洛天依复刻,2,"[1,2]",3,29.9,1,7003,97,"{""Ids"":[111,3020],""Jumpable"":null}",101,False

@@ -1,5 +1,0 @@
-﻿name_en,Id,ContentIds,ItemIds,TargetAwardRuleIds,SelfAwardRuleIds,UIPrefab
-Rolla,1,"[10001,10002,10003,10004,10005]",[],[73416],[],UI/HomeVisit/BlessingCard/HomeBlessingCardNormal
-Dawnium,2,"[10001,10002,10003,10004,10005]",[3027],[10032],"[10030,10031]",UI/HomeVisit/BlessingCard/HomeBlessingCardNormal
-Affection Token,3,"[1,2,3,4,5]",[3026],[73416],"[73415,73417]",UI/HomeVisit/BlessingCard/HomeBlessingCardSpringFestival
-Skill Shard Voucher,4,"[11,12,13,14,15]",[3035],[74271],"[74270,74272]",UI/HomeVisit/BlessingCard/HomeBlessingCardChineseOdyssey

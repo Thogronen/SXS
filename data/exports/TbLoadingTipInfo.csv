@@ -1,8 +1,0 @@
-﻿name_en,ClassId,ConditionType,ConditionParam,SpecificScene,SpecificBgClassId,Condition
-Rolla,1,None,,map_11,0,
-Dawnium,2,None,,map_11,0,
-Affection Token,3,None,,,0,
-Skill Shard Voucher,4,None,,,0,
-Guild Token,5,None,,,0,
-Balanced,6,None,,,0,
-Arena Token,7,SubRank,{'SubRank':'Blackiron1'},,0,

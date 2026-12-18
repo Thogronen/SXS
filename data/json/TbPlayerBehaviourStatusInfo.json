@@ -1,1 +1,0 @@
-[{"StatusType":"Chat","Trigger":false,"RemoveWhenOffline":true},{"StatusType":"ChangeSkill","Trigger":false,"RemoveWhenOffline":true},{"StatusType":"EatCooking","Trigger":true,"RemoveWhenOffline":true},{"StatusType":"Battle","Trigger":false,"RemoveWhenOffline":false},{"StatusType":"Spectating","Trigger":false,"RemoveWhenOffline":true}]
