@@ -4,8 +4,8 @@ Data plan. The relic slice of the export is built (`scripts\wiki_export.py`); no
 
 ## 0. The short version
 - The site should read **one export** (entities + relations), never game tables.
-- Names and ids are in good shape. **Sources are not**: 46% of the 10,603 holdable rows have no source in `item_flows` (pools and monster skills left out; this includes unreleased rows).
-- Part of that gap was our scanner, not the game. Adding two skipped lists took relics with no source from 817 to 19 (done 12-23). Merged gear is still skipped: adding it would take gear with no source from 1,285 to 585.
+- Names and ids are in good shape. **Sources are not**: 40% of the 10,603 holdable rows have no source in `item_flows` (pools and monster skills left out; this includes unreleased rows).
+- Part of that gap was our scanner, not the game. Adding two skipped lists took relics with no source from 817 to 19 (done 12-23). Adding the gear shard merge took gear with no source from 1,285 to 585 (done 12-23).
 - Gear, gems and relic shards are still mostly unsourced. Those pages must say "source not known", not "none".
 
 ## Rule first: what players could never see is not shown (user, 2026-12-23)
@@ -57,7 +57,7 @@ The database has **no declared foreign keys**. `links` (1,204 rows) is inferred 
 | Gear set members | TbEquipInfo SuitId | checked (387 pieces, 72 sets). It is a **weighted roll** between sets, so the page says "can roll as" |
 | Recipe: ingredients to dish | TbCookingInfo Materials | checked (123 dishes are items) |
 | Merge | TbItemMergeInfo | checked (38) |
-| Gear made by merging | TbEquipPieceMergeInfo EquipIdList | **not in `item_flows`**; only source for 700 of its 783 items |
+| Gear made by merging | TbEquipPieceMergeInfo EquipIdList | in `item_flows` since 12-23; only source for 700 of its 783 items (Thor and Destiny shards have no starting source) |
 | Chest contents | TbChestInfo to reward rules | scanner; fixed vs random vs filtered differ, keep the distinction |
 | Can be auctioned / traded | TbAuctionGoodsInfo, TbTradingPostItemInfo | checked, 0 orphans; not in the ledger |
 | Companion friendship item, pet shard | TbNpcInfo, TbPetInfo | checked |
@@ -74,7 +74,7 @@ The database has **no declared foreign keys**. `links` (1,204 rows) is inferred 
 | Group | Rows | No source | English blank | No icon path |
 |---|---|---|---|---|
 | Currency | 88 | 9 | 11 | 6 |
-| Gear | 1,421 | 1,285 | 198 | 0 |
+| Gear | 1,421 | 585 | 198 | 0 |
 | Gem | 360 | 320 | 0 (240 are `DNT`) | 0 |
 | Relic | 1,644 | 19 | 265 | 0 |
 | Relic shard | 1,644 | 1,612 | 265 | 0 |
@@ -163,7 +163,7 @@ Likely first flags: monster names (developer memo), shard sources, anything from
 0. **Visibility register** (`data\wiki_visibility.csv`), from the 08:20 pass. The export reads it.
 1. **Smallest slice: relics (built 12-23; counts in `data\wiki\report.md`).** `wiki_export.py` with meta, relic and set entities, edges for set, shard, island prayer pool and region drop, plus `excluded.json` and `report.md`. Names, icons and links are the most solid here and the hub page exists. Done when every relic confirmed as visible shows its set and confirmed sources, nothing unchecked is in `public\`, and the report has 0 orphans.
 2. `wiki_diff.py` and the patch gates (**built 12-23**; the export keeps a copy per game version in `data\wiki\versions\`).
-3. Items index for search (**built 12-23**: every holdable item, with shop, chest and merge links and source types; monster and task links wait for names). Relic effect text and set bonuses are in too. Add the remaining skipped lists (gear merge first, then map object awards and recipe outputs) to `ledger.py`.
+3. Items index for search (**built 12-23**: every holdable item, with shop, chest and merge links and source types; monster and task links wait for names). Relic effect text and set bonuses are in too. Add the remaining skipped lists (map object awards and recipe outputs; gear merge is done) to `ledger.py`.
 4. Scanner sweep: a first pass is done (side session 12-23; small or mixed ids can be missed); trace the shop groups (2,791 offers), shard awards and gear drops.
 5. Dishes and recipes, pets, skills and charms (each has a hub page waiting).
 6. Gear and sets.
