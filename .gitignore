@@ -40,3 +40,7 @@ data/text/
 
 # Wiki export: game data, keep local until publishing is decided
 data/wiki/
+
+# Release gate: full game dumps and the public build copy stay local
+data/releases/
+data/public_root/

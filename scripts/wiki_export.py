@@ -7,12 +7,12 @@ public\\  only what data\\wiki_visibility.csv allows (game, play, rough); the on
 private\\ everything, for our own checks
 report.md counts, what was left out and why, broken links
 """
-import argparse, csv, datetime, json, os, shutil, sqlite3, sys
+import argparse, csv, datetime, json, os, re, shutil, sqlite3, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(ROOT, "data", "sxs.db")
 OUT = os.path.join(ROOT, "data", "wiki")
-SCHEMA = 2
+SCHEMA = 3
 PUBLIC = {"game", "play", "rough"}
 NAMES = os.path.join(ROOT, "data", "entities", "region_names.json")
 VERSION = os.path.join(ROOT, "data", "update_pull", "current_version.txt")
@@ -28,14 +28,28 @@ def quality_names():
         return {r["file_name"]: r["game_name"] for r in csv.DictReader(f) if r["group"] == "quality"}
 
 
+# the game's text by key (from the APK); the one text file public_build.py freezes with a release
+TEXT = os.path.join(ROOT, "data", "text", "resolved_keys.json")
+
+
+def game_text():
+    """text(key) -> the English the game prints for that key, tags removed, or None."""
+    with open(TEXT, encoding="utf-8") as f:
+        keys = json.load(f)["keys"]
+
+    def text(key):
+        t = (keys.get(key) or {}).get("5eaa2fd3")
+        t = " ".join(re.sub(r"<[^>]*>", "", t).split()) if t else None
+        return None if not t or t.startswith("DNT") else t
+    return text
+
+
 def why_out(name_en, name_zh):
     """Why a named row stays out of the public files, or None."""
     if name_en == "DNT" or "废弃" in (name_zh or ""):
         return "dead row"
     if "测试" in (name_zh or ""):
         return "test row"
-    if not name_en:
-        return "no English name"
     return None
 
 
@@ -83,9 +97,7 @@ def effects(entities):
 
 def build(db, with_effects):
     con = sqlite3.connect("file:%s?mode=ro" % os.path.abspath(db).replace("\\", "/"), uri=True)
-    reg, quality = register(), quality_names()
-    with open(NAMES, encoding="utf-8") as f:
-        maps = json.load(f)
+    reg, quality, text = register(), quality_names(), game_text()
     items = {r[0]: r[1:] for r in con.execute("select ClassId,Name_en,Name,Quality from TbItemInfo")}
 
     def shown(table, field):
@@ -93,8 +105,12 @@ def build(db, with_effects):
 
     entities, edges, excluded = {}, [], {}
 
-    def add(key, kind, name, reason=None, **fields):
-        entities[key] = dict(key=key, kind=kind, name=name, **fields)
+    def add(key, kind, name_key, fallback=None, reason=None, **fields):
+        """An entry is published only if the game has text for its name; ours is kept for the private side."""
+        name = text(name_key)
+        if not name:
+            reason, name_key = reason or "no game text", None
+        entities[key] = dict(key=key, kind=kind, name=name or fallback or None, text_key=name_key, **fields)
         if reason:
             excluded[key] = reason
 
@@ -104,16 +120,21 @@ def build(db, with_effects):
             if iid not in items:
                 return key                      # no such item: reported as a broken link
             en, zh, q = items[iid]
-            add(key, kind, en or None, why_out(en, zh), quality=quality.get(q, q),
+            for field, suffix in (("desc", "desc"), ("use", "func_desc")):
+                t = text("item_%d_%s" % (iid, suffix))
+                if t and "{" not in t:                  # templates need numbers filled in: not done here
+                    fields[field] = t
+            add(key, kind, "item_%d_name" % iid, en, why_out(en, zh), quality=quality.get(q, q),
                 icon=os.path.exists(os.path.join(ROOT, "data", "icons", "relics", "%d.png" % iid)), **fields)
         return key
 
+    def add_island(map_id):
+        add("map:%d" % map_id, "island", "Mainland_%d" % map_id)
+
     def add_region(map_id, region):
         key = "region:%d/%d" % (map_id, region)
-        island = maps.get(str(map_id), {})
-        name = island.get("regions", {}).get(str(region), [None])[0]
-        add(key, "region", name, None if name else "no region name", island="map:%d" % map_id)
-        add("map:%d" % map_id, "island", island.get("name_en"), None if island.get("name_en") else "no island name")
+        add(key, "region", "region_%d_%d" % (map_id, region), island="map:%d" % map_id)
+        add_island(map_id)
         return key
 
     def edge(source, rel, target, table, field):
@@ -132,8 +153,7 @@ def build(db, with_effects):
             edge("item:%d" % m, "member_of", relic_set, "TbTreasureSuitInfo", "Treasures")
 
     for map_id, pool in con.execute("select MapClassId,ChestGachaItems from TbTreasureGachaInfo order by ChestGachaId"):
-        island = maps.get(str(map_id), {}).get("name_en")
-        add("map:%d" % map_id, "island", island, None if island else "no island name")
+        add_island(map_id)
         for iid in json.loads(pool or "[]"):
             edge("item:%d" % iid, "in_prayer_pool", "map:%d" % map_id, "TbTreasureGachaInfo", "ChestGachaItems")
 
@@ -223,7 +243,11 @@ def main():
     broken = [e for e in edges if e["from"] not in entities or e["to"] not in entities]
     public = {k: v for k, v in entities.items() if k not in excluded}
     public_edges = [e for e in edges if e["from"] in public and e["to"] in public and e["basis"] in PUBLIC]
-    for folder, ents, links in (("public", public, public_edges), ("private", entities, edges)):
+    import release_gate                             # public files only from the released data: scripts\\public_build.py
+    targets = [("private", entities, edges)]
+    if release_gate.is_public_tree():
+        targets.insert(0, ("public", public, public_edges))
+    for folder, ents, links in targets:
         write(a.out, folder, "meta.json", meta)
         write(a.out, folder, "entities.json", [ents[k] for k in sorted(ents)])
         write(a.out, folder, "edges.json", links)
@@ -273,7 +297,7 @@ def main():
     assert not any(why in ("dead row", "test row") for k, why in excluded.items() if k in public)
     if current and os.path.abspath(a.out) == os.path.abspath(OUT):          # one copy per game version, for wiki_diff.py
         keep = os.path.join(OUT, "versions", version)
-        for folder in ("public", "private"):
+        for folder, _, _ in targets:
             shutil.copytree(os.path.join(OUT, folder), os.path.join(keep, folder), dirs_exist_ok=True)
 
 

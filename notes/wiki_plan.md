@@ -132,6 +132,8 @@ Split `edges` and `detail` by kind so a page loads only its part. The hub's plan
 | Non-island maps | MapType puzzle, hide-and-seek, activity | 164 of 379 |
 | Payment, GM, chat, mail tables | never exported (allow-list of tables, not a block-list) | |
 
+**Publish only what the game has text for** (user, 12-23). An entry is public only if the game text holds its name key (`item_<id>_name`, `Mainland_<map>`, `region_<map>_<region>`). Our text is from the 160_157112 APK, so entries added by the 173 update stay private until newer text is read.
+
 **Islands: show all of them** (user, 2026-12-23). The rest of this paragraph is the earlier state.
 
 **Unreleased is not solved.** `TbRegionReleaseTimeInfo` dates 46 of 208 US rows in 2050 or later (placeholders), but only 5 map regions point at a release group and I could not tie the rest to content. Later islands are fully present and translated in the tables. Which of them players may see is a choice, not something the data decides (question at the end). Recommended: give every entity an `island` or `season` field where it can be derived, and let the site fold away anything past a chosen point.
