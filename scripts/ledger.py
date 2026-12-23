@@ -182,6 +182,21 @@ def build_ledger(con, tables, keycols, item_en, zh2en):
         if sp in items:
             add(r["ClassId"], "TbTreasureInfo", str(r["ClassId"]), "reward", 1, 1, f"unlocked by collecting shard {sp}")
             add(sp, "TbTreasureInfo", str(r["ClassId"]), "cost", None, None, f"shards unlock/star treasure {r['ClassId']}")
+    # plain int lists of relic ids that the walk above does not see
+    for r in tables.get("TbTreasureGachaInfo", []):   # relic prayer pool, one per island
+        isle = zh2en.get(r.get("MainTitle")) or r.get("MainTitle")
+        for it in r.get("ChestGachaItems") or []:
+            add(it, "TbTreasureGachaInfo", str(r["ChestGachaId"]), "reward", None, None,
+                f"ChestGachaItems relic prayer, island map {r['MapClassId']} {isle}")
+    for r in tables.get("TbMapRegionInfo", []):
+        for it in r.get("DropItems") or []:
+            add(it, "TbMapRegionInfo", f"{r['ClassId']}/{r['Region']}", "drop", None, None,
+                f"DropItems map {r['ClassId']} region {r['Region']}")
+    for r in tables.get("TbEquipPieceMergeInfo", []):   # set shards -> one gear piece of the player's choice
+        shard, n = r["Id"], r["PieceMergeCount"]
+        for it in r.get("EquipIdList") or []:
+            add(it, "TbEquipPieceMergeInfo", str(shard), "reward", 1, 1, f"pick one, made from {n} of shard {shard}")
+        add(shard, "TbEquipPieceMergeInfo", str(shard), "cost", n, n, f"{n} shards combine into one gear piece")
     for k, r in enumerate(tables.get("TbItemMergeInfo", [])):   # Product / MaterialN / CountN columns
         rid = str(r.get("ProductId", k))
         add(r["ProductId"], "TbItemMergeInfo", rid, "reward", r.get("Count"), r.get("Count"), "merge product")

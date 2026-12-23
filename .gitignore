@@ -37,3 +37,6 @@ data/skills_import_*.json
 # Full game text (strings): from the game itself
 data/strings_en_zh.csv
 data/text/
+
+# Wiki export: game data, keep local until publishing is decided
+data/wiki/
