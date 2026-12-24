@@ -20,3 +20,15 @@ Shops restock weekly; Universal Legendary shards merge into Kels; skill-colour s
 
 ## Shops (PT028)
 One wallet per currency; each shop only takes its own: Arena Token -> Arena shop, Guild Token -> Guild shop, Dawnium -> Vault shop and donations, Summon Crystal -> Pet shop. The engine reads `bundle.econ.shops`; the site's Resources page can reuse the same table for every currency.
+
+## Potential (PT033)
+Profile `pets` gains `pot {pet: level 0-40}`, `shards {pet: spare shards}`, `slot {pet: "main"|"sub"}`; `fruit2` now defaults true. Engine: `potentialAdvice(P, PO, subScore, pets, E)` in `web\pet\plan.js`, with `PO = model.by_class[class].invest.potential[Purple|Orange|Gold]` = {cost, value, score by slot share 1.0/0.5 at levels 0,5,10,20,30,40} written by `scripts\pet_model.py`.
+
+## Aptitude and Potential (PT034; replaces the PT033 lines above)
+Profile `pets` keys: `slot {pet: main|sub}`, `apt {pet: blue-wool equivalents spent, 0-3018}`, `colour {pet: Purple|Orange|Gold|Red|Rainbow reached}`, `pot {pet: activated Potential level}`, `shards {pet: shards on hand}`. Engine `potentialAdvice(P, PO, subScore, pets, E, AP, SK)` in `web\pet\plan.js`; AP = by_class[class].invest.aptitude[Purple|Orange|Gold] {total, score[slot 1.0|0.5][potential 0|20|40][blue-eq]}, SK = model.skill[Epic|Legendary|Mythic][colour] (shards from the pet's own colour), PO = invest.potential (thresholds), all written by `scripts\pet_model.py`. Screenshot import later: skill colour and aptitude node levels from the pet screen.
+
+## 2026-12-18
+pet_model.json by_class.<cls>.invest gains aptitude_type {Attacker|Tank|Assistance: {Purple|Orange|Gold: {total, score}}} (aptitude = Tank, kept), apt_plan {type: {quality: [[node, from, to, cumulative cost, score]]}}; top level apt_nodes {ability: {node: [stat, page, [prev]]}} and apt_material {ability: [item ids]}. Pet rows carry abil (TbPetInfo.AbilityId); regions carry classes {line: in-game name}. No new profile keys (view state 'fpet' is not saved).
+
+## Additions (2026-12-18)
+by_region[island][class]: `res[pet][colour]` = [kill %, survive %, score]; `res_lv[level][pet][colour]` same at other skill levels; `skill_level` (= region pet level, max 100); `sub[pet]`; `lineup[0..5][0..3]` (0 = pets as obtained, 1..5 = at least Epic..Chroma colour; n subs); `invest` {share_cap, potential, aptitude_type}. Aegiswing is scored with its crit/accuracy buff.

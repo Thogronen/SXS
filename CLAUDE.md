@@ -10,6 +10,7 @@ Read-only analysis of decoded game tables. Never modify the game, touch servers,
 ## Commands (PowerShell, from C:\Github\SXS; plain `python`, not `-I`)
 ```
 python scripts\build_db.py                    # rebuild data\sxs.db from scratch (~10 s) + notes\schema.md + notes\ledger_report.md
+# the rebuild also loads all decoded_* and other export tables (scripts\extra_tables.py: every data\*.csv becomes a table); see notes\db_build.md
 python scripts\q.py item 57                   # item by id or name: sources and sinks (compact)
 python scripts\q.py item "Chrono Sand"        # by name (several matches: lists ids, details for first)
 python scripts\q.py find <text> [--limit N]   # items, skills, tasks, strings, table names

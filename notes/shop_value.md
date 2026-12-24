@@ -424,7 +424,7 @@ Data: `data\kingdom_offers.csv` (329 offers), built by `scripts\shop_wiki.py`. Q
 | Ignis (21) | Frostflame City (Saint I) | Frostflame Coin | 159-162 | later |
 | Aeperis (23) | region 101 (Ethereal I), story | coin 22, no English name | 163-166 | later |
 
-- Each shop has 4 levels; level 2, 3, 4 need 3,500 / 8,000 / 13,000 (T). That this is coins spent in that shop (1 coin = 1 exp) is U. Lower levels stay open, stock never resets (T). The NPC has no lock in the data; you must be able to walk there (U).
+- Each shop has 4 levels; level 2, 3, 4 need 3,500 / 8,000 / 13,000 (T). **Code-verified (C, `PlayerServiceProxyImpl.SyncShopLevelGroupPurchase`):** every purchase adds shop exp equal to the coins actually paid (after discount) x the level's weight 1; so 1 coin = 1 exp, a 100-coin Stellatie gives 100 exp, and no item gives a bonus. Level 4 is the maximum. Lower levels stay open, stock never resets (T). The NPC has no lock in the data; you must be able to walk there (U).
 - Par is 10 coins = 1 D of sticker value (T). Each discount is a one-entry list, so the price is fixed (T; the roll is C).
 
 **Offers, same template in all eight kingdoms** (T; keys, gifts, recipes, ingredients and looks differ by kingdom)
@@ -474,7 +474,18 @@ Data: `data\kingdom_offers.csv` (329 offers), built by `scripts\shop_wiki.py`. Q
 
 **Rank:** the buy and skip list does not change with rank (coins buy nothing else, and sticker prices are fixed). The Rolla-equivalent of a sticker D rises with the rank multiplier, and higher ranks raise the affinity cap for gifts.
 
+**Path to the maximum level (level 4): 13,000 coins paid in each kingdom (C).** Each level's own stock must be enough to reach the next threshold; it is, with filler:
+
+| Step | Stock at that level (coins) | Cumulative paid | Next threshold | Filler needed (par goods) |
+|---|---|---|---|---|
+| Level 1 | deals 2,600 + key 1,800 + key 3,000 + gifts, recipes, ingredients (unlimited gifts) | 2,600 | 3,500 | 900 |
+| Level 2 | deals 2,100 + key 1,800 + 3,000 + Lucky Ticket 3,000 + gifts | 6,500 (with the 900) | 8,000 | 1,500 |
+| Level 3 | deals 1,900 + Gateway Key, Lucky Ticket, gifts up to 4,500 | 9,900 | 13,000 | 3,100 |
+| Level 4 | deals 1,200 (unlock needs the 13,000 first) | 13,000 then 14,200 | max | none |
+
+So all 6,600 coins of level 1 to 3 deals count toward the 13,000, and 6,400 coins of par goods must fill the rest. Best filler: partner gifts (unlimited, permanent stats), then keys you need. Never take cooking ingredients as filler unless you cook. Time to level 4 with the one-time coins above and about 300 coins a day per kingdom (2 orders each, U split): Cinder Ridge (13,000 - 5,500) about 25 days, Verdantglade (13,000 - 3,800) about 31 days; both together about 29 days if all 4 daily orders go to whichever kingdom you are working on in turn (592 a day). Commission coins arrive only as fast as you finish orders, so finishing every one is what sets the pace.
+
 **Open questions**
-1. Does spending 1 coin give 1 shop exp? Check: buy the 100-coin Stellatie and read the shop bar.
+1. (Answered, C: 1 coin paid = 1 exp.)
 2. How many coins do you hold, and how do your commissions split between the two kingdoms?
 3. Do monsters you have cleared come back and drop coins again?

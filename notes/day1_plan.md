@@ -155,3 +155,9 @@ Season 1 runs days 12-46, Season 2 days 47-113 (T). Cart levels carry over betwe
 - How far day-1 XP actually goes (object XP totals per region).
 - Battle sim on day-1 bosses with starter gear.
 - Starting stamina and which dailies open at level 10.
+
+## 8. Corrections from the unlock lookup (notes\unlocks.md)
+- Dailies and weeklies: task rows say level 10 (weeklies 10 and 20), the Journal text says Apprentice III. Unresolved; check in game.
+- The Vendor Booth (General Store and Vault, with the free 30 stamina) needs level 18 plus the story SenSenThanks (Verdantglade III, level 14 region), not level 10. Day 1 will not have it before then.
+- Fight check (notes\entrance_fights.md): the Verdantglade XII entrance needs about level 31, so the route likely ends at XI, about level 26.
+

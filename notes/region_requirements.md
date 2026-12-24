@@ -136,3 +136,8 @@ Colour selector at the top. **Region level** (default): hue from blue (lowest le
 6. Whether recommended combat rating is enforced anywhere (only displayed).
 7. Season maps 422xx and the 17 Tag/activity conditions there: not processed.
 8. Region names in game text are not decoded (ids only).
+
+## Key items: where they come from (checked 2026-12-21, for the map redesign)
+- Gate objects are placed entities with map x,y (`entities.db` placement): Gateway Key gates (class 8638) 37 on maps 11-23; Boulder Blockade (8629, Magic Drill) 16; Vine Blockade (8628, Withering Potion) 11; Water Mine gates (8630) 15; Chaos Crystal (8646, Purifying Hammer) 5, all on Aethyris (17); Cloud Jade buildings (8641) 10; puzzle terminals (6501/6502) 128 + 149, most in dungeon maps 41xxx/42xxx. [V]
+- Overworld pickups: only the Gateway Key has placed pickups, 2 of them: map 11 instance 37 (class 8210) and map 12 instance 56 (class 8213, generic pickup classes whose item is set per instance). No other key item lies on the overworld in the decoded data. [V; per-instance pickups of other generic classes not exhaustively checked]
+- Shops: Gateway Key, Withering Potion, Magic Drill, Water Mine 3,000 region currency each (Abundance Leaf 11 / Alloy Gear 12 / Shimmer Scale 13 by region shop); Golden Beetle 50 Dawnium plus battle pass and many reward pools; Gateway Key also battle pass, wheel and reward pools; Magic Drill also the dig-sand gacha. Others (Cloud Jade, Purifying Hammer, hammers) shop and paid packs only. [V]

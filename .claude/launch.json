@@ -1,5 +1,7 @@
 {"version":"0.0.1","configurations":[
 {"name":"tiers","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8765","--bind","127.0.0.1","-d","notes"],"port":8765},
+{"name":"worldmap","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8766","--bind","127.0.0.1","-d","data/entities"],"port":8766},
+{"name":"hub-design","runtimeExecutable":"python","runtimeArgs":["scripts/hub_design/serve.py","8767"],"port":8767},
 {"name":"site","runtimeExecutable":"node","runtimeArgs":["site/node_modules/vite/bin/vite.js","preview","site","--port","4173","--strictPort","--host","127.0.0.1"],"port":4173},
 {"name":"site-dev","runtimeExecutable":"node","runtimeArgs":["site/node_modules/vite/bin/vite.js","site","--port","5173","--strictPort","--host","127.0.0.1"],"port":5173}
 ]}

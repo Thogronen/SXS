@@ -5,36 +5,38 @@ Pool rows (source_table TbRewardRuleInfo / TbRandomRewardInfo) are the pools the
 Chest items consume themselves (TbChestInfo.CostItems), so 'chest' sinks with no source usually mean the chest is obtained outside the tables.
 
 ## 17 idle treasures
-- 61010 Maneki Neko: sources=TbChestInfo[reward]x2, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63010 sources: NONE
-- 61011 Golden Divine Tree: sources=TbChestInfo[reward]x4, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63011 sources: NONE
-- 61021 溢流时砂: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63021 sources: NONE
-- 61110 Infinity Hourglass: sources=TbChestInfo[reward]x3, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63110 sources: NONE
+- 61010 Maneki Neko: sources=TbChestInfo[reward]x3, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63010 sources: NONE
+- 61011 Golden Divine Tree: sources=TbChestInfo[reward]x5, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63011 sources: NONE
+- 61021 溢流时砂: sources=TbChestInfo[reward]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63021 sources: NONE
+- 61110 Infinity Hourglass: sources=TbChestInfo[reward]x4, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63110 sources: NONE
 - 61111 Quintessence Vial: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63111 sources: NONE
 - 61119 不屈骑士假人: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63119 sources: NONE
-- 61210 Sanctified Essence: sources=TbShopGoodsInfo[shop_good]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63210 sources: TbChestInfox1
+- 61210 Sanctified Essence: sources=TbShopGoodsInfo[shop_good]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63210 sources: TbChestInfox2
 - 61218 Eonwood Remnant: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63218 sources: NONE
-- 61219 Flavor Bonanza: sources=TbChestInfo[reward]x2, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63219 sources: NONE
+- 61219 Flavor Bonanza: sources=TbChestInfo[reward]x3, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63219 sources: NONE
 - 61220 掘地者的风鸣: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63220 sources: NONE
-- 61221 招财猫宝龛: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63221 sources: NONE
-- 61310 Philosopher's Stone: sources=TbChestInfo[reward]x4, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63310 sources: NONE
-- 61311 Vitality Elixir: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63311 sources: NONE
-- 61319 Triumph Chime: sources=TbChestInfo[reward]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63319 sources: NONE
-- 61410 Primal Forge: sources=TbShopGoodsInfo[shop_good]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63410 sources: TbChestInfox1, TbDemonKingTopInfox8, TbRewardRuleInfox8
+- 61221 招财猫宝龛: sources=TbShopGoodsInfo[shop_good]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63221 sources: TbChestInfox1
+- 61310 Philosopher's Stone: sources=TbChestInfo[reward]x5, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63310 sources: NONE
+- 61311 Vitality Elixir: sources=TbAccumulatedPayAwardInfo[reward]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63311 sources: TbAccumulatedPayAwardInfox2
+- 61319 Triumph Chime: sources=TbChestInfo[reward]x2, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63319 sources: NONE
+- 61410 Primal Forge: sources=TbShopGoodsInfo[shop_good]x1, TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63410 sources: TbChestInfox2, TbDemonKingTopInfox8, TbRewardRuleInfox8
 - 61411 Godsmith Anvil: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63411 sources: NONE
 - 61418 Leyline Rock: sources=TbTreasureInfo[reward]x1; sinks=-; other=-. SHARD 63418 sources: NONE
 
 ## Sink-only items (spent somewhere, no source found), by type
-- TreasurePiece: 1200
-- Chest: 228
-- Badge: 30
+- TreasurePiece: 1442
+- Chest: 248
+- Badge: 34
 - Other: 3
+- NpcFriendship: 2
 - RandomReward: 1
-- NpcFriendship: 1
 - MonsterPassiveSkill: 1
+- BlessItem: 1
 - ActivityMoney: 1
 
 Non-chest sink-only examples:
 - 27 Iridescent Seashell [ActivityMoney]
+- 105 星愿之瓶 [BlessItem]
 - 350 Warrior Badge [Badge]
 - 351 Mage Badge [Badge]
 - 352 Knight Badge [Badge]
@@ -65,7 +67,12 @@ Non-chest sink-only examples:
 - 377 Infernifer Badge [Badge]
 - 378 Entropist Badge [Badge]
 - 379 Omnifex Badge [Badge]
+- 380 救世天骑徽章 [Badge]
+- 381 末日魔刃徽章 [Badge]
+- 382 终焉大师徽章 [Badge]
+- 383 永恒智者徽章 [Badge]
 - 1201 Affinity: Akane [NpcFriendship]
+- 1801 白井黑子的好感 [NpcFriendship]
 - 2246 高能宝石·火 [Other]
 - 2247 高能宝石·光 [Other]
 - 2248 高能宝石·暗 [Other]
@@ -84,62 +91,56 @@ Non-chest sink-only examples:
 - 63022 砺战的石塑像碎片 [TreasurePiece]
 - 63023 星序寄隅碎片 [TreasurePiece]
 - 63024 耀界护封镜碎片 [TreasurePiece]
+- 63026 遥控器碎片 [TreasurePiece]
+- 63027 呱太挂件碎片 [TreasurePiece]
 - 63110 Infinity Hourglass Shard [TreasurePiece]
 - 63111 Quintessence Vial Shard [TreasurePiece]
-- 63116 Bauhinia Crown Shard [TreasurePiece]
-- 63117 厄言童话碎片 [TreasurePiece]
-- 63119 不屈骑士假人碎片 [TreasurePiece]
-- 63120 紫樱花饰碎片 [TreasurePiece]
-- 63216 Travel Bag Shard [TreasurePiece]
-- 63217 Inspirational Poms Shard [TreasurePiece]
-- 63218 Eonwood Remnant Shard [TreasurePiece]
-- 63219 Flavor Bonanza Shard [TreasurePiece]
 
 ## Source-only items (obtainable, never spent), by type (top 12)
-- Treasure: 1399
-- RandomReward: 1267
-- SecondWeaponAppearance: 308
-- MainWeaponAppearance: 250
-- Other: 223
-- ActiveSkill: 206
-- ActiveSkillPiece: 190
-- PassiveSkill: 188
-- PassiveSkillPiece: 186
-- ClothesAppearance: 167
-- HeadAppearance: 154
-- HairAppearance: 154
+- Treasure: 1644
+- RandomReward: 1443
+- SecondWeaponAppearance: 325
+- MainWeaponAppearance: 263
+- Other: 257
+- ActiveSkill: 234
+- ActiveSkillPiece: 214
+- PassiveSkill: 212
+- PassiveSkillPiece: 210
+- ClothesAppearance: 175
+- HeadAppearance: 165
+- Wand: 164
 
 ## Never referenced at all (no flow row of any role), by type (top 12)
-- MonsterActiveSkill: 1125
-- RandomReward: 739
-- TreasureSuit: 333
+- MonsterActiveSkill: 1209
+- RandomReward: 882
+- TreasureSuit: 393
 - Gem: 320
-- MonsterPassiveSkill: 253
-- PropPassiveSkill: 78
+- MonsterPassiveSkill: 286
+- PropPassiveSkill: 89
 - LegionHangUpTool: 30
 - SecondWeaponAppearance: 28
 - ClothesAppearance: 25
 - MainWeaponAppearance: 23
+- SkillSkin: 22
 - EntitySkill: 19
-- SkillSkin: 18
 
 ## Known ids
-- 1 Rolla: sources 3868 rows/28 tables; sinks 3405 rows/5 tables
-- 2 Dawnium: sources 7802 rows/47 tables; sinks 524 rows/8 tables
-- 15 Luminium: sources 2282 rows/15 tables; sinks 0 rows/0 tables
-- 57 Stamina: sources 97 rows/12 tables; sinks 4 rows/1 tables
-- 100 Iron Hammer: sources 1403 rows/19 tables; sinks 1 rows/1 tables
-- 101 Gold Pickaxe: sources 1393 rows/18 tables; sinks 1 rows/1 tables
-- 102 Worn Knuckles: sources 1305 rows/19 tables; sinks 1 rows/1 tables
-- 103 Sand Shovel: sources 1285 rows/19 tables; sinks 1 rows/1 tables
-- 110 Stellatie: sources 3363 rows/45 tables; sinks 2 rows/2 tables
-- 120 Temporal Crystal: sources 124 rows/8 tables; sinks 0 rows/0 tables
+- 1 Rolla: sources 4211 rows/28 tables; sinks 4086 rows/5 tables
+- 2 Dawnium: sources 9036 rows/47 tables; sinks 579 rows/8 tables
+- 15 Luminium: sources 2664 rows/16 tables; sinks 0 rows/0 tables
+- 57 Stamina: sources 107 rows/12 tables; sinks 4 rows/1 tables
+- 100 Iron Hammer: sources 1576 rows/19 tables; sinks 1 rows/1 tables
+- 101 Gold Pickaxe: sources 1559 rows/18 tables; sinks 1 rows/1 tables
+- 102 Worn Knuckles: sources 1457 rows/19 tables; sinks 1 rows/1 tables
+- 103 Sand Shovel: sources 1439 rows/19 tables; sinks 1 rows/1 tables
+- 110 Stellatie: sources 3684 rows/46 tables; sinks 2 rows/2 tables
+- 120 Temporal Crystal: sources 142 rows/8 tables; sinks 0 rows/0 tables
 - 40500 Bellflower: sources 3 rows/1 tables; sinks 14 rows/1 tables
 - 40501 Copper Rose: sources 3 rows/1 tables; sinks 0 rows/0 tables
 - 40502 Ocean's Tear: sources 2 rows/1 tables; sinks 0 rows/0 tables
 - 40503 Misty Dream: sources 2 rows/1 tables; sinks 0 rows/0 tables
-- 41301 Refined Ore: sources 3652 rows/18 tables; sinks 0 rows/0 tables
-- 41400 Chrono Sand: sources 1082 rows/17 tables; sinks 4 rows/2 tables
-- 41401 Rare Chrono Sand: sources 1079 rows/9 tables; sinks 22 rows/3 tables
-- 42000 Stone: sources 299 rows/10 tables; sinks 3024 rows/1 tables
-- 42001 Wood: sources 293 rows/10 tables; sinks 3024 rows/1 tables
+- 41301 Refined Ore: sources 4137 rows/18 tables; sinks 0 rows/0 tables
+- 41400 Chrono Sand: sources 1224 rows/17 tables; sinks 4 rows/2 tables
+- 41401 Rare Chrono Sand: sources 1233 rows/9 tables; sinks 22 rows/3 tables
+- 42000 Stone: sources 336 rows/10 tables; sinks 3654 rows/1 tables
+- 42001 Wood: sources 330 rows/10 tables; sinks 3654 rows/1 tables

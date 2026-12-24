@@ -156,3 +156,11 @@ Turns to clear, enemies dying (16 seeds):
 | Blazing Fire Ring, Fireball, Lightning Chain, Wind's Delight | 6.3 | 7.9 | 16.5 | 14 | 12 |
 
 Use the second for trash packs, the first for anything with a boss. Cyclone, Fire Ring, Wind's, Chain is about equal to the second. Charms unchanged (Aura beats Gale Shield by 15-24% damage if Aura's guessed 40% ATK is right; Elemental Harmony ties Mana Surge). Lightning Chain has no hit entity: range 4 and 8 chains from its description.
+
+## After unlocking Void Bubble, Raging Wildfire, Energy Burst (S, 2026-12-17, grid, immortal dummies, damage over 12 turns)
+Best sets from all 1,820 (16 attack skills incl. Fiery Star Trail and Light of Dawn as voucher candidates; voucher = 30 shards, Orange unlock = 90):
+- Packs, owned skills only: Fireball > Lightning Chain > Blazing Fire Ring > Wind's Delight.
+- Bosses, owned only: Flame Jet > Wind's Delight > Water Shot > Tempest Sphere.
+- Adding Fiery Star Trail: packs +22%, bosses -1% (+3% with Raging Wildfire). Adding Light of Dawn: packs +6%, bosses +6.5%. Both: packs +24%, bosses +2%.
+- Charms: Raging Wildfire instead of Mana Surge: packs +6.6%, bosses +1%. Energy Burst is in no best set. Void Bubble's value is survival, not measured here.
+- Not evaluated: using shards to rank up existing skills instead. Current skill ranks unknown.
