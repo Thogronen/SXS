@@ -25,12 +25,17 @@ export class LocalStore {
 }
 
 /** source: the worker library as text, or a function that makes a worker (see Pool). */
-export function startPage({ page, game, rules }, source, store = new LocalStore()) {
+/** relic_values (optional): the build-time values file (scripts/relic_values.py). With it the relic gains are looked up, not calculated;
+ *  without it (the single-file page, or ?model=old on the site) the workers calculate them as before. */
+export function startPage({ page, game, rules, wasm, relic_values }, source, store = new LocalStore()) {
+  const pre = relic_values || null;
   const { T, KINDS } = R;
 
   // ---------------------------------------------------------------- choices
   const owned = new Map(Object.entries(store.relics()));
-  const state = { island: 1, cls: "Any", mode: "PvE", view: "Relics", from: new Set([1]), own: "all", elem: undefined,
+  // store.island / store.setIsland (optional, the site's shared setup): island as 1-based number
+  const startIsland = Math.min(Math.max(0, (store.island?.() ?? 2) - 1), page.islands.length - 1);
+  const state = { island: startIsland, cls: "Any", mode: "PvE", view: "Relics", from: new Set([startIsland]), own: "all", elem: undefined,
     marking: false, maxStars: load("sxs-maxstars", 6), sheet: store.stats() };
   const owns = (id) => owned.has(String(id));
   const stars = (id) => Number(owned.get(String(id)) || 0);
@@ -39,12 +44,14 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
   function makeView() {                    // a new object each draw: the rules cache their yardsticks on it
     const mode = state.mode;
     return { page, island: state.island, cls: state.cls, mode, maxStars: state.maxStars, marking: state.marking, stars,
-      gain: (island, cls, id, s) => pool.results[`${island}|${cls}|${mode}`]?.g[id]?.[s] };
+      gain: pre ? (island, cls, id, s) => pre.values[island]?.[mode]?.[cls]?.[id]?.[s]
+        : (island, cls, id, s) => pool.results[`${island}|${cls}|${mode}`]?.g[id]?.[s] };
   }
   function newPool() {
     pool?.stop();
+    if (pre) { pool = { results: {}, want() {}, stop() {} }; return; }          // nothing to calculate: values and sets come from the file
     const { relics, special, ...slim } = page;               // workers need no icons or texts
-    pool = new Pool(source, { game, rules, page: slim, sheet: state.sheet }, () => refresh(),
+    pool = new Pool(source, { game, rules, page: slim, sheet: state.sheet, wasm }, () => refresh(),
       (message) => status(`Calculation failed: ${message}`));
   }
 
@@ -56,6 +63,9 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
 
   /** { first: needed before drawing, then: fills in the star upgrades } as worker tasks. */
   function needs() {
+    return pre ? { first: [], then: [] } : needsAll();
+  }
+  function needsAll() {
     const first = [], then = [];
     const jobs = [[state.island, R.chosen(view)]];
     if (state.island > 0) {                // "was tier X" compares with the region before
@@ -296,7 +306,7 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
     const gains = (s, i) => {
       const lines = R.chosen(view);
       return [["kill", "faster kills"], ["live", "longer survival"]].map(([k, title], j) => {
-        const v = (lines.reduce((x, c) => x + pool.results[`${state.island}|${c}|${state.mode}`].sets[s.id][0][i][j], 0) / lines.length)
+        const v = (lines.reduce((x, c) => x + (pre ? pre.sets[state.island][state.mode][c] : pool.results[`${state.island}|${c}|${state.mode}`].sets)[s.id][0][i][j], 0) / lines.length)
           .toFixed(1).replace("-0.0", "0.0");
         return el("td", { className: "gain" + (+v ? "" : " zero") }, v + "%", el("img", { src: STAT[k], alt: title, title, className: "stat_i" }));
       });
@@ -344,16 +354,19 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
   }
 
   // ---------------------------------------------------------------- controls
+  function goIsland(value) {                     // keep the set regions within reach, and show the new one
+    const all = state.from.size === state.island + 1;
+    state.from = new Set(page.islands.map((_, i) => i).filter(i => i <= value && (all || i === value || state.from.has(i))));
+    state.island = value;
+    if (state.cls !== "Any" && !classes()[state.cls]) state.cls = "Any";
+  }
+
   function controls() {
     const bar = (key, options) => el("div", { className: "bar" }, ...options.map(([value, ...label]) => {
       const b = el("button", { className: "chip", ariaPressed: String(state[key] === value) }, ...label);
       b.addEventListener("click", () => {
-        if (key === "island") {                      // keep the set regions within reach, and show the new one
-          const all = state.from.size === state.island + 1;
-          state.from = new Set(page.islands.map((_, i) => i).filter(i => i <= value && (all || i === value || state.from.has(i))));
-        }
-        state[key] = value;
-        if (key === "island" && state.cls !== "Any" && !classes()[state.cls]) state.cls = "Any";
+        if (key === "island") { goIsland(value); store.setIsland?.(value + 1); }
+        else state[key] = value;
         if (key === "maxStars") save("sxs-maxstars", value);
         refresh(true, key === "island");
       });
@@ -389,6 +402,17 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
       row("Fight", bar("mode", [["PvE", "PvE"], ["PvP", "PvP"]])),
       row("Stats", inputs),
       row("Show", bar("own", [["all", "Everything"], ["owned", `Only mine (${owned.size})`]]), mark));
+    if (state.marking) {         // quick fill: far fewer taps than marking relics one by one
+      const quick = (text, run) => {
+        const b = el("button", { className: "chip", textContent: text });
+        b.addEventListener("click", () => { run(); store.setRelics(Object.fromEntries(owned)); refresh(true); });
+        return b;
+      };
+      const upTo = Object.keys(page.relics).filter(i => page.relics[i].island <= state.island && !page.relics[i].task);
+      box.append(row("Quick fill",
+        quick(`Own all up to here (${upTo.length}), keep stars`, () => upTo.forEach(i => { if (!owned.has(i)) owned.set(i, 0); })),
+        quick("Clear all marks", () => owned.clear())));
+    }
     // several regions at once, up to the chosen one; at least one stays on
     const fromBar = () => {
       const reached = page.islands.slice(0, state.island + 1).map((_, i) => i);
@@ -403,6 +427,8 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
           return chip(page.islands[i].name, state.from.has(i), !state.from.has(i) ? [...state.from, i] : rest.length ? rest : [i]);
         }));
     };
+    if (pre) box.append(el("div", { className: "howto" }, el("b", { textContent: "Values from the build, simulated, not checked against the game." }),
+      el("div", { textContent: (pre.character?.model || "") + ". Regions 4 to 8 are unchecked. Your stat inputs do not change these values (the stats of each region come from its recommended combat rating)." })));
     if (state.view === "Sets") box.append(row("Sets from", fromBar()));
     if (state.view === "Relics") box.append(row("Stars up to", bar("maxStars", [0, 1, 2, 3, 4, 5, 6].map(s => [s, s + "★"]))),
       el("div", { className: "howto" },
@@ -498,7 +524,10 @@ export function startPage({ page, game, rules }, source, store = new LocalStore(
     for (const [id, s] of Object.entries(store.relics())) owned.set(id, s);
     const sheet = store.stats();
     if (JSON.stringify(sheet) !== JSON.stringify(state.sheet)) { state.sheet = sheet; newPool(); }
-    refresh(true);
+    const island = store.island?.();
+    const moved = island !== undefined && island - 1 !== state.island && island - 1 < page.islands.length;
+    if (moved) goIsland(island - 1);
+    refresh(true, moved);
   }
 
   newPool();

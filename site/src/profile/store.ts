@@ -1,5 +1,5 @@
 // Keeps the profile in browser storage and tells pages when it changes.
-import { emptyProfile, formatProfile, parseProfile, type Profile } from "./schema.ts";
+import { emptyProfile, formatProfile, parseProfile, type Context, type Profile } from "./schema.ts";
 
 const KEY = "sxs-profile";
 
@@ -50,6 +50,18 @@ export class ProfileStore {
       this.problem = "This browser is not keeping your profile (storage is blocked or full). Export it to keep it.";
     }
     this.notify();
+  }
+
+  /** The shared Island / Class / Mode setup. */
+  context(): Readonly<Context> { return this.profile.context; }
+
+  /** Change part of the shared setup; undefined clears a field. Saves and tells pages only when something changed. */
+  setContext(change: Partial<Context>): void {
+    const next: Context = { ...this.profile.context };
+    for (const [k, v] of Object.entries(change) as [keyof Context, unknown][])
+      v === undefined ? delete next[k] : (next as Record<string, unknown>)[k] = v;
+    if (JSON.stringify(next) === JSON.stringify(this.profile.context)) return;
+    this.update(p => { p.context = next; });
   }
 
   /** Another tab saved the profile. */

@@ -11,9 +11,11 @@ const full: Profile = {
   gear: [{ item: 30001, level: 12 }, { item: 30002 }],
   inventory: { "1": 500000, "57": 300 },
   skills: { "10036": { rank: 6, level: 38 } },
+  charms: {},
   companions: { Killian: 20 },
   pets: { Falko: { level: 30 } },
   progress: { region: 2 },
+  context: { island: 3, cls: "Sorcerer", mode: "Bosses", ownedOnly: true },
 };
 
 for (const p of [emptyProfile(), full]) {
@@ -31,6 +33,11 @@ bad({ relics: { abc: 1 } }, /relics/);
 bad({ stats: { Attack: "9" } }, /stats Attack/);
 bad({ gear: {} }, /gear/);
 bad({ gear: [{ level: 1 }] }, /gear 1/);
+bad({ context: { island: 9 } }, /context island/);
+bad({ context: { mode: "PvE" } }, /context mode/);
+bad({ context: { ownedOnly: 1 } }, /context ownedOnly/);
+// a profile saved before the shared setup existed still reads
+{ const { context, ...old } = full; assert.deepEqual(parseProfile(JSON.stringify(old)).context, {}); }
 assert.equal("extra" in parseProfile(JSON.stringify({ ...full, extra: 1 })), false);
 
 // the store: saves, survives a reload, and keeps an unreadable profile aside
@@ -43,5 +50,24 @@ const store = new ProfileStore(storage);
 assert.deepEqual(store.get(), emptyProfile());
 assert.equal(data.get("sxs-profile-unreadable"), "{broken");
 assert.match(store.problem, /could not be read/);
+
+// the shared setup: kept across a reload, partial changes merge, no save when nothing changes
+{
+  const kept = new Map<string, string>();
+  let writes = 0;
+  const st = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { writes++; kept.set(k, v); } };
+  const a = new ProfileStore(st);
+  let told = 0;
+  a.subscribe(() => told++);
+  a.setContext({ island: 4, mode: "PvP_Arena" });
+  a.setContext({ cls: "Sage" });
+  assert.deepEqual(new ProfileStore(st).context(), { island: 4, mode: "PvP_Arena", cls: "Sage" });
+  const before = writes;
+  a.setContext({ island: 4 });
+  assert.equal(writes, before);
+  assert.equal(told, 2);
+  a.setContext({ cls: undefined });
+  assert.deepEqual(new ProfileStore(st).context(), { island: 4, mode: "PvP_Arena" });
+}
 
 console.log("profile: all checks pass");

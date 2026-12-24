@@ -9,7 +9,9 @@
 <nav aria-label="Pages">
 <strong>SxS planner</strong>
 <a href="#/relics">Relics</a>
-<a href="#/build">Techniques</a>
+<a href="#/pets">Pets</a>
+<a href="#/skills">Skills</a>
+<a href="#/planner">Planner</a>
 <a href="#/account">My account</a>
 </nav>
 <p id="loading" class="dim" role="status">Loading…</p>
@@ -28,8 +30,14 @@
 <p><b>Where the numbers come from:</b> a simulated fight is run with and without the relic, and the two are compared. Only the damage formula has been checked in game, against two hits. Classes from island 3 onwards reuse their island 2 class's skills, so their new skills are not counted. Against monsters means this island's region bosses, with the elements their skill text names and their own resistances; their special mechanics are not simulated. Task relics are tiered as if their task were finished.</p>
 </details>
 </main>
-<main id="page-build" hidden></main>
+<main id="page-pets" hidden></main>
 <main id="page-account" hidden></main>
+<main id="page-planner" hidden></main>
+<main id="page-skills" hidden></main>
+<footer class="ds-footer">
+  <span>Fan-made Sword x Staff planner · all calculations and profile data stay local in your browser.</span>
+  <span>Certainty key: <abbr class="sure sure-T" title="from the game's tables">T</abbr> table · <abbr class="sure sure-M" title="measured or modelled">M</abbr> model · <abbr class="sure sure-A" title="assumed, not checked">A</abbr> assumed</span>
+</footer>
 <div id="tip" hidden></div>
 <script type="module" src="./src/main.ts"></script>
 </body>

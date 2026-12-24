@@ -1,0 +1,466 @@
+/* ==========================================================================
+   SxS Design System — Reusable Component Styles
+   Classes prefixed with `ds-` avoid collisions with legacy web/style.css.
+   ========================================================================== */
+
+/* ---- Shared Context Bar (Island / Class / Mode / Owned) ---------------- */
+.ds-context {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-3);
+  margin: var(--sp-2) 0 var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.ds-context-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.ds-context-label {
+  width: 62px;
+  flex: none;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Chip Row ----------------------------------------------------------- */
+.ds-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-chip {
+  font: inherit;
+  font-size: var(--font-xs);
+  line-height: 1.25;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.12s ease, border-color 0.12s ease;
+}
+
+.ds-chip:hover {
+  border-color: var(--dim);
+}
+
+.ds-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.ds-chip-sub {
+  opacity: 0.72;
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+/* ---- Sub-view Tabs ------------------------------------------------------ */
+.ds-subtabs {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  border-bottom: 2px solid var(--line);
+  margin: var(--sp-2) 0 var(--sp-3);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ds-subtabs button {
+  font: 700 var(--font-sm)/1.3 system-ui, sans-serif;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 8px 16px;
+  color: var(--dim);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ds-subtabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ---- Section Card ------------------------------------------------------- */
+.ds-section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-3) var(--sp-4);
+  margin: var(--sp-3) 0;
+}
+
+.ds-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.ds-section-head h2 {
+  font-size: 16px;
+  margin: 0;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-section-sub {
+  font-size: var(--font-xs);
+  color: var(--dim);
+}
+
+.ds-section-body {
+  min-width: 0;
+}
+
+/* ---- Inline Info Pill --------------------------------------------------- */
+.ds-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-xs);
+  line-height: 1.2;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.ds-pill-tier {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ds-pill-ok {
+  border-color: var(--sure-T);
+  color: var(--sure-T);
+}
+
+.ds-pill-warn {
+  border-color: var(--sure-A);
+  color: var(--sure-A);
+}
+
+/* ---- Lineup / Loadout Grid (4-slot Pets, 4-slot Skills, 4pc Gear) ------- */
+.ds-lineup {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.ds-lineup-slot {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--q, var(--line));
+  border-radius: var(--radius-md);
+  padding: var(--sp-2) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ds-lineup-label {
+  font-size: var(--font-xs);
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.ds-lineup-title {
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-lineup-note {
+  font-size: var(--font-xs);
+  color: var(--dim);
+}
+
+/* ---- Tier Board & Entity Card ------------------------------------------- */
+.ds-tier-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.ds-tier-row {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--sp-2);
+  background: var(--bg);
+}
+
+.ds-tier-badge {
+  width: 42px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-lg);
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--tier-color, var(--ink));
+}
+
+.ds-tier-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-card {
+  position: relative;
+  width: 148px;
+  text-align: left;
+  font: inherit;
+  font-size: var(--font-xs);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--q, var(--line));
+  border-radius: var(--radius-md);
+  padding: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.08s ease;
+}
+
+.ds-card:hover {
+  border-color: var(--dim);
+}
+
+.ds-card.ds-selected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.ds-card.ds-owned .ds-card-own {
+  color: var(--sure-T);
+  font-weight: 800;
+}
+
+.ds-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ds-card-name {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-card-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  flex: none;
+}
+
+.ds-card-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-card-meta {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.ds-card-tag {
+  margin-top: auto;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-size: var(--font-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Detail Drawer ------------------------------------------------------ */
+.ds-drawer {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  font-size: var(--font-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.ds-drawer-title {
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ds-drawer-body p {
+  margin: 4px 0;
+  color: var(--ink);
+}
+
+/* ---- Responsive Data Table ---------------------------------------------- */
+.ds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-xs);
+}
+
+.ds-table th,
+.ds-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ds-table th {
+  color: var(--dim);
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--panel);
+}
+
+.ds-table .n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Empty State -------------------------------------------------------- */
+.ds-empty {
+  padding: var(--sp-4);
+  text-align: center;
+  color: var(--dim);
+  font-size: var(--font-sm);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
+/* ---- Quality helper border vars ----------------------------------------- */
+.ds-q-Blue { --q: var(--q-blue); }
+.ds-q-Purple, .ds-q-Epic { --q: var(--q-purple); }
+.ds-q-Orange, .ds-q-Legendary { --q: var(--q-orange); }
+.ds-q-Gold, .ds-q-Mythic { --q: var(--q-gold); }
+.ds-q-Red, .ds-q-Divine { --q: var(--q-red); }
+.ds-q-Rainbow, .ds-q-Chroma { --q: var(--q-rainbow); }
+
+/* ---- Site Footer -------------------------------------------------------- */
+.ds-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--font-sm);
+  line-height: 1.6;
+}
+
+.ds-note {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--font-sm);
+  color: var(--ink);
+}
+
+.ds-footer {
+  max-width: var(--max-w);
+  margin: var(--sp-4) auto;
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--font-xs);
+  color: var(--dim);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+/* ---- Mobile (< 640px) --------------------------------------------------- */
+@media (max-width: 640px) {
+  .ds-lineup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-tier-row {
+    flex-direction: column;
+  }
+  .ds-tier-badge {
+    width: auto;
+    padding: 4px 10px;
+    justify-content: flex-start;
+  }
+  .ds-card {
+    width: calc(50% - 4px);
+    min-width: 136px;
+  }
+  .ds-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .ds-context-label {
+    width: auto;
+    margin-right: 4px;
+  }
+}

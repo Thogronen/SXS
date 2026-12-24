@@ -1,14 +1,32 @@
 // The site shell: loads the data and the profile, and shows the page the address names.
+// Addresses are #/page or #/page/sub-view. The shared Island / Class / Mode setup lives in the profile
+// (ProfileStore.context), so every page reads the same choice and switching tabs never resets it.
+import "./kit/tokens.css";
 import "../../web/style.css";
+import "./kit/components.css";
 import "./shell.css";
-import { loadRelicData } from "./data.ts";
+import { loadPetsData, loadProfileData, loadRelicData } from "./data.ts";
+import { subViewTabs } from "./kit/index.ts";
 import { accountPage } from "./pages/account.ts";
 import { buildPage } from "./pages/build.ts";
+import { inventoryPage } from "./pages/inventory.ts";
+import { petsPage } from "./pages/pets.ts";
+import { plannerPage } from "./pages/planner.ts";
 import { relicPage } from "./pages/relics.ts";
+import { skillsPage } from "./pages/skills.ts";
 import { ProfileStore } from "./profile/store.ts";
 
-const PAGES = ["relics", "build", "account"] as const;
+const PAGES = ["relics", "pets", "skills", "planner", "account"] as const;
 type Page = (typeof PAGES)[number];
+
+/** Pages made of sub-views: the first one is shown when the address names none. */
+const SUBVIEWS: Partial<Record<Page, readonly { value: string; label: string }[]>> = {
+  skills: [{ value: "owned", label: "My skills" }, { value: "techniques", label: "Technique sets" }],
+  account: [{ value: "profile", label: "Profile" }, { value: "inventory", label: "Inventory" }],
+};
+
+/** Old addresses, still followed: they now open a sub-view of a merged page. */
+const MOVED: Record<string, string> = { build: "skills/techniques", inventory: "account/inventory" };
 
 const byId = (id: string) => document.getElementById(id)!;
 
@@ -16,14 +34,52 @@ let storage: Storage | null = null;
 try { storage = localStorage; } catch { /* blocked: the store says so */ }
 const profile = new ProfileStore(storage);
 
+/** Reads the address: the page, its sub-view (checked), and whether it was an old address to rewrite. */
+function route(): { page: Page; sub: string | null; moved: string | null } {
+  let path = location.hash.replace(/^#\/?/, "");
+  const [head] = path.split("/");
+  const moved = MOVED[head] ? MOVED[head] + path.slice(head.length) : null;
+  if (moved) path = moved;
+  const [name, sub] = path.split("/");
+  const page = PAGES.find(p => p === name) ?? "relics";
+  const subs = SUBVIEWS[page];
+  return { page, sub: subs ? (subs.find(s => s.value === sub) ?? subs[0]).value : null, moved };
+}
+
+/** The sub-view tab bar and one holder per sub-view, inside a page's <main>. */
+function subHosts(page: Page): Record<string, HTMLElement> {
+  const main = byId("page-" + page), hosts: Record<string, HTMLElement> = {};
+  const bar = document.createElement("div");
+  bar.className = "subview-bar";
+  main.replaceChildren(bar);
+  for (const s of SUBVIEWS[page]!) {
+    hosts[s.value] = document.createElement("div");
+    hosts[s.value].dataset.subview = s.value;
+    main.append(hosts[s.value]);
+  }
+  return hosts;
+}
+
 async function start() {
-  const data = await loadRelicData();
-  accountPage(byId("page-account"), data, profile);
+  const [data, profileData, petsData] = await Promise.all([
+    loadRelicData(),
+    loadProfileData(),
+    loadPetsData().catch(() => null),
+  ]);
+  const hosts = { skills: subHosts("skills"), account: subHosts("account") };
+  accountPage(hosts.account.profile, data, profileData, profile);
+  // each page is made once, the first time it is shown; it redraws itself when the profile changes
+  const made = new Set<string>();
+  const makeOnce = (key: string, make: () => void) => { if (!made.has(key)) { made.add(key); make(); } };
   let build: { show(): void } | null = null;
+  let pets: { show(): void } | null = null;
+  let planner: { show(): void } | null = null;
+  /** The sub-view last shown on each page, so a bare #/skills returns to it. */
+  const lastSub: Record<string, string> = {};
 
   // The relic page is made the first time it is shown, and re-reads the profile when shown after a change.
   let relics: ReturnType<typeof relicPage> | null = null, stale = false, current: Page = "relics";
-  const read = () => JSON.stringify([profile.get().relics, profile.get().stats]);
+  const read = () => JSON.stringify([profile.get().relics, profile.get().stats, profile.context().island]);
   let seen = read();
   profile.subscribe(() => {
     const now = read();
@@ -34,17 +90,42 @@ async function start() {
     if (e.key !== ProfileStore.key) return;
     profile.reread();
     stale = true;
-    if (current === "relics") show();
+    if (current === "relics" || current === "pets") show();
   });
 
   function show() {
-    const name = location.hash.replace(/^#\//, "");
-    current = PAGES.find(p => p === name) ?? "relics";
+    const r = route();
+    const bare = !location.hash.replace(/^#\/?/, "").includes("/");
+    let sub = r.sub;
+    if (sub && bare && !r.moved && lastSub[r.page]) sub = lastSub[r.page];
+    if (r.moved) history.replaceState(null, "", "#/" + r.moved);
+    current = r.page;
     for (const p of PAGES) byId("page-" + p).hidden = p !== current;
     for (const a of document.querySelectorAll<HTMLAnchorElement>("nav a"))
-      a.hash === "#/" + current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+      a.hash.replace(/^#\//, "").split("/")[0] === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     relics?.hide();
-    if (current === "build") { build ??= buildPage(byId("page-build"), data, profile); build.show(); }
+
+    if (sub) {
+      lastSub[current] = sub;
+      const page = current as keyof typeof hosts;
+      byId("page-" + page).querySelector(".subview-bar")!.replaceChildren(
+        subViewTabs(SUBVIEWS[page]!, sub, v => { location.hash = `#/${page}/${v}`; }));
+      for (const [k, h] of Object.entries(hosts[page])) h.hidden = k !== sub;
+    }
+
+    if (current === "pets") {
+      if (petsData) { pets ??= petsPage(byId("page-pets"), petsData, profile); pets.show(); }
+      else byId("page-pets").textContent = "Pet data bundle missing (run scripts/site_pet_data.py).";
+      return;
+    }
+    if (current === "planner") {
+      planner ??= plannerPage(byId("page-planner"), profile);
+      planner.show();
+      return;
+    }
+    if (current === "skills" && sub === "techniques") { build ??= buildPage(hosts.skills.techniques, data, profile); build.show(); }
+    if (current === "skills" && sub === "owned") makeOnce("skills", () => skillsPage(hosts.skills.owned, data, profileData, profile));
+    if (current === "account" && sub === "inventory") makeOnce("inventory", () => inventoryPage(hosts.account.inventory, data, profileData, profile));
     if (current !== "relics") return;
     if (!relics) relics = relicPage(data, profile);
     else if (stale) relics.reload();

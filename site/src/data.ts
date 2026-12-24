@@ -8,6 +8,8 @@ export interface Bundle {
   };
   game: { subranks: string[]; player: { level: number; subrank: string; sheet: Record<string, number> } };
   rules: object;
+  wasm?: string;     // absolute URL of the Rust fight engine; without it the workers use engine/build.js
+  relic_values?: any;   // build-time relic values (scripts/relic_values.py); absent = the page calculates them (?model=old forces that)
 }
 
 async function get(path: string): Promise<any> {
@@ -18,7 +20,10 @@ async function get(path: string): Promise<any> {
 
 export async function loadRelicData(): Promise<Bundle> {
   const manifest = await get("./data/manifest.json");
-  return get(`./data/${manifest.relics}`);
+  const bundle = await get(`./data/${manifest.relics}`);
+  if (manifest.wasm) bundle.wasm = new URL(`./data/${manifest.wasm}`, document.baseURI).href;
+  if (manifest.relic_values && !/[?&]model=old\b/.test(location.search + location.hash)) bundle.relic_values = await get(`./data/${manifest.relic_values}`);
+  return bundle;
 }
 
 export interface SearchBundle {
@@ -47,4 +52,59 @@ export async function loadImportData(): Promise<object> {
   const manifest = await get("./data/manifest.json");
   if (!manifest.import) throw new Error("this build has no importer data (run scripts/import_screens.py --export, then scripts/site_data.py)");
   return get(`./data/${manifest.import}`);
+}
+
+/** Item / skill / companion / pet lookups for the profile page. */
+export async function loadProfileData(): Promise<object> {
+  const manifest = await get("./data/manifest.json");
+  if (!manifest.profile) throw new Error("this build has no profile data (run scripts/site_profile_data.py, then scripts/site_data.py)");
+  return get(`./data/${manifest.profile}`);
+}
+
+export interface PetInfo {
+  name: string;
+  quality: string;
+  role: string;
+  atk50: number;
+  hp50: number;
+  skill: string;
+  text: string;
+  plot: string;
+  shards: number;
+  icon: string;
+  gate: string;
+  where: string;
+  condition: string;
+  when: string;
+  week1: boolean;
+}
+
+export interface PetScenarioRow {
+  cls: string;
+  scen: string;
+  rank: number;
+  tier: string;
+  pet: string;
+  score: number;
+  fast: number;
+  long: number;
+}
+
+export interface PetsBundle {
+  day1: string;
+  regions: { name: string; ranks: string[]; caps: number[]; day: number; date: string }[];
+  pets: PetInfo[];
+  scenarios: PetScenarioRow[];
+  fallback: { cls: string; pet: string; fast: number; long: number; score: number }[];
+  econ: {
+    chest: Record<string, string>;
+    sources: [string, string, string][];
+  };
+}
+
+/** Pet (Fantomon) tier list, 4-slot lineup, and unlock schedule bundle. */
+export async function loadPetsData(): Promise<PetsBundle> {
+  const manifest = await get("./data/manifest.json");
+  if (!manifest.pets) throw new Error("this build has no pet data (run scripts/site_pet_data.py)");
+  return get(`./data/${manifest.pets}`);
 }

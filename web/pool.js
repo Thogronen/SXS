@@ -3,15 +3,18 @@
 
 /** Body of a worker: the library (engine + compute.js, as source text) is put in front of it. */
 export function workerMain(V = Valuer) {
-  let valuer;
+  let valuer, ready = Promise.resolve();
   onmessage = (e) => {
     const m = e.data;
-    if (m.init) { valuer = new V(m.init.game, m.init.rules, m.init.page, m.init.sheet); return; }
+    if (m.init) { ready = Promise.resolve(V.create ? V.create(m.init) : new V(m.init.game, m.init.rules, m.init.page, m.init.sheet)).then(v => { valuer = v; }, err => postMessage({ error: String(err && err.message || err) })); return; }
+    ready = ready.then(() => run(m)).catch(err => postMessage({ error: String(err && err.message || err) }));
+  };
+  function run(m) {
     const t = m.task, c = valuer.context(t.island, t.cls, t.mode), out = [];
     if (t.type === "gains") for (const [id, s] of t.items) out.push([id, s, valuer.relicGain(c, id, s)]);
     else for (const set of valuer.page.sets) out.push([set.id, valuer.setGain(c, set)]);
     postMessage({ task: t, out });
-  };
+  }
 }
 
 export class Pool {
@@ -27,7 +30,7 @@ export class Pool {
     this.workers = Array.from({ length: size }, () => {
       const w = url ? new Worker(url) : source();
       w.postMessage({ init });
-      w.onmessage = (e) => { this.store(e.data); this.idle.push(w); this.pump(); onResult(); };
+      w.onmessage = (e) => { if (e.data.error) return onError(e.data.error); this.store(e.data); this.idle.push(w); this.pump(); onResult(); };
       w.onerror = (e) => onError(e.message);
       this.idle.push(w);
       return w;

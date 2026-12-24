@@ -7,6 +7,22 @@ export const VERSION = 1;
 /** The stat-screen numbers the engine reads today; any other engine stat key may be stored too. */
 export const MAIN_STATS = [["Attack", "ATK"], ["Defence", "DEF"], ["MaxHp", "HP"], ["Speed", "SPD"]] as const;
 
+/** Game modes the hub compares in (sim_port scenarios_config.json ids). */
+export const MODES = ["Packs", "Bosses", "Events_DPS", "PvP_Arena"] as const;
+export type Mode = (typeof MODES)[number];
+export const ISLAND_COUNT = 8;
+
+/** The setup every page shares, so switching tabs keeps it. All fields optional: a page fills in its own default. */
+export interface Context {
+  /** 1 to 8 (Verdantglade to Aeperis). */
+  island?: number;
+  /** Class line by its in-game name (e.g. "Sorcerer"); pages that do not know it show their own default. */
+  cls?: string;
+  mode?: Mode;
+  /** Show only what the profile marks as owned. */
+  ownedOnly?: boolean;
+}
+
 export interface Gear { item: number; level?: number }
 export interface Skill { rank?: number; level?: number }
 
@@ -24,18 +40,22 @@ export interface Profile {
   gear: Gear[];
   /** Item id -> count held. */
   inventory: Record<string, number>;
-  /** Skill id -> owned skill. */
+  /** Skill id -> owned skill (rank + level). */
   skills: Record<string, Skill>;
+  /** Charm id -> owned charm (level). */
+  charms: Record<string, { level?: number }>;
   /** Partner name (as in the engine's partner ids) -> affinity level. */
   companions: Record<string, number>;
   /** Pet name -> pet. */
   pets: Record<string, { level?: number }>;
   progress: { region?: number };
+  /** Shared Island / Class / Mode choice (see Context). */
+  context: Context;
 }
 
 export const emptyProfile = (): Profile => ({
   format: FORMAT, version: VERSION, character: {}, stats: {}, relics: {}, gear: [], inventory: {}, skills: {},
-  companions: {}, pets: {}, progress: {},
+  charms: {}, companions: {}, pets: {}, progress: {}, context: {},
 });
 
 type Obj = Record<string, unknown>;
@@ -95,9 +115,15 @@ export function readProfile(data: unknown): Profile {
     }),
     inventory: map(o.inventory, "inventory", whole(0), ID),
     skills: map(o.skills, "skills", (v, w) => fields<Skill>(v, w, { rank: whole(0), level: whole(0) }), ID),
+    charms: map(o.charms, "charms", (v, w) => fields<{ level?: number }>(v, w, { level: whole(0) }), ID),
     companions: map(o.companions, "companions", whole(0)),
     pets: map(o.pets, "pets", (v, w) => fields<{ level?: number }>(v, w, { level: whole(0) })),
     progress: fields<Profile["progress"]>(o.progress, "progress", { region: whole(0, 99) }),
+    context: fields<Context>(o.context, "context", {
+      island: whole(1, ISLAND_COUNT), cls: text,
+      mode: (v, w) => MODES.includes(v as Mode) ? v as Mode : fail(w, MODES.join(", ")),
+      ownedOnly: (v, w) => typeof v === "boolean" ? v : fail(w, "true or false"),
+    }),
   };
 }
 

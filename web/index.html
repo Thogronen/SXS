@@ -31,7 +31,9 @@
 </script>
 <script>
 /*APP*/
-const app = startPage(JSON.parse(document.getElementById("data").textContent), document.getElementById("lib").textContent);
+const data = JSON.parse(document.getElementById("data").textContent);
+if (data.wasm64) { data.wasm = Uint8Array.from(atob(data.wasm64), c => c.charCodeAt(0)).buffer; delete data.wasm64; }   // the Rust engine; without it the workers use build.js
+const app = startPage(data, document.getElementById("lib").textContent);
 </script>
 </body>
 </html>

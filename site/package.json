@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "data": "cd .. && python scripts/site_data.py",
+    "data": "cd .. && python scripts/public_build.py --site",
     "dev": "vite",
     "typecheck": "tsc",
     "test": "node test/profile.test.ts",

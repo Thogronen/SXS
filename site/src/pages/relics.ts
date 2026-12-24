@@ -10,6 +10,8 @@ export function relicPage(data: Bundle, profile: ProfileStore) {
     setRelics: (relics: Record<string, number>) => profile.update(p => { p.relics = relics; }),
     stats: () => ({ ...profile.get().stats }),
     setStats: (stats: Record<string, number>) => profile.update(p => { p.stats = stats; }),
+    island: () => profile.context().island,
+    setIsland: (island: number) => profile.setContext({ island }),
   };
   return startPage(data as any, (() => new RelicWorker()) as any, store);
 }

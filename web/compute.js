@@ -1,6 +1,7 @@
 // What a relic or set is worth: fights with and without it, on the engine. No page code.
 // Values are the gain in score (x10,000) over wearing nothing, as scripts/tier_page.py computed them.
 import { Game } from "../engine/build.js";
+import { RustGame } from "../engine/rust_game.js";
 
 /** Stars 0-6: [multiplier for main stats, multiplier for element damage and resistance] (table curve 4005). */
 export const STARS = [[1, 1], [1.2, 1.1], [1.4, 1.2], [1.6, 1.3], [1.8, 1.4], [2, 1.5], [4, 2]];
@@ -8,17 +9,29 @@ const isElement = (p) => p.endsWith("DamageAdd") || p.endsWith("DamageReduce");
 
 export class Valuer {
   /** sheet: stat-screen numbers that replace the recorded ones (Attack, Defence, MaxHp, Speed). */
-  constructor(game, rules, page, sheet = {}) {
-    const player = { ...game.player, sheet: { ...game.player.sheet, ...sheet },
-      companions: { pet: { name: null }, party: [], partners: {}, partner_level: 44 } };
+  constructor(game, rules, page, sheet = {}, G = null, opts = {}) {
+    const player = Valuer.player(game, sheet, opts.player);
+    this.effScale = opts.effScale ?? 1;           // >1: the base stats that "Base x %" relics multiply grow with the character (sensitivity)
+    this.stageLevel = opts.stageLevel ?? 44;       // null = each stage's own level (monsters grow with the region)
     this.page = page;
-    this.G = new Game(game, rules, player);
+    this.G = G || new Game(game, rules, player);
     const all = Object.values(this.G.loadouts).flat();
     this.G.loadouts = Object.fromEntries(Object.entries(page.lines).map(
       ([line, ids]) => [line, ids.map(id => all.find(s => s.id === id))]));
     this.float = new Set(page.float);
     this.relicsAt = new Map();
     this.contexts = new Map();
+  }
+
+  static player(game, sheet, extra = {}) {
+    return { ...game.player, ...extra, sheet: { ...game.player.sheet, ...sheet },
+      companions: { pet: { name: null }, party: [], partners: {}, partner_level: 44 } };
+  }
+
+  /** The workers' way in: with `init.wasm` (bytes or URL of sxs_sim.wasm) the fights run in the Rust engine, else in build.js. */
+  static async create({ game, rules, page, sheet, wasm, opts = {} }) {
+    const G = wasm ? await RustGame.load(wasm, game, rules, Valuer.player(game, sheet, opts.player)) : null;
+    return new Valuer(game, rules, page, sheet, G, opts);
   }
 
   relic(island, id) {
@@ -39,8 +52,9 @@ export class Valuer {
     const pvp = mode === "PvP";
     const fights = pvp
       ? Object.keys(this.page.classes[island]).map(o => ({ cls: o, stats: this.G.character(o)[0] }))
-      : this.page.islands[island].bosses.map(sid => this.G.stage(sid, { level: 44, team: false }));
-    const [stats, eff] = this.G.character(cls);
+      : this.page.islands[island].bosses.map(sid => this.G.stage(sid, { level: this.stageLevel, team: false }));
+    const [stats, eff0] = this.G.character(cls);
+    const eff = this.effScale === 1 ? eff0 : Object.fromEntries(Object.entries(eff0).map(([k, v]) => [k, /^Base(Attack|Defence|MaxHp|Speed)$/.test(k) ? v * this.effScale : v]));
     const base = this.times(cls, stats, fights, pvp);
     c = { island, cls, pvp, fights, stats, eff, base, zero: this.blend(cls, base) };
     this.contexts.set(key, c);

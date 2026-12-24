@@ -23,3 +23,8 @@ their internal names (`EffectRate`, `EffectDodge`). On a 16-core PC: first cards
 any class); the heaviest view (region 8 size lists, all elements, any class) about 20 s. Phone speed not measured.
 
 The old pipeline (`tier_page.py`, `tier_page.html`, `relic_tiers.html`) is kept until the user has seen the new page.
+
+## Fights in Rust (WASM)
+`page_build.py` embeds `sim_port\web\sxs_sim.wasm` (base64) and the workers run the fights in the Rust engine through `engine\rust_game.js`
+(`SXS_PAGE_JS=1` keeps the older `build.js` fights). The site gets the same file from `site_data.py` (manifest key `wasm`).
+`node engine\test\compare_valuer.mjs <page.json>` checks `Valuer` on build.js vs Rust: 198/198 identical (relic and set gains, regions 1-3, PvE and PvP).

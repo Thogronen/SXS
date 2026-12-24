@@ -22,3 +22,46 @@ main table{border-collapse:collapse;font-size:13px;margin:6px 0;max-width:100%}
 main th,main td{text-align:left;padding:4px 10px;border-bottom:1px solid var(--line)}
 main caption{caption-side:bottom;text-align:left;padding-top:4px}
 .fields.wide .field{flex:1 1 280px}.fields.wide select{width:100%}
+
+/* ---- profile page ------------------------------------------------------- */
+.topbar{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+.avatar img{border-radius:50%;border:2px solid var(--border)}
+.who{display:flex;flex-direction:column;gap:2px;min-width:220px}
+.who-name{font:600 18px system-ui,sans-serif;color:var(--ink)}
+.who-rank{font:13px system-ui,sans-serif;color:var(--dim);display:flex;gap:6px;align-items:center}
+.who-rank .divider{color:#999;padding:0 2px}
+.stats{display:flex;gap:14px;margin-left:auto}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat-label{font:11px system-ui,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.stat-value{font:600 15px system-ui,sans-serif;color:var(--ink)}
+
+/* Character preview area */
+.character-preview{display:flex;gap:14px;align-items:center;margin-left:auto}
+.char-sprite{border-radius:50%;border:2px solid var(--border);background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.12), transparent 60%)}
+.char-clothing{display:flex;flex-direction:column;align-items:center;gap:6px}
+.outfit-badge{font:32px system-ui,sans-serif;width:64px;height:64px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;background:var(--panel)}
+.clothing-label{font:11px system-ui,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+
+.section-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.section-nav a{font:13px system-ui,sans-serif;color:var(--dim);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.section-nav a:hover{color:var(--ink);border-color:var(--ink)}
+
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.panel-head h3{margin:0;font:600 14px system-ui,sans-serif;color:var(--ink)}
+.panel-head .count{font:11px system-ui,sans-serif;color:var(--dim)}
+.panel-head a{font:11px system-ui,sans-serif;color:var(--B);text-decoration:none}
+.panel-head a:hover{text-decoration:underline}
+.card-grid{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px}
+.card{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--background)}
+.card img{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);flex-shrink:0}
+.card-body{display:flex;flex-direction:column;gap:1px;min-width:0}
+.card-name{font:13px system-ui,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-sub{font:11px system-ui,sans-serif;color:var(--dim)}
+
+/* inventory tab buttons */
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* section links */
+nav.section-nav{margin:8px 0}

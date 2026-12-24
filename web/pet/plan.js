@@ -79,3 +79,42 @@ function makePlan(P, E, pets, avail) {
   }
   return { income: inc, gate, guildStock, weeks, events, done: P.goals.every(g => owned.has(g)) };
 }
+
+// ---- Potential (PT033) and aptitude tree (PT034).
+// PO = by_class[cls].invest.potential: { Purple|Orange|Gold: { cost{L} } }.  AP = by_class[cls].invest.aptitude_type: { Attacker|Tank|Assistance: { Purple|Orange|Gold: { total, score{"1.0"|"0.5"}{pot 0|20|40}{blue-eq spent} } }.
+// Aptitude spend is in blue-wool equivalents (4 blue = 1 purple = 1 orange step; eggs and essence the same).
+const POT_Q = { Epic: "Purple", Legendary: "Orange", Mythic: "Gold" };
+function interp(pts, x) {                               // pts: [[x, y]] sorted by x
+  if (x <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [a, ya] = pts[i - 1], [b, yb] = pts[i]; return ya + (yb - ya) * (x - a) / (b - a); }
+  return pts[pts.length - 1][1];
+}
+const APT_TYPES = ["Attacker", "Tank", "Assistance"];     // ability class 1..9 = type (a-1)%3, quality (a-1)/3: Epic 1-3, Legendary 4-6, Mythic 7-9 (TbPetInfo.AbilityId)
+function aptType(p) { return APT_TYPES[(p.abil - 1) % 3]; }
+function pairScore(AP, quality, slot, apt, pot) {       // points for a stats-only Fantomon: aptitude spent and potential level, linear between sampled values
+  const S = AP[POT_Q[quality]].score[slot === "main" ? "1.0" : "0.5"];
+  const at = (pl) => interp(Object.entries(S[pl]).map(([k, v]) => [+k, v]).sort((a, b) => a[0] - b[0]), apt);
+  return interp([[0, at("0")], [20, at("20")], [40, at("40")]], Math.max(0, Math.min(40, pot)));
+}
+const COLOURS = ["Blue", "Purple", "Orange", "Gold", "Red", "Rainbow"], COL_NAME = { Blue: "Rare", Purple: "Epic", Orange: "Legendary", Gold: "Mythic", Red: "Divine", Rainbow: "Chroma" };   // skill colours (game names; Chroma = the top colour, 幻彩 assumed)
+function potCap(cost, spent) { let L = 0; for (let l = 1; l <= 40; l++) if (cost[l] <= spent) L = l; return L; }   // Potential level unlocked by shards spent on skill colours (PT034)
+// SK = model.skill[quality][colour] = shards spent from the pet's own starting colour. P.colour {name: colour reached}, P.pot {name: activated level}, P.shards {name: shards you could spend}.
+function potentialAdvice(P, PO, subScore, pets, E, AP, SK) {
+  const owned = pets.filter(p => P.owned.includes(p.name) && POT_Q[p.quality]);
+  const rows = owned.map(p => {
+    const slot = (P.slot || {})[p.name] || "sub", q = POT_Q[p.quality], cost = PO[q].cost, apt = (P.apt || {})[p.name] || 0, ks = SK[p.quality], cols = COLOURS.filter(c => c in ks);
+    const col = cols.includes((P.colour || {})[p.name]) ? P.colour[p.name] : cols[0], ci = cols.indexOf(col);
+    const AT = AP[aptType(p)];
+    const sc = (l, a) => pairScore(AT, p.quality, slot, a === undefined ? apt : a, l);
+    const cap = potCap(cost, ks[col]), act = Math.min((P.pot || {})[p.name] || 0, cap);
+    const nxt = cols[ci + 1], capN = nxt ? potCap(cost, ks[nxt]) : cap, need = nxt ? ks[nxt] - ks[col] : 0, have = (P.shards || {})[p.name] || 0;
+    const total = AT[q].total, step = 250;
+    return { name: p.name, quality: p.quality, slot, colour: col, cols, cap, act, free: sc(cap) - sc(act), next: nxt, need, capN, nextGain: sc(capN) - sc(cap),
+      perShard: need ? (sc(capN) - sc(cap)) / need : 0, affordable: need > 0 && have >= need, have,
+      apt, aptTotal: total, aptNow: sc(act),
+      aptNext: apt < total ? sc(act, Math.min(total, apt + step)) - sc(act) : 0,
+      aptPer100: apt < total ? 100 * (sc(act, Math.min(total, apt + step)) - sc(act)) / Math.min(step, total - apt) : 0 };
+  });
+  const merges = ["Epic", "Legendary", "Mythic"].map(q => ({ quality: q, shards: E.merge[q], points: subScore[q], perShard: subScore[q] / E.merge[q] }));
+  return { rows, merges };
+}

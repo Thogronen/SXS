@@ -1,6 +1,6 @@
 .pc{width:118px;min-height:92px;display:flex;flex-direction:column;align-items:center;padding:5px 3px;border:2px solid var(--q);border-radius:9px;background:color-mix(in srgb,var(--q) 14%,transparent);cursor:pointer;font:12px/1.25 system-ui,sans-serif;color:var(--ink);text-align:center}
 .pc b{font-size:13px}.pc small{color:var(--dim)}.pc.sel{box-shadow:0 0 0 2px var(--ink)}
-.q-Epic{--q:#9b59d0}.q-Legendary{--q:#e08a1e}.q-Mythic{--q:#d6b02a}
+.q-Epic{--q:#9b59d0}.q-Legendary{--q:#e8862e}.q-Mythic{--q:#d9ac1f}
 .tag{display:inline-block;font:700 10px/14px system-ui,sans-serif;border-radius:4px;padding:0 4px;margin:1px;background:var(--line);color:var(--ink)}
 .tag.ev{background:#2f6fd0;color:#fff}.tag.no{background:#7a756c;color:#fff}
 table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th,table.t td{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
@@ -13,3 +13,28 @@ table.t th{color:var(--dim);font-weight:600}td.n,th.n{text-align:right;font-vari
 .pk img{width:56px;height:56px;object-fit:contain}.pk b{font-size:12px}.pk small{color:var(--dim)}.pk .nm2{font-size:10.5px}
 .pk .sc{position:absolute;left:-6px;top:-6px;min-width:20px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--bg);font:800 11px/18px system-ui,sans-serif}
 .pk.sel{box-shadow:0 0 0 2px var(--ink)}.pk.have::after{content:"owned";position:absolute;right:-6px;top:-6px;border-radius:9px;background:#2f8f5b;color:#fff;font:700 9px/16px system-ui,sans-serif;padding:0 5px}
+
+.pk .mat{width:24px;height:24px;object-fit:contain}.mat-i{width:22px;height:22px;vertical-align:-6px;object-fit:contain}
+
+.pk{gap:3px;padding:6px 5px 7px}.pk b{margin-top:4px}.pk .mat{margin:2px 0 4px}.pk .nm2.st{margin-top:4px}.tag.sk{background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c)}
+.pk img.sk{width:36px;height:36px;border:3px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 18%,transparent);margin-top:2px}
+.pk img.pi{width:56px;height:56px}.pk img.mat{position:absolute;left:4px;top:4px;width:20px;height:20px;margin:0}
+.pk img.sk{position:absolute;right:4px;top:4px;width:26px;height:26px;border-width:2px;border-radius:6px;margin:0}
+.pk .st4{display:grid;grid-template-columns:auto auto;gap:0 6px;font-size:10px;margin-top:2px}.pk .st4 i{font-style:normal;color:var(--dim);text-align:right}
+.pk .nmrow{display:flex;align-items:center;gap:4px;margin-top:4px}.pk .nmrow b{margin:0}.pk img.mat{position:static;width:18px;height:18px;margin:0}
+.pk table.st4{display:table;border-collapse:collapse;font-size:10.5px;margin:3px 0 1px;width:86%}.pk .st4 td{padding:0 3px;border-bottom:1px solid var(--line)}.pk .st4 td:first-child{color:var(--dim);text-align:left}.pk .st4 td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pk .tip{display:none;position:absolute;z-index:20;left:50%;top:100%;transform:translateX(-50%);width:250px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:left;font-size:11.5px}
+.pk .tip p{margin:5px 0 0}.pk:hover .tip{display:block}.pk:hover{z-index:21}
+.pk b.nm{margin-top:4px;white-space:nowrap;font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pk img.mat{position:absolute;right:4px;top:4px;width:16px;height:16px}
+.pk .skc{position:absolute;left:5px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid color-mix(in srgb,var(--c) 55%,#000)}
+.pk .gift{position:absolute;right:4px;bottom:3px;font-size:13px;line-height:1}
+.pk .gift{position:static;display:block;margin-top:2px;font-size:14px}
+.pk img.mat{left:auto}
+.pk table.cols{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}.pk .cols th{font-weight:600;color:var(--dim);text-align:right;padding:0 3px}.pk .cols th:first-child,.pk .cols td:first-child{text-align:left}.pk .cols td{padding:1px 3px;text-align:right;border-top:1px solid var(--line)}
+.pk .skc2{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
+.pk small.lv{color:var(--dim);font-size:10px;margin-top:-1px}
+.pk .gift.gone{filter:grayscale(1);opacity:.45}
+.tip table.mods{margin:4px 0;border-collapse:collapse;font-size:12px}
+.tip table.mods td{padding:1px 6px 1px 0;vertical-align:top}
+.tip table.mods td:first-child{color:var(--muted,#888);white-space:nowrap}

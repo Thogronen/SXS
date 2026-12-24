@@ -1,0 +1,81 @@
+/* ==========================================================================
+   SxS Design System — Tokens
+   Single source of truth for surfaces, typography, tier scale, quality borders,
+   certainty markers (T/M/A), spacing, and radii across all site pages.
+   Light/dark follows prefers-color-scheme automatically (same base as web/style.css).
+   ========================================================================== */
+
+:root {
+  /* Surfaces & text */
+  --bg: #f6f4ef;
+  --panel: #ffffff;
+  --surface-alt: #f0ede6;
+  --ink: #22201c;
+  --dim: #6b665c;
+  --line: #ddd8cc;
+
+  /* Tier scale */
+  --SSS: #7c4dce;
+  --SS: #b83280;
+  --S: #c8452d;
+  --A: #c98a12;
+  --B: #3d7a5a;
+  --C: #3a6ea8;
+  --D: #7a756c;
+
+  /* Quality border colors (shared across Relics, Pets, Gear, Skills) */
+  --q-blue: #4a90e2;
+  --q-purple: #9b59d0;
+  --q-orange: #e8862e;
+  --q-gold: #d9ac1f;
+  --q-red: #d64541;
+  --q-rainbow: #2fa7a0;
+
+  /* Certainty badge colors (T = Table, M = Model/Measured, A = Assumed) */
+  --sure-T: #3d7a5a;
+  --sure-M: #3a6ea8;
+  --sure-A: #c98a12;
+
+  /* Layout & radii */
+  --max-w: 1048px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+
+  /* Typography */
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-base: 15px;
+  --font-lg: 18px;
+  --font-xl: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161a;
+    --panel: #211f25;
+    --surface-alt: #29262f;
+    --ink: #eeebe4;
+    --dim: #a29d93;
+    --line: #38353f;
+
+    --SSS: #b99bff;
+    --SS: #f07ab8;
+    --S: #f0735c;
+    --A: #e8b04a;
+    --B: #6cbd93;
+    --C: #72a8e0;
+    --D: #a29d93;
+
+    --sure-T: #6cbd93;
+    --sure-M: #72a8e0;
+    --sure-A: #e8b04a;
+  }
+}
