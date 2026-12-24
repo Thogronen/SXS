@@ -39,6 +39,8 @@ def none_config():
     return {"pet": {"name": None}, "party": [], "partners": {}, "partner_level": 44}
 
 
+FLAT = [1801]      # level curve of a pet skill's flat values = TbEntityPropGroupLevelInfo group 1 at the region's sub-rank (1801 up to Bronze3; later ranks have their own, longer tables)
+
 class Companions:
     """bs is the battle_sim module (tables, curves and combat helpers)."""
 
@@ -73,7 +75,7 @@ class Companions:
         rp, fac = self.entity(eid)
         r = self.curve_raw(rp, rank)
         frac = fac.get(ratio, 0) / 10000 * r.get(ratio, 10000) / 10000
-        flat = self.curve_raw(1801, level).get(lv_fixed or fixed, 0) * r.get(fixed, 10000) / 10000 * fac.get(fixed, 0) / 10000
+        flat = self.curve_raw(FLAT[0], level).get(lv_fixed or fixed, 0) * r.get(fixed, 10000) / 10000 * fac.get(fixed, 0) / 10000
         return frac, flat
 
     # ------------------------------------------------------------ stats given to the player

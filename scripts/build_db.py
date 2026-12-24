@@ -226,6 +226,13 @@ cur.execute("""CREATE VIEW item_sources AS SELECT * FROM item_flows WHERE role I
 cur.execute("""CREATE VIEW item_sinks AS SELECT * FROM item_flows WHERE role IN ('cost','shop_price')""")
 con.commit()
 
+# strategy tables (commissions, kingdom shops, player_state inputs): scripts\strategy_tables.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import strategy_tables; strategy_tables.build(con)
+
+# every other export (decoded_* systems, level caps, gear, trade, hunt, regions): scripts\extra_tables.py (registry; notes\db_build.md)
+import extra_tables; EXTRA_LOADED, EXTRA_WARN = extra_tables.build(con)
+
 # purpose is filled by schema generation (notes/schema.md script); keep column
 con.execute("VACUUM")
 con.close()
@@ -241,4 +248,5 @@ rows = c2.execute("SELECT sum(rows) FROM _tables").fetchone()[0]
 fl = c2.execute("SELECT role,count(*) FROM item_flows GROUP BY role ORDER BY 2 DESC").fetchall()
 print(f"BUILD REPORT: {n} tables, {rows} rows, {len(SKIPPED)} skipped: {', '.join(SKIPPED)}")
 print("item_flows:", ", ".join(f"{r}={k}" for r, k in fl))
+print(f"extra tables: {len(EXTRA_LOADED)} loaded, {len(EXTRA_WARN)} warnings" + ("".join("\n  WARN " + w for w in EXTRA_WARN)))
 print(f"db {os.path.getsize(DB)/1e6:.1f} MB in {time.time()-t0:.1f}s -> {DB}")

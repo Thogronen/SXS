@@ -60,6 +60,22 @@ with open(ROOT + "/data/level_props.csv", encoding="utf-8") as f:
         cid, lv, prop, raw, _ = line.rstrip("\n").split(",")
         if cid in wanted:
             CURVES.setdefault((int(cid), int(lv)), {})[prop] = int(raw)
+# Rank curves for the region ladder: the monsters' level curves and the player's level constants of EVERY sub-rank,
+# only at the levels the region table uses (all levels would be 640k rows). The engines pick them by the player's sub-rank.
+def _region_levels():
+    import csv
+    path = os.path.join(ROOT, "data", "entities", "region_requirements.csv")
+    if not os.path.exists(path):
+        return set()
+    return {int(r["level"]) for r in csv.DictReader(open(path, encoding="utf-8-sig")) if r["level"].isdigit()}
+REGION_LEVELS = _region_levels()
+_rank_ids = {str(r[0]) for r in q("select LevelPropID from TbRolePropGroupInfo where ID in (1, 10, 11, 12, 13)")}
+with open(ROOT + "/data/level_props.csv", encoding="utf-8") as f:
+    next(f)
+    for line in f:
+        cid, lv, prop, raw, _ = line.rstrip("\n").split(",")
+        if cid in _rank_ids and int(lv) in REGION_LEVELS:
+            CURVES.setdefault((int(cid), int(lv)), {}).setdefault(prop, int(raw))
 FLOAT = {p for (p, fl) in q("select PropType, Float from TbPropCfgInfo") if fl}
 
 def scaled(prop, raw):
@@ -328,22 +344,22 @@ def hit_damage(a, d, frac, fixed, el, pvp, rng, block_bonus=0.0):
     A, D = a.s, d.s
     atk, deff = A["Attack"], D["Defence"]
     n = (atk * frac + fixed) * atk / (atk + deff)
-    crit_p = min(1, max(0, .05 + A.get("CritRatePercent", 0) + A.get("CritRatePercentValue", 0) / A["BaseCritRatePercentValue"]
-                        - D.get("CritAvoidPercent", 0) - D.get("CritAvoidPercentValue", 0) / D["BaseCritAvoidPercentValue"]))
-    block_p = min(1, max(0, D.get("BlockPercent", 0) + block_bonus + D.get("BlockPercentValue", 0) / D["BaseBlockPercentValue"]
-                         - A.get("BlockAvoidPercent", 0) - A.get("BlockAvoidPercentValue", 0) / A["BaseBlockAvoidPercentValue"]))
+    crit_p = min(1, max(0, .05 + A.get("CritRatePercent", 0) + A.get("CritRatePercentValue", 0) / (A.get("BaseCritRatePercentValue") or 1)
+                        - D.get("CritAvoidPercent", 0) - D.get("CritAvoidPercentValue", 0) / (D.get("BaseCritAvoidPercentValue") or 1)))
+    block_p = min(1, max(0, D.get("BlockPercent", 0) + block_bonus + D.get("BlockPercentValue", 0) / (D.get("BaseBlockPercentValue") or 1)
+                         - A.get("BlockAvoidPercent", 0) - A.get("BlockAvoidPercentValue", 0) / (A.get("BaseBlockAvoidPercentValue") or 1)))
     flat = A.get("DmgAdd", 0) - D.get("DmgReduce", 0)
     n += max(-FIXED_LIMIT * n, flat * frac)
     if el == "None":
-        add_ = sum(A.get(e + "DamageAdd", 0) for e in ELEMENTS) / 5 / D["BaseElementReduce"]
-        red = sum(D.get(e + "DamageReduce", 0) for e in ELEMENTS) / 5 / A["BaseElementAdd"]
-        ma = max(0, A.get("KongFuMaster", 0) / D["BaseKongFuResistance"])
-        mr = max(0, D.get("KongFuResistance", 0) / A["BaseKongFuMaster"])
+        add_ = sum(A.get(e + "DamageAdd", 0) for e in ELEMENTS) / 5 / (D.get("BaseElementReduce") or 1)
+        red = sum(D.get(e + "DamageReduce", 0) for e in ELEMENTS) / 5 / (A.get("BaseElementAdd") or 1)
+        ma = max(0, A.get("KongFuMaster", 0) / (D.get("BaseKongFuResistance") or 1))
+        mr = max(0, D.get("KongFuResistance", 0) / (A.get("BaseKongFuMaster") or 1))
     else:
-        add_ = A.get(el + "DamageAdd", 0) / D["BaseElementReduce"]
-        red = D.get(el + "DamageReduce", 0) / A["BaseElementAdd"]
-        ma = max(0, A.get("ElementMaster", 0) / D["BaseElementResistance"])
-        mr = max(0, D.get("ElementResistance", 0) / A["BaseElementMaster"])
+        add_ = A.get(el + "DamageAdd", 0) / (D.get("BaseElementReduce") or 1)
+        red = D.get(el + "DamageReduce", 0) / (A.get("BaseElementAdd") or 1)
+        ma = max(0, A.get("ElementMaster", 0) / (D.get("BaseElementResistance") or 1))
+        mr = max(0, D.get("ElementResistance", 0) / (A.get("BaseElementMaster") or 1))
     n *= (1 + add_ + ma) / (1 + red + mr)
     scale_a = A.get("PlayerDmgAddScale" if d.player else "MonsterDmgAddScale", 0)
     scale_d = D.get("PlayerDmgReduceScale" if a.player else "MonsterDmgReduceScale", 0)

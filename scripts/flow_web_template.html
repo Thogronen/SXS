@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sword x Staff resource-flow web</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px system-ui,sans-serif;background:#12151c;color:#dde;display:flex;height:100vh}
+#side{width:300px;padding:10px;overflow:auto;background:#1a1e28;border-right:1px solid #333}
+#main{flex:1;position:relative}svg{width:100%;height:100%}
+#info{width:380px;padding:10px;overflow:auto;background:#1a1e28;border-left:1px solid #333}
+h3{margin:12px 0 4px;font-size:14px}label{display:block;margin:2px 0}select,input[type=text]{width:100%;background:#12151c;color:#dde;border:1px solid #444;padding:3px}
+.T{color:#4cc38a}.M{color:#5aa9ff}.A{color:#f0a030}
+.pill{display:inline-block;padding:0 5px;border-radius:3px;font-weight:700;border:1px solid currentColor}
+table{border-collapse:collapse;width:100%}td{padding:2px 4px;border-bottom:1px solid #2a2f3c;vertical-align:top}
+.gap{margin:6px 0;padding:6px;background:#12151c;border-left:3px solid #f0a030}.small{color:#99a;font-size:12px}
+a.n{color:#9cf;cursor:pointer;text-decoration:underline}
+text{fill:#dde;font-size:13px;pointer-events:none;paint-order:stroke;stroke:#12151c;stroke-width:3px}
+</style></head><body>
+<div id="side">
+<h2 style="margin:0">Resource-flow web</h2>
+<div class="small">Sword x Staff. Click a node. Drag to move. Edge tags: <span class="T pill">T</span> table-verified, <span class="M pill">M</span> user-measured, <span class="A pill">A</span> assumed or unverified. Built from data\sxs.db and the notes (2026-12-23, data version 173).</div>
+<h3>Filter by resource</h3>
+<select id="res"><option value="">All</option></select>
+<label><input type="checkbox" id="onlyres"> show only that resource and its direct neighbours</label>
+<h3>Edge tags</h3>
+<label><input type="checkbox" class="tg" value="T" checked> <span class="T">T</span> table-verified</label>
+<label><input type="checkbox" class="tg" value="M" checked> <span class="M">M</span> user-measured</label>
+<label><input type="checkbox" class="tg" value="A" checked> <span class="A">A</span> assumed / unverified</label>
+<h3>Highlight</h3>
+<label><input type="checkbox" id="dead" checked> dead ends (red ring): resource never spent, or with no known source</label>
+<label><input type="checkbox" id="orph"> hide systems with only 1 edge</label>
+<h3>Search</h3><input type="text" id="q" placeholder="node name">
+<h3>Dead ends (this graph)</h3><div id="deadlist" class="small"></div>
+<h3>Not connected yet</h3><div id="nc" class="small"></div>
+</div>
+<div id="main"><svg id="svg"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#889"/></marker></defs><g id="g"></g></svg></div>
+<div id="info"><h3 style="margin-top:0">Click a node</h3><div class="small">Inflows and outflows, ledger counts, amounts per day where known.</div>
+<h3>Gaps and unknown flows</h3><div id="gaps"></div></div>
+<script>
+const D=/*DATA*/null;
+const NS=D.nodes, ES=D.edges, byId={};NS.forEach(n=>byId[n.id]=n);
+const col={T:'#4cc38a',M:'#5aa9ff',A:'#f0a030'};
+const svg=document.getElementById('svg'),g=document.getElementById('g');
+let W=1300,H=950;svg.setAttribute('viewBox','0 0 1300 950');
+NS.forEach((n,i)=>{const a=i*2.4;n.x=W/2+Math.cos(a)*(100+i*8);n.y=H/2+Math.sin(a)*(100+i*6);n.vx=n.vy=0});
+// graph analysis
+function deg(){NS.forEach(n=>{n.in=0;n.out=0});ES.forEach(e=>{byId[e.from].out++;byId[e.to].in++})}
+deg();
+NS.forEach(n=>{n.dead=n.kind==='res'&&(n.in===0||n.out===0)});
+// layout
+function layout(it){for(let k=0;k<it;k++){
+ for(const a of NS)for(const b of NS){if(a===b)continue;let dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1;if(d<600){const f=1500/d;a.vx+=dx/d*f;a.vy+=dy/d*f}}
+ for(const e of ES){const a=byId[e.from],b=byId[e.to];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-120)*0.01;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+ for(const n of NS){n.vx+=(W/2-n.x)*0.002;n.vy+=(H/2-n.y)*0.002;if(!n.fix){n.x+=n.vx*0.6;n.y+=n.vy*0.6}n.vx*=0.7;n.vy*=0.7;n.x=Math.max(60,Math.min(W-60,n.x));n.y=Math.max(30,Math.min(H-30,n.y))}}}
+layout(900);
+let sel=null,drag=null;
+const S=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function visible(){const tags=[...document.querySelectorAll('.tg')].filter(c=>c.checked).map(c=>c.value),r=document.getElementById('res').value,only=document.getElementById('onlyres').checked,hideO=document.getElementById('orph').checked;
+ const es=ES.filter(e=>tags.includes(e.tag));let vn=new Set(NS.map(n=>n.id));
+ if(r&&only){const s=new Set([r]);es.forEach(e=>{if(e.from===r)s.add(e.to);if(e.to===r)s.add(e.from)});vn=s}
+ if(hideO){const c={};es.forEach(e=>{c[e.from]=(c[e.from]||0)+1;c[e.to]=(c[e.to]||0)+1});NS.forEach(n=>{if(n.kind==='sys'&&(c[n.id]||0)<2)vn.delete(n.id)})}
+ return{es:es.filter(e=>vn.has(e.from)&&vn.has(e.to)),vn}}
+function draw(){const v=visible();g.innerHTML='';const q=document.getElementById('q').value.toLowerCase(),dead=document.getElementById('dead').checked,r=document.getElementById('res').value;
+ const nb=new Set();if(sel)v.es.forEach(e=>{if(e.from===sel)nb.add(e.to);if(e.to===sel)nb.add(e.from)});
+ v.es.forEach(e=>{const a=byId[e.from],b=byId[e.to];const hl=sel&&(e.from===sel||e.to===sel);const dim=sel&&!hl;
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,rb=b.kind==='res'?13:17,ra=a.kind==='res'?13:17;
+  const l=S('line',{x1:a.x+dx/d*ra,y1:a.y+dy/d*ra,x2:b.x-dx/d*rb,y2:b.y-dy/d*rb,stroke:col[e.tag],'stroke-width':hl?3:1.3,'stroke-dasharray':e.tag==='A'?'5 3':'',opacity:dim?0.08:0.75,'marker-end':'url(#ar)'});
+  const t=S('title',{});t.textContent=`[${e.tag}] ${a.label} -> ${b.label}: ${e.label}`;l.appendChild(t);g.appendChild(l);
+  if(hl&&e.perDay!=null){const m=S('text',{x:(a.x+b.x)/2,y:(a.y+b.y)/2-4});m.textContent=e.perDay+'/day';g.appendChild(m)}});
+ NS.forEach(n=>{if(!v.vn.has(n.id))return;const dim=sel&&n.id!==sel&&!nb.has(n.id);const hit=q&&n.label.toLowerCase().includes(q);
+  const gr=S('g',{transform:`translate(${n.x},${n.y})`,opacity:dim?0.2:1,style:'cursor:pointer'});
+  const stroke=hit?'#fff':(r===n.id?'#ff0':'#99a');
+  if(n.kind==='res')gr.appendChild(S('circle',{r:13,fill:'#2b5d8a',stroke,'stroke-width':hit||r===n.id?3:1.2}));
+  else gr.appendChild(S('rect',{x:-17,y:-12,width:34,height:24,rx:6,fill:'#5a3d78',stroke,'stroke-width':hit?3:1.2}));
+  if(dead&&n.dead)gr.appendChild(S('circle',{r:19,fill:'none',stroke:'#ff4455','stroke-width':2.5}));
+  const tx=S('text',{y:-22,'text-anchor':'middle'});tx.textContent=n.label.length>26?n.label.slice(0,25)+'.':n.label;gr.appendChild(tx);
+  gr.addEventListener('mousedown',ev=>{drag=n;n.fix=true;ev.preventDefault();pick(n.id)});g.appendChild(gr)})}
+svg.addEventListener('mousemove',ev=>{if(!drag)return;const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());drag.x=q.x;drag.y=q.y;draw()});
+window.addEventListener('mouseup',()=>{if(drag){drag.fix=false;drag=null}});
+function pick(id){sel=id;draw();const n=byId[id];const ins=ES.filter(e=>e.to===id),outs=ES.filter(e=>e.from===id);
+ const row=(e,o)=>`<tr><td><span class="pill ${e.tag}">${e.tag}</span></td><td><a class="n" onclick="pick('${o}')">${byId[o].label}</a>${e.perDay!=null?`<br><b>${e.perDay}/day</b>`:''}</td><td>${e.label}<div class="small">${e.note||''}</div></td></tr>`;
+ let h=`<h3 style="margin-top:0">${n.label}</h3><div class="small">${n.kind==='res'?'Resource':'System'}${n.ids&&n.ids.length?' - item ids '+n.ids.join(', '):''}</div>`;
+ if(n.ledger){const L=n.ledger;h+=`<div class="gap">Ledger (item_flows): obtained in ${L.src_rows} rows / ${L.src_tables} tables (pool rows excluded); spent in ${L.sink_rows} rows / ${L.sink_tables} tables; referenced ${L.other_rows}.${L.sink_rows===0&&L.src_rows>0&&n.out===0?' <b style="color:#f66">Never spent in the tables.</b>':''}${L.src_rows===0&&L.sink_rows>0?' <b style="color:#f66">No source in the tables.</b>':''}${L.src_rows===0&&L.sink_rows===0?' No direct rows.':''}</div>`}
+ if(n.dead)h+=`<div class="gap" style="border-color:#f45">Dead end in this graph: ${n.in===0?'no known inflow':''}${n.in===0&&n.out===0?' and ':''}${n.out===0?'no known outflow':''}.</div>`;
+ h+=`<h3>Inflows (${ins.length})</h3><table>${ins.map(e=>row(e,e.from)).join('')||'<tr><td>none known</td></tr>'}</table><h3>Outflows (${outs.length})</h3><table>${outs.map(e=>row(e,e.to)).join('')||'<tr><td>none known</td></tr>'}</table>`;
+ document.getElementById('info').firstElementChild.outerHTML='<div id="sel">'+h+'</div>';
+ if(document.getElementById('sel').previousElementSibling&&0)0}
+function init(){const s=document.getElementById('res');NS.filter(n=>n.kind==='res').forEach(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=n.label;s.appendChild(o)});
+ document.querySelectorAll('.tg,#res,#onlyres,#dead,#orph').forEach(c=>c.addEventListener('change',draw));document.getElementById('q').addEventListener('input',draw);
+ document.getElementById('deadlist').innerHTML=NS.filter(n=>n.dead).map(n=>`<a class="n" onclick="pick('${n.id}')">${n.label}</a> (${n.in===0?'no inflow':'no outflow'})`).join('<br>')||'none';
+ document.getElementById('nc').innerHTML=D.notconnected.map(x=>`<div class="gap"><b>${x.name}</b><br>${x.why}</div>`).join('');
+ document.getElementById('gaps').innerHTML=D.gaps.map(x=>`<div class="gap"><b>${x.title}</b> <span class="pill ${x.tag}">${x.tag}</span><br>${x.text}</div>`).join('')+'<h3>Settled or not needed</h3>'+(D.resolved||[]).map(x=>`<div class="gap" style="border-color:#4cc38a">${x}</div>`).join('');
+ const info=document.getElementById('info');const first=info.firstElementChild;first.id='sel0';
+ draw()}
+init();
+</script></body></html>

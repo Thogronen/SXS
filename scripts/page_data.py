@@ -29,6 +29,8 @@ def build():
         info[i] = dict(n=r["name"], q=r["q"], el=r["el"], island=island_of(i), img=tp.icon(i), s=[lines(c[i]) for c in chest])
     sets = []
     for s in tp.load_sets():
+        if any(i not in meta for i in s["pieces"]):    # newer than notes\relics_all.csv: no in-game name yet, leave the set out
+            continue
         where = [island_of(i) for i in s["pieces"]]
         known = [n for n in where if n is not None]
         els = {meta[i]["element"] for i in s["pieces"]}

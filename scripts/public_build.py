@@ -15,7 +15,7 @@ import release_gate as gate
 
 ROOT = gate.ROOT
 MIRROR = os.path.join(ROOT, "data", "public_root")
-CODE = ["scripts", "engine", "web", "sim_port/rust", "sim_port/web"]
+CODE = ["scripts", "engine", "web", "sim_port/builder", "sim_port/rust", "sim_port/web"]
 SKIP = shutil.ignore_patterns("target", "node_modules", "__pycache__", "data", "out", "out_canvas", "test")
 # game-derived inputs frozen at each release (relative globs); everything else in the data folders is not copied
 DATA = ["data/json/*.json", "data/*.csv", "data/*.json", "data/text/resolved_keys.json", "data/shop_wiki.db", "data/entities/*.csv",
@@ -92,6 +92,12 @@ def released_icons():
                 os.link(p(folder, f), p(dst, f))
 
 
+def planner_model():
+    """The planner's data file, from the mirror's released data only (sim_port\\builder, not export_planner_model.py)."""
+    run(["cargo", "build", "--release", "--offline", "--target-dir", p(MIRROR, "target")], cwd=p(MIRROR, "sim_port", "builder"))
+    run([p(MIRROR, "target", "release", "sxs-builder.exe"), "build", MIRROR, p(MIRROR, "sim_port", "data", "planner_model.json")])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", metavar="VERSION", help="release the current data as this game version")
@@ -132,7 +138,7 @@ def main():
     if not a.no_wasm:
         run([py, "scripts/export_planner_tables.py"])
         run([py, "scripts/export_equip_suits_json.py"])
-        run([py, "scripts/export_planner_model.py"])
+        planner_model()
         run(["cargo", "build", "--release", "--offline", "--lib", "--target", "wasm32-unknown-unknown",
              "--target-dir", p(MIRROR, "target")], cwd=p(MIRROR, "sim_port", "rust"))
         copy(p(MIRROR, "target", "wasm32-unknown-unknown", "release", "sxs_sim.wasm"), p(MIRROR, gate.WASM))

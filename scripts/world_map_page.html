@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SXS world map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Asap+Condensed:wght@600;700&display=swap">
+<style>
+:root{--cream:#f4f3ee;--line:#e2e2dc;--ink:#3a3a3a;--mute:#7a7a74;--blue:#5c7ec0;--lime1:#f3f6b0;--lime2:#d4dc58;--gold:#ffd75a;--F:'M PLUS Rounded 1c','Nunito','Segoe UI',system-ui,sans-serif;--N:'Asap Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#2b2f36;color:var(--ink);font:600 13px var(--F);overflow-x:hidden}
+#bg{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(18px) brightness(.45) saturate(1.2);z-index:-1;image-rendering:auto}
+button,select,input{font:inherit;color:inherit}
+.num{font-family:var(--N)}
+#app{display:flex;flex-direction:column;gap:12px;padding:14px 20px;max-width:1700px;margin:0 auto}
+/* top bar */
+#top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#title{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#isl{font:800 24px var(--F);color:#fff;text-shadow:0 2px 4px #0008;background:transparent;border:0;border-bottom:2px dashed #ffffff55;padding:0 4px;cursor:pointer;max-width:100%}
+#isl option{color:#333;font-size:15px}
+.ghost{border:2px solid #ffffff55;border-radius:999px;padding:6px 14px;background:#ffffff22;color:#fff;font:700 13px var(--F);cursor:pointer}
+.ghost.dk{border-color:#d0d0c8;background:#fff;color:#55554f}
+select.ghost option{color:#333}
+.seg{display:flex;background:#00000055;border-radius:999px;padding:4px;gap:4px;box-shadow:inset 0 0 0 2px #ffffff33}
+.seg button{border:0;border-radius:999px;padding:8px 20px;background:transparent;color:#e8ecf5;font:800 14px var(--F);cursor:pointer}
+.seg button[aria-pressed=true]{background:linear-gradient(var(--lime1),var(--lime2));color:#3b3b28;box-shadow:inset 0 -3px 0 #b8c03e}
+#tools{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tg{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--F);color:#e8ecf5;cursor:pointer;user-select:none;background:none;border:0;padding:0}
+.sw{width:38px;height:22px;border-radius:11px;background:#ffffff40;position:relative;display:inline-block;flex:0 0 auto}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .12s}
+[aria-checked=true] .sw{background:#a9c23f}[aria-checked=true] .sw::after{left:19px}
+/* main */
+#main{display:flex;gap:16px;align-items:flex-start;min-width:0}
+#stage{flex:1 1 auto;min-width:0;position:relative}
+#map{position:relative;width:100%;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 0 0 4px var(--cream),0 10px 30px #000a;background:#1b1e24;touch-action:manipulation}
+#map.marking{touch-action:none;cursor:crosshair}
+#map canvas,#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cb{image-rendering:pixelated}
+#lay{position:absolute;inset:0;pointer-events:none}
+#lay>*{position:absolute;transform:translate(-50%,-50%)}
+#lay>.lbl.el{transform:translate(-8px,-50%)}#lay>.lbl.er{transform:translate(calc(-100% + 8px),-50%)}
+#mk{position:absolute;top:12px;right:12px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#mk .tg{background:#2a2f3acc;padding:6px 12px;border-radius:999px;box-shadow:0 2px 6px #0006}
+#mkhint{font:700 11px var(--F);color:#fff;background:#2a2f3acc;padding:3px 10px;border-radius:999px;display:none}
+.marking #mkhint{display:block}
+#hov{position:absolute;pointer-events:none;z-index:6;background:#2a2f3aee;color:#fff;font:700 12px var(--F);padding:4px 10px;border-radius:999px;white-space:nowrap;transform:translate(12px,12px);display:none}
+.lbl{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font:800 12px var(--F);color:#fff;-webkit-text-stroke:3px #2a2f3a;paint-order:stroke fill}
+.lbl.gold{color:#ffe27a}
+.lbl.sm{font-size:10.5px;-webkit-text-stroke-width:2.5px;opacity:.95}
+.lbl.nn{font-size:0;gap:0}.lbl.nn .cr{font-size:11px}
+.lk{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px #2a2f3a;align-items:center;justify-content:center;-webkit-text-stroke:0}
+.lk img{width:15px;height:15px}
+.cr{font:700 11px var(--N);-webkit-text-stroke:0;background:#2a2f3acc;color:#9fdcff;border-radius:999px;padding:0 6px;margin-left:2px}
+.pick{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(#fff6c8 0,#ffd75acc 45%,#ffd75a00 72%);pointer-events:auto}
+.pick img{width:22px;height:22px;filter:drop-shadow(0 1px 1px #0008)}
+.nd{width:14px;height:14px;opacity:.8;pointer-events:auto;filter:drop-shadow(0 0 1px #000)}
+.nd.off{opacity:.5;filter:grayscale(1) drop-shadow(0 0 1px #000)}
+.nd.want{width:16px;height:16px;opacity:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px var(--gold))}
+.nd.dot{border-radius:50%;background:#fff;border:2px solid #2a2f3a}
+.st{width:20px;height:20px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px #2a2f3a,0 0 8px var(--gold);display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.st img{width:15px;height:15px}
+.st i{position:absolute;top:-9px;right:-10px;font:800 9px var(--F);font-style:normal;background:var(--blue);color:#fff;border-radius:999px;padding:0 5px;border:1.5px solid #fff}
+.ping{width:34px;height:34px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 10px var(--gold);animation:ping 1s ease-out infinite}
+@keyframes ping{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ping{animation:none}}
+/* panels */
+.pan{background:var(--cream);border-radius:22px;box-shadow:0 8px 24px #0007,0 0 0 3px #ffffff55;color:var(--ink);overflow:hidden}
+.ph{background:linear-gradient(100deg,#5c7ec0,#93b3e6 70%,#b9cff0);color:#fff;text-shadow:0 1px 2px #2a3d6a;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.ph h2,.ph h3{margin:0;font:800 19px var(--F)}
+.pb{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.bar{background:#e2e2dc;border-radius:7px;padding:5px 10px;font:700 14px var(--F);color:#6e6e6a;margin:0}
+.pill{border:0;border-radius:999px;padding:9px 22px;background:linear-gradient(var(--lime1),var(--lime2));box-shadow:inset 0 -3px 0 #b8c03e,0 2px 0 #0002;color:#3b3b28;font:800 15px var(--F);cursor:pointer}
+.pill.s{padding:5px 13px;font-size:13px}
+.pill.off{background:linear-gradient(#fff,#ecece6);box-shadow:inset 0 -3px 0 #d0d0c8,0 2px 0 #0002;color:#55554f}
+.ring{width:44px;height:44px;border-radius:50%;border:3px solid #c9c9c2;background:radial-gradient(#8a8a84,#4a4a46);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 2px 0 #0003}
+.ring img{width:78%;height:78%}
+.ring.Orange{border-color:#e8862e;background:radial-gradient(#7a5236,#3b2618)}
+.ring.Purple{border-color:#9b6be0;background:radial-gradient(#5d4486,#2c1f46)}
+.ring.Blue{border-color:#5f9be0;background:radial-gradient(#3d5f86,#1f2f46)}
+.ring.Green{border-color:#6fbf4f;background:radial-gradient(#4a7a3a,#24401c)}
+.ring.sm{width:32px;height:32px;border-width:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 3px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px var(--line);color:var(--ink);font:700 12px var(--F);border:0}
+.chip img,.chip .ni{width:24px;height:24px;border-radius:50%;background:#5a3c28}
+.chip.no{opacity:.75;background:#f0efe9}
+button.chip{cursor:pointer}
+.chip.on{box-shadow:0 0 0 2px #c9d04c;background:#fbfde4}
+.mute{color:var(--mute);font-size:12px}
+.mark{display:inline-block;font:800 9px var(--F);border-radius:4px;padding:0 3px;margin-left:3px;vertical-align:1px;color:#fff;cursor:help}
+.mT{background:#4f9a6a}.mA{background:#c98a2a}.mU{background:#c05050}
+/* drawer */
+#drawer{flex:0 0 clamp(300px,30vw,400px);min-width:0;overflow-x:hidden;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:12px}
+#drawer[hidden]{display:none}
+#drawer .ph{position:sticky;top:0;z-index:2}
+#fold{margin-left:auto;background:#ffffff33;border:0;border-radius:999px;color:#fff;font:800 13px var(--F);padding:4px 10px;cursor:pointer}
+table{border-collapse:collapse;width:100%;font:600 12px var(--F)}
+th,td{padding:3px 3px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:#8a8a84;font-weight:700}
+td:first-child,th:first-child{text-align:left}
+.krow{display:grid;grid-template-columns:38px 1fr 42px 52px;gap:8px;align-items:center;padding:6px;border-radius:12px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.krow>*{min-width:0}.krow:hover{background:#ecebe4}
+.krow.sel{background:#fbf3d0}
+.krow .n{text-align:center;font:700 18px var(--N)}
+.krow input{width:48px;text-align:center;border:2px solid var(--line);border-radius:8px;padding:2px;font:700 15px var(--N);background:#fff}
+.kget{grid-column:2/5;font-size:12px;color:#55554f;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.dish{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:8px;box-shadow:0 0 0 2px var(--line)}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{width:24px;height:24px;border-radius:50%;border:0;background:linear-gradient(var(--lime1),var(--lime2));box-shadow:inset 0 -2px 0 #b8c03e;font:800 14px var(--F);cursor:pointer;padding:0}
+.step span{min-width:22px;text-align:center;font:700 16px var(--N)}
+.res{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.res button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:3px 4px;border-radius:10px;cursor:pointer;text-align:left}
+.res button:hover{background:#ecebe4}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tcol{background:#fff;border-radius:14px;padding:6px;box-shadow:0 0 0 2px var(--line);display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tcol b{font:800 12px var(--F);text-align:center}
+.tcol button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;border-radius:10px;padding:4px 2px;cursor:pointer;font:700 11px var(--F);color:var(--ink)}
+.tcol button.on{background:#fbfde4;box-shadow:0 0 0 2px #c9d04c}
+.tcol button img{width:34px;height:34px}
+input[type=search]{width:100%;border:2px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+details summary{cursor:pointer;font:700 13px var(--F);color:#6e6e6a}
+/* card */
+#card{position:absolute;z-index:8;width:330px;max-width:calc(100% - 16px)}
+#card[hidden]{display:none}
+#card .x{margin-left:auto;background:#ffffff33;border:0;border-radius:50%;width:28px;height:28px;color:#fff;font:800 15px var(--F);cursor:pointer}
+.req{display:flex;gap:8px;align-items:center}
+.req .ic{width:22px;text-align:center;flex:0 0 22px}
+pre.raw{white-space:pre-wrap;font:11px ui-monospace,monospace;background:#fff;border-radius:10px;padding:6px;margin:4px 0 0;max-height:180px;overflow:auto}
+#foot{color:#cfd5e2;font:600 12px var(--F);line-height:1.5}
+#foot b{color:#fff}
+/* narrow windows: drawer goes under the map, card becomes a bottom sheet */
+@media (max-width:980px){
+  #main{flex-direction:column;align-items:stretch}
+  #drawer{flex:none;width:100%;max-height:none;position:static;overflow:visible}
+  #tools{margin-left:0}
+}
+@media (max-width:640px){
+  #app{padding:10px}
+  #isl{font-size:20px}
+  .seg button{padding:7px 12px}
+  .lbl{font-size:9px;-webkit-text-stroke-width:2.5px}.lk{width:15px;height:15px}.lk img{width:11px;height:11px}
+  #card{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-width:none;max-height:70vh;overflow:auto}
+}
+</style>
+</head>
+<body>
+<img id="bg" alt="">
+<div id="app">
+  <header id="top">
+    <h1 id="title" class="vh">World map</h1>
+    <select id="isl" aria-label="Island"></select>
+    <div class="seg" role="group" aria-label="View">
+      <button data-v="explore">Explore</button><button data-v="gather">Gather</button><button data-v="unlock">Unlock</button>
+    </div>
+    <div id="tools"></div>
+  </header>
+  <div id="main">
+    <div id="stage">
+      <div id="map">
+        <canvas id="cb"></canvas><canvas id="co"></canvas>
+        <svg id="sv" preserveAspectRatio="none"></svg>
+        <div id="lay"></div>
+        <div id="mk"><button class="tg" role="switch" id="mkb" aria-checked="false"><span class="sw"></span>Mark opened</button><div id="mkhint">Tap or drag across regions · tap again to undo</div></div>
+        <div id="hov"></div>
+        <div id="card" class="pan" hidden></div>
+      </div>
+    </div>
+    <aside id="drawer" class="pan"></aside>
+  </div>
+  <div id="foot"></div>
+</div>
+<script>
+const MAPS=/*MAPS*/null, G=/*GAME*/null;
+const IT=G.items, IC=G.icons, KEYS=G.keys;
+const TIER=['Common','Uncommon','Rare'], CAP=[20,10,5], RESP=[5,12,60], QTY=[[4,2],[2,1],[2,1]], TRING=['','Blue','Purple'];
+const S=4; // canvas pixels per cell
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n==null?'?':Math.round(n).toLocaleString('en-US');
+const p1=v=>v==null?'?':(Math.round(v*10)/10);
+const MK={T:['T','table-verified: read from the game tables'],A:['A','assumed: a rule of thumb, not confirmed'],U:['?','unknown: not in the tables, not measured']};
+const mk=k=>`<span class="mark m${k}" title="${MK[k][1]}">${MK[k][0]}</span>`;
+const ico=(id,alt='')=>IC[id]?`<img src="${IC[id]}" alt="${esc(alt)}">`:`<span class="ni" aria-hidden="true"></span>`;
+const dico=(id,alt)=>IC[id]?ico(id,alt):'<span aria-hidden="true" style="font-size:20px">🍲</span>';
+const PUZZLE=325; // Golden Beetle puzzle terminals: shown in the island table, not as region locks
+const ISLAND_CUR={11:11,12:12,13:13,14:14,17:18,19:19,21:21,23:22}; // island -> its shop currency (assumed from shop order)
+
+// ---------- state: page settings and the shared profile ----------
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const UI=Object.assign({view:'explore',map:String(Object.keys(MAPS).find(k=>k=='12')||Object.keys(MAPS)[0]),names:true,power:false,picks:true,mine:false,drawer:true,dishes:{},ings:[],key:null},store.get('sxs-worldmap-ui')||{});
+if(!MAPS[UI.map])UI.map=Object.keys(MAPS)[0];
+const saveUI=()=>store.set('sxs-worldmap-ui',UI);
+function emptyProfile(){return{format:'sxs-profile',version:1,character:{},stats:{},relics:{},gear:[],inventory:{},skills:{},charms:{},companions:{},pets:{},progress:{}}}
+let prof=store.get('sxs-profile');if(!prof||prof.format!=='sxs-profile')prof=emptyProfile();
+prof.progress=prof.progress||{};prof.inventory=prof.inventory||{};
+const saveProf=()=>store.set('sxs-profile',prof);
+const opened=()=>new Set((prof.progress.regionsOpened||{})[UI.map]||[]);
+function setOpened(set){const o=prof.progress.regionsOpened=prof.progress.regionsOpened||{};if(set.size)o[UI.map]=[...set].sort((a,b)=>a-b);else delete o[UI.map];saveProf()}
+const have=id=>+(prof.inventory[id]||0);
+
+// ---------- map loading ----------
+let cur,grid,cells,byId,timg,OPEN,hovIdx=null,cardIdx=null,pings=[];
+async function decode(b64){const bs=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const buf=await new Response(new Blob([bs]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();return new Uint16Array(buf)}
+let tok=0;
+async function loadMap(){
+  const t=++tok;cur=MAPS[UI.map];grid=await decode(cur.grid);if(t!==tok)return;
+  cells={};byId={};for(const k in cur.regions)byId[cur.regions[k].id]=+k;
+  for(let i=0;i<grid.length;i++){const g=grid[i];if(g)(cells[g]=cells[g]||[]).push(i)}
+  timg=null;if(cur.ter&&cur.gh)timg=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=cur.ter});
+  if(t!==tok)return;
+  $('#bg').src=cur.ter||'';
+  const m=$('#map');m.style.aspectRatio=cur.w+' / '+cur.h;m.style.width=`min(100%, calc((100vh - 120px) * ${(cur.w/cur.h).toFixed(4)}))`;m.style.minWidth=Math.min(320,innerWidth-24)+'px';
+  for(const c of [$('#cb'),$('#co')]){c.width=cur.w*S;c.height=cur.h*S}
+  $('#sv').setAttribute('viewBox',`0 0 ${cur.w} ${cur.h}`);
+  $('#title').textContent=cur.en||cur.name;document.title=(cur.en||cur.name)+' · SXS world map';
+  hovIdx=null;cardIdx=null;pings=[];
+  render();
+}
+const regName=q=>q.nm||q.nz||('Region '+q.id);
+const pos=(c,r)=>`left:${(c+.5)/cur.w*100}%;top:${(r+.5)/cur.h*100}%`;
+function lockItems(q){const s=new Set();for(const g of q.gates)if(!g[3].includes(PUZZLE))g[3].forEach(i=>s.add(i));return[...s]}
+
+// ---------- drawing ----------
+function drawBase(){
+  const c=$('#cb').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);
+  if(timg){c.fillStyle='#22262c';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.imageSmoothingEnabled=false;c.setTransform(S,0,0,S,-cur.x0*S,(cur.h-cur.gh+cur.y0)*S);c.drawImage(timg,0,0);c.setTransform(1,0,0,1,0,0)}
+  else{c.fillStyle='#3b4a3b';for(let i=0;i<grid.length;i++)if(grid[i])c.fillRect(i%cur.w*S,(i/cur.w|0)*S,S,S)}
+  if(OPEN.size){c.fillStyle='rgba(16,20,30,.55)';for(let i=0;i<grid.length;i++){const g=grid[i];if(g&&!OPEN.has(cur.regions[g].id))c.fillRect(i%cur.w*S,(i/cur.w|0)*S,S,S)}}
+  if((UI.names&&UI.view==='explore')||UI.view==='unlock'){c.fillStyle='rgba(255,255,255,.5)';const w=cur.w;for(let i=0;i<grid.length;i++){const g=grid[i];if(!g)continue;const x=i%w,y=i/w|0;if(x+1<w&&grid[i+1]&&grid[i+1]!==g)c.fillRect((x+1)*S-1,y*S,2,S);if(y+1<cur.h&&grid[i+w]&&grid[i+w]!==g)c.fillRect(x*S,(y+1)*S-1,S,2)}}
+}
+function fillRegion(c,idx,style){if(!cells[idx])return;c.fillStyle=style;for(const i of cells[idx])c.fillRect(i%cur.w*S,(i/cur.w|0)*S,S,S)}
+function drawOv(){
+  const c=$('#co').getContext('2d');c.clearRect(0,0,c.canvas.width,c.canvas.height);
+  if(UI.view==='unlock'&&UI.key!=null)for(const k in cur.regions){const q=cur.regions[k];if(lockItems(q).includes(UI.key)&&!OPEN.has(q.id))fillRegion(c,+k,'rgba(255,215,90,.45)')}
+  if(cardIdx!=null)fillRegion(c,cardIdx,'rgba(255,255,255,.2)');
+  if(hovIdx!=null&&hovIdx!==cardIdx)fillRegion(c,hovIdx,'rgba(255,255,255,.16)');
+  // unlock path: yellow arrows from regions you must explore first
+  if(cardIdx!=null){const q=cur.regions[cardIdx];c.lineWidth=5;c.strokeStyle=c.fillStyle='#ffe650';
+    for(const r of q.req)if(r[0]==='clear'&&r[1]==+UI.map&&byId[r[2]]){const a=cur.regions[byId[r[2]]];if(a.cx==null||q.cx==null)continue;
+      const x1=(a.cx+.5)*S,y1=(a.cy+.5)*S,x2=(q.cx+.5)*S,y2=(q.cy+.5)*S,an=Math.atan2(y2-y1,x2-x1);
+      c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-14*Math.cos(an),y2-14*Math.sin(an));c.stroke();
+      c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-22*Math.cos(an-.45),y2-22*Math.sin(an-.45));c.lineTo(x2-22*Math.cos(an+.45),y2-22*Math.sin(an+.45));c.fill()}}
+}
+function labelHtml(q,extra,cls=''){const f=(q.cx+.5)/cur.w;if(f<.12)cls+=' el';else if(f>.88)cls+=' er';return`<span class="lbl ${cls}" style="${pos(q.cx,q.cy)}">${esc(regName(q))}${extra}</span>`}
+function drawLay(){
+  let h='';const sv=[];
+  if(UI.view==='explore'){
+    for(const k in cur.regions){const q=cur.regions[k];if(q.cx==null)continue;
+      const pw=UI.power&&q.cr&&!OPEN.has(q.id);
+      if(!UI.names&&!pw)continue;
+      h+=labelHtml(q,(pw?`<span class="cr">${q.cr>=1e6?(q.cr/1e6).toFixed(2)+'M':Math.round(q.cr/1e3)+'k'}</span>`:''),'sm'+(UI.names?'':' nn'))}
+  }
+  if(UI.view==='unlock'){
+    for(const k in cur.regions){const q=cur.regions[k];if(q.cx==null||OPEN.has(q.id))continue;const locks=lockItems(q);if(!locks.length)continue;
+      if(UI.key!=null&&!locks.includes(UI.key))continue;
+      h+=labelHtml(q,locks.map(i=>`<span class="lk">${ico(i,'needs '+KEYS[i].nm)}</span>`).join(''),UI.key!=null?'gold':'')}
+  }
+  if(UI.view==='unlock'&&UI.picks)for(const p of cur.picks)h+=`<span class="pick" style="${pos(p[0],p[1])}" title="${esc(KEYS[p[2]].nm)} lying here: pick it up">${ico(p[2],KEYS[p[2]].nm+' you can pick up')}</span>`;
+  if(UI.view==='gather'){const P=plan();
+    const inRoute=new Map(P.steps.map((n,i)=>[n,i+1]));
+    for(const n of cur.nodes){if(inRoute.has(n))continue;const off=OPEN.size&&n[5]>=0&&!OPEN.has(n[5]);const want=!off&&P.want[n[2]]>0;
+      if(UI.mine&&!want)continue;
+      h+=`<img class="nd ${off?'off':want?'want':''}" style="${pos(n[0],n[1])}" src="${IC[IT[n[3]][4]]||''}" alt="" title="${esc(nodeTitle(n))}">`}
+    if(P.steps.length>1)sv.push(`<polyline points="${P.steps.map(n=>(n[0]+.5)+','+(n[1]+.5)).join(' ')}" fill="none" stroke="#2a2f3a" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:4.5px;opacity:.7"/><polyline points="${P.steps.map(n=>(n[0]+.5)+','+(n[1]+.5)).join(' ')}" fill="none" stroke="#fff" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2px"/>`);
+    P.steps.forEach((n,i)=>{h+=`<span class="st" style="${pos(n[0],n[1])}" title="${esc(nodeTitle(n))}">${ico(IT[n[3]][4])}<i>${i+1}</i></span>`});
+  }
+  for(const p of pings)h+=`<span class="ping" style="${pos(p[0],p[1])}"></span>`;
+  $('#lay').innerHTML=h;$('#sv').innerHTML=sv.join('');
+}
+function nodeTitle(n){const a=IT[n[3]],b=IT[n[4]],t=n[2],q=QTY[t];return `${TIER[t]} node: 70% ${a[0]} ×${q[0]}, 30% ${b[0]} ×${q[1]}. Daily cap ${CAP[t]} harvests, respawns in ${RESP[t]} min.`}
+
+// ---------- gather plan ----------
+function dishNeeds(){const need={};for(const i in UI.dishes){const r=G.recipes[i];if(!r)continue;for(const part of r[4].split(';')){const m=/^(\d+)x(.*)$/.exec(part);if(m)need[m[2]]=(need[m[2]]||0)+(+m[1])*UI.dishes[i]}}return need}
+function tiersHere(){const t=[null,null,null];for(const n of cur.nodes)if(!t[n[2]])t[n[2]]=[n[3],n[4]];return t}
+function plan(){
+  const need=dishNeeds(),tiers=tiersHere(),want=[0,0,0],why=[];
+  for(let t=0;t<3;t++){if(!tiers[t])continue;const q=QTY[t],a=IT[tiers[t][0]][0],b=IT[tiers[t][1]][0];
+    let w=0;const na=need[a]||0,nb=need[b]||0;
+    if(na)w=Math.max(w,Math.ceil(na/(.7*q[0])));if(nb)w=Math.max(w,Math.ceil(nb/(.3*q[1])));
+    if(UI.ings.includes(tiers[t][0])||UI.ings.includes(tiers[t][1]))w=CAP[t];
+    want[t]=Math.min(w,CAP[t]);if(w>CAP[t])why.push(t)}
+  const ok=n=>want[n[2]]>0&&!(OPEN.size&&n[5]>=0&&!OPEN.has(n[5]));
+  const avail=cur.nodes.filter(ok),L=want.slice(),steps=[];
+  if(avail.length){let sx=0,sy=0;for(const n of avail){sx+=n[0];sy+=n[1]}sx/=avail.length;sy/=avail.length;
+    let p=avail.reduce((b,n)=>Math.hypot(n[0]-sx,n[1]-sy)>Math.hypot(b[0]-sx,b[1]-sy)?n:b,avail[0]);p=[p[0],p[1]];const used=new Set();
+    while(L.some(v=>v>0)){let best=null,bd=1e9;for(const n of avail){if(used.has(n)||L[n[2]]<=0)continue;const d=Math.hypot(n[0]-p[0],n[1]-p[1]);if(d<bd){bd=d;best=n}}if(!best)break;used.add(best);L[best[2]]--;steps.push(best);p=[best[0],best[1]]}}
+  return{need,tiers,want,steps,short:L,over:why}
+}
+
+// ---------- drawers ----------
+function sectionHead(t){return`<h3 class="bar">${t}</h3>`}
+function drawerExplore(){
+  const n=Object.keys(cur.regions).length,o=OPEN.size;
+  return`<div class="pb">${sectionHead('Island progress')}
+  <div><span class="num" style="font-size:22px">${o}</span> of <span class="num" style="font-size:18px">${n}</span> regions marked opened</div>
+  <div class="mute">Switch on <b>Mark opened</b> at the top right of the map, then tap or drag across the regions you have opened. Unopened regions get darker; the Gather route and the Unlock counts skip or count them. Saved in this browser only.</div>
+  <div class="mute">Click a region for its card: what opens it and the Power it asks for. Key items and where to get them are in the Unlock view.</div>
+  ${profileBox()}</div>`}
+function profileBox(){return`<details><summary>Profile file (export / import)</summary><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="pill s off" id="pexp">Export</button><label class="pill s off" style="cursor:pointer">Import<input type="file" id="pimp" accept=".json,application/json" hidden></label></div><div class="mute" style="margin-top:4px">Same file format as the hub's profile. Opened regions are stored as progress.regionsOpened, key items held as inventory.</div></details>`}
+
+function drawerGather(){
+  const P=plan(),here=new Set();for(const n of cur.nodes){here.add(IT[n[3]][0]);here.add(IT[n[4]][0])}
+  const q=(UI.q||'').toLowerCase();
+  let h=`<div class="pb">${sectionHead('Cooking')}
+  <input type="search" id="dq" placeholder="Add a dish: type its name" value="${esc(UI.q||'')}" aria-label="Find a dish">`;
+  if(q){const hits=G.recipes.map((r,i)=>[r,i]).filter(([r])=>r[0].toLowerCase().includes(q)).slice(0,30);
+    h+=`<div class="res">${hits.map(([r,i])=>`<button data-add="${i}"><span class="ring sm ${r[1]}">${dico(r[5],r[0])}</span><span>${esc(r[0])}<br><span class="mute">${esc(r[1])} · ${esc(r[2])} +${esc(r[3])}%</span></span></button>`).join('')||'<div class="mute">No dish by that name.</div>'}</div>`}
+  for(const i in UI.dishes){const r=G.recipes[i];if(!r)continue;
+    h+=`<div class="dish"><span class="ring ${r[1]}">${dico(r[5],r[0])}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+     <div style="display:flex;align-items:center;gap:8px"><b style="font:800 14px var(--F)">${esc(r[0])}</b><span class="step" style="margin-left:auto"><button data-dn="${i}" aria-label="One less">−</button><span>${UI.dishes[i]}</span><button data-up="${i}" aria-label="One more">+</button></span></div>
+     <div style="display:flex;flex-wrap:wrap;gap:5px">${r[4].split(';').map(p=>{const m=/^(\d+)x(.*)$/.exec(p);if(!m)return'';const nm=m[2],n=m[1]*UI.dishes[i],h0=here.has(nm),el=G.nameMaps[nm];
+       return`<span class="chip ${h0?'':'no'}" title="${h0?'gather node on this island':el?'gather nodes on: '+el.map(x=>MAPS[x].en||x).join(', '):'not from gather nodes'}">${G.ingId[nm]&&IC[G.ingId[nm]]?`<img src="${IC[G.ingId[nm]]}" alt="">`:'<span class="ni"></span>'}<span class="num" style="font-size:14px">${n}</span> ${esc(nm)}${h0?'':` <span class="mute">${el?'other island':'not a node'}</span>`}</span>`}).join('')}</div></div></div>`}
+  if(!Object.keys(UI.dishes).length)h+=`<div class="mute">Pick dishes above, or tap ingredients below. The route appears as soon as something is picked.</div>`;
+  h+=sectionHead('Ingredients on this island')+`<div class="tiers">`;
+  for(let t=0;t<3;t++){if(!P.tiers[t])continue;h+=`<div class="tcol"><b>${TIER[t]}</b>`;
+    for(const [ix,pct] of [[P.tiers[t][0],'70%'],[P.tiers[t][1],'30%']]){const it=IT[ix];h+=`<button data-ing="${ix}" class="${UI.ings.includes(ix)?'on':''}" aria-pressed="${UI.ings.includes(ix)}">${IC[it[4]]?`<img src="${IC[it[4]]}" alt="">`:''}${esc(it[0])}<span class="mute">${pct} · ${p1(it[1])} D</span></button>`}
+    h+=`</div>`}
+  h+=`</div>`;
+  // today's route
+  const tot=P.steps.length;h+=sectionHead('Today');
+  if(!tot)h+=`<div class="mute">Nothing picked yet${OPEN.size?' (or no nodes in your opened regions)':''}.</div>`;
+  else{h+=`<table><tr><th>Item</th><th>Need</th><th>Stops</th><th>Expect</th></tr>`;
+    for(let t=0;t<3;t++){if(!P.want[t])continue;const q=QTY[t],a=IT[P.tiers[t][0]],b=IT[P.tiers[t][1]],stops=P.steps.filter(n=>n[2]==t).length;
+      for(const [it,share,qq] of [[a,.7,q[0]],[b,.3,q[1]]]){const nd=P.need[it[0]]||0;if(!nd&&!UI.ings.includes(it===a?P.tiers[t][0]:P.tiers[t][1]))continue;
+        h+=`<tr><td>${esc(it[0])}</td><td class="num">${nd||'–'}</td><td class="num">${stops}</td><td class="num">~${p1(stops*share*qq)}</td></tr>`}}
+    h+=`</table><div class="mute">${tot} numbered stops: walk them in order. "Expect" is the average (a better pick comes 30% of the time)${mk('T')}.${P.over.length?` Some needs are over the daily cap of ${P.over.map(t=>TIER[t]).join(', ')} nodes: finish tomorrow.`:''}${P.short.some(v=>v)?' Not enough nodes in your opened regions.':''}</div>`}
+  // legend: cap, price, Dawnium per harvest
+  h+=`<details ${UI.legend?'open':''} id="leg"><summary>Node facts: daily cap, price, Dawnium per harvest</summary><table style="margin-top:6px"><tr><th>Tier</th><th>Cap/day</th><th>Price${mk('T')}</th><th>D/harvest${mk('A')}</th><th>D/day</th></tr>`;
+  let sum=0;for(let t=0;t<3;t++){if(!P.tiers[t])continue;const q=QTY[t],a=IT[P.tiers[t][0]],b=IT[P.tiers[t][1]],e=.7*q[0]*(a[1]||0)+.3*q[1]*(b[1]||0);sum+=e*CAP[t];
+    h+=`<tr><td>${TIER[t]}</td><td class="num">${CAP[t]}${mk('T')}</td><td class="num">${p1(a[1])} / ${p1(b[1])}</td><td class="num">${p1(e)}</td><td class="num">${fmt(e*CAP[t])}</td></tr>`}
+  h+=`</table><div class="mute" style="margin-top:4px">All caps reached and sold at standard price: about <b>${fmt(sum)} Dawnium</b> a day on this island, before the 10% sale tax.<br>
+   ${mk('T')} node places, items, the 70/30 split, amounts per harvest, caps 20/10/5, respawn 5/12/60 min, Trading Post standard price per unit.<br>
+   ${mk('A')} you sell at the standard price (the real price floats, about 0.33× to 1.44×); the cap counts harvests, not items.<br>
+   ${mk('U')} whether the daily cap is per island or shared across all islands. If it is per island, gathering on several islands multiplies this.</div></details>`;
+  return h+`</div>`}
+
+function shopFor(i){const k=KEYS[i];if(!k.shop.length)return null;const want=ISLAND_CUR[UI.map];return k.shop.find(s=>s[0]==want)||k.shop.find(s=>s[1]>=1000)||k.shop[0]}
+function drawerUnlock(){
+  const need={};
+  for(const g of cur.gates){const ids=g[2];if(OPEN.size&&OPEN.has(g[3]))continue;for(const i of ids)need[i]=(need[i]||0)+1}
+  const items=Object.keys(need).map(Number).sort((a,b)=>(a==PUZZLE)-(b==PUZZLE)||need[b]-need[a]);
+  let h=`<div class="pb">${sectionHead('Items to open things')}<div class="mute">Need = gates in ${OPEN.size?'regions not marked opened':'all regions'}${mk('T')}. Have = what you hold (your own note). Tap a row to light its regions and gates.</div><div>`;
+  const cost={};
+  for(const i of items){const k=KEYS[i],s=shopFor(i),miss=Math.max(0,need[i]-have(i)),pk=cur.picks.filter(p=>p[2]==i).length;
+    if(s&&miss&&i!=PUZZLE)cost[s[2]]=(cost[s[2]]||0)+miss*s[1];
+    h+=`<div class="krow ${UI.key===i?'sel':''}" data-key="${i}" role="button" tabindex="0" aria-pressed="${UI.key===i}"><span class="ring sm ${i==PUZZLE?'':'Orange'}">${ico(i,k.nm)}</span><span><b>${esc(k.nm)}</b>${/[\u4e00-\u9fff]/.test(k.nm)?' <span class="mute">(no English name in the client)</span>':''}</span>
+     <span class="n" title="needed">${need[i]}</span><input type="number" min="0" max="999" value="${have(i)||''}" placeholder="0" data-have="${i}" aria-label="${esc(k.nm)} you have" onclick="event.stopPropagation()">
+     <span class="kget" title="${k.src.length?'Also from: '+esc(k.src.join(', ')):''}">${s?`<span>Shop: <span class="num" style="font-size:14px">${fmt(s[1])}</span> ${esc(s[2])}${mk('T')}</span>`:''}${pk?`<span style="color:#b07d10">✨ ${pk} lying on the map <button class="pill s" data-showpick="${i}">Show</button></span>`:''}</span></div>`}
+  if(!items.length)h+=`<div class="mute">No gates left that need items.</div>`;
+  h+=`</div>`;
+  const ck=Object.keys(cost);
+  h+=`<div style="font:700 13px var(--F)">Buying the missing ones: ${ck.length?ck.map(c=>`<span class="num" style="font-size:17px">${fmt(cost[c])}</span> ${esc(c)}`).join(' + '):'nothing'}${mk('A')}</div><div class="mute">Shop prices are from the tables; which island's shop sells which item for which currency is read from the currency, and pickups on the map are not counted off.</div>`;
+  return h+`</div>`}
+
+function renderDrawer(){const d=$('#drawer');d.hidden=!UI.drawer;
+  const T={explore:'Island',gather:'Cooking and route',unlock:'Unlock checklist'}[UI.view];
+  d.innerHTML=`<div class="ph"><h2>${T}</h2><button id="fold" aria-label="Hide panel">Hide ▸</button></div>`+(UI.view==='explore'?drawerExplore():UI.view==='gather'?drawerGather():drawerUnlock());
+}
+
+// ---------- region card ----------
+function reqLine(r){
+  if(r[0]=='lvl')return`<div class="req"><span class="ic">⬆</span>Player level ${r[1]}${mk('T')}</div>`;
+  if(r[0]=='clear'){const q=r[1]==+UI.map&&byId[r[2]]?cur.regions[byId[r[2]]]:null;return`<div class="req"><span class="ic" style="color:#c9a800">➜</span>Explore ${q?esc(regName(q)):'region '+r[2]+(r[1]!=+UI.map?' on another island':'')} to ${r[3]}%${mk('T')}</div>`}
+  if(r[0]=='story')return`<div class="req"><span class="ic">📖</span>A story step <span class="mute">(${esc(r[1])}, internal name)</span>${mk('T')}</div>`;
+  if(r[0]=='rank')return`<div class="req"><span class="ic">⭐</span>Server rank ${esc(r[1])}${r[2]?' + '+r[2]+' days':''}${mk('T')}</div>`;
+  if(r[0]=='forbid')return`<div class="req"><span class="ic">⛔</span>Not explorable</div>`;
+  return`<div class="req"><span class="ic">·</span><span>No condition in the tables; reached through the regions next to it${mk('U')}</span></div>`}
+function renderCard(){
+  const el=$('#card');if(cardIdx==null){el.hidden=true;return}
+  const q=cur.regions[cardIdx],isO=OPEN.has(q.id),locks=lockItems(q);
+  const puzzles=q.gates.filter(g=>g[3].includes(PUZZLE)).reduce((a,g)=>a+g[2],0);
+  const nodes=cur.nodes.filter(n=>n[5]===q.id),nt=[0,0,0];nodes.forEach(n=>nt[n[2]]++);
+  let h=`<div class="ph"><div><h3>${esc(regName(q))}</h3><div style="font:700 12px var(--F)">Level ${q.lvl}${mk('T')}</div></div><button class="x" id="cx" aria-label="Close">✕</button></div><div class="pb">`;
+  h+=`<div><h4 class="bar" style="font-size:12px">Opens with</h4>${q.req.map(reqLine).join('')}</div>`;
+  if(q.cr)h+=`<div class="req"><span class="ic">⚔</span>Recommended Power <span class="num" style="font-size:15px">${fmt(q.cr)}</span>${mk('T')}</div>`;
+  if(UI.view==='unlock')for(const i of locks){const k=KEYS[i],s=shopFor(i),n=q.gates.filter(g=>g[3].includes(i)).reduce((a,g)=>a+g[2],0),pk=cur.picks.filter(p=>p[2]==i);
+    h+=`<div style="display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:8px;box-shadow:0 0 0 2px var(--line)"><span class="ring Orange">${ico(i,k.nm)}</span><div style="flex:1;min-width:0">
+     <div style="font:800 14px var(--F)">Needs ${esc(k.nm)}</div><div class="mute">${n} gate${n>1?'s':''} in this region${mk('T')} · you have ${have(i)}</div>
+     ${s?`<div>🏪 Shop: <span class="num" style="font-size:14px">${fmt(s[1])}</span> ${esc(s[2])}${mk('T')}</div>`:''}
+     ${pk.length?`<div style="color:#b07d10">✨ ${pk.length} lying in ${pk.map(p=>esc(regName(cur.regions[byId[p[3]]]||{id:p[3]}))).join(', ')} <button class="pill s" data-showpick="${i}">Show on map</button></div>`:''}
+     ${k.src.length?`<div class="mute">Also from: ${esc(k.src.join(', '))}</div>`:''}</div></div>`}
+  if(puzzles&&UI.view==='unlock')h+=`<div class="req"><span class="ring sm">${ico(PUZZLE)}</span>${puzzles} puzzle terminal${puzzles>1?'s':''} (Golden Beetle)${mk('T')}</div>`;
+  if(nodes.length)h+=`<div class="req"><span class="ic">🌿</span>Gather nodes: ${nt.map((c,t)=>c?c+' '+TIER[t]:'').filter(Boolean).join(', ')}${mk('T')}</div>`;
+  h+=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="pill s ${isO?'':'off'}" id="copen" aria-pressed="${isO}">${isO?'Opened ✓':'Mark opened'}</button>${locks.length&&UI.view==='unlock'?`<button class="pill s off" data-showgate="${locks[0]}">Show gates</button>`:''}</div>`;
+  h+=`<details><summary>Table details</summary><pre class="raw">${esc(q.raw||'no requirement row')}</pre></details></div>`;
+  el.innerHTML=h;el.hidden=false;
+  // place next to the region, inside the map
+  const m=$('#map').getBoundingClientRect(),cw=Math.min(330,m.width-16);
+  if(q.cx!=null&&window.innerWidth>640){let x=(q.cx+.5)/cur.w*m.width+24,y=(q.cy+.5)/cur.h*m.height-60;
+    if(x+cw>m.width-8)x=(q.cx+.5)/cur.w*m.width-cw-24;x=Math.max(8,Math.min(x,m.width-cw-8));
+    const ch=el.offsetHeight;y=Math.max(8,Math.min(y,m.height-ch-8));el.style.left=x+'px';el.style.top=y+'px'}
+}
+
+// ---------- top bar tools ----------
+function sw(id,label,on){return`<button class="tg" role="switch" aria-checked="${!!on}" data-sw="${id}"><span class="sw"></span>${label}</button>`}
+function renderTools(){
+  let h='';
+  if(UI.view==='explore')h=sw('names','Names and borders',UI.names)+sw('power','Power',UI.power);
+  if(UI.view==='gather')h=sw('mine','Only my list',UI.mine);
+  if(UI.view==='unlock')h=sw('picks','Pickups',UI.picks);
+  if(!UI.drawer)h+=`<button class="ghost" id="unfold">Show panel</button>`;
+  $('#tools').innerHTML=h;
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.v===UI.view);
+  $('#mkb').setAttribute('aria-checked',marking);$('#map').classList.toggle('marking',marking);
+}
+function renderFoot(){$('#foot').innerHTML=`Marks: ${mk('T')} table-verified, ${mk('A')} assumed, ${mk('U')} unknown. Names are the game's English names; a few items have no English name in the client and show their Chinese name. Whether other players empty public nodes before you cannot be seen here. Your marks (opened regions, items held) stay in this browser.`}
+function render(){OPEN=opened();renderTools();drawBase();drawOv();drawLay();renderDrawer();renderCard();renderFoot();saveUI()}
+
+// ---------- events ----------
+let marking=false,dragMode=null,dragSeen=null;
+function cellAt(e){const r=$('#map').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*cur.w),y=Math.floor((e.clientY-r.top)/r.height*cur.h);if(x<0||y<0||x>=cur.w||y>=cur.h)return 0;return grid[y*cur.w+x]}
+const mapEl=$('#map');
+mapEl.addEventListener('pointerdown',e=>{if(!marking||e.target.closest('#card,#mk'))return;const g=cellAt(e);if(!g)return;e.preventDefault();mapEl.setPointerCapture(e.pointerId);
+  const id=cur.regions[g].id,s=opened();dragMode=s.has(id)?'del':'add';dragSeen=new Set([id]);dragMode=='add'?s.add(id):s.delete(id);setOpened(s);OPEN=s;drawBase();drawOv();drawLay()});
+mapEl.addEventListener('pointermove',e=>{
+  if(marking&&dragMode){const g=cellAt(e);if(!g)return;const id=cur.regions[g].id;if(dragSeen.has(id))return;dragSeen.add(id);const s=opened();dragMode=='add'?s.add(id):s.delete(id);setOpened(s);OPEN=s;drawBase();drawLay();return}
+  if(e.target.closest('#card,#mk'))return;const g=cellAt(e),hv=$('#hov');
+  if(g!==hovIdx){hovIdx=g||null;drawOv()}
+  if(g&&e.pointerType==='mouse'){const q=cur.regions[g],r=mapEl.getBoundingClientRect();hv.style.display='block';hv.style.left=(e.clientX-r.left)+'px';hv.style.top=(e.clientY-r.top)+'px';hv.textContent=regName(q)+' · Lv '+q.lvl+(OPEN.has(q.id)?' · opened':'')}else hv.style.display='none'});
+mapEl.addEventListener('pointerleave',()=>{hovIdx=null;$('#hov').style.display='none';drawOv()});
+const endDrag=()=>{if(dragMode){dragMode=null;dragSeen=null;renderDrawer();renderCard()}};
+mapEl.addEventListener('pointerup',endDrag);mapEl.addEventListener('pointercancel',endDrag);
+mapEl.addEventListener('click',e=>{if(marking||e.target.closest('#card,#mk'))return;const g=cellAt(e);cardIdx=(g&&g!==cardIdx)?g:null;drawOv();renderCard()});
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-key]');if(!t)return;
+  if(t.dataset.v){UI.view=t.dataset.v;cardIdx=null;pings=[];render();return}
+  if(t.id==='mkb'){marking=!marking;cardIdx=null;renderTools();renderCard();drawOv();return}
+  if(t.dataset.sw){UI[t.dataset.sw]=!UI[t.dataset.sw];render();return}
+  if(t.id==='fold'){UI.drawer=false;render();return}
+  if(t.id==='unfold'){UI.drawer=true;render();return}
+  if(t.id==='cx'){cardIdx=null;drawOv();renderCard();return}
+  if(t.id==='copen'){const s=opened(),id=cur.regions[cardIdx].id;s.has(id)?s.delete(id):s.add(id);setOpened(s);render();return}
+  if(t.id==='pexp'){const b=new Blob([JSON.stringify(prof,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sxs-profile.json';a.click();URL.revokeObjectURL(a.href);return}
+  if(t.dataset.add!=null){UI.dishes[t.dataset.add]=(UI.dishes[t.dataset.add]||0)+1;UI.q='';render();return}
+  if(t.dataset.up!=null){UI.dishes[t.dataset.up]++;render();return}
+  if(t.dataset.dn!=null){if(--UI.dishes[t.dataset.dn]<=0)delete UI.dishes[t.dataset.dn];render();return}
+  if(t.dataset.ing!=null){const i=+t.dataset.ing,k=UI.ings.indexOf(i);k<0?UI.ings.push(i):UI.ings.splice(k,1);render();return}
+  if(t.dataset.showpick!=null){e.stopPropagation();ping(cur.picks.filter(p=>p[2]==+t.dataset.showpick));return}
+  if(t.dataset.showgate!=null){e.stopPropagation();ping(cur.gates.filter(g=>g[2].includes(+t.dataset.showgate)&&!(OPEN.size&&OPEN.has(g[3]))));return}
+  if(t.dataset.key!=null){const i=+t.dataset.key;UI.key=UI.key===i?null:i;render();if(UI.key!=null)ping(cur.gates.filter(g=>g[2].includes(i)&&!(OPEN.size&&OPEN.has(g[3]))));return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.key!=null){e.preventDefault();e.target.click()}if(e.key==='Escape'&&cardIdx!=null){cardIdx=null;drawOv();renderCard()}});
+function ping(list){pings=list.map(p=>[p[0],p[1]]);drawLay();$('#map').scrollIntoView({block:'nearest',behavior:'smooth'});clearTimeout(ping.t);ping.t=setTimeout(()=>{pings=[];drawLay()},4000)}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='dq'){UI.q=t.value;const at=t.selectionStart;renderDrawer();const n=$('#dq');n.focus();n.setSelectionRange(at,at);return}
+  if(t.dataset.have!=null){const v=Math.max(0,Math.min(999,parseInt(t.value)||0));if(v)prof.inventory[t.dataset.have]=v;else delete prof.inventory[t.dataset.have];saveProf();
+    const id=t.dataset.have;drawLay();renderCard();renderDrawer();const n=document.querySelector(`[data-have="${id}"]`);if(n){n.focus();const l=n.value.length;try{n.setSelectionRange(l,l)}catch(_){}}}});
+document.addEventListener('toggle',e=>{if(e.target.id==='leg'){UI.legend=e.target.open;saveUI()}},true);
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='isl'){UI.map=t.value;UI.key=null;saveUI();loadMap();return}
+  if(t.id==='pimp'&&t.files[0]){t.files[0].text().then(s=>{try{const p=JSON.parse(s);if(p.format!=='sxs-profile')throw new Error('not an SXS profile');prof=Object.assign(emptyProfile(),p);prof.progress=prof.progress||{};prof.inventory=prof.inventory||{};saveProf();render()}catch(err){alert('Could not import: '+err.message)}})}});
+window.addEventListener('resize',()=>{if(cardIdx!=null)renderCard()});
+// island list
+$('#isl').innerHTML=Object.keys(MAPS).sort((a,b)=>{const o=['11','12','13','14','17','19','21','23'];const ia=o.indexOf(a),ib=o.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||a-b}).map(k=>`<option value="${k}">${esc(MAPS[k].en||MAPS[k].name)}</option>`).join('');
+$('#isl').value=UI.map;
+loadMap();
+</script>
+</body>
+</html>

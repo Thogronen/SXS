@@ -18,6 +18,7 @@ def read(name):
 
 
 def main():
+    import release_gate; release_gate.require_public_tree()
     data = dict(page=page_data.build(), game=read("game.json"), rules=read("rules.json"))
     blob = json.dumps(data, separators=(",", ":")).encode("utf-8")
     name = "relics.%s.json" % hashlib.sha256(blob).hexdigest()[:10]
@@ -27,6 +28,15 @@ def main():
     with open(os.path.join(OUT, name), "wb") as f:
         f.write(blob)
     manifest = dict(relics=name)
+    wasm = os.path.join(ROOT, "sim_port", "web", "sxs_sim.wasm")        # the Rust fight engine the relic workers run
+    if os.path.exists(wasm):
+        with open(wasm, "rb") as f: wblob = f.read()
+        wname = "sxs_sim.%s.wasm" % hashlib.sha256(wblob).hexdigest()[:10]
+        for old in glob.glob(os.path.join(OUT, "sxs_sim.*.wasm")):
+            os.remove(old)
+        with open(os.path.join(OUT, wname), "wb") as f:
+            f.write(wblob)
+        manifest["wasm"] = wname
     search = os.path.join(ROOT, "engine", "data", "search.json")        # written by scripts\\search_export.py
     if os.path.exists(search):
         with open(search, "rb") as f:
@@ -47,6 +57,14 @@ def main():
         with open(os.path.join(OUT, iname), "wb") as f:
             f.write(iblob)
         manifest["import"] = iname
+    prof = glob.glob(os.path.join(OUT, "profile.*.json"))
+    if prof:
+        manifest["profile"] = os.path.basename(prof[0])
+    old = os.path.join(OUT, "manifest.json")        # keep keys written by other builds (relic_values.py)
+    if os.path.exists(old):
+        with open(old, encoding="utf-8") as f:
+            prev = json.load(f)
+        manifest.update({k: v for k, v in prev.items() if k == "relic_values"})
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f)
     print("wrote", name, round(len(blob) / 1e6, 1), "MB")

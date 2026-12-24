@@ -23,10 +23,9 @@ def load_curves(ids):
             if cid in wanted:
                 B.CURVES.setdefault((int(cid), int(lv)), {})[prop] = int(raw)
 
-load_curves([1, 3, 50, 3061, 1801, 1000, 1001, 1003, 1004, 1050, 1051, 1053, 1054, 1100, 1200,
-             1210, 1211, 1212, 1213, 2010, 2051]
-            + [r[0] for r in B.q("select distinct LevelPropID from TbRolePropGroupInfo where SubRank in "
-                                 "('Norank','Blackiron1','Blackiron2','Blackiron3','Bronze1','Bronze2','Bronze3')")])
+load_curves([1, 3, 50, 3061, 1801, 1200, 1210, 1211, 1212, 1213, 2010, 2051]
+            + list(range(1000, 1017)) + list(range(1050, 1067)) + list(range(1100, 1108))
+            + [r[0] for r in B.q("select distinct LevelPropID from TbRolePropGroupInfo")])
 
 # ---------------------------------------------------------------- the day-1 account (assumed)
 def interp(points, x):
@@ -46,11 +45,6 @@ STARTER_GEAR = (20500, 22000, 22500, 23000)        # white, item level 3
 ROUTE_GEAR = (20504, 22004, 22504, 23004)          # Verdantglade chest set
 # quality: (main/secondary bonus, number of extra lines, line roll as a share of curve 1100)  TbEquipRankInfo
 QUALITY = {"White": (0, 0, 0), "Blue": (.10, 1.5, .8), "Purple": (.25, 3, .9), "Orange": (.42, 4, .975)}
-# your gear on the level 45 sheet: id, quality, item level, upgrade, secondary (None = average)
-MY_GEAR = [(20523, "Orange", 40, 43, "Attack"), (22022, "Purple", 41, 40, "MaxHp"),
-           (22521, "Blue", 41, 40, "ElementResistance"), (23018, "Purple", 43, 40, None)]
-AFFINITY = {"Killian": 20, "Hermes": 20, "Qin": 20, "Akane": 17, "Karlos": 2, "Chief": 1}
-MY_RELICS = {"Attack": 372, "Defence": 241, "MaxHp": 1000, "Speed": 156}    # rating_equip_relic.md section 9
 DAY1_PARTNERS = ("Killian", "Hermes", "Qin", "Akane")
 DAY1_AFFINITY = [(10, 2), (20, 5), (27, 8), (40, 12)]
 FOUR = ("Attack", "Defence", "MaxHp", "Speed")
@@ -103,7 +97,7 @@ def build(level, subrank_idx, class_level, gear, ups, affinity, relics):
     sources = {"level, rank, class": part, "gear": gear, "resonance": resonance(ups), "companions": {}, "relics": relics}
     for name, lv in affinity.items():
         B.add(sources["companions"], B.COMP.partner_stats(name, lv))
-    s = dict(B.curve(3, level))
+    s = dict(B.curve(3, min(level, 70)))
     s.update({k: v for k, v in B.curve(50, subrank_idx).items() if not k.startswith("Base")})
     shown = {}
     for name, src in sources.items():
@@ -117,21 +111,6 @@ def build(level, subrank_idx, class_level, gear, ups, affinity, relics):
         B.add(s, got)
     return s, shown
 
-def real_build():
-    """Your level 45 account built the same way, on your real gear."""
-    gear = {}
-    for cid, q, ilv, up, sec in MY_GEAR:
-        B.add(gear, piece(cid, q, ilv, up, sec))
-    return build(45, 5, 20, gear, [g[3] for g in MY_GEAR], AFFINITY, MY_RELICS)
-
-_ratio = {}
-def residual(level):
-    """Real sheet / built sheet at 45, scaled linearly with level (assumed)."""
-    if not _ratio:
-        s, _ = real_build()
-        _ratio.update({p: B.SHEET[p] / s[p] for p in FOUR})
-    return {p: 1 + (r - 1) * level / 45 for p, r in _ratio.items()}
-
 STARTER = [(10000, "Water", {}), (10028, "Fire", dict(area=3)), (10035, "Water", {})]  # guide reward 13
 PULLED = [(10072, "Fire", dict(hits=3, area=3, each=True)), (10020, "None", dict(heal=("MaxHp", 10020)))]
 
@@ -139,7 +118,7 @@ def start_rank(sid):
     quality = B.q("select quality from items where id=?", sid)[0][0]
     return B.q("select min(Rank) from TbSkillRankInfo where Quality=?", quality)[0][0]
 
-def account(level, pulls=False, up=None, slot=None, rank=None, resid=False):
+def account(level, pulls=False, up=None, slot=None, rank=None):
     """Sets battle_sim's globals for this level and returns (stats, loadout)."""
     lv = int(level)
     idx = 1 if lv < 10 else 2 if lv < 20 else 3 if lv < 30 else 4
@@ -148,11 +127,6 @@ def account(level, pulls=False, up=None, slot=None, rank=None, resid=False):
     up = int(up if up is not None else interp(GEAR_UP, lv))
     friends = {n: int(interp(DAY1_AFFINITY, lv)) for n in DAY1_PARTNERS} if lv >= 10 else {}
     s, _ = build(lv, idx, int(interp(CLASS_LV, lv)), gear_stats(lv, up), [up] * 4, friends, {})
-    if resid:
-        for p, k in residual(lv).items():
-            s[p] *= k
-        B.LEVEL, B.SUBRANK_IDX = lv, idx
-        B.CLASS1_LEVEL = int(interp(CLASS_LV, lv))
     # Elemental Mystery charm (guide reward, Blue): level curve x rank factor
     B.add(s, {"ElementMaster": raw(1801, B.SKILL_LEVEL, "ElementMaster") * raw(2051, 1 + bonus, "ElementMaster") / 10000})
     loadout = []
@@ -221,9 +195,9 @@ def needed(acc, level, fargs, n):
         lo, hi = (lo, mid) if fight(acc, level, *fargs, n, mid)[0] >= .5 else (mid, hi)
     return hi
 
-def first_level(level, fargs, n, pulls, resid=False):
-    for lv in range(level + (0 if pulls or resid else 1), 41):
-        if fight(account(lv, pulls, resid=resid), lv, *fargs, n)[0] >= .5:
+def first_level(level, fargs, n, pulls):
+    for lv in range(level + (0 if pulls else 1), 41):
+        if fight(account(lv, pulls), lv, *fargs, n)[0] >= .5:
             return lv
     return None
 
@@ -243,29 +217,20 @@ def one_skill_monsters(u, enemies, allies=()):
 def sensitivity(rows, n):
     """rows = (player level, fight args) for every entrance. Wins (>= 50%) under one changed assumption."""
     global S_RANK
-    def count(extra=1.0, mon_one=False, rank=None, resid=False, s_rank=S_RANK):
+    def count(extra=1.0, mon_one=False, rank=None, s_rank=S_RANK):
         global S_RANK
         keep, S_RANK = S_RANK, s_rank
         B.pick = one_skill_monsters if mon_one else _pick
-        wins = sum(fight(account(lv, rank=rank, resid=resid), lv, *f, n, extra)[0] >= .5 for lv, f in rows)
+        wins = sum(fight(account(lv, rank=rank), lv, *f, n, extra)[0] >= .5 for lv, f in rows)
         B.pick, S_RANK = _pick, keep
         return wins
     out = ["| Assumption changed | Entrance fights won (of %d) |" % len(rows), "|---|---|",
-           "| none | %d |" % count(), "| level 45 residual, scaled to level | %d |" % count(resid=True),
+           "| none | %d |" % count(),
            "| Orange gear (S-rank switch) | %d |" % count(s_rank=True),
            "| monsters cast only one skill a turn | %d |" % count(mon_one=True),
            "| ATK, DEF, HP +25%% | %d |" % count(extra=1.25), "| ATK, DEF, HP +50%% | %d |" % count(extra=1.5),
            "| skill ranks +3 above each skill's lowest | %d |" % count(rank=3)]
     return out
-
-def calibration():
-    s, shown = real_build()
-    lines = ["| Part (level 45, your real gear) | ATK | DEF | HP | SPD |", "|---|---|---|---|---|"]
-    row = lambda name, d: "| %s | %s |" % (name, " | ".join("%.0f" % d.get(p, 0) for p in FOUR))
-    lines += [row(k, v) for k, v in shown.items()]
-    lines += [row("**built total**", s), row("**real sheet** (`battle_sim.SHEET`)", B.SHEET),
-              "| built / real | %s |" % " | ".join("%.0f%%" % (100 * s[p] / B.SHEET[p]) for p in FOUR)]
-    return lines
 
 # ---------------------------------------------------------------- map placements
 PATH_CLASSES = {5001: "minion", 5002: "minion", 5003: "elite", 5004: "elite", 5005: "boss", 5006: "boss",
@@ -286,8 +251,8 @@ def cells(mid):
             cm[(x, y)] = int(reg)
     return cm
 
-def placements():
-    cm = {m: cells(m) for m in (10, 11, 12)}
+def placements(maps=(10, 11, 12, 13, 14, 17, 19, 21, 23)):
+    cm = {m: cells(m) for m in maps}
     out = {}
     with open(ROOT + "/data/entities/map_instances.jsonl", encoding="utf-8") as f:
         for line in f:
@@ -314,12 +279,13 @@ def player_level(m, r):
         return 40
     return 40
 
-def regions():
+def regions(maps=(10, 11, 12, 13, 14, 17, 19, 21, 23)):
     db = sqlite3.connect("file:%s/data/sxs.db?mode=ro" % ROOT.replace("\\", "/"), uri=True)
     out = []
+    qmarks = ",".join("?" for _ in maps)
     for m, r, lv, sr, adj, tag, lim in db.execute(
-            "select ClassId, Region, Level, SubRank, AdjacentRegions, RegionTag, LimitLevel from TbMapRegionInfo "
-            "where ClassId in (10,11,12) order by ClassId, Region"):
+            f"select ClassId, Region, Level, SubRank, AdjacentRegions, RegionTag, LimitLevel from TbMapRegionInfo "
+            f"where ClassId in ({qmarks}) order by ClassId, Region", tuple(maps)):
         out.append(dict(map=m, r=r, level=lv, sub=sr, adj=json.loads(adj), tag=tag, limit=lim))
     return out
 
@@ -338,6 +304,8 @@ def entrance_of(reg, byid, cm, items):
     m = reg["map"]
     if prev is None:      # arrival region: start from the far side of the exit
         nxt = [c for c, v in cm[m].items() if v in reg["adj"]]
+        if not nxt:
+            return items[0]
         return max(items, key=lambda p: min(math.dist(p[2], c) for c in nxt))
     border = [c for c, v in cm[m].items() if v == prev]
     return min(items, key=lambda p: (min(math.dist(p[2], c) for c in border), p[0]))
@@ -352,7 +320,6 @@ def fix_text(level, fargs, n):
     base = account(level)
     k = needed(base, level, fargs, n)
     out = ["x%.2f" % k if k else ">x4"]
-    out.append("%d%%" % round(100 * fight(account(level, resid=True), level, *fargs, n)[0]))
     w = fight(account(level, pulls=True), level, *fargs, n)[0]
     out.append("%d%%" % round(100 * w))
     g = first_gear(level, fargs, n)
@@ -360,8 +327,6 @@ def fix_text(level, fargs, n):
     lv = first_level(level, fargs, n, False)
     out.append(str(lv) if lv else ">40")
     lv = first_level(level, fargs, n, True)
-    out.append(str(lv) if lv else ">40")
-    lv = first_level(level, fargs, n, False, True)
     out.append(str(lv) if lv else ">40")
     return out
 
@@ -374,14 +339,13 @@ def main():
     n = a.seeds
     global S_RANK
     S_RANK = S_RANK or a.s_rank
-    print("\n".join(calibration()))
     cm, place = placements()
     regs = regions()
     byid = {(x["map"], x["r"]): x for x in regs}
     names = name_of()
     lines, losses, entrances = [], [], []
-    lines.append("| Region | Tag | Reg lv | You | Entrance fight (monsters) | Win | Win+res | Toughest fight | Win | Win+res |")
-    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    lines.append("| Region | Tag | Reg lv | You | Entrance fight (monsters) | Win | Toughest fight | Win |")
+    lines.append("|---|---|---|---|---|---|---|---|")
     for reg in regs:
         m, r = reg["map"], reg["r"]
         if (m == 12 and (reg["level"] > 46 or reg["tag"] != "Main")) or (m == 11 and reg["level"] >= 70):
@@ -391,13 +355,12 @@ def main():
         label = "%d:%d %s" % (m, r, names.get((m, r), ""))
         lv = max(player_level(m, r), reg["limit"])
         if not items:
-            lines.append("| %s | %s | %d | %d | none | - | - | - | - | - |" % (label, reg["tag"], reg["level"], lv))
+            lines.append("| %s | %s | %d | %d | none | - | - | - |" % (label, reg["tag"], reg["level"], lv))
             continue
-        res, res2 = {}, {}
+        res = {}
         for p in items:
             if p[3] not in res:
                 res[p[3]] = (fight(account(lv), lv, p[3], reg["level"], reg["sub"], n), p)
-                res2[p[3]] = fight(account(lv, resid=True), lv, p[3], reg["level"], reg["sub"], n)[0]
         ent = entrance_of(reg, byid, cm, path) if path else None
         hard_id = min(res, key=lambda s: res[s][0])
         hard, hp = res[hard_id]
@@ -406,10 +369,10 @@ def main():
         ew = res[ent[3]][0][0] if ent else None
         if ent:
             entrances.append((lv, (ent[3], reg["level"], reg["sub"])))
-        lines.append("| %s | %s | %d | %d | %s | %s | %s | %s | %d%% | %d%% |" % (
+        lines.append("| %s | %s | %d | %d | %s | %s | %s | %d%% |" % (
             label, reg["tag"], reg["level"], lv, cell(ent) if ent else "none",
-            "%d%%" % round(100 * ew) if ent else "-", "%d%%" % round(100 * res2[ent[3]]) if ent else "-",
-            cell(hp), round(100 * hard[0]), round(100 * res2[hard_id])))
+            "%d%%" % round(100 * ew) if ent else "-",
+            cell(hp), round(100 * hard[0])))
         for which, sid, w in (("entrance", ent[3] if ent else None, ew), ("toughest", hard_id, hard[0])):
             if sid and w < .5 and not (which == "toughest" and ent and sid == ent[3] and ew < .5):
                 losses.append((m, r, label, reg["tag"], which, lv, (sid, reg["level"], reg["sub"])))
@@ -417,9 +380,9 @@ def main():
     lines.append("")
     lines.append("### Losses (win under 50%)")
     lines.append("")
-    lines.append("| Region | Fight | You | ATK+DEF+HP needed | Win now with residual | Win now with 2 pulled skills | "
-                 "Gear upgrade alone | Player level, starter kit | Player level, with pulls | Player level, with residual |")
-    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    lines.append("| Region | Fight | You | ATK+DEF+HP needed | Win now with 2 pulled skills | "
+                 "Gear upgrade alone | Player level, starter kit | Player level, with pulls |")
+    lines.append("|---|---|---|---|---|---|---|---|")
     for m, r, label, tag, which, lv, fargs in losses:
         row = "| %s | %s %d | %d | %s |" % (label, which, fargs[0], lv, " | ".join(fix_text(lv, fargs, n)))
         lines.append(row)

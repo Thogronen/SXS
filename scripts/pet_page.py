@@ -14,8 +14,13 @@ QUALITY = {"Purple": "Epic", "Orange": "Legendary", "Gold": "Mythic"}          #
 PLOT = {"Attacker": "Sheepfold (wool)", "Tank": "Roost (egg)", "Assistance": "Garden (essence)"}   # PetSetting.PetAbilityQuickActiveMaterial
 # Pets left out of the lists: no in-game name in the tables, or the skill only works for one named character.
 SKIP = {1616: "collab pet without a name in the tables", 1619: "Yoldra: assists the character Ymir only, no source in the tables"}
-EVENT = {1612: "event shop (Otherworldly Crystal, 450 per shard x30)", 1615: "event gacha / event shop", 1617: "event gacha / event shop",
-         1622: "event gacha / event shop", 1613: "no source found in the tables"}
+# Event-only pets: (text, status). Dates are the US release dates in TbRegionReleaseTimeInfo joined to TbActivityInfo (notes\\pets.md PT048); a calendar date per region, not tied to your server day.
+# Duration in TbActivityInfo is read as hours (335 = 14 days, 503 = 21 days): unverified. Whether events return is not in the tables.
+EVENT = {1612: ("Festival event (US start 2026-06-02), over; its shards were also sold in the event shop (Otherworldly Crystal, 450 per shard x30)", "ended"),
+         1613: ("Vegetable Dog event (US start 2026-07-06, latest start 2026-07-19, about 14 days), over", "ended"),
+         1622: ("Halloween event (US start 2026-10-25, latest start 2026-11-14, about 21 days), over", "ended"),
+         1615: ("Spring event, event gacha / shop. JP start 2026-02-23; no US date in the tables (the US has run about 10 months behind JP), so probably not out yet", "unknown"),
+         1617: ("May Day event, event gacha / shop. JP start 2026-04-30; no US date in the tables (the US has run about 10 months behind JP), so probably not out yet", "unknown")}
 SKILL_NAME = {}
 
 
@@ -28,10 +33,10 @@ def strings():
 
 def pets(model):
     st = strings()
-    stats_only = {"Aegiswing", "Pandarial", "Prismora", "Luminarch Steed", "Cabbage Dog"}
+    stats_only = set()
     rows = []
-    for cid, name, typ, merge, q, sk in db.execute(
-            "select p.ClassId, i.name, p.Type, p.PieceMergeCount, i.quality, e.SupportSkills from TbPetInfo p "
+    for cid, name, typ, merge, q, sk, abil in db.execute(
+            "select p.ClassId, i.name, p.Type, p.PieceMergeCount, i.quality, e.SupportSkills, p.AbilityId from TbPetInfo p "
             "join items i on i.id=p.ClassId join TbPetEvolutionInfo e on e.ClassId=p.ClassId and e.EvolutionPhase='Childhood'"):
         if cid in SKIP:
             continue
@@ -40,8 +45,8 @@ def pets(model):
         sid = json.loads(sk)[0]
         sname = db.execute("select name from items where id=?", (sid,)).fetchone()
         adult = db.execute("select SupportSkills from TbPetEvolutionInfo where ClassId=? and EvolutionPhase='Adulthood'", (cid,)).fetchone()
-        rows.append(dict(id=cid, name=name, type=typ, quality=QUALITY[q], shards=merge, skill=sname[0] if sname else "",
-                         text=st.get("item_%d_func_desc" % sid, ""), plot=PLOT[typ], modelled=name not in stats_only, event=EVENT.get(cid, ""),
+        rows.append(dict(id=cid, name=name, type=typ, abil=abil, quality=QUALITY[q], shards=merge, skill=sname[0] if sname else "", sid=sid,
+                         text=st.get("item_%d_func_desc" % sid, ""), plot=PLOT[typ], modelled=name not in stats_only, event=EVENT.get(cid, ("", ""))[0], evstat=EVENT.get(cid, ("", ""))[1],
                          adult=st.get("item_%d_func_desc" % json.loads(adult[0])[0], "") if adult and json.loads(adult[0]) != [sid] else ""))
     return rows
 
@@ -68,12 +73,19 @@ def avail():
     return {n: dict(day=SEASON_START[se] + dd, date=day_date(SEASON_START[se] + dd)) for n, (se, dd) in AVAIL.items()}
 
 
+import tier_page as _tp
+CLASS_NAMES = _tp.class_names()
+
+
 def regions():
     names = {r[1]: r[2] for r in csv.reader(open(os.path.join(ROOT, "data", "game_names.csv"), encoding="utf-8-sig")) if r[0] == "rank"}
     out = []
     for name, ranks in ISLANDS:
         caps = [db.execute("select max(PetLevel) from TbSystemLevelLimitInfo where SubRank=?", (r,)).fetchone()[0] for r in ranks]
-        out.append(dict(name=name, ranks=[names.get(r, r) for r in ranks], caps=caps, day=START_DAY[len(out)], date=day_date(START_DAY[len(out)])))
+        here = {k: v[1] for k, v in CLASS_NAMES[len(out)].items()}          # class lines on that island (relic page, tier_page.class_names)
+        if len(out) == 1:
+            here = {"Fashi": "Mage", "Zhanshi": "Warrior", **here}          # the island where Mage / Warrior advance: both are still played until the choice is made
+        out.append(dict(name=name, ranks=[names.get(r, r) for r in ranks], caps=caps, classes=here, day=START_DAY[len(out)], date=day_date(START_DAY[len(out)])))
     return out
 
 
@@ -116,11 +128,16 @@ def webp(path, h):
 
 
 def icons(rows):
-    out = {"pet": {}, "cls": {}}
+    out = {"pet": {}, "cls": {}, "mat": {}, "skill": {}}
+    for i in (1540, 1550, 1530):                  # what the aptitude tree eats: wool, egg, essence
+        out["mat"][i] = webp(os.path.join(ROOT, "data", "icons", "items", "%d.png" % i), 40)
     for r in rows:
         f = os.path.join(ROOT, "data", "icons", "items", "%d.png" % r["id"])
         if os.path.exists(f):
             out["pet"][r["name"]] = webp(f, 72)
+        g = os.path.join(ROOT, "data", "icons", "items", "%d.png" % r["sid"])
+        if os.path.exists(g):
+            out["skill"][r["name"]] = webp(g, 40)
     for c, f in CLASS_FILE.items():
         out["cls"][c] = webp(os.path.join(ROOT, "data", "icons", "classes", f + ".png"), 28)
     return out

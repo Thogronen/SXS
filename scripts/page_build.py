@@ -8,7 +8,7 @@ import json, os, re
 import page_data
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = ["engine/pyrandom.js", "engine/core.js", "engine/build.js", "web/compute.js"]     # also run in the workers
+LIB = ["engine/pyrandom.js", "engine/core.js", "engine/build.js", "engine/rust_game.js", "web/compute.js"]     # also run in the workers
 APP = ["web/icons.js", "web/rules.js", "web/pool.js", "web/view.js"]
 
 
@@ -32,6 +32,9 @@ def module(path):
 def main():
     data = dict(page=page_data.build(), game=json.loads(read("engine/data/game.json")),
                 rules=json.loads(read("engine/data/rules.json")))
+    if not os.environ.get("SXS_PAGE_JS"):        # fights in the Rust engine (WASM); SXS_PAGE_JS=1 keeps the older build.js fights
+        import base64
+        data["wasm64"] = base64.b64encode(open(os.path.join(ROOT, "sim_port", "web", "sxs_sim.wasm"), "rb").read()).decode()
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     html = read("web/index.html")
     for mark, text in (("/*STYLE*/", read("web/style.css")), ("/*LIB*/", "".join(map(module, LIB))),

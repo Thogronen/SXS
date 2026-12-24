@@ -53,6 +53,9 @@ for l in open(os.path.join(E, 'map_instances.jsonl'), encoding='utf-8'):
     a = c.get('LoStageBehStageComponent')
     if isinstance(a, list) and a and isinstance(a[0], list) and a[0]:
         for sid in set(a[0]): cnt[(cl, 'stage', sid)] += 1
+# classes that only spawn at random (TbMapEntityGroupInfo) have no fixed placement; list them too, with 0 placements
+for r in rows('select Entitys from TbMapEntityGroupInfo'):
+    for cl in J(r['Entitys']): cnt[(cl, 'n')] += 0
 out = []
 def emit(cl, src, n, ruleids, extra=''):
     e = ext.get(cl) or {}

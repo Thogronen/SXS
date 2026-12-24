@@ -244,7 +244,7 @@ for tid, g in src.execute("select ClassId,GroupId from TbTaskInfo where TaskType
 coin_total = {}
 for idx, (k, mid, lg, coin, cname, region, rrank, unlock) in enumerate(KINGDOMS):
     for lv, shop, exp in src.execute('select Level,ShopId,ExpBoundary from TbShopLevelGroupInfo where Id=? order by Level', (lg,)):
-        db.execute('insert into kingdom_shops values (?,?,?,?,?,?,?,?,?,?)', (k, mid, cname, region, rrank, unlock, lv, shop, exp, 'T thresholds; U that 1 coin spent = 1 shop exp'))
+        db.execute('insert into kingdom_shops values (?,?,?,?,?,?,?,?,?,?)', (k, mid, cname, region, rrank, unlock, lv, shop, exp, 'T thresholds; C exp = coins paid (after discount) per purchase, PlayerServiceProxyImpl.SyncShopLevelGroupPurchase'))
     chests = 0; cn = {}
     for cid, rid in CHEST.items():
         n = ent.execute('select count(*) from placement where class=? and map=?', (cid, mid)).fetchone()[0]
@@ -288,7 +288,7 @@ def judge(iid, itype, off, quality):
     if itype == 'CookingMaterial': return (15, 'SKIP', 'cooking ingredient at sticker price; buy only for a dish you are cooking')
     return (15, 'SKIP', 'no known use')
 
-kcols = ['kingdom', 'map_id', 'coin_id', 'coin', 'shopkeeper_region', 'region_rank', 'reachable_now', 'shop_level', 'coins_spent_to_unlock_level', 'shop_id', 'offer_id', 'item_id', 'item', 'item_type', 'count', 'list_price', 'discount', 'price_coins', 'stock_lifetime', 'sticker_D', 'value_S', 'value_R_EliteI', 'sticker_D_per_100_coins', 'times_par', 'priority', 'verdict', 'reason', 'labels']
+kcols = ['kingdom', 'map_id', 'coin_id', 'coin', 'shopkeeper_region', 'region_rank', 'reachable_now', 'shop_level', 'coins_spent_to_unlock_level', 'shop_id', 'offer_id', 'item_id', 'item', 'item_type', 'count', 'list_price', 'discount', 'price_coins', 'shop_exp_per_purchase', 'stock_lifetime', 'sticker_D', 'value_S', 'value_R_EliteI', 'sticker_D_per_100_coins', 'times_par', 'priority', 'verdict', 'reason', 'labels']
 krows = []
 for k, mid, lg, coin, cname, region, rrank, unlock in KINGDOMS:
     q = """select s.Id,g.Id,g.ItemId,i.Name_en,i.ItemType,i.Quality,g.Count,g.OriginalPrice,g.Inventory,
@@ -303,9 +303,9 @@ for k, mid, lg, coin, cname, region, rrank, unlock in KINGDOMS:
         pr, verdict, why = judge(iid, itype, off, qual)
         name = name or {317: 'Aeperis gate key 317', 318: 'Aeperis gate key 318'}.get(iid, f'{itype} {iid} (no English name)')
         per100 = round(std / unit * 100, 1) if std else None
-        krows.append([k, mid, coin, cname, region, rrank, 'yes' if mid in OPEN_NOW else unlock, lv, exp, shop, oid, iid, name, itype, n, lp, off, unit, 'unlimited' if inv < 0 else inv,
+        krows.append([k, mid, coin, cname, region, rrank, 'yes' if mid in OPEN_NOW else unlock, lv, exp, shop, oid, iid, name, itype, n, lp, off, unit, unit, 'unlimited' if inv < 0 else inv,
             std, round(std / 4.8, 1) if std else None, round(std * 207.5) if std else None, per100, round(per100 / 10, 2) if per100 else None, pr, verdict, why,
-            'T price/discount/stock/sticker; C discount roll; U verdict and priority'])
+            'T price/discount/stock/sticker; C discount roll and shop exp; U verdict and priority'])
 with open(D('kingdom_offers.csv'), 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f); w.writerow(kcols); w.writerows(krows)
 load('kingdom_offers', 'kingdom_offers.csv')
@@ -320,13 +320,17 @@ for r in (dict(zip(kcols, x)) for x in krows):
          f"MapClassId={r['map_id']}", r['value_R_EliteI'], 'sticker', r['verdict'], r['reason'], r['labels'], 'Elite I (Bronze1)', int(r['map_id'] in OPEN_NOW)))
 
 KR = [
- ('K01', 'kingdom', '8 kingdom shops, same template: 4 levels, unlocked by 3,500 / 8,000 / 13,000 coins spent (U: 1 coin = 1 exp); lower levels stay buyable; no reset; a coin works only in its own kingdom', 'T/U', 'TbShopLevelGroupInfo'),
+ ('K01', 'kingdom', '8 kingdom shops, same template: 4 levels, unlocked by 3,500 / 8,000 / 13,000 total coins paid (C: each purchase adds exactly the coins paid, after discount, as shop exp); lower levels stay buyable; no reset; a coin works only in its own kingdom', 'T/C', 'TbShopLevelGroupInfo, SyncShopLevelGroupPurchase'),
  ('K02', 'kingdom', 'Spend order per kingdom: 100-coin Stellatie and Refined Ore; 300-coin Covenite and Mythic badge (L4); 500 Covenite and Legendary badge (L3); 600-coin Stellatie and Refined Ore; Epic badges; then keys you need and partner gifts as level filler', 'T prices, U order', 'kingdom_offers'),
  ('K03', 'kingdom', '10 coins = 1 Dawnium of sticker value is par; skip cooking ingredients and Blue looks; Lucky Tickets only for a running wheel event', 'T/U', 'kingdom_offers'),
  ('K04', 'kingdom', 'Chests and first clears are one-time; commissions (4 a day, 150 or 300 each) are the only steady coin source', 'T/U', 'kingdom_coins'),
 ]
 db.executemany('insert into rules values (?,?,?,?,?)', KR)
 db.commit()
+for _t in ('kingdom_shops', 'kingdom_coins'):  # CSVs are what scripts\extra_tables.py loads into sxs.db
+    _c = db.execute(f'select * from {_t}')
+    with open(D(_t + '.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow([d[0] for d in _c.description]); w.writerows(_c.fetchall())
 print(f'kingdom_offers {len(krows)}; coins (one-time min, one-time max, mean per commission) {coin_total}')
 
 print(f'offers {n1}, rank_table {n2}, rank_names {len(mult)}, measurements {len(M)}, rules {len(R)}, assumptions {len(A)} -> {out}')

@@ -16,7 +16,22 @@ from dataclasses import dataclass, field
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = sqlite3.connect("file:" + os.path.join(ROOT, "data", "sxs.db").replace("\\", "/") + "?mode=ro", uri=True)
 
-SUBRANK = {"Norank": 1, "Blackiron1": 2, "Blackiron2": 3, "Blackiron3": 4, "Bronze1": 5, "Bronze2": 6, "Bronze3": 7}
+SUBRANK = {
+    "Norank": 1,
+    "Blackiron1": 2, "Blackiron2": 3, "Blackiron3": 4,
+    "Bronze1": 5, "Bronze2": 6, "Bronze3": 7,
+    "Silver1": 8, "Silver2": 9, "Silver3": 10,
+    "Gold1": 11, "Gold2": 12, "Gold3": 13,
+    "Saint1": 14, "Saint2": 15, "Saint3": 16,
+    "Legend1": 17, "Legend2": 18, "Legend3": 19,
+    "Angel1": 20, "Angel2": 21, "Angel3": 22,
+    "Godtouched1_1": 23, "Godtouched1_2": 24, "Godtouched1_3": 25,
+    "Godtouched2_1": 26, "Godtouched2_2": 27, "Godtouched2_3": 28,
+    "Godtouched3_1": 29, "Godtouched3_2": 30, "Godtouched3_3": 31,
+    "Demigod1_1": 32, "Demigod1_2": 33, "Demigod1_3": 34,
+    "Demigod2_1": 35, "Demigod2_2": 36, "Demigod2_3": 37,
+    "Demigod3_1": 38, "Demigod3_2": 39, "Demigod3_3": 40,
+}
 QUALITY_CURVE = {"White": 1210, "Blue": 1211, "Purple": 1212, "Orange": 1213}
 # Flip once the account clears the daily gear dungeon at grade S: modelled gear becomes Orange (also read by
 # entrance_sim.py). Until then modelled gear is the average of Blue and Purple (user, 2026-12-16).

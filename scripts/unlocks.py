@@ -1,6 +1,6 @@
 r"""One lookup over the unlock gates in the decoded tables (read-only, data\sxs.db).
 
-CLI:  python scripts\unlocks.py --level 27 --rank Blackiron2 --day 1 [--cleared "10:*,11:0-20"] [--all]
+CLI:  python scripts\unlocks.py --level 27 --rank "Apprentice II" --day 1 [--cleared "10:*,11:0-20"] [--all]
       python scripts\unlocks.py --timeline            (markdown body used for notes\unlocks.md)
 Import: unlocked(level, subrank, server_day, cleared_regions), next_unlocks(state), State, gates().
 
@@ -57,9 +57,32 @@ def subrank_index(s):
     raise ValueError(f"unknown rank {s!r}")
 
 
+def _game_names():
+    """data\\game_names.csv (python scripts\\game_names.py): file name -> in-game name, per group."""
+    import csv
+    out = {}
+    with open(os.path.join(DATA, "game_names.csv"), encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r["group"], {})[r["file_name"]] = r["game_name"]
+    return out
+
+
+GAME = _game_names()
+
+
+def gear_name(x):
+    return GAME.get("gear_slot", {}).get(x, x)
+
+
+def class_name(x):
+    return GAME.get("class", {}).get(x, x)
+
+
 def rank_name(sub):
     if sub in ("None", "Norank"):
         return "No Rank"
+    if sub in GAME.get("rank", {}):
+        return GAME["rank"][sub]
     i = SUBRANKS.index(sub) - 2
     if i < 21:
         return f"{ERA_EN[RANKS[2 + i // 3]]} {'I' * (i % 3 + 1)}"
@@ -230,11 +253,11 @@ def evaluate(cond, st, depth=0):
     if "EntryIndex" in keys:
         return None, ["Demon Battlefield track progress (EntryIndex)"]
     if "EquipPos" in keys:
-        return None, [f"{cond['EquipPos']} gear level {cond['Level']}" + (f", bless {cond['BlessLevel']}" if cond["BlessLevel"] else "")]
+        return None, [f"{gear_name(cond['EquipPos'])} gear level {cond['Level']}" + (f", bless {cond['BlessLevel']}" if cond["BlessLevel"] else "")]
     if "CombatRating" in keys:
         return None, [f"combat power {cond['CombatRating']}"]
     if keys == {"Profession"}:
-        return None, [f"class {cond['Profession']}"]
+        return None, [f"class {class_name(cond['Profession'])}"]
     return None, ["unmodelled: " + "+".join(sorted(keys))]
 
 
@@ -383,6 +406,7 @@ def map_summary(st):
 # ---------------------------------------------------------------- public lookups
 def normal_state(st):
     sub = SUBRANKS[subrank_index(st.subrank)]
+    sub = "Norank" if sub == "None" else sub
     cl = None if st.cleared_regions is None else frozenset(tuple(x) for x in st.cleared_regions)
     return State(st.level, sub, st.server_day, cl)
 
@@ -397,7 +421,7 @@ def caps(st):
     era = D.server_era(st.server_day)
     return dict(player_level=lim, skill=row[0] if row else None, equip=row[1] if row else None,
                 pet=row[2] if row else None, relic=row[3] if row else None, gem=gem,
-                income_multiplier=D.mult[subrank_index(st.subrank) - 1] if subrank_index(st.subrank) - 1 < len(D.mult) else None,
+                income_multiplier=D.mult[subrank_index(st.subrank)] if subrank_index(st.subrank) < len(D.mult) else None,
                 server_era=ERA_EN[RANKS[era]])
 
 
@@ -623,7 +647,7 @@ def main():
     cleared = None if a.cleared is None else parse_cleared(a.cleared)
     r = unlocked(a.level, a.rank, a.day, cleared, a.all)
     st = r["state"]
-    print(f"Level {st.level}, {rank_name(st.subrank)} ({st.subrank}), server day {st.server_day}, "
+    print(f"Level {st.level}, {rank_name(st.subrank)}, server day {st.server_day}, "
           f"regions {'not tracked' if cleared is None else len(cleared)}")
     c = r["caps"]
     if st.level > c["player_level"]:
