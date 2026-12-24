@@ -1,0 +1,18 @@
+// What to run with the skills you have, at the rarity and stars you have them. node skill_mine.mjs <rank dir> <jobs.json> <own.json> <key> <fight> -> prints JSON
+// 1. best four Techniques and Charms from the ones you own (same search as sets_search.mjs). 2. Techniques: how much more a random set does with it than without. 3. Charms: the same, but with your four Techniques, because what a Charm is worth depends on them.
+// <rank dir>/<n>/rules_surv.json: extract_rules.py run with SXS_RANK=n. A skill you do not own is judged at the rarity it first comes in. Not checked against the real game.
+import fs from "node:fs"; import { buildModel, runFight } from "../../sim_port/rules/engine_rules.mjs"; import { makeScore, recommend } from "../../sim_port/rules/search_rules.mjs";
+const rd = f => JSON.parse(fs.readFileSync(f, "utf8")), [dir, jf, of_, key, g] = process.argv.slice(2), J = rd(jf), j = J.jobs.find(x => x.key === key), O = rd(of_)[key], d = rd(J.sim), stages = J.groups[g];
+const R = {}, rr = n => R[n] ??= rd(`${dir}/${n}/rules_surv.json`), base = rr(6), rules = { ...base, skills: { ...base.skills }, charms: { ...base.charms } };
+for (const [i, [own, rank]] of Object.entries(O)) for (const s of ["skills", "charms"]) if (rules[s][i]) rules[s][i] = rr(rank)[s][i];
+d.search.ids = Object.fromEntries([...Object.keys(rules.skills), ...Object.keys(rules.charms)].map(i => [i, +i]));
+const P = d.player.stats, el = ["Wind", "Water", "Fire", "Light", "Dark"]; for (const k of ["DamageAdd", "DamageReduce"]) { const m = el.reduce((a, e) => a + P[e + k], 0) / 5; for (const e of el) P[e + k] = m; } P.KongFuMaster = P.ElementMaster;
+for (const [k, v] of Object.entries(j.mul)) P[k] *= v; for (const [k, v] of Object.entries(j.add)) P[k] = (P[k] || 0) + v; for (const s of stages) for (const k of d.stages[s].kinds) for (const [n, v] of Object.entries(j.mon)) k.stats[n] *= v;
+const M = buildModel(d, rules, {}), sc = makeScore(M, { kind: "survival", death_penalty: .5 }), pool = j.pool.map(Number), cp = j.charms.map(Number), mine = a => a.filter(i => O[i][0]).map(String);
+const ev = (o, c) => { let t = 0; for (const st of stages) for (let k = 0; k < 2; k++) t += Math.log(Math.max(sc(runFight(M, o, c, st, 100 + k, 12)), 1e-9)); return t / stages.length / 2; };
+const best = [1, 2].map(seed => { const r = recommend(M, { mode: "thorough", seed, pool: mine(pool), charms: mine(cp).slice(0, 4), charm_pool: mine(cp), groups: { x: stages }, group_seeds: { x: 1 }, objective: { kind: "survival", death_penalty: .5 }, top: 3 }).groups.x; return { t: r.order.map(Number), c: r.charms.map(Number), v: r.score }; }).sort((a, b) => b.v - a.v)[0];
+let x = 7; const rnd = n => (x = (x * 48271) % 2147483647) % n, draw = p => { const a = [...p]; for (let i = 0; i < 4; i++) { const k = i + rnd(a.length - i); [a[i], a[k]] = [a[k], a[i]]; } return a.slice(0, 4); };
+const solve = (ids, S, y) => { const n = ids.length, X = S.map(s => ids.map(i => s.includes(i) ? 1 : 0)), m = y.reduce((a, b) => a + b) / y.length, A = ids.map((_, a) => [...ids.map((_, b) => X.reduce((t, r) => t + (r[a] - 4 / n) * (r[b] - 4 / n), 0) + (a === b ? 2 : 0)), X.reduce((t, r, k) => t + (r[a] - 4 / n) * (y[k] - m), 0)]);
+  for (let c = 0; c < n; c++) for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= n; k++) A[r][k] -= f * A[c][k]; } return Object.fromEntries(ids.map((id, i) => [id, +(Math.exp(A[i][n] / A[i][i]) - 1).toFixed(3)])); };
+const N = 2500, ts = [...Array(N)].map(() => draw(pool)), tc = ts.map(() => draw(cp)), cs = [...Array(N)].map(() => draw(cp));
+console.log(JSON.stringify({ key, g, best: [best.t, best.c], tech: solve(pool, ts, ts.map((t, i) => ev(t, tc[i]))), charm: solve(cp, cs, cs.map(c => ev(best.t, c))) }));
