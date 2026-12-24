@@ -44,3 +44,77 @@ data/wiki/
 # Release gate: full game dumps and the public build copy stay local
 data/releases/
 data/public_root/
+
+# Build folders (but the Rust programs in src/bin are source, not build output)
+target*/
+!sim_port/rust/src/bin/
+
+# Downloaded update files, backups, video captures and recordings
+data/update_pull/
+data/backup/
+data/video_frames/
+*.mp4
+
+# Private or account data
+data/private/
+data/*_profile.json
+
+# Website build output (holds game art)
+site/public/
+
+# The bin/ rule above also hid the Rust programs
+!sim_port/rust/src/bin/
+
+# Screen recordings, captures and the user's account data
+*.mp4
+captures/
+data/private/
+data/video_frames/
+data/megane_*_profile.json
+notes/account_*.md
+
+# Game pulls, backups, raw config dumps, local history
+data/update_pull/
+data/backup/
+data/relic_values_history/
+data/loose_configs/
+
+# Build outputs and public-site outputs (game art included)
+target/
+*.wasm
+site/public/data/
+site/public/wasm/
+
+# Generated pages and large generated data
+tier_dashboard.html
+tier_dashboard_data.json
+notes/flow_web*.html
+notes/flow_web_data.json
+notes/class_tier_app.html
+data/arena_config.json
+data/battle_royale_config.json
+data/royale.json
+data/planner_regions.json
+sim_fast/results/
+sim_fast/ref/p.out
+sim_port/rules/out*/
+sim_port/baseline/*/snapshot/
+sim_port/data/*
+!sim_port/data/relic_pulls.json
+!sim_port/data/equip_suits.json
+!sim_port/data/pet_stats.json
+!sim_port/data/gear_curves.json
+!sim_port/data/planner_tables.json
+!sim_port/data/planner_model.json
+
+# Hub design: game art, rendered boards, generated data
+scripts/hub_design/out/
+scripts/hub_design/out_canvas/
+scripts/hub_design/old_*/
+scripts/hub_design/sprites/
+scripts/hub_design/looks/
+scripts/hub_design/land/
+scripts/hub_design/ref/
+scripts/hub_design/stat_data/
+scripts/hub_design/*.json
+!scripts/hub_design/boards.json
