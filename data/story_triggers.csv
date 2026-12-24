@@ -1,0 +1,368 @@
+﻿story,in_TbStoryInfo,max_count,auto_run,res,how,where
+1stAnniversary2-1,yes,1,1,Activity/1stAnniversary/1stAnniversary2-1,no table sets it (has 10 dialog lines),
+1stAnniversary3-1,yes,1,1,Activity/1stAnniversary/1stAnniversary3-1,no table sets it (has 10 dialog lines),
+1stAnniversary4-2,yes,1,1,Activity/1stAnniversary/1stAnniversary4-2,no table sets it (has 10 dialog lines),
+1stAnniversary6-2,yes,1,1,Activity/1stAnniversary/1stAnniversary6-2,no table sets it (has 15 dialog lines),
+1sttalk1-2,yes,1,0,Activity/1stAnniversary/1sttalk1-2,"map talk, Touch on entity_7026_name (tag 周年庆典_蛋糕)","map 95 (周年庆), region 0 (level 1, No Rank), entity 7026 "
+AbyssalFortressFinish,yes,1,1,Map17Story/VigalSubplot/AbyssalFortressFinish,no table sets it (has 3 dialog lines),
+AfterCrack,yes,-1,0,Map11Story/CloseCrack/AfterCrack,"map talk, Touch on entity_8420_name (tag 村长_森国裂隙)","map 11 (Verdantglade), region 44 (level 34, Apprentice III), entity 8420 "
+AfterCrack,yes,-1,0,Map11Story/CloseCrack/AfterCrack,"map talk, Touch on entity_8413_name (tag 赫密斯_森国裂隙)","map 11 (Verdantglade), region 44 (level 34, Apprentice III), entity 8413 "
+AfterRepairingTower-SuiMo,yes,1,0,Map14Story/TongTianTowerStory/AfterRepairingTower-SuiMo,"map talk, Touch on entity_8458_name (tag 岁末_通天塔)","map 14 (Loong Haven), region 96 (level 130, Champion III), entity 8458 "
+AfterSmashCarl,yes,-1,0,Map12Story/SmashStone/AfterSmashCarl,"map talk, Touch on entity_8428_name (tag 卡尔_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8428 "
+AfterSmashMecna,yes,-1,0,Map12Story/SmashStone/AfterSmashMecna,"map talk, Touch on entity_8430_name (tag 梅克娜_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8430 "
+AfterSmashMecna,yes,-1,0,Map12Story/SmashStone/AfterSmashMecna,"map talk, Touch on entity_8430_name (tag 梅克娜_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8430 "
+AfterSmashMete,yes,-1,0,Map12Story/SmashStone/AfterSmashMete,"map talk, Touch on entity_8424_name (tag 米特_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8424 Tauroid Boy"
+AfterSmashNina,yes,-1,0,Map12Story/SmashStone/AfterSmashNina,"map talk, Touch on entity_8431_name (tag 妮娜_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8431 "
+AfterSmashParu,yes,-1,0,Map12Story/SmashStone/AfterSmashParu,"map talk, Touch on entity_8429_name (tag 帕鲁_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8429 "
+AfterSubmitSeaTears,yes,1,0,Map13Story/Netherworld/AfterSubmitSeaTears,no table sets it (has 2 dialog lines),
+AperixAct1-1,yes,1,0,Map23Story/AperixAct1/AperixAct1-1,TbMapGalaxyLayerInfo.GalaxyCanNextStoryKey = key (1 rows),
+AperixAct10-1,yes,1,1,Map23Story/AperixAct10/AperixAct10-1,no table sets it (has 29 dialog lines),
+AperixAct10-2,yes,-1,0,Map23Story/AperixAct10/AperixAct10-2,TbStageStoryInfo.StartFightStoryName = key (1 rows),
+AperixAct10-3,yes,1,1,Map23Story/AperixAct10/AperixAct10-3,no table sets it (has 47 dialog lines),
+AperixAct11-1,yes,1,1,Map23Story/AperixAct11/AperixAct11-1,no table sets it (has 36 dialog lines),
+AperixAct11-2,yes,-1,0,Map23Story/AperixAct11/AperixAct11-2,"map talk, Touch on entity_8501_name (tag 天成大人_里世界之扉)","map 23 (Aeperis), region 103 (level 250, Ethereal II (I)), entity 8501 "
+AperixAct2-1,yes,1,1,Map23Story/AperixAct2/AperixAct2-1,no table sets it (has 2 dialog lines),
+AperixAct2-2,yes,1,0,Map23Story/AperixAct2/AperixAct2-2,no table sets it (has 21 dialog lines),
+AperixAct2-3,yes,1,1,Map23Story/AperixAct2/AperixAct2-3,no table sets it (has 15 dialog lines),
+AperixAct2-5,yes,1,1,Map23Story/AperixAct2/AperixAct2-5,no table sets it (has 11 dialog lines),
+AperixAct2-6,yes,1,0,Map23Story/AperixAct2/AperixAct2-6,"map talk, Touch on entity_6135_name (tag 飓风之柱)","map 23 (Aeperis), region 4 (level 220, Ethereal I (I)), entity 6135 "
+AperixAct2-7,yes,1,1,Map23Story/AperixAct2/AperixAct2-7,no table sets it (has 8 dialog lines),
+AperixAct3-1,yes,1,0,Map23Story/AperixAct3/AperixAct3-1,no table sets it (has 22 dialog lines),
+AperixAct3-2,yes,1,1,Map23Story/AperixAct3/AperixAct3-2,no table sets it (has 9 dialog lines),
+AperixAct3-3,yes,1,1,Map23Story/AperixAct3/AperixAct3-3,no table sets it (has 12 dialog lines),
+AperixAct4-1,yes,1,1,Map23Story/AperixAct4/AperixAct4-1,no table sets it (has 21 dialog lines),
+AperixAct4-2,yes,1,1,Map23Story/AperixAct4/AperixAct4-2,no table sets it (has 11 dialog lines),
+AperixAct4-3,yes,1,1,Map23Story/AperixAct4/AperixAct4-3,no table sets it (has 14 dialog lines),
+AperixAct4-4,yes,1,0,Map23Story/AperixAct4/AperixAct4-4,"map talk, Touch on entity_8511_name (tag 天成_位阶门一)","map 23 (Aeperis), region 34 (level 225, Ethereal I (II)), entity 8511 "
+AperixAct4-5,yes,1,0,Map23Story/AperixAct4/AperixAct4-5,"map talk, Touch on entity_8512_name (tag 汐汐_主城)","map 23 (Aeperis), region 101 (level 221, Ethereal I (I)), entity 8512 "
+AperixAct5-1,yes,1,1,Map23Story/AperixAct5/AperixAct5-1,no table sets it (has 11 dialog lines),
+AperixAct5-1after,yes,1,1,Map23Story/AperixAct5/AperixAct5-1after,no table sets it (has 42 dialog lines),
+AperixAct5-2,yes,1,1,Map23Story/AperixAct5/AperixAct5-2,no table sets it (has 9 dialog lines),
+AperixAct5-3,yes,1,0,Map23Story/AperixAct5/AperixAct5-3,TbStageStoryInfo.StartFightStoryName = key (1 rows),
+AperixAct5-4,yes,1,0,Map23Story/AperixAct5/AperixAct5-4,TbStageStoryInfo.WinFightStoryName = key (1 rows),
+AperixAct6-1,yes,1,1,Map23Story/AperixAct6/AperixAct6-1,no table sets it (has 5 dialog lines),
+AperixAct6-2,yes,1,1,Map23Story/AperixAct6/AperixAct6-2,no table sets it (has 10 dialog lines),
+AperixAct6-3,yes,1,1,Map23Story/AperixAct6/AperixAct6-3,no table sets it (has 3 dialog lines),
+AperixAct6-4,yes,1,1,Map23Story/AperixAct6/AperixAct6-4,no table sets it (has 8 dialog lines),
+AperixAct6-5,yes,1,0,Map23Story/AperixAct6/AperixAct6-5,TbStageStoryInfo.StartFightStoryName = key (1 rows),
+AperixAct6-6,yes,1,1,Map23Story/AperixAct6/AperixAct6-6,no table sets it (has 20 dialog lines),
+AperixAct7-1,yes,1,1,Map23Story/AperixAct7/AperixAct7-1,no table sets it (has 21 dialog lines),
+AperixAct7-2,yes,1,1,Map23Story/AperixAct7/AperixAct7-2,no table sets it (has 29 dialog lines),
+AperixAct7-3,yes,-1,0,Map23Story/AperixAct7/AperixAct7-3,no table sets it (has 9 dialog lines),
+AperixAct7-4,yes,1,1,Map23Story/AperixAct7/AperixAct7-4,no table sets it (has 9 dialog lines),
+AperixAct8-1,yes,1,1,Map23Story/AperixAct8/AperixAct8-1,no table sets it (has 5 dialog lines),
+AperixAct8-2,yes,1,1,Map23Story/AperixAct8/AperixAct8-2,no table sets it (has 27 dialog lines),
+AperixAct8-3,yes,1,0,Map23Story/AperixAct8/AperixAct8-3,no table sets it (has 13 dialog lines),
+AperixAct9-1,yes,1,1,Map23Story/AperixAct9/AperixAct9-1,no table sets it (has 7 dialog lines),
+AperixAct9-2,yes,-1,0,Map23Story/AperixAct9/AperixAct9-2,TbStageStoryInfo.StartFightStoryName = key (1 rows),
+AperixAct9-3,yes,1,1,Map23Story/AperixAct9/AperixAct9-3,no table sets it (has 38 dialog lines),
+Armageddon,yes,1,1,Map17Story/Armageddon/Armageddon,no table sets it (has 6 dialog lines),
+ArriveHarpady,yes,1,1,Map19Story/HarpadyAct1/ArriveHarpady,no table sets it (has 6 dialog lines),
+AskSenSen,yes,-1,0,Map11Story/SenSenStory/AskSenSen,"map talk, Touch on entity_8405_name (tag 森森_初见)","map 11 (Verdantglade), region 0 (level 10, Apprentice I), entity 8405 "
+AwardRetrieve,yes,1,1,SystemGuide/AwardRetrieve,TbFunctionDisabledInfo.FunctionType = key (1 rows),
+AwardRetrieve,yes,1,1,SystemGuide/AwardRetrieve,TbFunctionLimitInfo.Type = key (1 rows),
+AwardRetrieve,yes,1,1,SystemGuide/AwardRetrieve,TbNpcHomePositionInfo.NpcType = key (1 rows),
+AwardRetrieve,yes,1,1,SystemGuide/AwardRetrieve,TbTipDotInfo.GraphName = key (1 rows),
+BeforeCrack,yes,-1,0,Map11Story/CloseCrack/BeforeCrack,"map talk, Touch on entity_8420_name (tag 村长_森国裂隙)","map 11 (Verdantglade), region 44 (level 34, Apprentice III), entity 8420 "
+BeforeCrack,yes,-1,0,Map11Story/CloseCrack/BeforeCrack,"map talk, Touch on entity_8413_name (tag 赫密斯_森国裂隙)","map 11 (Verdantglade), region 44 (level 34, Apprentice III), entity 8413 "
+BeforeSmashCarl-Mete,yes,-1,0,Map12Story/SmashStone/BeforeSmashCarl-Mete,"map talk, Touch on entity_8424_name (tag 米特_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8424 Tauroid Boy"
+BeforeSmashCarl-Mete,yes,-1,0,Map12Story/SmashStone/BeforeSmashCarl-Mete,"map talk, Touch on entity_8428_name (tag 卡尔_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8428 "
+BeforeSmashMecna-Paru,yes,-1,0,Map12Story/SmashStone/BeforeSmashMecna-Paru,"map talk, Touch on entity_8429_name (tag 帕鲁_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8429 "
+BeforeSmashMecna-Paru,yes,-1,0,Map12Story/SmashStone/BeforeSmashMecna-Paru,"map talk, Touch on entity_8430_name (tag 梅克娜_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8430 "
+BeforeSmashNina,yes,-1,0,Map12Story/SmashStone/BeforeSmashNina,"map talk, Touch on entity_8431_name (tag 妮娜_告别)","map 12 (Cinder Ridge), region 77 (level 70, Expert I), entity 8431 "
+BeforeTower-SuiMo,yes,-1,0,Map14Story/TongTianTowerStory/BeforeTower-SuiMo,"map talk, Touch on entity_8458_name (tag 岁末_通天塔)","map 14 (Loong Haven), region 96 (level 130, Champion III), entity 8458 "
+BellTowerAfterBattle,yes,1,1,Map19Story/HarpadyAct1/BellTowerAfterBattle,no table sets it (has 5 dialog lines),
+BellTowerBeforeBattle,yes,1,0,Map19Story/HarpadyAct1/BellTowerBeforeBattle,"map talk, Touch on entity_8471_name (tag 莉莉_发条钟楼)","map 19 (Harpadia), region 1 (level 160, Paragon I), entity 8471 Lillie"
+BellTowerBeforeBattle,yes,1,0,Map19Story/HarpadyAct1/BellTowerBeforeBattle,"map talk, Touch on entity_8473_name (tag 比尔_发条钟楼)","map 19 (Harpadia), region 1 (level 160, Paragon I), entity 8473 Belric"
+BellTowerBeforeBattle,yes,1,0,Map19Story/HarpadyAct1/BellTowerBeforeBattle,"map talk, Touch on entity_6120_name (tag 发条钟楼)","map 19 (Harpadia), region 1 (level 160, Paragon I), entity 6120 "
+ByebyeDaZe,yes,-1,0,Map13Story/SteleStory/ByebyeDaZe,"map talk, Touch on entity_8443_name (tag 大泽荣一_告别)","map 13 (Aqualis), region 82 (level 100, Champion I), entity 8443 "
+ByebyeJvBei,yes,-1,0,Map13Story/SteleStory/ByebyeJvBei,"map talk, Touch on entity_8445_name (tag 十兵卫_告别)","map 13 (Aqualis), region 82 (level 100, Champion I), entity 8445 "
+ByebyeWeiYang,yes,-1,0,Map13Story/SteleStory/ByebyeWeiYang,"map talk, Touch on entity_8446_name (tag 未央_告别)","map 13 (Aqualis), region 82 (level 100, Champion I), entity 8446 "
+ByebyeZhongMo,yes,-1,0,Map13Story/SteleStory/ByebyeZhongMo,"map talk, Touch on entity_8447_name (tag 终末_告别)","map 13 (Aqualis), region 82 (level 100, Champion I), entity 8447 "
+CallDragon,yes,1,0,Map14Story/DragonStory/CallDragon,"map talk, Touch on entity_8458_name (tag 岁末_神龙)","map 14 (Loong Haven), region 73 (level 124, Champion III), entity 8458 "
+CallGriffon,yes,-1,0,Map11Story/GriffonStory/CallGriffon,"map talk, Touch on entity_6690_name (tag None)",
+CallNaraku,yes,1,0,Map13Story/NarakuStory/CallNaraku,"map talk, Touch on entity_6692_name (tag 深海祭坛)","map 13 (Aqualis), region 45 (level 83, Expert II), entity 6692 "
+CallNaraku,yes,1,0,Map13Story/NarakuStory/CallNaraku,TbStoryEntityListenInfo.Story = key (1 rows),
+ChallengeFinish,yes,1,1,TeamChallenge/ChallengeFinish,no table sets it (has 8 dialog lines),
+ChaosBeforeBattleCarl,yes,-1,0,Map12Story/DefeatChaos/ChaosBeforeBattleCarl,"map talk, Touch on entity_8428_name (tag 卡尔_山国混沌)","map 12 (Cinder Ridge), region 72 (level 68, Elite III), entity 8428 "
+ChaosBeforeBattleNina,yes,-1,0,Map12Story/DefeatChaos/ChaosBeforeBattleNina,"map talk, Touch on entity_8431_name (tag 妮娜_山国混沌)","map 12 (Cinder Ridge), region 72 (level 68, Elite III), entity 8431 "
+ChickChat,yes,-1,0,Map10Story/ChickChaos/ChickChat,"map talk, Touch on entity_8417_name (tag 莓莓_初始五)","map 10 (Originisle), region 4 (level 10, No Rank), entity 8417 Merri"
+ChickChat,yes,-1,0,Map10Story/ChickChaos/ChickChat,"map talk, Forbid on entity_5006_name (tag 守护者_初始五)","map 10 (Originisle), region 4 (level 10, No Rank), entity 5006 "
+ChickChat2,yes,-1,0,Map10Story/ChickChaos/ChickChat2,no table sets it,
+ChickFly,yes,1,1,Map10Story/ChickChaos/ChickFly,no table sets it,
+ChickFly2,yes,1,1,Map10Story/ChickChaos/ChickFly2,no table sets it,
+ChickYell,yes,-1,0,Map10Story/ChickChaos/ChickYell,"map talk, Touch on entity_8417_name (tag 莓莓_初始三)","map 10 (Originisle), region 2 (level 5, No Rank), entity 8417 Merri"
+ChickYell2,yes,-1,0,Map10Story/ChickChaos/ChickYell2,"map talk, Touch on entity_8417_name (tag 莓莓_初始四)","map 10 (Originisle), region 3 (level 7, No Rank), entity 8417 Merri"
+CloudVortexAfterBattle,yes,1,0,Map13Story/TowerChallenge/CloudVortexAfterBattle,"map talk, Touch on entity_8447_name (tag 终末_云流漩涡)","map 13 (Aqualis), region 64 (level 92, Expert III), entity 8447 "
+CombatAssistance,yes,1,1,Map11Story/DungeonChallenge/CombatAssistance,no table sets it (has 1 dialog lines),
+CrystalSpiralTreeAfterBattle,yes,1,1,Map17Story/CrystalSpiralTree/CrystalSpiralTreeAfterBattle,TbStoryEntityListenInfo.Story = key (1 rows),
+CureWorldTree,yes,-1,0,Map11Story/DungeonChallenge/CureWorldTree,"map talk, Touch on entity_8410_name (tag 森森_世界树)","map 11 (Verdantglade), region 16 (level 21, Apprentice II), entity 8410 "
+DecayKingAfterBattle,yes,-1,1,Map17Story/Deploy/DecayKingAfterBattle,"map talk, Touch on entity_8461_name (tag 格鲁德_大桥2)","map 17 (Aethyris), region 110 (level 150, Master II), entity 8461 Enthusiastic Officer"
+DecayKingAfterBattle,yes,-1,1,Map17Story/Deploy/DecayKingAfterBattle,"map talk, Touch on entity_8465_name (tag 芙蕾雅_大桥2)","map 17 (Aethyris), region 110 (level 150, Master II), entity 8465 Freya"
+DecayKingBeforeBattle,yes,-1,0,Map17Story/Deploy/DecayKingBeforeBattle,"map talk, Touch on entity_5053_name (tag 腐朽之王_羽国主线)","map 17 (Aethyris), region 110 (level 150, Master II), entity 5053 "
+DecayKingBeforeBattle,yes,-1,0,Map17Story/Deploy/DecayKingBeforeBattle,"map talk, Touch on entity_8461_name (tag 格鲁德_大桥)","map 17 (Aethyris), region 110 (level 150, Master II), entity 8461 Enthusiastic Officer"
+DecayKingBeforeBattle,yes,-1,0,Map17Story/Deploy/DecayKingBeforeBattle,"map talk, Touch on entity_8465_name (tag 芙蕾雅_大桥)","map 17 (Aethyris), region 110 (level 150, Master II), entity 8465 Freya"
+DefeatFakeWeiYang,yes,1,0,Map13Story/FakeWeiYang/DefeatFakeWeiYang,"map talk, Touch on entity_8437_name (tag 混沌未央_被斩杀)","map 13 (Aqualis), region 20 (level 80, Expert I), entity 8437 "
+DefeatStoneStatue,yes,1,1,Map10Story/ChickChaos/DefeatStoneStatue,no table sets it,
+DemonInavdeNpc,yes,-1,0,DemonInvade/DemonInavdeNpc,no table sets it (has 4 dialog lines),
+DragonActive,yes,1,0,Map14Story/DragonStory/DragonActive,no table sets it,
+DragonDescend,yes,1,1,Map14Story/DragonStory/DragonDescend,no table sets it (has 11 dialog lines),
+EnterUndergroundFactory,yes,1,1,Map19Story/HarpadyAct3/EnterUndergroundFactory,no table sets it (has 7 dialog lines),
+EquipmentRefine,yes,1,1,SystemGuide/EquipmentRefine,no table sets it (has 14 dialog lines),
+EternalGardenAfterBattle,yes,1,1,Map17Story/EternalGarden/EternalGardenAfterBattle,no table sets it (has 10 dialog lines),
+EternalGardenBeforeBattle,yes,1,0,Map17Story/EternalGarden/EternalGardenBeforeBattle,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_永恒花庭)","map 17 (Aethyris), region 14 (level 132, Master I), entity 8462 Saintess"
+EternalGardenBeforeBattle,yes,1,0,Map17Story/EternalGarden/EternalGardenBeforeBattle,"map talk, Touch on entity_6114_name (tag 永恒花庭)","map 17 (Aethyris), region 14 (level 132, Master I), entity 6114 "
+FakeWeiYangBeforeBattle,yes,1,0,Map13Story/FakeWeiYang/FakeWeiYangBeforeBattle,"map talk, Touch on entity_8448_name (tag 混沌未央_首战)","map 13 (Aqualis), region 15 (level 78, Expert I), entity 8448 "
+FakeZhongMoAfterBattle,yes,1,1,Map13Story/TowerChallenge/FakeZhongMoAfterBattle,no table sets it (has 3 dialog lines),
+FakeZhongMoBeforeBattle,yes,-1,0,Map13Story/TowerChallenge/FakeZhongMoBeforeBattle,"map talk, Touch on entity_8449_name (tag 混沌终末_云流漩涡)","map 13 (Aqualis), region 64 (level 92, Expert III), entity 8449 "
+FeiLeCaptured1,yes,1,1,Map17Story/CrystalSpiralTree/FeiLeCaptured1,no table sets it (has 5 dialog lines),
+FeiLeCaptured2,yes,1,0,Map17Story/CrystalSpiralTree/FeiLeCaptured2,no table sets it (has 2 dialog lines),
+FengMoXiaActive,yes,1,0,Map14Story/FengMoXiaChallenge/FengMoXiaActive,"map talk, Touch on entity_6152_name (tag None)",
+FengMoXiaFinish,yes,1,1,Map14Story/FengMoXiaChallenge/FengMoXiaFinish,no table sets it (has 6 dialog lines),
+FightRabbitAppear,yes,1,0,Map19Story/HarpadyAct2/FightRabbitAppear,"map talk, Touch on entity_8481_name (tag 游戏之星_职业导师)","map 19 (Harpadia), region 45 (level 169, Paragon II), entity 8481 Valorabbit"
+FinalBattle5,yes,-1,0,Map17Story/Armageddon/FinalBattle5,TbStageStoryInfo.WinFightStoryName = key (1 rows),
+FinalTalkOldMan,yes,-1,0,Map11Story/SteleStory/FinalTalkOldMan,"map talk, Touch on entity_8420_name (tag 村长_告别)","map 11 (Verdantglade), region 56 (level 40, Elite I), entity 8420 "
+FindFeiLe2,yes,1,0,Map17Story/FindFeiLe/FindFeiLe2,"map talk, Touch on entity_8402_name (tag 绯乐_被救)","map 17 (Aethyris), region 107 (level 156, Master III), entity 8402 Akane's Voice"
+FindIsna,yes,1,0,Map17Story/Deploy/FindIsna,"map talk, Touch on entity_8464_name (tag 伊丝娜_被救)","map 17 (Aethyris), region 110 (level 150, Master II), entity 8464 Innocent Girl"
+FirstBattle,yes,1,1,Map10Story/BasicGuide/FirstBattle,TbGameSettings.CompleteTutorialStoryName = key (1 rows),
+FirstMeetAstrid,yes,1,0,Map17Story/EternalGarden/FirstMeetAstrid,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_初见)","map 17 (Aethyris), region 13 (level 132, Master I), entity 8462 Saintess"
+FirstMeetBlackCat,yes,-1,0,Map11Story/Map11Chat/FirstMeetBlackCat,"map talk, Touch on entity_8407_name (tag None)",
+FirstMeetChaos,yes,-1,0,Map10Story/ChickChaos/FirstMeetChaos,"map talk, Forbid on entity_5002_name (tag 混沌使魔_初始二)","map 10 (Originisle), region 1 (level 3, No Rank), entity 5002 "
+FirstMeetDaZe,yes,-1,0,Map13Story/HelpDaZe/FirstMeetDaZe,"map talk, Touch on entity_8443_name (tag 大泽荣一_寻找佩刀)","map 13 (Aqualis), region 3 (level 72, Expert I), entity 8443 "
+FirstMeetFreya,yes,1,0,Map17Story/ResistanceCamp/FirstMeetFreya,"map talk, Touch on entity_8465_name (tag 芙蕾雅_初见)","map 17 (Aethyris), region 20 (level 134, Master I), entity 8465 Freya"
+FirstMeetGrude,yes,-1,0,Map17Story/ResistanceCamp/FirstMeetGrude,"map talk, Touch on entity_8461_name (tag 格鲁德_抵抗营地)","map 17 (Aethyris), region 21 (level 134, Master I), entity 8461 Enthusiastic Officer"
+FirstMeetHuaShan,yes,-1,0,Map13Story/Netherworld/FirstMeetHuaShan,"map talk, Touch on entity_8444_name (tag 花山铃_初见)","map 13 (Aqualis), region 85 (level 100, Expert III), entity 8444 "
+FirstMeetJiangWang,yes,1,0,Map14Story/HelpJiangWang/FirstMeetJiangWang,"map talk, Touch on entity_8460_name (tag 姜旺_初见)","map 14 (Loong Haven), region 25 (level 110, Champion I), entity 8460 "
+FirstMeetJvBei,yes,-1,0,Map13Story/FirstMeetJvBei/FirstMeetJvBei,"map talk, Touch on entity_8445_name (tag 十兵卫_初见)","map 13 (Aqualis), region 36 (level 84, Expert II), entity 8445 "
+FirstMeetLily,yes,1,0,Map19Story/HarpadyAct1/FirstMeetLily,"map talk, Touch on entity_8471_name (tag 莉莉_初见)","map 19 (Harpadia), region 0 (level 160, Paragon I), entity 8471 Lillie"
+FirstMeetMecna,yes,1,0,Map12Story/FirstMeetMecna,"map talk, Touch on entity_8422_name (tag 梅克娜_日常)","map 12 (Cinder Ridge), region 17 (level 48, Elite I), entity 8422 Busy Girl"
+FirstMeetMete,yes,1,0,Map12Story/FirstMeetMete,"map talk, Touch on entity_8424_name (tag 米特_初见)","map 12 (Cinder Ridge), region 3 (level 42, Elite I), entity 8424 Tauroid Boy"
+FirstMeetMing,yes,1,0,Map14Story/FirstMeetMing,"map talk, Touch on entity_8452_name (tag 茗_日常)","map 14 (Loong Haven), region 21 (level 108, Champion I), entity 8452 Blind Woman"
+FirstMeetNina,yes,1,0,Map12Story/FirstMeetNina,"map talk, Touch on entity_8423_name (tag 妮娜_日常)","map 12 (Cinder Ridge), region 17 (level 48, Elite I), entity 8423 Tall Woman"
+FirstMeetOphelia,yes,-1,0,Map17Story/OpheliaSubplot/FirstMeetOphelia,"map talk, Touch on entity_8466_name (tag 奥菲莉娅_初见)","map 17 (Aethyris), region 54 (level 143, Master II), entity 8466 Wise Scholar"
+FirstMeetParu,yes,-1,0,Map12Story/HelpParu/FirstMeetParu,"map talk, Touch on entity_8429_name (tag 帕鲁_初见)","map 12 (Cinder Ridge), region 9 (level 46, Elite I), entity 8429 "
+FirstMeetSenSen,yes,-1,0,Map11Story/SenSenStory/FirstMeetSenSen,"map talk, Touch on entity_8405_name (tag 森森_月影之森)","map 11 (Verdantglade), region 5 (level 12, Apprentice I), entity 8405 "
+FirstMeetSilvia,yes,1,0,Map17Story/SilviaSubplot/FirstMeetSilvia,"map talk, Touch on entity_8463_name (tag 西尔维娅_初见)","map 18 (Void Shard), region 0 (level 150, Master II), entity 8463 Mysterious Woman"
+FirstMeetSuiMo,yes,1,0,Map14Story/RescueSuiMo/FirstMeetSuiMo,"map talk, Touch on entity_8458_name (tag 岁末_初见)","map 14 (Loong Haven), region 5 (level 102, Champion I), entity 8458 "
+FirstMeetVigal,yes,1,0,Map17Story/VigalSubplot/FirstMeetVigal,"map talk, Touch on entity_8467_name (tag 维迦尔_深渊堡垒)","map 17 (Aethyris), region 41 (level 149, Master II), entity 8467 Tyrant Vigard"
+FirstMeetWeiLan,yes,1,1,Map17Story/CrystalSpiralTree/FirstMeetWeiLan,no table sets it (has 11 dialog lines),
+FirstMeetWeiYang,yes,1,0,Map13Story/TrappedOnIsland/FirstMeetWeiYang,"map talk, Touch on entity_8446_name (tag 未央_初见)","map 13 (Aqualis), region 0 (level 70, Expert I), entity 8446 "
+FirstMeetWeiZhong,no,,,,no table sets it,
+FirstMeetWuJi,yes,1,0,Map14Story/JiangJunLingChallenge/FirstMeetWuJi,"map talk, Touch on entity_8459_name (tag 无忌_初见)","map 14 (Loong Haven), region 46 (level 116, Champion II), entity 8459 "
+FirstMeetZhongMo,yes,1,0,Map13Story/FakeWeiYang/FirstMeetZhongMo,"map talk, Touch on entity_8447_name (tag 终末_初见)","map 13 (Aqualis), region 13 (level 76, Expert I), entity 8447 "
+FreyaAndAstridArgue,yes,1,0,Map17Story/ResistanceCamp/FreyaAndAstridArgue,"map talk, Touch on entity_8465_name (tag 芙蕾雅_抵抗营地)","map 17 (Aethyris), region 21 (level 134, Master I), entity 8465 Freya"
+FreyaAndAstridArgue,yes,1,0,Map17Story/ResistanceCamp/FreyaAndAstridArgue,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_抵抗营地)","map 17 (Aethyris), region 21 (level 134, Master I), entity 8462 Saintess"
+FreyaDie2,yes,1,1,Map17Story/Deploy/FreyaDie2,no table sets it,
+FruitTreeLock1,yes,1,1,FruitTreeGuide/FruitTreeLock1,no table sets it (has 2 dialog lines),
+FruitTreeLock2,yes,1,1,FruitTreeGuide/FruitTreeLock2,no table sets it (has 2 dialog lines),
+GhostGoHome,yes,1,0,Map13Story/Netherworld/GhostGoHome,"map talk, Touch on entity_8444_name (tag 花山铃_百鬼夜行)","map 13 (Aqualis), region 90 (level 100, Expert III), entity 8444 "
+GirlWarningVoice2,yes,1,0,Map17Story/CrystalSpiralTree/GirlWarningVoice2,"map talk, Touch on entity_6113_name (tag 结晶螺旋树)","map 17 (Aethyris), region 1 (level 129, Master I), entity 6113 "
+GriffonEndStory,yes,-1,1,Map11Story/GriffonStory/GriffonEndStory,no table sets it (has 9 dialog lines),
+GriffonPlaying,yes,-1,0,Map11Story/GriffonStory/GriffonPlaying,"map talk, Forbid on entity_5008_name (tag 狮鹫_私区)","map 11 (Verdantglade), region 40 (level 30, Apprentice III), entity 5008 "
+GriffonTogether,yes,-1,0,Map11Story/GriffonStory/GriffonTogether,"map talk, Touch on entity_8408_name (tag 秦_圣兽试炼)","map 11 (Verdantglade), region 40 (level 30, Apprentice III), entity 8408 Black-Haired Girl"
+GriffonTogether,yes,-1,0,Map11Story/GriffonStory/GriffonTogether,"map talk, Touch on entity_8409_name (tag 基利安_森国圣兽)","map 11 (Verdantglade), region 40 (level 30, Apprentice III), entity 8409 Dryason Man"
+GrudeMusterBeforeBattle,yes,1,0,Map17Story/MusterArmy/GrudeMusterBeforeBattle,"map talk, Touch on entity_8461_name (tag 格鲁德_集结)","map 17 (Aethyris), region 82 (level 151, Master III), entity 8461 Enthusiastic Officer"
+GrudeMusterBeforeBattle,yes,1,0,Map17Story/MusterArmy/GrudeMusterBeforeBattle,"map talk, Touch on entity_8602_name (tag 群落_格鲁德集结)","map 17 (Aethyris), region 82 (level 151, Master III), entity 8602 "
+HarpadyAct10-2,yes,1,1,Map19Story/HarpadyAct10/HarpadyAct10-2,no table sets it (has 46 dialog lines),
+HarpadyAct10-6,yes,1,1,Map19Story/HarpadyAct10/HarpadyAct10-6,no table sets it (has 37 dialog lines),
+HarpadyAct10-7,yes,-1,0,Map19Story/HarpadyAct10/HarpadyAct10-7,"map talk, Touch on entity_6160_name (tag 开关_热气球)","map 19 (Harpadia), region 84 (level 186, Paragon III), entity 6160 "
+HarpadyAct10-7,yes,-1,0,Map19Story/HarpadyAct10/HarpadyAct10-7,"map talk, Touch on entity_6125_name (tag 泰坦热气球)","map 19 (Harpadia), region 84 (level 186, Paragon III), entity 6125 "
+HarpadyAct11-3,yes,1,1,Map19Story/HarpadyAct11/HarpadyAct11-3,no table sets it (has 12 dialog lines),
+HarpadyAct11-8,yes,1,1,Map19Story/HarpadyAct11/HarpadyAct11-8,no table sets it (has 6 dialog lines),
+HarpadyAct11-9,yes,1,1,Map19Story/HarpadyAct11/HarpadyAct11-9,no table sets it (has 2 dialog lines),
+HarpadyAct12-1,yes,1,0,Map19Story/HarpadyAct12/HarpadyAct12-1,"map talk, Touch on entity_8478_name (tag 朵菈_颁奖)","map 19 (Harpadia), region 101 (level 185, Paragon III), entity 8478 Mysterious Girl"
+HarpadyAct13-1,yes,-1,0,Map19Story/HarpadyAct13/HarpadyAct13-1,"map talk, Touch on entity_8478_name (tag 朵菈_飞船)","map 19 (Harpadia), region 110 (level 186, Paragon III), entity 8478 Mysterious Girl"
+HarpadyAct13-2,yes,1,0,Map19Story/HarpadyAct13/HarpadyAct13-2,"map talk, Touch on entity_8478_name (tag 朵菈_飞船)","map 19 (Harpadia), region 110 (level 186, Paragon III), entity 8478 Mysterious Girl"
+HarpadyAct13-3,yes,-1,0,Map19Story/HarpadyAct13/HarpadyAct13-3,"map talk, Touch on entity_8478_name (tag 朵菈_飞船)","map 19 (Harpadia), region 110 (level 186, Paragon III), entity 8478 Mysterious Girl"
+HarpadyAct13-7,yes,1,1,Map19Story/HarpadyAct13/HarpadyAct13-7,no table sets it,
+HarpadyAct4-1,yes,1,1,Map19Story/HarpadyAct4/HarpadyAct4-1,no table sets it (has 9 dialog lines),
+HarpadyAct4-2,yes,-1,0,Map19Story/HarpadyAct4/HarpadyAct4-2,"map talk, Touch on entity_6121_name (tag 海盗船)","map 19 (Harpadia), region 17 (level 165, Paragon I), entity 6121 "
+HarpadyAct4-2,yes,-1,0,Map19Story/HarpadyAct4/HarpadyAct4-2,"map talk, Touch on entity_8471_name (tag 莉莉_海盗船)","map 19 (Harpadia), region 17 (level 165, Paragon I), entity 8471 Lillie"
+HarpadyAct4-4,yes,1,1,Map19Story/HarpadyAct4/HarpadyAct4-4,no table sets it (has 9 dialog lines),
+HarpadyAct6-2,yes,1,1,Map19Story/HarpadyAct6/HarpadyAct6-2,no table sets it (has 9 dialog lines),
+HarpadyAct6-3,yes,1,1,Map19Story/HarpadyAct6/HarpadyAct6-3,no table sets it (has 8 dialog lines),
+HarpadyAct6-4,yes,1,0,Map19Story/HarpadyAct6/HarpadyAct6-4,no table sets it (has 24 dialog lines),
+HarpadyAct7-10,yes,1,0,Map19Story/HarpadyAct7/HarpadyAct7-10,"map talk, Touch on entity_8473_name (tag 比尔_被抓)","map 19 (Harpadia), region 59 (level 169, Paragon II), entity 8473 Belric"
+HarpadyAct7-6,yes,1,1,Map19Story/HarpadyAct7/HarpadyAct7-6,"map talk, Touch on entity_5050_name (tag 流星战车)","map 19 (Harpadia), region 57 (level 173, Paragon II), entity 5050 "
+HarpadyAct7-7,yes,1,1,Map19Story/HarpadyAct7/HarpadyAct7-7,no table sets it (has 16 dialog lines),
+HarpadyAct7-8,yes,1,1,Map19Story/HarpadyAct7/HarpadyAct7-8,no table sets it (has 2 dialog lines),
+HarpadyAct8-1,yes,1,1,Map19Story/HarpadyAct8/HarpadyAct8-1,no table sets it (has 12 dialog lines),
+HarpadyAct8-2,yes,1,1,Map19Story/HarpadyAct8/HarpadyAct8-2,no table sets it (has 10 dialog lines),
+HarpadyAct9-2,yes,1,1,Map19Story/HarpadyAct9/HarpadyAct9-2,no table sets it (has 5 dialog lines),
+HarpadyAct9-3,yes,-1,0,Map19Story/HarpadyAct9/HarpadyAct9-3,"map talk, Touch on entity_6124_name (tag 天象观测站)","map 19 (Harpadia), region 73 (level 178, Paragon III), entity 6124 "
+HarpadyAct9-4,yes,1,1,Map19Story/HarpadyAct9/HarpadyAct9-4,no table sets it (has 12 dialog lines),
+HelpHuiAfterBattle,yes,-1,0,Map14Story/RescueSuiMo/HelpHuiAfterBattle,"map talk, Touch on entity_8456_name (tag 惠_被围困)","map 14 (Loong Haven), region 15 (level 106, Champion I), entity 8456 "
+HelpHuiAfterBattle,yes,-1,0,Map14Story/RescueSuiMo/HelpHuiAfterBattle,"map talk, Touch on entity_8458_name (tag 岁末_被围困)","map 14 (Loong Haven), region 15 (level 106, Champion I), entity 8458 "
+HelpHuiBeforeBattle,yes,-1,0,Map14Story/RescueSuiMo/HelpHuiBeforeBattle,"map talk, Touch on entity_8602_name (tag 混沌群落_解救惠)","map 14 (Loong Haven), region 15 (level 106, Champion I), entity 8602 "
+HelpHuiBeforeBattle,yes,-1,0,Map14Story/RescueSuiMo/HelpHuiBeforeBattle,"map talk, Touch on entity_8456_name (tag 惠_被围困)","map 14 (Loong Haven), region 15 (level 106, Champion I), entity 8456 "
+HelpHuiBeforeBattle,yes,-1,0,Map14Story/RescueSuiMo/HelpHuiBeforeBattle,"map talk, Touch on entity_8458_name (tag 岁末_被围困)","map 14 (Loong Haven), region 15 (level 106, Champion I), entity 8458 "
+HelpJiangWangFinish,yes,1,1,Map14Story/HelpJiangWang/HelpJiangWangFinish,no table sets it (has 3 dialog lines),
+HelpLilyAfterBattle,yes,1,1,Map19Story/HarpadyAct1/HelpLilyAfterBattle,no table sets it (has 6 dialog lines),
+HelpWuJiFinish,yes,1,1,Map14Story/HuanTianDingChallenge/HelpWuJiFinish,no table sets it (has 1 dialog lines),
+HuanTianDingChallengeGuide,yes,1,0,Map14Story/HuanTianDingChallenge/HuanTianDingChallengeGuide,"map talk, Touch on entity_8459_name (tag 无忌_幻天鼎)","map 14 (Loong Haven), region 55 (level 117, Champion II), entity 8459 "
+HuiAfterBattle,yes,1,1,Map14Story/FengMoXiaChallenge/HuiAfterBattle,no table sets it (has 4 dialog lines),
+HuiAndMingArgument,yes,1,0,Map14Story/DragonStory/HuiAndMingArgument,"map talk, Touch on entity_8456_name (tag 惠_争执)","map 14 (Loong Haven), region 62 (level 120, Champion III), entity 8456 "
+HuiAndMingArgument,yes,1,0,Map14Story/DragonStory/HuiAndMingArgument,"map talk, Touch on entity_8457_name (tag 茗_争执)","map 14 (Loong Haven), region 62 (level 120, Champion III), entity 8457 "
+HuiPreventCallDragon,yes,-1,0,Map14Story/DragonStory/HuiPreventCallDragon,"map talk, Touch on entity_8456_name (tag 惠_阻拦)","map 14 (Loong Haven), region 67 (level 122, Champion III), entity 8456 "
+IgnisAct1-2,yes,1,1,Map21Story/IgnisAct1/IgnisAct1-2,no table sets it (has 21 dialog lines),
+IgnisAct1-4,yes,1,1,Map21Story/IgnisAct1/IgnisAct1-4,no table sets it (has 7 dialog lines),
+IgnisAct10-3,yes,-1,0,Map21Story/IgnisAct10/IgnisAct10-3,"map talk, Touch on entity_8493_name (tag 伊米尔_冰火终点)","map 22 (星港), region 2 (level 284, Saint I), entity 8493 Ymir"
+IgnisAct10-4,yes,-1,0,Map21Story/IgnisAct10/IgnisAct10-4,"map talk, Touch on entity_8493_name (tag 伊米尔_冰火终点)","map 22 (星港), region 2 (level 284, Saint I), entity 8493 Ymir"
+IgnisAct2-5,yes,1,1,Map21Story/IgnisAct2/IgnisAct2-5,no table sets it (has 9 dialog lines),
+IgnisAct3-2,yes,1,1,Map21Story/IgnisAct3/IgnisAct3-2,no table sets it (has 6 dialog lines),
+IgnisAct4-2,yes,1,0,Map21Story/IgnisAct4/IgnisAct4-2,no table sets it (has 16 dialog lines),
+IgnisAct4-Cassandra,yes,1,0,Map21Story/IgnisAct4/IgnisAct4-Cassandra,"map talk, Touch on entity_8488_name (tag 卡珊德拉_日常)","map 21 (Ignis), region 15 (level 195, Saint I), entity 8488 Frost Beauty"
+IgnisAct4-NationShop,yes,1,0,Map21Story/IgnisAct4/IgnisAct4-NationShop,"map talk, Touch on entity_8491_name (tag 铁疙瘩_商人)","map 21 (Ignis), region 15 (level 195, Saint I), entity 8491 "
+IgnisAct5-1,yes,1,1,Map21Story/IgnisAct5/IgnisAct5-1,no table sets it (has 35 dialog lines),
+IgnisAct5-2,yes,1,1,Map21Story/IgnisAct5/IgnisAct5-2,no table sets it (has 18 dialog lines),
+IgnisAct5-3,yes,1,1,Map21Story/IgnisAct5/IgnisAct5-3,no table sets it (has 20 dialog lines),
+IgnisAct5-7,yes,1,1,Map21Story/IgnisAct5/IgnisAct5-7,no table sets it (has 11 dialog lines),
+IgnisAct6-1,yes,1,1,Map21Story/IgnisAct6/IgnisAct6-1,no table sets it (has 10 dialog lines),
+IgnisAct6-2,yes,1,1,Map21Story/IgnisAct6/IgnisAct6-2,no table sets it (has 5 dialog lines),
+IgnisAct6-3,yes,1,1,Map21Story/IgnisAct6/IgnisAct6-3,no table sets it (has 19 dialog lines),
+IgnisAct6-7,yes,1,1,Map21Story/IgnisAct6/IgnisAct6-7,no table sets it (has 20 dialog lines),
+IgnisAct7-1,yes,1,1,Map21Story/IgnisAct7/IgnisAct7-1,no table sets it (has 12 dialog lines),
+IgnisAct7-2,yes,1,1,Map21Story/IgnisAct7/IgnisAct7-2,no table sets it (has 14 dialog lines),
+IgnisAct7-3,yes,1,1,Map21Story/IgnisAct7/IgnisAct7-3,no table sets it (has 15 dialog lines),
+IgnisAct7-4,no,,,,no table sets it,
+IgnisAct7-7,yes,1,1,Map21Story/IgnisAct7/IgnisAct7-7,no table sets it (has 54 dialog lines),
+IgnisAct8-1,yes,1,1,Map21Story/IgnisAct8/IgnisAct8-1,no table sets it (has 9 dialog lines),
+IgnisAct8-4,yes,1,1,Map21Story/IgnisAct8/IgnisAct8-4,no table sets it (has 10 dialog lines),
+IgnisAct8-8,yes,1,1,Map21Story/IgnisAct8/IgnisAct8-8,no table sets it (has 14 dialog lines),
+IgnisAct9-1,yes,1,0,Map21Story/IgnisAct9/IgnisAct9-1,"map talk, Touch on entity_8493_name (tag 伊米尔_霜焰山脉入口)","map 21 (Ignis), region 106 (level 220, Saint III), entity 8493 Ymir"
+InitialProfessionTutor2,no,,,,no table sets it,
+InlayGem,yes,1,0,Gem/InlayGem,TbFunctionLimitInfo.Type = key (21 rows),
+IronMountActive,yes,1,1,Map12Story/DungeonChallenge/IronMountActive,no table sets it,
+IronMountBattle,yes,-1,0,Map12Story/DungeonChallenge/IronMountBattle,no table sets it,
+IronMountBeforeBattle,yes,1,0,Map12Story/DungeonChallenge/IronMountBeforeBattle,"map talk, Function on entity_6103_name (tag None)",
+IronMountReturn,yes,-1,0,Map12Story/DungeonChallenge/IronMountReturn,"map talk, Function on entity_6103_name (tag None)",
+IsnaCaptured,yes,1,1,Map17Story/Deploy/IsnaCaptured,no table sets it (has 2 dialog lines),
+IsnaMusterBeforeBattle,yes,1,0,Map17Story/MusterArmy/IsnaMusterBeforeBattle,"map talk, Touch on entity_8464_name (tag 伊丝娜_集结)","map 17 (Aethyris), region 76 (level 149, Master III), entity 8464 Innocent Girl"
+IsnaMusterBeforeBattle,yes,1,0,Map17Story/MusterArmy/IsnaMusterBeforeBattle,"map talk, Touch on entity_8602_name (tag 群落_伊丝娜集结)","map 17 (Aethyris), region 76 (level 149, Master III), entity 8602 "
+JiangJunLingAfterBattle,yes,1,1,Map14Story/JiangJunLingChallenge/JiangJunLingAfterBattle,no table sets it (has 4 dialog lines),
+JiangJunLingBeforeBattle,yes,1,0,Map14Story/JiangJunLingChallenge/JiangJunLingBeforeBattle,"map talk, Touch on entity_8459_name (tag 无忌_将军陵)","map 14 (Loong Haven), region 47 (level 117, Champion II), entity 8459 "
+LavaRiverMeetMecna,yes,1,0,Map12Story/LavaRiverMeetMecna,"map talk, Touch on entity_8614_name (tag 吊桥开关_山国主线)","map 12 (Cinder Ridge), region 33 (level 54, Elite II), entity 8614 "
+LilyTriggerTrap,yes,1,1,Map19Story/HarpadyAct1/LilyTriggerTrap,no table sets it (has 7 dialog lines),
+LookForWhaleIsland,yes,1,0,Map13Story/WhaleIsland/LookForWhaleIsland,"map talk, Touch on entity_8443_name (tag 大泽荣一_本土码头)","map 13 (Aqualis), region 103 (level 99, Expert III), entity 8443 "
+MagicalRabbitAppear,yes,1,1,Map19Story/HarpadyAct1/MagicalRabbitAppear,no table sets it (has 34 dialog lines),
+MapTrader2,yes,-1,0,MapNpc/MapTrader2,"map talk, Touch on entity_8416_name (tag None)",
+MeetJiLian2,yes,-1,0,Map11Story/GriffonStory/MeetJiLian2,"map talk, Touch on entity_8409_name (tag 基利安_被吹飞)","map 11 (Verdantglade), region 29 (level 28, Apprentice II), entity 8409 Dryason Man"
+MeetQin2,yes,-1,0,Map11Story/GriffonStory/MeetQin2,"map talk, Touch on entity_8408_name (tag 秦_被吹飞)","map 11 (Verdantglade), region 25 (level 24, Apprentice II), entity 8408 Black-Haired Girl"
+MergeSeniorGem,yes,1,0,Gem/MergeSeniorGem,"map talk, Touch on entity_8422_name (tag 梅克娜_日常)","map 12 (Cinder Ridge), region 17 (level 48, Elite I), entity 8422 Busy Girl"
+MountLiftAfterBattle,yes,1,0,Map12Story/TowerChallenge/MountLiftAfterBattle,"map talk, Touch on entity_8430_name (tag 梅克娜_魔能邃渊)","map 12 (Cinder Ridge), region 32 (level 50, Elite II), entity 8430 "
+MountLiftBeforeBattle,yes,-1,0,Map12Story/TowerChallenge/MountLiftBeforeBattle,"map talk, Touch on entity_8430_name (tag 梅克娜_魔能邃渊)","map 12 (Cinder Ridge), region 32 (level 50, Elite II), entity 8430 "
+MusicPartyWelcome1,yes,-1,0,Activity/MusicPartyWelcome1,no table sets it (has 5 dialog lines),
+NPCGiveTask,yes,-1,0,TeamChallenge/NPCGiveTask,"map talk, Touch on entity_8421_name (tag 卡尔_竞技场)","map 12 (Cinder Ridge), region 1 (level 40, Elite I), entity 8421 Robust Youth"
+NarakuFinish,yes,1,1,Map13Story/NarakuStory/NarakuFinish,no table sets it (has 18 dialog lines),
+NarakuPlaying,yes,-1,0,Map13Story/NarakuStory/NarakuPlaying,"map talk, Touch on entity_5008_name (tag 大蛇_私区)","map 13 (Aqualis), region 45 (level 83, Expert II), entity 5008 "
+NarakuPlaying,yes,-1,0,Map13Story/NarakuStory/NarakuPlaying,"map talk, Function on entity_8445_name (tag 十兵卫_泽国圣兽)","map 13 (Aqualis), region 45 (level 83, Expert II), entity 8445 "
+NarakuPlaying,yes,-1,0,Map13Story/NarakuStory/NarakuPlaying,"map talk, Function on entity_8446_name (tag 未央_泽国圣兽)","map 13 (Aqualis), region 45 (level 83, Expert II), entity 8446 "
+NarakuPlaying,yes,-1,0,Map13Story/NarakuStory/NarakuPlaying,"map talk, Function on entity_8447_name (tag 终末_泽国圣兽)","map 13 (Aqualis), region 45 (level 83, Expert II), entity 8447 "
+NationShop_1,yes,-1,0,NationShop/NationShop_1,"map talk, Touch on entity_8406_name (tag None)",
+NationShop_2,yes,-1,0,NationShop/NationShop_2,"map talk, Touch on entity_8427_name (tag None)",
+NationShop_3,yes,-1,0,NationShop/NationShop_3,"map talk, Touch on entity_8438_name (tag None)",
+OldManAlways2,yes,-1,0,Map11Story/Map11Chat/OldManAlways2,"map talk, Function on entity_8412_name (tag None)",
+OldManFinalStele,no,,,,no table sets it,
+OldManGriffon,no,,,,no table sets it,
+OpheliaPuzzleForbid,yes,-1,0,Map17Story/OpheliaSubplot/OpheliaPuzzleForbid,"map talk, Forbid on entity_6035_name (tag 裂隙_羽国主线)","map 17 (Aethyris), region 54 (level 143, Master II), entity 6035 "
+OrderHallAfterBattle,yes,1,1,Map17Story/RescueWeiLan/OrderHallAfterBattle,no table sets it (has 13 dialog lines),
+PantheonWayAfterBattle1,yes,1,1,Map17Story/MusterArmy/PantheonWayAfterBattle1,no table sets it (has 9 dialog lines),
+PantheonWayAfterBattle2,yes,1,0,Map17Story/MusterArmy/PantheonWayAfterBattle2,"map talk, Touch on entity_8401_name (tag 薇兰_被吞)","map 17 (Aethyris), region 102 (level 160, Master III), entity 8401 Reina"
+PantheonWayAfterBattle2,yes,1,0,Map17Story/MusterArmy/PantheonWayAfterBattle2,"map talk, Touch on entity_8461_name (tag 格鲁德_被吞)","map 17 (Aethyris), region 102 (level 160, Master III), entity 8461 Enthusiastic Officer"
+PantheonWayAfterBattle2,yes,1,0,Map17Story/MusterArmy/PantheonWayAfterBattle2,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_被吞)","map 17 (Aethyris), region 102 (level 160, Master III), entity 8462 Saintess"
+PantheonWayAfterBattle2,yes,1,0,Map17Story/MusterArmy/PantheonWayAfterBattle2,"map talk, Touch on entity_8464_name (tag 伊丝娜_被吞)","map 17 (Aethyris), region 102 (level 160, Master III), entity 8464 Innocent Girl"
+PantheonWayBeforeBattle,yes,1,0,Map17Story/MusterArmy/PantheonWayBeforeBattle,"map talk, Touch on entity_5053_name (tag 羽族小兵1_羽国主线)","map 17 (Aethyris), region 102 (level 160, Master III), entity 5050 "
+PantheonWayBeforeBattle,yes,1,0,Map17Story/MusterArmy/PantheonWayBeforeBattle,"map talk, Touch on entity_5053_name (tag 羽族小兵2_羽国主线)","map 17 (Aethyris), region 102 (level 160, Master III), entity 5050 "
+PantheonWayBeforeBattle,yes,1,0,Map17Story/MusterArmy/PantheonWayBeforeBattle,"map talk, Touch on entity_5053_name (tag 羽族小兵3_羽国主线)","map 17 (Aethyris), region 102 (level 160, Master III), entity 5050 "
+PantheonWayBeforeBattle,yes,1,0,Map17Story/MusterArmy/PantheonWayBeforeBattle,"map talk, Touch on entity_5053_name (tag 羽族小兵4_羽国主线)","map 17 (Aethyris), region 102 (level 160, Master III), entity 5050 "
+PantheonWayBeforeBattle,yes,1,0,Map17Story/MusterArmy/PantheonWayBeforeBattle,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_诸神大道)","map 17 (Aethyris), region 102 (level 160, Master III), entity 8462 Saintess"
+PantheonWayBeforeBattle,yes,1,0,Map17Story/MusterArmy/PantheonWayBeforeBattle,"map talk, Touch on entity_5053_name (tag 轰鸣之王_羽国主线)","map 17 (Aethyris), region 102 (level 160, Master III), entity 5053 "
+PetTongdiao,yes,1,0,SystemGuide/PetTongdiao,"map talk, Touch on entity_8483_name (tag 战斗兔_哈帕迪14)","map 19 (Harpadia), region 76 (level 178, Paragon III), entity 8483 Cat Girl Doll"
+PhoenixActive,yes,1,1,Map12Story/PhoenixStory/PhoenixActive,no table sets it (has 2 dialog lines),
+PhoenixFinish,yes,1,1,Map12Story/PhoenixStory/PhoenixFinish,no table sets it (has 11 dialog lines),
+PhoenixPlaying,yes,-1,0,Map12Story/PhoenixStory/PhoenixPlaying,"map talk, Touch on entity_5008_name (tag 凤凰_私区)","map 12 (Cinder Ridge), region 61 (level 60, Elite III), entity 5008 "
+PoseidonSubmarineTeamUp,yes,-1,0,Map19Story/HarpadyAct6/PoseidonSubmarineTeamUp,"map talk, Touch on entity_6122_name (tag 海皇潜艇)","map 19 (Harpadia), region 34 (level 167, Paragon II), entity 6122 "
+PoseidonSubmarineTeamUp,yes,-1,0,Map19Story/HarpadyAct6/PoseidonSubmarineTeamUp,"map talk, Touch on entity_8472_name (tag 迷因_海皇潜艇)","map 19 (Harpadia), region 34 (level 167, Paragon II), entity 8472 Mynn (Inner)"
+PoseidonSubmarineTeamUp,yes,-1,0,Map19Story/HarpadyAct6/PoseidonSubmarineTeamUp,"map talk, Touch on entity_8474_name (tag 卢瑟_海皇潜艇)","map 19 (Harpadia), region 34 (level 167, Paragon II), entity 8474 Luther"
+PurificationCourtBeforeBattle,no,,,,no table sets it,
+RankBridgeMeetDaZe,yes,-1,0,Map13Story/RankBridgeMeetDaZe,"map talk, Function on entity_8645_name (tag 境界桥开关_泽国主线)","map 13 (Aqualis), region 60 (level 90, Expert III), entity 8645 "
+RankBridgeMeetDaZe,yes,-1,0,Map13Story/RankBridgeMeetDaZe,"map talk, Touch on entity_8443_name (tag 大泽荣一_修复境界桥)","map 13 (Aqualis), region 60 (level 90, Expert III), entity 8443 "
+RepairTongTianTower,yes,1,1,Map14Story/TongTianTowerStory/RepairTongTianTower,no table sets it (has 3 dialog lines),
+RepairingTower-SuiMo,yes,-1,0,Map14Story/TongTianTowerStory/RepairingTower-SuiMo,"map talk, Touch on entity_8458_name (tag 岁末_通天塔)","map 14 (Loong Haven), region 96 (level 130, Champion III), entity 8458 "
+RescueIsnaBattle1,yes,-1,0,Map17Story/Deploy/RescueIsnaBattle1,"map talk, Touch on entity_8602_name (tag 群落_闯关战斗1)","map 17 (Aethyris), region 38 (level 139, Master II), entity 8602 "
+RescueIsnaBattle1,yes,-1,0,Map17Story/Deploy/RescueIsnaBattle1,"map talk, Touch on entity_8461_name (tag 格鲁德_闯关)","map 17 (Aethyris), region 38 (level 139, Master II), entity 8461 Enthusiastic Officer"
+RescueIsnaBattle2,yes,-1,0,Map17Story/Deploy/RescueIsnaBattle2,"map talk, Touch on entity_8602_name (tag 群落_闯关战斗2)","map 17 (Aethyris), region 38 (level 139, Master II), entity 8602 "
+RescueIsnaBattle2,yes,-1,0,Map17Story/Deploy/RescueIsnaBattle2,"map talk, Touch on entity_8461_name (tag 格鲁德_闯关)","map 17 (Aethyris), region 38 (level 139, Master II), entity 8461 Enthusiastic Officer"
+RescueIsnaBattle3,yes,1,1,Map17Story/Deploy/RescueIsnaBattle3,no table sets it (has 9 dialog lines),
+RescueJiangWang,yes,1,0,Map14Story/RescueJiangWang,"map talk, Touch on entity_8460_name (tag 姜旺_被冰封)","map 14 (Loong Haven), region 78 (level 126, Champion III), entity 8460 "
+RescueSuiMo,yes,-1,0,Map14Story/RescueSuiMo/RescueSuiMo,"map talk, Forbid on entity_8458_name (tag 岁末_初见)","map 14 (Loong Haven), region 5 (level 102, Champion I), entity 8458 "
+RescueWeiLanAfterBattle,yes,1,1,Map17Story/RescueWeiLan/RescueWeiLanAfterBattle,no table sets it (has 9 dialog lines),
+RescueWeiLanBeforeBattle,yes,1,0,Map17Story/RescueWeiLan/RescueWeiLanBeforeBattle,"map talk, Touch on entity_8602_name (tag 群落_秩序神殿)","map 17 (Aethyris), region 71 (level 149, Master III), entity 8602 "
+RescueWeiLanBeforeBattle,yes,1,0,Map17Story/RescueWeiLan/RescueWeiLanBeforeBattle,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_秩序神殿)","map 17 (Aethyris), region 71 (level 149, Master III), entity 8462 Saintess"
+RescuedByWeiYang,yes,1,1,Map13Story/TrappedOnIsland/RescuedByWeiYang,no table sets it (has 2 dialog lines),
+ResistanceCaptured,yes,1,1,Map17Story/MusterArmy/ResistanceCaptured,no table sets it (has 2 dialog lines),
+SavingChick,yes,-1,0,Map10Story/ChickChaos/SavingChick,"map talk, Touch on entity_8417_name (tag 莓莓_初始二)","map 10 (Originisle), region 1 (level 3, No Rank), entity 8417 Merri"
+SeaPalaceActive,yes,1,0,Map13Story/SeaPalaceActive,"map talk, Touch on entity_6150_name (tag 唤灵铜钟)","map 13 (Aqualis), region 4 (level 72, Expert I), entity 6150 "
+SecondMeetDaZe,yes,1,0,Map13Story/SecondMeetDaZe,"map talk, Touch on entity_8438_name (tag 大泽荣一_日常)","map 13 (Aqualis), region 38 (level 85, Expert II), entity 8438 Silly Boy"
+SecondMeetHui,yes,1,0,Map14Story/SecondMeetHui,"map talk, Touch on entity_8451_name (tag 惠_日常)","map 14 (Loong Haven), region 21 (level 108, Champion I), entity 8451 Patrolling Girl"
+SecondMeetIsna,yes,-1,0,Map17Story/ResistanceCamp/SecondMeetIsna,"map talk, Touch on entity_8464_name (tag 伊丝娜_抵抗营地)","map 17 (Aethyris), region 21 (level 134, Master I), entity 8464 Innocent Girl"
+SecondMeetJvBei,yes,-1,0,Map13Story/SecondMeetJvBei,"map talk, Touch on entity_8445_name (tag 十兵卫_看守井)","map 13 (Aqualis), region 105 (level 86, Expert II), entity 8445 "
+SecondMeetLanternGhost,yes,1,0,Map13Story/Netherworld/SecondMeetLanternGhost,"map talk, Touch on entity_5101_name (tag 灯笼鬼_引路)","map 13 (Aqualis), region 84 (level 97, Expert III), entity 5101 "
+SecondMeetSuiMo,yes,-1,0,Map14Story/SecondMeetSuiMo,"map talk, Touch on entity_8453_name (tag 岁末_日常)","map 14 (Loong Haven), region 21 (level 108, Champion I), entity 8453 Loongborn Girl"
+SecondMeetWeiYang,yes,1,0,Map13Story/SecondMeetWeiYang,"map talk, Touch on entity_8441_name (tag 未央_日常)","map 13 (Aqualis), region 38 (level 85, Expert II), entity 8441 Gentle Girl"
+SecondMeetWuJi,yes,1,0,Map14Story/JiangJunLingChallenge/SecondMeetWuJi,"map talk, Touch on entity_8459_name (tag 无忌_破军山)","map 14 (Loong Haven), region 107 (level 117, Champion III), entity 8459 "
+SecondMeetZhongMo,yes,1,0,Map13Story/SecondMeetZhongMo,"map talk, Touch on entity_8442_name (tag 终末_日常)","map 13 (Aqualis), region 38 (level 85, Expert II), entity 8442 Indifferent Girl"
+SenSenThanks,yes,-1,0,Map11Story/SenSenStory/SenSenThanks,"map talk, Touch on entity_8405_name (tag 森森_月影之森)","map 11 (Verdantglade), region 5 (level 12, Apprentice I), entity 8405 "
+SilviaFissureBeforeBattle,yes,1,0,Map17Story/SilviaSubplot/SilviaFissureBeforeBattle,"map talk, Touch on entity_8463_name (tag 西尔维娅_初见2)","map 17 (Aethyris), region 54 (level 143, Master II), entity 8463 Mysterious Woman"
+SilviaMysteriousCorridor,yes,1,0,Map17Story/SilviaSubplot/SilviaMysteriousCorridor,"map talk, Touch on entity_8463_name (tag 西尔维娅_邀约)",
+SkyWingsActive1,yes,1,0,Map17Story/AfterArmageddon/SkyWingsActive1,"map talk, Touch on entity_6156_name (tag 天穹之翼)","map 17 (Aethyris), region 97 (level 155, Master III), entity 6156 "
+SmashStone,yes,1,1,Map12Story/SmashStone/SmashStone,no table sets it (has 1 dialog lines),
+SnowMountainCampfire,yes,1,0,Map14Story/SnowMountainCampfire,"map talk, Touch on entity_8456_name (tag 惠_烤火)","map 14 (Loong Haven), region 83 (level 128, Champion III), entity 8456 "
+SnowMountainCampfire,yes,1,0,Map14Story/SnowMountainCampfire,"map talk, Touch on entity_8458_name (tag 岁末_烤火)","map 14 (Loong Haven), region 83 (level 128, Champion III), entity 8458 "
+SovereignNestActive,yes,1,0,Map17Story/Armageddon/SovereignNestActive,"map talk, Touch on entity_6119_name (tag 君临之巢)","map 17 (Aethyris), region 103 (level 160, Master III), entity 6119 "
+SovereignNestAfterBattle,yes,1,1,Map17Story/Armageddon/SovereignNestAfterBattle,no table sets it (has 1 dialog lines),
+SovereignNestBeforeBattle,yes,1,0,Map17Story/Armageddon/SovereignNestBeforeBattle,"map talk, Touch on entity_6119_name (tag 君临之巢)","map 17 (Aethyris), region 103 (level 160, Master III), entity 6119 "
+SovereignNestBeforeBattle,yes,1,0,Map17Story/Armageddon/SovereignNestBeforeBattle,"map talk, Touch on entity_8462_name (tag 阿斯特丽德_君临之巢)","map 17 (Aethyris), region 103 (level 160, Master III), entity 8462 Saintess"
+SovereignNestBeforeBattle,yes,1,0,Map17Story/Armageddon/SovereignNestBeforeBattle,"map talk, Touch on entity_8464_name (tag 伊丝娜_君临之巢)","map 17 (Aethyris), region 103 (level 160, Master III), entity 8464 Innocent Girl"
+SovereignNestBeforeBattle,yes,1,0,Map17Story/Armageddon/SovereignNestBeforeBattle,"map talk, Touch on entity_8461_name (tag 格鲁德_君临之巢)","map 17 (Aethyris), region 103 (level 160, Master III), entity 8461 Enthusiastic Officer"
+SpaceTurbulence3,yes,1,0,Map19Story/SpaceTurbulence/SpaceTurbulence3,TbMapGalaxyLayerInfo.GalaxyStartStoryKey = key (1 rows),
+SpringFortReturn,yes,-1,0,Map19Story/HarpadyAct8/SpringFortReturn,"map talk, Touch on entity_6123_name (tag 发条要塞)","map 19 (Harpadia), region 61 (level 177, Paragon II), entity 6123 "
+SpringFortReturn,yes,-1,0,Map19Story/HarpadyAct8/SpringFortReturn,"map talk, Touch on entity_8471_name (tag 莉莉_发条要塞)","map 19 (Harpadia), region 61 (level 177, Paragon II), entity 8471 Lillie"
+SuiMoCultivation,yes,1,0,Map14Story/SuiMoCultivation,"map talk, Touch on entity_8456_name (tag 惠_修行)","map 14 (Loong Haven), region 56 (level 120, Champion II), entity 8456 "
+SuiMoCultivation,yes,1,0,Map14Story/SuiMoCultivation,"map talk, Touch on entity_8458_name (tag 岁末_修行)","map 14 (Loong Haven), region 56 (level 120, Champion II), entity 8458 "
+SuiMoCultivation,yes,1,0,Map14Story/SuiMoCultivation,"map talk, Touch on entity_8604_name (tag 混沌群落_岁末修行)","map 14 (Loong Haven), region 56 (level 120, Champion II), entity 8604 "
+SuiMoCultivationFinish,yes,1,0,Map14Story/SuiMoCultivationFinish,"map talk, Touch on entity_8456_name (tag 惠_修行)","map 14 (Loong Haven), region 56 (level 120, Champion II), entity 8456 "
+SuiMoCultivationFinish,yes,1,0,Map14Story/SuiMoCultivationFinish,"map talk, Touch on entity_8458_name (tag 岁末_修行)","map 14 (Loong Haven), region 56 (level 120, Champion II), entity 8458 "
+SuiMoGuideToTongTianTower,yes,1,0,Map14Story/DragonStory/SuiMoGuideToTongTianTower,"map talk, Touch on entity_8458_name (tag 岁末_神龙)","map 14 (Loong Haven), region 73 (level 124, Champion III), entity 8458 "
+SuiMoGuideToTongTianTower,yes,1,0,Map14Story/DragonStory/SuiMoGuideToTongTianTower,"map talk, Touch on entity_8456_name (tag 惠_神龙)","map 14 (Loong Haven), region 73 (level 124, Champion III), entity 8456 "
+SuiMoGuideToTongTianTower,yes,1,0,Map14Story/DragonStory/SuiMoGuideToTongTianTower,"map talk, Touch on entity_8457_name (tag 茗_神龙)","map 14 (Loong Haven), region 73 (level 124, Champion III), entity 8457 "
+SuiMoReturn,yes,1,1,Map14Story/DragonStory/SuiMoReturn,no table sets it (has 11 dialog lines),
+SuoYaoTowerAfterBattle,yes,1,1,Map14Story/TowerChallenge/SuoYaoTowerAfterBattle,no table sets it (has 10 dialog lines),
+SuoYaoTowerBeforeBattle,yes,-1,0,Map14Story/TowerChallenge/SuoYaoTowerBeforeBattle,"map talk, Touch on entity_8457_name (tag 茗_锁妖塔)","map 14 (Loong Haven), region 57 (level 110, Champion II), entity 8457 "
+SuoYaoTowerEnd,yes,1,1,Map14Story/TowerChallenge/SuoYaoTowerEnd,no table sets it,
+SuoYaoTowerPreview,yes,1,0,Map14Story/TowerChallenge/SuoYaoTowerPreview,"map talk, Touch on entity_8457_name (tag 茗_指引锁妖塔)","map 14 (Loong Haven), region 31 (level 110, Champion II), entity 8457 "
+ThirdMeetLanternGhost,yes,-1,0,Map13Story/Netherworld/ThirdMeetLanternGhost,"map talk, Touch on entity_5101_name (tag 灯笼鬼_引路2)","map 13 (Aqualis), region 85 (level 100, Expert III), entity 5101 "
+TongTianTowerActive,yes,1,0,Map14Story/TongTianTowerStory/TongTianTowerActive,"map talk, Touch on entity_8456_name (tag 惠_通天塔)","map 14 (Loong Haven), region 96 (level 130, Champion III), entity 8456 "
+TongTianTowerActive,yes,1,0,Map14Story/TongTianTowerStory/TongTianTowerActive,"map talk, Touch on entity_8457_name (tag 茗_通天塔)","map 14 (Loong Haven), region 96 (level 130, Champion III), entity 8457 "
+TongTianTowerActive,yes,1,0,Map14Story/TongTianTowerStory/TongTianTowerActive,"map talk, Touch on entity_8458_name (tag 岁末_通天塔)","map 14 (Loong Haven), region 96 (level 130, Champion III), entity 8458 "
+TongTianTowerActive2,yes,-1,1,Map14Story/TongTianTowerStory/TongTianTowerActive2,no table sets it,
+TongTianTowerActive3,yes,-1,1,Map14Story/TongTianTowerStory/TongTianTowerActive3,no table sets it (has 10 dialog lines),
+TreasureRabbitAppear,yes,1,0,Map19Story/HarpadyAct2/TreasureRabbitAppear,"map talk, Touch on entity_8482_name (tag 藏宝兔_商人)","map 19 (Harpadia), region 3 (level 160, Paragon I), entity 8482 Witch Doll"
+UnlockMonument,yes,1,1,Map10Story/ChickChaos/UnlockMonument,no table sets it (has 3 dialog lines),
+WaterShrineActive,yes,1,1,Map13Story/DungeonChallenge/WaterShrineActive,no table sets it,
+WaterShrineAfterActive,yes,-1,0,Map13Story/DungeonChallenge/WaterShrineAfterActive,no table sets it,
+WaterShrineAfterBattle,yes,1,1,Map13Story/DungeonChallenge/WaterShrineAfterBattle,no table sets it (has 11 dialog lines),
+WaterShrineBattle,yes,-1,0,Map13Story/DungeonChallenge/WaterShrineBattle,no table sets it,
+WaterShrineBeforeBattle,yes,1,0,Map13Story/DungeonChallenge/WaterShrineBeforeBattle,"map talk, Touch on entity_8446_name (tag 未央_源水大社)","map 13 (Aqualis), region 47 (level 90, Expert III), entity 8446 "
+WaterShrineReturn,yes,-1,0,Map13Story/DungeonChallenge/WaterShrineReturn,"map talk, Function on entity_6104_name (tag None)",
+WhaleIslandArrive,yes,-1,0,Map13Story/WhaleIsland/WhaleIslandArrive,"map talk, Touch on entity_8443_name (tag 大泽荣一_登陆鲸岛)","map 16 (Whaleback), region 0 (level 100, Expert III), entity 8443 "
+WhaleIslandFinish,yes,1,1,Map13Story/WhaleIsland/WhaleIslandFinish,no table sets it (has 9 dialog lines),
+WhaleIslandLeave,yes,1,0,Map13Story/WhaleIsland/WhaleIslandLeave,"map talk, None on WhaleIslandLeave (tag None)",
+WhaleIslandLeave,yes,1,0,Map13Story/WhaleIsland/WhaleIslandLeave,TbMapWorldAloneInfo.FinishStoryId = key (1 rows),
+WorldTreeFinish,yes,1,1,Map11Story/DungeonChallenge/WorldTreeFinish,no table sets it (has 4 dialog lines),
+WorldTreeMeetNPC,yes,-1,0,Map11Story/DungeonChallenge/WorldTreeMeetNPC,"map talk, Touch on entity_8408_name (tag 秦_世界树2)","map 11 (Verdantglade), region 16 (level 21, Apprentice II), entity 8408 Black-Haired Girl"
+WorldTreeMeetNPC,yes,-1,0,Map11Story/DungeonChallenge/WorldTreeMeetNPC,"map talk, Touch on entity_8409_name (tag 基利安_世界树2)","map 11 (Verdantglade), region 16 (level 21, Apprentice II), entity 8409 Dryason Man"
+WuJiGuideToHuanTianDing,yes,1,0,Map14Story/HuanTianDingChallenge/WuJiGuideToHuanTianDing,"map talk, Touch on entity_8459_name (tag 无忌_指引幻天鼎)","map 14 (Loong Haven), region 54 (level 119, Champion II), entity 8459 "
+WuJiGuideToHuanTianDing,yes,1,0,Map14Story/HuanTianDingChallenge/WuJiGuideToHuanTianDing,"map talk, Touch on entity_8602_name (tag 群落_无忌助战)","map 14 (Loong Haven), region 54 (level 119, Champion II), entity 8602 "
+ZhuxianMount1_Mecna,no,,,,no table sets it,
+springfestival1-1,yes,1,1,Activity/springfestival/springfestival1-1,no table sets it (has 3 dialog lines),

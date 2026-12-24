@@ -1,0 +1,62 @@
+skill_id,name,kind,stat_prop,pct_bonus_r1,pct_bonus_r3,flat_rating_r3,duration_turns,drop_rule,drop_condition
+10024,Luminous Shield,active,BlockPercent,27.0,27.0,0.0,3,block_cap_100,Drop once Knight class + % gear Block >= 100% + enemy BlockAvoid%.
+10024,Luminous Shield,active,FixedBlockValue,0.0,0.0,0.0,3,kit_dependent,Active self-buff (FixedBlockValue); keep while active buff beats alternative damage skill.
+10051,Boiling Bloodlust,active,CritRatePercent,30.0,30.0,0.0,4,crit_cap_100,Drop once class + % gear Crit >= 95% + enemy CritAvoid% (or 100% effective Crit).
+10051,Boiling Bloodlust,active,FixedCritPower,0.0,0.0,0.0,4,kit_dependent,Active self-buff (FixedCritPower); keep while active buff beats alternative damage skill.
+10060,Void Blessing,active,StatusAdd1,9.6,9.6,0.0,3,kit_dependent,Active self-buff (StatusAdd1); keep while active buff beats alternative damage skill.
+10060,Void Blessing,active,StatusFixedAdd2,0.0,0.0,0.0,3,kit_dependent,Active self-buff (StatusFixedAdd2); keep while active buff beats alternative damage skill.
+10066,Valor Surge,active,StatusDmgAddPer,10.2,10.2,0.0,2,kit_dependent,Active self-buff (StatusDmgAddPer); keep while active buff beats alternative damage skill.
+10066,Valor Surge,active,FixedStatusDmgAdd,0.0,0.0,0.0,2,kit_dependent,Active self-buff (FixedStatusDmgAdd); keep while active buff beats alternative damage skill.
+10086,Gale Dance,active,StatusAdd1,12.0,12.0,0.0,2,kit_dependent,Active self-buff (StatusAdd1); keep while active buff beats alternative damage skill.
+10086,Gale Dance,active,StatusFixedAdd1,0.0,0.0,0.0,2,kit_dependent,Active self-buff (StatusFixedAdd1); keep while active buff beats alternative damage skill.
+10086,Gale Dance,active,FixedMoveDist,0.0,0.0,0.0,2,kit_dependent,Active self-buff (FixedMoveDist); keep while active buff beats alternative damage skill.
+10127,Void Blessing: Scarlet Sunflare,active,StatusAdd1,9.6,9.6,0.0,3,kit_dependent,Active self-buff (StatusAdd1); keep while active buff beats alternative damage skill.
+10127,Void Blessing: Scarlet Sunflare,active,StatusFixedAdd2,0.0,0.0,0.0,3,kit_dependent,Active self-buff (StatusFixedAdd2); keep while active buff beats alternative damage skill.
+10171,Merciful Wish,active,StatusDmgReducePer,10.8,10.8,0.0,2,kit_dependent,Active self-buff (StatusDmgReducePer); keep while active buff beats alternative damage skill.
+10171,Merciful Wish,active,FixedStatusDmgReduce,0.0,0.0,0.0,2,kit_dependent,Active self-buff (FixedStatusDmgReduce); keep while active buff beats alternative damage skill.
+10134,Ember Flare: Scorching Flint,passive,FireDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive FireDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10500,Insightful Eye,passive,CritRatePercent,8.0,12.0,5000.0,-1,crit_cap_100,Drop once class + % gear Crit >= 95% + enemy CritAvoid% (or 100% effective Crit).
+10501,Crystal Armor,passive,Defence,0.0,0.0,8000.0,-1,smooth_armor,"Smooth diminishing returns; keep on Knight/tank setups, swap for ATK in timed DPS checks."
+10505,Life Blessing,passive,MaxHp,0.0,0.0,8000.0,-1,hp_scaling,Keep on Sage (SkillCureByHp) or survivability checks; swap for ATK when survival is comfortable.
+10507,Block Awareness,passive,BlockPercent,8.0,12.0,5000.0,-1,block_cap_100,Drop once Knight class + % gear Block >= 100% + enemy BlockAvoid%.
+10510,Feline Dance,passive,Speed,0.0,0.0,8000.0,-1,spd_even_turn,Drop whenever removing it keeps you at or above your target even-turn SPD breakpoint.
+10514,Healing Mastery,passive,CureAddPercent,42.0,50.4,5000.0,-1,cure_soft_cap_500,Diminishes above +500% CureAdd (max +750%); swap out once Sage healing exceeds +500%.
+10514,Healing Mastery,passive,CureAdd,0.0,0.0,5000.0,-1,elemental_or_niche,"Passive CureAdd boost; keep if it matches your active element/kit, drop otherwise."
+10516,Pursuit of Victory,passive,BreakResiliencePercent,25.0,25.0,0.0,-1,elemental_or_niche,"Passive BreakResiliencePercent boost; keep if it matches your active element/kit, drop otherwise."
+10520,Heart of Flame,passive,FireDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive FireDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10521,Dew's Blessing,passive,WaterDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive WaterDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10522,Wind's Whisper,passive,WindDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive WindDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10524,Warrior's Essence,passive,Attack,0.0,0.0,8000.0,-1,never_hard_capped,ATK has no cap and counts twice; keep unless replaced by a higher-tier multiplier.
+10525,Incarnation of Light,passive,LightDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive LightDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10528,Night's Blessing,passive,DarkDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive DarkDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10535,Strength Rules,passive,KongFuMaster,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive KongFuMaster boost; keep if it matches your active element/kit, drop otherwise."
+10550,Tough Soul,passive,MaxHp,0.0,0.0,8000.0,-1,hp_scaling,Keep on Sage (SkillCureByHp) or survivability checks; swap for ATK when survival is comfortable.
+10554,Mana Surge,passive,CritRatePercent,8.0,12.0,5000.0,-1,crit_cap_100,Drop once class + % gear Crit >= 95% + enemy CritAvoid% (or 100% effective Crit).
+10555,Elemental Mystery,passive,ElementMaster,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive ElementMaster boost; keep if it matches your active element/kit, drop otherwise."
+10559,Insight,passive,EffectRate,100.0,100.0,10000.0,-1,effect_cap_100,Drop once EffectRate / BaseEffectRate >= 100% + enemy EffectDodge% (or when not running DoT/control).
+10583,Elemental Body,passive,ElementResistance,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive ElementResistance boost; keep if it matches your active element/kit, drop otherwise."
+10587,Block Mastery,passive,BlockValuePercent,16.8,25.2,3000.0,-1,block_value_tank,Keep on Knight tank builds when Block% is high; drop in pure DPS/burst fights.
+10588,Crit Mastery,passive,CritPowerPercent,12.0,18.0,5000.0,-1,crit_power_or_atk,Keep on Duelist/Crit builds after 100% Crit; swap for ATK/Elemental DMG if crit is not capped.
+10588,Crit Mastery,passive,CritPower,0.0,0.0,5000.0,-1,elemental_or_niche,"Passive CritPower boost; keep if it matches your active element/kit, drop otherwise."
+10593,Holy Aegis,passive,Defence,0.0,0.0,5000.0,-1,smooth_armor,"Smooth diminishing returns; keep on Knight/tank setups, swap for ATK in timed DPS checks."
+10596,Frostsoul Ward,passive,WaterDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive WaterDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10598,Cyclone Lament,passive,WindDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive WindDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10601,Phantom Light,passive,CureAddPercent,41.16,49.39,2100.0,-1,cure_soft_cap_500,Diminishes above +500% CureAdd (max +750%); swap out once Sage healing exceeds +500%.
+10601,Phantom Light,passive,CureAdd,0.0,0.0,2100.0,-1,elemental_or_niche,"Passive CureAdd boost; keep if it matches your active element/kit, drop otherwise."
+10604,Rapid Cast,passive,ElementMaster,75.0,75.0,7500.0,-1,elemental_or_niche,"Passive ElementMaster boost; keep if it matches your active element/kit, drop otherwise."
+10606,Frigid Glint,passive,WaterDamageAdd,75.0,75.0,7500.0,-1,elemental_or_niche,"Passive WaterDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10627,Ember Flare,passive,FireDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive FireDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10630,Shadowy Current,passive,DarkDamageAdd,100.0,100.0,10000.0,-1,elemental_or_niche,"Passive DarkDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10634,Retributive Might,passive,KongFuMaster,105.26,105.26,10526.0,-1,elemental_or_niche,"Passive KongFuMaster boost; keep if it matches your active element/kit, drop otherwise."
+10635,Skyglow,passive,LightDamageAdd,97.34,97.34,9734.0,-1,elemental_or_niche,"Passive LightDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10646,Surging Tide,passive,ElementResistance,105.26,105.26,10526.0,-1,elemental_or_niche,"Passive ElementResistance boost; keep if it matches your active element/kit, drop otherwise."
+10651,Glare Fusion,passive,LightDamageAdd,97.34,97.34,9734.0,-1,elemental_or_niche,"Passive LightDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10653,Razor Momentum,passive,KongFuMaster,105.26,105.26,10526.0,-1,elemental_or_niche,"Passive KongFuMaster boost; keep if it matches your active element/kit, drop otherwise."
+10659,Divine Bulwark,passive,EffectDodge,300.8,300.8,30080.0,-1,elemental_or_niche,"Passive EffectDodge boost; keep if it matches your active element/kit, drop otherwise."
+10663,Frost Domain,passive,WaterDamageAdd,93.99,93.99,9399.0,-1,elemental_or_niche,"Passive WaterDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10670,Temporal Swiftness,passive,Speed,0.0,0.0,6015.0,-1,spd_even_turn,Drop whenever removing it keeps you at or above your target even-turn SPD breakpoint.
+10679,Void Gale,passive,WindDamageAdd,93.99,93.99,9399.0,-1,elemental_or_niche,"Passive WindDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10681,Sigil Resonance,passive,ElementMaster,105.26,105.26,10526.0,-1,elemental_or_niche,"Passive ElementMaster boost; keep if it matches your active element/kit, drop otherwise."
+10683,Hexecho,passive,EffectRate,100.0,100.0,10000.0,-1,effect_cap_100,Drop once EffectRate / BaseEffectRate >= 100% + enemy EffectDodge% (or when not running DoT/control).
+10689,Frostflow Pact,passive,WaterDamageAdd,93.99,93.99,9399.0,-1,elemental_or_niche,"Passive WaterDamageAdd boost; keep if it matches your active element/kit, drop otherwise."
+10701,Zephyr Cascade,passive,WindDamageAdd,93.99,93.99,9399.0,-1,elemental_or_niche,"Passive WindDamageAdd boost; keep if it matches your active element/kit, drop otherwise."

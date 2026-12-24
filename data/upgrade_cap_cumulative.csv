@@ -1,0 +1,125 @@
+rank,system,state,cap_level,rolla,battle_essence,raw_ore,refined_ore,chrono_sand,rare_chrono_sand,epic_chrono_sand,pet_exp
+No Rank,skill,base cap,10,0,495,0,0,0,0,0,0
+No Rank,equip,base cap,10,1080,0,540,40,0,0,0,0
+No Rank,relic,base cap,1,0,0,0,0,0,0,0,0
+No Rank,pet,base cap,10,0,0,0,0,0,0,0,4480
+Apprentice I,skill,base cap,20,0,1520,0,0,0,0,0,0
+Apprentice I,equip,base cap,40,61880,0,30940,1570,0,0,0,0
+Apprentice I,relic,base cap,2,1800,0,0,0,1000,0,0,0
+Apprentice I,pet,base cap,20,0,0,0,0,0,0,0,13960
+Apprentice II,skill,base cap,30,0,5520,0,0,0,0,0,0
+Apprentice II,equip,base cap,40,61880,0,30940,1570,0,0,0,0
+Apprentice II,relic,base cap,3,4500,0,0,0,2500,0,0,0
+Apprentice II,pet,base cap,30,0,0,0,0,0,0,0,32910
+Apprentice III,skill,base cap,40,0,15070,0,0,0,0,0,0
+Apprentice III,equip,base cap,40,61880,0,30940,1570,0,0,0,0
+Apprentice III,relic,base cap,4,8100,0,0,0,4500,0,0,0
+Apprentice III,pet,base cap,40,0,0,0,0,0,0,0,61870
+Elite I,skill,base cap,50,0,30620,0,0,0,0,0,0
+Elite I,equip,base cap,70,284980,0,142490,3760,0,0,0,0
+Elite I,relic,base cap,5,14850,0,0,0,4500,750,0,0
+Elite I,pet,base cap,50,0,0,0,0,0,0,0,154570
+Elite II,skill,base cap,60,0,52170,0,0,0,0,0,0
+Elite II,equip,base cap,70,284980,0,142490,3760,0,0,0,0
+Elite II,relic,base cap,6,24750,0,0,0,4500,1850,0,0
+Elite II,pet,base cap,60,0,0,0,0,0,0,0,272480
+Elite III,skill,base cap,70,0,79720,0,0,0,0,0,0
+Elite III,equip,base cap,70,284980,0,142490,3760,0,0,0,0
+Elite III,relic,base cap,7,37800,0,0,0,4500,3300,0,0
+Elite III,pet,base cap,70,0,0,0,0,0,0,0,417380
+Expert I,skill,base cap,80,0,113270,0,0,0,0,0,0
+Expert I,equip,base cap,100,724680,0,362340,6310,0,0,0,0
+Expert I,relic,base cap,8,57600,0,0,0,4500,5500,0,0
+Expert I,pet,base cap,80,0,0,0,0,0,0,0,596220
+Expert II,skill,base cap,90,0,156120,0,0,0,0,0,0
+Expert II,equip,base cap,100,724680,0,362340,6310,0,0,0,0
+Expert II,relic,base cap,9,81900,0,0,0,4500,8200,0,0
+Expert II,pet,base cap,90,0,0,0,0,0,0,0,794140
+Expert III,skill,base cap,100,0,210970,0,0,0,0,0,0
+Expert III,equip,base cap,100,724680,0,362340,6310,0,0,0,0
+Expert III,relic,base cap,10,110700,0,0,0,4500,11400,0,0
+Expert III,pet,base cap,100,0,0,0,0,0,0,0,1038920
+Expert III,skill,max bless (player bless 70),170,0,778220,0,0,0,0,0,0
+Expert III,equip,max bless (player bless 70),240,5128970,0,2564485,18910,0,0,0,0
+Expert III,relic,max bless (player bless 70),17,372780,0,0,0,4500,40520,0,0
+Expert III,pet,max bless (player bless 70),170,0,0,0,0,0,0,0,4124180
+Champion I,skill,base cap,110,0,281120,0,0,0,0,0,0
+Champion I,equip,base cap,130,1507330,0,753665,9220,0,0,0,0
+Champion I,relic,base cap,11,151200,0,0,0,4500,11400,900,0
+Champion I,pet,base cap,110,0,0,0,0,0,0,0,1409840
+Champion II,skill,base cap,120,0,370370,0,0,0,0,0,0
+Champion II,equip,base cap,130,1507330,0,753665,9220,0,0,0,0
+Champion II,relic,base cap,12,201825,0,0,0,4500,11400,2025,0
+Champion II,pet,base cap,120,0,0,0,0,0,0,0,1853060
+Champion III,skill,base cap,130,0,480720,0,0,0,0,0,0
+Champion III,equip,base cap,130,1507330,0,753665,9220,0,0,0,0
+Champion III,relic,base cap,13,262575,0,0,0,4500,11400,3375,0
+Champion III,pet,base cap,130,0,0,0,0,0,0,0,2392630
+Champion III,skill,max bless (player bless 150),280,0,3628270,0,0,0,0,0,0
+Champion III,equip,max bless (player bless 150),430,22636150,0,11318075,39820,0,0,0,0
+Champion III,relic,max bless (player bless 150),28,1811700,0,0,0,4500,11400,37800,0
+Champion III,pet,max bless (player bless 150),280,0,0,0,0,0,0,0,23820340
+Master I,skill,base cap,140,0,614170,0,0,0,0,0,0
+Master I,equip,base cap,160,2932330,0,1466165,12385,0,0,0,0
+Master I,relic,base cap,14,334575,0,0,0,4500,11400,4975,0
+Master I,pet,base cap,140,0,0,0,0,0,0,0,3614400
+Master II,skill,base cap,150,0,771620,0,0,0,0,0,0
+Master II,equip,base cap,160,2932330,0,1466165,12385,0,0,0,0
+Master II,relic,base cap,15,424575,0,0,0,4500,11400,6975,0
+Master II,pet,base cap,150,0,0,0,0,0,0,0,5093540
+Master III,skill,base cap,160,0,953070,0,0,0,0,0,0
+Master III,equip,base cap,160,2932330,0,1466165,12385,0,0,0,0
+Master III,relic,base cap,16,528075,0,0,0,4500,11400,9275,0
+Master III,pet,base cap,160,0,0,0,0,0,0,0,6772680
+Master III,skill,max bless (player bless 150),340,0,7510740,0,0,0,0,0,0
+Master III,equip,max bless (player bless 150),460,35965330,0,17982665,44785,0,0,0,0
+Master III,relic,max bless (player bless 150),34,3974625,0,0,0,4500,11400,85865,0
+Master III,pet,max bless (player bless 150),340,0,0,0,0,0,0,0,80954500
+Paragon I,skill,base cap,170,0,1180520,0,0,0,0,0,0
+Paragon I,equip,base cap,190,5917330,0,2958665,15680,0,0,0,0
+Paragon I,relic,base cap,17,708075,0,0,0,4500,11400,13275,0
+Paragon I,pet,base cap,170,0,0,0,0,0,0,0,9405170
+Paragon II,skill,base cap,180,0,1471970,0,0,0,0,0,0
+Paragon II,equip,base cap,190,5917330,0,2958665,15680,0,0,0,0
+Paragon II,relic,base cap,18,901575,0,0,0,4500,11400,17575,0
+Paragon II,pet,base cap,180,0,0,0,0,0,0,0,12287510
+Paragon III,skill,base cap,190,0,1827420,0,0,0,0,0,0
+Paragon III,equip,base cap,190,5917330,0,2958665,15680,0,0,0,0
+Paragon III,relic,base cap,19,1108575,0,0,0,4500,11400,22175,0
+Paragon III,pet,base cap,190,0,0,0,0,0,0,0,15319850
+Paragon III,skill,max bless (player bless 160),370,0,14934210,0,0,0,0,0,0
+Paragon III,equip,max bless (player bless 160),490,78335830,0,39167915,48680,0,0,0,0
+Paragon III,relic,max bless (player bless 160),37,8001675,0,0,0,4500,11400,175355,0
+Paragon III,pet,max bless (player bless 160),370,0,0,0,0,0,0,0,147516420
+Saint I,skill,base cap,200,0,2261170,0,0,0,0,0,0
+Saint I,equip,base cap,220,11629330,0,5814665,19085,0,0,0,0
+Saint I,relic,base cap,20,1423575,0,0,0,4500,11400,29175,0
+Saint I,pet,base cap,200,0,0,0,0,0,0,0,19950000
+Saint II,skill,base cap,210,0,2784920,0,0,0,0,0,0
+Saint II,equip,base cap,220,11629330,0,5814665,19085,0,0,0,0
+Saint II,relic,base cap,21,1761075,0,0,0,4500,11400,36675,0
+Saint II,pet,base cap,210,0,0,0,0,0,0,0,24647800
+Saint III,skill,base cap,220,0,3398670,0,0,0,0,0,0
+Saint III,equip,base cap,220,11629330,0,5814665,19085,0,0,0,0
+Saint III,relic,base cap,22,2121075,0,0,0,4500,11400,44675,0
+Saint III,pet,base cap,220,0,0,0,0,0,0,0,29750000
+Saint III,skill,max bless (player bless 160),400,0,25715160,0,0,0,0,0,0
+Saint III,equip,max bless (player bless 160),520,139949830,0,69974915,53885,0,0,0,0
+Saint III,relic,max bless (player bless 160),40,14109075,0,0,0,4500,11400,311075,0
+Saint III,pet,max bless (player bless 160),400,0,0,0,0,0,0,0,252295470
+Ethereal I (I),skill,base cap,230,0,4132120,0,0,0,0,0,0
+Ethereal I (I),equip,base cap,250,21340330,0,10670165,22565,0,0,0,0
+Ethereal I (I),relic,base cap,23,2616075,0,0,0,4500,11400,55675,0
+Ethereal I (I),pet,base cap,230,0,0,0,0,0,0,0,36150000
+Ethereal I (II),skill,base cap,240,0,5009570,0,0,0,0,0,0
+Ethereal I (II),equip,base cap,250,21340330,0,10670165,22565,0,0,0,0
+Ethereal I (II),relic,base cap,24,3178575,0,0,0,4500,11400,68175,0
+Ethereal I (II),pet,base cap,240,0,0,0,0,0,0,0,43250000
+Ethereal I (III),skill,base cap,250,0,6031020,0,0,0,0,0,0
+Ethereal I (III),equip,base cap,250,21340330,0,10670165,22565,0,0,0,0
+Ethereal I (III),relic,base cap,25,3808575,0,0,0,4500,11400,82175,0
+Ethereal I (III),pet,base cap,250,0,0,0,0,0,0,0,51050000
+Ethereal I (III),skill,max bless (player bless 160),430,0,43083120,0,0,0,0,0,0
+Ethereal I (III),equip,max bless (player bless 160),550,239866330,0,119933165,57365,0,0,0,0
+Ethereal I (III),relic,max bless (player bless 160),43,24787575,0,0,0,4500,11400,548375,0
+Ethereal I (III),pet,max bless (player bless 160),430,0,0,0,0,0,0,0,391415380

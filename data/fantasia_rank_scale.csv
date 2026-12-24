@@ -1,0 +1,15 @@
+rank,damage_scale_raw,damage_scale_pct
+Norank,0,0.0
+Blackiron,0,0.0
+Bronze,0,0.0
+Silver,4000,40.0
+Gold,10000,100.0
+Saint,10000,100.0
+Legend,10000,100.0
+Angel,10000,100.0
+Godtouched1,10000,100.0
+Godtouched2,10000,100.0
+Godtouched3,10000,100.0
+Demigod1,10000,100.0
+Demigod2,10000,100.0
+Demigod3,10000,100.0

@@ -1,0 +1,598 @@
+{
+ "milestone_rows": {
+  "task:Main": 759,
+  "task:Daily": 11,
+  "task:Map15GroupDaily": 4,
+  "task:Weekly": 5,
+  "task:Branch": 146,
+  "task:Profession": 7,
+  "task:AchievementTitle": 11,
+  "sevenday:task": 1348,
+  "sevenday:score": 224,
+  "stepaward": 483
+ },
+ "milestone_value": {
+  "task:Main": 46332.3,
+  "task:Daily": 1877.5,
+  "task:Map15GroupDaily": 136.6,
+  "task:Weekly": 1610.0,
+  "task:Branch": 78200.5,
+  "task:Profession": 7000.0,
+  "task:AchievementTitle": 0.0,
+  "sevenday:task": 129170.0,
+  "sevenday:score": 93950.0,
+  "stepaward": 32254.1
+ },
+ "rankkeep": [
+  {
+   "Rank": "Angel",
+   "n": 48,
+   "lo": 102,
+   "hi": 115,
+   "p0": 1000101,
+   "p1": 9001516
+  },
+  {
+   "Rank": "Godtouched1",
+   "n": 48,
+   "lo": 102,
+   "hi": 115,
+   "p0": 1000101,
+   "p1": 9001716
+  },
+  {
+   "Rank": "Legend",
+   "n": 48,
+   "lo": 102,
+   "hi": 115,
+   "p0": 1000101,
+   "p1": 9001516
+  },
+  {
+   "Rank": "Saint",
+   "n": 19,
+   "lo": 102,
+   "hi": 115,
+   "p0": 2000101,
+   "p1": 8003816
+  }
+ ],
+ "itemtime": [
+  {
+   "id": 26,
+   "name": "Veggie Coin",
+   "hours": 0,
+   "group": 2010,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 27,
+   "name": "Iridescent Seashell",
+   "hours": 0,
+   "group": 2020,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 29,
+   "name": "Otherworldly Crystal",
+   "hours": 0,
+   "group": 2000,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 32,
+   "name": "Golden Veggie Coin",
+   "hours": 0,
+   "group": 2040,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 35,
+   "name": "Digital Record",
+   "hours": 0,
+   "group": 2060,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 36,
+   "name": "DNTxiaohei_240",
+   "hours": 0,
+   "group": 2070,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 39,
+   "name": "Overture Badge",
+   "hours": 0,
+   "group": 2080,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 40,
+   "name": "\u540c\u5fc3\u7ed3",
+   "hours": 0,
+   "group": 2206,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 140,
+   "name": "Primordial Whetstone - ATK",
+   "hours": 168,
+   "group": 0,
+   "overlap": 0,
+   "max": 168
+  },
+  {
+   "id": 3006,
+   "name": "Starfrost Crest",
+   "hours": 0,
+   "group": 2090,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3020,
+   "name": "Wonder Ticket",
+   "hours": 0,
+   "group": 2100,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3025,
+   "name": "DNTqianxiaojie_0525191",
+   "hours": 0,
+   "group": 2120,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3028,
+   "name": "DNTwuliuqi_0525058",
+   "hours": 0,
+   "group": 2130,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3029,
+   "name": "Floral Token",
+   "hours": 0,
+   "group": 2140,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3030,
+   "name": "Souvenir Coin",
+   "hours": 0,
+   "group": 2150,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3032,
+   "name": "Reverly Cheer Ticket",
+   "hours": 0,
+   "group": 2174,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3033,
+   "name": "Soccer Token",
+   "hours": 0,
+   "group": 2180,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3034,
+   "name": "Magicule Crystal",
+   "hours": 0,
+   "group": 2160,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3036,
+   "name": "Rock Coin",
+   "hours": 0,
+   "group": 2236,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3037,
+   "name": "Laurel Stater",
+   "hours": 0,
+   "group": 2224,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3039,
+   "name": "\u91d1\u6708\u997c",
+   "hours": 0,
+   "group": 2246,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3043,
+   "name": "Digital Record",
+   "hours": 0,
+   "group": 2216,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3044,
+   "name": "Tricksy Candy",
+   "hours": 0,
+   "group": 2267,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 3046,
+   "name": "\u996e\u54c1\u5238",
+   "hours": 0,
+   "group": 2286,
+   "overlap": 0,
+   "max": 0
+  },
+  {
+   "id": 32504,
+   "name": "Explorer's Light Armor",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8670
+  },
+  {
+   "id": 32508,
+   "name": "Beasthide Armor",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8670
+  },
+  {
+   "id": 32516,
+   "name": "Crystal Stone Armor",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8670
+  },
+  {
+   "id": 32520,
+   "name": "Mech Armor",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8670
+  },
+  {
+   "id": 32524,
+   "name": "Lavaborn Mech Armor",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8670
+  },
+  {
+   "id": 35641,
+   "name": "Endbane Armor (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35642,
+   "name": "Endbane Armor (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35643,
+   "name": "Stellar Glow (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35644,
+   "name": "Fallen Lumina (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35645,
+   "name": "Void Watch (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35646,
+   "name": "Desolate Star (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35647,
+   "name": "Umbral Codex (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35648,
+   "name": "Oblivion Core (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35649,
+   "name": "Dark Elegy (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35650,
+   "name": "Dark Elegy (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35651,
+   "name": "Evernight Crown (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35652,
+   "name": "Evernight Crown (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35653,
+   "name": "Shadow Veil (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35687,
+   "name": "Flamewyrm Armor (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35688,
+   "name": "Flamewyrm Armor (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35689,
+   "name": "Draconic Majesty (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35690,
+   "name": "Ashen Authority (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35691,
+   "name": "Lava Greatshield (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35692,
+   "name": "Scaled Grip (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35693,
+   "name": "Pyro Codex (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35694,
+   "name": "Inferno Soul (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35695,
+   "name": "Scorching Flow (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35696,
+   "name": "Scorching Flow (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35697,
+   "name": "Ember Horns (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35698,
+   "name": "Ember Horns (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35699,
+   "name": "Endbane Wings (7 Days)",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 35729,
+   "name": "\u5148\u950b\u7eaa\u5ff5\uff0830\u5929\uff09",
+   "hours": 720,
+   "group": 0,
+   "overlap": 1,
+   "max": 16800
+  },
+  {
+   "id": 39700,
+   "name": "Guiding Hand",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39701,
+   "name": "Master Guide",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39702,
+   "name": "Trailblazer",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39703,
+   "name": "Forge Master",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39704,
+   "name": "Keen Foodie",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39705,
+   "name": "Crazy Gem",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39706,
+   "name": "Shared Grace",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39707,
+   "name": "Her Devotee",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39708,
+   "name": "Echo of Time",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39709,
+   "name": "Lucky Guest",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  },
+  {
+   "id": 39710,
+   "name": "Vista Beyond",
+   "hours": 168,
+   "group": 0,
+   "overlap": 1,
+   "max": 8760
+  }
+ ]
+}

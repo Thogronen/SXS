@@ -1,0 +1,247 @@
+relic_id,relic,quality,dup_to_shards,first_activity,first_server_day,n_activities,n_scheduled,activities,offered_by
+61001,Prime Dynamo,Gold,63001 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61007,Pinnacle Radiance,Gold,63007 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61104,Doomsday Chronometer,Gold,63104 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61107,Clockwork Arcanum,Gold,63107 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61203,Scales of Order,Gold,63203 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61206,Eternal Gale Wheel,Gold,63206 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61304,Genesis Dew,Gold,63304 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61308,Sandfall Sarcophagus,Gold,63308 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61402,Ignis Oculus,Gold,63402 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61405,Everburn Throne,Gold,63405 x60,1,7,1,1,1,Mythic Relic Selection Chest - Cinder
+61012,Lucky Statue,Gold,63012 x60,2,14,22,8,2 6 10 14 18 22 26 30 34 38 42 46 50 51 55 59 63 67 71 75 79 83,Lucky Statue; Special Relic Selection Chest I; Special Relic Selection Chest III
+61013,Primal Gem,Gold,63013 x60,4,28,20,8,4 8 12 16 20 24 28 32 36 40 44 48 53 57 61 65 69 73 77 81,Primal Gem; Special Relic Selection Chest II; Special Relic Selection Chest IV
+61003,Divine Codex Vault,Gold,63003 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61004,Yata Luminary Mirror,Gold,63004 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61101,Soulkeeper's Armor,Gold,63101 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61103,Yomi Fang,Gold,63103 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61201,Wind Pouch,Gold,63201 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61204,Skywisp Blade,Gold,63204 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61303,Maelstrom Core,Gold,63303 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61305,Elder Tortoise Charm,Gold,63305 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61401,Sunblade,Gold,63401 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61404,Pyrocycle Sigil,Gold,63404 x60,5,35,1,1,5,Mythic Relic Selection Chest - Aqua
+61006,Celestial Trigram Array,Gold,63006 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61008,Arcane Pagoda,Gold,63008 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61014,Skymending Stone,Gold,63014 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61015,Emperor's Tomb,Gold,63015 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61105,Astrolabe Cosmos,Gold,63105 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61106,Fiend Stone,Gold,63106 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61114,Mystic Yin-Yang Mirror,Gold,63114 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61115,Cycle of Fate,Gold,63115 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61207,Wildfront Carillon,Gold,63207 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61208,Zephyr's Chalice,Gold,63208 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61214,Primordial Gourd,Gold,63214 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61215,Seven Stars Lamp,Gold,63215 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61306,Oceanbinder's Seal,Gold,63306 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61307,Land's Tapestry,Gold,63307 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61314,Ascension Box,Gold,63314 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61315,Glyph of the Tortoise,Gold,63315 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61406,Trinity Crucible,Gold,63406 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61407,Loong Flame Aegis,Gold,63407 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61414,Supreme Cauldron,Gold,63414 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+61415,Yinglong Fan,Gold,63415 x60,9,63,1,1,9,Mythic Relic Selection Chest - Loong I
+71000,Skyward Tower,Gold,76000 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71001,Cosmic Axe,Gold,76001 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71002,Imperial Crown,Gold,76002 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71003,Dracowine Jug,Gold,76003 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71200,Demon Crucible,Gold,76200 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71201,Martial Sovereign,Gold,76201 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71202,Taoist Jade,Gold,76202 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71203,Ebonlotus Mace,Gold,76203 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71400,Primordial Skybreaker,Gold,76400 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71401,Kui Thunderpulse Drum,Gold,76401 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71402,Feathered Goblet,Gold,76402 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71403,Primordial Chronicle,Gold,76403 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71600,Seawarden Core,Gold,76600 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71601,Wondrous Lotus,Gold,76601 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71602,Sumeru Mirror,Gold,76602 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71603,Dragon Jade,Gold,76603 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71800,Crimson Dominion,Gold,76800 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71801,Universal Oblivion,Gold,76801 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71802,Torch Loong Cannon,Gold,76802 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71803,Seven-Feathered Fan,Gold,76803 x60,13,91,1,1,13,Mythic Relic Selection Chest - Loong II
+71004,Fallen Spear,Gold,76004 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71005,Thunderblast Hammer,Gold,76005 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71006,Eternal Sun,Gold,76006 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71007,Divine Grimoire,Gold,76007 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71204,Auroral Veil,Gold,76204 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71205,Midnight Feathers,Gold,76205 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71206,Astral Zenith,Gold,76206 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71207,Void Moon,Gold,76207 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71404,Cosmic Star,Gold,76404 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71405,Ark of Origins,Gold,76405 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71406,Aeolus's Gaze,Gold,76406 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71407,Stormbringer's Sin,Gold,76407 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71604,Cosmic Nexus,Gold,76604 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71605,Life Elixir,Gold,76605 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71606,Abyssal Crown,Gold,76606 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71607,Fountain of Fate,Gold,76607 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71804,Ember Edge,Gold,76804 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71805,Firewing Seal,Gold,76805 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71806,Ashen Wrath,Gold,76806 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+71807,Ode of the Doomed,Gold,76807 x60,17,119,1,1,17,Mythic Relic Selection Chest - Aethyris I
+61011,Golden Divine Tree,Gold,63011 x60,18,126,18,4,18 22 26 30 34 38 42 46 50 51 55 59 63 67 71 75 79 83,Special Relic Selection Chest I; Special Relic Selection Chest III
+61310,Philosopher's Stone,Gold,63310 x60,20,140,16,4,20 24 28 32 36 40 44 48 53 57 61 65 69 73 77 81,Special Relic Selection Chest II; Special Relic Selection Chest IV
+71008,Solar Crystal,Gold,76008 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71009,Magic Fortress,Gold,76009 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71010,Wheel of Fortune,Gold,76010 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71011,Holy Veil,Gold,76011 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71208,Darkstar Organ,Gold,76208 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71209,Nightshade Steed Armor,Gold,76209 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71210,Nightshade Twinblade,Gold,76210 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71211,Void Relief,Gold,76211 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71408,Cyclone Gunlance,Gold,76408 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71409,Sky Anchor,Gold,76409 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71410,Aeolus's Wheel,Gold,76410 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71411,Stormtouched Bracers,Gold,76411 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71608,Nimbus Conch,Gold,76608 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71609,Serpentine Scepter,Gold,76609 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71610,Aether Crystal,Gold,76610 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71611,Thalasson's Waistguard,Gold,76611 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71808,Agni's Oath,Gold,76808 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71809,Divine Sunflare,Gold,76809 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71810,Dragonfire Orb,Gold,76810 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71811,Solaris Maul,Gold,76811 x60,21,147,1,1,21,Mythic Relic Selection Chest - Aethyris II
+71012,Woven Fate,Gold,76012 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71013,Radiant Rebirth,Gold,76013 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71014,Oracle Codex,Gold,76014 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71015,Radiant Hem,Gold,76015 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71212,Halberd of Annihilation,Gold,76212 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71213,Oblivion Requiem,Gold,76213 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71214,Sprout of Shadow,Gold,76214 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71215,Netherlord's Lament,Gold,76215 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71412,Aeolian Wings,Gold,76412 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71413,Skybound Cage,Gold,76413 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71414,Skyrend Grasp,Gold,76414 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71415,Aeolian Refrain,Gold,76415 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71612,Drowning Moon,Gold,76612 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71613,Clearmoon Hoop,Gold,76613 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71614,Glacial Throne,Gold,76614 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71615,Tidal Elegy,Gold,76615 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71812,Apocalyptic Hearth,Gold,76812 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71813,Ashen Sigil,Gold,76813 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71814,Silver-Fire Conquest,Gold,76814 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+71815,Ragnarök,Gold,76815 x60,25,175,3,3,25 29 33,Mythic Relic Selection Chest - Aethyris III
+61110,Infinity Hourglass,Gold,63110 x60,34,,14,0,34 38 42 46 50 51 55 59 63 67 71 75 79 83,Special Relic Selection Chest III
+61016,Treasure Detector,Gold,63016 x60,36,,12,0,36 40 44 48 53 57 61 65 69 73 77 81,Special Relic Selection Chest IV
+71016,Mocker's Mask,Gold,76016 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71017,Infinite Claw,Gold,76017 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71018,Groundhog Day,Gold,76018 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71019,Fairyland,Gold,76019 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71216,Hellbound Golem,Gold,76216 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71217,Eye of the Void,Gold,76217 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71218,Draconic Claw,Gold,76218 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71219,Wish Holder,Gold,76219 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71416,Zephyr Glider,Gold,76416 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71417,Jubilant Star,Gold,76417 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71418,Hurricane Fist,Gold,76418 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71419,Sharkfang Gun,Gold,76419 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71616,Ethereal Dream,Gold,76616 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71617,Miracle Time,Gold,76617 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71618,Water Maze,Gold,76618 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71619,Conch Haven,Gold,76619 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71816,Lava Tinheart,Gold,76816 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71817,Firefruit Dragon,Gold,76817 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71818,Merry Gala,Gold,76818 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71819,Flying Dream,Gold,76819 x60,37,,1,0,37,Mythic Relic Selection Chest - Harpadia I
+71020,Colorful Realm,Gold,76020 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71021,Waltzing Teddy,Gold,76021 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71022,World Bearer,Gold,76022 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71023,Fate Revealer,Gold,76023 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71220,Blight Bunny,Gold,76220 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71221,Evernight Owl,Gold,76221 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71222,Absurd Rebellion,Gold,76222 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71223,Dreamy Horse,Gold,76223 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71420,Wind Trail,Gold,76420 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71421,Azure Rocker,Gold,76421 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71422,Uncharted Fate,Gold,76422 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71423,Clockwork Butterfly,Gold,76423 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71620,Cloud Castle,Gold,76620 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71621,Deepsea Dreamer,Gold,76621 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71622,Tidewhirl Carousel,Gold,76622 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71623,Gorging Whale,Gold,76623 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71820,Blazing Gauntlet,Gold,76820 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71821,Popcorn Maker,Gold,76821 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71822,Petty Anger,Gold,76822 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71823,Emberhorn Coffer,Gold,76823 x60,41,,1,0,41,Mythic Relic Selection Chest - Harpadia II
+71024,Triumph Trophy,Gold,76024 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71025,Bunny Balloon,Gold,76025 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71026,Solar Crown,Gold,76026 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71027,Bunny Egg,Gold,76027 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71224,Dragon's Lair,Gold,76224 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71225,Midnight Train,Gold,76225 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71226,Abyssal Dive,Gold,76226 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71227,Breaking Broadcast,Gold,76227 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71424,Heartnest Doll,Gold,76424 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71425,Organ Song,Gold,76425 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71426,Motor Steed,Gold,76426 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71427,Jet Flier,Gold,76427 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71624,Mirthful Flow,Gold,76624 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71625,Transient Sea,Gold,76625 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71626,Jelly Swivel,Gold,76626 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71627,Flowing Nebula,Gold,76627 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71824,Pelican's Maw,Gold,76824 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71825,Steam Golem,Gold,76825 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71826,Clown's Gift,Gold,76826 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71827,Midsummer Waltz,Gold,76827 x60,45,,2,0,45 49,Mythic Relic Selection Chest - Harpadia III
+71028,Dawn's Verdict,Gold,76028 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71029,Lunar Plume,Gold,76029 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71030,Votive Aegis,Gold,76030 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71031,Scales of Judgment,Gold,76031 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71228,Tree of Shadows,Gold,76228 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71229,Eternal Captive,Gold,76229 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71230,Evernight Knot,Gold,76230 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71231,Immortal Agony,Gold,76231 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71428,Minstrel's Echo,Gold,76428 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71429,Windbloom Bell,Gold,76429 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71430,Galeweaver Charm,Gold,76430 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71431,Sylphwood Tree,Gold,76431 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71628,Frostrealm Crown,Gold,76628 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71629,Frostwyrm Pendant,Gold,76629 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71630,Glacial Dominion,Gold,76630 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71631,Winter's Breath,Gold,76631 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71828,Molten Chalice,Gold,76828 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71829,Magmathorn Signet,Gold,76829 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71830,Blazing Pinions,Gold,76830 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71831,Binding Talisman,Gold,76831 x60,54,,1,0,54,Mythic Relic Selection Chest - Ignis I
+71032,Lunar Authority,Gold,76032 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71033,Radiant Wings,Gold,76033 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71034,Sunrend Axe,Gold,76034 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71035,Gilded Sol,Gold,76035 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71232,Underlord's Reverie,Gold,76232 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71233,Infernal Overlord,Gold,76233 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71234,Calamity Chime,Gold,76234 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71235,Holy Wyrm's Aegis,Gold,76235 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71432,Gale-Ritual Staff,Gold,76432 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71433,Winter's Cloak,Gold,76433 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71434,Gale Herald,Gold,76434 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71435,Zephyr's Decree,Gold,76435 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71632,Age of Ice,Gold,76632 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71633,Glacial Reverie,Gold,76633 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71634,Frostbane Edge,Gold,76634 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71635,Everfrost Gleam,Gold,76635 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71832,Hellhound's Howl,Gold,76832 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71833,Emperor's Majesty,Gold,76833 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71834,Dova's Devotion,Gold,76834 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71835,Visage of Fury,Gold,76835 x60,58,,1,0,58,Mythic Relic Selection Chest - Ignis II
+71036,Dawn's Prison,Gold,76036 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71037,Chalice of Light,Gold,76037 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71038,Fallen Spirit Cuirass,Gold,76038 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71039,Reliquary of Valor,Gold,76039 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71236,Totem of Ruin,Gold,76236 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71237,Cursed Horn Relic,Gold,76237 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71238,Pantheon's Delight,Gold,76238 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71239,Imprisoned Wraith,Gold,76239 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71436,Flora's Lyre,Gold,76436 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71437,Zephyr's Scales,Gold,76437 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71438,Zephyr Anthem,Gold,76438 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71439,Dawn's Revival Clarion,Gold,76439 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71636,Frostfinder Pickaxe,Gold,76636 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71637,Absolute Zero,Gold,76637 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71638,Primal Blueprint,Gold,76638 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71639,Amulet of Stillness,Gold,76639 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71836,Magma Gargoyle,Gold,76836 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71837,Monument of Ruin,Gold,76837 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71838,Crimson Portal,Gold,76838 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III
+71839,Cradle of War,Gold,76839 x60,62,,6,0,62 66 70 74 78 82,Mythic Relic Selection Chest - Ignis III

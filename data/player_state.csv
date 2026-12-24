@@ -1,0 +1,9 @@
+﻿kingdom,is_open,coins_spent,coins_held,orders_per_day,note
+Verdantglade,1,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Cinder Ridge,1,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Aqualis,0,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Loong Haven,0,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Aethyris,0,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Harpadia,0,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Ignis,0,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"
+Aeperis,0,0,0,4,"default: maps 11/12 open (A); edit is_open, coins_spent (total paid in this shop), coins_held"

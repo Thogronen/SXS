@@ -1,0 +1,499 @@
+category,item_id,item_name,source_table,role,subkind,n_rows,amount_min,amount_max,examples,tag
+gear_piece,,all Mythic equipment,TbRandomRewardInfo,reward,,3856,1,1,333 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all Divine equipment,TbRandomRewardInfo,reward,,3780,1,1,324 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all Purple equipment,TbRandomRewardInfo,reward,,1731,1,1,141 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all Blue equipment,TbRandomRewardInfo,reward,,1518,1,1,141 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all White equipment,TbRandomRewardInfo,reward,,1512,1,1,141 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all Orange equipment,TbRandomRewardInfo,reward,,1472,1,1,141 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all Mythic equipment,TbChestInfo,reward,,81,1,1,81 distinct pieces,table-verified
+gear_piece,,all Purple equipment,TbFreedomProfessionAwardInfo,reward,,48,1,1,36 distinct pieces,table-verified
+gear_piece,,all Purple equipment,TbRewardRuleInfo,reward,,5,1,1,5 distinct pieces,pool row (not an independent source; see referrers)
+gear_piece,,all White equipment,TbFixedRewardInfo,reward,,4,1,1,2 distinct pieces,table-verified
+gear_piece,,all Blue equipment,TbFixedRewardInfo,reward,,4,1,1,4 distinct pieces,table-verified
+gear_piece,,all White equipment,TbCharacterWeaponInfo,other,,3,1,1,3 distinct pieces,table-verified
+gear_piece,,all Blue equipment,TbCharacterWeaponInfo,other,,3,1,1,3 distinct pieces,table-verified
+gear_piece,,all Purple equipment,TbCharacterWeaponInfo,other,,3,1,1,3 distinct pieces,table-verified
+gear_piece,,all Orange equipment,TbCharacterWeaponInfo,other,,3,1,1,3 distinct pieces,table-verified
+gear_piece,,all Orange equipment,TbFirstPayAwardInfo,reward,,2,1,1,2 distinct pieces,table-verified
+gear_piece,,all White equipment,TbRewardConfigInfo,reward,,2,1,1,2 distinct pieces,table-verified
+gear_piece,,all Mythic equipment,TbRewardConfigInfo,reward,,2,1,1,2 distinct pieces,table-verified
+gear_piece,,all Purple equipment,TbRewardConfigInfo,reward,,2,1,1,2 distinct pieces,table-verified
+gem,5001,T1 Ruby,TbRewardRuleInfo,reward,,6,1.0,1.0,8154:pool via rule 8154 chance=1 | 8155:pool via rule 8155 chance=1 | 8254:pool via rule 8254 chance=1,pool row (not an independent source; see referrers)
+gem,5001,T1 Ruby,TbStepAwardInfo,reward,,5,1.0,1.0,204/4:RewardId via rule 8154 chance=1 | 204/5:RewardId via rule 8155 chance=1 | 206/4:RewardId via rule 8254 chance=1,"table-verified; milestone, see milestones note"
+gem,5001,T1 Ruby,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5001,T1 Ruby,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5002,T2 Ruby,TbRewardRuleInfo,reward,,6,1.0,1.0,8151:pool via rule 8151 chance=1 | 8152:pool via rule 8152 chance=1 | 8201:pool via rule 8201 chance=1,pool row (not an independent source; see referrers)
+gem,5002,T2 Ruby,TbStepAwardInfo,reward,,5,1.0,1.0,204/1:RewardId via rule 8151 chance=1 | 204/2:RewardId via rule 8152 chance=1 | 205/1:RewardId via rule 8201 chance=1,"table-verified; milestone, see milestones note"
+gem,5002,T2 Ruby,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5002,T2 Ruby,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5003,T3 Ruby,TbWebPayVoucherInfo,cost,,1,,,5003:MoneyCostId,table-verified
+gem,5003,T3 Ruby,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5003,T3 Ruby,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5003,T3 Ruby,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5004,T4 Ruby,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5004,T4 Ruby,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5004,T4 Ruby,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5005,T5 Ruby,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5005,T5 Ruby,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5005,T5 Ruby,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5101,T1 Obsidian,TbRewardRuleInfo,reward,,4,1.0,1.0,8157:pool via rule 8157 chance=1 | 8160:pool via rule 8160 chance=1 | 8211:pool via rule 8211 chance=1,pool row (not an independent source; see referrers)
+gem,5101,T1 Obsidian,TbStepAwardInfo,reward,,3,1.0,1.0,204/7:RewardId via rule 8157 chance=1 | 204/10:RewardId via rule 8160 chance=1 | 205/11:RewardId via rule 8211 chance=1,"table-verified; milestone, see milestones note"
+gem,5101,T1 Obsidian,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5101,T1 Obsidian,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5102,T2 Obsidian,TbRewardRuleInfo,reward,,4,1.0,1.0,8153:pool via rule 8153 chance=1 | 8253:pool via rule 8253 chance=1 | 8303:pool via rule 8303 chance=1,pool row (not an independent source; see referrers)
+gem,5102,T2 Obsidian,TbStepAwardInfo,reward,,3,1.0,1.0,204/3:RewardId via rule 8153 chance=1 | 206/3:RewardId via rule 8253 chance=1 | 207/3:RewardId via rule 8303 chance=1,"table-verified; milestone, see milestones note"
+gem,5102,T2 Obsidian,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5102,T2 Obsidian,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5103,T3 Obsidian,TbActivityFestivalBossLayerInfo,reward,,4,1.0,1.0,4716:DestroyAward | 4726:DestroyAward | 4737:DestroyAward,table-verified
+gem,5103,T3 Obsidian,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5103,T3 Obsidian,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5103,T3 Obsidian,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5104,T4 Obsidian,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5104,T4 Obsidian,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5104,T4 Obsidian,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5105,T5 Obsidian,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5105,T5 Obsidian,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5105,T5 Obsidian,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5201,T1 Amethyst,TbRewardRuleInfo,reward,,4,1.0,1.0,8057:pool via rule 8057 chance=1 | 8060:pool via rule 8060 chance=1 | 8207:pool via rule 8207 chance=1,pool row (not an independent source; see referrers)
+gem,5201,T1 Amethyst,TbStepAwardInfo,reward,,3,1.0,1.0,202/7:RewardId via rule 8057 chance=1 | 202/10:RewardId via rule 8060 chance=1 | 205/7:RewardId via rule 8207 chance=1,"table-verified; milestone, see milestones note"
+gem,5201,T1 Amethyst,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5201,T1 Amethyst,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5202,T2 Amethyst,TbRewardRuleInfo,reward,,3,1.0,1.0,8053:pool via rule 8053 chance=1 | 8351:pool via rule 8351 chance=1 | 64510:pool via rule 64510 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5202,T2 Amethyst,TbStepAwardInfo,reward,,2,1.0,1.0,202/3:RewardId via rule 8053 chance=1 | 208/1:RewardId via rule 8351 chance=1,"table-verified; milestone, see milestones note"
+gem,5202,T2 Amethyst,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5202,T2 Amethyst,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5203,T3 Amethyst,TbActivityFestivalBossLayerInfo,reward,,4,1.0,1.0,4714:DestroyAward | 4724:DestroyAward | 4735:DestroyAward,table-verified
+gem,5203,T3 Amethyst,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5203,T3 Amethyst,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5203,T3 Amethyst,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5204,T4 Amethyst,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5204,T4 Amethyst,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5204,T4 Amethyst,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5205,T5 Amethyst,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5205,T5 Amethyst,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5205,T5 Amethyst,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5301,T1 Beryl,TbRewardRuleInfo,reward,,3,1.0,1.0,8004:pool via rule 8004 chance=1 | 8005:pool via rule 8005 chance=1 | 64500:pool via rule 64500 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5301,T1 Beryl,TbStepAwardInfo,reward,,2,1.0,1.0,201/4:RewardId via rule 8004 chance=1 | 201/5:RewardId via rule 8005 chance=1,"table-verified; milestone, see milestones note"
+gem,5301,T1 Beryl,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5301,T1 Beryl,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5302,T2 Beryl,TbRewardRuleInfo,reward,,5,1.0,1.0,8001:pool via rule 8001 chance=1 | 8002:pool via rule 8002 chance=1 | 8203:pool via rule 8203 chance=1,pool row (not an independent source; see referrers)
+gem,5302,T2 Beryl,TbStepAwardInfo,reward,,4,1.0,1.0,201/1:RewardId via rule 8001 chance=1 | 201/2:RewardId via rule 8002 chance=1 | 205/3:RewardId via rule 8203 chance=1,"table-verified; milestone, see milestones note"
+gem,5302,T2 Beryl,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5302,T2 Beryl,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5303,T3 Beryl,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5303,T3 Beryl,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5303,T3 Beryl,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5304,T4 Beryl,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5304,T4 Beryl,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5304,T4 Beryl,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5305,T5 Beryl,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5305,T5 Beryl,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5305,T5 Beryl,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5401,T1 Sapphire,TbRewardRuleInfo,reward,,6,1.0,1.0,8104:pool via rule 8104 chance=1 | 8105:pool via rule 8105 chance=1 | 8255:pool via rule 8255 chance=1,pool row (not an independent source; see referrers)
+gem,5401,T1 Sapphire,TbStepAwardInfo,reward,,5,1.0,1.0,203/4:RewardId via rule 8104 chance=1 | 203/5:RewardId via rule 8105 chance=1 | 206/5:RewardId via rule 8255 chance=1,"table-verified; milestone, see milestones note"
+gem,5401,T1 Sapphire,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5401,T1 Sapphire,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5402,T2 Sapphire,TbRewardRuleInfo,reward,,6,1.0,1.0,8101:pool via rule 8101 chance=1 | 8102:pool via rule 8102 chance=1 | 8202:pool via rule 8202 chance=1,pool row (not an independent source; see referrers)
+gem,5402,T2 Sapphire,TbStepAwardInfo,reward,,5,1.0,1.0,203/1:RewardId via rule 8101 chance=1 | 203/2:RewardId via rule 8102 chance=1 | 205/2:RewardId via rule 8202 chance=1,"table-verified; milestone, see milestones note"
+gem,5402,T2 Sapphire,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5402,T2 Sapphire,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5403,T3 Sapphire,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5403,T3 Sapphire,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5403,T3 Sapphire,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5404,T4 Sapphire,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5404,T4 Sapphire,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5404,T4 Sapphire,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5405,T5 Sapphire,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5405,T5 Sapphire,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5405,T5 Sapphire,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5501,T1 Moonstone,TbRewardRuleInfo,reward,,10,1.0,1.0,8107:pool via rule 8107 chance=1 | 8110:pool via rule 8110 chance=1 | 8209:pool via rule 8209 chance=1,pool row (not an independent source; see referrers)
+gem,5501,T1 Moonstone,TbStepAwardInfo,reward,,9,1.0,1.0,203/7:RewardId via rule 8107 chance=1 | 203/10:RewardId via rule 8110 chance=1 | 205/9:RewardId via rule 8209 chance=1,"table-verified; milestone, see milestones note"
+gem,5501,T1 Moonstone,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5501,T1 Moonstone,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5502,T2 Moonstone,TbRewardRuleInfo,reward,,2,1.0,1.0,8103:pool via rule 8103 chance=1 | 64510:pool via rule 64510 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5502,T2 Moonstone,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5502,T2 Moonstone,TbStepAwardInfo,reward,,1,1.0,1.0,203/3:RewardId via rule 8103 chance=1,"table-verified; milestone, see milestones note"
+gem,5502,T2 Moonstone,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5503,T3 Moonstone,TbActivityFestivalBossLayerInfo,reward,,4,1.0,1.0,4712:DestroyAward | 4722:DestroyAward | 4733:DestroyAward,table-verified
+gem,5503,T3 Moonstone,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5503,T3 Moonstone,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5503,T3 Moonstone,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5504,T4 Moonstone,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5504,T4 Moonstone,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5504,T4 Moonstone,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5505,T5 Moonstone,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5505,T5 Moonstone,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5505,T5 Moonstone,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5601,T1 Citrine,TbRewardRuleInfo,reward,,3,1.0,1.0,8054:pool via rule 8054 chance=1 | 8055:pool via rule 8055 chance=1 | 64500:pool via rule 64500 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5601,T1 Citrine,TbStepAwardInfo,reward,,2,1.0,1.0,202/4:RewardId via rule 8054 chance=1 | 202/5:RewardId via rule 8055 chance=1,"table-verified; milestone, see milestones note"
+gem,5601,T1 Citrine,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5601,T1 Citrine,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5602,T2 Citrine,TbRewardRuleInfo,reward,,5,1.0,1.0,8051:pool via rule 8051 chance=1 | 8052:pool via rule 8052 chance=1 | 8204:pool via rule 8204 chance=1,pool row (not an independent source; see referrers)
+gem,5602,T2 Citrine,TbStepAwardInfo,reward,,4,1.0,1.0,202/1:RewardId via rule 8051 chance=1 | 202/2:RewardId via rule 8052 chance=1 | 205/4:RewardId via rule 8204 chance=1,"table-verified; milestone, see milestones note"
+gem,5602,T2 Citrine,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5602,T2 Citrine,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5603,T3 Citrine,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5603,T3 Citrine,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5603,T3 Citrine,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5604,T4 Citrine,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5604,T4 Citrine,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5604,T4 Citrine,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5605,T5 Citrine,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5605,T5 Citrine,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=18%,pool row (not an independent source; see referrers)
+gem,5605,T5 Citrine,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem,5701,T1 Amber,TbRewardRuleInfo,reward,,4,1.0,1.0,8007:pool via rule 8007 chance=1 | 8010:pool via rule 8010 chance=1 | 8205:pool via rule 8205 chance=1,pool row (not an independent source; see referrers)
+gem,5701,T1 Amber,TbStepAwardInfo,reward,,3,1.0,1.0,201/7:RewardId via rule 8007 chance=1 | 201/10:RewardId via rule 8010 chance=1 | 205/5:RewardId via rule 8205 chance=1,"table-verified; milestone, see milestones note"
+gem,5701,T1 Amber,TbChestInfo,reward,,1,1.0,1.0,6450:RewardRules via rule 64500 chance=1 pick,table-verified
+gem,5701,T1 Amber,TbRandomRewardInfo,reward,,1,1.0,1.0,51001:pool via random pool 51001 (8 items),pool row (not an independent source; see referrers)
+gem,5702,T2 Amber,TbRewardRuleInfo,reward,,2,1.0,1.0,8003:pool via rule 8003 chance=1 | 64510:pool via rule 64510 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5702,T2 Amber,TbChestInfo,reward,,1,1.0,1.0,6451:RewardRules via rule 64510 chance=1 pick,table-verified
+gem,5702,T2 Amber,TbStepAwardInfo,reward,,1,1.0,1.0,201/3:RewardId via rule 8003 chance=1,"table-verified; milestone, see milestones note"
+gem,5702,T2 Amber,TbRandomRewardInfo,reward,,1,1.0,1.0,51002:pool via random pool 51002 (8 items),pool row (not an independent source; see referrers)
+gem,5703,T3 Amber,TbActivityFestivalBossLayerInfo,reward,,4,1.0,1.0,4710:DestroyAward | 4720:DestroyAward | 4731:DestroyAward,table-verified
+gem,5703,T3 Amber,TbChestInfo,reward,,1,1.0,1.0,6452:RewardRules via rule 64520 chance=1 pick,table-verified
+gem,5703,T3 Amber,TbRewardRuleInfo,reward,,1,1.0,1.0,64520:pool via rule 64520 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5703,T3 Amber,TbRandomRewardInfo,reward,,1,1.0,1.0,51003:pool via random pool 51003 (8 items),pool row (not an independent source; see referrers)
+gem,5704,T4 Amber,TbChestInfo,reward,,1,1.0,1.0,6453:RewardRules via rule 64530 chance=1 pick,table-verified
+gem,5704,T4 Amber,TbRewardRuleInfo,reward,,1,1.0,1.0,64530:pool via rule 64530 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5704,T4 Amber,TbRandomRewardInfo,reward,,1,1.0,1.0,51004:pool via random pool 51004 (8 items),pool row (not an independent source; see referrers)
+gem,5705,T5 Amber,TbChestInfo,reward,,1,1.0,1.0,6454:RewardRules via rule 64540 chance=1 pick,table-verified
+gem,5705,T5 Amber,TbRewardRuleInfo,reward,,1,1.0,1.0,64540:pool via rule 64540 chance=1 pick=8%,pool row (not an independent source; see referrers)
+gem,5705,T5 Amber,TbRandomRewardInfo,reward,,1,1.0,1.0,51005:pool via random pool 51005 (8 items),pool row (not an independent source; see referrers)
+gem_box,51001,T1 Gem,TbRewardRuleInfo,reward,,19,1.0,6.0,151:pool via rule 151 chance=1 | 152:pool via rule 152 chance=1 pick=50% | 154:pool via rule 154 chance=1,pool row (not an independent source; see referrers)
+gem_box,51001,T1 Gem,TbSpecialGachaAwardGroupInfo,reward,,16,1.0,1.0,14:Awards via rule 75007 chance=1 | 24:Awards via rule 75027 chance=1 | 34:Awards via rule 75047 chance=1,table-verified
+gem_box,51001,T1 Gem,TbChestInfo,reward,,5,1.0,6.0,6521:RewardRules via rule 65210 chance=1 pick | 6521:RewardRules via rule 65210 chance=1 pick | 6522:RewardRules via rule 65220 chance=1 pick,table-verified
+gem_box,51001,T1 Gem,TbGameSettings,other,,1,,,1:IgnoreSourceItemIdList,table-verified
+gem_box,51001,T1 Gem,TbTaskInfo,reward,Daily/Daily,1,2.0,2.0,7011:RewardRuleId via rule 3220 chance=1,table-verified
+gem_box,51002,T2 Gem,TbRewardRuleInfo,reward,,3,1.0,2.0,152:pool via rule 152 chance=1 pick=50% | 153:pool via rule 153 chance=1 pick=67% | 153:pool via rule 153 chance=1 pick=33%,pool row (not an independent source; see referrers)
+gem_box,51002,T2 Gem,TbLimitedTimeGiftPayItemInfo,reward,,2,8.0,9.0,25105:Awards | 25106:Awards,table-verified
+gem_box,51002,T2 Gem,TbGameSettings,other,,1,,,1:IgnoreSourceItemIdList,table-verified
+gem_box,51003,T3 Gem,TbLimitedTimeGiftPayItemInfo,reward,,2,4.0,5.0,25106:Awards | 25107:Awards,table-verified
+gem_box,51003,T3 Gem,TbGameSettings,other,,1,,,1:IgnoreSourceItemIdList,table-verified
+gem_box,51004,T4 Gem,TbGameSettings,other,,1,,,1:IgnoreSourceItemIdList,table-verified
+gem_box,51004,T4 Gem,TbLimitedTimeGiftPayItemInfo,reward,,1,3.0,3.0,25107:Awards,table-verified
+gem_box,6450,T1 Random Gem Box,TbChestInfo,cost,,1,1.0,1.0,6450:CostItems chest=T1 Random Gem Box,table-verified
+gem_box,6450,T1 Random Gem Box,TbJointStrikePhaseInfo,reward,,1,1.0,1.0,0:RecordWavesToAwards via rule 8000 chance,table-verified
+gem_box,6450,T1 Random Gem Box,TbRewardRuleInfo,reward,,1,1.0,1.0,8000:pool via rule 8000 chance=1,pool row (not an independent source; see referrers)
+gem_box,6451,T2 Random Gem Box,TbDomainTeamChallengePlanesAwardInfo,reward,,78,3.0,5.0,Blackiron/TeamChallenge2v2:Awards | Blackiron/TeamChallenge2v2:Awards | Blackiron/TeamChallenge2v2:Awards,table-verified
+gem_box,6451,T2 Random Gem Box,TbDouyinPayInfo,reward,,10,8.0,9.0,1020:Awards | 1021:Awards | 1050:Awards,table-verified
+gem_box,6451,T2 Random Gem Box,TbLimitedTimeGiftPayItemInfo,reward,,4,8.0,9.0,25000:Awards | 25001:Awards | 25100:Awards,table-verified
+gem_box,6451,T2 Random Gem Box,TbChestInfo,cost,,1,1.0,1.0,6451:CostItems chest=T2 Random Gem Box,table-verified
+gem_box,6452,T3 Random Gem Box,TbDouyinPayInfo,reward,,10,4.0,5.0,1021:Awards | 1022:Awards | 1051:Awards,table-verified
+gem_box,6452,T3 Random Gem Box,TbActivityFestivalBossLayerInfo,reward,,4,1.0,1.0,4718:DestroyAward | 4728:DestroyAward | 4739:DestroyAward,table-verified
+gem_box,6452,T3 Random Gem Box,TbLimitedTimeGiftPayItemInfo,reward,,4,4.0,5.0,25001:Awards | 25002:Awards | 25101:Awards,table-verified
+gem_box,6452,T3 Random Gem Box,TbChestInfo,cost,,1,1.0,1.0,6452:CostItems chest=T3 Random Gem Box,table-verified
+gem_box,6453,T4 Random Gem Box,TbDouyinPayInfo,reward,,5,3.0,3.0,1022:Awards | 1052:Awards | 1087:Awards,table-verified
+gem_box,6453,T4 Random Gem Box,TbLimitedTimeGiftPayItemInfo,reward,,2,3.0,3.0,25002:Awards | 25102:Awards,table-verified
+gem_box,6453,T4 Random Gem Box,TbChestInfo,cost,,1,1.0,1.0,6453:CostItems chest=T4 Random Gem Box,table-verified
+gem_box,6454,T5 Random Gem Box,TbChestInfo,cost,,1,1.0,1.0,6454:CostItems chest=T5 Random Gem Box,table-verified
+material,41300,Raw Ore,TbEquipUpgradeBlessMatInfo,other,,1800,9280.0,428280.0,Silver/1:Items | Silver/2:Items | Silver/3:Items,table-verified
+material,41300,Raw Ore,TbDailyDungeonRoomInfo,reward,,1340,32.0,2700.0,1102:DifficultySurpriseAwardRulesDict via rul | 1102:DifficultySurpriseAwardRulesDict via rul | 1103:DifficultySurpriseAwardRulesDict via rul,table-verified
+material,41300,Raw Ore,TbBattlePassLevelInfo,reward,,1071,500.0,36000.0,1/3:NormalReward via rule 50003 chance=1 | 1/3:AdvancedReward via rule 50153 chance=1 | 1/6:NormalReward via rule 50006 chance=1,table-verified
+material,41300,Raw Ore,TbRewardRuleInfo,reward,,727,1.0,36000.0,562:pool via rule 562 chance=1 | 590:pool via rule 590 chance=1 | 661:pool via rule 661 chance=1,pool row (not an independent source; see referrers)
+material,41300,Raw Ore,TbItemInfo,reward,,566,3.0,3600.0,20000:RecycleReward of item 20000 | 20001:RecycleReward of item 20001 | 20002:RecycleReward of item 20002,table-verified (melt-down yield of another item)
+material,41300,Raw Ore,TbEquipUpgradeMatInfo,other,,250,35.0,172000.0,1:Items | 2:Items | 3:Items,table-verified
+material,41300,Raw Ore,TbTaskInfo,reward,Delegate/Daily,162,175.0,175.0,20001:RewardRuleId via rule 3023 chance=1 | 20007:RewardRuleId via rule 3023 chance=1 | 20101:RewardRuleId via rule 3023 chance=1,table-verified
+material,41300,Raw Ore,TbShopGoodsInfo,shop_good,,124,250.0,285000.0,10301:price 2500 of currency 1 | 10302:price 3000 of currency 1 | 10303:price 3500 of currency 1,table-verified (shop; refresh/limit in TbShopGoodsInfo)
+material,41300,Raw Ore,TbStageInfo,reward,DemonBattlefield,110,80.0,80.0,10001:Awards via rule 2201 chance=1 | 10002:Awards via rule 2201 chance=1 | 10003:Awards via rule 2201 chance=1,table-verified
+material,41300,Raw Ore,TbWeeklyPayGiftInfo,reward,,91,10000.0,1380000.0,1/3:Award | 2/3:Award | 3/3:Award,table-verified
+material,41300,Raw Ore,TbChestInfo,reward,,77,0.0,144000.0,6001:RewardRules via rule 20080 chance=1 pick | 6017:RewardRules via rule 10025 chance=1 pick | 9150:Rewards chest=T1 Raw Ore Casket,table-verified
+material,41300,Raw Ore,TbLimitedTimeGiftPayItemInfo,reward,,56,4800.0,1872000.0,20000:Awards | 20001:Awards | 20010:Awards,table-verified
+material,41300,Raw Ore,TbStageInfo,reward,NormalMaterial,30,400.0,400.0,230:Awards via rule 590 chance=1 | 231:Awards via rule 590 chance=1 | 232:Awards via rule 590 chance=1,table-verified
+material,41300,Raw Ore,TbAchievementRawInfo,reward,,16,60.0,200.0,33001:Reward | 33002:Reward | 33003:Reward,table-verified
+material,41300,Raw Ore,TbRandomRewardInfo,reward,,10,8.0,550.0,50020:pool via random pool 50020 (1 items) | 50021:pool via random pool 50021 (1 items) | 50022:pool via random pool 50022 (1 items),pool row (not an independent source; see referrers)
+material,41300,Raw Ore,TbActivityPayGiftInfo,reward,,6,7200.0,37000.0,5:Award | 6:Award | 7:Award,table-verified
+material,41300,Raw Ore,TbActivityPrePayGiftInfo,reward,,6,17250.0,300000.0,1:Award | 5:Award | 9:Award,table-verified
+material,41300,Raw Ore,TbStepAwardInfo,reward,,6,150.0,250.0,100/120:RewardId via rule 4024 chance=1 | 100/800:RewardId via rule 4028 chance=1 | 101/120:RewardId via rule 4004 chance=1,"table-verified; milestone, see milestones note"
+material,41300,Raw Ore,TbMopUpMaterialInfo,reward,,4,8.0,320.0,900:AttackRewardIds via rule 13100 chance=1 | 900:BreakRewardIds via rule 13200 chance=1 | 901:AttackRewardIds via rule 13101 chance=1 ,table-verified
+material,41300,Raw Ore,TbNpcDialogueInfo,reward,,4,2000.0,6000.0,1181:RewardItem | 1242:RewardItem | 1302:RewardItem,table-verified
+material,41300,Raw Ore,TbTaskInfo,reward,Main/None,4,50.0,100.0,1015:Reward | 1020:Reward | 2140:Reward,table-verified
+material,41300,Raw Ore,TbGameSettings,other,,2,,,1:LowStrengthenMatItemId | 1:RoughRefineStoneItemId,table-verified
+material,41300,Raw Ore,TbFixedRewardInfo,reward,,2,150.0,1000.0,9:Reward | 46:Reward,table-verified
+material,41300,Raw Ore,TbLegionMapHangUpInfo,reward,,2,10.0,10.0,BuildingBuild:MemberHangUpExtraReward via rule 70050 c | BuildingUpgrade:MemberHangUpExtraReward via rule 70051 c,table-verified
+material,41300,Raw Ore,TbMailSendTimerInfo,reward,,2,400.0,400.0,301:AwardDict | 401:AwardDict,table-verified
+material,41300,Raw Ore,TbItemEntityLocationInfo,other,,1,,,41300:ItemId,table-verified
+material,41300,Raw Ore,TbItemMapLocationInfo,other,,1,,,41300:ItemId,table-verified
+material,41300,Raw Ore,TbActivityFestivalCollectInfo,reward,,1,500.0,500.0,203/9:RewardDict,table-verified
+material,41300,Raw Ore,TbHangUpRewardInfo,reward,,1,1.0,1.0,6:RewardRuleId via rule 11007 chance=1,table-verified
+material,41301,Refined Ore,TbAchievementRawInfo,reward,,1335,10.0,25.0,32001:Reward | 32002:Reward | 32003:Reward,table-verified
+material,41301,Refined Ore,TbBattlePassLevelInfo,reward,,775,30.0,150.0,1/3:AdvancedReward via rule 50103 chance=1 | 1/5:NormalReward via rule 50005 chance=1 | 1/5:AdvancedReward via rule 50155 chance=1,table-verified
+material,41301,Refined Ore,TbRewardRuleInfo,reward,,516,5.0,200.0,591:pool via rule 591 chance=1 | 2206:pool via rule 2206 chance=1 | 2246:pool via rule 2246 chance=1,pool row (not an independent source; see referrers)
+material,41301,Refined Ore,TbEquipUpgradeBlessMatInfo,other,,360,450.0,580.0,Silver/5:Items | Silver/10:Items | Silver/15:Items,table-verified
+material,41301,Refined Ore,TbItemInfo,reward,,291,2.0,10.0,601:RecycleReward of item 601 | 602:RecycleReward of item 602 | 603:RecycleReward of item 603,table-verified (melt-down yield of another item)
+material,41301,Refined Ore,TbStageInfo,reward,DemonBattlefield,247,15.0,15.0,10001:Awards via rule 2206 chance=1 | 10002:Awards via rule 2206 chance=1 | 10003:Awards via rule 2206 chance=1,table-verified
+material,41301,Refined Ore,TbTaskInfo,reward,SevenDayTask/None,175,20.0,60.0,31000:Reward | 31003:Reward | 31020:Reward,"table-verified; milestone, see milestones note"
+material,41301,Refined Ore,TbShopGoodsInfo,shop_good,,107,100.0,900.0,20401:price 100 of currency 2 | 20402:price 120 of currency 2 | 20403:price 150 of currency 2,table-verified (shop; refresh/limit in TbShopGoodsInfo)
+material,41301,Refined Ore,TbWeeklyPayGiftInfo,reward,,91,300.0,1200.0,1/3:Award | 2/3:Award | 3/3:Award,table-verified
+material,41301,Refined Ore,TbEquipUpgradeMatInfo,other,,50,10.0,580.0,5:Items | 10:Items | 15:Items,table-verified
+material,41301,Refined Ore,TbBingoActivityGridInfo,reward,,30,40.0,40.0,1/3:GridAward | 3/3:GridAward | 5/3:GridAward,table-verified
+material,41301,Refined Ore,TbStageInfo,reward,NormalMaterial,30,100.0,100.0,230:Awards via rule 591 chance=1 | 231:Awards via rule 591 chance=1 | 232:Awards via rule 591 chance=1,table-verified
+material,41301,Refined Ore,TbTaskInfo,reward,Main/None,10,50.0,100.0,2180:Reward | 2185:Reward | 2186:Reward,table-verified
+material,41301,Refined Ore,TbRandomRewardInfo,reward,,8,4.0,220.0,50030:pool via random pool 50030 (1 items) | 50031:pool via random pool 50031 (1 items) | 50032:pool via random pool 50032 (1 items),pool row (not an independent source; see referrers)
+material,41301,Refined Ore,TbActivityPayGiftInfo,reward,,6,180.0,900.0,5:Award | 6:Award | 7:Award,table-verified
+material,41301,Refined Ore,TbActivityPrePayGiftInfo,reward,,6,600.0,600.0,1:Award | 5:Award | 9:Award,table-verified
+material,41301,Refined Ore,TbStepAwardInfo,reward,,6,20.0,50.0,100/40:RewardId via rule 4022 chance=1 | 100/1800:RewardId via rule 4030 chance=1 | 101/40:RewardId via rule 4002 chance=1,"table-verified; milestone, see milestones note"
+material,41301,Refined Ore,TbAccumulatedPayAwardInfo,reward,,5,200.0,3000.0,3:SubAwards | 6:SubAwards | 31:SubAwards,table-verified
+material,41301,Refined Ore,TbNpcDialogueInfo,reward,,4,60.0,300.0,1001:RewardItem | 1181:RewardItem | 1242:RewardItem,table-verified
+material,41301,Refined Ore,TbTaskInfo,reward,LinkagePuzzleTask/None,4,160.0,400.0,36005:Reward | 36105:Reward | 36205:Reward,table-verified
+material,41301,Refined Ore,TbChestInfo,reward,,2,20.0,200.0,6001:RewardRules via rule 20080 chance=1 pick | 6017:RewardRules via rule 10025 chance=1 pick,table-verified
+material,41301,Refined Ore,TbFixedRewardInfo,reward,,2,60.0,150.0,9:Reward | 32:Reward,table-verified
+material,41301,Refined Ore,TbMopUpMaterialInfo,reward,,2,5.0,75.0,901:AttackRewardIds via rule 13101 chance=1  | 901:BreakRewardIds via rule 13201 chance=1,table-verified
+material,41302,Divinecraft Stone,TbDomainTeamChallengePlanesAwardInfo,reward,,78,50.0,150.0,Blackiron/TeamChallenge2v2:Awards | Blackiron/TeamChallenge2v2:Awards | Blackiron/TeamChallenge2v2:Awards,table-verified
+material,41302,Divinecraft Stone,TbItemInfo,reward,,67,2.0,1000.0,140:RecycleReward of item 140 | 605:RecycleReward of item 605 | 606:RecycleReward of item 606,table-verified (melt-down yield of another item)
+material,41302,Divinecraft Stone,TbBattlePassLevelInfo,reward,,42,100.0,800.0,3000/5:AdvancedReward via rule 51705 chance=1 | 9/5:AdvancedReward via rule 51705 chance=1 | 10/5:AdvancedReward via rule 51905 chance=1,table-verified
+material,41302,Divinecraft Stone,TbRewardRuleInfo,reward,,28,2.0,800.0,564:pool via rule 564 chance=1 | 843:pool via rule 843 chance=1 | 871:pool via rule 871 chance=1,pool row (not an independent source; see referrers)
+material,41302,Divinecraft Stone,TbEquipInheritCostInfo,cost,,4,300.0,8000.0,1:Cost | 2:Cost | 3:Cost,table-verified
+material,41302,Divinecraft Stone,TbEquipPurifyCostInfo,cost,,4,100.0,3200.0,0:Cost | 1:Cost | 2:Cost,table-verified
+material,41302,Divinecraft Stone,TbActivityPrePayInfo,reward,,4,200.0,400.0,102:Award | 103:Award | 104:Award,table-verified
+material,41302,Divinecraft Stone,TbShopGoodsInfo,shop_good,,2,100.0,100.0,61001:price 500 of currency 33 | 61002:price 500 of currency 33,table-verified (shop; refresh/limit in TbShopGoodsInfo)
+material,41302,Divinecraft Stone,TbMapGalaxyEggInfo,drop,,1,2.0,2.0,3:RuleIds via rule 843 chance=1,table-verified
+material,41302,Divinecraft Stone,TbAppendEntityAwardInfo,reward,,1,100.0,100.0,97:AwardRuleIdList via rule 564 chance=1,table-verified
+material,41302,Divinecraft Stone,TbFixedRewardInfo,reward,,1,100.0,100.0,70:Reward,table-verified
+material,41302,Divinecraft Stone,TbNpcDialogueInfo,reward,,1,50.0,50.0,110141:RewardItem,table-verified
+material,900,Raw Ore Mine,TbMopUpDungeonInfo,cost,,1,1.0,1.0,1:GenerateMaterialRuleId via rule 13000 ch,table-verified
+material,900,Raw Ore Mine,TbRewardRuleInfo,reward,,1,1.0,1.0,13000:pool via rule 13000 chance=1 pick=80%,pool row (not an independent source; see referrers)
+material,901,Refined Ore Mine,TbMopUpDungeonInfo,cost,,1,1.0,1.0,1:GenerateMaterialRuleId via rule 13000 ch,table-verified
+material,901,Refined Ore Mine,TbRewardRuleInfo,reward,,1,1.0,1.0,13000:pool via rule 13000 chance=1 pick=15%,pool row (not an independent source; see referrers)
+material,903,Abandoned Ore Chest: Raw Ore,TbMopUpDungeonInfo,cost,,1,1.0,1.0,1:GenerateMaterialRuleId via rule 13000 ch,table-verified
+material,903,Abandoned Ore Chest: Raw Ore,TbRewardRuleInfo,reward,,1,1.0,1.0,13000:pool via rule 13000 chance=1 pick=5%,pool row (not an independent source; see referrers)
+shard,601,Rubyheart Shard,TbLimitedTimeGiftPayItemInfo,cost,,127,,,100:MoneyCostId | 200:MoneyCostId | 400:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbActivePayGiftInfo,cost,,86,,,2:MoneyCostId | 9:MoneyCostId | 16:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbGeneralActivityShopInfo,cost,,50,,,1:MoneyCostId | 7:MoneyCostId | 13:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbActivityPayGiftInfo,cost,,18,,,0:MoneyCostId | 28:MoneyCostId | 39:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbDouyinPayInfo,cost,,11,,,1007:MoneyCostId | 1016:MoneyCostId | 1037:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbItemInfo,reward,,9,20.0,20.0,20101:RecycleReward of item 20101 | 20601:RecycleReward of item 20601 | 22101:RecycleReward of item 22101,table-verified (melt-down yield of another item)
+shard,601,Rubyheart Shard,TbActivityAppearanceGiftInfo,cost,,8,,,133:MoneyCostId | 134:MoneyCostId | 213:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbActivityComebackShopInfo,cost,,8,,,1:MoneyCostId | 11:MoneyCostId | 21:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbDailyPayGiftInfo,cost,,8,,,1/1:MoneyCostId | 1/2:MoneyCostId | 2/1:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbActivityLimitedTimeGiftPayItemInfo,cost,,7,,,1:MoneyCostId | 4:MoneyCostId | 5:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbDailyDungeonMapGroupInfo,reward,,5,6.0,8.0,232:DifficultyGradeAndRewardRulesDict via ru | 232:DifficultyGradeAndRewardRulesDict via ru | 232:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,601,Rubyheart Shard,TbRewardRuleInfo,reward,,5,6.0,8.0,23076:pool via rule 23076 chance=1 pick=99% | 23077:pool via rule 23077 chance=1 pick=99% | 23078:pool via rule 23078 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,601,Rubyheart Shard,TbWebPayVoucherInfo,cost,,2,,,601:MoneyCostId | 16004:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbDirectPayInfo,cost,,1,,,1:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbPayVoucherInfo,cost,,1,,,1:MoneyCostId,table-verified
+shard,601,Rubyheart Shard,TbWebPayGiftInfo,cost,,1,,,2042:MoneyCostId,table-verified
+shard,602,Sakura Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,233:DifficultyGradeAndRewardRulesDict via ru | 233:DifficultyGradeAndRewardRulesDict via ru | 233:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,602,Sakura Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23101:pool via rule 23101 chance=1 pick=99% | 23102:pool via rule 23102 chance=1 pick=99% | 23103:pool via rule 23103 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,602,Sakura Shard,TbItemInfo,reward,,9,20.0,20.0,20103:RecycleReward of item 20103 | 20603:RecycleReward of item 20603 | 22103:RecycleReward of item 22103,table-verified (melt-down yield of another item)
+shard,603,Thor Shard,TbItemInfo,reward,,9,20.0,20.0,20104:RecycleReward of item 20104 | 20604:RecycleReward of item 20604 | 22104:RecycleReward of item 22104,table-verified (melt-down yield of another item)
+shard,605,Inkmyth Shard,TbItemInfo,reward,,9,50.0,50.0,20106:RecycleReward of item 20106 | 20606:RecycleReward of item 20606 | 22106:RecycleReward of item 22106,table-verified (melt-down yield of another item)
+shard,605,Inkmyth Shard,TbDailyDungeonMapGroupInfo,reward,,5,6.0,8.0,242:DifficultyGradeAndRewardRulesDict via ru | 242:DifficultyGradeAndRewardRulesDict via ru | 242:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,605,Inkmyth Shard,TbRewardRuleInfo,reward,,5,6.0,8.0,23146:pool via rule 23146 chance=1 pick=99% | 23147:pool via rule 23147 chance=1 pick=99% | 23148:pool via rule 23148 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,606,Blessmist Shard,TbItemInfo,reward,,9,50.0,50.0,20108:RecycleReward of item 20108 | 20608:RecycleReward of item 20608 | 22108:RecycleReward of item 22108,table-verified (melt-down yield of another item)
+shard,606,Blessmist Shard,TbDailyDungeonMapGroupInfo,reward,,5,6.0,8.0,243:DifficultyGradeAndRewardRulesDict via ru | 243:DifficultyGradeAndRewardRulesDict via ru | 243:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,606,Blessmist Shard,TbRewardRuleInfo,reward,,5,6.0,8.0,23171:pool via rule 23171 chance=1 pick=99% | 23172:pool via rule 23172 chance=1 pick=99% | 23173:pool via rule 23173 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,608,Redtide Shard,TbItemInfo,reward,,9,50.0,50.0,20111:RecycleReward of item 20111 | 20611:RecycleReward of item 20611 | 22111:RecycleReward of item 22111,table-verified (melt-down yield of another item)
+shard,608,Redtide Shard,TbDailyDungeonMapGroupInfo,reward,,5,6.0,8.0,244:DifficultyGradeAndRewardRulesDict via ru | 244:DifficultyGradeAndRewardRulesDict via ru | 244:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,608,Redtide Shard,TbRewardRuleInfo,reward,,5,6.0,8.0,23201:pool via rule 23201 chance=1 pick=99% | 23202:pool via rule 23202 chance=1 pick=99% | 23203:pool via rule 23203 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,610,Qilin Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,245:DifficultyGradeAndRewardRulesDict via ru | 245:DifficultyGradeAndRewardRulesDict via ru | 245:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,610,Qilin Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23241:pool via rule 23241 chance=1 pick=99% | 23242:pool via rule 23242 chance=1 pick=99% | 23243:pool via rule 23243 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,610,Qilin Shard,TbItemInfo,reward,,9,50.0,50.0,20114:RecycleReward of item 20114 | 20614:RecycleReward of item 20614 | 22114:RecycleReward of item 22114,table-verified (melt-down yield of another item)
+shard,611,Destiny Shard,TbItemInfo,reward,,9,50.0,50.0,20115:RecycleReward of item 20115 | 20615:RecycleReward of item 20615 | 22115:RecycleReward of item 22115,table-verified (melt-down yield of another item)
+shard,620,Sylvan Shard,TbRewardRuleInfo,reward,,15,6.0,15.0,565:pool via rule 565 row4/7 chance=1 | 22101:pool via rule 22101 chance=1 | 22111:pool via rule 22111 chance=1,pool row (not an independent source; see referrers)
+shard,620,Sylvan Shard,TbDailyDungeonMapGroupInfo,reward,,14,6.0,10.0,51:DifficultyGradeAndRewardRulesDict via ru | 51:DifficultyGradeAndRewardRulesDict via ru | 51:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,620,Sylvan Shard,TbItemInfo,reward,,9,50.0,50.0,20120:RecycleReward of item 20120 | 20620:RecycleReward of item 20620 | 22120:RecycleReward of item 22120,table-verified (melt-down yield of another item)
+shard,620,Sylvan Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row4/7 chan,table-verified
+shard,621,Lifespring Shard,TbDailyDungeonMapGroupInfo,reward,,13,6.0,10.0,52:DifficultyGradeAndRewardRulesDict via ru | 52:DifficultyGradeAndRewardRulesDict via ru | 52:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,621,Lifespring Shard,TbRewardRuleInfo,reward,,13,6.0,10.0,22141:pool via rule 22141 chance=1 | 22151:pool via rule 22151 chance=1 | 22161:pool via rule 22161 chance=1,pool row (not an independent source; see referrers)
+shard,621,Lifespring Shard,TbItemInfo,reward,,9,50.0,50.0,20121:RecycleReward of item 20121 | 20621:RecycleReward of item 20621 | 22121:RecycleReward of item 22121,table-verified (melt-down yield of another item)
+shard,622,Nightshade Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,53:DifficultyGradeAndRewardRulesDict via ru | 53:DifficultyGradeAndRewardRulesDict via ru | 53:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,622,Nightshade Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23311:pool via rule 23311 chance=1 pick=99% | 23312:pool via rule 23312 chance=1 pick=99% | 23313:pool via rule 23313 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,622,Nightshade Shard,TbItemInfo,reward,,9,50.0,50.0,20122:RecycleReward of item 20122 | 20622:RecycleReward of item 20622 | 22122:RecycleReward of item 22122,table-verified (melt-down yield of another item)
+shard,623,Soulbinder Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,54:DifficultyGradeAndRewardRulesDict via ru | 54:DifficultyGradeAndRewardRulesDict via ru | 54:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,623,Soulbinder Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23341:pool via rule 23341 chance=1 pick=99% | 23342:pool via rule 23342 chance=1 pick=99% | 23343:pool via rule 23343 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,623,Soulbinder Shard,TbItemInfo,reward,,9,50.0,50.0,20123:RecycleReward of item 20123 | 20623:RecycleReward of item 20623 | 22123:RecycleReward of item 22123,table-verified (melt-down yield of another item)
+shard,624,Oathsworn Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,55:DifficultyGradeAndRewardRulesDict via ru | 55:DifficultyGradeAndRewardRulesDict via ru | 55:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,624,Oathsworn Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23371:pool via rule 23371 chance=1 pick=99% | 23372:pool via rule 23372 chance=1 pick=99% | 23373:pool via rule 23373 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,624,Oathsworn Shard,TbItemInfo,reward,,9,50.0,50.0,20124:RecycleReward of item 20124 | 20624:RecycleReward of item 20624 | 22124:RecycleReward of item 22124,table-verified (melt-down yield of another item)
+shard,625,Solaris Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,56:DifficultyGradeAndRewardRulesDict via ru | 56:DifficultyGradeAndRewardRulesDict via ru | 56:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,625,Solaris Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23401:pool via rule 23401 chance=1 pick=99% | 23402:pool via rule 23402 chance=1 pick=99% | 23403:pool via rule 23403 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,625,Solaris Shard,TbItemInfo,reward,,9,50.0,50.0,20125:RecycleReward of item 20125 | 20625:RecycleReward of item 20625 | 22125:RecycleReward of item 22125,table-verified (melt-down yield of another item)
+shard,626,Terrarend Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,57:DifficultyGradeAndRewardRulesDict via ru | 57:DifficultyGradeAndRewardRulesDict via ru | 57:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,626,Terrarend Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23431:pool via rule 23431 chance=1 pick=99% | 23432:pool via rule 23432 chance=1 pick=99% | 23433:pool via rule 23433 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,626,Terrarend Shard,TbItemInfo,reward,,9,50.0,50.0,20126:RecycleReward of item 20126 | 20626:RecycleReward of item 20626 | 22126:RecycleReward of item 22126,table-verified (melt-down yield of another item)
+shard,631,Lifespring Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,252:DifficultyGradeAndRewardRulesDict via ru | 252:DifficultyGradeAndRewardRulesDict via ru | 252:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,631,Lifespring Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23301:pool via rule 23301 chance=1 pick=99% | 23302:pool via rule 23302 chance=1 pick=99% | 23303:pool via rule 23303 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,631,Lifespring Shard,TbItemInfo,reward,,9,50.0,50.0,20131:RecycleReward of item 20131 | 20631:RecycleReward of item 20631 | 22131:RecycleReward of item 22131,table-verified (melt-down yield of another item)
+shard,632,Nightshade Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,253:DifficultyGradeAndRewardRulesDict via ru | 253:DifficultyGradeAndRewardRulesDict via ru | 253:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,632,Nightshade Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23331:pool via rule 23331 chance=1 pick=99% | 23332:pool via rule 23332 chance=1 pick=99% | 23333:pool via rule 23333 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,632,Nightshade Shard,TbItemInfo,reward,,9,50.0,50.0,20132:RecycleReward of item 20132 | 20632:RecycleReward of item 20632 | 22132:RecycleReward of item 22132,table-verified (melt-down yield of another item)
+shard,633,Soulbinder Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,254:DifficultyGradeAndRewardRulesDict via ru | 254:DifficultyGradeAndRewardRulesDict via ru | 254:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,633,Soulbinder Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23361:pool via rule 23361 chance=1 pick=99% | 23362:pool via rule 23362 chance=1 pick=99% | 23363:pool via rule 23363 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,633,Soulbinder Shard,TbItemInfo,reward,,9,50.0,50.0,20133:RecycleReward of item 20133 | 20633:RecycleReward of item 20633 | 22133:RecycleReward of item 22133,table-verified (melt-down yield of another item)
+shard,634,Oathsworn Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,255:DifficultyGradeAndRewardRulesDict via ru | 255:DifficultyGradeAndRewardRulesDict via ru | 255:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,634,Oathsworn Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23391:pool via rule 23391 chance=1 pick=99% | 23392:pool via rule 23392 chance=1 pick=99% | 23393:pool via rule 23393 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,634,Oathsworn Shard,TbItemInfo,reward,,9,50.0,50.0,20134:RecycleReward of item 20134 | 20634:RecycleReward of item 20634 | 22134:RecycleReward of item 22134,table-verified (melt-down yield of another item)
+shard,635,Solaris Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,256:DifficultyGradeAndRewardRulesDict via ru | 256:DifficultyGradeAndRewardRulesDict via ru | 256:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,635,Solaris Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23421:pool via rule 23421 chance=1 pick=99% | 23422:pool via rule 23422 chance=1 pick=99% | 23423:pool via rule 23423 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,635,Solaris Shard,TbItemInfo,reward,,9,50.0,50.0,20135:RecycleReward of item 20135 | 20635:RecycleReward of item 20635 | 22135:RecycleReward of item 22135,table-verified (melt-down yield of another item)
+shard,636,Terrarend Shard,TbDailyDungeonMapGroupInfo,reward,,12,6.0,10.0,257:DifficultyGradeAndRewardRulesDict via ru | 257:DifficultyGradeAndRewardRulesDict via ru | 257:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,636,Terrarend Shard,TbRewardRuleInfo,reward,,12,6.0,10.0,23451:pool via rule 23451 chance=1 pick=99% | 23452:pool via rule 23452 chance=1 pick=99% | 23453:pool via rule 23453 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,636,Terrarend Shard,TbItemInfo,reward,,9,50.0,50.0,20136:RecycleReward of item 20136 | 20636:RecycleReward of item 20636 | 22136:RecycleReward of item 22136,table-verified (melt-down yield of another item)
+shard,637,Holyseal Shard,TbItemInfo,reward,,9,50.0,50.0,20137:RecycleReward of item 20137 | 20637:RecycleReward of item 20637 | 22137:RecycleReward of item 22137,table-verified (melt-down yield of another item)
+shard,637,Holyseal Shard,TbDailyDungeonMapGroupInfo,reward,,3,3.0,3.0,457:DifficultyGradeAndRewardRulesDict via ru | 457:DifficultyGradeAndRewardRulesDict via ru | 457:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,637,Holyseal Shard,TbRewardRuleInfo,reward,,3,3.0,3.0,23473:pool via rule 23473 chance=1 pick=97% | 23474:pool via rule 23474 chance=1 pick=97% | 23475:pool via rule 23475 chance=1 pick=96%,pool row (not an independent source; see referrers)
+shard,640,Everflow Shard,TbRewardRuleInfo,reward,,15,6.0,15.0,565:pool via rule 565 row5/7 chance=1 | 22171:pool via rule 22171 chance=1 | 22181:pool via rule 22181 chance=1,pool row (not an independent source; see referrers)
+shard,640,Everflow Shard,TbDailyDungeonMapGroupInfo,reward,,14,6.0,10.0,61:DifficultyGradeAndRewardRulesDict via ru | 61:DifficultyGradeAndRewardRulesDict via ru | 61:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,640,Everflow Shard,TbItemInfo,reward,,9,50.0,50.0,20140:RecycleReward of item 20140 | 20640:RecycleReward of item 20640 | 22140:RecycleReward of item 22140,table-verified (melt-down yield of another item)
+shard,640,Everflow Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row5/7 chan,table-verified
+shard,641,Tidebound Shard,TbDailyDungeonMapGroupInfo,reward,,13,6.0,10.0,62:DifficultyGradeAndRewardRulesDict via ru | 62:DifficultyGradeAndRewardRulesDict via ru | 62:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,641,Tidebound Shard,TbRewardRuleInfo,reward,,13,6.0,10.0,22211:pool via rule 22211 chance=1 | 22221:pool via rule 22221 chance=1 | 22231:pool via rule 22231 chance=1,pool row (not an independent source; see referrers)
+shard,641,Tidebound Shard,TbItemInfo,reward,,9,50.0,50.0,20141:RecycleReward of item 20141 | 20641:RecycleReward of item 20641 | 22141:RecycleReward of item 22141,table-verified (melt-down yield of another item)
+shard,641,Tidebound Shard,TbFixedRewardInfo,reward,,1,6.0,6.0,87:Reward,table-verified
+shard,642,Thalasson Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,63:DifficultyGradeAndRewardRulesDict via ru | 63:DifficultyGradeAndRewardRulesDict via ru | 63:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,642,Thalasson Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23541:pool via rule 23541 chance=1 pick=99% | 23542:pool via rule 23542 chance=1 pick=99% | 23543:pool via rule 23543 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,642,Thalasson Shard,TbItemInfo,reward,,9,50.0,50.0,20142:RecycleReward of item 20142 | 20642:RecycleReward of item 20642 | 22142:RecycleReward of item 22142,table-verified (melt-down yield of another item)
+shard,643,Wonderland Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,64:DifficultyGradeAndRewardRulesDict via ru | 64:DifficultyGradeAndRewardRulesDict via ru | 64:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,643,Wonderland Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23581:pool via rule 23581 chance=1 pick=99% | 23582:pool via rule 23582 chance=1 pick=99% | 23583:pool via rule 23583 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,643,Wonderland Shard,TbItemInfo,reward,,9,50.0,50.0,20143:RecycleReward of item 20143 | 20643:RecycleReward of item 20643 | 22143:RecycleReward of item 22143,table-verified (melt-down yield of another item)
+shard,644,Empyrean Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,65:DifficultyGradeAndRewardRulesDict via ru | 65:DifficultyGradeAndRewardRulesDict via ru | 65:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,644,Empyrean Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23621:pool via rule 23621 chance=1 pick=99% | 23622:pool via rule 23622 chance=1 pick=99% | 23623:pool via rule 23623 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,644,Empyrean Shard,TbItemInfo,reward,,9,50.0,50.0,20144:RecycleReward of item 20144 | 20644:RecycleReward of item 20644 | 22144:RecycleReward of item 22144,table-verified (melt-down yield of another item)
+shard,645,Nimbus Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,66:DifficultyGradeAndRewardRulesDict via ru | 66:DifficultyGradeAndRewardRulesDict via ru | 66:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,645,Nimbus Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23661:pool via rule 23661 chance=1 pick=99% | 23662:pool via rule 23662 chance=1 pick=99% | 23663:pool via rule 23663 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,645,Nimbus Shard,TbItemInfo,reward,,9,50.0,50.0,20145:RecycleReward of item 20145 | 20645:RecycleReward of item 20645 | 22145:RecycleReward of item 22145,table-verified (melt-down yield of another item)
+shard,646,Nightfall Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,67:DifficultyGradeAndRewardRulesDict via ru | 67:DifficultyGradeAndRewardRulesDict via ru | 67:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,646,Nightfall Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23701:pool via rule 23701 chance=1 pick=99% | 23702:pool via rule 23702 chance=1 pick=99% | 23703:pool via rule 23703 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,646,Nightfall Shard,TbItemInfo,reward,,9,50.0,50.0,20146:RecycleReward of item 20146 | 20646:RecycleReward of item 20646 | 22146:RecycleReward of item 22146,table-verified (melt-down yield of another item)
+shard,651,Tidebound Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,262:DifficultyGradeAndRewardRulesDict via ru | 262:DifficultyGradeAndRewardRulesDict via ru | 262:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,651,Tidebound Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23521:pool via rule 23521 chance=1 pick=99% | 23522:pool via rule 23522 chance=1 pick=99% | 23523:pool via rule 23523 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,651,Tidebound Shard,TbItemInfo,reward,,9,50.0,50.0,20151:RecycleReward of item 20151 | 20651:RecycleReward of item 20651 | 22151:RecycleReward of item 22151,table-verified (melt-down yield of another item)
+shard,652,Thalasson Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,263:DifficultyGradeAndRewardRulesDict via ru | 263:DifficultyGradeAndRewardRulesDict via ru | 263:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,652,Thalasson Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23561:pool via rule 23561 chance=1 pick=99% | 23562:pool via rule 23562 chance=1 pick=99% | 23563:pool via rule 23563 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,652,Thalasson Shard,TbItemInfo,reward,,9,50.0,50.0,20152:RecycleReward of item 20152 | 20652:RecycleReward of item 20652 | 22152:RecycleReward of item 22152,table-verified (melt-down yield of another item)
+shard,653,Wonderland Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,264:DifficultyGradeAndRewardRulesDict via ru | 264:DifficultyGradeAndRewardRulesDict via ru | 264:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,653,Wonderland Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23601:pool via rule 23601 chance=1 pick=99% | 23602:pool via rule 23602 chance=1 pick=99% | 23603:pool via rule 23603 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,653,Wonderland Shard,TbItemInfo,reward,,9,50.0,50.0,20153:RecycleReward of item 20153 | 20653:RecycleReward of item 20653 | 22153:RecycleReward of item 22153,table-verified (melt-down yield of another item)
+shard,654,Empyrean Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,265:DifficultyGradeAndRewardRulesDict via ru | 265:DifficultyGradeAndRewardRulesDict via ru | 265:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,654,Empyrean Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23641:pool via rule 23641 chance=1 pick=99% | 23642:pool via rule 23642 chance=1 pick=99% | 23643:pool via rule 23643 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,654,Empyrean Shard,TbItemInfo,reward,,9,50.0,50.0,20154:RecycleReward of item 20154 | 20654:RecycleReward of item 20654 | 22154:RecycleReward of item 22154,table-verified (melt-down yield of another item)
+shard,655,Nimbus Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,266:DifficultyGradeAndRewardRulesDict via ru | 266:DifficultyGradeAndRewardRulesDict via ru | 266:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,655,Nimbus Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23681:pool via rule 23681 chance=1 pick=99% | 23682:pool via rule 23682 chance=1 pick=99% | 23683:pool via rule 23683 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,655,Nimbus Shard,TbItemInfo,reward,,9,50.0,50.0,20155:RecycleReward of item 20155 | 20655:RecycleReward of item 20655 | 22155:RecycleReward of item 22155,table-verified (melt-down yield of another item)
+shard,656,Nightfall Shard,TbDailyDungeonMapGroupInfo,reward,,12,6.0,10.0,267:DifficultyGradeAndRewardRulesDict via ru | 267:DifficultyGradeAndRewardRulesDict via ru | 267:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,656,Nightfall Shard,TbRewardRuleInfo,reward,,12,6.0,10.0,23721:pool via rule 23721 chance=1 pick=99% | 23722:pool via rule 23722 chance=1 pick=99% | 23723:pool via rule 23723 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,656,Nightfall Shard,TbItemInfo,reward,,9,50.0,50.0,20156:RecycleReward of item 20156 | 20656:RecycleReward of item 20656 | 22156:RecycleReward of item 22156,table-verified (melt-down yield of another item)
+shard,657,Phantasm Shard,TbItemInfo,reward,,9,50.0,50.0,20157:RecycleReward of item 20157 | 20657:RecycleReward of item 20657 | 22157:RecycleReward of item 22157,table-verified (melt-down yield of another item)
+shard,657,Phantasm Shard,TbDailyDungeonMapGroupInfo,reward,,3,3.0,3.0,467:DifficultyGradeAndRewardRulesDict via ru | 467:DifficultyGradeAndRewardRulesDict via ru | 467:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,657,Phantasm Shard,TbRewardRuleInfo,reward,,3,3.0,3.0,23743:pool via rule 23743 chance=1 pick=97% | 23744:pool via rule 23744 chance=1 pick=97% | 23745:pool via rule 23745 chance=1 pick=96%,pool row (not an independent source; see referrers)
+shard,660,Icebound Shard,TbRewardRuleInfo,reward,,15,6.0,15.0,565:pool via rule 565 row6/7 chance=1 | 22241:pool via rule 22241 chance=1 | 22251:pool via rule 22251 chance=1,pool row (not an independent source; see referrers)
+shard,660,Icebound Shard,TbDailyDungeonMapGroupInfo,reward,,14,6.0,10.0,71:DifficultyGradeAndRewardRulesDict via ru | 71:DifficultyGradeAndRewardRulesDict via ru | 71:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,660,Icebound Shard,TbItemInfo,reward,,9,50.0,50.0,20160:RecycleReward of item 20160 | 20660:RecycleReward of item 20660 | 22160:RecycleReward of item 22160,table-verified (melt-down yield of another item)
+shard,660,Icebound Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row6/7 chan,table-verified
+shard,661,Magma Shard,TbDailyDungeonMapGroupInfo,reward,,13,6.0,10.0,72:DifficultyGradeAndRewardRulesDict via ru | 72:DifficultyGradeAndRewardRulesDict via ru | 72:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,661,Magma Shard,TbRewardRuleInfo,reward,,13,6.0,10.0,22281:pool via rule 22281 chance=1 | 22291:pool via rule 22291 chance=1 | 22301:pool via rule 22301 chance=1,pool row (not an independent source; see referrers)
+shard,661,Magma Shard,TbItemInfo,reward,,9,50.0,50.0,20161:RecycleReward of item 20161 | 20661:RecycleReward of item 20661 | 22161:RecycleReward of item 22161,table-verified (melt-down yield of another item)
+shard,662,Everfrost Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,73:DifficultyGradeAndRewardRulesDict via ru | 73:DifficultyGradeAndRewardRulesDict via ru | 73:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,662,Everfrost Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23811:pool via rule 23811 chance=1 pick=99% | 23812:pool via rule 23812 chance=1 pick=99% | 23813:pool via rule 23813 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,662,Everfrost Shard,TbItemInfo,reward,,9,50.0,50.0,20162:RecycleReward of item 20162 | 20662:RecycleReward of item 20662 | 22162:RecycleReward of item 22162,table-verified (melt-down yield of another item)
+shard,663,Inferno Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,74:DifficultyGradeAndRewardRulesDict via ru | 74:DifficultyGradeAndRewardRulesDict via ru | 74:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,663,Inferno Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23851:pool via rule 23851 chance=1 pick=99% | 23852:pool via rule 23852 chance=1 pick=99% | 23853:pool via rule 23853 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,663,Inferno Shard,TbItemInfo,reward,,9,50.0,50.0,20163:RecycleReward of item 20163 | 20663:RecycleReward of item 20663 | 22163:RecycleReward of item 22163,table-verified (melt-down yield of another item)
+shard,664,Frostmoon Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,75:DifficultyGradeAndRewardRulesDict via ru | 75:DifficultyGradeAndRewardRulesDict via ru | 75:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,664,Frostmoon Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23891:pool via rule 23891 chance=1 pick=99% | 23892:pool via rule 23892 chance=1 pick=99% | 23893:pool via rule 23893 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,664,Frostmoon Shard,TbItemInfo,reward,,9,50.0,50.0,20164:RecycleReward of item 20164 | 20664:RecycleReward of item 20664 | 22164:RecycleReward of item 22164,table-verified (melt-down yield of another item)
+shard,665,Sunflare Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,76:DifficultyGradeAndRewardRulesDict via ru | 76:DifficultyGradeAndRewardRulesDict via ru | 76:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,665,Sunflare Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23931:pool via rule 23931 chance=1 pick=99% | 23932:pool via rule 23932 chance=1 pick=99% | 23933:pool via rule 23933 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,665,Sunflare Shard,TbItemInfo,reward,,9,50.0,50.0,20165:RecycleReward of item 20165 | 20665:RecycleReward of item 20665 | 22165:RecycleReward of item 22165,table-verified (melt-down yield of another item)
+shard,666,Frostflame Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,77:DifficultyGradeAndRewardRulesDict via ru | 77:DifficultyGradeAndRewardRulesDict via ru | 77:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,666,Frostflame Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23971:pool via rule 23971 chance=1 pick=99% | 23972:pool via rule 23972 chance=1 pick=99% | 23973:pool via rule 23973 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,666,Frostflame Shard,TbItemInfo,reward,,9,50.0,50.0,20166:RecycleReward of item 20166 | 20666:RecycleReward of item 20666 | 22166:RecycleReward of item 22166,table-verified (melt-down yield of another item)
+shard,671,Magma Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,272:DifficultyGradeAndRewardRulesDict via ru | 272:DifficultyGradeAndRewardRulesDict via ru | 272:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,671,Magma Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23791:pool via rule 23791 chance=1 pick=99% | 23792:pool via rule 23792 chance=1 pick=99% | 23793:pool via rule 23793 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,671,Magma Shard,TbItemInfo,reward,,9,50.0,50.0,20171:RecycleReward of item 20171 | 20671:RecycleReward of item 20671 | 22171:RecycleReward of item 22171,table-verified (melt-down yield of another item)
+shard,672,Everfrost Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,273:DifficultyGradeAndRewardRulesDict via ru | 273:DifficultyGradeAndRewardRulesDict via ru | 273:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,672,Everfrost Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23831:pool via rule 23831 chance=1 pick=99% | 23832:pool via rule 23832 chance=1 pick=99% | 23833:pool via rule 23833 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,672,Everfrost Shard,TbItemInfo,reward,,9,50.0,50.0,20172:RecycleReward of item 20172 | 20672:RecycleReward of item 20672 | 22172:RecycleReward of item 22172,table-verified (melt-down yield of another item)
+shard,673,Inferno Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,274:DifficultyGradeAndRewardRulesDict via ru | 274:DifficultyGradeAndRewardRulesDict via ru | 274:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,673,Inferno Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23871:pool via rule 23871 chance=1 pick=99% | 23872:pool via rule 23872 chance=1 pick=99% | 23873:pool via rule 23873 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,673,Inferno Shard,TbItemInfo,reward,,9,50.0,50.0,20173:RecycleReward of item 20173 | 20673:RecycleReward of item 20673 | 22173:RecycleReward of item 22173,table-verified (melt-down yield of another item)
+shard,674,Frostmoon Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,275:DifficultyGradeAndRewardRulesDict via ru | 275:DifficultyGradeAndRewardRulesDict via ru | 275:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,674,Frostmoon Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23911:pool via rule 23911 chance=1 pick=99% | 23912:pool via rule 23912 chance=1 pick=99% | 23913:pool via rule 23913 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,674,Frostmoon Shard,TbItemInfo,reward,,9,50.0,50.0,20174:RecycleReward of item 20174 | 20674:RecycleReward of item 20674 | 22174:RecycleReward of item 22174,table-verified (melt-down yield of another item)
+shard,675,Sunflare Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,276:DifficultyGradeAndRewardRulesDict via ru | 276:DifficultyGradeAndRewardRulesDict via ru | 276:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,675,Sunflare Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23951:pool via rule 23951 chance=1 pick=99% | 23952:pool via rule 23952 chance=1 pick=99% | 23953:pool via rule 23953 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,675,Sunflare Shard,TbItemInfo,reward,,9,50.0,50.0,20175:RecycleReward of item 20175 | 20675:RecycleReward of item 20675 | 22175:RecycleReward of item 22175,table-verified (melt-down yield of another item)
+shard,676,Frostflame Shard,TbDailyDungeonMapGroupInfo,reward,,12,6.0,10.0,277:DifficultyGradeAndRewardRulesDict via ru | 277:DifficultyGradeAndRewardRulesDict via ru | 277:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,676,Frostflame Shard,TbRewardRuleInfo,reward,,12,6.0,10.0,23991:pool via rule 23991 chance=1 pick=99% | 23992:pool via rule 23992 chance=1 pick=99% | 23993:pool via rule 23993 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,676,Frostflame Shard,TbItemInfo,reward,,9,50.0,50.0,20176:RecycleReward of item 20176 | 20676:RecycleReward of item 20676 | 22176:RecycleReward of item 22176,table-verified (melt-down yield of another item)
+shard,677,Genesis Shard,TbItemInfo,reward,,9,50.0,50.0,20177:RecycleReward of item 20177 | 20677:RecycleReward of item 20677 | 22177:RecycleReward of item 22177,table-verified (melt-down yield of another item)
+shard,677,Genesis Shard,TbDailyDungeonMapGroupInfo,reward,,3,3.0,3.0,477:DifficultyGradeAndRewardRulesDict via ru | 477:DifficultyGradeAndRewardRulesDict via ru | 477:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,677,Genesis Shard,TbRewardRuleInfo,reward,,3,3.0,3.0,26513:pool via rule 26513 chance=1 pick=97% | 26514:pool via rule 26514 chance=1 pick=97% | 26515:pool via rule 26515 chance=1 pick=96%,pool row (not an independent source; see referrers)
+shard,680,Tempest Shard,TbRewardRuleInfo,reward,,15,6.0,15.0,565:pool via rule 565 row7/7 chance=1 | 26601:pool via rule 26601 chance=1 | 26602:pool via rule 26602 chance=1,pool row (not an independent source; see referrers)
+shard,680,Tempest Shard,TbDailyDungeonMapGroupInfo,reward,,14,6.0,10.0,81:DifficultyGradeAndRewardRulesDict via ru | 81:DifficultyGradeAndRewardRulesDict via ru | 81:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,680,Tempest Shard,TbItemInfo,reward,,9,50.0,50.0,20180:RecycleReward of item 20180 | 20680:RecycleReward of item 20680 | 22180:RecycleReward of item 22180,table-verified (melt-down yield of another item)
+shard,680,Tempest Shard,TbTaskInfo,reward,Main/None,2,6.0,6.0,3793:Reward | 3802:Reward,table-verified
+shard,680,Tempest Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row7/7 chan,table-verified
+shard,681,Tidal Shard,TbDailyDungeonMapGroupInfo,reward,,13,6.0,10.0,82:DifficultyGradeAndRewardRulesDict via ru | 82:DifficultyGradeAndRewardRulesDict via ru | 82:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,681,Tidal Shard,TbRewardRuleInfo,reward,,13,6.0,10.0,26605:pool via rule 26605 chance=1 | 26606:pool via rule 26606 chance=1 | 26607:pool via rule 26607 chance=1,pool row (not an independent source; see referrers)
+shard,681,Tidal Shard,TbItemInfo,reward,,9,50.0,50.0,20181:RecycleReward of item 20181 | 20681:RecycleReward of item 20681 | 22181:RecycleReward of item 22181,table-verified (melt-down yield of another item)
+shard,681,Tidal Shard,TbTaskInfo,reward,Main/None,2,6.0,6.0,3826:Reward | 3832:Reward,table-verified
+shard,682,Pyro Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,83:DifficultyGradeAndRewardRulesDict via ru | 83:DifficultyGradeAndRewardRulesDict via ru | 83:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,682,Pyro Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26651:pool via rule 26651 chance=1 pick=99% | 26652:pool via rule 26652 chance=1 pick=99% | 26653:pool via rule 26653 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,682,Pyro Shard,TbItemInfo,reward,,9,50.0,50.0,20182:RecycleReward of item 20182 | 20682:RecycleReward of item 20682 | 22182:RecycleReward of item 22182,table-verified (melt-down yield of another item)
+shard,683,Monolith Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,84:DifficultyGradeAndRewardRulesDict via ru | 84:DifficultyGradeAndRewardRulesDict via ru | 84:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,683,Monolith Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26671:pool via rule 26671 chance=1 pick=99% | 26672:pool via rule 26672 chance=1 pick=99% | 26673:pool via rule 26673 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,683,Monolith Shard,TbItemInfo,reward,,9,50.0,50.0,20183:RecycleReward of item 20183 | 20683:RecycleReward of item 20683 | 22183:RecycleReward of item 22183,table-verified (melt-down yield of another item)
+shard,684,Corona Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,85:DifficultyGradeAndRewardRulesDict via ru | 85:DifficultyGradeAndRewardRulesDict via ru | 85:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,684,Corona Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26691:pool via rule 26691 chance=1 pick=99% | 26692:pool via rule 26692 chance=1 pick=99% | 26693:pool via rule 26693 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,684,Corona Shard,TbItemInfo,reward,,9,50.0,50.0,20184:RecycleReward of item 20184 | 20684:RecycleReward of item 20684 | 22184:RecycleReward of item 22184,table-verified (melt-down yield of another item)
+shard,685,Eclipse Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,86:DifficultyGradeAndRewardRulesDict via ru | 86:DifficultyGradeAndRewardRulesDict via ru | 86:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,685,Eclipse Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26711:pool via rule 26711 chance=1 pick=99% | 26712:pool via rule 26712 chance=1 pick=99% | 26713:pool via rule 26713 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,685,Eclipse Shard,TbItemInfo,reward,,9,50.0,50.0,20185:RecycleReward of item 20185 | 20685:RecycleReward of item 20685 | 22185:RecycleReward of item 22185,table-verified (melt-down yield of another item)
+shard,686,Aether Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,87:DifficultyGradeAndRewardRulesDict via ru | 87:DifficultyGradeAndRewardRulesDict via ru | 87:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,686,Aether Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26731:pool via rule 26731 chance=1 pick=99% | 26732:pool via rule 26732 chance=1 pick=99% | 26733:pool via rule 26733 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,686,Aether Shard,TbItemInfo,reward,,9,50.0,50.0,20186:RecycleReward of item 20186 | 20686:RecycleReward of item 20686 | 22186:RecycleReward of item 22186,table-verified (melt-down yield of another item)
+shard,691,Tidal Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,282:DifficultyGradeAndRewardRulesDict via ru | 282:DifficultyGradeAndRewardRulesDict via ru | 282:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,691,Tidal Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26751:pool via rule 26751 chance=1 pick=99% | 26752:pool via rule 26752 chance=1 pick=99% | 26753:pool via rule 26753 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,691,Tidal Shard,TbItemInfo,reward,,9,50.0,50.0,20191:RecycleReward of item 20191 | 20691:RecycleReward of item 20691 | 22191:RecycleReward of item 22191,table-verified (melt-down yield of another item)
+shard,692,Pyro Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,283:DifficultyGradeAndRewardRulesDict via ru | 283:DifficultyGradeAndRewardRulesDict via ru | 283:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,692,Pyro Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26761:pool via rule 26761 chance=1 pick=99% | 26762:pool via rule 26762 chance=1 pick=99% | 26763:pool via rule 26763 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,692,Pyro Shard,TbItemInfo,reward,,9,50.0,50.0,20192:RecycleReward of item 20192 | 20692:RecycleReward of item 20692 | 22192:RecycleReward of item 22192,table-verified (melt-down yield of another item)
+shard,693,Monolith Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,284:DifficultyGradeAndRewardRulesDict via ru | 284:DifficultyGradeAndRewardRulesDict via ru | 284:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,693,Monolith Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26771:pool via rule 26771 chance=1 pick=99% | 26772:pool via rule 26772 chance=1 pick=99% | 26773:pool via rule 26773 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,693,Monolith Shard,TbItemInfo,reward,,9,50.0,50.0,20193:RecycleReward of item 20193 | 20693:RecycleReward of item 20693 | 22193:RecycleReward of item 22193,table-verified (melt-down yield of another item)
+shard,694,Corona Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,285:DifficultyGradeAndRewardRulesDict via ru | 285:DifficultyGradeAndRewardRulesDict via ru | 285:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,694,Corona Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26781:pool via rule 26781 chance=1 pick=99% | 26782:pool via rule 26782 chance=1 pick=99% | 26783:pool via rule 26783 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,694,Corona Shard,TbItemInfo,reward,,9,50.0,50.0,20194:RecycleReward of item 20194 | 20694:RecycleReward of item 20694 | 22194:RecycleReward of item 22194,table-verified (melt-down yield of another item)
+shard,695,Eclipse Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,286:DifficultyGradeAndRewardRulesDict via ru | 286:DifficultyGradeAndRewardRulesDict via ru | 286:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,695,Eclipse Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,26791:pool via rule 26791 chance=1 pick=99% | 26792:pool via rule 26792 chance=1 pick=99% | 26793:pool via rule 26793 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,695,Eclipse Shard,TbItemInfo,reward,,9,50.0,50.0,20195:RecycleReward of item 20195 | 20695:RecycleReward of item 20695 | 22195:RecycleReward of item 22195,table-verified (melt-down yield of another item)
+shard,696,Aether Shard,TbDailyDungeonMapGroupInfo,reward,,12,6.0,10.0,287:DifficultyGradeAndRewardRulesDict via ru | 287:DifficultyGradeAndRewardRulesDict via ru | 287:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,696,Aether Shard,TbRewardRuleInfo,reward,,12,6.0,10.0,26801:pool via rule 26801 chance=1 pick=99% | 26802:pool via rule 26802 chance=1 pick=99% | 26803:pool via rule 26803 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,696,Aether Shard,TbItemInfo,reward,,9,50.0,50.0,20196:RecycleReward of item 20196 | 20696:RecycleReward of item 20696 | 22196:RecycleReward of item 22196,table-verified (melt-down yield of another item)
+shard,697,Sanctity Shard,TbItemInfo,reward,,9,50.0,50.0,20197:RecycleReward of item 20197 | 20697:RecycleReward of item 20697 | 22197:RecycleReward of item 22197,table-verified (melt-down yield of another item)
+shard,697,Sanctity Shard,TbDailyDungeonMapGroupInfo,reward,,3,3.0,3.0,487:DifficultyGradeAndRewardRulesDict via ru | 487:DifficultyGradeAndRewardRulesDict via ru | 487:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,697,Sanctity Shard,TbRewardRuleInfo,reward,,3,3.0,3.0,26873:pool via rule 26873 chance=1 pick=97% | 26874:pool via rule 26874 chance=1 pick=97% | 26875:pool via rule 26875 chance=1 pick=96%,pool row (not an independent source; see referrers)
+shard,701,Lavaborn Shard,TbRewardRuleInfo,reward,,17,4.0,15.0,565:pool via rule 565 row1/7 chance=1 | 22011:pool via rule 22011 chance=1 | 23021:pool via rule 23021 chance=1 pick=97%,pool row (not an independent source; see referrers)
+shard,701,Lavaborn Shard,TbDailyDungeonMapGroupInfo,reward,,11,4.0,12.0,21:DifficultyGradeAndRewardRulesDict via ru | 21:DifficultyGradeAndRewardRulesDict via ru | 21:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,701,Lavaborn Shard,TbItemInfo,reward,,9,20.0,20.0,20027:RecycleReward of item 20027 | 20527:RecycleReward of item 20527 | 22027:RecycleReward of item 22027,table-verified (melt-down yield of another item)
+shard,701,Lavaborn Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row1/7 chan,table-verified
+shard,702,Thunder Shard,TbRewardRuleInfo,reward,,13,6.0,15.0,565:pool via rule 565 row2/7 chance=1 | 22021:pool via rule 22021 chance=1 | 22031:pool via rule 22031 chance=1,pool row (not an independent source; see referrers)
+shard,702,Thunder Shard,TbDailyDungeonMapGroupInfo,reward,,12,6.0,10.0,31:DifficultyGradeAndRewardRulesDict via ru | 31:DifficultyGradeAndRewardRulesDict via ru | 31:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,702,Thunder Shard,TbItemInfo,reward,,9,20.0,20.0,20039:RecycleReward of item 20039 | 20539:RecycleReward of item 20539 | 22039:RecycleReward of item 22039,table-verified (melt-down yield of another item)
+shard,702,Thunder Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row2/7 chan,table-verified
+shard,703,Jade Shard,TbRewardRuleInfo,reward,,14,6.0,15.0,565:pool via rule 565 row3/7 chance=1 | 22051:pool via rule 22051 chance=1 | 22061:pool via rule 22061 chance=1,pool row (not an independent source; see referrers)
+shard,703,Jade Shard,TbDailyDungeonMapGroupInfo,reward,,13,6.0,10.0,41:DifficultyGradeAndRewardRulesDict via ru | 41:DifficultyGradeAndRewardRulesDict via ru | 41:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,703,Jade Shard,TbItemInfo,reward,,9,50.0,50.0,20051:RecycleReward of item 20051 | 20551:RecycleReward of item 20551 | 22051:RecycleReward of item 22051,table-verified (melt-down yield of another item)
+shard,703,Jade Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,95:AwardRuleIdList via rule 565 row3/7 chan,table-verified
+shard,704,Rubyheart Shard,TbDailyDungeonMapGroupInfo,reward,,11,6.0,10.0,32:DifficultyGradeAndRewardRulesDict via ru | 32:DifficultyGradeAndRewardRulesDict via ru | 32:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,704,Rubyheart Shard,TbRewardRuleInfo,reward,,11,6.0,10.0,22041:pool via rule 22041 chance=1 | 23061:pool via rule 23061 chance=1 pick=99% | 23062:pool via rule 23062 chance=1 pick=99%,pool row (not an independent source; see referrers)
+shard,704,Rubyheart Shard,TbItemInfo,reward,,9,20.0,20.0,20100:RecycleReward of item 20100 | 20600:RecycleReward of item 20600 | 22100:RecycleReward of item 22100,table-verified (melt-down yield of another item)
+shard,705,Sakura Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,33:DifficultyGradeAndRewardRulesDict via ru | 33:DifficultyGradeAndRewardRulesDict via ru | 33:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,705,Sakura Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23081:pool via rule 23081 chance=1 pick=99% | 23082:pool via rule 23082 chance=1 pick=99% | 23083:pool via rule 23083 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,705,Sakura Shard,TbItemInfo,reward,,9,20.0,20.0,20102:RecycleReward of item 20102 | 20602:RecycleReward of item 20602 | 22102:RecycleReward of item 22102,table-verified (melt-down yield of another item)
+shard,706,Inkmyth Shard,TbRewardRuleInfo,reward,,14,6.0,15.0,566:pool via rule 566 row1/4 chance=1 | 566:pool via rule 566 row4/4 chance=1 | 22081:pool via rule 22081 chance=1,pool row (not an independent source; see referrers)
+shard,706,Inkmyth Shard,TbDailyDungeonMapGroupInfo,reward,,12,6.0,10.0,42:DifficultyGradeAndRewardRulesDict via ru | 42:DifficultyGradeAndRewardRulesDict via ru | 42:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,706,Inkmyth Shard,TbItemInfo,reward,,9,50.0,50.0,20105:RecycleReward of item 20105 | 20605:RecycleReward of item 20605 | 22105:RecycleReward of item 22105,table-verified (melt-down yield of another item)
+shard,706,Inkmyth Shard,TbAppendEntityAwardInfo,reward,,2,15.0,15.0,96:AwardRuleIdList via rule 566 row1/4 chan | 96:AwardRuleIdList via rule 566 row4/4 chan,table-verified
+shard,707,Blessmist Shard,TbRewardRuleInfo,reward,,11,6.0,15.0,566:pool via rule 566 row2/4 chance=1 | 23151:pool via rule 23151 chance=1 pick=99% | 23152:pool via rule 23152 chance=1 pick=99%,pool row (not an independent source; see referrers)
+shard,707,Blessmist Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,43:DifficultyGradeAndRewardRulesDict via ru | 43:DifficultyGradeAndRewardRulesDict via ru | 43:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,707,Blessmist Shard,TbItemInfo,reward,,9,50.0,50.0,20107:RecycleReward of item 20107 | 20607:RecycleReward of item 20607 | 22107:RecycleReward of item 22107,table-verified (melt-down yield of another item)
+shard,707,Blessmist Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,96:AwardRuleIdList via rule 566 row2/4 chan,table-verified
+shard,708,Redtide Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,44:DifficultyGradeAndRewardRulesDict via ru | 44:DifficultyGradeAndRewardRulesDict via ru | 44:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,708,Redtide Shard,TbRewardRuleInfo,reward,,10,6.0,10.0,23181:pool via rule 23181 chance=1 pick=99% | 23182:pool via rule 23182 chance=1 pick=99% | 23183:pool via rule 23183 chance=1 pick=98%,pool row (not an independent source; see referrers)
+shard,708,Redtide Shard,TbItemInfo,reward,,9,50.0,50.0,20110:RecycleReward of item 20110 | 20610:RecycleReward of item 20610 | 22110:RecycleReward of item 22110,table-verified (melt-down yield of another item)
+shard,709,Qilin Shard,TbRewardRuleInfo,reward,,11,6.0,15.0,566:pool via rule 566 row3/4 chance=1 | 23221:pool via rule 23221 chance=1 pick=99% | 23222:pool via rule 23222 chance=1 pick=99%,pool row (not an independent source; see referrers)
+shard,709,Qilin Shard,TbDailyDungeonMapGroupInfo,reward,,10,6.0,10.0,45:DifficultyGradeAndRewardRulesDict via ru | 45:DifficultyGradeAndRewardRulesDict via ru | 45:DifficultyGradeAndRewardRulesDict via ru,table-verified
+shard,709,Qilin Shard,TbItemInfo,reward,,9,50.0,50.0,20113:RecycleReward of item 20113 | 20613:RecycleReward of item 20613 | 22113:RecycleReward of item 22113,table-verified (melt-down yield of another item)
+shard,709,Qilin Shard,TbAppendEntityAwardInfo,reward,,1,15.0,15.0,96:AwardRuleIdList via rule 566 row3/4 chan,table-verified

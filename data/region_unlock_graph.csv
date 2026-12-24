@@ -1,0 +1,880 @@
+﻿map,region,name,tag,level,rank,recommended_cr,fast_clear_cr,player_level_min,prereq_region,prereq_progress_pct,story_flags,server_rank,gate_key_items,opens_by_adjacency_only,adjacent,progress_points,open_requirement
+10,0,Originisle I,Main,1,Norank,,,,,,,,,0,1,160,none in table [V]
+10,1,Originisle II,Main,3,Norank,,,,10:0,100,,,,0,0;2,150,map 10 region 0 progress >= 100% [V]
+10,2,Originisle III,Main,5,Norank,,,,10:1,100,,,,0,1;3,170,map 10 region 1 progress >= 100% [V]
+10,3,Originisle IV,Main,7,Norank,,,,10:2,100,,,,0,4;2,230,map 10 region 2 progress >= 100% [V]
+10,4,Originisle V,Main,10,Norank,,,,10:3,100,,,,0,3,120,map 10 region 3 progress >= 100% [V]
+11,0,Verdantglade I,Main,10,Blackiron1,,,,,,,,,0,2,470,none in table [V]
+11,1,Highland Woods,Branch,12,Blackiron1,9600,11000,,,,,,,1,2,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,2,Verdantglade II,Main,12,Blackiron1,8500,10000,,11:0,100,,,,0,4;6;5;3;1;0,430,map 11 region 0 progress >= 100% [V]
+11,3,Stone Ruins I,Branch,12,Blackiron1,,,,,,,,,1,2,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,4,Damp Woods,Branch,16,Blackiron2,,,,,,,,,1,74;2,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,5,Moonveil Woods,Branch,12,Blackiron1,,,,,,,,,1,2,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,6,Verdantglade III,Main,14,Blackiron1,12000,14000,,,,SenSenThanks>=1,,,0,7;8;2,390,story 'SenSenThanks' played >=1 [V] (set by: Touch NPC '森森_月影之森' in region 5 needs stage 101 cleared >= (MapDemonBattle) [V])
+11,7,Jungle Camp,Branch,14,Blackiron1,12600,14500,,,,,,,1,6,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,8,Verdantglade IV,Main,16,Blackiron1,13600,15500,,,,,,,1,6;11;10;12;9,310,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+11,9,Zephyr Vale,Branch,17,Blackiron1,,,,,,,,,1,8,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,10,Drasilgard,Main,19,Blackiron1,,,,,,,,,1,8,80,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+11,11,Troll Lair,Branch,17,Blackiron1,17000,19500,,,,,,,1,8,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,12,Verdantglade V,Main,18,Blackiron1,14800,17000,,,,OldManAlways2>=1,,,0,8;16;13;15;14;71,520,story 'OldManAlways2' played >=1 [V] (set by: Function NPC 'None')
+11,13,Monolith Ruins I,Branch,18,Blackiron1,,,,,,,,,1,12,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,14,Wildbloom Coast,Branch,20,Blackiron2,20400,23500,,,,,,,1,12,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,15,Verdantglade VI,Main,20,Blackiron2,,,,,,CureWorldTree>=1,,,0,68;20;12;17;19,420,story 'CureWorldTree' played >=1 [V] (set by: Touch NPC '森森_世界树' in region 16)
+11,16,Auroradrasil,Branch,21,Blackiron2,,,,,,,,,1,12,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,17,Grotto Peninsula,Branch,21,Blackiron2,23000,26500,,,,,,,1,15;18,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,18,Owl Camp,Branch,23,Blackiron2,28000,32000,,,,,,,1,17,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,19,Rabbit Vault,Branch,26,Blackiron2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,15,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,20,Verdantglade VII,Main,22,Blackiron2,23600,27000,20,,,,,,0,22;21;25;15,520,player level >= 20 [V]
+11,21,Monolith Ruins II,Branch,22,Blackiron2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,20,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,22,Leafy Corridor,Branch,22,Blackiron2,25500,29500,,,,,,,1,23;24;20,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,23,Leafy Camp,Branch,26,Blackiron2,31000,35500,,,,,,,1,22,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,24,Gnoll Vale,Branch,29,Blackiron2,35000,40500,,,,,,,1,37;22,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,25,Verdantglade VIII,Main,24,Blackiron2,27000,31000,20,,,,,,0,27;26;20,400,player level >= 20 [V]
+11,26,Bubble Lake,Branch,26,Blackiron2,,,,,,,,,1,25,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,27,Verdantglade IX,Main,26,Blackiron2,30000,34500,22,11:25,100,,,,0,66;29;30;31;28;25,420,map 11 region 25 progress >= 100% [V] AND player level >= 22 [V]
+11,28,Lakeside Camp,Branch,26,Blackiron2,32000,37000,,,,,,,1,27,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,29,Verdantglade X,Main,28,Blackiron2,34000,39000,24,,,,,,0,32;27,400,player level >= 24 [V]
+11,30,Stone Ruins II,Branch,28,Blackiron2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,27,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,31,Guardian Vale,Branch,30,Blackiron2,41000,47000,,,,,,,1,27,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,32,Verdantglade XI,Main,30,Blackiron2,37000,42500,26,11:29,100,,,,0,34;29;38;35;33,470,map 11 region 29 progress >= 100% [V] AND player level >= 26 [V]
+11,33,Gorge Camp,Branch,29,Blackiron2,38000,43500,,,,,,,1,32,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,34,Damp Coast,Branch,30,Blackiron2,,,,,,,,,1,32,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,35,Amber Gorge,Branch,31,Blackiron2,44000,50500,,,,,,,1,32;36,400,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,36,Gorge Depths,Branch,36,Blackiron2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,35,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,37,Gnoll Basecamp,Branch,31,Blackiron2,49500,57000,,,,,,,1,24,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,38,Verdantglade XII,Main,30,Blackiron3,,,,,,,,,1,41;40;32;39;42,540,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+11,39,Monolith Ruins III,Branch,30,Blackiron3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,38,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,40,Hurricane Heights,Branch,30,Blackiron3,,,,,,,,,1,38,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,41,Windless Cliff,Branch,33,Blackiron3,,,,,,,,,1,38,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,42,Verdantglade XIII,Main,32,Blackiron3,43000,49500,,,,GriffonEndStory>=1,,,0,38;43;46;44,430,story 'GriffonEndStory' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (9 dialog lines in TbDialogInfo))
+11,43,Dark Woods,Branch,32,Blackiron3,,,,,,,,,1,42,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,44,Verdantglade XIV,Main,34,Blackiron3,46500,53500,30,,,,,,0,42;45;50,480,player level >= 30 [V]
+11,45,Owl Vault,Branch,40,Blackiron3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,44,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,46,Blooming Jungle,Branch,35,Blackiron3,48000,55000,,,,,,,1,48;42;47,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,47,Jungle Vault,Branch,36,Blackiron3,,,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,46,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,48,Dream Sea,Branch,37,Blackiron3,54000,62000,,,,,,,1,49;46,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,49,Zephyr Cluster,Branch,39,Blackiron3,62000,71500,,,,,,,1,48,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,50,Verdantglade XV,Main,36,Blackiron3,52000,60000,32,11:44,100,,,,0,44;69;51;52,430,map 11 region 44 progress >= 100% [V] AND player level >= 32 [V]
+11,51,Jungle Crossing,Branch,41,Blackiron3,74000,85000,,,,,,,1,50,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,52,Verdantglade XVI,Main,38,Blackiron3,54500,62500,34,,,,,,0,50;58;53;54,500,player level >= 34 [V]
+11,53,Cape Lair,Branch,40,Blackiron3,64500,74000,,,,,,,1,52,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,54,Verdantglade XVII,Main,40,Blackiron3,58500,67500,36,,,,,,0,52;63;60;55;56,440,player level >= 36 [V]
+11,55,Damp Cliff,Branch,40,Blackiron3,79000,91000,,,,,,,1,54,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,56,Voyage Obelisk,Main,40,Bronze1,,,,,,,,,1,54,80,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+11,57,Stone Ruins III,Branch,39,Blackiron3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,58,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,58,Lost Prairie,Branch,40,Blackiron3,,,,,,,,,1,59;57;52,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,59,Ruin Cluster,Branch,42,Blackiron3,86000,99000,,,,,,,1,58,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,60,Seaside Forest,Branch,41,Blackiron3,70000,80500,,,,,,,1,65;62;61;54,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,61,Monolith Ruins IV,Branch,42,Blackiron3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,60,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,62,Seaside Spider Nest,Branch,42,Blackiron3,91000,104500,,,,,,,1,60,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,63,Spider Queen Forest,Branch,44,Blackiron3,96500,111000,,,,,,,1,64;54,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,64,Spider Queen Lair,Branch,42,Blackiron3,102000,117500,,,,,,,1,63,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,65,Light Woods,Branch,42,Blackiron3,,,,,,,,,1,60,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,66,Monolith Ruins V,Branch,40,Blackiron3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325); Vine Blockade(8628) x1 needs Withering Potion(321),1,67;27,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,67,Vine Peninsula,Branch,40,Blackiron3,57000,65500,,,,,,,1,73;75;72;66;70,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,68,Stagnant Jungle,Branch,40,Blackiron3,,,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,15,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,69,Sunken Forest,Branch,40,Blackiron3,77000,88500,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,50,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,70,Mushroom Woods,Branch,70,Bronze3,291500,335000,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,67;76,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,71,Hidden Camp,Branch,70,Bronze3,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,12,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,72,Hideout,Branch,70,Bronze3,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,67,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,73,Rainlit Isle,Branch,100,Blackiron3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,67,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,74,Sunrise Isle,Branch,100,Blackiron3,,,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,4,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,75,Vine Cluster,Branch,40,Blackiron3,79000,91000,,,,,,,1,67,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+11,76,Mushroom Cluster,Branch,70,Bronze3,268000,308000,,,,,,,1,70,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,0,Cinder Ridge I,Main,40,Bronze1,,,36,,,,,,0,3;1;2,450,player level >= 36 [V]
+12,1,Grand Arena,Branch,40,Bronze1,,,,,,,,,1,0,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,2,Seaway,Branch,47,Bronze1,,,,,,,,,1,0,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,3,Cinder Ridge II,Main,42,Bronze1,65500,75500,38,12:1,100,,,,0,4;0;87;5,480,map 12 region 1 progress >= 100% [V] AND player level >= 38 [V]
+12,4,Mecha Summit,Branch,43,Bronze1,,,,12:3,100,,,,0,3,90,map 12 region 3 progress >= 100% [V]
+12,5,Cinder Ridge III,Main,44,Bronze1,93500,107500,40,12:4,100,,,,0,3;6;9,500,map 12 region 4 progress >= 100% [V] AND player level >= 40 [V]
+12,6,Sunlit Wilderness,Branch,49,Bronze1,97000,111500,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,5;8;7,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,7,Searing Cliff,Branch,46,Bronze1,,,,,,,,,1,6,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,8,Cactus Cliff,Branch,48,Bronze1,114000,131000,,,,,,,1,6,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,9,Cinder Ridge IV,Main,46,Bronze1,102500,118000,42,,,,,,0,5;12;11;10;21,500,player level >= 42 [V]
+12,10,Boulder Settlement,Branch,46,Bronze1,106500,122500,,,,,,,1,9,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,11,Cliff Camp,Branch,46,Bronze1,120000,138000,,,,,,,1,9,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,12,Cinder Ridge V,Main,48,Bronze1,107000,123000,44,,,,,,0,13;15;18;14;9;17,530,player level >= 44 [V]
+12,13,Crate Ruins I,Branch,51,Bronze1,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,12,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,14,Vale Settlement,Branch,50,Bronze1,136500,157000,,,,,,,1,12,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,15,Sand Vale,Branch,49,Bronze1,125500,144500,,,,,,,1,16;12,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,16,Sand Cluster,Branch,50,Bronze1,151500,174000,,,,,,,1,15,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,17,Fortburg,Main,48,Bronze1,,,,,,,,,1,12;45,80,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+12,18,Cinder Ridge VI,Main,50,Bronze1,130500,150000,46,,,FirstMeetNina>=1,,,0,20;19;23;12;27,490,story 'FirstMeetNina' played >=1 [V] (set by: Touch NPC '妮娜_日常' in region 17) AND player level >= 46 [V]
+12,19,Cliff Trove,Branch,60,Bronze1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,18,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,20,Colossus Ruins,Branch,51,Bronze1,161000,185000,,,,,,,1,18,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,21,Passion Orchard,Branch,50,Bronze1,141500,162500,,,,,,,1,9;25;22,320,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,22,Orchard Settlement,Branch,53,Bronze1,175500,202000,,,,,,,1,21,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,23,Jagged Wilds,Branch,53,Bronze1,167500,192500,,,,,,,1,24;18,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,24,Jagged Gorge,Branch,55,Bronze1,191000,219500,,,,,,,1,23,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,25,Lost Vale,Branch,57,Bronze1,,,,,,,,,1,26;21,400,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,26,Stone Ruins I,Branch,57,Bronze1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,25,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,27,Cinder Ridge VII,Main,50,Bronze2,,,,12:18,100,,,,0,18;28;29,500,map 12 region 18 progress >= 100% [V]
+12,28,Skyward Watchtower,Branch,50,Bronze2,146000,168000,,,,,,,1,27,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,29,Cinder Ridge VIII,Main,52,Bronze2,156000,179500,48,12:27,100,,,,0,27;33;30;31;32,530,map 12 region 27 progress >= 100% [V] AND player level >= 48 [V]
+12,30,Trove Guard,Branch,52,Bronze2,164000,188500,,,,,,,1,29,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,31,Riskland Trove,Branch,60,Bronze2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,29,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,32,Enigma Abyss,Branch,50,Bronze2,,,,,,,,,1,29;36,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,33,Cinder Ridge IX,Main,54,Bronze2,170500,196000,50,,,MountLiftBeforeBattle>=1,,,0,35;34;29;37,550,story 'MountLiftAfterBattle' status End [V] (set by: Touch NPC '梅克娜_魔能邃渊' in region 32 needs (story 'MountLiftBeforeBattle' played >=1 [V] (set by: Touch NPC '梅克娜_魔能邃渊' in region 32 needs story 'MountLiftAfterBattle' <=) ALL/ANY? stage 102 cleared >= (MapDemonBattle) [V])) AND player level >= 50 [V]
+12,34,Lumiriver,Branch,54,Bronze2,,,,,,,,,1,33,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,35,Water Supply Area,Branch,57,Bronze2,201500,231500,,,,,,,1,33,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,36,Gnoll Ridge,Branch,54,Bronze2,181000,208000,,,,,,,1,45;32,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,37,Cinder Ridge X,Main,56,Bronze2,187000,215000,52,12:33,100,,,,0,39;33;38;47,520,map 12 region 33 progress >= 100% [V] AND player level >= 52 [V]
+12,38,Repose Settlement,Branch,59,Bronze2,229500,264000,,,,,,,1,37,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,39,Cinder Ridge XI,Main,58,Bronze2,195000,224000,54,12:37,100,,,,0,42;37;40,440,map 12 region 37 progress >= 100% [V] AND player level >= 54 [V]
+12,40,Gorge Guard,Branch,60,Bronze2,237000,272500,,,,,,,1,39;50;41,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,41,Stone Ruins II,Branch,68,Bronze2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,40,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,42,Cinder Ridge XII,Main,60,Bronze2,218500,251500,56,,,,,,0,51;44;43;39;55,490,player level >= 56 [V]
+12,43,Crate Ruins II,Branch,60,Bronze2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,42,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,44,Vale Trove,Branch,65,Bronze2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,42,70,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,45,Mount Chestnut,Branch,57,Bronze2,,,,12:27,100,,,,0,17;46;36,310,map 12 region 27 progress >= 100% [V]
+12,46,Chestnut Cliff,Branch,59,Bronze2,210000,241500,,,,,,,1,45,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,47,Crate Hill,Branch,58,Bronze2,,,,,,,,,1,37;48;49,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,48,Hill Guard,Branch,62,Bronze2,257000,295500,,,,,,,1,47,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,49,Crate Ruins III,Branch,62,Bronze2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,47,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,50,Enigma Gorge,Branch,63,Bronze2,,,,,,,,,1,40,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,51,Abandoned Mine,Branch,66,Bronze2,276500,318000,,,,,,,1,52;42,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,52,Coal Ball Mine,Branch,75,Bronze2,297000,341500,,,,,,,1,86;53;54;51,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,53,Titan Mine,Branch,63,Bronze2,315000,362500,,,,,,,1,52,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,54,Stormcliff,Branch,67,Bronze2,,,,,,,,,1,52,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,55,Cinder Ridge XIII,Main,60,Bronze3,,,,,,,,,1,63;56;57;42,450,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+12,56,Watcher's Vale,Branch,62,Bronze3,248500,286000,,,,,,,1,55,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,57,Cinder Ridge XIV,Main,62,Bronze3,242000,278500,58,12:55,100,,,,0,65;55;58;59,470,map 12 region 55 progress >= 100% [V] AND player level >= 58 [V]
+12,58,Volcano Watchtower,Branch,63,Bronze3,261500,300500,,,,,,,1,57,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,59,Cinder Ridge XV,Main,64,Bronze3,254000,292000,60,,,,,,0,57;62;60;61;96;69,380,player level >= 60 [V]
+12,60,Crate Ruins IV,Branch,64,Bronze3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,59,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,61,Mount Molten,Branch,60,Bronze3,,,,,,,,,1,59,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,62,Molten Stronghold,Branch,66,Bronze3,273500,314500,,,,,,,1,59,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,63,Desert Oasis,Branch,61,Bronze3,,,,,,,,,1,64;55,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,64,Oasis Throne,Branch,74,Bronze3,401000,461000,,,,,,,1,94;63,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,65,Undercliff Gravel Beach,Branch,70,Bronze3,309000,355500,,,,,,,1,67;57;66,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,66,Undercliff Ruins,Branch,65,Bronze3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,65,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,67,Ruin Cluster,Branch,71,Bronze3,325500,374500,,,,,,,1,68;65,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,68,Vine Corner,Branch,74,Bronze3,336000,386500,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,67,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,69,Cinder Ridge XVI,Main,66,Bronze3,270000,310500,62,,,PhoenixFinish>=1,,,0,59;71;78;72;70,450,story 'PhoenixFinish' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo)) AND player level >= 62 [V]
+12,70,Obsidian Guard,Branch,74,Bronze3,336000,386500,,,,,,,1,69,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,71,Lava Trove,Branch,70,Bronze3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,69,70,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,72,Cinder Ridge XVII,Main,68,Bronze3,279500,321500,64,,,,,,0,69;74;73;79,460,player level >= 64 [V]
+12,73,Refuge Camp,Branch,72,Bronze3,319000,367000,,,,,,,1,72,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,74,Cinder Ridge XVIII,Main,70,Bronze3,292500,336500,66,,,,,,0,72;76;81;75;77,570,player level >= 66 [V]
+12,75,Stone Ruins IV,Branch,70,Bronze3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,74,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,76,Shadow Gorge,Branch,72,Bronze3,285500,328500,,,,,,,1,74,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,77,Voyage Obelisk,Main,70,Silver1,,,,,,,,,1,74,80,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+12,78,Rift Riverbank,Branch,67,Bronze3,284500,327000,,,,,,,1,88;69,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,79,Solar Highland,Branch,78,Bronze3,367500,422500,,,,,,,1,72;80;95,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,80,Skyfire Cliff,Branch,85,Bronze3,434500,499500,,,,,,,1,79,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,81,Crate Highland,Branch,76,Bronze3,349500,402000,,,,,,,1,74;82;83;93,600,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,82,Sunset Wilderness,Branch,75,Bronze3,,,,,,,,,1,85;81;84;97,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,83,Crate Ruins V,Branch,75,Bronze3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,81,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,84,Blighted Altar,Branch,81,Bronze3,454000,522000,,,,,,,1,82,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,85,Vine Wilderness,Branch,77,Bronze3,375000,431000,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,89;82,400,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,86,Boulder Peninsula,Branch,70,Bronze3,313000,360000,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,52,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,87,Boulder Plain,Branch,69,Bronze3,303500,349000,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,90;3,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,88,Volcano Rift,Branch,71,Bronze3,329000,378500,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,78,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,89,Wild Vale,Branch,70,Bronze3,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,85,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,90,Nimbus Isle,Branch,100,Silver3,1052500,1210500,,,,,,Gate(8630) x1 needs Water Mine(323),1,91;92;87,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,91,Ocean Cliff,Branch,100,Silver3,,,,,,,,,1,90,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,92,Oasis Ruins,Branch,100,Silver3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,90,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,93,Blissisle,Branch,100,Silver3,1084000,1246500,,,,,,Gate(8630) x1 needs Water Mine(323),1,81,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,94,Sunset Isle,Branch,100,Silver3,1052500,1210500,,,,,,Gate(8630) x1 needs Water Mine(323),1,64,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,95,Vulture Cliff,Branch,78,Bronze3,326500,375500,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,79,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,96,Lizard Isle,Branch,70,Bronze3,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,59,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,97,Eroded Pillars,Branch,86,Bronze3,384000,441500,,,,,,,1,82;98,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+12,98,Eroded Isle,Branch,82,Bronze3,418000,480500,,,,,,,1,97,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,0,Aqualis I,Main,70,Silver1,,,68,,,,,,0,3;1;93,500,player level >= 68 [V]
+13,1,Refuge Cluster,Branch,73,Silver1,365000,419500,,,,,,,1,0,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,2,Key Vault I,Branch,72,Silver1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,3,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,3,Aqualis II,Main,72,Silver1,347000,399000,70,13:0,100,,,,0,9;5;2;4;0,560,map 13 region 0 progress >= 100% [V] AND player level >= 70 [V]
+13,4,Ocean Palace,Branch,72,Silver1,,,,,,,,,1,3,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,5,Aqualis III,Main,74,Silver1,400000,460000,72,13:3,100,,,,0,13;3;6;7;8,480,map 13 region 3 progress >= 100% [V] AND player level >= 72 [V]
+13,6,Tidal Tablet Ruins,Branch,74,Silver1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,5,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,7,Waterling Isle,Branch,74,Silver1,,,,,,,,,1,5,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,8,Seaside Settlement,Branch,78,Silver1,513000,590000,,,,,,,1,5,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,9,Sunken Platform,Branch,74,Silver1,428000,492000,,,,,,,1,10;3,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,10,Warship Beach,Branch,75,Silver1,456000,524500,,,,,,,1,11;96;9,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,11,Pier of Yore,Branch,79,Silver1,472000,543000,,,,,,,1,12;10,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,12,Warship of Yore,Branch,87,Silver1,802500,923000,,,,,,,1,11,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,13,Aqualis IV,Main,76,Silver1,431000,495500,74,13:5,100,,,,0,15;14;23;5,450,map 13 region 5 progress >= 100% [V] AND player level >= 74 [V]
+13,14,Sunken Camp,Branch,85,Silver1,660500,759500,,,,,,,1,13,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,15,Aqualis V,Main,78,Silver1,468000,538000,76,13:13,100,,,,0,17;20;13;16,550,map 13 region 13 progress >= 100% [V] AND player level >= 76 [V]
+13,16,Flooded Mount Foot,Branch,83,Silver1,613000,705000,,,,,,,1,15,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,17,Seaweed Woods,Branch,80,Silver1,560500,644500,,,,,,,1,19;18;15;25,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,18,Woodland Ruins,Branch,78,Silver1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,17,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,19,Blazing Highland,Branch,78,Silver1,,,,,,,,,1,17,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,20,Aqualis VI,Main,80,Silver1,504000,579500,78,13:15,100,,,,0,30;22;21;15;24;28,360,map 13 region 15 progress >= 100% [V] AND player level >= 78 [V]
+13,21,Tidewolf Watchtower,Branch,87,Silver1,701500,806500,,,,,,,1,20,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,22,Key Vault II,Branch,80,Silver1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,20,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,23,Salamander Coast,Branch,80,Silver1,575500,662000,,,,,,,1,13,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,24,Pontoon Bridge Puzzle I,Branch,80,Silver1,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,20,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,25,Coral Woods,Branch,82,Silver1,631500,726000,,,,,,,1,26;17,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,26,Coral Isle,Branch,86,Silver1,682500,785000,,,,,,,1,25;27,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,27,Beetle Samurai Order,Branch,86,Silver1,735000,845000,,,,,,,1,26,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,28,Coral Maze,Branch,87,Silver1,669000,769500,,,,,,,1,29;20,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,29,Coral Settlement,Branch,89,Silver1,770000,885500,,,,,,,1,28,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,30,Aqualis VII,Main,80,Silver2,,,,13:20,100,,,,0,31;33;32;92;20,400,map 13 region 20 progress >= 100% [V]
+13,31,Pontoon Bridge Puzzle II,Branch,80,Silver2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,30,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,32,Aquatic Horde,Branch,80,Silver2,568500,654000,,,,,,,1,30,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,33,Aqualis VIII,Main,82,Silver2,586000,674000,80,,,,,,0,36;30;34;35,480,player level >= 80 [V]
+13,34,Glittering Vale,Branch,82,Silver2,,,,,,,,,1,33,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,35,Rainforest Cluster,Branch,82,Silver2,603500,694000,,,,,,,1,33,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,36,Aqualis IX,Main,84,Silver2,619500,712500,82,,,,,,0,43;38;37;33,480,player level >= 82 [V]
+13,37,Woodside Settlement,Branch,84,Silver2,641500,737500,,,,,,,1,36,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,38,Onsengo,Main,85,Silver2,,,,,,,,,1,36;94;39,30,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+13,39,Sakura Grove,Branch,91,Silver2,852500,980500,,,,,,,1,38;40;41,420,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,40,Grove Tablet Ruins,Branch,89,Silver2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,39,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,41,Sakura Grove Depths,Branch,100,Silver2,1272000,1463000,,,,,,,1,39;42,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,42,Key Vault III,Branch,89,Silver2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,41,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,43,Aqualis X,Main,86,Silver2,653500,751500,84,,,SecondMeetWeiYang>=1,,,0,52;44;46;105;36,370,story 'SecondMeetWeiYang' played >=1 [V] (set by: Touch NPC '未央_日常' in region 38) AND player level >= 84 [V]
+13,44,Waterling Settlement,Branch,86,Silver2,673000,774000,,,,,,,1,43,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,45,Orochiland,Branch,83,Silver2,,,,,,,,,1,105,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,46,Aqualis XI,Main,88,Silver2,686500,789500,86,,,,,,0,48;43;49;47,430,player level >= 86 [V]
+13,47,Aquorigin Shrine,Branch,90,Silver3,,,,,,,,,1,46,70,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,48,Key Vault IV,Branch,88,Silver2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,46,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,49,Aqualis XII,Main,90,Silver2,751500,864000,88,,,WaterShrineAfterBattle>=1,,,0,57;50;46;51;60,430,story 'WaterShrineAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo)) AND player level >= 88 [V]
+13,50,Pontoon Bridge Puzzle III,Branch,90,Silver2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,49,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,51,Deepwood Settlement,Branch,90,Silver2,794500,913500,,,,,,,1,49,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,52,Toxic Jungle I,Branch,91,Silver2,828000,952000,,,,,,,1,102;53;43,390,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,53,Toxic Jungle II,Branch,94,Silver2,906000,1042000,,,,,,,1,55;52;54,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,54,Toxic Camp,Branch,100,Silver2,1088000,1251000,,,,,,,1,53,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,55,Toxic Jungle III,Branch,99,Silver2,1008500,1160000,,,,,,,1,56;53,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,56,Great Swamp Cluster,Branch,100,Silver2,1170000,1345500,,,,,,,1,55,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,57,Sunken Trail,Branch,91,Silver2,839000,965000,,,,,,,1,58;49,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,58,Zen Peninsula,Branch,93,Silver2,879000,1011000,,,,,,,1,98;59;57,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,59,Vine Jungle,Branch,94,Silver2,933500,1073500,,,,,,,1,58,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,60,Aqualis XIII,Main,90,Silver3,,,,,,,,,1,49;61;62;63,380,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+13,61,Cursed Woods,Branch,90,Silver3,,,,,,,,,1,60,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,62,Gnoll Outpost,Branch,90,Silver3,820500,943500,,,,,,,1,60,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,63,Aqualis XIV,Main,92,Silver3,825000,948500,90,13:60,100,,,,0,66;65;68;60;64,380,map 13 region 60 progress >= 100% [V] AND player level >= 90 [V]
+13,64,Kumoryu Vortex,Branch,92,Silver3,,,,,,,,,1,63,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,65,Gnoll Stronghold,Branch,94,Silver3,899000,1034000,,,,,,,1,63,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,66,Aqualis XV,Main,94,Silver3,868500,999000,92,,,NarakuFinish>=1,,,0,72;67;63;76,460,story 'NarakuFinish' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (18 dialog lines in TbDialogInfo)) AND player level >= 92 [V]
+13,67,Harbor Settlement,Branch,93,Silver3,883500,1016000,,,,,,,1,66,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,68,Heartbreak Lake,Branch,93,Silver3,846500,973500,,,,,,,1,63;69,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,69,Coral Coast,Branch,96,Silver3,940500,1081500,,,,,,,1,68;70;71,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,70,Coral Camp,Branch,100,Silver3,1138000,1308500,,,,,,,1,69,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,71,Pontoon Bridge Puzzle IV,Branch,100,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,69,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,72,Sulfur Coast,Branch,100,Silver3,1065000,1225000,,,,,,,1,74;73;66,470,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,73,Cliff Tablet Ruins,Branch,97,Silver3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,72,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,74,Sulfur Peninsula,Branch,100,Silver3,1101500,1266500,,,,,,,1,99;75;72,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,75,Sulfur Settlement,Branch,100,Silver3,1505000,1730500,,,,,,,1,101;74,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,76,Aqualis XVI,Main,96,Silver3,913000,1050000,94,,,,,,0,84;77;66;78,600,player level >= 94 [V]
+13,77,Key Vault V,Branch,96,Silver3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,76,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,78,Aqualis XVII,Main,98,Silver3,957000,1100500,96,,,,,,0,103;76;80;79;87,440,player level >= 96 [V]
+13,79,Sunken Base,Branch,100,Silver3,1032000,1187000,,,,,,,1,78,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,80,Aqualis XVIII,Main,100,Silver3,1001500,1151500,98,,,,,,0,78;83;81;82,440,player level >= 98 [V]
+13,81,Mystic Tablet Ruins,Branch,100,Silver3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,80,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,82,Voyage Obelisk,Main,100,Gold1,,,,,,,,,1,80,70,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+13,83,Tidal Peninsula,Branch,100,Silver3,967500,1112500,,,,,,,1,80,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,84,Hellhollow,Branch,97,Silver3,976500,1123000,,13:76,100,,,,0,85;76,420,map 13 region 76 progress >= 100% [V]
+13,85,Hellhollow Depths,Branch,100,Silver3,1177500,1354000,,,,SecondMeetLanternGhost>=1,,,0,86;91;90;84,350,story 'SecondMeetLanternGhost' played >=1 [V] (set by: Touch NPC '灯笼鬼_引路' in region 84)
+13,86,Hellward Tablet Ruins,Branch,100,Silver3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,85,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,87,City of Yore,Branch,100,Silver3,1224000,1407500,,,,,,,1,78;89;88;100,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,88,Budokan,Branch,100,Silver3,1756500,2020000,,,,,,,1,87,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,89,Pontoon Bridge Puzzle V,Branch,100,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,87,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,90,Hellhollow River,Branch,100,Silver3,1395500,1605000,,,,AfterSubmitSeaTears>=1,,,0,85;104,290,story 'AfterSubmitSeaTears' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (2 dialog lines in TbDialogInfo))
+13,91,Curse Cluster,Branch,100,Silver3,1625000,1868500,,,,,,,1,85,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,92,Vine Woods,Branch,90,Silver2,802000,922500,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,30;97,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,93,Boulder Cliff,Branch,80,Silver1,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,95;0,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,94,Boulder Grove,Branch,90,Silver2,826000,950000,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,38,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,95,Sweetfin Isle,Branch,100,Silver3,811500,933000,,,,,,Gate(8630) x1 needs Water Mine(323),1,93,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,96,Merean Isle,Branch,100,Silver3,1032000,1187000,,,,,,Gate(8630) x1 needs Water Mine(323),1,10,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,97,Mangrove Isle,Branch,100,Silver3,,,,,,,,Gate(8630) x1 needs Water Mine(323),1,92,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,98,Anemone Isle,Branch,100,Silver3,890000,1023500,,,,,,Gate(8630) x1 needs Water Mine(323),1,58,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,99,Raccoon Isle,Branch,100,Silver3,1062500,1222000,,,,,,Gate(8630) x1 needs Water Mine(323),1,74,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,100,Beetle Isle,Branch,100,Silver3,,,,,,,,Gate(8630) x1 needs Water Mine(323),1,87,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,101,Sulfur Woods,Branch,100,Silver3,,,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,75,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,102,Swamp Haven,Branch,95,Silver2,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,52,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,103,Tidal Platform,Branch,99,Silver3,1048500,1206000,,,,,,,1,78,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,104,Hellhold,Branch,100,Silver3,,,,,,,,,1,90,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+13,105,Naraka Well,Branch,86,Silver2,,,,,,,,,1,43;45,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,0,Loong Haven I,Main,100,Gold1,,,98,,,,,,0,5;2;4;1,450,player level >= 98 [V]
+14,1,Demonseal Gorge,Branch,101,Gold1,,,,,,,,,1,0,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,2,Emerald Corner,Branch,100,Gold1,1699000,1954000,,,,,,,1,3;0,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,3,Emerald Isle,Branch,130,Gold3,,,,,,,,Building(8641) x1 needs Cloud Jade(324),1,2,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,4,Vale of Light,Branch,104,Gold1,2029500,2334000,,,,,,,1,0,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,5,Loong Haven II,Main,102,Gold1,1774500,2040500,100,,,HuiAfterBattle>=1,,,0,6;0;10;7,470,story 'HuiAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (4 dialog lines in TbDialogInfo)) AND player level >= 100 [V]
+14,6,Bamboo Thicket,Branch,102,Gold1,,,,,,,,,1,5,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,7,Eaglegrim Ridge,Branch,109,Gold1,2449000,2816500,,,,,,,1,5;9;8,380,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,8,Tablet Array I,Branch,104,Gold1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,7,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,9,Eclipse Cliff,Branch,112,Gold1,2811000,3232500,,,,,,,1,7,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,10,Loong Haven III,Main,104,Gold1,1853000,2131000,102,14:5,100,,,,0,12;11;5;15,440,map 14 region 5 progress >= 100% [V] AND player level >= 102 [V]
+14,11,Lush Woods,Branch,103,Gold1,,,,,,,,,1,10,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,12,Hunt Plain,Branch,109,Gold1,2292500,2636500,,,,,,,1,13;14;10,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,13,Hush Yard,Branch,109,Gold1,2551500,2934000,,,,,,,1,97;12,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,14,Turret Puzzle I,Branch,110,Gold1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,12,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,15,Loong Haven IV,Main,106,Gold1,1952500,2245500,104,,,,,,0,10;20;16;18;17,590,map logic entity '混沌群落_惠的盾牌' ended (placed at map/region 14/10) [V meaning from ClientMapLogicEntityEndByTagCondition; completion route U] AND player level >= 104 [V]
+14,16,Tablet Array II,Branch,106,Gold1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,15,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,17,Blisscloud Vale,Branch,105,Gold1,2112000,2429000,,,,,,,1,15,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,18,Bamboo Hill,Branch,110,Gold1,2673000,3074000,,,,,,,1,15;19,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,19,Breeze Cliff,Branch,120,Gold3,2995000,3444000,,,,,,Building(8641) x1 needs Cloud Jade(324),1,18,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,20,Loong Haven V,Main,108,Gold1,2225000,2559000,106,14:15,100,,,,0,23;21;25;15,500,map 14 region 15 progress >= 100% [V] AND player level >= 106 [V]
+14,21,Nimbuville,Main,108,Gold1,,,,,,,,,1,20;22,50,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+14,22,Iron Latch,Branch,108,Gold1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,21,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,23,Enchanted Garden,Branch,116,Gold1,3143000,3614500,,,,,,,1,24;20,400,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,24,Scented Yard,Branch,120,Gold1,3543500,4075000,,,,,,,1,98;23,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,25,Loong Haven VI,Main,110,Gold1,2365000,2720000,108,,,FirstMeetMing>=1,,,0,31;26;20;27,420,story 'FirstMeetMing' played >=1 [V] (set by: Touch NPC '茗_日常' in region 21) AND player level >= 108 [V]
+14,26,Streamside,Branch,110,Gold1,,,,,,,,,1,25,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,27,Reed Marsh,Branch,114,Gold1,2986000,3434000,,,,,,,1,25;29;28,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,28,Turret Puzzle II,Branch,113,Gold1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,27,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,29,Reed Plain,Branch,119,Gold1,3353000,3856000,,,,,,,1,27;30,460,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,30,Jadetoad Isle,Branch,120,Gold1,3530000,4059500,,,,,,Gate(8630) x1 needs Water Mine(323),1,29,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,31,Loong Haven VII,Main,110,Gold2,,,,,,,,,1,34;57;33;36;35;25,400,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+14,32,Keyland,Branch,110,Gold2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,56,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,33,Cosmic Ridge,Branch,116,Gold2,,,,,,,,Vine Blockade(8628) x1 needs Withering Potion(321),1,31,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,34,Coastal Plain,Branch,115,Gold2,2980500,3427500,,,,,,,1,100;31,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,35,Tablet Array III,Branch,112,Gold2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,31,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,36,Loong Haven VIII,Main,112,Gold2,2650000,3047500,110,,,SuoYaoTowerAfterBattle>=1,,,0,40;38;37;31,470,story 'SuoYaoTowerAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (10 dialog lines in TbDialogInfo)) AND player level >= 110 [V]
+14,37,Wilted Garden,Branch,112,Gold2,,,,,,,,,1,36,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,38,Withered Ravine,Branch,112,Gold2,2715500,3123000,,,,,,,1,39;36,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,39,Dying Sun,Branch,119,Gold2,3308500,3805000,,,,,,,1,99;38,370,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,40,Loong Haven IX,Main,114,Gold2,2795000,3214000,112,,,,,,0,43;41;42;36;46,480,player level >= 112 [V]
+14,41,Tablet Array IV,Branch,114,Gold2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,40,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,42,Gourd Vale,Branch,112,Gold2,2841500,3267500,,,,,,,1,40,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,43,Dusky Wilderness,Branch,120,Gold2,3585500,4123500,,,,,,,1,45;44;40,390,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,44,Tablet Array V,Branch,116,Gold2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,43,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,45,Forsaken Lotus Pond,Branch,119,Gold2,3809500,4381000,,,,,,,1,43;108,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,46,Loong Haven X,Main,116,Gold2,2928500,3368000,114,,,,,,0,40;48;47;107;51,470,player level >= 114 [V]
+14,47,Warlord's Rest,Branch,117,Gold2,,,,,,SecondMeetWuJi>=1,,,0,46,120,story 'SecondMeetWuJi' played >=1 [V] (set by: Touch NPC '无忌_破军山' in region 107)
+14,48,Warfield,Branch,130,Gold2,4130000,4749500,,,,,,,1,46;49;101;50,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,49,Turret Puzzle III,Branch,119,Gold2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,48,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,50,Twilight Shoal,Branch,130,Gold2,4203500,4834000,,,,,,Gate(8630) x1 needs Water Mine(323),1,48,550,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,51,Loong Haven XI,Main,118,Gold2,3064500,3524000,116,,,SecondMeetWuJi>=1;JiangJunLingAfterBattle>=1,,,0,46;52;53;56,460,(story 'SecondMeetWuJi' played >=1 [V] (set by: Touch NPC '无忌_破军山' in region 107) AND story 'JiangJunLingAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (4 dialog lines in TbDialogInfo))) AND player level >= 116 [V]
+14,52,Edge Hollow,Branch,118,Gold2,,,,,,,,,1,51,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,53,Fallen Wilderness,Branch,120,Gold2,3474500,3995500,,,,,,,1,54;102;51,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,54,Dawn Woods,Branch,119,Gold2,3640500,4186500,,,,,,,1,55;53,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,55,Mirage Cauldron,Branch,117,Gold2,,,,,,,,,1,54,50,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,56,Loong Haven XII,Main,120,Gold2,3234500,3719500,118,,,,,,0,51;58;32;60;62,490,player level >= 118 [V]
+14,57,Demonbind Tower,Branch,110,Gold2,,,,14:31,100,,,,0,31,250,map 14 region 31 progress >= 100% [V]
+14,58,Autumnal Plain,Branch,119,Gold2,3402000,3912500,,,,,,,1,59;56,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,59,Lightless Isle,Branch,129,Gold3,4062500,4672000,,,,,,Building(8641) x1 needs Cloud Jade(324),1,58,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,60,Old Trail,Branch,130,Gold2,4272500,4913500,,,,,,,1,61;56,400,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,61,Barren Hill,Branch,130,Gold2,4760000,5474000,,,,,,,1,60;103,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,62,Loong Haven XIII,Main,120,Gold3,,,,14:56,100,,,,0,56;63;64;67,460,map 14 region 56 progress >= 100% [V]
+14,63,Inferno Hollow,Branch,121,Gold3,,,,,,,,,1,62,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,64,Violet Trail,Branch,123,Gold3,3599000,4139000,,,,,,,1,65;62;66;109,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,65,Golden Cliff,Branch,130,Gold3,3487500,4010500,,,,,,Building(8641) x1 needs Cloud Jade(324),1,64,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,66,Ironpeak,Branch,130,Gold3,3601500,4141500,,,,,,Gate(8638) x1 needs Gateway Key(320),1,64,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,67,Loong Haven XIV,Main,122,Gold3,3447000,3964000,120,14:62,100,,,,0,68;72;62;69,440,map 14 region 62 progress >= 100% [V] AND player level >= 120 [V]
+14,68,Turret Puzzle IV,Branch,122,Gold3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,67,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,69,Golden Plain,Branch,125,Gold3,3717500,4275000,,,,,,,1,67;71;104,370,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,70,Frontier Vault,Branch,126,Gold3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,71,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,71,Crowcry Plain,Branch,130,Gold3,4333500,4983500,,,,,,,1,69;70,460,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,72,Loong Haven XV,Main,124,Gold3,3528000,4057000,122,14:67,100,,,,0,73;67;74;78,470,map 14 region 67 progress >= 100% [V] AND player level >= 122 [V]
+14,73,Loong's Perch,Branch,124,Gold3,,,,,,,,,1,72,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,74,Evergreen Trail,Branch,125,Gold3,3841000,4417000,,,,SuiMoGuideToTongTianTower>=1;SuiMoReturn>=1;SuiMoReturn>=1;SuiMoReturn>=1,,,0,77;76;72,330,story 'SuiMoGuideToTongTianTower' played >=1 [V] (set by: Touch NPC '岁末_神龙' in region 73 needs (story 'SuiMoReturn' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo))); Touch NPC '惠_神龙' in region 73 needs (story 'SuiMoReturn' played >
+14,75,Frosted Plain,Branch,130,Gold3,5250500,6038000,,,,,,Building(8641) x1 needs Cloud Jade(324),1,76,490,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,76,Dawn Vale,Branch,130,Gold3,4245000,4882000,,,,,,,1,74;75,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,77,Icebound Trail,Branch,130,Gold3,4441000,5107000,,,,,,,1,74,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,78,Loong Haven XVI,Main,126,Gold3,3638500,4184500,124,,,SuiMoGuideToTongTianTower>=1;SuiMoReturn>=1;SuiMoReturn>=1;SuiMoReturn>=1,,,0,72;79;80;83,510,story 'SuiMoGuideToTongTianTower' played >=1 [V] (set by: Touch NPC '岁末_神龙' in region 73 needs (story 'SuiMoReturn' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo))); Touch NPC '惠_神龙' in region 73 needs (story 'SuiMoReturn' played >
+14,79,Turret Puzzle V,Branch,126,Gold3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,78,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,80,Snowy Miles,Branch,130,Gold3,4528000,5207000,,,,,,,1,81;78;82,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,81,Iceheart Vale,Branch,129,Gold3,,,,,,,,,1,80,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,82,Crystalheart Lake,Branch,130,Gold3,5008500,5760000,,,,,,,1,80,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,83,Loong Haven XVII,Main,128,Gold3,3775000,4341500,126,14:78,100,,,,0,78;85;84;89,490,map 14 region 78 progress >= 100% [V] AND player level >= 126 [V]
+14,84,Turret Puzzle VI,Branch,128,Gold3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,83,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,85,Permanent Icefield,Branch,130,Gold3,4885500,5618500,,,,,,,1,83;86;88,400,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,86,Frigid Land,Branch,130,Gold3,5618500,6461500,,,,,,,1,85;105;87,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,87,Frozen Vault,Branch,130,Gold3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,86,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,88,Mount Jade,Branch,130,Gold3,5268000,6058000,,,,,,,1,85,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,89,Loong Haven XVIII,Main,130,Gold3,3890000,4473500,128,14:83,100,,,,0,83;92;90;96;91,470,map 14 region 83 progress >= 100% [V] AND player level >= 128 [V]
+14,90,Gleam Vault,Branch,130,Gold3,,,,,,,,,1,89;110,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,91,Jadebreak Yard,Branch,127,Gold3,3976500,4573000,,,,,,,1,89,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,92,Frostrealm,Branch,140,Gold3,5940500,6831500,,,,,,,1,94;93;89,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,93,Turret Puzzle VII,Branch,130,Gold3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,92,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,94,Biting Icefield,Branch,130,Gold3,6656000,7654500,,,,,,,1,92;106,320,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,95,Seal Stone,Branch,130,Gold3,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,106,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,96,Acme Nexus,Main,130,Gold3,4140500,4761500,130,,,,,Building(6693) x1 needs Loongling Orb(2215); Building(6697) x1 needs Wind Mana Crystal(2200); Building(6698) x1 needs Flame Sigil(2202); Building(6699) x1 needs Aquorigin Dewdrop(2207),0,89,440,player level >= 130 [V]
+14,97,Fairy Greens,Branch,130,Gold3,,,,,,,,Building(8641) x1 needs Cloud Jade(324),1,13,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,98,Desolate Yard,Branch,119,Gold1,3768000,4333000,,,,,,,1,24,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,99,Aether Isle,Branch,130,Gold3,,,,,,,,Building(8641) x1 needs Cloud Jade(324),1,39,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,100,Toad Woods,Branch,116,Gold2,3106500,3572500,,,,,,,1,34,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,101,Torn Hills,Branch,130,Gold2,4480500,5152500,,,,,,,1,48,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,102,Firewatch Corner,Branch,127,Gold2,3948000,4540000,,,,,,,1,53,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,103,Swordsmith Pavilion,Branch,130,Gold2,5122000,5890500,,,,,,,1,61,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,104,Misty Woods,Branch,129,Gold3,4062500,4672000,,,,,,,1,69,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,105,Glacial Hollow,Branch,130,Gold3,6252000,7190000,,,,,,,1,86,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,106,Roaring Vale,Branch,130,Gold3,7074000,8135000,,,,,,,1,95;94,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,107,Mount Pojun,Branch,117,Gold3,,,,,,,,,1,46,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,108,Cloudcrest Temple,Branch,120,Gold3,,,,,,,,,1,,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,109,Bladeshire,Branch,125,Gold3,,,,,,,,,1,64,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+14,110,Celestship,Branch,130,Gold3,,,,,,,,,1,90,50,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+16,0,Whaleback I,Main,100,Silver3,,,,,,,Silver,,0,1,60,server rank >= Silver (+14 days) [V; server date U]
+16,1,Whaletail Tablet,Main,100,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,0;2,10,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+16,2,Whaleback II,Main,100,Silver3,1105500,1271500,,,,,Silver,,0,1;3,200,server rank >= Silver (+14 days) [V; server date U]
+16,3,Whaleback III,Main,101,Silver3,1178500,1355500,,,,,Silver,,0,2;4,220,server rank >= Silver (+15 days) [V; server date U]
+16,4,Whaleback IV,Main,101,Silver3,1253500,1441500,,,,,Silver,,0,3;5,280,server rank >= Silver (+15 days) [V; server date U]
+16,5,Whaleback V,Main,102,Silver3,1336500,1537000,,,,,Silver,,0,4;6,270,server rank >= Silver (+16 days) [V; server date U]
+16,6,Octopus Tablet,Main,102,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,7;5,10,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+16,7,Whaleback VI,Main,102,Silver3,1422000,1635500,,,,,Silver,,0,8;6,300,server rank >= Silver (+16 days) [V; server date U]
+16,8,Whaleback VII,Main,103,Silver3,1508500,1735000,,,,,Silver,,0,7;9,280,server rank >= Silver (+17 days) [V; server date U]
+16,9,Whaleback VIII,Main,103,Silver3,1593000,1832000,,,,,Silver,,0,8;10,230,server rank >= Silver (+17 days) [V; server date U]
+16,10,Whaleback IX,Main,103,Silver3,1681500,1933500,,,,,Silver,,0,9;11,220,server rank >= Silver (+18 days) [V; server date U]
+16,11,Whaleback X,Main,104,Silver3,1776000,2042500,,,,,Silver,,0,10;12,240,server rank >= Silver (+18 days) [V; server date U]
+16,12,Whaleback XI,Main,104,Silver3,1870500,2151000,,,,,Silver,,0,11;13,270,server rank >= Silver (+19 days) [V; server date U]
+16,13,Whaleback XII,Main,104,Silver3,1969500,2265000,,,,,Silver,,0,12;14,290,server rank >= Silver (+19 days) [V; server date U]
+16,14,Whaleback XIII,Main,105,Silver3,2076000,2387500,,,,,Silver,,0,15;13,190,server rank >= Silver (+20 days) [V; server date U]
+16,15,Whaleback XIV,Main,105,Silver3,2182000,2509500,,,,,Silver,,0,16;14,220,server rank >= Silver (+20 days) [V; server date U]
+16,16,Whaleback XV,Main,105,Silver3,2290500,2634000,,,,,Silver,,0,15;17,240,server rank >= Silver (+21 days) [V; server date U]
+16,17,Whaleback XVI,Main,106,Silver3,2401500,2761500,,,,,Silver,,0,18;16,230,server rank >= Silver (+21 days) [V; server date U]
+16,18,Whaleback XVII,Main,106,Silver3,2518000,2895500,,,,,Silver,,0,19;17,280,server rank >= Silver (+22 days) [V; server date U]
+16,19,Village Tablet,Main,106,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,18;20,20,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+16,20,Whaleback XVIII,Main,107,Silver3,2651000,3048500,,,,,Silver,,0,19;21,210,server rank >= Silver (+22 days) [V; server date U]
+16,21,Whaleback XIX,Main,107,Silver3,2795000,3214000,,,,,Silver,,0,22;20,290,server rank >= Silver (+23 days) [V; server date U]
+16,22,Whaleback XX,Main,107,Silver3,2942000,3383500,,,,,Silver,,0,23;21,220,server rank >= Silver (+23 days) [V; server date U]
+16,23,Whaleback XXI,Main,108,Silver3,3099000,3564000,,,,,Silver,,0,24;22,220,server rank >= Silver (+24 days) [V; server date U]
+16,24,Whalesong Tablet,Main,108,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,25;23,10,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+16,25,Whaleback XXII,Main,108,Silver3,3270000,3760500,,,,,Silver,,0,26;24,250,server rank >= Silver (+24 days) [V; server date U]
+16,26,Whaleback XXIII,Main,109,Silver3,3439000,3955000,,,,,Silver,,0,27;25,270,server rank >= Silver (+25 days) [V; server date U]
+16,27,Whaleback XXIV,Main,109,Silver3,3628000,4172000,,,,,Silver,,0,28;26,210,server rank >= Silver (+25 days) [V; server date U]
+16,28,Whaleback XXV,Main,109,Silver3,3814000,4386000,,,,,Silver,,0,27;29,230,server rank >= Silver (+26 days) [V; server date U]
+16,29,Whaleback XXVI,Main,110,Silver3,4004500,4605000,,,,,Silver,,0,28;30,210,server rank >= Silver (+26 days) [V; server date U]
+16,30,Whaleback XXVII,Main,110,Silver3,4220500,4853500,,,,,Silver,,0,29;31,270,server rank >= Silver (+27 days) [V; server date U]
+16,31,Whaleback XXVIII,Main,110,Silver3,4447500,5114500,,,,,Silver,,0,30;32,280,server rank >= Silver (+27 days) [V; server date U]
+16,32,Whaleback XXIX,Main,111,Silver3,4691500,5395000,,,,,Silver,,0,31;33,210,server rank >= Silver (+28 days) [V; server date U]
+16,33,Whaleback XXX,Main,111,Silver3,4937500,5678000,,,,,Silver,,0,32;34,210,server rank >= Silver (+28 days) [V; server date U]
+16,34,Whaleback XXXI,Main,111,Silver3,5189000,5967500,,,,,Silver,,0,35;33,250,server rank >= Silver (+29 days) [V; server date U]
+16,35,Whaleback XXXII,Main,112,Silver3,5443500,6260000,,,,,Silver,,0,36;34,250,server rank >= Silver (+29 days) [V; server date U]
+16,36,Whaleback XXXIII,Main,112,Silver3,5720000,6578000,,,,,Silver,,0,37;35,210,server rank >= Silver (+30 days) [V; server date U]
+16,37,Whaleback XXXIV,Main,112,Silver3,6027000,6931000,,,,,Silver,,0,38;36,280,server rank >= Silver (+30 days) [V; server date U]
+16,38,Whaleback XXXV,Main,113,Silver3,6377500,7334000,,,,,Silver,,0,37;39,260,server rank >= Silver (+31 days) [V; server date U]
+16,39,Whaleback XXXVI,Main,113,Silver3,6709500,7716000,,,,,Silver,,0,38;40,230,server rank >= Silver (+31 days) [V; server date U]
+16,40,Sakura Tablet,Main,113,Silver3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,41;39,10,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+16,41,Whaleback XXXVII,Main,114,Silver3,7069000,8129500,,,,,Silver,,0,42;40,250,server rank >= Silver (+32 days) [V; server date U]
+16,42,Whaleback XXXVIII,Main,114,Silver3,7453000,8571000,,,,,Silver,,0,41,260,server rank >= Silver (+32 days) [V; server date U]
+17,0,Aethyris I,Main,130,Saint1,5170000,5460000,,,,,,,0,2;3;1;4,460,none in table [V]
+17,1,Crystal Spiral Tree,Branch,129,Saint1,5590000,5890000,,,,,,,1,0,370,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,2,Treasure of Redemption,Branch,129,Saint1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,0,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,3,Skyrend Cliff,Branch,132,Saint1,7730000,8160000,,,,,,,1,0,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,4,Aethyris II,Main,130,Saint1,6770000,7150000,130,,,CrystalSpiralTreeAfterBattle>=1,,,0,6;5;0;8,490,story 'CrystalSpiralTreeAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (0 dialog lines in TbDialogInfo)) AND player level >= 130 [V]
+17,5,Ancestor Woods,Branch,134,Saint1,8100000,8550000,,,,,,,1,4,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,6,Sanctum Ruins,Branch,139,Saint1,9210000,9710000,,,,,,,1,4;7,350,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,7,Oracle Jungle,Branch,146,Saint1,10680000,11270000,,,,,,,1,6,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,8,Aethyris III,Main,131,Saint1,7180000,7570000,132,,,,,,0,9;4;13,470,player level >= 132 [V]
+17,9,Psion Veins,Branch,136,Saint1,8480000,8940000,,,,,,,1,8;10,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,10,Phantom Starwood,Branch,139,Saint1,9390000,9910000,,,,,,,1,12;11;9,320,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,11,Aerial Vault,Branch,139,Saint1,,,,,,,,Building(8641) x1 needs Cloud Jade(324),1,10,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,12,The Barrens,Branch,149,Saint1,11790000,12440000,,,,,,,1,10,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,13,Aethyris IV,Main,132,Saint1,7610000,8030000,134,,,,,,0,16;15;14;8;20,460,player level >= 134 [V]
+17,14,Eternal Garden,Branch,132,Saint1,7610000,,,17:13,100,,,,0,13,60,map 17 region 13 progress >= 100% [V]
+17,15,Harmonic Crystal I,Branch,132,Saint1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,13,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,16,Shifting Mesa,Branch,138,Saint1,8850000,9330000,,,,,,,1,13;17;18,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,17,Mourning Sea,Branch,144,Saint1,10320000,10890000,,,,,,Gate(8630) x1 needs Water Mine(323),1,16,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,18,Glinting Slab,Branch,144,Saint1,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,19;16,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,19,Lost Dales,Branch,160,Saint1,14920000,15740000,,,,,,,1,18,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,20,Aethyris V,Main,134,Saint1,8010000,8450000,136,,,EternalGardenAfterBattle>=1,,,0,22;106;21;23;13,430,story 'EternalGardenAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (10 dialog lines in TbDialogInfo)) AND player level >= 136 [V]
+17,21,Unbroken Camp,Branch,134,Saint1,,,,,,FirstMeetFreya>=1,,,0,20;26,100,story 'FirstMeetFreya' played >=1 [V] (set by: Touch NPC '芙蕾雅_初见' in region 20)
+17,22,Mystic Highlands,Branch,140,Saint1,9580000,10100000,,,,,,,1,20,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,23,Temple of the Goddess,Branch,152,Saint1,12890000,13600000,,,,,,,1,20;25;24,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,24,Blessing Slab,Branch,152,Saint1,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,23,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,25,Fallen Gorge,Branch,160,Saint1,17300000,18260000,,,,,,,1,23,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,26,Aethyris VI,Main,135,Saint1,8330000,8790000,138,,,FreyaAndAstridArgue>=1,,,0,28;21;33,480,story 'FreyaAndAstridArgue' played >=1 [V] (set by: Touch NPC '芙蕾雅_抵抗营地' in region 21; Touch NPC '阿斯特丽德_抵抗营地' in region 21) AND player level >= 138 [V]
+17,27,Dirge Isle,Branch,141,Saint1,9760000,10300000,,,,,,,1,28,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,28,Dreamscape,Branch,145,Saint1,10500000,11080000,,,,,,,1,29;30;26;27,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,29,Profane Grove,Branch,149,Saint1,11600000,12240000,,,,,,,1,28,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,30,Blessed Road,Branch,155,Saint1,13450000,14190000,,,,,,,1,28;31;32,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,31,Harmonic Crystal II,Branch,155,Saint1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,30,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,32,Contemplation Court,Branch,160,Saint1,16930000,17870000,,,,,,,1,30;105,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,33,Aethyris VII,Main,139,Saint2,9030000,9530000,,,,,,,1,38;34;35;26,410,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+17,34,Astral Altar,Branch,149,Saint2,11230000,11850000,,,,,,,1,33,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,35,Void Wastes,Branch,160,Saint2,17120000,18060000,,,,,,,1,33;36;37,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,36,Purge Cliffs,Branch,160,Saint2,,,,,,,,,1,35,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,37,Paleveil Woods,Branch,150,Saint2,12520000,13210000,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,35,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,38,Aethyris VIII,Main,139,Saint2,9030000,9530000,140,,,,,,0,110;40;33;39,580,player level >= 140 [V]
+17,39,Treasure of Decay,Branch,160,Saint2,18780000,19810000,,,,,,Gate(8638) x1 needs Gateway Key(320),1,38,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,40,Forest of Dread,Branch,149,Saint2,11420000,12050000,,,,,,,1,38;41,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,41,Riftwatch Fortress,Branch,149,Saint2,11420000,,,,,,,,1,40;42,70,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,42,The Final Brink,Branch,154,Saint2,13260000,13990000,,,,,,,1,41,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,43,Aethyris IX,Main,139,Saint2,9370000,9890000,142,,,,,,0,48;45;44;110,470,player level >= 142 [V]
+17,44,Moon's Bane,Branch,147,Saint2,10860000,11460000,,,,,,,1,43,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,45,Path of Despair,Branch,159,Saint2,14730000,15540000,,,,,,,1,46;104;43,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,46,Court of Truth,Branch,160,Saint2,16570000,17490000,,,,,,,1,47;45,410,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,47,Harmonic Crystal III,Branch,160,Saint2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,46,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,48,Aethyris X,Main,140,Saint2,9710000,10240000,144,17:43,100,,,,0,49;50;43;54,500,map 17 region 43 progress >= 100% [V] AND player level >= 144 [V]
+17,49,Corrupted Ruins,Branch,153,Saint2,13080000,13800000,,,,,,,1,52;48;51,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,50,Celestial Temple,Branch,160,Saint2,16020000,16900000,,,,,,Gate(8638) x1 needs Gateway Key(320),1,48,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,51,Path of Oblivion,Branch,160,Saint2,17670000,18650000,,,,,,,1,53;49,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,52,Sludge Stone,Branch,160,Saint2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,49,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,53,Cataclysmic Sanctum,Branch,160,Saint2,19150000,20200000,,,,,,,1,51,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,54,Aethyris XI,Main,143,Saint2,10070000,10620000,146,,,,,,0,56;55;61;48,530,player level >= 146 [V]
+17,55,Slab of Knowledge,Branch,143,Saint2,,,,,,FirstMeetOphelia>=1,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),0,54,20,story 'FirstMeetOphelia' played >=1 [V] (set by: Touch NPC '奥菲莉娅_初见' in region 54)
+17,56,Submerged Ruins,Branch,149,Saint2,11970000,12630000,,,,,,,1,59;57;54,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,57,Lifeless Vault,Branch,149,Saint2,,,,,,,,Gate(8630) x1 needs Water Mine(323),1,58;56,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,58,Starward Court,Branch,149,Saint2,,,,,,,,Chaos Crystal(8646) x1 needs Purifying Hammer(326),1,57,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,59,Hall of Secrets,Branch,151,Saint2,12700000,13400000,,,,,,,1,56;60,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,60,Court of Purification,Branch,151,Saint2,12700000,,,,,,,,1,59,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,61,Aethyris XII,Main,145,Saint2,10400000,10980000,148,17:54,100,,,,0,54;62;63;68,490,map 17 region 54 progress >= 100% [V] AND player level >= 148 [V]
+17,62,Hunting Grounds,Branch,156,Saint2,13810000,14570000,,,,,,,1,61,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,63,Void Promenade,Branch,160,Saint2,16200000,17100000,,,,,,,1,64;61;65,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,64,Dawn Terrace,Branch,160,Saint2,,,,,,,,,1,63,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,65,The Lorn Lands,Branch,160,Saint2,18230000,19230000,,,,,,,1,63;67;66,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,66,Harmonic Crystal IV,Branch,160,Saint2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,65,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,67,Fallen Ruins,Branch,160,Saint2,20620000,21750000,,,,,,,1,65;108,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,68,Aethyris XIII,Main,148,Saint3,11050000,11660000,,17:61,100,,,,0,72;61;71;107,510,map 17 region 61 progress >= 100% [V]
+17,69,Ritual Hall,Branch,157,Saint3,13990000,14760000,,,,,,,1,71,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,70,Sanctum of Rites,Branch,157,Saint3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,71,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,71,Temple of Order,Branch,149,Saint3,12160000,12830000,,,,FindFeiLe2>=1,,,0,68;69;70,380,story 'FindFeiLe2' played >=1 [V] (set by: Touch NPC '绯乐_被救' in region 107)
+17,72,Aethyris XIV,Main,149,Saint3,11660000,12300000,150,,,OrderHallAfterBattle>=1,,,0,76;74;73;68,380,story 'OrderHallAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (13 dialog lines in TbDialogInfo)) AND player level >= 150 [V]
+17,73,Harmonic Crystal V,Branch,149,Saint3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,72,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,74,Place of Echoes,Branch,160,Saint3,15460000,16310000,,,,,,,1,75;72,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,75,Derelict Garden,Branch,160,Saint3,21350000,22520000,,,,,,,1,74,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,76,Aethyris XV,Main,149,Saint3,12140000,12810000,152,,,,,,0,77;78;72;82,520,player level >= 152 [V]
+17,77,Ashen Hollow,Branch,160,Saint3,15280000,16120000,,,,,,,1,76,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,78,Scholomance Ruins,Branch,158,Saint3,14180000,14960000,,,,,,,1,76;80;79,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,79,Tablet of Meaning,Branch,158,Saint3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,78,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,80,Eternal Debris,Branch,160,Saint3,15830000,16700000,,,,,,,1,78;81,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,81,Sunspire,Branch,160,Saint3,15830000,,,,,,,,1,80,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,82,Aethyris XVI,Main,151,Saint3,12610000,13300000,154,17:76,100,,,,0,76;83;85;88,550,map 17 region 76 progress >= 100% [V] AND player level >= 154 [V]
+17,83,Oblivion Court,Branch,160,Saint3,17860000,18840000,,,,,,,1,82;84,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,84,Abyss of Chaos,Branch,160,Saint3,20250000,21360000,,,,,,,1,83,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,85,Broken Citadel,Branch,160,Saint3,16390000,17290000,,,,,,,1,82;86,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,86,Valor Plaza,Branch,160,Saint3,21900000,23110000,,,,,,,1,87;85,370,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,87,Keystone Altar,Branch,160,Saint3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,86,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,88,Aethyris XVII,Main,153,Saint3,13060000,13780000,156,,,,,,0,89;96;90;82,450,player level >= 156 [V]
+17,89,Palace of Illusions,Branch,160,Saint3,16750000,17670000,,,,,,,1,88,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,90,Void Sanctum,Branch,160,Saint3,19330000,20400000,,,,,,,1,88;91;92,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,91,Dread Flame,Branch,160,Saint3,,,,,,,,,1,90,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,92,Land of Benediction,Branch,160,Saint3,20990000,22140000,,,,,,,1,94;93;90,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,93,Azure Monolith,Branch,160,Saint3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,92,40,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,94,Fallen Refuge,Branch,160,Saint3,22460000,23700000,,,,,,,1,95;92,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,95,Astral Bounty,Branch,160,Saint3,,,,,,,,Building(8641) x1 needs Cloud Jade(324),1,94,140,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,96,Aethyris XVIII,Main,155,Saint3,13540000,14290000,158,17:88,100,,,,0,111;88;98;97,420,map 17 region 88 progress >= 100% [V] AND player level >= 158 [V]
+17,97,Voyage Harbor,Branch,155,Saint3,,,,,,Armageddon>=1,,,0,96,150,story 'Armageddon' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (6 dialog lines in TbDialogInfo))
+17,98,Harmonic Crystal VI,Branch,155,Saint3,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),1,96,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,99,Sanctum's Fall,Branch,160,Saint3,20430000,21560000,,,,,,,1,101;111;100,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,100,Spire Vault,Branch,160,Saint3,,,,,,,,,1,99,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,101,Genesis Path,Branch,160,Saint3,22820000,24080000,,,,,,,1,99;102,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,102,Avenue of Gods,Branch,160,Saint3,,,,,,,,,1,101;109;103,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,103,Regal Lair,Branch,160,Saint3,15460000,16310000,,,,PantheonWayAfterBattle2>=1;AbyssalFortressFinish>=1,,,0,102,370,(story 'PantheonWayAfterBattle2' played >=1 [V] (set by: Touch NPC '薇兰_被吞' in region 102; Touch NPC '格鲁德_被吞' in region 102; Touch NPC '阿斯特丽德_被吞' in region 102; Touch NPC '伊丝娜_被吞' in region 102) AND story 'AbyssalFortressFinish' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script 
+17,104,Relic of Rebirth,Branch,160,Saint2,,,,,,,,Chaos Crystal(8646) x1 needs Purifying Hammer(326),1,45,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,105,The Sundered End,Branch,143,Saint1,10130000,10690000,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,32,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,106,Isle of Plenty,Branch,156,Saint1,13630000,14380000,,,,,,Chaos Crystal(8646) x1 needs Purifying Hammer(326),1,20,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,107,Starfall Treasury,Branch,156,Saint3,,,,,,,,,1,68,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,108,City of the Void,Branch,159,Saint3,14360000,15150000,,,,,,Chaos Crystal(8646) x1 needs Purifying Hammer(326),1,67,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,109,Guardian's Ground,Branch,160,Saint3,19700000,20790000,,,,,,Chaos Crystal(8646) x1 needs Purifying Hammer(326),1,102,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,110,Valhalla Bridge,Branch,150,Saint2,,,,,,,,,1,43;38,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+17,111,Blocked Bridge,Branch,158,Saint3,,,,,,,,,1,96;99;101,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,0,Harpadia I,Main,160,Legend1,16920000,17850000,,,,,,,0,3;2;1,520,none in table [V]
+19,1,Clockwork Spire,Branch,160,Legend1,20530000,21660000,,19:0,100,,,,0,0,310,map 19 region 0 progress >= 100% [V]
+19,2,Clockwork Assembly Line,Branch,164,Legend1,25700000,27110000,,,,,,,1,0;107,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,3,Harpadia II,Main,160,Legend1,20660000,21800000,160,,,BellTowerAfterBattle>=1,,,0,10;5;6;0,500,story 'BellTowerAfterBattle' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (5 dialog lines in TbDialogInfo)) AND player level >= 160 [V]
+19,4,Toydream Vault,Branch,160,Legend1,,,,,,,,,1,0,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,5,Bumper Vault,Branch,160,Legend1,,,,,,,,,1,3,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,6,Merrydream Wilds,Branch,167,Legend1,27250000,28750000,,,,,,,1,3,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,7,Dollwood,Branch,168,Legend1,29310000,30920000,,,,,,,1,8;0,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,8,Fairytale Vale,Branch,170,Legend1,31880000,33630000,,,,,,,1,7;9,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,9,Dreammaze,Branch,178,Legend1,37550000,39610000,,,,,,,1,8,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,10,Harpadia III,Main,160,Legend1,23650000,24950000,162,19:3,100,,,,0,15;13;11;14;12;3,470,map 19 region 3 progress >= 100% [V] AND player level >= 162 [V]
+19,11,Dreamfall Isle,Branch,160,Legend1,,,,,,,,Building(8649) x1 needs Brick Switch(327),1,10,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,12,Wonder Arcade,Branch,169,Legend1,30330000,32000000,,,,,,,1,10,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,13,Leisure Grounds,Branch,166,Legend1,26730000,28200000,,,,,,,1,10,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,14,Whirring Wilds,Branch,184,Legend1,41150000,43420000,,,,,,,1,10,340,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,15,Harpadia IV,Main,160,Legend1,24370000,25710000,164,,,EnterUndergroundFactory>=1,,,0,17;16;18;21;10,550,story 'EnterUndergroundFactory' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (7 dialog lines in TbDialogInfo)) AND player level >= 164 [V]
+19,16,Eerie Statue I,Branch,160,Legend1,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,15,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,17,Pirate's Plunder,Branch,165,Legend1,26210000,27650000,,,,,,,1,15,70,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,18,Absurd Shoals,Branch,169,Legend1,29820000,31460000,,,,,,,1,19;15,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,19,Brickstone Coast,Branch,176,Legend1,34450000,36350000,,,,,,,1,20;18,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,20,Walrus Camp,Branch,190,Legend1,49390000,52110000,,,,,,,1,19,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,21,Harpadia V,Main,162,Legend1,25120000,26500000,166,,,HarpadyAct4-4>=1,,,0,25;15;23;22;108,480,story 'HarpadyAct4-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (9 dialog lines in TbDialogInfo)) AND player level >= 166 [V]
+19,22,Interstellar Hollow,Branch,160,Legend1,,,,19:21,100,,,,0,21;26,140,map 19 region 21 progress >= 100% [V]
+19,23,Foamdream Beach,Branch,160,Legend1,,,,,,,,Building(8649) x1 needs Brick Switch(327),1,24;21,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,24,Fool's Flats,Branch,167,Legend1,28790000,30380000,,,,,,Gate(8630) x1 needs Water Mine(323),1,23,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,25,Sandcastle Shoals,Branch,177,Legend1,36000000,37980000,,,,,,,1,21,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,26,Harpadia VI,Main,164,Legend1,25870000,27300000,168,19:22,100,,,,0,29;30;32;22;0,520,map 19 region 22 progress >= 100% [V] AND player level >= 168 [V]
+19,27,Treasure Sandbox,Branch,162,Legend1,,,,,,,,,1,0,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,28,Pool Arena,Branch,188,Legend1,44760000,47230000,,,,,,,1,0,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,29,Bubble Bay,Branch,169,Legend1,30850000,32550000,,,,,,,1,26,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,30,Sandbay Funland,Branch,180,Legend1,39090000,41250000,,,,,,,1,26;31,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,31,Phantom Sea,Branch,190,Legend1,52490000,55380000,,,,,,,1,30,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,32,Harpadia VII,Main,167,Legend2,27760000,29290000,170,19:26,100,,,,0,26;35;37;36;33;34;40,430,map 19 region 26 progress >= 100% [V] AND player level >= 170 [V]
+19,33,Sokoban Puzzle I,Branch,165,Legend2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,32,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,34,Thalasson Pier,Branch,167,Legend2,28270000,29830000,,,,,,,1,32,60,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,35,Prismstar Beach,Branch,172,Legend2,32910000,34730000,,,,,,,1,32,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,36,Surge Sandcastle,Branch,177,Legend2,35490000,37440000,,,,,,,1,32,360,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,37,Bulwark Bay,Branch,188,Legend2,44240000,46670000,,,,,,,1,38;39;32,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,38,Singing Flats,Branch,186,Legend2,,,,,,,,Gate(8630) x1 needs Water Mine(323),1,37,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,39,Dreamwhisper Beach,Branch,190,Legend2,50420000,53190000,,,,,,,1,37,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,40,Harpadia VIII,Main,167,Legend2,28450000,30020000,,,,HarpadyAct6-3>=1;HarpadyAct6-4>=1,,,0,32;41;42;45,400,(story 'HarpadyAct6-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (8 dialog lines in TbDialogInfo)) AND story 'HarpadyAct6-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (24 dialog lines in TbDialogInfo)))
+19,41,Eerie Statue II,Branch,165,Legend2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,40,70,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,42,Wonder Court,Branch,173,Legend2,33430000,35270000,,,,,,,1,40;43,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,43,Sleepwalk Forest,Branch,190,Legend2,50940000,53750000,,,,,,,1,44;42,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,44,Deepwater Arena,Branch,190,Legend2,57630000,60810000,,,,,,,1,43,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,45,Harpadia IX,Main,169,Legend2,29940000,31590000,172,19:40,100,,,,0,46;40;47;49,410,map 19 region 40 progress >= 100% [V] AND player level >= 172 [V]
+19,46,Glee Vault,Branch,167,Legend2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,45,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,47,Lost Corridor,Branch,181,Legend2,39610000,41790000,,,,,,,1,45;48,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,48,Carnival Frontier,Branch,190,Legend2,53000000,55920000,,,,,,,1,47,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,49,Harpadia X,Main,171,Legend2,32680000,34480000,174,19:45,100,,,,0,45;57;54;0,440,map 19 region 45 progress >= 100% [V] AND player level >= 174 [V]
+19,50,Rhapsody Hills,Branch,179,Legend2,38580000,40710000,,,,,,,1,0,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,51,Fantasy Maze,Branch,188,Legend2,46300000,48850000,,,,,,,1,52;0,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,52,Riddle Rabbit Isle,Branch,186,Legend2,,,,,,,,Building(8649) x1 needs Brick Switch(327),1,51,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,53,Bliss Garden,Branch,190,Legend2,56610000,59730000,,,,,,,1,0,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,54,Plush Workshop,Branch,187,Legend2,42700000,45050000,,,,,,,1,49;55,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,55,Gearwoods,Branch,190,Legend2,51970000,54830000,,,,,,,1,54;56,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,56,Clockwork Battlefield,Branch,190,Legend2,58670000,61900000,,,,,,,1,55,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,57,Harpadia XI,Main,173,Legend2,33520000,35370000,176,19:49,100,,,,0,59;58;49;62;63;61;64,370,map 19 region 49 progress >= 100% [V] AND player level >= 176 [V]
+19,58,Sokoban Puzzle II,Branch,171,Legend2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,57,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,59,Component Factory,Branch,169,Legend2,,,,,,HarpadyAct7-7>=1,,,0,57;111,50,story 'HarpadyAct7-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (16 dialog lines in TbDialogInfo))
+19,60,Secret Factory,Branch,167,Legend2,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,62,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,61,Clockwork Fortress,Branch,177,Legend2,36510000,38520000,,,,HarpadyAct7-7>=1;HarpadyAct7-10>=1,,,0,57,210,(story 'HarpadyAct7-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (16 dialog lines in TbDialogInfo)) AND story 'HarpadyAct7-10' played >=1 [V] (set by: Touch NPC '比尔_被抓' in region 59))
+19,62,Toy Workshop,Branch,182,Legend2,40120000,42330000,,,,,,,1,57;60,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,63,Prism Forge,Branch,190,Legend2,54030000,57000000,,,,,,,1,57,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,64,Harpadia XII,Main,175,Legend2,34360000,36250000,178,,,HarpadyAct7-7>=1;HarpadyAct7-10>=1;HarpadyAct8-2>=1,,,0,57;67;66;65;70,420,((story 'HarpadyAct7-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (16 dialog lines in TbDialogInfo)) AND story 'HarpadyAct7-10' played >=1 [V] (set by: Touch NPC '比尔_被抓' in region 59)) AND story 'HarpadyAct8-2' played >=1 [V] (set by: no TbMapTalkInfo row; tri
+19,65,Eerie Statue III,Branch,173,Legend2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,64,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,66,Stagewhisper Grounds,Branch,177,Legend2,37030000,39070000,,,,,,,1,64,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,67,Graffiti Grove,Branch,185,Legend2,41670000,43960000,,,,,,,1,68;64,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,68,Wonderwoods,Branch,189,Legend2,48360000,51020000,,,,,,,1,67;69,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,69,Mech Gallery,Branch,190,Legend2,61240000,64610000,,,,,,,1,68,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,70,Harpadia XIII,Main,177,Legend3,36310000,38310000,,,,,,Gate(8652) x1 needs Giant Clockwork(2230),1,64;73;74;71;76;72,430,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+19,71,Sokoban Puzzle III,Branch,175,Legend3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,70,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,72,Curio Heights,Branch,173,Legend3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,70,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,73,Observatory,Branch,178,Legend3,38060000,40150000,,,,,,,1,70,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,74,Prism Terrace,Branch,188,Legend3,45790000,48310000,,,,,,,1,75;70,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,75,Laughing Isle,Branch,190,Legend3,54550000,57550000,,,,,,Building(8649) x1 needs Brick Switch(327),1,74,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,76,Harpadia XIV,Main,178,Legend3,38210000,40310000,180,,,HarpadyAct9-2>=1;HarpadyAct9-4>=1,,,0,70;83;0,530,(story 'HarpadyAct9-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (5 dialog lines in TbDialogInfo)) AND story 'HarpadyAct9-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (12 dialog lines in TbDialogInfo))) AND player level 
+19,77,Eerie Statue IV,Branch,176,Legend3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,0,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,78,Painted Terrace,Branch,187,Legend3,43210000,45590000,,,,,,,1,0,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,79,Joysky Promenade,Branch,189,Legend3,47850000,50480000,,,,,,,1,81;0,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,80,House of Giggles,Branch,187,Legend3,,,,,,,,Boulder Blockade(8629) x1 needs Magic Drill(322),1,81,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,81,Balloonrise Isle,Branch,190,Legend3,55060000,58090000,,,,,,,1,82;80;79,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,82,Dreamward Haven,Branch,190,Legend3,59690000,62980000,,,,,,,1,81,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,83,Harpadia XV,Main,179,Legend3,38710000,40840000,182,19:76,100,,,,0,76;85;86;84,530,map 19 region 76 progress >= 100% [V] AND player level >= 182 [V]
+19,84,Titan's Balloon,Branch,186,Legend3,42180000,44500000,184,,,HarpadyAct10-6>=1,,,0,83,70,(story 'HarpadyAct10-6' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (37 dialog lines in TbDialogInfo)) AND player level >=184 [V]) AND player level >= 184 [V]
+19,85,Block Terrace,Branch,188,Legend3,43730000,46130000,,,,,,,1,83,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,86,Mischief Cloudway,Branch,190,Legend3,48880000,51570000,,,,,,,1,83;87,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,87,Floating Funland,Branch,190,Legend3,60210000,63520000,,,,,,,1,86,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,88,Harpadia XVI,Main,181,Legend3,39740000,41920000,184,,,,,,0,93;90;91;89,480,player level >= 184 [V]
+19,89,Wonder Terrace,Branch,188,Legend3,46820000,49400000,,,,,,,1,88,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,90,Joyride Terrace,Branch,190,Legend3,53510000,56460000,,,,,,,1,88,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,91,Skycloud Haven,Branch,190,Legend3,57120000,60270000,,,,,,,1,88;92,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,92,Missile Nest,Branch,190,Legend3,64850000,68420000,,,,,,,1,91,320,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,93,Harpadia XVII,Main,183,Legend3,40760000,43010000,186,19:88,100,,,,0,110;101;94;98;95;96;88,380,map 19 region 88 progress >= 100% [V] AND player level >= 186 [V]
+19,94,Stargazer Heights,Branch,190,Legend3,,,,,,,,,1,93,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,95,Starfall City,Branch,188,Legend3,45270000,47770000,,19:93,100,,,,0,93,170,map 19 region 93 progress >= 100% [V]
+19,96,Sweetdream Isle,Branch,190,Legend3,49910000,52650000,,,,,,,1,93;97,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,97,Nebula Vault,Branch,188,Legend3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,96,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,98,Mirthmourne Hall,Branch,190,Legend3,56090000,59170000,,,,,,,1,99;100;93,370,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,99,Blissbound Isle,Branch,188,Legend3,,,,,,,,Building(8649) x1 needs Brick Switch(327),1,98,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,100,Fancyfree Isle,Branch,190,Legend3,65360000,68960000,,,,,,,1,98,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,101,Harpadia XVIII,Main,185,Legend3,41800000,44100000,188,,,HarpadyAct11-3>=1;HarpadyAct11-8>=1,,,0,102;103;104;93,490,(story 'HarpadyAct11-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (12 dialog lines in TbDialogInfo)) AND story 'HarpadyAct11-8' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (6 dialog lines in TbDialogInfo))) AND player leve
+19,102,Eerie Statue V,Branch,183,Legend3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,101,20,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,103,Dreamspell Terrace,Branch,189,Legend3,47330000,49940000,,,,,,,1,101,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,104,Feast Plaza,Branch,190,Legend3,51450000,54290000,,,,,,,1,105;101,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,105,Playgrounds,Branch,190,Legend3,55570000,58630000,,,,,,,1,106;104,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,106,Enigma Circle,Branch,190,Legend3,66400000,70050000,,,,,,,1,105,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,107,Treasure Works,Branch,162,Legend1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,2,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,108,Glee Vault,Branch,160,Legend1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,21,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,109,Phantom Sea,Branch,188,Legend3,,,,,,,,,1,,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,110,Voyage Harbor,Branch,186,Legend3,,,,,,,,,1,93,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+19,111,Armory Workshop,Branch,184,Legend3,,,,,,,,,1,59,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,0,Ignis I,Main,190,Angel1,58450000,61670000,,,,,,,0,4;2;1,470,none in table [V]
+21,1,Frostprism Spire,Branch,190,Angel1,62110000,65530000,,,,,,,1,0,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,2,Frostwhisper Halls,Branch,191,Angel1,77420000,81680000,,,,,,,1,3;0,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,3,Frostfall Cliff,Branch,191,Angel1,,,,,,,,Gate(8657) x1 needs Flame Hammer(328),1,2,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,4,Ignis II,Main,190,Angel1,65770000,69390000,,,,IgnisAct1-2>=1;IgnisAct1-4>=1,,,0,11;6;7;5;0,430,(story 'IgnisAct1-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (21 dialog lines in TbDialogInfo)) AND story 'IgnisAct1-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (7 dialog lines in TbDialogInfo)))
+21,5,Frost Enigma I,Branch,190,Angel1,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),0,4,10,ForbidExplore flag set [V]
+21,6,Snowblind Abyss,Branch,197,Angel1,87550000,92370000,,,,,,,1,4,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,7,Howling Rift,Branch,195,Angel1,81770000,86270000,,,,,,,1,4;8,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,8,Frost Crevasse,Branch,198,Angel1,94790000,100010000,,,,,,,1,7;9,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,9,Everfrost Plains,Branch,207,Angel1,110720000,116810000,,,,,,,1,10;8,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,10,Frost Vault,Branch,207,Angel1,,,,,,,,,1,9,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,11,Ignis III,Main,190,Angel1,74850000,78970000,192,21:4,100,,,,0,16;12;14;4,400,map 21 region 4 progress >= 100% [V] AND player level >= 192 [V]
+21,12,Chillblade Plains,Branch,197,Angel1,93340000,98480000,,,,,,,1,11;13,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,13,Snowbound Vault,Branch,197,Angel1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,12,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,14,Frostforged Altar,Branch,197,Angel1,,,,,,,,,1,11,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,15,Frostflame City,Branch,195,Angel1,,,,,,,,,1,28,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,16,Ignis IV,Main,190,Angel1,76870000,81100000,194,21:11,100,,,,0,22;18;17;11,480,map 21 region 11 progress >= 100% [V] AND player level >= 194 [V]
+21,17,Blazing Vault,Branch,190,Angel1,,,,,,,,,1,16,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,18,Inferno Pit,Branch,197,Angel1,90440000,95420000,,,,,,,1,21;19;16;20,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,19,Dragonbreath Pass,Branch,197,Angel1,,,,,,,,Gate(8658) x1 needs Frost Hammer(329),1,18,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,20,Scorched Plains,Branch,205,Angel1,103480000,109180000,,,,,,,1,18,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,21,Molten Altar,Branch,205,Angel1,,,,,,,,,1,18,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,22,Ignis V,Main,192,Angel1,78940000,83290000,196,21:16,100,,,,0,27;24;23;26;16;28,470,map 21 region 16 progress >= 100% [V] AND player level >= 196 [V]
+21,23,Blackrock Ruins,Branch,192,Angel1,78870000,83210000,,21:22,100,,,,0,22,240,map 21 region 22 progress >= 100% [V]
+21,24,Sunfall Crater,Branch,197,Angel1,91890000,96950000,,,,,,,1,25;22,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,25,Molten Wastes,Branch,214,Angel1,122290000,129030000,,,,,,,1,24,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,26,Blastflame Lair,Branch,200,Angel1,97690000,103070000,,,,,,,1,22,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,27,Ash Graveyard,Branch,202,Angel1,100580000,106120000,,,,,,,1,22,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,28,Ignis VI,Main,195,Angel1,85520000,90220000,198,,,IgnisAct2-5>=1;IgnisAct3-2>=1,,,0,22;30;29;15;35,410,(story 'IgnisAct2-5' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (9 dialog lines in TbDialogInfo)) AND story 'IgnisAct3-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (6 dialog lines in TbDialogInfo))) AND player level >= 19
+21,29,Scorched Valley,Branch,207,Angel1,106370000,112220000,,,,,,,1,33;28,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,30,Ironbrand Peaks,Branch,198,Angel1,96240000,101540000,,,,,,,1,31;28,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,31,Bloodboil Lake,Branch,208,Angel1,115060000,121390000,,,,,,,1,32;34;30,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,32,Burning Wastes,Branch,220,Angel1,152700000,161110000,,,,,,,1,31,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,33,Charred Pass,Branch,220,Angel1,,,,,,,,Gate(8658) x1 needs Frost Hammer(329),1,29,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,34,Ember Vault,Branch,220,Angel1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,31,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,35,Ignis VII,Main,196,Angel2,87390000,92200000,200,,,IgnisAct4-2>=1,,,0,28;36;37;38;40,340,story 'IgnisAct4-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (16 dialog lines in TbDialogInfo)) AND player level >= 200 [V]
+21,36,Silent Tundra ,Branch,206,Angel2,104930000,110710000,,,,,,,1,35,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,37,Frozen Falls ,Branch,206,Angel2,,,,,,,,Gate(8657) x1 needs Flame Hammer(328),1,35,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,38,Frostbriar Plains,Branch,201,Angel2,99130000,104590000,,,,,,,1,35;39,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,39,Azure Bulwark,Branch,218,Angel2,129530000,136660000,,,,,,,1,38,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,40,Ignis VIII,Main,197,Angel2,94680000,99900000,,21:35,100,,,,0,46;45;35;42;41;43,390,map 21 region 35 progress >= 100% [V]
+21,41,,Branch,197,Angel2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),0,40,20,ForbidExplore flag set [V]
+21,42,Everfrost Sanctum,Branch,197,Angel2,89000000,93900000,,,,,,,1,40,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,43,Winter's Eye,Branch,215,Angel2,123740000,130550000,,,,,,,1,40;44,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,44,Frozen Heart,Branch,220,Angel2,167180000,176380000,,,,,,,1,43,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,45,Frostbone Abyss,Branch,218,Angel2,132430000,139720000,,,,,,,1,40,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,46,Ignis IX,Main,199,Angel2,97630000,103000000,202,,,IgnisAct5-3>=1;IgnisAct5-7>=1,,,0,51;53;47;50;40,600,(story 'IgnisAct5-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (20 dialog lines in TbDialogInfo)) AND story 'IgnisAct5-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo))) AND player level >= 
+21,47,Ashen Wastes,Branch,208,Angel2,113610000,119860000,,,,,,,1,46;48,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,48,Crucible Grounds,Branch,218,Angel2,135330000,142780000,,,,,,,1,47,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,49,Infernal Throne,Branch,203,Angel2,102030000,107650000,,,,IgnisAct6-3>=1,,,0,53,160,story 'IgnisAct6-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (19 dialog lines in TbDialogInfo))
+21,50,Everburn Vault,Branch,218,Angel2,,,,,,,,,1,46,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,51,Crimson Halls,Branch,209,Angel2,116510000,122920000,,,,,,,1,52;46,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,52,Purgatory Gate,Branch,220,Angel2,154140000,162630000,,,,,,,1,51,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,53,Ignis X,Main,201,Angel2,99880000,105380000,204,,,IgnisAct6-1>=1,,,0,49;55;46;54;60,440,story 'IgnisAct6-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (10 dialog lines in TbDialogInfo)) AND player level >= 204 [V]
+21,54,Scorchmark Pass,Branch,212,Angel2,119400000,125980000,,,,,,,1,53,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,55,Sunblind Wastes,Branch,216,Angel2,125190000,132080000,,,,,,,1,107;56;53,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,56,Blazing Tunnels,Branch,220,Angel2,151250000,159580000,,,,,,,1,55;57,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,57,Flamehowl Canyon,Branch,220,Angel2,175870000,185550000,,,,,,,1,58;56,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,58,Ash Courtyard,Branch,220,Angel2,,,,,,,,Gate(8658) x1 needs Frost Hammer(329),1,57,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,59,Sealed Expanse,Branch,209,Angel3,,,,,,,,,1,73,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,60,Ignis XI,Main,203,Angel2,102070000,107690000,206,,,IgnisAct6-3>=1;IgnisAct6-7>=1,,,0,53;64;61;66,450,(story 'IgnisAct6-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (19 dialog lines in TbDialogInfo)) AND story 'IgnisAct6-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (20 dialog lines in TbDialogInfo))) AND player level >= 
+21,61,Eternal Frost,Branch,211,Angel2,117950000,124450000,,,,,,,1,62;60;63,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,62,Frigid Sanctuary,Branch,211,Angel2,,,,,,,,Gate(8657) x1 needs Flame Hammer(328),1,61,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,63,Winter Vault,Branch,211,Angel2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,61,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,64,Winter's Maw,Branch,207,Angel2,107820000,113750000,,,,,,,1,60;65,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,65,Northern Wastes,Branch,220,Angel2,157040000,165690000,,,,,,,1,64,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,66,Ignis XII,Main,205,Angel2,104310000,110050000,208,21:60,100,,,,0,60;68;67;109;71;72,500,map 21 region 60 progress >= 100% [V] AND player level >= 208 [V]
+21,67,Silent Snows,Branch,207,Angel2,109270000,115280000,,,,,,,1,79;66,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,68,Snowdrift Path,Branch,217,Angel2,128090000,135140000,,,,,,,1,66;69,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,69,Pristine Valley,Branch,220,Angel2,149800000,158050000,,,,,,,1,68;70,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,70,Frostscale Coast,Branch,220,Angel2,180200000,190120000,,,,,,,1,69,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,71,Aurora Cliff,Branch,220,Angel2,,,,,,,,,1,66;108,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,72,Lunar Palace,Branch,207,Angel2,112170000,118340000,,,,,,,1,66,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,73,Ignis XIII,Main,207,Angel3,113210000,119450000,,,,,,,1,77;74;59,480,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+21,74,Paradox Plains ,Branch,217,Angel3,126640000,133610000,,,,,,,1,75;73;76,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,75,Tangled Ravine,Branch,219,Angel3,141120000,148890000,,,,,,,1,74,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,76,Oblivion Wastes,Branch,220,Angel3,158490000,167220000,,,,,,,1,74,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,77,Ignis XIV,Main,209,Angel3,116560000,122980000,,,,IgnisAct7-7>=1,,,0,80;82;78;73;83,430,story 'IgnisAct7-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (54 dialog lines in TbDialogInfo))
+21,78,Chaos Maw,Branch,220,Angel3,146910000,154990000,,,,,,,1,77,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,79,,Branch,207,Angel2,,,,,,,,PuzzleTerminal(6502) x1 needs Golden Beetle(325),0,67,10,ForbidExplore flag set [V]
+21,80,Chaos Veins,Branch,219,Angel3,139670000,147360000,,,,,,,1,81;77,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,81,Mutant Lair,Branch,220,Angel3,172970000,182490000,,,,,,,1,80,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,82,Faded Vault,Branch,220,Angel3,,,,,,,,,1,77,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,83,Ignis XV,Main,211,Angel3,119140000,125700000,212,,,IgnisAct8-1>=1,,,0,77;84;85;89,450,story 'IgnisAct8-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (9 dialog lines in TbDialogInfo)) AND player level >= 212 [V]
+21,84,Scarlet Wedge,Branch,213,Angel3,120850000,127510000,,,,,,,1,83,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,85,Oblivion Halls,Branch,218,Angel3,130980000,138190000,,,,,,,1,86;83,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,86,Dark Abyss,Branch,220,Angel3,159940000,168750000,,,,,,,1,87;85,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,87,Oblivion Cradle,Branch,220,Angel3,185990000,196230000,,,,,,,1,86,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,88,Whispering Halls,Branch,220,Angel3,148350000,156520000,,,,,,,1,90,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,89,Ignis XVI,Main,213,Angel3,121690000,128390000,214,21:83,100,,,,0,83;90;92;95,470,map 21 region 83 progress >= 100% [V] AND player level >= 214 [V]
+21,90,Ruinous Path,Branch,218,Angel3,133880000,141250000,,,,,,,1,88;91;89,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,91,Entropy Vault,Branch,220,Angel3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,90,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,92,Shadow Halls,Branch,218,Angel3,136780000,144310000,,,,,,,1,93;89,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,93,Terminus Canyon,Branch,220,Angel3,155590000,164160000,,,,,,,1,94;92,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,94,End Ruins,Branch,220,Angel3,170070000,179430000,,,,,,,1,93,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,95,Ignis XVII,Main,215,Angel3,124300000,131140000,216,21:89,100,,,,0,89;96;100;98;99,390,map 21 region 89 progress >= 100% [V] AND player level >= 216 [V]
+21,96,Twisted Maw,Branch,220,Angel3,145460000,153460000,,,,,,,1,95;97,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,97,Shadowrend Wastes,Branch,220,Angel3,162830000,171790000,,,,,,,1,96,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,98,Lost Vault,Branch,220,Angel3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,95,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,99,Frostflame Tombs,Branch,220,Angel3,188890000,199290000,,,,,,,1,95,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,100,Ignis XVIII,Main,217,Angel3,128820000,135910000,218,,,IgnisAct8-4>=1,,,0,101;106;95;102;103,410,story 'IgnisAct8-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (10 dialog lines in TbDialogInfo)) AND player level >= 218 [V]
+21,101,Deathwhisper Realm,Branch,219,Angel3,142570000,150420000,,,,,,,1,100,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,102,Gate of Genesis,Branch,218,Angel3,138220000,145830000,,,,,,,1,100,80,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,103,Chaos Halls,Branch,220,Angel3,144020000,151940000,,,,,,,1,100;104,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,104,Turbulent Lands,Branch,220,Angel3,168620000,177900000,,,,,,,1,105;103,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,105,Void Sanctuary,Branch,220,Angel3,193230000,203870000,,,,,,,1,104,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,106,Frostflame Peak,Branch,220,Angel3,,,,,,IgnisAct8-8>=1,,,0,100,80,story 'IgnisAct8-8' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (14 dialog lines in TbDialogInfo))
+21,107,Purged Lands,Branch,216,Angel2,,,,,,,,,1,55,200,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+21,108,Azure Mirror,Branch,220,Angel2,,,,,,,,,0,71,60,ForbidExplore flag set [V]
+21,109,Frostflame Bridge,Branch,207,Angel3,,,,,,,,,1,66,50,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,0,,Main,220,Godtouched1_1,151290000,159620000,,,,,,,0,3;1;2,360,none in table [V]
+23,1,,Branch,220,Godtouched1_1,202310000,213450000,,,,,,,1,0,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,2,,Branch,225,Godtouched1_1,217230000,229190000,,,,,,,1,0,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,3,,Main,220,Godtouched1_1,168570000,177850000,,,,AperixAct2-2>=1,,,0,7;10;6;4;0;5,490,story 'AperixAct2-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (21 dialog lines in TbDialogInfo))
+23,4,Tempest Spire,Branch,220,Godtouched1_1,162460000,171400000,,,,AperixAct2-5>=1,,,0,3,80,story 'AperixAct2-5' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo))
+23,5,,Branch,229,Godtouched1_1,,,,,,,,,1,,130,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,6,,Branch,229,Godtouched1_1,,,,,,,,Gate(8664) x1 needs 幻乐小号(317),1,3,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,7,,Branch,224,Godtouched1_1,213500000,225260000,,,,,,,1,8;3,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,8,,Branch,228,Godtouched1_1,243340000,256730000,,,,,,,1,9;7,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,9,,Branch,237,Godtouched1_1,288100000,303960000,,,,,,,1,8,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,10,,Main,220,Godtouched1_1,196380000,207190000,222,,,AperixAct2-5>=1;AperixAct2-7>=1,,,0,16;13;11;12;3,350,(story 'AperixAct2-5' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (11 dialog lines in TbDialogInfo)) AND story 'AperixAct2-7' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (8 dialog lines in TbDialogInfo))) AND player level >=
+23,11,,Branch,220,Godtouched1_1,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,10,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,12,Crystal Wastes,Branch,227,Godtouched1_1,235880000,248870000,,,,,,,1,10,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,13,,Branch,226,Godtouched1_1,220960000,233120000,,,,,,,1,15;14;10,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,14,,Branch,226,Godtouched1_1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,13,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,15,,Branch,236,Godtouched1_1,269450000,284290000,,,,,,,1,13,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,16,,Main,220,Godtouched1_1,202060000,213180000,224,,,,,,0,18;21;10;19,370,player level >= 224 [V]
+23,17,,Branch,233,Godtouched1_1,261990000,276410000,,,,,,,1,19,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,18,,Branch,228,Godtouched1_1,247080000,260680000,,,,,,,1,16,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,19,,Branch,227,Godtouched1_1,232150000,244930000,,,,,,,1,16;17;20,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,20,,Branch,237,Godtouched1_1,273180000,288220000,,,,,,,1,19,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,21,,Main,222,Godtouched1_1,207810000,219250000,226,,,AperixAct3-1>=1,,,0,23;24;22;16;101,470,story 'AperixAct3-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (22 dialog lines in TbDialogInfo)) AND player level >= 226 [V]
+23,22,Tidal Shrine,Branch,221,Godtouched1_1,206050000,217390000,,,,,,,1,21,90,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,23,,Branch,231,Godtouched1_1,254530000,268540000,,,,,,,1,21,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,24,Azure Shore,Branch,227,Godtouched1_1,228430000,241000000,,,,,,,1,26;21,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,25,,Branch,227,Godtouched1_1,,,,,,,,Gate(8663) x1 needs 宝石锤(318),1,26,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,26,,Branch,232,Godtouched1_1,258260000,272480000,,,,,,,1,27;25;24,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,27,,Branch,250,Godtouched1_1,373890000,394470000,,,,,,,1,26,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,28,,Main,224,Godtouched1_1,213680000,225440000,228,,,AperixAct4-1>=1,,,0,30;29;32;101;34,410,story 'AperixAct4-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (21 dialog lines in TbDialogInfo)) AND player level >= 228 [V]
+23,29,,Branch,237,Godtouched1_1,284370000,300020000,,,,,,,1,28,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,30,,Branch,228,Godtouched1_1,239610000,252800000,,,,,,,1,28,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,31,,Branch,237,Godtouched1_1,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,32,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,32,,Branch,237,Godtouched1_1,276910000,292150000,,,,,,,1,31;28;33,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,33,,Branch,243,Godtouched1_1,310480000,327570000,,,,,,,1,32,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,34,,Main,225,Godtouched1_2,216580000,228500000,,,,,,,1,28;36;37;40,430,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+23,35,Ember Citadel,Branch,227,Godtouched1_2,224700000,237070000,,,,,,,1,40,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,36,,Branch,247,Godtouched1_2,,,,,,,,,1,34,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,37,,Branch,248,Godtouched1_2,336590000,355120000,,,,,,,1,38;34;39,320,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,38,,Branch,248,Godtouched1_2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,37,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,39,,Branch,248,Godtouched1_2,340310000,359050000,,,,,,,1,37,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,40,,Main,228,Godtouched1_2,243000000,256380000,,,,AperixAct5-1after>=1,,,0,34;42;45;35;41,380,story 'AperixAct5-1after' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (42 dialog lines in TbDialogInfo))
+23,41,,Branch,241,Godtouched1_2,303020000,319700000,,,,,,,1,40,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,42,,Branch,240,Godtouched1_2,299290000,315760000,,,,,,,1,43;40,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,43,,Branch,247,Godtouched1_2,329120000,347240000,,,,,,,1,44;42,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,44,,Branch,250,Godtouched1_2,441020000,465300000,,,,,,,1,43,280,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,45,,Main,230,Godtouched1_2,254060000,268050000,232,,,AperixAct5-4>=1,,,0,47;40;51;48,430,story 'AperixAct5-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (13 dialog lines in TbDialogInfo)) AND player level >= 232 [V]
+23,46,Terra Colosseum,Branch,234,Godtouched1_2,265720000,280340000,,,,AperixAct6-3>=1,,,0,51,80,story 'AperixAct6-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (3 dialog lines in TbDialogInfo))
+23,47,,Branch,239,Godtouched1_2,295560000,311830000,,,,,,,1,45,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,48,,Branch,249,Godtouched1_2,362690000,382660000,,,,,,,1,45;50;49,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,49,,Branch,249,Godtouched1_2,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,48,150,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,50,,Branch,249,Godtouched1_2,366420000,386590000,,,,,,,1,48,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,51,,Main,232,Godtouched1_2,260050000,274360000,234,,,AperixAct6-2>=1,,,0,53;45;52;56;46,410,story 'AperixAct6-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (10 dialog lines in TbDialogInfo)) AND player level >= 234 [V]
+23,52,,Branch,232,Godtouched1_2,,,,,,,,Gate(8664) x1 needs 幻乐小号(317),1,60;51,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,53,,Branch,237,Godtouched1_2,280640000,296090000,,,,,,,1,54;51,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,54,,Branch,246,Godtouched1_2,321660000,339370000,,,,,,,1,55;53,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,55,,Branch,250,Godtouched1_2,463400000,488910000,,,,,,,1,54,330,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,56,,Main,234,Godtouched1_2,266040000,280690000,236,,,AperixAct6-3>=1;AperixAct6-6>=1,,,0,51;61;59;57,420,(story 'AperixAct6-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (3 dialog lines in TbDialogInfo)) AND story 'AperixAct6-6' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (20 dialog lines in TbDialogInfo))) AND player level >=
+23,57,,Branch,242,Godtouched1_2,306740000,323630000,,,,,,,1,56,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,58,,Branch,250,Godtouched1_2,392530000,414130000,,,,,,,1,59,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,59,,Branch,242,Godtouched1_2,,,,,,,,Gate(8663) x1 needs 宝石锤(318),1,56;58,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,60,,Branch,250,Godtouched1_2,414910000,437750000,,,,,,,1,52,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,61,,Main,236,Godtouched1_2,272150000,287130000,238,,,AperixAct7-1>=1,,,0,56;62;64;63;67,420,story 'AperixAct7-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (21 dialog lines in TbDialogInfo)) AND player level >= 238 [V]
+23,62,,Branch,236,Godtouched1_2,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,61,10,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,63,,Branch,250,Godtouched1_2,377610000,398400000,,,,,,,1,61,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,64,,Branch,250,Godtouched1_2,370150000,390520000,,,,,,,1,65;61,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,65,,Branch,250,Godtouched1_2,381340000,402330000,,,,,,,1,66;64,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,66,,Branch,250,Godtouched1_2,496960000,524310000,,,,,,,1,65,300,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,67,,Main,237,Godtouched1_3,289720000,305670000,,,,,,,1,61;72;71;68,360,Main region with no condition in table; opens by adjacency/level rule not in tables [U]
+23,68,,Branch,248,Godtouched1_3,355240000,374790000,,,,,,,1,67;69;70,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,69,,Branch,248,Godtouched1_3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,68,100,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,70,,Branch,250,Godtouched1_3,459670000,484970000,,,,,,,1,68,270,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,71,,Main,239,Godtouched1_3,298750000,315200000,,,,AperixAct7-4>=1;AperixAct8-1>=1,,,0,67;74;73;76,420,(story 'AperixAct7-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (9 dialog lines in TbDialogInfo)) AND story 'AperixAct8-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (5 dialog lines in TbDialogInfo)))
+23,72,Dawn Sanctum,Branch,238,Godtouched1_3,291830000,307900000,,,,AperixAct7-4>=1,,,0,67,80,story 'AperixAct7-4' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (9 dialog lines in TbDialogInfo))
+23,73,Gilded Wilds,Branch,250,Godtouched1_3,444750000,469230000,,,,,,,1,71,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,74,,Branch,247,Godtouched1_3,332860000,351180000,,,,,,,1,75;71,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,75,,Branch,250,Godtouched1_3,474580000,500710000,,,,,,,1,74,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,76,,Main,241,Godtouched1_3,305620000,322440000,242,,,AperixAct8-2>=1,,,0,71;79;80;77,450,story 'AperixAct8-2' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (27 dialog lines in TbDialogInfo)) AND player level >= 242 [V]
+23,77,,Branch,250,Godtouched1_3,418640000,441690000,,,,,,,1,76;78,260,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,78,,Branch,250,Godtouched1_3,,,,,,,,,1,77,160,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,79,,Branch,248,Godtouched1_3,344040000,362980000,,,,,,,1,76,220,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,80,,Main,243,Godtouched1_3,312420000,329620000,244,,,AperixAct8-3>=1,,,0,76;81;89;83;88,400,story 'AperixAct8-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (13 dialog lines in TbDialogInfo)) AND player level >= 244 [V]
+23,81,,Branch,250,Godtouched1_3,485780000,512520000,,,,,,,1,80;82,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,82,,Branch,250,Godtouched1_3,,,,,,,,Gate(8638) x1 needs Gateway Key(320),1,81,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,83,,Branch,250,Godtouched1_3,385070000,406270000,,,,,,,1,85;84,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,84,,Branch,250,Godtouched1_3,,,,,,,,Gate(8664) x1 needs 幻乐小号(317),1,86;83,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,85,,Branch,250,Godtouched1_3,388800000,410200000,,,,,,,1,87;83,290,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,86,,Branch,250,Godtouched1_3,426100000,449550000,,,,,,,1,84,180,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,87,,Branch,250,Godtouched1_3,493230000,520380000,,,,,,,1,85,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,88,Eclipsed Hollow,Branch,244,Godtouched1_3,314210000,331510000,,,,,,,1,,170,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,89,,Main,245,Godtouched1_3,319330000,336910000,246,,,AperixAct9-3>=1,,,0,80;91;95;92;96,340,story 'AperixAct9-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (38 dialog lines in TbDialogInfo)) AND player level >= 246 [V]
+23,90,,Branch,250,Godtouched1_3,455940000,481040000,,,,,,,1,98,250,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,91,,Branch,249,Godtouched1_3,,,,,,,,PuzzleTerminal(6501) x1 needs Golden Beetle(325),1,89,30,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,92,,Branch,250,Godtouched1_3,452200000,477100000,,,,,,,1,89;93;94,240,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,93,,Branch,250,Godtouched1_3,,,,,,,,Gate(8663) x1 needs 宝石锤(318),1,92,110,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,94,,Branch,250,Godtouched1_3,467130000,492840000,,,,,,,1,92,310,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,95,,Main,247,Godtouched1_3,333800000,352170000,248,,,AperixAct10-1>=1;AperixAct10-3>=1,,,0,98;89;103;97;102,440,(story 'AperixAct10-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (29 dialog lines in TbDialogInfo)) AND story 'AperixAct10-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (47 dialog lines in TbDialogInfo))) AND player level
+23,96,Meteorfall Fortress,Branch,249,Godtouched1_3,358960000,378720000,,,,AperixAct10-1>=1,,,0,89,60,story 'AperixAct10-1' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (29 dialog lines in TbDialogInfo))
+23,97,,Branch,250,Godtouched1_3,407450000,429880000,,,,,,,1,95,210,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,98,,Branch,250,Godtouched1_3,399990000,422010000,,,,,,,1,99;90;95,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,99,,Branch,250,Godtouched1_3,422370000,445620000,,,,,,,1,100;98,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,100,,Branch,250,Godtouched1_3,500700000,528260000,,,,,,,1,99,230,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,101,,Branch,221,Godtouched1_1,,,,,,AperixAct3-3>=1,,,0,21;28,50,story 'AperixAct3-3' played >=1 [V] (set by: no TbMapTalkInfo row; trigger is a stage/script event [U] (12 dialog lines in TbDialogInfo))
+23,102,,Branch,250,Godtouched1_3,,,,,,,,,1,95,190,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"
+23,103,,Branch,250,Godtouched2_1,,,,,,,,Stele(6168) x1 needs 高能宝石·风(2243)+高能宝石·水(2244)+高能宝石·地(2245)+高能宝石·火(2246)+高能宝石·光(2247)+高能宝石·暗(2248),1,95,120,"Branch: no condition in table; reached through adjacent regions (rule [U], client code not traced)"

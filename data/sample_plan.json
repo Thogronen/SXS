@@ -1,0 +1,113 @@
+{
+  "at": "server day 12, 08:00",
+  "day": 12,
+  "level": 70,
+  "level_end": 72,
+  "today": "Push to Aqualis III",
+  "today_how": "Start by promoting",
+  "today_by": "",
+  "times_assumed": false,
+  "steps": [
+    {
+      "id": "promote",
+      "do": "Promote to Expert I",
+      "how": "Hand in 5 Spiky Ball, 50 Copper Rose, 64,800 Rolla. You're at the level cap, so you gain no XP until you do",
+      "why": "",
+      "cost": {},
+      "by": "",
+      "time": "",
+      "tone": "yellow",
+      "n": 1
+    },
+    {
+      "id": "bed",
+      "do": "Claim the Bed",
+      "how": "Now its 222,226 XP isn't lost to the level cap",
+      "why": "",
+      "cost": {},
+      "by": "",
+      "time": "",
+      "tone": "blue",
+      "n": 2
+    },
+    {
+      "id": "gather",
+      "do": "Gather Battle Essence",
+      "how": "Spend your Stamina on it before you upgrade",
+      "why": "",
+      "cost": {},
+      "by": "",
+      "time": "",
+      "tone": "blue",
+      "n": 3
+    },
+    {
+      "id": "upgrade",
+      "do": "Upgrade gear to +47, then skills to 55",
+      "how": "Use what you just gathered",
+      "why": "",
+      "cost": {},
+      "by": "",
+      "time": "",
+      "tone": "blue",
+      "n": 4
+    },
+    {
+      "id": "clear",
+      "do": "Push up to Aqualis III",
+      "how": "15 regions to clear on the way",
+      "why": "",
+      "cost": {},
+      "by": "",
+      "time": "",
+      "tone": "blue",
+      "n": 5
+    }
+  ],
+  "today_list": [
+    {
+      "id": "vault",
+      "do": "Claim the free 30 Stamina at the Vault",
+      "lost_if_skipped": true
+    },
+    {
+      "id": "dungeon",
+      "do": "Claim your Daily Dungeon rewards",
+      "lost_if_skipped": true
+    },
+    {
+      "id": "arena",
+      "do": "Use your 5 free Arena challenges",
+      "lost_if_skipped": true
+    },
+    {
+      "id": "guild",
+      "do": "Make your free Guild donation",
+      "lost_if_skipped": true
+    },
+    {
+      "id": "crucible",
+      "do": "Claim the Crucible of Hieromon reward",
+      "lost_if_skipped": true
+    }
+  ],
+  "notices": [],
+  "goals": [
+    {
+      "name": "Reach Expert I",
+      "next_step": 1
+    }
+  ],
+  "bot": null,
+  "season": {
+    "season": 1,
+    "progression_score": 0,
+    "projected_score": 0,
+    "grade": 1,
+    "primostars_base": 10,
+    "primostars_est": 10,
+    "primostars_status": "A (raw SourceStarRateMatrial divisor /1000 unverified in game)",
+    "astral_pact_levels_from_0": 2,
+    "next_grade_needs": "Grade 2 needs 13,000 more pts (13,000 total)"
+  }
+}

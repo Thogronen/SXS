@@ -1,0 +1,18 @@
+ChestGachaId,Order,MapClassId,Island,PoolName,TotalRelics,Blue,Purple,Orange,Gold,SetsInPool,BlueSets,PurpleSets,OrangeSets,GoldSets,AvgSetScore,TotalSetScore
+11,1,11,Verdantglade,Sylvan Relics,70,20,20,20,10,15,5,5,5,0,111.4,1670.5
+21,2,12,Cinder Ridge,Machina Trove,70,20,20,20,10,15,5,5,5,0,117.1,1757.0
+31,3,13,Aqualis,Ukiyo Tales,70,20,20,20,10,15,5,5,5,0,109.1,1636.8
+41,4,14,Loong Haven,Celestial Crafts,80,20,20,20,20,17,5,5,5,2,97.2,1652.5
+42,5,14,Loong Haven,Ethereal Oracle,80,20,20,20,20,20,5,5,5,5,104.2,2083.5
+51,6,17,Aethyris,Aurora Pact,80,20,20,20,20,20,5,5,5,5,97.1,1942.2
+52,7,17,Aethyris,Starfall Covenant,80,20,20,20,20,20,5,5,5,5,106.4,2128.5
+53,8,17,Aethyris,Gloomlit Tenet,80,20,20,20,20,20,5,5,5,5,101.9,2037.5
+61,9,19,Harpadia,Jocular Feast,80,20,20,20,20,20,5,5,5,5,109.8,2195.8
+62,10,19,Harpadia,Absurd Comedy,80,20,20,20,20,20,5,5,5,5,111.5,2229.8
+63,11,19,Harpadia,Wondrous Musing,80,20,20,20,20,20,5,5,5,5,106.3,2126.5
+71,12,21,Ignis,Frostfire Waltz,80,20,20,20,20,20,5,5,5,5,101.1,2021.2
+72,13,21,Ignis,Frostfire Rhapsody,80,20,20,20,20,20,5,5,5,5,102.1,2041.2
+73,14,21,Ignis,Equilibrium Axiom,80,20,20,20,20,20,5,5,5,5,98.2,1963.8
+81,15,23,Aeperis,Prismatic Radiance,80,20,20,20,20,20,5,5,5,5,102.7,2054.5
+82,16,23,Aeperis,Everlasting Covenant,80,20,20,20,20,20,5,5,5,5,103.1,2061.8
+83,17,23,Aeperis,Hallowed Verses,80,20,20,20,20,20,5,5,5,5,101.0,2020.5

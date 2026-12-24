@@ -1,0 +1,4 @@
+skill_id,name,element,status_id,counter_entity,factor,fixed,rank_curve,by_def,chance,charges,turns,source,ref
+10083,Light Sword Array,,24378,12000,0.7532,0.7532,2010,0,1,4,99,db-entity,"counterattack entity 12000 from status 24378 (SkillAttack1=0.7532, rank_curve=2010)"
+10136,Prism Aegis,,24542,12855,0.7684,0.7684,2010,1,1,99,2,db-entity,"counterattack entity 12855 from status 24542 (SkillAttack1=0.7684, rank_curve=2010)"
+10160,Counter Stance,,24182,13195,4.62,4.62,2010,1,0.3,1,2,db-entity,"counterattack entity 13195 from status 24182 (SkillAttack1=4.62, rank_curve=2010)"

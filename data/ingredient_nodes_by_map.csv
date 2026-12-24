@@ -1,0 +1,49 @@
+﻿map,map_name,tier,rule,ingredient,chance,units_per_harvest,daily_cap_harvests,respawn_seconds,areas_with_node,expected_units_per_day,expected_dawnium_per_day_standard
+11,Verdantglade,A,210,Potato,0.7,4,20,300,71,56.0,280.0
+11,Verdantglade,A,210,Sweet Potato,0.3,2,20,300,71,12.0,180.0
+11,Verdantglade,B,211,Rounberry,0.7,2,10,720,71,14.0,210.0
+11,Verdantglade,B,211,Plump Rounberry,0.3,1,10,720,71,3.0,135.0
+11,Verdantglade,C,212,Blue Bird Egg,0.7,2,5,3600,71,7.0,315.0
+11,Verdantglade,C,212,Cobalt Bird Egg,0.3,1,5,3600,71,1.5,202.5
+12,Cinder Ridge,A,210,Prickle Pear,0.7,4,20,300,82,56.0,280.0
+12,Cinder Ridge,A,210,Thorn Pear,0.3,2,20,300,82,12.0,180.0
+12,Cinder Ridge,B,211,Chestnut,0.7,2,10,720,82,14.0,210.0
+12,Cinder Ridge,B,211,Ferrous Chestnut,0.3,1,10,720,82,3.0,135.0
+12,Cinder Ridge,C,212,Oasis Star,0.7,2,5,3600,82,7.0,315.0
+12,Cinder Ridge,C,212,Oasis Nova,0.3,1,5,3600,82,1.5,202.5
+13,Aqualis,A,210,Aqua Dancer,0.7,4,20,300,92,56.0,280.0
+13,Aqualis,A,210,Dancing Leaf,0.3,2,20,300,92,12.0,180.0
+13,Aqualis,B,211,Petal Fish,0.7,2,10,720,92,14.0,210.0
+13,Aqualis,B,211,Fresh Petal Fish,0.3,1,10,720,92,3.0,135.0
+13,Aqualis,C,212,Octopus,0.7,2,5,3600,92,7.0,315.0
+13,Aqualis,C,212,Tidal Octopus,0.3,1,5,3600,92,1.5,202.5
+14,Loong Haven,A,210,Beans,0.7,4,20,300,99,56.0,280.0
+14,Loong Haven,A,210,Crunchy Beans,0.3,2,20,300,99,12.0,180.0
+14,Loong Haven,B,211,Bamboo Shoot,0.7,2,10,720,99,14.0,210.0
+14,Loong Haven,B,211,Prime Bamboo Shoot,0.3,1,10,720,99,3.0,135.0
+14,Loong Haven,C,212,Giant Claws,0.7,2,5,3600,99,7.0,315.0
+14,Loong Haven,C,212,Archclaw Crab,0.3,1,5,3600,99,1.5,202.5
+17,Aethyris,A,210,Orchid Spore,0.7,4,20,300,112,56.0,280.0
+17,Aethyris,A,210,Starlit Orchid Spore,0.3,2,20,300,112,12.0,180.0
+17,Aethyris,B,211,Cloud Conch Fillets,0.7,2,10,720,112,14.0,210.0
+17,Aethyris,B,211,Anemo Conch Fillets,0.3,1,10,720,112,3.0,135.0
+17,Aethyris,C,212,Solberry,0.7,2,5,3600,112,7.0,315.0
+17,Aethyris,C,212,Golden Solberry,0.3,1,5,3600,112,1.5,202.5
+19,Harpadia,A,210,Pumpkin,0.7,4,20,300,102,56.0,280.0
+19,Harpadia,A,210,Giant Pumpkin,0.3,2,20,300,102,12.0,180.0
+19,Harpadia,B,211,Bounceberry,0.7,2,10,720,102,14.0,630.0
+19,Harpadia,B,211,Bounceberry,0.3,1,10,720,102,3.0,135.0
+19,Harpadia,C,212,Crystal Pineapple,0.7,2,5,3600,102,7.0,315.0
+19,Harpadia,C,212,Sunlit Crystal Pineapple,0.3,1,5,3600,102,1.5,202.5
+21,Ignis,A,210,Dragon Fruit,0.7,4,20,300,97,56.0,280.0
+21,Ignis,A,210,Succulent Dragon Fruit,0.3,2,20,300,97,12.0,180.0
+21,Ignis,B,211,Frozen Shrimp,0.7,2,10,720,97,14.0,210.0
+21,Ignis,B,211,Deep-Frozen Shrimp,0.3,1,10,720,97,3.0,135.0
+21,Ignis,C,212,Cryo Berry,0.7,2,5,3600,97,7.0,315.0
+21,Ignis,C,212,Azure Cryo Berry,0.3,1,5,3600,97,1.5,202.5
+23,Aeperis,A,210,Azurite Blueberry,0.7,4,20,300,93,56.0,280.0
+23,Aeperis,A,210,Sweet Azurite Blueberry,0.3,2,20,300,93,12.0,180.0
+23,Aeperis,B,211,Obsidian Sea Cucumber,0.7,2,10,720,93,14.0,210.0
+23,Aeperis,B,211,Premium Obsidian Sea Cucumber,0.3,1,10,720,93,3.0,135.0
+23,Aeperis,C,212,Pink Diamond Fruit,0.7,2,5,3600,93,7.0,315.0
+23,Aeperis,C,212,Radiant Pink Diamond Fruit,0.3,1,5,3600,93,1.5,202.5

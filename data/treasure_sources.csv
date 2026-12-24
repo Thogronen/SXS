@@ -1,0 +1,360 @@
+treasure_id,treasure_name,quality,is_limited,shard_id,shard_name,source_count,source_tables,has_known_source
+61001,Prime Dynamo,Gold,0,63001,Prime Dynamo Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61002,Enlightenment's Fruit,Gold,0,63002,Enlightenment's Fruit Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61003,Divine Codex Vault,Gold,0,63003,Divine Codex Vault Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61004,Yata Luminary Mirror,Gold,0,63004,Yata Luminary Mirror Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61005,Horn of Abundance,Gold,0,63005,Horn of Abundance Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61006,Celestial Trigram Array,Gold,0,63006,Celestial Trigram Array Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61007,Pinnacle Radiance,Gold,0,63007,Pinnacle Radiance Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61008,Arcane Pagoda,Gold,0,63008,Arcane Pagoda Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61010,Maneki Neko,Gold,0,63010,Maneki Neko Shard,4,"TbChestInfo, TbChestInfo(Optional)",1
+61011,Golden Divine Tree,Gold,0,63011,Golden Divine Tree Shard,8,"TbChestInfo, TbChestInfo(Optional)",1
+61012,Lucky Statue,Gold,0,63012,Lucky Statue Shard,13,"TbChestInfo, TbChestInfo(Optional), TbShopGoodsInfo",1
+61013,Primal Gem,Gold,0,63013,Primal Gem Shard,13,"TbChestInfo, TbChestInfo(Optional), TbShopGoodsInfo",1
+61014,Skymending Stone,Gold,0,63014,Skymending Stone Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61015,Emperor's Tomb,Gold,0,63015,Emperor's Tomb Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61016,Treasure Detector,Gold,0,63016,Treasure Detector Shard,6,"TbChestInfo, TbChestInfo(Optional)",1
+61017,Starwish Refrain,Gold,0,63017,Starwish Refrain Shard,1,TbSpecialGachaAwardGroupInfo,1
+61018,信号加强器,Gold,0,63018,信号加强器碎片,2,"TbActivitySpecialGachaInfo, TbSpecialGachaAwardGroupInfo",1
+61019,月光宝盒,Gold,0,63019,月光宝盒碎片,2,"TbActivitySpecialGachaInfo, TbSpecialGachaAwardGroupInfo",1
+61020,Thunderlord Diadem,Gold,0,63020,Thunderlord Diadem Shard,1,TbSpecialGachaAwardGroupInfo,1
+61021,溢流时砂,Gold,0,63021,溢流时砂碎片,0,,0
+61022,砺战的石塑像,Gold,0,63022,砺战的石塑像碎片,0,,0
+61023,星序寄隅,Gold,0,63023,星序寄隅碎片,0,,0
+61024,耀界护封镜,Gold,0,63024,耀界护封镜碎片,0,,0
+61025,荒诞金章,Gold,1,63025,荒诞金章碎片,11,"TbArenaSeasonLimitedTreasureInfo, TbChestInfo, TbChestInfo(Optional), TbShopGoodsInfo",1
+61101,Soulkeeper's Armor,Gold,0,63101,Soulkeeper's Armor Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61102,Avarice Jug,Gold,0,63102,Avarice Jug Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61103,Yomi Fang,Gold,0,63103,Yomi Fang Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61104,Doomsday Chronometer,Gold,0,63104,Doomsday Chronometer Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61105,Astrolabe Cosmos,Gold,0,63105,Astrolabe Cosmos Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61106,Fiend Stone,Gold,0,63106,Fiend Stone Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61107,Clockwork Arcanum,Gold,0,63107,Clockwork Arcanum Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61108,Blight Casket,Gold,0,63108,Blight Casket Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61110,Infinity Hourglass,Gold,0,63110,Infinity Hourglass Shard,6,"TbChestInfo, TbChestInfo(Optional)",1
+61111,Quintessence Vial,Gold,0,63111,Quintessence Vial Shard,6,TbArenaSeasonLimitedTreasureInfo,1
+61114,Mystic Yin-Yang Mirror,Gold,0,63114,Mystic Yin-Yang Mirror Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61115,Cycle of Fate,Gold,0,63115,Cycle of Fate Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61116,Bauhinia Crown,Gold,0,63116,Bauhinia Crown Shard,1,TbSpecialGachaAwardGroupInfo,1
+61117,厄言童话,Gold,0,63117,厄言童话碎片,0,,0
+61118,凯旋旌旗,Gold,1,63118,凯旋旌旗碎片,7,"TbArenaSeasonLimitedTreasureInfo, TbChestInfo, TbChestInfo(Optional)",1
+61119,不屈骑士假人,Gold,0,63119,不屈骑士假人碎片,0,,0
+61120,紫樱花饰,Gold,0,63120,紫樱花饰碎片,1,TbSpecialGachaAwardGroupInfo,1
+61201,Wind Pouch,Gold,0,63201,Wind Pouch Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61202,Lunar Pursuit Bow,Gold,0,63202,Lunar Pursuit Bow Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61203,Scales of Order,Gold,0,63203,Scales of Order Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61204,Skywisp Blade,Gold,0,63204,Skywisp Blade Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61205,Stormcaller's Lyre,Gold,0,63205,Stormcaller's Lyre Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61206,Eternal Gale Wheel,Gold,0,63206,Eternal Gale Wheel Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61207,Wildfront Carillon,Gold,0,63207,Wildfront Carillon Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61208,Zephyr's Chalice,Gold,0,63208,Zephyr's Chalice Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61210,Sanctified Essence,Gold,0,63210,Sanctified Essence Shard,3,"TbChestInfo, TbChestInfo(Optional), TbShopGoodsInfo",1
+61211,Hero's Handbook,Gold,0,63211,Hero's Handbook Shard,7,TbAccumulatedPayAwardInfo,1
+61214,Primordial Gourd,Gold,0,63214,Primordial Gourd Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61215,Seven Stars Lamp,Gold,0,63215,Seven Stars Lamp Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61216,Travel Bag,Gold,0,63216,Travel Bag Shard,2,"TbChestInfo, TbChestInfo(Optional)",1
+61217,Inspirational Poms,Gold,0,63217,Inspirational Poms Shard,1,TbSpecialGachaAwardGroupInfo,1
+61218,Eonwood Remnant,Gold,0,63218,Eonwood Remnant Shard,0,,0
+61219,Flavor Bonanza,Gold,0,63219,Flavor Bonanza Shard,4,"TbChestInfo, TbChestInfo(Optional)",1
+61220,掘地者的风鸣,Gold,0,63220,掘地者的风鸣碎片,0,,0
+61221,招财猫宝龛,Gold,0,63221,招财猫宝龛碎片,0,,0
+61222,百胜里程碑,Gold,1,63222,百胜里程碑碎片,2,"TbChestInfo, TbChestInfo(Optional)",1
+61224,落樱咖啡机,Gold,0,63224,落樱咖啡机碎片,1,TbGeneralActivityShopInfo,1
+61301,Nymph's Sword Hilt,Gold,0,63301,Nymph's Sword Hilt Shard,438,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61302,Aquaborn Cradle,Gold,0,63302,Aquaborn Cradle Shard,438,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61303,Maelstrom Core,Gold,0,63303,Maelstrom Core Shard,6,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61304,Genesis Dew,Gold,0,63304,Genesis Dew Shard,438,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61305,Elder Tortoise Charm,Gold,0,63305,Elder Tortoise Charm Shard,6,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61306,Oceanbinder's Seal,Gold,0,63306,Oceanbinder's Seal Shard,6,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61307,Land's Tapestry,Gold,0,63307,Land's Tapestry Shard,6,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61308,Sandfall Sarcophagus,Gold,0,63308,Sandfall Sarcophagus Shard,438,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61310,Philosopher's Stone,Gold,0,63310,Philosopher's Stone Shard,8,"TbChestInfo, TbChestInfo(Optional)",1
+61311,Vitality Elixir,Gold,0,63311,Vitality Elixir Shard,0,,0
+61314,Ascension Box,Gold,0,63314,Ascension Box Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61315,Glyph of the Tortoise,Gold,0,63315,Glyph of the Tortoise Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61316,Melodic Universe,Gold,0,63316,Melodic Universe Shard,3,"TbActivitySpecialGachaInfo, TbSpecialGachaAwardGroupInfo",1
+61317,Snowbound Mirror,Gold,0,63317,Snowbound Mirror Shard,1,TbSpecialGachaAwardGroupInfo,1
+61318,Azure Diadem,Gold,0,63318,Azure Diadem Shard,1,TbSpecialGachaAwardGroupInfo,1
+61319,Triumph Chime,Gold,0,63319,Triumph Chime Shard,2,"TbChestInfo, TbChestInfo(Optional)",1
+61320,海妖摇篮,Gold,0,63320,海妖摇篮碎片,0,,0
+61401,Sunblade,Gold,0,63401,Sunblade Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61402,Ignis Oculus,Gold,0,63402,Ignis Oculus Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61403,Dragonheart Inferno,Gold,0,63403,Dragonheart Inferno Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61404,Pyrocycle Sigil,Gold,0,63404,Pyrocycle Sigil Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61405,Everburn Throne,Gold,0,63405,Everburn Throne Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61406,Trinity Crucible,Gold,0,63406,Trinity Crucible Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61407,Loong Flame Aegis,Gold,0,63407,Loong Flame Aegis Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61408,Hellbloom Delusion,Gold,0,63408,Hellbloom Delusion Shard,436,"TbChestInfo, TbChestInfo(Optional), TbNpcAdventureTravelInfo, TbRandomAwardGuaranteeInfo",1
+61410,Primal Forge,Gold,0,63410,Primal Forge Shard,11,"TbChestInfo, TbChestInfo(Optional), TbDemonKingTopInfo, TbShopGoodsInfo",1
+61411,Godsmith Anvil,Gold,0,63411,Godsmith Anvil Shard,0,,0
+61414,Supreme Cauldron,Gold,0,63414,Supreme Cauldron Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61415,Yinglong Fan,Gold,0,63415,Yinglong Fan Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61416,Mistfall Lantern,Gold,0,63416,Mistfall Lantern Shard,1,TbSpecialGachaAwardGroupInfo,1
+61417,Blazing Dream Ball,Gold,0,63417,Blazing Dream Ball Shard,1,TbSpecialGachaAwardGroupInfo,1
+61418,Leyline Rock,Gold,0,63418,Leyline Rock Shard,0,,0
+61419,Impish Basket,Gold,0,63419,Impish Basket Shard,1,TbSpecialGachaAwardGroupInfo,1
+61420,焚魂火翎,Gold,0,63420,焚魂火翎碎片,0,,0
+61421,竞技场的荣耀,Gold,1,63421,竞技场的荣耀碎片,5,"TbArenaSeasonLimitedTreasureInfo, TbChestInfo, TbChestInfo(Optional)",1
+61501,Crown of Unbinding,Orange,0,63501,Crown of Unbinding Shard,2,TbRandomAwardGuaranteeInfo,1
+61502,Omniscient Satchel,Orange,0,63502,Omniscient Satchel Shard,2,TbRandomAwardGuaranteeInfo,1
+61503,Astral Gauntlets,Orange,0,63503,Astral Gauntlets Shard,2,TbRandomAwardGuaranteeInfo,1
+61504,Luminous Edict,Orange,0,63504,Luminous Edict Shard,2,TbRandomAwardGuaranteeInfo,1
+61505,Thunder Wraith,Orange,0,63505,Thunder Wraith Shard,2,TbRandomAwardGuaranteeInfo,1
+61506,Celestial Chime,Orange,0,63506,Celestial Chime Shard,2,TbRandomAwardGuaranteeInfo,1
+61507,Mirage Musicbox,Orange,0,63507,Mirage Musicbox Shard,2,TbRandomAwardGuaranteeInfo,1
+61508,Dawnstone Beacon,Orange,0,63508,Dawnstone Beacon Shard,2,TbRandomAwardGuaranteeInfo,1
+61509,Immortal's Compass,Orange,0,63509,Immortal's Compass Shard,2,TbRandomAwardGuaranteeInfo,1
+61510,Imperial Cauldron,Orange,0,63510,Imperial Cauldron Shard,2,TbRandomAwardGuaranteeInfo,1
+61511,Auspicious Ruyi,Orange,0,63511,Auspicious Ruyi Shard,3,"TbBattlePassLevelInfo, TbRandomAwardGuaranteeInfo",1
+61512,Lotus Lantern,Orange,0,63512,Lotus Lantern Shard,2,TbRandomAwardGuaranteeInfo,1
+61513,Flawless Band,Orange,0,63513,Flawless Band Shard,2,TbRandomAwardGuaranteeInfo,1
+61514,Golden Monarch's Axe,Orange,0,63514,Golden Monarch's Axe Shard,2,TbRandomAwardGuaranteeInfo,1
+61515,Exalted Queen,Orange,0,63515,Exalted Queen Shard,2,TbRandomAwardGuaranteeInfo,1
+61516,Thunderbolt Halberd,Orange,0,63516,Thunderbolt Halberd Shard,2,TbRandomAwardGuaranteeInfo,1
+61517,Divine Blade Charm,Orange,0,63517,Divine Blade Charm Shard,0,,0
+61518,Divine Shield Charm,Orange,0,63518,Divine Shield Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61519,Merri Doll,Orange,0,63519,Merri Doll Shard,2,TbGeneralActivityShopInfo,1
+61601,Obsidian Key,Orange,0,63601,Obsidian Key Shard,2,TbRandomAwardGuaranteeInfo,1
+61602,Trickster's Dice,Orange,0,63602,Trickster's Dice Shard,2,TbRandomAwardGuaranteeInfo,1
+61603,Night's Vanity Mirror,Orange,0,63603,Night's Vanity Mirror Shard,2,TbRandomAwardGuaranteeInfo,1
+61604,Imp's Statuette,Orange,0,63604,Imp's Statuette Shard,2,TbRandomAwardGuaranteeInfo,1
+61605,Pandemonium Ingot,Orange,0,63605,Pandemonium Ingot Shard,2,TbRandomAwardGuaranteeInfo,1
+61606,Phantom Hourglass,Orange,0,63606,Phantom Hourglass Shard,2,TbRandomAwardGuaranteeInfo,1
+61607,Abyssal Glyph Whip,Orange,0,63607,Abyssal Glyph Whip Shard,2,TbRandomAwardGuaranteeInfo,1
+61608,Eclipse Mirror,Orange,0,63608,Eclipse Mirror Shard,2,TbRandomAwardGuaranteeInfo,1
+61609,Demon Scroll,Orange,0,63609,Demon Scroll Shard,2,TbRandomAwardGuaranteeInfo,1
+61610,Netherbloom,Orange,0,63610,Netherbloom Shard,2,TbRandomAwardGuaranteeInfo,1
+61611,Abyssal Obsidian,Orange,0,63611,Abyssal Obsidian Shard,3,"TbBattlePassLevelInfo, TbRandomAwardGuaranteeInfo",1
+61612,Shadow Banner,Orange,0,63612,Shadow Banner Shard,2,TbRandomAwardGuaranteeInfo,1
+61613,Immortal's Bind,Orange,0,63613,Immortal's Bind Shard,2,TbRandomAwardGuaranteeInfo,1
+61614,Malefic Blade Charm,Orange,0,63614,Malefic Blade Charm Shard,2,TbRandomAwardGuaranteeInfo,1
+61615,Solitude's End,Orange,0,63615,Solitude's End Shard,3,"TbBattlePassLevelInfo, TbRandomAwardGuaranteeInfo",1
+61616,Abyssal Decree,Orange,0,63616,Abyssal Decree Shard,2,TbRandomAwardGuaranteeInfo,1
+61617,Dark Blade Charm,Orange,0,63617,Dark Blade Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61618,Dark Armor Charm,Orange,0,63618,Dark Armor Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61701,Banebreaker Arrow,Orange,0,63701,Banebreaker Arrow Shard,2,TbRandomAwardGuaranteeInfo,1
+61702,Cyclone Shuriken,Orange,0,63702,Cyclone Shuriken Shard,2,TbRandomAwardGuaranteeInfo,1
+61703,Skyhawk Gauntlet,Orange,0,63703,Skyhawk Gauntlet Shard,2,TbRandomAwardGuaranteeInfo,1
+61704,Tengu's Feather Fan,Orange,0,63704,Tengu's Feather Fan Shard,2,TbRandomAwardGuaranteeInfo,1
+61705,Fate's Grand Banner,Orange,0,63705,Fate's Grand Banner Shard,2,TbRandomAwardGuaranteeInfo,1
+61706,Stormswallow Medal,Orange,0,63706,Stormswallow Medal Shard,2,TbRandomAwardGuaranteeInfo,1
+61707,Frostbite Lance,Orange,0,63707,Frostbite Lance Shard,2,TbRandomAwardGuaranteeInfo,1
+61708,Heat Propulsor,Orange,0,63708,Heat Propulsor Shard,2,TbRandomAwardGuaranteeInfo,1
+61709,Sunset Bow,Orange,0,63709,Sunset Bow Shard,3,"TbBattlePassLevelInfo, TbRandomAwardGuaranteeInfo",1
+61710,Rainmaker's Mirror,Orange,0,63710,Rainmaker's Mirror Shard,2,TbRandomAwardGuaranteeInfo,1
+61711,Wind Sentinel,Orange,0,63711,Wind Sentinel Shard,2,TbRandomAwardGuaranteeInfo,1
+61712,Celestial Gambit,Orange,0,63712,Celestial Gambit Shard,2,TbRandomAwardGuaranteeInfo,1
+61713,Truestrike Arrow,Orange,0,63713,Truestrike Arrow Shard,2,TbRandomAwardGuaranteeInfo,1
+61714,Windscape Reverie,Orange,0,63714,Windscape Reverie Shard,2,TbRandomAwardGuaranteeInfo,1
+61715,Zephyr Headband,Orange,0,63715,Zephyr Headband Shard,2,TbRandomAwardGuaranteeInfo,1
+61716,Chronoflute,Orange,0,63716,Chronoflute Shard,2,TbRandomAwardGuaranteeInfo,1
+61717,Arcane Grimoire Charm,Orange,0,63717,Arcane Grimoire Charm Shard,0,,0
+61718,Divine Staff Charm,Orange,0,63718,Divine Staff Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61719,Blessmist Pouch,Orange,0,63719,Blessmist Pouch Shard,1,TbActivitySignDaysInfo,1
+61720,Whimsical Bloom,Orange,0,63720,Whimsical Bloom Shard,1,TbGeneralActivityShopInfo,1
+61801,Stillwater Vambrace,Orange,0,63801,Stillwater Vambrace Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61802,Twilight Teacup,Orange,0,63802,Twilight Teacup Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61803,Pisces Earrings,Orange,0,63803,Pisces Earrings Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61804,Alchemist's Perfume,Orange,0,63804,Alchemist's Perfume Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61805,Mirror of Reflections,Orange,0,63805,Mirror of Reflections Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61806,Waterfowl Charm,Orange,0,63806,Waterfowl Charm Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61807,Blue Enigma,Orange,0,63807,Blue Enigma Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61808,Frost Casket,Orange,0,63808,Frost Casket Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61809,Cascade Kingblade,Orange,0,63809,Cascade Kingblade Shard,5,"TbBattlePassLevelInfo, TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61810,Aqua Scepter,Orange,0,63810,Aqua Scepter Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61811,Celestial Haori,Orange,0,63811,Celestial Haori Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61812,Kami's Elixir,Orange,0,63812,Kami's Elixir Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61813,Jade Purity Vase,Orange,0,63813,Jade Purity Vase Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61814,Aquaward Bead,Orange,0,63814,Aquaward Bead Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61815,Moonlit Belle,Orange,0,63815,Moonlit Belle Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61816,Loongpike,Orange,0,63816,Loongpike Shard,4,"TbChestInfo, TbChestInfo(Optional), TbRandomAwardGuaranteeInfo",1
+61817,Divine Codex Charm,Orange,0,63817,Divine Codex Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61818,Celestial Armor Charm,Orange,0,63818,Celestial Armor Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61819,杯中樱,Orange,0,63819,杯中樱碎片,1,TbGeneralActivityShopInfo,1
+61901,Crimson Agate,Orange,0,63901,Crimson Agate Shard,2,TbRandomAwardGuaranteeInfo,1
+61902,Scorching Scales,Orange,0,63902,Scorching Scales Shard,2,TbRandomAwardGuaranteeInfo,1
+61903,Flame Spear,Orange,0,63903,Flame Spear Shard,2,TbRandomAwardGuaranteeInfo,1
+61904,Scarlet Cannon,Orange,0,63904,Scarlet Cannon Shard,2,TbRandomAwardGuaranteeInfo,1
+61905,Phantomfire Chain,Orange,0,63905,Phantomfire Chain Shard,2,TbRandomAwardGuaranteeInfo,1
+61906,Wildfire Horn,Orange,0,63906,Wildfire Horn Shard,2,TbRandomAwardGuaranteeInfo,1
+61907,Ashen Hoop,Orange,0,63907,Ashen Hoop Shard,2,TbRandomAwardGuaranteeInfo,1
+61908,Burst Arrow,Orange,0,63908,Burst Arrow Shard,2,TbRandomAwardGuaranteeInfo,1
+61909,Feast Vessel,Orange,0,63909,Feast Vessel Shard,2,TbRandomAwardGuaranteeInfo,1
+61910,Qilin Jade,Orange,0,63910,Qilin Jade Shard,2,TbRandomAwardGuaranteeInfo,1
+61911,Phoenix Chakram,Orange,0,63911,Phoenix Chakram Shard,2,TbRandomAwardGuaranteeInfo,1
+61912,Mountsplitter,Orange,0,63912,Mountsplitter Shard,2,TbRandomAwardGuaranteeInfo,1
+61913,Starcleaver,Orange,0,63913,Starcleaver Shard,2,TbRandomAwardGuaranteeInfo,1
+61914,Geocore Tablet,Orange,0,63914,Geocore Tablet Shard,2,TbRandomAwardGuaranteeInfo,1
+61915,Carapace Flamethrower,Orange,0,63915,Carapace Flamethrower Shard,2,TbRandomAwardGuaranteeInfo,1
+61916,Ouroboros Charm,Orange,0,63916,Ouroboros Charm Shard,2,TbRandomAwardGuaranteeInfo,1
+61917,Wand Charm,Orange,0,63917,Wand Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61918,Ward Charm,Orange,0,63918,Ward Charm Shard,1,TbAccumulatedPayAwardInfo,1
+61919,Winter Surprise,Orange,0,63919,Winter Surprise Shard,1,TbActivitySignDaysInfo,1
+61924,Hero's Arbor Emblem,Orange,0,63924,Hero's Arbor Emblem Shard,1,TbFixedRewardInfo,1
+61925,Ancient Tablet,Orange,0,63925,Ancient Tablet Shard,0,,0
+61926,Aquorigin Charm,Orange,0,63926,Aquorigin Charm Shard,1,TbFixedRewardInfo,1
+61927,Golden Loong Token,Orange,0,63927,Golden Loong Token Shard,0,,0
+61928,Portable Air Temperature Controller I,Purple,0,63928,Portable Air Temperature Controller I Shard,1,TbFixedRewardInfo,1
+62001,Hawkeye Spyglass,Purple,0,64001,Hawkeye Spyglass Shard,0,,0
+62002,Daruma's Balance,Purple,0,64002,Daruma's Balance Shard,0,,0
+62003,Thunderbolt Sigil,Purple,0,64003,Thunderbolt Sigil Shard,0,,0
+62004,Spiritforge Alloy,Purple,0,64004,Spiritforge Alloy Shard,0,,0
+62005,Mystic Scarab,Purple,0,64005,Mystic Scarab Shard,0,,0
+62006,Glowshroom Cap,Purple,0,64006,Glowshroom Cap Shard,0,,0
+62007,Dawn's Scroll,Purple,0,64007,Dawn's Scroll Shard,0,,0
+62008,Prismwing,Purple,0,64008,Prismwing Shard,0,,0
+62009,Thunderpulse Drum,Purple,0,64009,Thunderpulse Drum Shard,0,,0
+62010,Jade Chime,Purple,0,64010,Jade Chime Shard,0,,0
+62011,Rooster of Dawn,Purple,0,64011,Rooster of Dawn Shard,0,,0
+62012,Jade in Gold,Purple,0,64012,Jade in Gold Shard,0,,0
+62013,Gold Seeker,Purple,0,64013,Gold Seeker Shard,0,,0
+62014,Warm Lantern,Purple,0,64014,Warm Lantern Shard,0,,0
+62015,Thunderbolt Maul,Purple,0,64015,Thunderbolt Maul Shard,0,,0
+62016,Luminbomb,Purple,0,64016,Luminbomb Shard,1,TbNpcDialogueInfo,1
+62017,Sword x Staff,Purple,0,64017,Sword x Staff Shard,2,TbGeneralActivityShopInfo,1
+62101,Exile's Shackles,Purple,0,64101,Exile's Shackles Shard,0,,0
+62102,Cogwork Blocks,Purple,0,64102,Cogwork Blocks Shard,0,,0
+62103,Arcane Doll,Purple,0,64103,Arcane Doll Shard,0,,0
+62104,Spellblade Fetters,Purple,0,64104,Spellblade Fetters Shard,0,,0
+62105,Tome of Oddities,Purple,0,64105,Tome of Oddities Shard,0,,0
+62106,Soulwail Stone,Purple,0,64106,Soulwail Stone Shard,0,,0
+62107,Oni Mask,Purple,0,64107,Oni Mask Shard,0,,0
+62108,Moonlit Hat,Purple,0,64108,Moonlit Hat Shard,0,,0
+62109,White Lotus Ocarina,Purple,0,64109,White Lotus Ocarina Shard,0,,0
+62110,Spirit Ward Mask,Purple,0,64110,Spirit Ward Mask Shard,0,,0
+62111,Coiled Serpent,Purple,0,64111,Coiled Serpent Shard,0,,0
+62112,Shaman's Vessel,Purple,0,64112,Shaman's Vessel Shard,0,,0
+62113,Crystal of Phantasma,Purple,0,64113,Crystal of Phantasma Shard,0,,0
+62114,Scorpion Tail Brooch,Purple,0,64114,Scorpion Tail Brooch Shard,0,,0
+62115,Spiderweb Eyepatch,Purple,0,64115,Spiderweb Eyepatch Shard,0,,0
+62116,Crown of Tendrils,Purple,0,64116,Crown of Tendrils Shard,0,,0
+62201,Fox Hunter's Claw,Purple,0,64201,Fox Hunter's Claw Shard,1,TbFirstPayAwardInfo,1
+62202,Windrunner's Sling,Purple,0,64202,Windrunner's Sling Shard,0,,0
+62203,Windwhisper's Flute,Purple,0,64203,Windwhisper's Flute Shard,0,,0
+62204,Scout's Whistle,Purple,0,64204,Scout's Whistle Shard,0,,0
+62205,Ritual Catalpa Bow,Purple,0,64205,Ritual Catalpa Bow Shard,0,,0
+62206,Gale Shuriken,Purple,0,64206,Gale Shuriken Shard,0,,0
+62207,Windwalker's Geta,Purple,0,64207,Windwalker's Geta Shard,0,,0
+62208,Arrow Talisman,Purple,0,64208,Arrow Talisman Shard,0,,0
+62209,Windrend Shell,Purple,0,64209,Windrend Shell Shard,0,,0
+62210,Mechanical Arrow,Purple,0,64210,Mechanical Arrow Shard,0,,0
+62211,Megastinger,Purple,0,64211,Megastinger Shard,0,,0
+62212,Awakening Hammer,Purple,0,64212,Awakening Hammer Shard,0,,0
+62213,Moon Pipa,Purple,0,64213,Moon Pipa Shard,0,,0
+62214,Wind Whisk,Purple,0,64214,Wind Whisk Shard,0,,0
+62215,Boshan Censer,Purple,0,64215,Boshan Censer Shard,0,,0
+62216,Divine Banner,Purple,0,64216,Divine Banner Shard,0,,0
+62301,Memory Shell,Purple,0,64301,Memory Shell Shard,0,,0
+62302,Hexbane Urn,Purple,0,64302,Hexbane Urn Shard,0,,0
+62303,Tsukumogami Umbrella,Purple,0,64303,Tsukumogami Umbrella Shard,0,,0
+62304,Water Strider,Purple,0,64304,Water Strider Shard,0,,0
+62305,Dunescale,Purple,0,64305,Dunescale Shard,0,,0
+62306,Sand Ship Model,Purple,0,64306,Sand Ship Model Shard,0,,0
+62307,Shellhaven,Purple,0,64307,Shellhaven Shard,0,,0
+62308,Sage Jellyfish Helm,Purple,0,64308,Sage Jellyfish Helm Shard,0,,0
+62309,Lucky Dewdrop Vial,Purple,0,64309,Lucky Dewdrop Vial Shard,0,,0
+62310,Waterflow Veil,Purple,0,64310,Waterflow Veil Shard,0,,0
+62311,Hunter's Requiem,Purple,0,64311,Hunter's Requiem Shard,0,,0
+62312,Bubble Tube,Purple,0,64312,Bubble Tube Shard,0,,0
+62313,Water Gourd,Purple,0,64313,Water Gourd Shard,0,,0
+62314,Floodtamer's Codex,Purple,0,64314,Floodtamer's Codex Shard,0,,0
+62315,Pisces Pendant,Purple,0,64315,Pisces Pendant Shard,0,,0
+62316,Tidebreaker Rule,Purple,0,64316,Tidebreaker Rule Shard,0,,0
+62317,DNTBDUCK-260730100001,Purple,0,64317,DNTBDUCK-260730100002,1,TbActivityPayGiftInfo,1
+62318,大士同款咖啡,Purple,0,64318,大士同款咖啡碎片,1,TbActivityPayGiftInfo,1
+62401,Quake Pick,Purple,0,64401,Quake Pick Shard,0,,0
+62402,Pyrecrown,Purple,0,64402,Pyrecrown Shard,0,,0
+62403,Ignic Loop,Purple,0,64403,Ignic Loop Shard,0,,0
+62404,Blade Saw,Purple,0,64404,Blade Saw Shard,0,,0
+62405,Flame Dancer,Purple,0,64405,Flame Dancer Shard,0,,0
+62406,Fire Serpent Belt,Purple,0,64406,Fire Serpent Belt Shard,0,,0
+62407,Spark Boomerang,Purple,0,64407,Spark Boomerang Shard,0,,0
+62408,Mirage Tinder Box,Purple,0,64408,Mirage Tinder Box Shard,0,,0
+62409,Flameman's Mask,Purple,0,64409,Flameman's Mask Shard,0,,0
+62410,Ghostfire Lantern,Purple,0,64410,Ghostfire Lantern Shard,0,,0
+62411,Flame Crest Charm,Purple,0,64411,Flame Crest Charm Shard,0,,0
+62412,Triad Flame,Purple,0,64412,Triad Flame Shard,0,,0
+62413,Scorched Tail Qin,Purple,0,64413,Scorched Tail Qin Shard,0,,0
+62414,Ox Lantern,Purple,0,64414,Ox Lantern Shard,0,,0
+62415,Fire Spirit Flute,Purple,0,64415,Fire Spirit Flute Shard,0,,0
+62416,Fire Beacon,Purple,0,64416,Fire Beacon Shard,0,,0
+62501,Wealth Hoard,Blue,0,64501,Wealth Hoard Shard,0,,0
+62502,Paper Puppet,Blue,0,64502,Paper Puppet Shard,0,,0
+62503,Master's Drum,Blue,0,64503,Master's Drum Shard,0,,0
+62504,Lunaglow Stone,Blue,0,64504,Lunaglow Stone Shard,0,,0
+62505,Lunaglow Beacon,Blue,0,64505,Lunaglow Beacon Shard,0,,0
+62506,Golden Ox Necklace,Blue,0,64506,Golden Ox Necklace Shard,0,,0
+62507,Starlight Quill,Blue,0,64507,Starlight Quill Shard,0,,0
+62508,Radiant Orb,Blue,0,64508,Radiant Orb Shard,0,,0
+62509,Nightshine,Blue,0,64509,Nightshine Shard,0,,0
+62510,Golden Twig,Blue,0,64510,Golden Twig Shard,0,,0
+62511,Silken Paper,Blue,0,64511,Silken Paper Shard,0,,0
+62512,Festive Lantern,Blue,0,64512,Festive Lantern Shard,0,,0
+62513,Luminous Silhouette,Blue,0,64513,Luminous Silhouette Shard,0,,0
+62514,Star Ladybug,Blue,0,64514,Star Ladybug Shard,0,,0
+62515,Lunaglow Pendant,Blue,0,64515,Lunaglow Pendant Shard,0,,0
+62516,Explorer's Lens,Blue,0,64516,Explorer's Lens Shard,0,,0
+62601,Noh Mask,Blue,0,64601,Noh Mask Shard,0,,0
+62602,Raven Feather,Blue,0,64602,Raven Feather Shard,0,,0
+62603,Rusted Chainblade,Blue,0,64603,Rusted Chainblade Shard,0,,0
+62604,Centipede Charm,Blue,0,64604,Centipede Charm Shard,0,,0
+62605,Goblin's Fang,Blue,0,64605,Goblin's Fang Shard,0,,0
+62606,Goblin's Wig,Blue,0,64606,Goblin's Wig Shard,0,,0
+62607,Goblin Bone Armor,Blue,0,64607,Goblin Bone Armor Shard,0,,0
+62608,Goblin's Whiskers,Blue,0,64608,Goblin's Whiskers Shard,0,,0
+62609,Dark Gold Lockpick,Blue,0,64609,Dark Gold Lockpick Shard,0,,0
+62610,Mecha Wraith Drill,Blue,0,64610,Mecha Wraith Drill Shard,0,,0
+62611,Runic Wheel,Blue,0,64611,Runic Wheel Shard,0,,0
+62612,Golem's Broken Arm,Blue,0,64612,Golem's Broken Arm Shard,0,,0
+62613,Judge's Brush,Blue,0,64613,Judge's Brush Shard,0,,0
+62614,Mystic Ink Stick,Blue,0,64614,Mystic Ink Stick Shard,0,,0
+62615,Sandalwood Casket,Blue,0,64615,Sandalwood Casket Shard,0,,0
+62616,Mystic Inkstone,Blue,0,64616,Mystic Inkstone Shard,0,,0
+62701,Storm Leaf,Blue,0,64701,Storm Leaf Shard,0,,0
+62702,Traveler's Timepiece,Blue,0,64702,Traveler's Timepiece Shard,0,,0
+62703,Windemon Graver,Blue,0,64703,Windemon Graver Shard,0,,0
+62704,Windchaser's Wings,Blue,0,64704,Windchaser's Wings Shard,0,,0
+62705,Fruit of Retribution,Blue,0,64705,Fruit of Retribution Shard,0,,0
+62706,Whispers of the Wind,Blue,0,64706,Whispers of the Wind Shard,0,,0
+62707,Wreath of Peace,Blue,0,64707,Wreath of Peace Shard,0,,0
+62708,Leaf Windmill,Blue,0,64708,Leaf Windmill Shard,0,,0
+62709,Flashing Kunai,Blue,0,64709,Flashing Kunai Shard,0,,0
+62710,Bathhouse Cloth,Blue,0,64710,Bathhouse Cloth Shard,0,,0
+62711,Pinwheel,Blue,0,64711,Pinwheel Shard,0,,0
+62712,Bamboo Dragonfly,Blue,0,64712,Bamboo Dragonfly Shard,0,,0
+62713,Jade Bangle,Blue,0,64713,Jade Bangle Shard,0,,0
+62714,Fortune Abacus,Blue,0,64714,Fortune Abacus Shard,0,,0
+62715,Breezeleaf Fan,Blue,0,64715,Breezeleaf Fan Shard,0,,0
+62716,Paper Kite,Blue,0,64716,Paper Kite Shard,0,,0
+62801,Mithril Flask,Blue,0,64801,Mithril Flask Shard,0,,0
+62802,Hot Spring Crab Shell,Blue,0,64802,Hot Spring Crab Shell Shard,0,,0
+62803,Crystal Spiral Conch,Blue,0,64803,Crystal Spiral Conch Shard,0,,0
+62804,Oasis Pass,Blue,0,64804,Oasis Pass Shard,0,,0
+62805,Aqua Purse,Blue,0,64805,Aqua Purse Shard,0,,0
+62806,Shishi Odoshi,Blue,0,64806,Shishi Odoshi Shard,0,,0
+62807,Embroidered Ball,Blue,0,64807,Embroidered Ball Shard,0,,0
+62808,Whetstone,Blue,0,64808,Whetstone Shard,0,,0
+62809,Pearl Bracelet,Blue,0,64809,Pearl Bracelet Shard,0,,0
+62810,Ripple Stone,Blue,0,64810,Ripple Stone Shard,0,,0
+62811,Drifting Bottle,Blue,0,64811,Drifting Bottle Shard,0,,0
+62812,Crystal Leaf,Blue,0,64812,Crystal Leaf Shard,0,,0
+62813,Serenity Kettle,Blue,0,64813,Serenity Kettle Shard,0,,0
+62814,Rouge Casket,Blue,0,64814,Rouge Casket Shard,0,,0
+62815,Tripod Chalice,Blue,0,64815,Tripod Chalice Shard,0,,0
+62816,Rattle Drum,Blue,0,64816,Rattle Drum Shard,0,,0
+62901,Muddy Wax Seal,Blue,0,64901,Muddy Wax Seal Shard,0,,0
+62902,Charstnut,Blue,0,64902,Charstnut Shard,0,,0
+62903,Firebird Quill,Blue,0,64903,Firebird Quill Shard,0,,0
+62904,Mystic Firestone,Blue,0,64904,Mystic Firestone Shard,0,,0
+62905,Searing Volcano,Blue,0,64905,Searing Volcano Shard,0,,0
+62906,Silence Bullet,Blue,0,64906,Silence Bullet Shard,0,,0
+62907,Ancient Beast Fossil,Blue,0,64907,Ancient Beast Fossil Shard,0,,0
+62908,Shattered Gear,Blue,0,64908,Shattered Gear Shard,0,,0
+62909,Explosive Charm,Blue,0,64909,Explosive Charm Shard,0,,0
+62910,Firework Fan,Blue,0,64910,Firework Fan Shard,0,,0
+62911,Firework Tube,Blue,0,64911,Firework Tube Shard,0,,0
+62912,Flint Stone,Blue,0,64912,Flint Stone Shard,0,,0
+62913,Suona,Blue,0,64913,Suona Shard,0,,0
+62914,Firecrackers,Blue,0,64914,Firecrackers Shard,0,,0
+62915,Tinder Box,Blue,0,64915,Tinder Box Shard,0,,0
+62916,Warm Burner,Blue,0,64916,Warm Burner Shard,0,,0

@@ -1,0 +1,314 @@
+﻿item_id,name,type,buy_currency,sell_currency,lot,standard_per_lot,standard_per_unit,min_per_unit,max_per_unit,daily_fluct_pct,max_lots_per_listing,fixed_band,obsolete,gm_steer_count,price_offset1,price_offset2
+58200,Gift Box: Chalk Hammer,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58201,Gift Box: Golem's Greatsword,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58202,Gift Box: Broken Sword,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58203,Gift Box: Ancient Bronze Sword,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58204,Gift Box: Hexbloom,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58205,Gift Box: Golem's Scepter,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58206,Gift Box: Chime Twig,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58207,Gift Box: White Tiger Staff,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58208,Gift Box: Withering Staff,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58209,Gift Box: Featherfall Sword,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58210,King's Scepter Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58211,Toybreaker Hammer Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58212,Winter Scepter Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58213,Sovereign Sword Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58214,Tidal Staff Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58215,Searing Hexblade Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58300,Gift Box: Titan Shield,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58301,Gift Box: Cactus Knuckles,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58302,Gift Box: Primeval Grimoire,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58303,Gift Box: Solar Nexus,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58304,Gift Box: Blighted Shield,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58305,Gift Box: Amethyst Blade,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58306,Gift Box: Ancestral Tome,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58307,Gift Box: Midnight Eye,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58308,Fortress Shield Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58309,Cannonfist Glove Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58310,Time Grimoire Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58311,Mystic Saucer Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58312,Everfrost Shield Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58313,Inferno Gauntlets Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58314,Frostwing Tome Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58315,Crucible Orb Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58316,Windcrystal Tome Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58317,Moonglow Orb Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58318,Flameblade Gauntlets Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58319,Adamant Shield Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58400,Gift Box: Zephyr's Feeler,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58401,Gift Box: Fish Clip,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58402,Gift Box: Chalky Headdress,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58403,Gift Box: Antlered Mask,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58404,Gift Box: Mega Blossom,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58405,Gift Box: Ancient Textile,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58406,Gift Box: Broken Horn,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58407,Gift Box: Raccoon's Mirage Leaf,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58408,Gift Box: Vine Tassel,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58409,Gift Box: Tengu Mask,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58410,Gift Box: Dusty Puppet Hairpin,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58411,Gift Box: Xin Huan Mask,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58412,Gift Box: Ox Mask,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58413,Gift Box: Chaotic Touch,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58414,Gift Box: Trebuchet,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58415,Gift Box: Thunder Horn,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58416,Gift Box: Feather Hairpin,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58417,Unknown Flight Hairpin Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58418,Locomotive Headlight Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58419,Glacial Horns Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58420,Volcanic Furnace Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58421,Thunderlight Touch Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58500,Gift Box: Steel Jaw,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58501,Gift Box: Claw Mark,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58502,Gift Box: Talisman,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58503,Gift Box: Gray Beard,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58504,Gift Box: Copper Coin Mask,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58505,Gift Box: Corrupted Mask,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58506,Thalasson Mask Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58507,Wisdom Pointer Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58508,Frosthelm Mask Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58509,Dova's Mask Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+58510,Darkcrystal Mask Pack,AppendAppearance,15,2,1,300,300.0,100.0,1000.0,10,1,1,0,0,,
+601,Rubyheart Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+602,Sakura Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+603,Thor Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+605,Inkmyth Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+606,Blessmist Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+608,Redtide Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+610,Qilin Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+611,Destiny Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+620,Sylvan Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+621,Lifespring Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+622,Nightshade Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+623,Soulbinder Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+624,Oathsworn Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+625,Solaris Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+626,Terrarend Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+631,Lifespring Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+632,Nightshade Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+633,Soulbinder Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+634,Oathsworn Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+635,Solaris Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+636,Terrarend Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+637,Holyseal Shard,CommonEquipPiece,2,2,10,1200,120.0,1.0,150.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+640,Everflow Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+641,Tidebound Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+642,Thalasson Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+643,Wonderland Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+644,Empyrean Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+645,Nimbus Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+646,Nightfall Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+651,Tidebound Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+652,Thalasson Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+653,Wonderland Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+654,Empyrean Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+655,Nimbus Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+656,Nightfall Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+657,Phantasm Shard,CommonEquipPiece,2,2,10,1200,120.0,1.0,150.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+660,Icebound Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+661,Magma Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+662,Everfrost Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+663,Inferno Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+664,Frostmoon Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+665,Sunflare Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+666,Frostflame Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+671,Magma Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+672,Everfrost Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+673,Inferno Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+674,Frostmoon Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+675,Sunflare Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+676,Frostflame Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+677,Genesis Shard,CommonEquipPiece,2,2,10,1200,120.0,1.0,150.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+680,Tempest Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+681,Tidal Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+682,Pyro Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+683,Monolith Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+684,Corona Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+685,Eclipse Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+686,Aether Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+691,Tidal Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+692,Pyro Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+693,Monolith Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+694,Corona Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+695,Eclipse Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+696,Aether Shard,CommonEquipPiece,2,2,10,400,40.0,1.0,50.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+697,Sanctity Shard,CommonEquipPiece,2,2,10,1200,120.0,1.0,150.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+701,Lavaborn Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+702,Thunder Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+703,Jade Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+704,Rubyheart Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+705,Sakura Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+706,Inkmyth Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+707,Blessmist Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+708,Redtide Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+709,Qilin Shard,CommonEquipPiece,2,2,10,250,25.0,1.0,30.0,10,100,0,0,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+41302,Divinecraft Stone,CommonEquipPiece,2,2,10,100,10.0,1.0,15.0,10,100,0,0,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+7558,Sunshine Scramble,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7559,Rounberry Cake,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7560,Royal Meat Pizza,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7561,Truffle Cake,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7608,Solar Halo,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7609,Curry Feast,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7610,Dance of Transcendence,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7611,Moonlight Delight,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7658,Classic Takoyaki,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7659,Lucky Sashimi,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7660,Ocean Gem Sashimi,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7661,Buttery Lobster Bake,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7708,Victory Feast,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7709,Crispy Gold,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7710,Surf & Turf Hotpot,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7711,Golden Dumplings,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7758,Sunny Stew,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7759,Caramelized Radiance,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7760,Radiant Parfait,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7761,Dream Cake,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7808,Crystal Milkshake,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7809,Pineapple Hot Dog,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7810,Meteor Splash,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7811,Starry Mousse,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7858,Arctic Shrimp Medley,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7859,Crystal Fruit Roll,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7860,Frostflame Dance,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7861,Frostflame Fusion,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+7908,Pink Diamond Pork,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7909,Pink Diamond Cucumber,Cooking,15,2,1,600,600.0,200.0,1800.0,10,99,1,0,0,,
+7910,Moon Amid Stars,Cooking,15,2,1,1800,1800.0,600.0,5400.0,10,99,1,0,0,,
+7911,Prismo Medley,Cooking,15,2,1,3600,3600.0,1200.0,10800.0,10,99,1,0,0,,
+8000,Raw Meat,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8001,Tender Meat,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8002,Prime Meat,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8003,Exquisite Meat,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8120,Flour,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8121,Honey,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8122,Multiflora Honey,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8123,Royal Jelly,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8124,Potato,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8125,Sweet Potato,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8126,Rounberry,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8127,Plump Rounberry,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8128,Blue Bird Egg,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8129,Cobalt Bird Egg,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8130,White Truffle,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8140,Butter,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8141,Salted Butter,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8142,Skimmed Butter,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8143,Curry,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8144,Fragrant Curry,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8145,Prickle Pear,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8146,Thorn Pear,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8147,Chestnut,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8148,Ferrous Chestnut,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8149,Oasis Star,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8150,Oasis Nova,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8151,Camel Milk,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8160,Miso,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8161,Spicy Miso,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8162,Aqua Dancer,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8163,Dancing Leaf,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8164,Petal Fish,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8165,Fresh Petal Fish,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8166,Octopus,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8167,Tidal Octopus,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8168,Azure Lobster,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8180,Chili Pepper,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8181,Devil's Chili,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8182,Beans,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8183,Crunchy Beans,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8184,Bamboo Shoot,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8185,Prime Bamboo Shoot,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8186,Giant Claws,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8187,Archclaw Crab,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8188,Golden Ganoderma,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8200,Electro Oil,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8201,Pure Electro Oil,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8202,Orchid Spore,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8203,Starlit Orchid Spore,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8204,Cloud Conch Fillets,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8205,Anemo Conch Fillets,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8206,Solberry,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8207,Golden Solberry,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8208,Auroral Tear,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8220,Rich Cocoa Butter,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8221,Fragrant Cocoa Butter,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8222,Pumpkin,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8223,Giant Pumpkin,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8224,Bounceberry,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8225,Bounceberry,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8226,Crystal Pineapple,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8227,Sunlit Crystal Pineapple,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8228,Starstream Fruit,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8240,Fiery Fruit Jam,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8241,Inferno Fruit Jam,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8242,Dragon Fruit,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8243,Succulent Dragon Fruit,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8244,Frozen Shrimp,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8245,Deep-Frozen Shrimp,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8246,Cryo Berry,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8247,Azure Cryo Berry,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8248,Frostflame Berry,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8260,琥珀酱,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8261,Aromatic Amber Sauce,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8262,Azurite Blueberry,CookingMaterial,2,2,5,25,5.0,2.0,7.0,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8263,Sweet Azurite Blueberry,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8264,Obsidian Sea Cucumber,CookingMaterial,2,2,3,45,15.0,5.0,21.67,10,999,0,0,60,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8265,Premium Obsidian Sea Cucumber,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8266,Pink Diamond Fruit,CookingMaterial,2,2,1,45,45.0,15.0,65.0,10,999,0,0,100,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8267,Radiant Pink Diamond Fruit,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+8268,月石果,CookingMaterial,2,2,1,135,135.0,45.0,200.0,10,999,0,0,20,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5001,T1 Ruby,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5002,T2 Ruby,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5003,T3 Ruby,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5004,T4 Ruby,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5005,T5 Ruby,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5006,T6 Ruby,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5101,T1 Obsidian,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5102,T2 Obsidian,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5103,T3 Obsidian,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5104,T4 Obsidian,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5105,T5 Obsidian,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5106,T6 Obsidian,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5201,T1 Amethyst,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5202,T2 Amethyst,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5203,T3 Amethyst,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5204,T4 Amethyst,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5205,T5 Amethyst,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5206,T6 Amethyst,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5301,T1 Beryl,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5302,T2 Beryl,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5303,T3 Beryl,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5304,T4 Beryl,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5305,T5 Beryl,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5306,T6 Beryl,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5401,T1 Sapphire,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5402,T2 Sapphire,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5403,T3 Sapphire,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5404,T4 Sapphire,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5405,T5 Sapphire,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5406,T6 Sapphire,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5501,T1 Moonstone,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5502,T2 Moonstone,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5503,T3 Moonstone,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5504,T4 Moonstone,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5505,T5 Moonstone,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5506,T6 Moonstone,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5601,T1 Citrine,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5602,T2 Citrine,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5603,T3 Citrine,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5604,T4 Citrine,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5605,T5 Citrine,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5606,T6 Citrine,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5701,T1 Amber,Gem,2,2,1,50,50.0,25.0,150.0,10,99,0,1,72,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5702,T2 Amber,Gem,2,2,1,150,150.0,75.0,450.0,10,99,0,1,24,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5703,T3 Amber,Gem,2,2,1,450,450.0,225.0,1350.0,10,99,0,1,8,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5704,T4 Amber,Gem,2,2,1,900,900.0,450.0,2700.0,10,99,0,1,4,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5705,T5 Amber,Gem,2,2,1,1800,1800.0,900.0,5400.0,10,99,0,0,2,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+5706,T6 Amber,Gem,2,2,1,3600,3600.0,1800.0,10800.0,10,99,0,1,0,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1530,Fresh Essence,PetAbilityFood,2,2,3,30,10.0,5.0,20.0,10,999,0,1,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1531,Focus Essence,PetAbilityFood,2,2,1,40,40.0,20.0,80.0,10,999,0,1,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1532,Inspiration Essence,PetAbilityFood,2,2,1,160,160.0,80.0,320.0,10,999,0,0,5,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1540,Magic Wool,PetAbilityFood,2,2,3,30,10.0,5.0,20.0,10,999,0,1,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1541,Bronze Wool,PetAbilityFood,2,2,1,40,40.0,20.0,80.0,10,999,0,1,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1542,Silver Wool,PetAbilityFood,2,2,1,160,160.0,80.0,320.0,10,999,0,0,5,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1550,Brown Egg,PetAbilityFood,2,2,3,30,10.0,5.0,20.0,10,999,0,1,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1551,Bronze Egg,PetAbilityFood,2,2,1,40,40.0,20.0,80.0,10,999,0,1,10,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"
+1552,Silver Egg,PetAbilityFood,2,2,1,160,160.0,80.0,320.0,10,999,0,0,5,"{""Player"":5,""Behavior"":10,""Fluctuation"":5}","{""Player"":10,""Behavior"":20,""Fluctuation"":10}"

@@ -1,0 +1,88 @@
+Phase,Rank,Era,Index,BossKey,BossName,OpenDays,ActivityMonsterId,MonsterSubRank,MonsterLevel
+0,Blackiron,Apprentice,0,ShiJiu,Storm Griffin,7,7000,Blackiron1,30
+0,Bronze,Elite,0,FengHuang,Flamoenix,3,7001,Bronze1,40
+0,Bronze,Elite,1,ShiJiu,Storm Griffin,3,7000,Bronze2,50
+0,Bronze,Elite,2,FengHuang,Flamoenix,3,7001,Bronze3,60
+0,Silver,Expert,0,ShiJiu,Storm Griffin,5,7000,Silver1,70
+0,Silver,Expert,1,FengHuang,Flamoenix,5,7001,Silver1,80
+0,Silver,Expert,2,DaShe,Yamata no Orochi,5,7002,Silver2,90
+0,Silver,Expert,3,ShiJiu,Storm Griffin,6,7000,Silver2,100
+0,Silver,Expert,4,FengHuang,Flamoenix,6,7001,Silver3,130
+0,Silver,Expert,5,DaShe,Yamata no Orochi,12,7002,Silver3,152
+0,Gold,Champion,0,FengHuang,Flamoenix,5,7001,Gold1,100
+0,Gold,Champion,1,DaShe,Yamata no Orochi,5,7002,Gold1,110
+0,Gold,Champion,2,Long,Primordial Loong,5,7003,Gold1,120
+0,Gold,Champion,3,ShiJiu,Storm Griffin,7,7000,Gold1,125
+0,Gold,Champion,4,FengHuang,Flamoenix,8,7001,Gold2,145
+0,Gold,Champion,5,DaShe,Yamata no Orochi,10,7002,Gold2,170
+0,Gold,Champion,6,Long,Primordial Loong,11,7003,Gold2,194
+0,Gold,Champion,7,ShiJiu,Storm Griffin,13,7000,Gold2,220
+0,Gold,Champion,8,FengHuang,Flamoenix,13,7001,Gold2,240
+0,Gold,Champion,9,DaShe,Yamata no Orochi,13,7002,Gold2,260
+0,Saint,Master,0,ShiJiu,Storm Griffin,5,7000,Saint1,130
+0,Saint,Master,1,FengHuang,Flamoenix,5,7001,Saint1,140
+0,Saint,Master,2,DaShe,Yamata no Orochi,5,7002,Saint1,150
+0,Saint,Master,3,Long,Primordial Loong,6,7003,Saint1,160
+0,Saint,Master,4,ShiJiu,Storm Griffin,8,7000,Saint1,180
+0,Saint,Master,5,FengHuang,Flamoenix,8,7001,Saint2,196
+0,Saint,Master,6,DaShe,Yamata no Orochi,8,7002,Saint2,214
+0,Saint,Master,7,Long,Primordial Loong,8,7003,Saint2,232
+0,Saint,Master,8,ShiJiu,Storm Griffin,8,7000,Saint2,248
+0,Saint,Master,9,FengHuang,Flamoenix,8,7001,Saint3,266
+0,Saint,Master,10,DaShe,Yamata no Orochi,8,7002,Saint3,284
+0,Saint,Master,11,Long,Primordial Loong,8,7003,Saint3,302
+0,Saint,Master,12,ShiJiu,Storm Griffin,8,7000,Saint3,318
+0,Saint,Master,13,FengHuang,Flamoenix,8,7001,Saint3,336
+0,Saint,Master,14,DaShe,Yamata no Orochi,8,7002,Saint3,354
+0,Saint,Master,15,Long,Primordial Loong,8,7003,Saint3,371
+0,Legend,Paragon,0,DaShe,Yamata no Orochi,5,7002,Legend3,160
+0,Legend,Paragon,1,Long,Primordial Loong,5,7003,Legend3,170
+0,Legend,Paragon,2,ShiJiu,Storm Griffin,5,7000,Legend3,180
+0,Legend,Paragon,3,FengHuang,Flamoenix,6,7001,Legend3,192
+0,Legend,Paragon,4,DaShe,Yamata no Orochi,8,7002,Legend3,202
+0,Legend,Paragon,5,Long,Primordial Loong,8,7003,Legend3,224
+0,Legend,Paragon,6,YinHeJiShen,Galactic Mecha,8,7004,Legend3,239
+0,Legend,Paragon,7,ShiJiu,Storm Griffin,8,7000,Legend3,258
+0,Legend,Paragon,8,FengHuang,Flamoenix,8,7001,Legend3,273
+0,Legend,Paragon,9,DaShe,Yamata no Orochi,8,7002,Legend3,293
+0,Legend,Paragon,10,Long,Primordial Loong,8,7003,Legend3,312
+0,Legend,Paragon,11,YinHeJiShen,Galactic Mecha,8,7004,Legend3,328
+0,Legend,Paragon,12,ShiJiu,Storm Griffin,8,7000,Legend3,349
+0,Legend,Paragon,13,FengHuang,Flamoenix,8,7001,Legend3,363
+0,Legend,Paragon,14,DaShe,Yamata no Orochi,8,7002,Legend3,369
+0,Legend,Paragon,15,Long,Primordial Loong,8,7003,Legend3,375
+0,Legend,Paragon,16,YinHeJiShen,Galactic Mecha,8,7004,Legend3,379
+0,Angel,Saint,0,DaShe,Yamata no Orochi,5,7002,Angel3,190
+0,Angel,Saint,1,Long,Primordial Loong,5,7003,Angel3,200
+0,Angel,Saint,2,YinHeJiShen,Galactic Mecha,5,7004,Angel3,213
+0,Angel,Saint,3,YueErDeLa,Yoldra,6,7005,Angel3,220
+0,Angel,Saint,4,ShiJiu,Storm Griffin,8,7000,Angel3,227
+0,Angel,Saint,5,FengHuang,Flamoenix,8,7001,Angel3,245
+0,Angel,Saint,6,DaShe,Yamata no Orochi,8,7002,Angel3,260
+0,Angel,Saint,7,Long,Primordial Loong,8,7003,Angel3,281
+0,Angel,Saint,8,YinHeJiShen,Galactic Mecha,8,7004,Angel3,292
+0,Angel,Saint,9,YueErDeLa,Yoldra,8,7005,Angel3,314
+0,Angel,Saint,10,ShiJiu,Storm Griffin,8,7000,Angel3,325
+0,Angel,Saint,11,FengHuang,Flamoenix,8,7001,Angel3,348
+0,Angel,Saint,12,DaShe,Yamata no Orochi,8,7002,Angel3,358
+0,Angel,Saint,13,Long,Primordial Loong,8,7003,Angel3,380
+0,Angel,Saint,14,YinHeJiShen,Galactic Mecha,8,7004,Angel3,386
+0,Angel,Saint,15,YueErDeLa,Yoldra,8,7005,Angel3,390
+0,Angel,Saint,16,ShiJiu,Storm Griffin,8,7000,Angel3,394
+0,Godtouched1,Ethereal I,0,DaShe,Yamata no Orochi,5,7002,Godtouched1_3,222
+0,Godtouched1,Ethereal I,1,Long,Primordial Loong,5,7003,Godtouched1_3,233
+0,Godtouched1,Ethereal I,2,YinHeJiShen,Galactic Mecha,5,7004,Godtouched1_3,246
+0,Godtouched1,Ethereal I,3,YueErDeLa,Yoldra,6,7005,Godtouched1_3,252
+0,Godtouched1,Ethereal I,4,HongLing,Arcuryx,8,7006,Godtouched1_3,261
+0,Godtouched1,Ethereal I,5,DaShe,Yamata no Orochi,8,7002,Godtouched1_3,284
+0,Godtouched1,Ethereal I,6,Long,Primordial Loong,8,7003,Godtouched1_3,295
+0,Godtouched1,Ethereal I,7,YinHeJiShen,Galactic Mecha,8,7004,Godtouched1_3,316
+0,Godtouched1,Ethereal I,8,YueErDeLa,Yoldra,8,7005,Godtouched1_3,329
+0,Godtouched1,Ethereal I,9,HongLing,Arcuryx,8,7006,Godtouched1_3,353
+0,Godtouched1,Ethereal I,10,DaShe,Yamata no Orochi,8,7002,Godtouched1_3,379
+0,Godtouched1,Ethereal I,11,Long,Primordial Loong,8,7003,Godtouched1_3,393
+0,Godtouched1,Ethereal I,12,YinHeJiShen,Galactic Mecha,8,7004,Godtouched1_3,416
+0,Godtouched1,Ethereal I,13,YueErDeLa,Yoldra,8,7005,Godtouched1_3,433
+0,Godtouched1,Ethereal I,14,HongLing,Arcuryx,8,7006,Godtouched1_3,436
+0,Godtouched1,Ethereal I,15,DaShe,Yamata no Orochi,8,7002,Godtouched1_3,439
+0,Godtouched1,Ethereal I,16,Long,Primordial Loong,8,7003,Godtouched1_3,443

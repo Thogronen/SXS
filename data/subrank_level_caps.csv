@@ -1,0 +1,41 @@
+subrank,in_game_name,level_cap,cumulative_exp_to_cap
+Norank,Novice,10,810
+Blackiron1,Blackiron I,20,4860
+Blackiron2,Blackiron II,30,26080
+Blackiron3,Blackiron III,40,67422
+Bronze1,Elite I,50,307894
+Bronze2,Elite II,60,675682
+Bronze3,Elite III,70,1163263
+Silver1,Silver I,80,4526128
+Silver2,Silver II,90,9353884
+Silver3,Silver III,100,16108066
+Gold1,Gold I,110,48146285
+Gold2,Gold II,120,88273912
+Gold3,Gold III,130,140115452
+Saint1,Saint I,140,387950561
+Saint2,Saint II,150,691947671
+Saint3,Saint III,160,1072268042
+Legend1,Legend I,170,5241783287
+Legend2,Legend II,180,10362450669
+Legend3,Legend III,190,16725913668
+Angel1,Angel I,200,45175645022
+Angel2,Angel II,210,79854022688
+Angel3,Angel III,220,123188303310
+Godtouched1_1,Godtouched1_1,230,214859139350
+Godtouched1_2,Godtouched1_2,240,334042446838
+Godtouched1_3,Godtouched1_3,250,482869756789
+Godtouched2_1,Godtouched2_1,260,
+Godtouched2_2,Godtouched2_2,270,
+Godtouched2_3,Godtouched2_3,280,
+Godtouched3_1,Godtouched3_1,290,
+Godtouched3_2,Godtouched3_2,300,
+Godtouched3_3,Godtouched3_3,310,
+Demigod1_1,Demigod1_1,320,
+Demigod1_2,Demigod1_2,330,
+Demigod1_3,Demigod1_3,340,
+Demigod2_1,Demigod2_1,350,
+Demigod2_2,Demigod2_2,360,
+Demigod2_3,Demigod2_3,370,
+Demigod3_1,Demigod3_1,380,
+Demigod3_2,Demigod3_2,390,
+Demigod3_3,Demigod3_3,400,

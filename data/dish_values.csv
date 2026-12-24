@@ -1,0 +1,67 @@
+dish_id,dish,quality,stat,pct_per_use,ingredient_value_dawnium,ingredient_rolla,dish_value_dawnium,pct_10_uses,pct_30_uses,pct_50_uses,value_per_pct_first10,value_per_pct_uses11_30,ingredients
+7522,Wonder Skewers,Purple,BaseAttackPercent,1.0,180,1000,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xWonder Broth Base;2xWater;2xGreen Grains
+7523,Wonder Hotpot,Orange,BaseDefencePercent,1.5,540,1500,600,15.0,30.0,36.0,360.0,720.0,2xPrime Meat;10xMarvel Broth Base;3xWater
+7524,Skyreach Jelly,Purple,BaseSpeedPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,10xRounberry;2xSlime Gel
+7554,Honeyed Roast,Purple,BaseAttackPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xHoney
+7555,Kanstein Burger,Purple,BaseDefencePercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xSweet Potato
+7556,Sweet 'n' Sour Meat,Purple,BaseSpeedPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xRounberry
+7557,Rounberry Wine,Purple,BaseSpeedPercent,1.0,150,1000,180,10.0,20.0,24.0,150.0,300.0,2xWater;10xRounberry
+7558,Sunshine Scramble,Orange,BaseMaxHpPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,2xGreen Grains;7xMultiflora Honey;3xBlue Bird Egg
+7559,Rounberry Cake,Orange,BaseMaxHpPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,2xGreen Grains;3xPlump Rounberry;7xBlue Bird Egg
+7560,Royal Meat Pizza,Gold,BaseAttackPercent,3.0,1485,0,1800,30.0,60.0,72.0,495.0,990.0,1xExquisite Meat;4xCobalt Bird Egg;6xWhite Truffle
+7561,Truffle Cake,Gold,BaseAttackPercent,7.000000000000001,2835,0,3600,70.00000000000001,140.00000000000003,168.00000000000003,405.0,810.0,1xExquisite Meat;2xGreen Grains;4xRoyal Jelly;16xWhite Truffle
+7604,Fruit-Glazed Stew,Purple,BaseAttackPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;5xCurry;5xThorn Pear
+7605,Tagine Pot Stew,Purple,BaseDefencePercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;5xSweet Potato;5xCurry
+7606,Roast Meat with Chestnuts,Purple,BaseDefencePercent,1.0,180,2000,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;2xPepper;10xChestnut
+7607,Toasted Sweet Nut,Purple,BaseDefencePercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,5xButter;5xChestnut
+7608,Solar Halo,Orange,BaseSpeedPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,4xSalted Butter;3xFerrous Chestnut;3xOasis Star
+7609,Curry Feast,Orange,BaseSpeedPercent,1.5,540,0,600,15.0,30.0,36.0,360.0,720.0,2xPrime Meat;4xFragrant Curry;3xFerrous Chestnut;3xOasis Star
+7610,Dance of Transcendence,Gold,BaseMaxHpPercent,3.0,1620,0,1800,30.0,60.0,72.0,540.0,1080.0,2xRoyal Jelly;2xOasis Nova;8xCamel Milk
+7611,Moonlight Delight,Gold,BaseMaxHpPercent,7.000000000000001,2700,0,3600,70.00000000000001,140.00000000000003,168.00000000000003,385.7,771.4,2xMushroom;2xCobalt Bird Egg;2xSkimmed Butter;16xCamel Milk
+7654,Classic Ramen Bowl,Purple,BaseMaxHpPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;5xMiso;5xPetal Fish
+7655,Ocean's Bounty Platter,Purple,BaseMaxHpPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xMiso;5xDancing Leaf;3xPetal Fish
+7656,Fish Tempura,Purple,BaseMaxHpPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,5xThorn Pear;2xDancing Leaf;3xPetal Fish
+7658,Classic Takoyaki,Orange,BaseAttackPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,2xPlump Rounberry;3xSpicy Miso;5xOctopus
+7659,Lucky Sashimi,Orange,BaseAttackPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,2xSpicy Miso;5xFresh Petal Fish;3xOctopus
+7660,Ocean Gem Sashimi,Gold,BaseDefencePercent,3.0,1350,2000,1800,30.0,60.0,72.0,450.0,900.0,4xWater;2xTidal Octopus;8xAzure Lobster
+7661,Buttery Lobster Bake,Gold,BaseDefencePercent,7.000000000000001,2700,6000,3600,70.00000000000001,140.00000000000003,168.00000000000003,385.7,771.4,4xSugar;2xSkimmed Butter;2xOasis Nova;16xAzure Lobster
+7704,Honeyed Bean Cake,Purple,BaseMaxHpPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,5xHoney;5xCrunchy Beans
+7705,Soy-Braised Meat,Purple,BaseMaxHpPercent,1.0,180,3000,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;2xSugar;10xCrunchy Beans
+7706,Braised Meat & Tender Bamboo,Purple,BaseAttackPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xBamboo Shoot
+7707,Braised Meatballs,Purple,BaseAttackPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xChili Pepper
+7708,Victory Feast,Orange,BaseDefencePercent,1.5,540,0,600,15.0,30.0,36.0,360.0,720.0,2xPrime Meat;5xDevil's Chili;5xGiant Claws
+7709,Crispy Gold,Orange,BaseDefencePercent,1.5,540,0,600,15.0,30.0,36.0,360.0,720.0,2xPrime Meat;5xPrime Bamboo Shoot;5xGiant Claws
+7710,Surf & Turf Hotpot,Gold,BaseSpeedPercent,3.0,1485,0,1800,30.0,60.0,72.0,495.0,990.0,1xExquisite Meat;4xArchclaw Crab;6xGolden Ganoderma
+7711,Golden Dumplings,Gold,BaseSpeedPercent,7.000000000000001,2835,0,3600,70.00000000000001,140.00000000000003,168.00000000000003,405.0,810.0,1xExquisite Meat;2xMustard Greens;4xTidal Octopus;16xGolden Ganoderma
+7754,Legion Roast,Purple,BaseDefencePercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;2xBamboo Shoot;8xCloud Conch Fillets
+7755,Floral Meat Roll,Purple,BaseSpeedPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;5xElectro Oil;5xStarlit Orchid Spore
+7756,Runic Conch Slices,Purple,BaseDefencePercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xChili Pepper;4xElectro Oil;4xCloud Conch Fillets
+7757,Cloudfruit Tart,Purple,BaseSpeedPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,1xRounberry;2xButter;7xStarlit Orchid Spore
+7758,Sunny Stew,Orange,BaseAttackPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,2xPure Electro Oil;6xAnemo Conch Fillets;2xSolberry
+7759,Caramelized Radiance,Orange,BaseAttackPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,1xMultiflora Honey;2xPure Electro Oil;7xSolberry
+7760,Radiant Parfait,Gold,BaseMaxHpPercent,3.0,1350,0,1800,30.0,60.0,72.0,450.0,900.0,1xCamel Milk;3xGolden Solberry;6xAuroral Tear
+7761,Dream Cake,Gold,BaseMaxHpPercent,7.000000000000001,2720,0,3600,70.00000000000001,140.00000000000003,168.00000000000003,388.6,777.1,4xFlour;4xCobalt Bird Egg;4xGolden Solberry;12xAuroral Tear
+7804,Chocolate Lava Bites,Purple,BaseDefencePercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xStarlit Orchid Spore;8xRich Cocoa Butter
+7805,Pop Soda,Purple,BaseSpeedPercent,1.0,150,4000,180,10.0,20.0,24.0,150.0,300.0,2xWater;2xSugar;10xBounceberry
+7806,Pumpkin Honey Jelly,Purple,BaseDefencePercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xAmber Resin;2xHoney;8xGiant Pumpkin
+7807,Snowcap Float,Purple,BaseSpeedPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xButter;2xRich Cocoa Butter;6xBounceberry
+7808,Crystal Milkshake,Orange,BaseMaxHpPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,2xSalted Butter;4xFragrant Cocoa Butter;4xCrystal Pineapple
+7809,Pineapple Hot Dog,Orange,BaseMaxHpPercent,1.5,540,0,600,15.0,30.0,36.0,360.0,720.0,2xPrime Meat;2xAnemo Conch Fillets;4xBounceberry;4xCrystal Pineapple
+7810,Meteor Splash,Gold,BaseAttackPercent,3.0,1350,0,1800,30.0,60.0,72.0,450.0,900.0,2xGolden Solberry;4xSunlit Crystal Pineapple;4xStarstream Fruit
+7811,Starry Mousse,Gold,BaseAttackPercent,7.000000000000001,2700,36000,3600,70.00000000000001,140.00000000000003,168.00000000000003,385.7,771.4,4xParadise Milk;4xWhite Truffle;4xSunlit Crystal Pineapple;12xStarstream Fruit
+7854,Spicy Prawns,Purple,BaseDefencePercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xFiery Fruit Jam;8xFrozen Shrimp
+7855,Volcano Broth,Purple,BaseDefencePercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;5xChili Pepper;5xFiery Fruit Jam
+7856,Golden Shrimp Balls,Purple,BaseAttackPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,3xButter;7xFrozen Shrimp
+7857,Dragonfire Grilled Shrimp,Purple,BaseMaxHpPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,7xSucculent Dragon Fruit;3xFrozen Shrimp
+7858,Arctic Shrimp Medley,Orange,BaseDefencePercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,4xCorn;5xInferno Fruit Jam;5xDeep-Frozen Shrimp
+7859,Crystal Fruit Roll,Orange,BaseDefencePercent,1.5,460,18000,600,15.0,30.0,36.0,306.7,613.3,2xCream;2xFlour;10xCryo Berry
+7860,Frostflame Dance,Gold,BaseSpeedPercent,3.0,1350,0,1800,30.0,60.0,72.0,450.0,900.0,2xCamel Milk;4xAzure Cryo Berry;4xFrostflame Berry
+7861,Frostflame Fusion,Gold,BaseSpeedPercent,7.000000000000001,2700,0,3600,70.00000000000001,140.00000000000003,168.00000000000003,385.7,771.4,2xOasis Nova;2xAuroral Tear;6xAzure Cryo Berry;10xFrostflame Berry
+7904,Amber Jam Cake,Purple,BaseMaxHpPercent,1.0,150,18000,180,10.0,20.0,24.0,150.0,300.0,2xTopaz Cheese;10x琥珀酱
+7905,Amber Cucumber Soup,Purple,BaseMaxHpPercent,1.0,150,0,180,10.0,20.0,24.0,150.0,300.0,2xCrystal Apple;2x琥珀酱;8xObsidian Sea Cucumber
+7906,Blue Crystal Drops,Purple,BaseAttackPercent,1.0,180,0,180,10.0,20.0,24.0,180.0,360.0,2xTender Meat;10xSweet Azurite Blueberry
+7907,Amber Cheese Casserole,Purple,BaseMaxHpPercent,1.0,150,18000,180,10.0,20.0,24.0,150.0,300.0,2xTopaz Cheese;7xCloud Conch Fillets;3x琥珀酱
+7908,Pink Diamond Pork,Orange,BaseSpeedPercent,1.5,540,0,600,15.0,30.0,36.0,360.0,720.0,2xPrime Meat;5xAromatic Amber Sauce;5xPink Diamond Fruit
+7909,Pink Diamond Cucumber,Orange,BaseSpeedPercent,1.5,450,0,600,15.0,30.0,36.0,300.0,600.0,1xAromatic Amber Sauce;7xPremium Obsidian Sea Cucumber;2xPink Diamond Fruit
+7910,Moon Amid Stars,Gold,BaseDefencePercent,3.0,1350,0,1800,30.0,60.0,72.0,450.0,900.0,2xStarstream Fruit;4xRadiant Pink Diamond Fruit;4x月石果
+7911,Prismo Medley,Gold,BaseDefencePercent,7.000000000000001,2700,0,3600,70.00000000000001,140.00000000000003,168.00000000000003,385.7,771.4,2xGolden Solberry;2xFrostflame Berry;8xRadiant Pink Diamond Fruit;8x月石果

@@ -1,0 +1,10 @@
+kind,priority,task,status,source
+data_solvable,1,Monster element passives,open,"TbMonsterInfo, TbSkillInfo, TbEntityProp, all_monster_groups.json"
+data_solvable,2,Grid summon simulation (66 skills),done,sim_port/rules/engine_rules.mjs
+data_solvable,3,Fantasia Ascent floors & rank offset scale,done,"decoded_fantasia_floors, decoded_fantasia_rank_scale, sim_port/rust"
+data_solvable,4,Status-driven DRs & trigger heals,open,"TbStatusEffectInfo, TbEntityProp"
+data_solvable,5,Equipment suits (64 sets) & 5 missing pets,tables_ready,"data/equip_suits.csv, scripts/pet_scenarios.py"
+ingame_verify,1,Battle Test & 1 hard fight hit calibration,needs_user,NEEDS_INGAME_DATA.md
+ingame_verify,2,Monster skill pick order & resilience drain,needs_user,NEEDS_INGAME_DATA.md
+ingame_verify,3,Counter reactions & HpLimit 1-HP survives,needs_user,NEEDS_INGAME_DATA.md
+ingame_verify,4,Unstable Aura value (0.45 vs 0.40),needs_user,decipher_status.md

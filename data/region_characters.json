@@ -1,0 +1,261 @@
+{
+ "status": "gear-backed base + Orange B gear + Resonance",
+ "islands": {
+  "0": {
+   "island_name": "Verdantglade",
+   "map": "11",
+   "subrank_idx": 3,
+   "regions": 44,
+   "cr": 43500,
+   "level": 31,
+   "subrank": "Blackiron2",
+   "skill_level": 31,
+   "skill_rank": 4,
+   "stats": {
+    "Attack": 2130,
+    "Defence": 1719,
+    "MaxHp": 8702,
+    "Speed": 1383,
+    "RankScale": 0.7
+   },
+   "scale_from_curve": 1.03,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 31,
+    "slot_plus": 31,
+    "resonance_lv": 6
+   },
+   "stage_targets": {
+    "target_crit_pct": 97.99,
+    "target_block_pierce_pct": 5.98,
+    "spd_12t": 3600.0,
+    "spd_16t": 6400.0
+   }
+  },
+  "1": {
+   "island_name": "Cinder Ridge",
+   "map": "12",
+   "subrank_idx": 7,
+   "regions": 63,
+   "cr": 254000,
+   "level": 64,
+   "subrank": "Bronze3",
+   "skill_level": 64,
+   "skill_rank": 8,
+   "stats": {
+    "Attack": 8056,
+    "Defence": 6469,
+    "MaxHp": 32365,
+    "Speed": 5199,
+    "RankScale": 0.7
+   },
+   "scale_from_curve": 1.06,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 64,
+    "slot_plus": 64,
+    "resonance_lv": 12
+   },
+   "stage_targets": {
+    "target_crit_pct": 98.66,
+    "target_block_pierce_pct": 7.33,
+    "spd_12t": 3600.0,
+    "spd_16t": 6400.0
+   }
+  },
+  "2": {
+   "island_name": "Aqualis",
+   "map": "13",
+   "subrank_idx": 9,
+   "regions": 70,
+   "cr": 825500,
+   "level": 90,
+   "subrank": "Silver2",
+   "skill_level": 90,
+   "skill_rank": 10,
+   "stats": {
+    "Attack": 21097,
+    "Defence": 16575,
+    "MaxHp": 83556,
+    "Speed": 13314,
+    "RankScale": 0.7
+   },
+   "scale_from_curve": 1.09,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 90,
+    "slot_plus": 90,
+    "resonance_lv": 18
+   },
+   "stage_targets": {
+    "target_crit_pct": 99.57,
+    "target_block_pierce_pct": 9.14,
+    "spd_12t": 3600.0,
+    "spd_16t": 6400.0
+   }
+  },
+  "3": {
+   "island_name": "Loong Haven",
+   "map": "14",
+   "subrank_idx": 12,
+   "regions": 69,
+   "cr": 3585500,
+   "level": 120,
+   "subrank": "Gold2",
+   "skill_level": 100,
+   "skill_rank": 13,
+   "stats": {
+    "Attack": 53852,
+    "Defence": 42251,
+    "MaxHp": 211289,
+    "Speed": 33929,
+    "RankScale": 15.0
+   },
+   "scale_from_curve": 1.12,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 120,
+    "slot_plus": 120,
+    "resonance_lv": 24
+   },
+   "stage_targets": {
+    "target_crit_pct": 101.66,
+    "target_block_pierce_pct": 13.32,
+    "spd_12t": 3600.0,
+    "spd_16t": 6400.0
+   }
+  },
+  "4": {
+   "island_name": "Aethyris",
+   "map": "17",
+   "subrank_idx": 14,
+   "regions": 82,
+   "cr": 12795000,
+   "level": 152,
+   "subrank": "Saint1",
+   "skill_level": 100,
+   "skill_rank": 15,
+   "stats": {
+    "Attack": 130255,
+    "Defence": 100405,
+    "MaxHp": 505114,
+    "Speed": 80587,
+    "RankScale": 95.0
+   },
+   "scale_from_curve": 1.15,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 152,
+    "slot_plus": 152,
+    "resonance_lv": 30
+   },
+   "stage_targets": {
+    "target_crit_pct": 114.56,
+    "target_block_pierce_pct": 30.7,
+    "spd_12t": 3600.0,
+    "spd_16t": 6400.0
+   }
+  },
+  "5": {
+   "island_name": "Harpadia",
+   "map": "19",
+   "subrank_idx": 19,
+   "regions": 83,
+   "cr": 40760000,
+   "level": 183,
+   "subrank": "Legend3",
+   "skill_level": 100,
+   "skill_rank": 20,
+   "stats": {
+    "Attack": 314360,
+    "Defence": 244536,
+    "MaxHp": 1222681,
+    "Speed": 196300,
+    "RankScale": 300.0
+   },
+   "scale_from_curve": 1.18,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 183,
+    "slot_plus": 183,
+    "resonance_lv": 36
+   },
+   "stage_targets": {
+    "target_crit_pct": 117.57,
+    "target_block_pierce_pct": 35.63,
+    "spd_12t": 360.0,
+    "spd_16t": 640.0
+   }
+  },
+  "6": {
+   "island_name": "Ignis",
+   "map": "21",
+   "subrank_idx": 21,
+   "regions": 83,
+   "cr": 119400000,
+   "level": 212,
+   "subrank": "Angel2",
+   "skill_level": 100,
+   "skill_rank": 22,
+   "stats": {
+    "Attack": 689707,
+    "Defence": 526696,
+    "MaxHp": 2646932,
+    "Speed": 422586,
+    "RankScale": 700.0
+   },
+   "scale_from_curve": 1.21,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 212,
+    "slot_plus": 212,
+    "resonance_lv": 42
+   },
+   "stage_targets": {
+    "target_crit_pct": 119.29,
+    "target_block_pierce_pct": 42.73,
+    "spd_12t": 24.0,
+    "spd_16t": 42.7
+   }
+  },
+  "7": {
+   "island_name": "Aeperis",
+   "map": "23",
+   "subrank_idx": 25,
+   "regions": 83,
+   "cr": 305620000,
+   "level": 241,
+   "subrank": "Godtouched1_3",
+   "skill_level": 100,
+   "skill_rank": 26,
+   "stats": {
+    "Attack": 1528713,
+    "Defence": 1169740,
+    "MaxHp": 5848734,
+    "Speed": 938426,
+    "RankScale": 900.0
+   },
+   "scale_from_curve": 1.24,
+   "gear": {
+    "quality": "Orange",
+    "family": "B",
+    "item_level": 241,
+    "slot_plus": 241,
+    "resonance_lv": 48
+   },
+   "stage_targets": {
+    "target_crit_pct": 125.07,
+    "target_block_pierce_pct": 51.55,
+    "spd_12t": 2.4,
+    "spd_16t": 4.3
+   }
+  }
+ }
+}

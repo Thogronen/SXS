@@ -1,0 +1,60 @@
+﻿map_group,shop_level,shop_id,level_exp,goods_id,item_id,name,type,currency_item,price,stock,count_per_buy
+11,1,111,0,30109,8120,Flour,CookingMaterial,11,50,50,1
+11,1,111,0,30110,8124,Potato,CookingMaterial,11,50,50,1
+11,2,112,3500,30207,8121,Honey,CookingMaterial,11,150,30,1
+11,2,112,3500,30208,8125,Sweet Potato,CookingMaterial,11,150,30,1
+11,2,112,3500,30209,8126,Rounberry,CookingMaterial,11,150,30,1
+11,3,113,8000,30307,8122,Multiflora Honey,CookingMaterial,11,450,20,1
+11,3,113,8000,30308,8127,Plump Rounberry,CookingMaterial,11,450,20,1
+11,3,113,8000,30309,8128,Blue Bird Egg,CookingMaterial,11,450,20,1
+11,4,114,13000,30408,8123,Royal Jelly,CookingMaterial,11,1350,10,1
+11,4,114,13000,30409,8129,Cobalt Bird Egg,CookingMaterial,11,1350,10,1
+11,4,114,13000,30410,8130,White Truffle,CookingMaterial,11,1350,10,1
+12,1,121,0,31109,8145,Prickle Pear,CookingMaterial,12,50,50,1
+12,2,122,3500,31208,8140,Butter,CookingMaterial,12,150,30,1
+12,2,122,3500,31209,8143,Curry,CookingMaterial,12,150,30,1
+12,2,122,3500,31210,8146,Thorn Pear,CookingMaterial,12,150,30,1
+12,2,122,3500,31211,8147,Chestnut,CookingMaterial,12,150,30,1
+12,3,123,8000,31307,8141,Salted Butter,CookingMaterial,12,450,20,1
+12,3,123,8000,31308,8144,Fragrant Curry,CookingMaterial,12,450,20,1
+12,3,123,8000,31309,8148,Ferrous Chestnut,CookingMaterial,12,450,20,1
+12,3,123,8000,31310,8149,Oasis Star,CookingMaterial,12,450,20,1
+12,4,124,13000,31407,8142,Skimmed Butter,CookingMaterial,12,1350,10,1
+12,4,124,13000,31408,8150,Oasis Nova,CookingMaterial,12,1350,10,1
+12,4,124,13000,31409,8151,Camel Milk,CookingMaterial,12,1350,10,1
+13,1,131,0,32109,8162,Aqua Dancer,CookingMaterial,13,50,50,1
+13,2,132,3500,32207,8160,Miso,CookingMaterial,13,150,30,1
+13,2,132,3500,32208,8163,Dancing Leaf,CookingMaterial,13,150,30,1
+13,2,132,3500,32209,8164,Petal Fish,CookingMaterial,13,150,30,1
+13,3,133,8000,32307,8161,Spicy Miso,CookingMaterial,13,450,20,1
+13,3,133,8000,32308,8165,Fresh Petal Fish,CookingMaterial,13,450,20,1
+13,3,133,8000,32309,8166,Octopus,CookingMaterial,13,450,20,1
+13,4,134,13000,32407,8167,Tidal Octopus,CookingMaterial,13,1350,10,1
+13,4,134,13000,32408,8168,Azure Lobster,CookingMaterial,13,1350,10,1
+14,1,141,0,33109,8182,Beans,CookingMaterial,14,50,50,1
+14,2,142,3500,33208,8180,Chili Pepper,CookingMaterial,14,150,30,1
+14,2,142,3500,33209,8183,Crunchy Beans,CookingMaterial,14,150,30,1
+14,2,142,3500,33210,8184,Bamboo Shoot,CookingMaterial,14,150,30,1
+14,3,143,8000,33307,8181,Devil's Chili,CookingMaterial,14,450,20,1
+14,3,143,8000,33308,8185,Prime Bamboo Shoot,CookingMaterial,14,450,20,1
+14,3,143,8000,33309,8186,Giant Claws,CookingMaterial,14,450,20,1
+14,4,144,13000,33407,8187,Archclaw Crab,CookingMaterial,14,1350,10,1
+14,4,144,13000,33408,8188,Golden Ganoderma,CookingMaterial,14,1350,10,1
+15,1,151,0,34109,8202,Orchid Spore,CookingMaterial,18,50,50,1
+15,2,152,3500,34208,8200,Electro Oil,CookingMaterial,18,150,30,1
+15,2,152,3500,34209,8203,Starlit Orchid Spore,CookingMaterial,18,150,30,1
+15,2,152,3500,34210,8204,Cloud Conch Fillets,CookingMaterial,18,150,30,1
+15,3,153,8000,34307,8201,Pure Electro Oil,CookingMaterial,18,450,20,1
+15,3,153,8000,34308,8205,Anemo Conch Fillets,CookingMaterial,18,450,20,1
+15,3,153,8000,34309,8206,Solberry,CookingMaterial,18,450,20,1
+15,4,154,13000,34410,8207,Golden Solberry,CookingMaterial,18,1350,10,1
+15,4,154,13000,34411,8208,Auroral Tear,CookingMaterial,18,1350,10,1
+155,1,155,0,34509,8222,Pumpkin,CookingMaterial,19,50,50,1
+155,2,156,3500,34608,8220,Rich Cocoa Butter,CookingMaterial,19,150,30,1
+155,2,156,3500,34609,8223,Giant Pumpkin,CookingMaterial,19,150,30,1
+155,2,156,3500,34610,8224,Bounceberry,CookingMaterial,19,150,30,1
+155,3,157,8000,34705,8221,Fragrant Cocoa Butter,CookingMaterial,19,450,20,1
+155,3,157,8000,34706,8225,Bounceberry,CookingMaterial,19,450,20,1
+155,3,157,8000,34707,8226,Crystal Pineapple,CookingMaterial,19,450,20,1
+155,4,158,13000,34806,8227,Sunlit Crystal Pineapple,CookingMaterial,19,1350,10,1
+155,4,158,13000,34807,8228,Starstream Fruit,CookingMaterial,19,1350,10,1

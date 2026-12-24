@@ -1,0 +1,201 @@
+region_id,map_id,subrank,level,kind,name,attack,defence,max_hp,speed,bosses_tier,packs_tier,pvp_tier
+0,11,Blackiron2,31,companion,Akane,2543,1966,9867,1416,,,
+0,11,Blackiron2,31,companion,Chief,1907,1769,11746,1730,,,
+0,11,Blackiron2,31,companion,Hermes,2543,1966,8456,1416,,,
+0,11,Blackiron2,31,companion,Qin,2555,1769,9408,1730,,,
+0,11,Blackiron2,31,companion,Killian,2331,1769,11746,1416,,,
+0,11,Blackiron2,31,companion,Karlos,2555,1769,9408,1730,,,
+0,11,Blackiron2,31,pet,Aegiswing,233,233,1166,186,,,
+0,11,Blackiron2,31,pet,Armopi,174,174,874,139,B,A,B
+0,11,Blackiron2,31,pet,Boaro,116,116,583,93,C,C,C
+0,11,Blackiron2,31,pet,Brave Duck,174,174,874,139,B,A,B
+0,11,Blackiron2,31,pet,Cabbage Dog,174,174,874,139,,,
+0,11,Blackiron2,31,pet,Chomusuke,116,116,583,93,C,B,C
+0,11,Blackiron2,31,pet,Falko,116,116,583,93,C,B,B
+0,11,Blackiron2,31,pet,Herbote,174,174,874,139,A,A,B
+0,11,Blackiron2,31,pet,Hexitty,233,233,1166,186,S,A,S
+0,11,Blackiron2,31,pet,Kels,174,174,874,139,B,B,B
+0,11,Blackiron2,31,pet,Luminarch Steed,174,174,874,139,,,
+0,11,Blackiron2,31,pet,Mandragora,116,116,583,93,C,C,C
+0,11,Blackiron2,31,pet,Mumpkin,174,174,874,139,S,S,A
+0,11,Blackiron2,31,pet,Nyxarchon,233,233,1166,186,A,A,A
+0,11,Blackiron2,31,pet,Pandarial,233,233,1166,186,,,
+0,11,Blackiron2,31,pet,Prismora,233,233,1166,186,,,
+0,11,Blackiron2,31,pet,Sylvaerie,174,174,874,139,B,B,B
+0,11,Blackiron2,31,pet,Terragon,174,174,874,139,B,B,B
+0,11,Blackiron2,31,pet,Zeioletus,174,174,874,139,B,B,B
+1,12,Bronze3,64,companion,Akane,17633,13634,58628,9816,,,
+1,12,Bronze3,64,companion,Chief,13225,12271,81702,11998,,,
+1,12,Bronze3,64,companion,Hermes,17633,13634,58628,9816,,,
+1,12,Bronze3,64,companion,Qin,18205,12271,58628,11998,,,
+1,12,Bronze3,64,companion,Killian,16163,12271,81702,9816,,,
+1,12,Bronze3,64,companion,Karlos,18205,12271,58628,11998,,,
+1,12,Bronze3,64,pet,Aegiswing,750,750,3754,600,,,
+1,12,Bronze3,64,pet,Armopi,563,563,2815,450,B,A,B
+1,12,Bronze3,64,pet,Boaro,375,375,1877,300,C,C,C
+1,12,Bronze3,64,pet,Brave Duck,563,563,2815,450,B,A,B
+1,12,Bronze3,64,pet,Cabbage Dog,563,563,2815,450,,,
+1,12,Bronze3,64,pet,Chomusuke,375,375,1877,300,C,B,C
+1,12,Bronze3,64,pet,Falko,375,375,1877,300,C,B,B
+1,12,Bronze3,64,pet,Herbote,563,563,2815,450,A,A,B
+1,12,Bronze3,64,pet,Hexitty,750,750,3754,600,S,A,S
+1,12,Bronze3,64,pet,Kels,563,563,2815,450,B,B,B
+1,12,Bronze3,64,pet,Luminarch Steed,563,563,2815,450,,,
+1,12,Bronze3,64,pet,Mandragora,375,375,1877,300,C,C,C
+1,12,Bronze3,64,pet,Mumpkin,563,563,2815,450,S,S,A
+1,12,Bronze3,64,pet,Nyxarchon,750,750,3754,600,A,A,A
+1,12,Bronze3,64,pet,Pandarial,750,750,3754,600,,,
+1,12,Bronze3,64,pet,Prismora,750,750,3754,600,,,
+1,12,Bronze3,64,pet,Sylvaerie,563,563,2815,450,B,B,B
+1,12,Bronze3,64,pet,Terragon,563,563,2815,450,B,B,B
+1,12,Bronze3,64,pet,Zeioletus,563,563,2815,450,B,B,B
+2,13,Silver2,90,companion,Akane,0,0,0,0,,,
+2,13,Silver2,90,companion,Chief,0,0,0,0,,,
+2,13,Silver2,90,companion,Hermes,0,0,0,0,,,
+2,13,Silver2,90,companion,Qin,0,0,0,0,,,
+2,13,Silver2,90,companion,Killian,0,0,0,0,,,
+2,13,Silver2,90,companion,Karlos,0,0,0,0,,,
+2,13,Silver2,90,pet,Aegiswing,2008,2008,10040,1606,,,
+2,13,Silver2,90,pet,Armopi,1506,1506,7530,1204,B,A,B
+2,13,Silver2,90,pet,Boaro,1004,1004,5020,803,C,C,C
+2,13,Silver2,90,pet,Brave Duck,1506,1506,7530,1204,B,A,B
+2,13,Silver2,90,pet,Cabbage Dog,1506,1506,7530,1204,,,
+2,13,Silver2,90,pet,Chomusuke,1004,1004,5020,803,C,B,C
+2,13,Silver2,90,pet,Falko,1004,1004,5020,803,C,B,B
+2,13,Silver2,90,pet,Herbote,1506,1506,7530,1204,A,A,B
+2,13,Silver2,90,pet,Hexitty,2008,2008,10040,1606,S,A,S
+2,13,Silver2,90,pet,Kels,1506,1506,7530,1204,B,B,B
+2,13,Silver2,90,pet,Luminarch Steed,1506,1506,7530,1204,,,
+2,13,Silver2,90,pet,Mandragora,1004,1004,5020,803,C,C,C
+2,13,Silver2,90,pet,Mumpkin,1506,1506,7530,1204,S,S,A
+2,13,Silver2,90,pet,Nyxarchon,2008,2008,10040,1606,A,A,A
+2,13,Silver2,90,pet,Pandarial,2008,2008,10040,1606,,,
+2,13,Silver2,90,pet,Prismora,2008,2008,10040,1606,,,
+2,13,Silver2,90,pet,Sylvaerie,1506,1506,7530,1204,B,B,B
+2,13,Silver2,90,pet,Terragon,1506,1506,7530,1204,B,B,B
+2,13,Silver2,90,pet,Zeioletus,1506,1506,7530,1204,B,B,B
+3,14,Gold2,120,companion,Akane,0,0,0,0,,,
+3,14,Gold2,120,companion,Chief,0,0,0,0,,,
+3,14,Gold2,120,companion,Hermes,0,0,0,0,,,
+3,14,Gold2,120,companion,Qin,0,0,0,0,,,
+3,14,Gold2,120,companion,Killian,0,0,0,0,,,
+3,14,Gold2,120,companion,Karlos,0,0,0,0,,,
+3,14,Gold2,120,pet,Aegiswing,6181,6181,30908,4945,,,
+3,14,Gold2,120,pet,Armopi,4636,4636,23181,3708,B,A,B
+3,14,Gold2,120,pet,Boaro,3090,3090,15454,2472,C,C,C
+3,14,Gold2,120,pet,Brave Duck,4636,4636,23181,3708,B,A,B
+3,14,Gold2,120,pet,Cabbage Dog,4636,4636,23181,3708,,,
+3,14,Gold2,120,pet,Chomusuke,3090,3090,15454,2472,C,B,C
+3,14,Gold2,120,pet,Falko,3090,3090,15454,2472,C,B,B
+3,14,Gold2,120,pet,Herbote,4636,4636,23181,3708,A,A,B
+3,14,Gold2,120,pet,Hexitty,6181,6181,30908,4945,S,A,S
+3,14,Gold2,120,pet,Kels,4636,4636,23181,3708,B,B,B
+3,14,Gold2,120,pet,Luminarch Steed,4636,4636,23181,3708,,,
+3,14,Gold2,120,pet,Mandragora,3090,3090,15454,2472,C,C,C
+3,14,Gold2,120,pet,Mumpkin,4636,4636,23181,3708,S,S,A
+3,14,Gold2,120,pet,Nyxarchon,6181,6181,30908,4945,A,A,A
+3,14,Gold2,120,pet,Pandarial,6181,6181,30908,4945,,,
+3,14,Gold2,120,pet,Prismora,6181,6181,30908,4945,,,
+3,14,Gold2,120,pet,Sylvaerie,4636,4636,23181,3708,B,B,B
+3,14,Gold2,120,pet,Terragon,4636,4636,23181,3708,B,B,B
+3,14,Gold2,120,pet,Zeioletus,4636,4636,23181,3708,B,B,B
+4,17,Saint1,152,companion,Akane,0,0,0,0,,,
+4,17,Saint1,152,companion,Chief,0,0,0,0,,,
+4,17,Saint1,152,companion,Hermes,0,0,0,0,,,
+4,17,Saint1,152,companion,Qin,0,0,0,0,,,
+4,17,Saint1,152,companion,Killian,0,0,0,0,,,
+4,17,Saint1,152,companion,Karlos,0,0,0,0,,,
+4,17,Saint1,152,pet,Aegiswing,18520,18520,92600,14816,,,
+4,17,Saint1,152,pet,Armopi,13890,13890,69450,11112,B,A,B
+4,17,Saint1,152,pet,Boaro,9260,9260,46300,7408,C,C,C
+4,17,Saint1,152,pet,Brave Duck,13890,13890,69450,11112,B,A,B
+4,17,Saint1,152,pet,Cabbage Dog,13890,13890,69450,11112,,,
+4,17,Saint1,152,pet,Chomusuke,9260,9260,46300,7408,C,B,C
+4,17,Saint1,152,pet,Falko,9260,9260,46300,7408,C,B,B
+4,17,Saint1,152,pet,Herbote,13890,13890,69450,11112,A,A,B
+4,17,Saint1,152,pet,Hexitty,18520,18520,92600,14816,S,A,S
+4,17,Saint1,152,pet,Kels,13890,13890,69450,11112,B,B,B
+4,17,Saint1,152,pet,Luminarch Steed,13890,13890,69450,11112,,,
+4,17,Saint1,152,pet,Mandragora,9260,9260,46300,7408,C,C,C
+4,17,Saint1,152,pet,Mumpkin,13890,13890,69450,11112,S,S,A
+4,17,Saint1,152,pet,Nyxarchon,18520,18520,92600,14816,A,A,A
+4,17,Saint1,152,pet,Pandarial,18520,18520,92600,14816,,,
+4,17,Saint1,152,pet,Prismora,18520,18520,92600,14816,,,
+4,17,Saint1,152,pet,Sylvaerie,13890,13890,69450,11112,B,B,B
+4,17,Saint1,152,pet,Terragon,13890,13890,69450,11112,B,B,B
+4,17,Saint1,152,pet,Zeioletus,13890,13890,69450,11112,B,B,B
+5,19,Legend3,183,companion,Akane,0,0,0,0,,,
+5,19,Legend3,183,companion,Chief,0,0,0,0,,,
+5,19,Legend3,183,companion,Hermes,0,0,0,0,,,
+5,19,Legend3,183,companion,Qin,0,0,0,0,,,
+5,19,Legend3,183,companion,Killian,0,0,0,0,,,
+5,19,Legend3,183,companion,Karlos,0,0,0,0,,,
+5,19,Legend3,183,pet,Aegiswing,43120,43120,215604,34496,,,
+5,19,Legend3,183,pet,Armopi,32340,32340,161703,25872,B,A,B
+5,19,Legend3,183,pet,Boaro,21560,21560,107802,17248,C,C,C
+5,19,Legend3,183,pet,Brave Duck,32340,32340,161703,25872,B,A,B
+5,19,Legend3,183,pet,Cabbage Dog,32340,32340,161703,25872,,,
+5,19,Legend3,183,pet,Chomusuke,21560,21560,107802,17248,C,B,C
+5,19,Legend3,183,pet,Falko,21560,21560,107802,17248,C,B,B
+5,19,Legend3,183,pet,Herbote,32340,32340,161703,25872,A,A,B
+5,19,Legend3,183,pet,Hexitty,43120,43120,215604,34496,S,A,S
+5,19,Legend3,183,pet,Kels,32340,32340,161703,25872,B,B,B
+5,19,Legend3,183,pet,Luminarch Steed,32340,32340,161703,25872,,,
+5,19,Legend3,183,pet,Mandragora,21560,21560,107802,17248,C,C,C
+5,19,Legend3,183,pet,Mumpkin,32340,32340,161703,25872,S,S,A
+5,19,Legend3,183,pet,Nyxarchon,43120,43120,215604,34496,A,A,A
+5,19,Legend3,183,pet,Pandarial,43120,43120,215604,34496,,,
+5,19,Legend3,183,pet,Prismora,43120,43120,215604,34496,,,
+5,19,Legend3,183,pet,Sylvaerie,32340,32340,161703,25872,B,B,B
+5,19,Legend3,183,pet,Terragon,32340,32340,161703,25872,B,B,B
+5,19,Legend3,183,pet,Zeioletus,32340,32340,161703,25872,B,B,B
+6,21,Angel2,212,companion,Akane,0,0,0,0,,,
+6,21,Angel2,212,companion,Chief,0,0,0,0,,,
+6,21,Angel2,212,companion,Hermes,0,0,0,0,,,
+6,21,Angel2,212,companion,Qin,0,0,0,0,,,
+6,21,Angel2,212,companion,Killian,0,0,0,0,,,
+6,21,Angel2,212,companion,Karlos,0,0,0,0,,,
+6,21,Angel2,212,pet,Aegiswing,84262,84262,421312,67409,,,
+6,21,Angel2,212,pet,Armopi,63196,63196,315984,50557,B,A,B
+6,21,Angel2,212,pet,Boaro,42131,42131,210656,33704,C,C,C
+6,21,Angel2,212,pet,Brave Duck,63196,63196,315984,50557,B,A,B
+6,21,Angel2,212,pet,Cabbage Dog,63196,63196,315984,50557,,,
+6,21,Angel2,212,pet,Chomusuke,42131,42131,210656,33704,C,B,C
+6,21,Angel2,212,pet,Falko,42131,42131,210656,33704,C,B,B
+6,21,Angel2,212,pet,Herbote,63196,63196,315984,50557,A,A,B
+6,21,Angel2,212,pet,Hexitty,84262,84262,421312,67409,S,A,S
+6,21,Angel2,212,pet,Kels,63196,63196,315984,50557,B,B,B
+6,21,Angel2,212,pet,Luminarch Steed,63196,63196,315984,50557,,,
+6,21,Angel2,212,pet,Mandragora,42131,42131,210656,33704,C,C,C
+6,21,Angel2,212,pet,Mumpkin,63196,63196,315984,50557,S,S,A
+6,21,Angel2,212,pet,Nyxarchon,84262,84262,421312,67409,A,A,A
+6,21,Angel2,212,pet,Pandarial,84262,84262,421312,67409,,,
+6,21,Angel2,212,pet,Prismora,84262,84262,421312,67409,,,
+6,21,Angel2,212,pet,Sylvaerie,63196,63196,315984,50557,B,B,B
+6,21,Angel2,212,pet,Terragon,63196,63196,315984,50557,B,B,B
+6,21,Angel2,212,pet,Zeioletus,63196,63196,315984,50557,B,B,B
+7,23,Godtouched1_3,241,companion,Akane,0,0,0,0,,,
+7,23,Godtouched1_3,241,companion,Chief,0,0,0,0,,,
+7,23,Godtouched1_3,241,companion,Hermes,0,0,0,0,,,
+7,23,Godtouched1_3,241,companion,Qin,0,0,0,0,,,
+7,23,Godtouched1_3,241,companion,Killian,0,0,0,0,,,
+7,23,Godtouched1_3,241,companion,Karlos,0,0,0,0,,,
+7,23,Godtouched1_3,241,pet,Aegiswing,160075,160075,800376,128060,,,
+7,23,Godtouched1_3,241,pet,Armopi,120056,120056,600282,96045,B,A,B
+7,23,Godtouched1_3,241,pet,Boaro,80037,80037,400188,64030,C,C,C
+7,23,Godtouched1_3,241,pet,Brave Duck,120056,120056,600282,96045,B,A,B
+7,23,Godtouched1_3,241,pet,Cabbage Dog,120056,120056,600282,96045,,,
+7,23,Godtouched1_3,241,pet,Chomusuke,80037,80037,400188,64030,C,B,C
+7,23,Godtouched1_3,241,pet,Falko,80037,80037,400188,64030,C,B,B
+7,23,Godtouched1_3,241,pet,Herbote,120056,120056,600282,96045,A,A,B
+7,23,Godtouched1_3,241,pet,Hexitty,160075,160075,800376,128060,S,A,S
+7,23,Godtouched1_3,241,pet,Kels,120056,120056,600282,96045,B,B,B
+7,23,Godtouched1_3,241,pet,Luminarch Steed,120056,120056,600282,96045,,,
+7,23,Godtouched1_3,241,pet,Mandragora,80037,80037,400188,64030,C,C,C
+7,23,Godtouched1_3,241,pet,Mumpkin,120056,120056,600282,96045,S,S,A
+7,23,Godtouched1_3,241,pet,Nyxarchon,160075,160075,800376,128060,A,A,A
+7,23,Godtouched1_3,241,pet,Pandarial,160075,160075,800376,128060,,,
+7,23,Godtouched1_3,241,pet,Prismora,160075,160075,800376,128060,,,
+7,23,Godtouched1_3,241,pet,Sylvaerie,120056,120056,600282,96045,B,B,B
+7,23,Godtouched1_3,241,pet,Terragon,120056,120056,600282,96045,B,B,B
+7,23,Godtouched1_3,241,pet,Zeioletus,120056,120056,600282,96045,B,B,B

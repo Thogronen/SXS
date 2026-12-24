@@ -1,0 +1,2463 @@
+{
+ "status": "gear model: base = FLAT_SHARE x CR - relics - modelled gear (notes/region_gear_model.md)",
+ "islands": {
+  "0": {
+   "stats_table": {
+    "Attack": 2489,
+    "Defence": 2038,
+    "MaxHp": 10295,
+    "Speed": 1664,
+    "RankScale": 0.7
+   },
+   "map": "11",
+   "subrank_idx": 3,
+   "regions": 44,
+   "cr": 43500,
+   "level": 31,
+   "subrank": "Blackiron2",
+   "skill_level": 31,
+   "skill_rank": 4,
+   "stats": {
+    "Attack": 2707,
+    "Defence": 2235,
+    "MaxHp": 11303,
+    "Speed": 1824,
+    "RankScale": 0.7
+   },
+   "scale_from_curve": 1.127,
+   "gear": {
+    "scenario": "plain",
+    "quality": "Orange",
+    "item_level": 31,
+    "plus": 31,
+    "resonance_lv": 6,
+    "flat_rating": 11024.424016828256,
+    "sets": null
+   },
+   "gear_share_of_cr": 0.253,
+   "base_share_of_cr": 0.292,
+   "base_floored": false,
+   "table_base_rating": 10639,
+   "base_gap_x": 1.19,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1351.115007202216,
+       "Defence": 1008.30444,
+       "MaxHp": 5047.472200000001,
+       "Speed": 832.6845756232686
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11024.424016828256,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1041.115007202216,
+       "Defence": 1008.30444,
+       "MaxHp": 6694.993862049862,
+       "Speed": 832.6845756232686
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11073.184847853187,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1049.9501999999998,
+       "Defence": 1335.497847202216,
+       "MaxHp": 5133.993862049862,
+       "Speed": 839.8044333333332
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11155.005903197136,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1067.143607202216,
+       "Defence": 1008.30444,
+       "MaxHp": 5047.472200000001,
+       "Speed": 1099.485208956602
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11148.247495994921,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1351.115007202216,
+       "Defence": 1008.30444,
+       "MaxHp": 5047.472200000001,
+       "Speed": 832.6845756232686
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11024.424016828256,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1041.115007202216,
+       "Defence": 1008.30444,
+       "MaxHp": 6694.993862049862,
+       "Speed": 832.6845756232686
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11073.184847853187,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1049.9501999999998,
+       "Defence": 1335.497847202216,
+       "MaxHp": 5133.993862049862,
+       "Speed": 839.8044333333332
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11155.005903197136,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 31,
+      "plus": 31,
+      "cap": 40,
+      "quality": "Orange",
+      "resonance_lv": 6,
+      "flat": {
+       "Attack": 1067.143607202216,
+       "Defence": 1008.30444,
+       "MaxHp": 5047.472200000001,
+       "Speed": 1099.485208956602
+      },
+      "base_pct": {
+       "Attack": 0.1375,
+       "Defence": 0.11750000000000001,
+       "MaxHp": 0.1375,
+       "Speed": 0.11750000000000001
+      },
+      "flat_rating": 11148.247495994921,
+      "sets": null
+     }
+    }
+   }
+  },
+  "1": {
+   "stats_table": {
+    "Attack": 9376,
+    "Defence": 7625,
+    "MaxHp": 38148,
+    "Speed": 6237,
+    "RankScale": 0.7
+   },
+   "map": "12",
+   "subrank_idx": 7,
+   "regions": 63,
+   "cr": 254000,
+   "level": 64,
+   "subrank": "Bronze3",
+   "skill_level": 64,
+   "skill_rank": 8,
+   "stats": {
+    "Attack": 15459,
+    "Defence": 13227,
+    "MaxHp": 66175,
+    "Speed": 10760,
+    "RankScale": 0.7
+   },
+   "scale_from_curve": 1.157,
+   "gear": {
+    "scenario": "plain",
+    "quality": "Orange",
+    "item_level": 64,
+    "plus": 64,
+    "resonance_lv": 12,
+    "flat_rating": 45571.6817059446,
+    "sets": null
+   },
+   "gear_share_of_cr": 0.179,
+   "base_share_of_cr": 0.366,
+   "base_floored": false,
+   "table_base_rating": 35494,
+   "base_gap_x": 2.62,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 5611.783662493074,
+       "Defence": 4158.001104,
+       "MaxHp": 20806.489951999996,
+       "Speed": 3438.071940387812
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 45571.6817059446,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 4296.783662493075,
+       "Defence": 4158.001104,
+       "MaxHp": 27763.750140365646,
+       "Speed": 3438.071940387812
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 45762.81180012743,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 4333.69032,
+       "Defence": 5545.900206493075,
+       "MaxHp": 21171.75014036565,
+       "Speed": 3467.5769600000003
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 46121.02938641551,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 4406.589422493074,
+       "Defence": 4158.001104,
+       "MaxHp": 20806.489951999996,
+       "Speed": 4578.947220387812
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 46123.931355944595,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 5611.783662493074,
+       "Defence": 4158.001104,
+       "MaxHp": 20806.489951999996,
+       "Speed": 3438.071940387812
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 45571.6817059446,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 4296.783662493075,
+       "Defence": 4158.001104,
+       "MaxHp": 27763.750140365646,
+       "Speed": 3438.071940387812
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 45762.81180012743,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 4333.69032,
+       "Defence": 5545.900206493075,
+       "MaxHp": 21171.75014036565,
+       "Speed": 3467.5769600000003
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 46121.02938641551,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 64,
+      "plus": 64,
+      "cap": 70,
+      "quality": "Orange",
+      "resonance_lv": 12,
+      "flat": {
+       "Attack": 4406.589422493074,
+       "Defence": 4158.001104,
+       "MaxHp": 20806.489951999996,
+       "Speed": 4578.947220387812
+      },
+      "base_pct": {
+       "Attack": 0.1575,
+       "Defence": 0.1575,
+       "MaxHp": 0.1575,
+       "Speed": 0.1575
+      },
+      "flat_rating": 46123.931355944595,
+      "sets": null
+     }
+    }
+   }
+  },
+  "2": {
+   "stats_table": {
+    "Attack": 31144,
+    "Defence": 24956,
+    "MaxHp": 125461,
+    "Speed": 17638,
+    "RankScale": 0.7
+   },
+   "map": "13",
+   "subrank_idx": 9,
+   "regions": 70,
+   "cr": 825500,
+   "level": 90,
+   "subrank": "Silver2",
+   "skill_level": 90,
+   "skill_rank": 10,
+   "stats": {
+    "Attack": 51628,
+    "Defence": 43551,
+    "MaxHp": 219797,
+    "Speed": 32657,
+    "RankScale": 0.7
+   },
+   "scale_from_curve": 1.391,
+   "gear": {
+    "scenario": "sets",
+    "quality": "4 Mythic + 1 Orange",
+    "item_level": 90,
+    "plus": 90,
+    "resonance_lv": 18,
+    "flat_rating": 163624.79589636842,
+    "sets": [
+     {
+      "suit": "Repulsion",
+      "id": "1",
+      "pct": {
+       "Attack": 0.2,
+       "Defence": 0.2,
+       "MaxHp": 0.0,
+       "Speed": 0.0
+      },
+      "other": []
+     },
+     {
+      "suit": "Barrier",
+      "id": "2",
+      "pct": {
+       "Attack": 0.0,
+       "Defence": 0.0,
+       "MaxHp": 0.2,
+       "Speed": 0.2
+      },
+      "other": []
+     }
+    ]
+   },
+   "gear_share_of_cr": 0.198,
+   "base_share_of_cr": 0.347,
+   "base_floored": false,
+   "table_base_rating": 94474,
+   "base_gap_x": 3.03,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 15949.235881108036,
+       "Defence": 11789.438152,
+       "MaxHp": 58959.15748799999,
+       "Speed": 9747.061224487534
+      },
+      "base_pct": {
+       "Attack": 0.1975,
+       "Defence": 0.1775,
+       "MaxHp": 0.1975,
+       "Speed": 0.1775
+      },
+      "flat_rating": 129285.83015329363,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 12186.235881108036,
+       "Defence": 11789.438152,
+       "MaxHp": 78833.47121653186,
+       "Speed": 9747.061224487534
+      },
+      "base_pct": {
+       "Attack": 0.1975,
+       "Defence": 0.1775,
+       "MaxHp": 0.1975,
+       "Speed": 0.1775
+      },
+      "flat_rating": 129815.48701755956,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 12291.619826666669,
+       "Defence": 15760.917753108035,
+       "MaxHp": 60002.47121653185,
+       "Speed": 9831.453746666666
+      },
+      "base_pct": {
+       "Attack": 0.1975,
+       "Defence": 0.1775,
+       "MaxHp": 0.1975,
+       "Speed": 0.1775
+      },
+      "flat_rating": 130855.87251603602,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 12500.099427774701,
+       "Defence": 11789.438152,
+       "MaxHp": 58959.15748799999,
+       "Speed": 13006.1153311542
+      },
+      "base_pct": {
+       "Attack": 0.1975,
+       "Defence": 0.1775,
+       "MaxHp": 0.1975,
+       "Speed": 0.1775
+      },
+      "flat_rating": 130847.53310329362,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 21054.80496764543,
+       "Defence": 15796.302264000002,
+       "MaxHp": 78994.11772800001,
+       "Speed": 10239.990065041551
+      },
+      "base_pct": {
+       "Attack": 0.4015,
+       "Defence": 0.3815,
+       "MaxHp": 0.4015,
+       "Speed": 0.3815
+      },
+      "flat_rating": 163624.79589636842,
+      "sets": [
+       {
+        "suit": "Repulsion",
+        "id": "1",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.2,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       },
+       {
+        "suit": "Barrier",
+        "id": "2",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.2,
+         "Speed": 0.2
+        },
+        "other": []
+       }
+      ]
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 16007.804967645427,
+       "Defence": 15796.302264000002,
+       "MaxHp": 105634.62019891414,
+       "Speed": 10239.990065041551
+      },
+      "base_pct": {
+       "Attack": 0.4015,
+       "Defence": 0.3815,
+       "MaxHp": 0.4015,
+       "Speed": 0.3815
+      },
+      "flat_rating": 164327.5471318255,
+      "sets": [
+       {
+        "suit": "Repulsion",
+        "id": "1",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.2,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       },
+       {
+        "suit": "Barrier",
+        "id": "2",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.2,
+         "Speed": 0.2
+        },
+        "other": []
+       }
+      ]
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 16148.890279999996,
+       "Defence": 21122.93311164543,
+       "MaxHp": 80392.62019891414,
+       "Speed": 10352.9138
+      },
+      "base_pct": {
+       "Attack": 0.4015,
+       "Defence": 0.3815,
+       "MaxHp": 0.4015,
+       "Speed": 0.3815
+      },
+      "flat_rating": 165728.72420357063,
+      "sets": [
+       {
+        "suit": "Repulsion",
+        "id": "1",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.2,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       },
+       {
+        "suit": "Barrier",
+        "id": "2",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.2,
+         "Speed": 0.2
+        },
+        "other": []
+       }
+      ]
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 90,
+      "plus": 90,
+      "cap": 100,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 18,
+      "flat": {
+       "Attack": 16428.52112764543,
+       "Defence": 15796.302264000002,
+       "MaxHp": 78994.11772800001,
+       "Speed": 14611.47918504155
+      },
+      "base_pct": {
+       "Attack": 0.4015,
+       "Defence": 0.3815,
+       "MaxHp": 0.4015,
+       "Speed": 0.3815
+      },
+      "flat_rating": 165719.9897963684,
+      "sets": [
+       {
+        "suit": "Repulsion",
+        "id": "1",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.2,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       },
+       {
+        "suit": "Barrier",
+        "id": "2",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.2,
+         "Speed": 0.2
+        },
+        "other": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  "3": {
+   "stats_table": {
+    "Attack": 78564,
+    "Defence": 62827,
+    "MaxHp": 314157,
+    "Speed": 44663,
+    "RankScale": 15.0
+   },
+   "map": "14",
+   "subrank_idx": 12,
+   "regions": 69,
+   "cr": 3585500,
+   "level": 120,
+   "subrank": "Gold2",
+   "skill_level": 100,
+   "skill_rank": 13,
+   "stats": {
+    "Attack": 216838,
+    "Defence": 190189,
+    "MaxHp": 951033,
+    "Speed": 147524,
+    "RankScale": 15.0
+   },
+   "scale_from_curve": 1.421,
+   "gear": {
+    "scenario": "sets",
+    "quality": "4 Mythic + 1 Orange",
+    "item_level": 120,
+    "plus": 120,
+    "resonance_lv": 24,
+    "flat_rating": 431181.3005381025,
+    "sets": [
+     {
+      "suit": "Cratering",
+      "id": "13",
+      "pct": {
+       "Attack": 0.2,
+       "Defence": 0.0,
+       "MaxHp": 0.0,
+       "Speed": 0.2
+      },
+      "other": []
+     },
+     {
+      "suit": "Ephemeral",
+      "id": "14",
+      "pct": {
+       "Attack": 0.0,
+       "Defence": 0.2,
+       "MaxHp": 0.2,
+       "Speed": 0.0
+      },
+      "other": []
+     }
+    ]
+   },
+   "gear_share_of_cr": 0.12,
+   "base_share_of_cr": 0.425,
+   "base_floored": false,
+   "table_base_rating": 218947,
+   "base_gap_x": 6.96,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 42995.343685872576,
+       "Defence": 31767.55564,
+       "MaxHp": 158869.20547999998,
+       "Speed": 26269.618668698058
+      },
+      "base_pct": {
+       "Attack": 0.21750000000000003,
+       "Defence": 0.21750000000000003,
+       "MaxHp": 0.21750000000000003,
+       "Speed": 0.21750000000000003
+      },
+      "flat_rating": 348434.4093943628,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 32838.343685872576,
+       "Defence": 31767.55564,
+       "MaxHp": 212496.2984439889,
+       "Speed": 26269.618668698058
+      },
+      "base_pct": {
+       "Attack": 0.21750000000000003,
+       "Defence": 0.21750000000000003,
+       "MaxHp": 0.21750000000000003,
+       "Speed": 0.21750000000000003
+      },
+      "flat_rating": 349855.45587635733,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 33122.37953333333,
+       "Defence": 42487.284725872574,
+       "MaxHp": 161684.2984439889,
+       "Speed": 26496.8038
+      },
+      "base_pct": {
+       "Attack": 0.21750000000000003,
+       "Defence": 0.21750000000000003,
+       "MaxHp": 0.21750000000000003,
+       "Speed": 0.21750000000000003
+      },
+      "flat_rating": 352668.8217450092,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 33685.10861920591,
+       "Defence": 31767.55564,
+       "MaxHp": 158869.20547999998,
+       "Speed": 35071.98706869806
+      },
+      "base_pct": {
+       "Attack": 0.21750000000000003,
+       "Defence": 0.21750000000000003,
+       "MaxHp": 0.21750000000000003,
+       "Speed": 0.21750000000000003
+      },
+      "flat_rating": 352666.2229776962,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 55346.8386299169,
+       "Defence": 41442.10788000001,
+       "MaxHp": 207220.48076,
+       "Speed": 27391.58204265928
+      },
+      "base_pct": {
+       "Attack": 0.42150000000000004,
+       "Defence": 0.42150000000000004,
+       "MaxHp": 0.42150000000000004,
+       "Speed": 0.42150000000000004
+      },
+      "flat_rating": 431181.3005381025,
+      "sets": [
+       {
+        "suit": "Cratering",
+        "id": "13",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.2
+        },
+        "other": []
+       },
+       {
+        "suit": "Ephemeral",
+        "id": "14",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.2,
+         "MaxHp": 0.2,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 42060.8386299169,
+       "Defence": 41442.10788000001,
+       "MaxHp": 277343.47976277006,
+       "Speed": 27391.58204265928
+      },
+      "base_pct": {
+       "Attack": 0.42150000000000004,
+       "Defence": 0.42150000000000004,
+       "MaxHp": 0.42150000000000004,
+       "Speed": 0.42150000000000004
+      },
+      "flat_rating": 433027.80003948754,
+      "sets": [
+       {
+        "suit": "Cratering",
+        "id": "13",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.2
+        },
+        "other": []
+       },
+       {
+        "suit": "Ephemeral",
+        "id": "14",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.2,
+         "MaxHp": 0.2,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 42432.0886,
+       "Defence": 55464.22510991691,
+       "MaxHp": 210901.4797627701,
+       "Speed": 27688.6478
+      },
+      "base_pct": {
+       "Attack": 0.42150000000000004,
+       "Defence": 0.42150000000000004,
+       "MaxHp": 0.42150000000000004,
+       "Speed": 0.42150000000000004
+      },
+      "flat_rating": 436718.54853117734,
+      "sets": [
+       {
+        "suit": "Cratering",
+        "id": "13",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.2
+        },
+        "other": []
+       },
+       {
+        "suit": "Ephemeral",
+        "id": "14",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.2,
+         "MaxHp": 0.2,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 120,
+      "plus": 120,
+      "cap": 130,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 24,
+      "flat": {
+       "Attack": 43168.2058299169,
+       "Defence": 41442.10788000001,
+       "MaxHp": 207220.48076,
+       "Speed": 38903.376442659275
+      },
+      "base_pct": {
+       "Attack": 0.42150000000000004,
+       "Defence": 0.42150000000000004,
+       "MaxHp": 0.42150000000000004,
+       "Speed": 0.42150000000000004
+      },
+      "flat_rating": 436709.0760381025,
+      "sets": [
+       {
+        "suit": "Cratering",
+        "id": "13",
+        "pct": {
+         "Attack": 0.2,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.2
+        },
+        "other": []
+       },
+       {
+        "suit": "Ephemeral",
+        "id": "14",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.2,
+         "MaxHp": 0.2,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  "4": {
+   "stats_table": {
+    "Attack": 195103,
+    "Defence": 147625,
+    "MaxHp": 702949,
+    "Speed": 106727,
+    "RankScale": 95.0
+   },
+   "map": "17",
+   "subrank_idx": 14,
+   "regions": 82,
+   "cr": 12795000,
+   "level": 152,
+   "subrank": "Saint1",
+   "skill_level": 100,
+   "skill_rank": 15,
+   "stats": {
+    "Attack": 868405,
+    "Defence": 672701,
+    "MaxHp": 2923592,
+    "Speed": 530788,
+    "RankScale": 95.0
+   },
+   "scale_from_curve": 1.502,
+   "gear": {
+    "scenario": "sets",
+    "quality": "4 Mythic + 1 Orange",
+    "item_level": 152,
+    "plus": 152,
+    "resonance_lv": 30,
+    "flat_rating": 1069142.2296609473,
+    "sets": [
+     {
+      "suit": "DNT",
+      "id": "31",
+      "pct": {
+       "Attack": 0.25,
+       "Defence": 0.0,
+       "MaxHp": 0.0,
+       "Speed": 0.25
+      },
+      "other": []
+     },
+     {
+      "suit": "Anchor",
+      "id": "24",
+      "pct": {
+       "Attack": 0.25,
+       "Defence": 0.25,
+       "MaxHp": 0.0,
+       "Speed": 0.0
+      },
+      "other": []
+     }
+    ]
+   },
+   "gear_share_of_cr": 0.084,
+   "base_share_of_cr": 0.461,
+   "base_floored": false,
+   "table_base_rating": 472676,
+   "base_gap_x": 12.49,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 110917.2579609972,
+       "Defence": 81966.69764799999,
+       "MaxHp": 409855.128272,
+       "Speed": 67778.05013429363
+      },
+      "base_pct": {
+       "Attack": 0.2575,
+       "Defence": 0.23750000000000002,
+       "MaxHp": 0.2575,
+       "Speed": 0.23750000000000002
+      },
+      "flat_rating": 898943.8598281606,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 84727.2579609972,
+       "Defence": 81966.69764799999,
+       "MaxHp": 548068.4361501164,
+       "Speed": 67778.05013429363
+      },
+      "base_pct": {
+       "Attack": 0.2575,
+       "Defence": 0.23750000000000002,
+       "MaxHp": 0.2575,
+       "Speed": 0.23750000000000002
+      },
+      "flat_rating": 902575.5137672187,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 85458.9191733333,
+       "Defence": 109607.67488899721,
+       "MaxHp": 417110.4361501163,
+       "Speed": 68363.61496
+      },
+      "base_pct": {
+       "Attack": 0.2575,
+       "Defence": 0.23750000000000002,
+       "MaxHp": 0.2575,
+       "Speed": 0.23750000000000002
+      },
+      "flat_rating": 909857.9999808844,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 86909.89641433055,
+       "Defence": 81966.69764799999,
+       "MaxHp": 409855.128272,
+       "Speed": 90470.05941429363
+      },
+      "base_pct": {
+       "Attack": 0.2575,
+       "Defence": 0.23750000000000002,
+       "MaxHp": 0.2575,
+       "Speed": 0.23750000000000002
+      },
+      "flat_rating": 909837.984961494,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 136508.66732875348,
+       "Defence": 101929.99153599999,
+       "MaxHp": 509695.80958400003,
+       "Speed": 69823.25686626039
+      },
+      "base_pct": {
+       "Attack": 0.7615000000000001,
+       "Defence": 0.49150000000000005,
+       "MaxHp": 0.2615,
+       "Speed": 0.49150000000000005
+      },
+      "flat_rating": 1069142.2296609473,
+      "sets": [
+       {
+        "suit": "DNT",
+        "id": "31",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Anchor",
+        "id": "24",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 103738.66732875348,
+       "Defence": 101929.99153599999,
+       "MaxHp": 682652.9250189031,
+       "Speed": 69823.25686626039
+      },
+      "base_pct": {
+       "Attack": 0.7615000000000001,
+       "Defence": 0.49150000000000005,
+       "MaxHp": 0.2615,
+       "Speed": 0.49150000000000005
+      },
+      "flat_rating": 1073695.787378399,
+      "sets": [
+       {
+        "suit": "DNT",
+        "id": "31",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Anchor",
+        "id": "24",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 104654.28872000001,
+       "Defence": 136515.52598475348,
+       "MaxHp": 518774.92501890304,
+       "Speed": 70555.90808
+      },
+      "base_pct": {
+       "Attack": 0.7615000000000001,
+       "Defence": 0.49150000000000005,
+       "MaxHp": 0.2615,
+       "Speed": 0.49150000000000005
+      },
+      "flat_rating": 1082799.2120213353,
+      "sets": [
+       {
+        "suit": "DNT",
+        "id": "31",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Anchor",
+        "id": "24",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 152,
+      "plus": 152,
+      "cap": 160,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 30,
+      "flat": {
+       "Attack": 106469.82316875347,
+       "Defence": 101929.99153599999,
+       "MaxHp": 509695.80958400003,
+       "Speed": 98222.23942626039
+      },
+      "base_pct": {
+       "Attack": 0.7615000000000001,
+       "Defence": 0.49150000000000005,
+       "MaxHp": 0.2615,
+       "Speed": 0.49150000000000005
+      },
+      "flat_rating": 1082791.9397609474,
+      "sets": [
+       {
+        "suit": "DNT",
+        "id": "31",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Anchor",
+        "id": "24",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  "5": {
+   "stats_table": {
+    "Attack": 464318,
+    "Defence": 353641,
+    "MaxHp": 1673943,
+    "Speed": 260503,
+    "RankScale": 300.0
+   },
+   "map": "19",
+   "subrank_idx": 19,
+   "regions": 83,
+   "cr": 40760000,
+   "level": 183,
+   "subrank": "Legend3",
+   "skill_level": 100,
+   "skill_rank": 20,
+   "stats": {
+    "Attack": 2740904,
+    "Defence": 2156253,
+    "MaxHp": 9215742,
+    "Speed": 1716300,
+    "RankScale": 300.0
+   },
+   "scale_from_curve": 1.531,
+   "gear": {
+    "scenario": "sets",
+    "quality": "4 Mythic + 1 Orange",
+    "item_level": 183,
+    "plus": 183,
+    "resonance_lv": 36,
+    "flat_rating": 2508813.300342992,
+    "sets": [
+     {
+      "suit": "Divination",
+      "id": "41",
+      "pct": {
+       "Attack": 0.25,
+       "Defence": 0.0,
+       "MaxHp": 0.0,
+       "Speed": 0.25
+      },
+      "other": []
+     },
+     {
+      "suit": "Battle Zeal Surge",
+      "id": "51",
+      "pct": {
+       "Attack": 0.25,
+       "Defence": 0.25,
+       "MaxHp": 0.0,
+       "Speed": 0.0
+      },
+      "other": []
+     }
+    ]
+   },
+   "gear_share_of_cr": 0.062,
+   "base_share_of_cr": 0.483,
+   "base_floored": false,
+   "table_base_rating": 1187127,
+   "base_gap_x": 16.6,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 265743.374232133,
+       "Defence": 196994.76532000003,
+       "MaxHp": 984978.7266,
+       "Speed": 162833.45494570638
+      },
+      "base_pct": {
+       "Attack": 0.27749999999999997,
+       "Defence": 0.27749999999999997,
+       "MaxHp": 0.27749999999999997,
+       "Speed": 0.27749999999999997
+      },
+      "flat_rating": 2158189.258885665,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 203550.37423213298,
+       "Defence": 196994.76532000003,
+       "MaxHp": 1313208.6683174514,
+       "Speed": 162833.45494570638
+      },
+      "base_pct": {
+       "Attack": 0.27749999999999997,
+       "Defence": 0.27749999999999997,
+       "MaxHp": 0.27749999999999997,
+       "Speed": 0.27749999999999997
+      },
+      "flat_rating": 2166821.7297443906,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 205288.1106,
+       "Defence": 262633.369752133,
+       "MaxHp": 1002208.6683174515,
+       "Speed": 164223.4708
+      },
+      "base_pct": {
+       "Attack": 0.27749999999999997,
+       "Defence": 0.27749999999999997,
+       "MaxHp": 0.27749999999999997,
+       "Speed": 0.27749999999999997
+      },
+      "flat_rating": 2184106.3812890584,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 208733.71503213298,
+       "Defence": 196994.76532000003,
+       "MaxHp": 984978.7266,
+       "Speed": 216733.95434570638
+      },
+      "base_pct": {
+       "Attack": 0.27749999999999997,
+       "Defence": 0.27749999999999997,
+       "MaxHp": 0.27749999999999997,
+       "Speed": 0.27749999999999997
+      },
+      "flat_rating": 2184104.171510665,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 318375.8561795014,
+       "Defence": 238083.54272000003,
+       "MaxHp": 1190470.06864,
+       "Speed": 167177.52600775624
+      },
+      "base_pct": {
+       "Attack": 0.7815,
+       "Defence": 0.5315,
+       "MaxHp": 0.2815,
+       "Speed": 0.5315
+      },
+      "flat_rating": 2508813.300342992,
+      "sets": [
+       {
+        "suit": "Divination",
+        "id": "41",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Battle Zeal Surge",
+        "id": "51",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 242689.85617950142,
+       "Defence": 238083.54272000003,
+       "MaxHp": 1589866.785537507,
+       "Speed": 167177.52600775624
+      },
+      "base_pct": {
+       "Attack": 0.7815,
+       "Defence": 0.5315,
+       "MaxHp": 0.2815,
+       "Speed": 0.5315
+      },
+      "flat_rating": 2519296.6587917455,
+      "sets": [
+       {
+        "suit": "Divination",
+        "id": "41",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Battle Zeal Surge",
+        "id": "51",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 244803.73460000005,
+       "Defence": 317962.6860995014,
+       "MaxHp": 1211435.785537507,
+       "Speed": 168868.87000000002
+      },
+      "base_pct": {
+       "Attack": 0.7815,
+       "Defence": 0.5315,
+       "MaxHp": 0.2815,
+       "Speed": 0.5315
+      },
+      "flat_rating": 2540349.163267507,
+      "sets": [
+       {
+        "suit": "Divination",
+        "id": "41",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Battle Zeal Surge",
+        "id": "51",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 183,
+      "plus": 183,
+      "cap": 190,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 36,
+      "flat": {
+       "Attack": 248996.8779795014,
+       "Defence": 238083.54272000003,
+       "MaxHp": 1190470.06864,
+       "Speed": 232770.27520775626
+      },
+      "base_pct": {
+       "Attack": 0.7815,
+       "Defence": 0.5315,
+       "MaxHp": 0.2815,
+       "Speed": 0.5315
+      },
+      "flat_rating": 2540343.196092992,
+      "sets": [
+       {
+        "suit": "Divination",
+        "id": "41",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Battle Zeal Surge",
+        "id": "51",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.0
+        },
+        "other": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  "6": {
+   "stats_table": {
+    "Attack": 968382,
+    "Defence": 758661,
+    "MaxHp": 3639112,
+    "Speed": 580540,
+    "RankScale": 700.0
+   },
+   "map": "21",
+   "subrank_idx": 21,
+   "regions": 83,
+   "cr": 119400000,
+   "level": 212,
+   "subrank": "Angel2",
+   "skill_level": 100,
+   "skill_rank": 22,
+   "stats": {
+    "Attack": 7061697,
+    "Defence": 6299504,
+    "MaxHp": 27236668,
+    "Speed": 5776532,
+    "RankScale": 700.0
+   },
+   "scale_from_curve": 1.562,
+   "gear": {
+    "scenario": "sets",
+    "quality": "4 Mythic + 1 Orange",
+    "item_level": 212,
+    "plus": 212,
+    "resonance_lv": 42,
+    "flat_rating": 5806492.656748823,
+    "sets": [
+     {
+      "suit": "Umbral Blaze",
+      "id": "62",
+      "pct": {
+       "Attack": 0.25,
+       "Defence": 0.0,
+       "MaxHp": 0.0,
+       "Speed": 0.25
+      },
+      "other": []
+     },
+     {
+      "suit": "Antecedent",
+      "id": "29",
+      "pct": {
+       "Attack": 0.0,
+       "Defence": 0.25,
+       "MaxHp": 0.0,
+       "Speed": 0.25
+      },
+      "other": []
+     }
+    ]
+   },
+   "gear_share_of_cr": 0.049,
+   "base_share_of_cr": 0.496,
+   "base_floored": false,
+   "table_base_rating": 2144860,
+   "base_gap_x": 27.63,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 616144.9026155126,
+       "Defence": 454416.63348,
+       "MaxHp": 2272125.28164,
+       "Speed": 375874.10731578944
+      },
+      "base_pct": {
+       "Attack": 0.3175,
+       "Defence": 0.2975,
+       "MaxHp": 0.3175,
+       "Speed": 0.2975
+      },
+      "flat_rating": 4987073.066420624,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 469837.9026155125,
+       "Defence": 454416.63348,
+       "MaxHp": 3044222.338592909,
+       "Speed": 375874.10731578944
+      },
+      "base_pct": {
+       "Attack": 0.3175,
+       "Defence": 0.2975,
+       "MaxHp": 0.3175,
+       "Speed": 0.2975
+      },
+      "flat_rating": 5007354.094897078,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 473924.8434,
+       "Defence": 608829.3238955125,
+       "MaxHp": 2312655.338592909,
+       "Speed": 379143.5103333333
+      },
+      "base_pct": {
+       "Attack": 0.3175,
+       "Defence": 0.2975,
+       "MaxHp": 0.3175,
+       "Speed": 0.2975
+      },
+      "flat_rating": 5048036.557326903,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 482030.5338155125,
+       "Defence": 454416.63348,
+       "MaxHp": 2272125.28164,
+       "Speed": 502678.2766491227
+      },
+      "base_pct": {
+       "Attack": 0.3175,
+       "Defence": 0.2975,
+       "MaxHp": 0.3175,
+       "Speed": 0.2975
+      },
+      "flat_rating": 5048050.17358729,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 739584.5894609418,
+       "Defence": 550608.0320400001,
+       "MaxHp": 2753047.4002,
+       "Speed": 385435.9689268698
+      },
+      "base_pct": {
+       "Attack": 0.5715,
+       "Defence": 0.5515,
+       "MaxHp": 0.3215,
+       "Speed": 0.8015
+      },
+      "flat_rating": 5806492.656748823,
+      "sets": [
+       {
+        "suit": "Umbral Blaze",
+        "id": "62",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Antecedent",
+        "id": "29",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 561423.5894609418,
+       "Defence": 550608.0320400001,
+       "MaxHp": 3693219.3008094183,
+       "Speed": 385435.9689268698
+      },
+      "base_pct": {
+       "Attack": 0.5715,
+       "Defence": 0.5515,
+       "MaxHp": 0.3215,
+       "Speed": 0.8015
+      },
+      "flat_rating": 5831176.107053532,
+      "sets": [
+       {
+        "suit": "Umbral Blaze",
+        "id": "62",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Antecedent",
+        "id": "29",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 566400.1290000001,
+       "Defence": 738639.490100942,
+       "MaxHp": 2802400.300809419,
+       "Speed": 389417.29779999994
+      },
+      "base_pct": {
+       "Attack": 0.5715,
+       "Defence": 0.5515,
+       "MaxHp": 0.3215,
+       "Speed": 0.8015
+      },
+      "flat_rating": 5880728.253782065,
+      "sets": [
+       {
+        "suit": "Umbral Blaze",
+        "id": "62",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Antecedent",
+        "id": "29",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 212,
+      "plus": 212,
+      "cap": 220,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 42,
+      "flat": {
+       "Attack": 576270.5870609418,
+       "Defence": 550608.0320400001,
+       "MaxHp": 2753047.4002,
+       "Speed": 539838.4201268698
+      },
+      "base_pct": {
+       "Attack": 0.5715,
+       "Defence": 0.5515,
+       "MaxHp": 0.3215,
+       "Speed": 0.8015
+      },
+      "flat_rating": 5880715.310748823,
+      "sets": [
+       {
+        "suit": "Umbral Blaze",
+        "id": "62",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Antecedent",
+        "id": "29",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.25,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  "7": {
+   "stats_table": {
+    "Attack": 2142826,
+    "Defence": 1609379,
+    "MaxHp": 8396301,
+    "Speed": 1278925,
+    "RankScale": 900.0
+   },
+   "map": "23",
+   "subrank_idx": 25,
+   "regions": 83,
+   "cr": 305620000,
+   "level": 241,
+   "subrank": "Godtouched1_3",
+   "skill_level": 100,
+   "skill_rank": 26,
+   "stats": {
+    "Attack": 17936653,
+    "Defence": 13871234,
+    "MaxHp": 81131394,
+    "Speed": 14872796,
+    "RankScale": 900.0
+   },
+   "scale_from_curve": 1.591,
+   "gear": {
+    "scenario": "sets",
+    "quality": "4 Mythic + 1 Orange",
+    "item_level": 241,
+    "plus": 241,
+    "resonance_lv": 48,
+    "flat_rating": 13019470.734009003,
+    "sets": [
+     {
+      "suit": "Tidebreak",
+      "id": "72",
+      "pct": {
+       "Attack": 0.25,
+       "Defence": 0.0,
+       "MaxHp": 0.0,
+       "Speed": 0.25
+      },
+      "other": []
+     },
+     {
+      "suit": "Fervor",
+      "id": "27",
+      "pct": {
+       "Attack": 0.0,
+       "Defence": 0.0,
+       "MaxHp": 0.25,
+       "Speed": 0.25
+      },
+      "other": []
+     }
+    ]
+   },
+   "gear_share_of_cr": 0.043,
+   "base_share_of_cr": 0.502,
+   "base_floored": false,
+   "table_base_rating": 4555835,
+   "base_gap_x": 33.7,
+   "gear_scenarios": {
+    "plain": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1381817.0714265928,
+       "Defence": 1017845.9890000001,
+       "MaxHp": 5089260.729,
+       "Speed": 842033.2201246538
+      },
+      "base_pct": {
+       "Attack": 0.33749999999999997,
+       "Defence": 0.33749999999999997,
+       "MaxHp": 0.33749999999999997,
+       "Speed": 0.33749999999999997
+      },
+      "flat_rating": 11175141.828456026,
+      "sets": null
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1052551.0714265928,
+       "Defence": 1017845.9890000001,
+       "MaxHp": 6826800.161132965,
+       "Speed": 842033.2201246538
+      },
+      "base_pct": {
+       "Attack": 0.33749999999999997,
+       "Defence": 0.33749999999999997,
+       "MaxHp": 0.33749999999999997,
+       "Speed": 0.33749999999999997
+      },
+      "flat_rating": 11220746.544522507,
+      "sets": null
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1061747.8450000002,
+       "Defence": 1365353.8754265928,
+       "MaxHp": 5180470.161132965,
+       "Speed": 849390.78
+      },
+      "base_pct": {
+       "Attack": 0.33749999999999997,
+       "Defence": 0.33749999999999997,
+       "MaxHp": 0.33749999999999997,
+       "Speed": 0.33749999999999997
+      },
+      "flat_rating": 11312335.569132965,
+      "sets": null
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1079989.731426593,
+       "Defence": 1017845.9890000001,
+       "MaxHp": 5089260.729,
+       "Speed": 1127389.9351246539
+      },
+      "base_pct": {
+       "Attack": 0.33749999999999997,
+       "Defence": 0.33749999999999997,
+       "MaxHp": 0.33749999999999997,
+       "Speed": 0.33749999999999997
+      },
+      "flat_rating": 11312313.212831026,
+      "sets": null
+     }
+    },
+    "sets": {
+     "Sorcerer": {
+      "line": "Sorcerer",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1659872.8683518004,
+       "Defence": 1234428.431,
+       "MaxHp": 6172162.192000001,
+       "Speed": 863243.6446814404
+      },
+      "base_pct": {
+       "Attack": 0.5914999999999999,
+       "Defence": 0.34149999999999997,
+       "MaxHp": 0.5914999999999999,
+       "Speed": 0.8414999999999999
+      },
+      "flat_rating": 13019470.734009003,
+      "sets": [
+       {
+        "suit": "Tidebreak",
+        "id": "72",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Fervor",
+        "id": "27",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.25,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     },
+     "Sage": {
+      "line": "Sage",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1258740.8683518004,
+       "Defence": 1234428.431,
+       "MaxHp": 8288952.831889197,
+       "Speed": 863243.6446814404
+      },
+      "base_pct": {
+       "Attack": 0.5914999999999999,
+       "Defence": 0.34149999999999997,
+       "MaxHp": 0.5914999999999999,
+       "Speed": 0.8414999999999999
+      },
+      "flat_rating": 13075036.053953601,
+      "sets": [
+       {
+        "suit": "Tidebreak",
+        "id": "72",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Fervor",
+        "id": "27",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.25,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     },
+     "Knight": {
+      "line": "Knight",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1269945.3649999998,
+       "Defence": 1657783.8243518006,
+       "MaxHp": 6283279.831889197,
+       "Speed": 872207.08
+      },
+      "base_pct": {
+       "Attack": 0.5914999999999999,
+       "Defence": 0.34149999999999997,
+       "MaxHp": 0.5914999999999999,
+       "Speed": 0.8414999999999999
+      },
+      "flat_rating": 13186610.014324099,
+      "sets": [
+       {
+        "suit": "Tidebreak",
+        "id": "72",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Fervor",
+        "id": "27",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.25,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     },
+     "Duelist": {
+      "line": "Duelist",
+      "item_level": 241,
+      "plus": 241,
+      "cap": 250,
+      "quality": "4 Mythic + 1 Orange",
+      "resonance_lv": 48,
+      "flat": {
+       "Attack": 1292168.7583518005,
+       "Defence": 1234428.431,
+       "MaxHp": 6172162.192000001,
+       "Speed": 1210890.7946814403
+      },
+      "base_pct": {
+       "Attack": 0.5914999999999999,
+       "Defence": 0.34149999999999997,
+       "MaxHp": 0.5914999999999999,
+       "Speed": 0.8414999999999999
+      },
+      "flat_rating": 13186607.802759003,
+      "sets": [
+       {
+        "suit": "Tidebreak",
+        "id": "72",
+        "pct": {
+         "Attack": 0.25,
+         "Defence": 0.0,
+         "MaxHp": 0.0,
+         "Speed": 0.25
+        },
+        "other": []
+       },
+       {
+        "suit": "Fervor",
+        "id": "27",
+        "pct": {
+         "Attack": 0.0,
+         "Defence": 0.0,
+         "MaxHp": 0.25,
+         "Speed": 0.25
+        },
+        "other": []
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

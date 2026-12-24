@@ -1,0 +1,432 @@
+﻿function,key0,key1,rule,open_now,story_keys,maps
+BattleAccelerate,0,0,player level >= 5,yes,,
+OpenChest,6000,0,counter 4004 >= 1,unknown,,
+OpenChest,6001,0,(#12: always (empty condition) AND #20: counter 4004 >= 1),unknown,,
+OpenChest,6002,0,(#20: counter 4004 >= 1 AND #21: server rank >= 2),unknown,,
+OpenChest,6003,0,(#20403: (player level >= 50 AND counter 4017 >= 1)),unknown,,
+OpenChest,6201,0,counter 4007 >= 1,unknown,,
+OpenChest,6202,0,counter 4007 >= 1,unknown,,
+OpenChest,6203,0,counter 4007 >= 1,unknown,,
+OpenChest,6204,0,counter 4007 >= 1,unknown,,
+OpenChest,6300,0,counter 4007 >= 1,unknown,,
+OpenChest,6301,0,counter 4007 >= 1,unknown,,
+OpenChest,6302,0,counter 4007 >= 1,unknown,,
+OpenChest,6303,0,counter 4007 >= 1,unknown,,
+OpenChest,6304,0,counter 4007 >= 1,unknown,,
+Bagualu,0,0,counter 4015 >= 1,unknown,,
+Cooking,0,0,counter 4015 >= 1,unknown,,
+ItemMerge,0,0,player level >= 11,yes,,
+EquipDecompose,0,0,player level >= 12,yes,,
+GemMerge,0,0,(#700: player level >= 100),no,,
+ToolTable,0,0,counter 4003 >= 1,unknown,,
+WorldExplore,0,0,(#40: always (empty condition) AND #3031: player level >= 31 AND #1300: counter 4016 >= 1),unknown,,
+MapEnter,91,0,always (empty condition),yes,,
+PlayerTop,0,0,player rank >= Apprentice II,yes,,
+EnterPlayerTop,0,0,player level >= 10,yes,,
+Friend,0,0,player rank >= Apprentice I,yes,,
+AddRelationship,0,0,player rank >= Apprentice I,yes,,
+Mail,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+Team,0,0,(#3: player rank >= Apprentice I OR #4: always (empty condition)),yes,,
+Wiki,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+TeamChallengePreview,0,0,map 11 (Verdantglade) region 54 at 100%,unknown,,11
+TeamChallenge,0,0,"(#6100: map 12 (Cinder Ridge) region 1 at 100% AND #2007: {""Day"": 7, ""Op"": "">=""})",unknown,,12
+DomainTeamChallengeStarter,0,0,(#13500: server rank >= Gold + 0 days),unknown,,
+DomainTeamChallengePreview,0,0,(#6100: map 12 (Cinder Ridge) region 1 at 100% AND #13500: server rank >= Gold + 0 days),unknown,,12
+DomainTeamChallenge,0,0,(#6100: map 12 (Cinder Ridge) region 1 at 100% AND #13500: server rank >= Gold + 0 days),unknown,,12
+TeamChallenge2v2,0,0,(#14000: server rank >= Saint + 0 days),unknown,,
+TeamAssemble,1,0,(#3: player rank >= Apprentice I OR #4: always (empty condition)),yes,,
+TeamMatch,1,0,(#3: player rank >= Apprentice I OR #4: always (empty condition)),yes,,
+GameFastForward,0,0,player rank >= Apprentice III,yes,,
+Questionnaire,0,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10 AND #20010: {""Channels"": [""130077""], ""Not"": true})",unknown,,11
+Questionnaire,1,0,"(#111: map 11 (Verdantglade) condition (no region) AND #80: {""Day"": 0, ""Op"": "">=""} AND #3019: player level >= 19 AND #20115: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",unknown,,11
+Questionnaire,2,0,"(#111: map 11 (Verdantglade) condition (no region) AND #80: {""Day"": 0, ""Op"": "">=""} AND #3019: player level >= 19 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",unknown,,11
+Questionnaire,3,0,"(#111: map 11 (Verdantglade) condition (no region) AND #81: {""Day"": 1, ""Op"": "">=""} AND #3030: player level >= 30 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",unknown,,11
+Questionnaire,4,0,"(#111: map 11 (Verdantglade) condition (no region) AND #83: {""Day"": 3, ""Op"": "">=""} AND #3040: player level >= 40 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",unknown,,11
+Questionnaire,5,0,"(#111: map 11 (Verdantglade) condition (no region) AND #86: {""Day"": 6, ""Op"": "">=""} AND #3050: player level >= 50 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",unknown,,11
+Questionnaire,6,0,"(#111: map 11 (Verdantglade) condition (no region) AND #93: {""Day"": 13, ""Op"": "">=""} AND #3060: player level >= 60 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",no,,11
+Questionnaire,7,0,"(#111: map 11 (Verdantglade) condition (no region) AND #94: {""Day"": 20, ""Op"": "">=""} AND #3070: player level >= 70 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",no,,11
+Questionnaire,8,0,"(#112: map 12 (Cinder Ridge) condition (no region) AND #3040: player level >= 40 AND #20115: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",unknown,,12
+Questionnaire,9,0,"(#118: map 17 (Aethyris) condition (no region) AND #3160: player level >= 160 AND #20091: {""RegionCodes"": [""CN""], ""Not"": false})",no,,17
+Questionnaire,10,0,"(#113: map 13 (Aqualis) condition (no region) AND #3100: player level >= 100 AND #20115: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",no,,13
+Questionnaire,11,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20 AND #20115: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}) AND #30120: {""LostDay"": 15, ""Op"": "">=""})",unknown,,11
+Questionnaire,12,0,"(#114: map 14 (Loong Haven) condition (no region) AND #3120: player level >= 120 AND #20115: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",no,,14
+Questionnaire,102,0,"(#111: map 11 (Verdantglade) condition (no region) AND #82: {""Day"": 2, ""Op"": "">=""} AND #3019: player level >= 19 AND #20118: ({""RegionCodes"": [""HKMOT""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",unknown,,11
+Questionnaire,103,0,"(#111: map 11 (Verdantglade) condition (no region) AND #87: {""Day"": 7, ""Op"": "">=""} AND #3050: player level >= 50 AND #20118: ({""RegionCodes"": [""HKMOT""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",unknown,,11
+Questionnaire,106,0,"(#114: map 14 (Loong Haven) condition (no region) AND #3120: player level >= 120 AND #20118: ({""RegionCodes"": [""HKMOT""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",no,,14
+Questionnaire,201,0,"(#111: map 11 (Verdantglade) condition (no region) AND #80: {""Day"": 0, ""Op"": "">=""} AND #3013: player level >= 13 AND #20119: ({""RegionCodes"": [""JP""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",unknown,,11
+Questionnaire,202,0,"(#111: map 11 (Verdantglade) condition (no region) AND #83: {""Day"": 3, ""Op"": "">=""} AND #3020: player level >= 20 AND #20119: ({""RegionCodes"": [""JP""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",unknown,,11
+Questionnaire,203,0,"(#111: map 11 (Verdantglade) condition (no region) AND #95: {""Day"": 14, ""Op"": "">=""} AND #3060: player level >= 60 AND #20119: ({""RegionCodes"": [""JP""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",no,,11
+Questionnaire,204,0,"(#111: map 11 (Verdantglade) condition (no region) AND #96: {""Day"": 24, ""Op"": "">=""} AND #3100: player level >= 100 AND #20119: ({""RegionCodes"": [""JP""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",no,,11
+Questionnaire,205,0,"(#114: map 14 (Loong Haven) condition (no region) AND #3120: player level >= 120 AND #20119: ({""RegionCodes"": [""JP""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false}))",no,,14
+Questionnaire,301,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20 AND #20099: {""RegionCodes"": [""US""], ""Not"": false})",unknown,,11
+Questionnaire,302,0,"(#111: map 11 (Verdantglade) condition (no region) AND #87: {""Day"": 7, ""Op"": "">=""} AND #3050: player level >= 50 AND #20099: {""RegionCodes"": [""US""], ""Not"": false})",unknown,,11
+Questionnaire,303,0,"(#114: map 14 (Loong Haven) condition (no region) AND #3120: player level >= 120 AND #20099: {""RegionCodes"": [""US""], ""Not"": false})",no,,14
+Questionnaire,304,0,"(#114: map 14 (Loong Haven) condition (no region) AND #3020: player level >= 20 AND #20099: {""RegionCodes"": [""US""], ""Not"": false})",unknown,,14
+Questionnaire,401,0,"(#111: map 11 (Verdantglade) condition (no region) AND #80: {""Day"": 0, ""Op"": "">=""} AND #3013: player level >= 13 AND #20101: {""RegionCodes"": [""KR""], ""Not"": false})",unknown,,11
+Questionnaire,402,0,"(#111: map 11 (Verdantglade) condition (no region) AND #80: {""Day"": 0, ""Op"": "">=""} AND #3019: player level >= 19 AND #20101: {""RegionCodes"": [""KR""], ""Not"": false})",unknown,,11
+Questionnaire,403,0,"(#111: map 11 (Verdantglade) condition (no region) AND #81: {""Day"": 1, ""Op"": "">=""} AND #3030: player level >= 30 AND #20101: {""RegionCodes"": [""KR""], ""Not"": false})",unknown,,11
+Questionnaire,404,0,"(#111: map 11 (Verdantglade) condition (no region) AND #86: {""Day"": 6, ""Op"": "">=""} AND #3040: player level >= 40 AND #20101: {""RegionCodes"": [""KR""], ""Not"": false})",unknown,,11
+DailyReward,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+Shop,-1,0,(#10: counter 4013 >= 1),unknown,,
+Shop,1,0,counter 4013 >= 1,unknown,,
+Shop,2,0,counter 4013 >= 1,unknown,,
+ShopBatchBuy,0,0,map 17 (Aethyris) condition (no region),unknown,,17
+Shop,4,0,counter 4004 >= 1,unknown,,
+Shop,20,0,player rank >= Apprentice I,yes,,
+Task,1,0,player level >= 14,yes,,
+Task,2,0,player level >= 14,yes,,
+Task,6,0,(#3038: player level >= 38 AND #1301: counter 4009 >= 1),unknown,,
+MergeAllGem,0,0,"(#45: {""BaseLevel"": 100, ""BlessLevel"": 10, ""SeasonId"": 1, ""AutoMeetInFutureSeason"": true, ""Op"": "">=""})",unknown,,
+HighRankGemMerge,0,0,"{""Rank"": 5}",unknown,,
+RecycleGem,0,0,always (empty condition),yes,,
+ChestGacha,0,0,counter 4007 >= 1,unknown,,
+VoidFissure,0,0,"(#12: always (empty condition) AND #13: player rank >= Apprentice I AND #19002: {""Day"": 2, ""Op"": "">=""})",unknown,,
+Chat,0,0,player rank >= Apprentice I,yes,,
+PrivateChat,0,0,player rank >= Apprentice I,yes,,
+SecretArea,0,0,"(#400: {""StageId"": 1094, ""Op"": "">=""} OR #401: {""StageId"": 1290, ""Op"": "">=""} OR #402: {""StageId"": 1550, ""Op"": "">=""} OR #403: {""StageId"": 1850, ""Op"": "">=""})",unknown,,
+SecretArea,-1,0,map 11 (Verdantglade) region 16 at 100%,unknown,,11
+DemonBattlefield,-1,0,player rank >= Apprentice I,yes,,
+DemonBattlefield,0,0,"(#410: (map 11 (Verdantglade) condition (no region) AND map 11 (Verdantglade) region 5 at 100%) OR #420: (map 12 (Cinder Ridge) condition (no region) AND player rank >= Elite I AND {""EntryIndex"": 1}) OR #430: (map 13 (Aqualis) condition (no region) AND player rank >= Expert I AND {""EntryIndex"": 2}) OR #440: (map 14 (Loong Haven) condition (no region) AND player rank >= Champion I AND {""EntryIndex"": 3}))",unknown,,11 12 13 14
+DemonBattlefield,1,0,(#410: (map 11 (Verdantglade) condition (no region) AND map 11 (Verdantglade) region 5 at 100%)),unknown,,11
+DemonBattlefield,2,0,"(#420: (map 12 (Cinder Ridge) condition (no region) AND player rank >= Elite I AND {""EntryIndex"": 1}))",unknown,,12
+DemonBattlefield,3,0,"(#430: (map 13 (Aqualis) condition (no region) AND player rank >= Expert I AND {""EntryIndex"": 2}))",no,,13
+DemonBattlefield,4,0,"(#440: (map 14 (Loong Haven) condition (no region) AND player rank >= Champion I AND {""EntryIndex"": 3}))",no,,14
+PreviewDemonBattlefield,1,0,(#415: ((map 11 (Verdantglade) condition (no region) AND map 11 (Verdantglade) region 5 at 100%))),unknown,,11
+PreviewDemonBattlefield,2,0,"(#425: ({""EntryIndex"": 1}))",unknown,,
+PreviewDemonBattlefield,3,0,"(#435: ({""EntryIndex"": 2}))",unknown,,
+PreviewDemonBattlefield,4,0,"(#445: ({""EntryIndex"": 3}))",unknown,,
+DemonBattlefieldAutoPush,0,0,"(#413: {""EntryIndex"": 1, ""TargetLayer"": 3} OR #423: {""EntryIndex"": 2, ""TargetLayer"": 3} OR #433: {""EntryIndex"": 3, ""TargetLayer"": 3} OR #443: {""EntryIndex"": 4, ""TargetLayer"": 3})",unknown,,
+Legion,0,0,player level >= 15,yes,,
+DemonInvade,0,0,"(#6001: always (empty condition) AND #6002: player level >= 10 AND #19002: {""Day"": 2, ""Op"": "">=""})",unknown,,
+DemonInvadePreview,0,0,(#6001: always (empty condition) AND #6002: player level >= 10),yes,,
+DemonKingChallengeable,0,0,always (empty condition),yes,,
+AppendAppearance,0,0,server rank >= 1,unknown,,
+ChangeAppearance,0,0,server rank >= 1,unknown,,
+JumpChangeAppearance,0,0,story FirstMeetBlackCat played >= 1x,unknown,FirstMeetBlackCat,
+DailyDungeon,-1,0,map 11 (Verdantglade) region 5,unknown,,11
+DailyDungeon,0,0,always (empty condition),yes,,
+DailyDungeon,11,0,dungeon 11 cleared,unknown,,
+DailyDungeon,21,0,dungeon 21 cleared,unknown,,
+DailyDungeon,31,0,dungeon 31 cleared,unknown,,
+DailyDungeon,32,0,dungeon 32 cleared,unknown,,
+DailyDungeon,33,0,dungeon 33 cleared,unknown,,
+DailyDungeon,41,0,dungeon 41 cleared,unknown,,
+DailyDungeon,42,0,dungeon 42 cleared,unknown,,
+DailyDungeon,43,0,dungeon 43 cleared,unknown,,
+DailyDungeon,44,0,dungeon 44 cleared,unknown,,
+DailyDungeon,45,0,dungeon 45 cleared,unknown,,
+DailyDungeon,51,0,dungeon 51 cleared,unknown,,
+DailyDungeon,52,0,dungeon 52 cleared,unknown,,
+DailyDungeon,53,0,dungeon 53 cleared,unknown,,
+DailyDungeon,54,0,dungeon 54 cleared,unknown,,
+DailyDungeon,55,0,dungeon 55 cleared,unknown,,
+DailyDungeon,56,0,dungeon 56 cleared,unknown,,
+DailyDungeon,57,0,dungeon 57 cleared,unknown,,
+NormalMaterial,-1,0,player rank >= Apprentice I,yes,,
+NormalMaterialQuickBuyBatch,0,0,map 17 (Aethyris) condition (no region),unknown,,17
+InlayGem,0,0,(#700: player level >= 100),no,,
+InlayGem,0,10,"(#701: {""EquipPos"": ""Weapon"", ""Level"": 100, ""BlessLevel"": 0})",unknown,,
+InlayGem,0,11,"(#702: {""EquipPos"": ""SecondWeapon"", ""Level"": 100, ""BlessLevel"": 0})",unknown,,
+InlayGem,0,12,"(#703: {""EquipPos"": ""Helmet"", ""Level"": 100, ""BlessLevel"": 0})",unknown,,
+InlayGem,0,13,"(#704: {""EquipPos"": ""Clothes"", ""Level"": 100, ""BlessLevel"": 0})",unknown,,
+InlayGem,0,14,"(#705: {""EquipPos"": ""Boot"", ""Level"": 100, ""BlessLevel"": 0})",unknown,,
+InlayGem,1,10,"(#706: {""EquipPos"": ""Weapon"", ""Level"": 1, ""BlessLevel"": 0})",unknown,,
+InlayGem,1,11,"(#707: {""EquipPos"": ""Weapon"", ""Level"": 130, ""BlessLevel"": 0})",unknown,,
+InlayGem,1,12,"(#708: {""EquipPos"": ""Weapon"", ""Level"": 160, ""BlessLevel"": 0})",unknown,,
+InlayGem,1,13,"(#709: {""EquipPos"": ""Weapon"", ""Level"": 190, ""BlessLevel"": 0})",unknown,,
+InlayGem,1,14,"(#710: {""EquipPos"": ""SecondWeapon"", ""Level"": 1, ""BlessLevel"": 0})",unknown,,
+InlayGem,2,10,"(#711: {""EquipPos"": ""SecondWeapon"", ""Level"": 130, ""BlessLevel"": 0})",unknown,,
+InlayGem,2,11,"(#712: {""EquipPos"": ""SecondWeapon"", ""Level"": 160, ""BlessLevel"": 0})",unknown,,
+InlayGem,2,12,"(#713: {""EquipPos"": ""SecondWeapon"", ""Level"": 190, ""BlessLevel"": 0})",unknown,,
+InlayGem,2,13,"(#714: {""EquipPos"": ""Helmet"", ""Level"": 1, ""BlessLevel"": 0})",unknown,,
+InlayGem,2,14,"(#715: {""EquipPos"": ""Helmet"", ""Level"": 130, ""BlessLevel"": 0})",unknown,,
+InlayGem,3,10,"(#716: {""EquipPos"": ""Helmet"", ""Level"": 160, ""BlessLevel"": 0})",unknown,,
+InlayGem,3,11,"(#717: {""EquipPos"": ""Helmet"", ""Level"": 190, ""BlessLevel"": 0})",unknown,,
+InlayGem,3,12,"(#718: {""EquipPos"": ""Clothes"", ""Level"": 1, ""BlessLevel"": 0})",unknown,,
+InlayGem,3,13,"(#719: {""EquipPos"": ""Clothes"", ""Level"": 130, ""BlessLevel"": 0})",unknown,,
+InlayGem,3,14,"(#720: {""EquipPos"": ""Clothes"", ""Level"": 160, ""BlessLevel"": 0})",unknown,,
+ItemMerge,41401,0,"(#7000: {""ItemType"": ""Treasure"", ""Count"": 1} OR #3030: player level >= 30)",yes,,
+ItemMerge,41402,0,"(#7000: {""ItemType"": ""Treasure"", ""Count"": 1} OR #3030: player level >= 30)",yes,,
+ItemMerge,41403,0,player rank >= Ethereal I (I),no,,
+ItemMerge,41404,0,player rank >= Ascendant I (I),no,,
+ItemMerge,1531,0,player level >= 41,yes,,
+ItemMerge,1532,0,player level >= 41,yes,,
+ItemMerge,1541,0,player level >= 41,yes,,
+ItemMerge,1542,0,player level >= 41,yes,,
+ItemMerge,1551,0,player level >= 41,yes,,
+ItemMerge,1552,0,player level >= 41,yes,,
+ItemMerge,8002,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43001,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43002,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43004,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43005,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43007,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43008,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43010,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43011,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43013,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43014,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43016,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43017,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43031,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43032,0,map 11 (Verdantglade) condition (no region),unknown,,11
+ItemMerge,43019,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43020,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43022,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43023,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43025,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43026,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43028,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43029,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43034,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43035,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ItemMerge,43037,0,map 13 (Aqualis) condition (no region),unknown,,13
+ItemMerge,43038,0,map 13 (Aqualis) condition (no region),unknown,,13
+ItemMerge,43040,0,map 13 (Aqualis) condition (no region),unknown,,13
+ItemMerge,43041,0,map 13 (Aqualis) condition (no region),unknown,,13
+ItemMerge,43043,0,map 13 (Aqualis) condition (no region),unknown,,13
+ItemMerge,43044,0,map 13 (Aqualis) condition (no region),unknown,,13
+ItemMerge,43046,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43047,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43049,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43050,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43052,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43053,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43055,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43056,0,map 14 (Loong Haven) condition (no region),unknown,,14
+ItemMerge,43058,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43059,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43061,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43062,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43064,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43065,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43067,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43068,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43070,0,map 17 (Aethyris) condition (no region),unknown,,17
+ItemMerge,43071,0,map 17 (Aethyris) condition (no region),unknown,,17
+SecondWeapon,0,0,server rank >= 2,unknown,,
+Profession,0,0,"(#100: {""Profession"": ""Zhanshi""} OR #101: {""Profession"": ""Fashi""})",unknown,,
+FreedomProfession,0,0,player level >= 100,no,,
+SkillCollectBook,0,0,map 11 (Verdantglade) condition (no region),unknown,,11
+TreasureCollectBook,0,0,counter 4007 >= 1,unknown,,
+HangUpQuickReceiveSwitch,0,0,player level >= 30,yes,,
+SplitEquip,1,0,player rank >= No Rank,yes,,
+SplitEquip,2,0,player rank >= No Rank,yes,,
+SplitEquip,3,0,player rank >= No Rank,yes,,
+SplitEquip,4,0,player rank >= No Rank,yes,,
+SplitEquip,5,0,always (empty condition),yes,,
+SplitEquip,6,0,always (empty condition),yes,,
+SplitEquip,7,0,always (empty condition),yes,,
+Pay,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+PayPeriodicGift,5,0,player level >= 30,yes,,
+PayPeriodicGift,1005,0,player level >= 30,yes,,
+PayPeriodicGift,2005,0,player level >= 30,yes,,
+Voucher,0,0,"(#7001: counter 16 != 0 OR #11000: {""Currency"": ""CNY"", ""StarValue"": 1, ""Op"": "">=""})",unknown,,
+ThirdPartyEntry,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+ActivityPayGift,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+BattlePass,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+LimitedTimeGift,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+AccumulatedPayAward,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+Community,0,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3015: player level >= 15 AND #20004: {""Channels"": [""150001""], ""Not"": true} AND #20010: {""Channels"": [""130077""], ""Not"": true})",unknown,,11
+Social,0,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3015: player level >= 15 AND #20127: ({""RegionCodes"": [""HKMOT""], ""Not"": false} OR {""RegionCodes"": [""US""], ""Not"": false}))",unknown,,11
+ActivePay,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+TopUpRebate,0,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10 AND #20114: ({""RegionCodes"": [""CN""], ""Not"": false} AND {""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}))",unknown,,11
+PayRebate,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+SevenDayTask,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+AppearanceGift,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+BingoActivity,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+ActivityKnowledgeQuiz,0,0,player level >= 20,yes,,
+CreatorRecruit,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+AdvertActivity,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+AdvertActivity,209,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20 AND #20002: {""Channels"": [""130061"", ""140061""], ""Not"": true})",unknown,,11
+Puzzle,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+ScratchCard,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+LinkageActivity,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,200,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,201,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,202,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,203,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,204,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,205,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,206,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,207,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,208,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,209,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,210,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,212,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,213,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,214,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,217,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,215,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,218,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,219,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,216,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivityEntry,216,0,map 11 (Verdantglade) condition (no region),unknown,,11
+LinkageActivity,220,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,221,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,222,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,223,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,228,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,225,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,224,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivityEntry,224,0,map 11 (Verdantglade) condition (no region),unknown,,11
+LinkageActivity,226,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,229,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,500,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,502,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+SeasonActivity,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+SeasonActivity,100,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+ActivityGrowthFund,100,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20 AND #520: {""EntryIndex"": 3, ""TargetLayer"": 10})",unknown,,11
+SeasonActivity,101,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+SeasonActivity,102,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+SeasonActivity,103,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+SeasonActivity,104,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+SeasonActivity,105,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+ActivitySign,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+ActivityFestivalStage,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+VIPLink,0,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20 AND #20126: ({""Channels"": [""130061"", ""140061""], ""Not"": true} AND {""Channels"": [""130077""], ""Not"": true}))",unknown,,11
+LinkEnterpriseWX,0,0,"(#111: map 11 (Verdantglade) condition (no region) AND #3015: player level >= 15 AND #20199: (({""RegionCodes"": [""CN""], ""Not"": false} AND {""Channels"": [""130061"", ""140061""], ""Not"": true} AND {""Channels"": [""130077""], ""Not"": true}) OR ({""RegionCodes"": [""JP""], ""Not"": false} AND {""ReleaseTypes"": [""OpenTest""], ""Not"": false})) AND #20200: {""Not"": true})",unknown,,11
+ShopActivity,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+ActivityGrowthFund,1,0,player level >= 50,yes,,
+ActivityGrowthFund,2,0,player level >= 80,no,,
+ActivityGrowthFund,3,0,player level >= 110,no,,
+ActivityGrowthFund,4,0,player level >= 140,no,,
+ActivityGrowthFund,5,0,player level >= 170,no,,
+ActivityGrowthFund,6,0,player level >= 200,no,,
+ActivityGrowthFund,7,0,player level >= 230,no,,
+ActivityGrowthFund,51,0,server rank >= Gold + 31 days,unknown,,
+ActivityGrowthFund,52,0,server rank >= Saint + 30 days,unknown,,
+ActivityGrowthFund,53,0,server rank >= Saint + 60 days,unknown,,
+ActivityGrowthFund,54,0,server rank >= Legend + 30 days,unknown,,
+ActivityGrowthFund,55,0,server rank >= Legend + 60 days,unknown,,
+ActivityGrowthFund,56,0,server rank >= Angel + 30 days,unknown,,
+ActivityGrowthFund,57,0,server rank >= Angel + 60 days,unknown,,
+ActivityGrowthFund,58,0,server rank >= Godtouched1 + 30 days,unknown,,
+ActivityGrowthFund,59,0,server rank >= Godtouched1 + 60 days,unknown,,
+ActivityGacha,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,211,0,player level >= 1,yes,,
+NpcFightAssist,0,0,always (empty condition),yes,,
+NPCDialogue,0,0,(#14: always (empty condition) OR #3038: player level >= 38),yes,,
+NPCAddressList,0,0,(#14: always (empty condition) OR #3038: player level >= 38),yes,,
+StarGodNpc,0,0,"(#120: map 19 (Harpadia) condition (no region) OR #8000: {""RoleType"": ""StarGod""} OR #8001: {""Count"": 1, ""RoleType"": ""StarGod""})",unknown,,19
+PinNpc,0,0,(#14: always (empty condition) OR #3038: player level >= 38),yes,,
+Arena,0,0,map 12 (Cinder Ridge) region 1 at 100%,unknown,,12
+Arena,-1,0,map 11 (Verdantglade) region 54 at 100%,unknown,,11
+Pet,0,0,always (empty condition),yes,,
+PetJoinGroup,0,0,player level >= 1,yes,,
+PetJoinGroup,1,0,player level >= 40,yes,,
+PetJoinGroup,2,0,player level >= 70,no,,
+PetJoinGroup,3,0,player level >= 100,no,,
+PetJoinGroup,4,0,player level >= 120,no,,
+PetQucikAblitiyActive,0,0,"{""Value"": 19}",unknown,,
+PetEvolution,0,0,story HelpJiangWangFinish played >= 1x,unknown,HelpJiangWangFinish,
+PetPotential,0,0,(#4435: story PetTongdiao played >= 1x OR #1609: map 19 (Harpadia) region 76 at 100%),unknown,PetTongdiao,19
+SkillRecommend,0,0,server rank >= 1,unknown,,
+StageDamageTest,0,0,player level >= 40,yes,,
+SkillFastLevelUp,0,0,player level >= 12,yes,,
+SkillFastRanklUp,0,0,player level >= 999,no,,
+Shop,111,0,map 11 (Verdantglade) condition (no region),unknown,,11
+Shop,112,0,map 11 (Verdantglade) condition (no region),unknown,,11
+Shop,113,0,map 11 (Verdantglade) condition (no region),unknown,,11
+Shop,114,0,map 11 (Verdantglade) condition (no region),unknown,,11
+Shop,121,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+Shop,122,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+Shop,123,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+Shop,124,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+Shop,131,0,map 13 (Aqualis) condition (no region),unknown,,13
+Shop,132,0,map 13 (Aqualis) condition (no region),unknown,,13
+Shop,133,0,map 13 (Aqualis) condition (no region),unknown,,13
+Shop,134,0,map 13 (Aqualis) condition (no region),unknown,,13
+Shop,141,0,map 14 (Loong Haven) condition (no region),unknown,,14
+Shop,142,0,map 14 (Loong Haven) condition (no region),unknown,,14
+Shop,143,0,map 14 (Loong Haven) condition (no region),unknown,,14
+Shop,144,0,map 14 (Loong Haven) condition (no region),unknown,,14
+Shop,151,0,map 17 (Aethyris) condition (no region),unknown,,17
+Shop,152,0,map 17 (Aethyris) condition (no region),unknown,,17
+Shop,153,0,map 17 (Aethyris) condition (no region),unknown,,17
+Shop,154,0,map 17 (Aethyris) condition (no region),unknown,,17
+Shop,155,0,map 19 (Harpadia) condition (no region),unknown,,19
+Shop,156,0,map 19 (Harpadia) condition (no region),unknown,,19
+Shop,157,0,map 19 (Harpadia) condition (no region),unknown,,19
+Shop,158,0,map 19 (Harpadia) condition (no region),unknown,,19
+Shop,159,0,map 21 (Ignis) condition (no region),unknown,,21
+Shop,160,0,map 21 (Ignis) condition (no region),unknown,,21
+Shop,161,0,map 21 (Ignis) condition (no region),unknown,,21
+Shop,162,0,map 21 (Ignis) condition (no region),unknown,,21
+Shop,163,0,map 23 (Aeperis) condition (no region),unknown,,23
+Shop,164,0,map 23 (Aeperis) condition (no region),unknown,,23
+Shop,165,0,map 23 (Aeperis) condition (no region),unknown,,23
+Shop,166,0,map 23 (Aeperis) condition (no region),unknown,,23
+Shop,5,0,"{""ClassId"": 20}",unknown,,
+Shop,6,0,always (empty condition),yes,,
+Shop,7,0,(#3050: player level >= 50 AND #1302: counter 4017 >= 1),unknown,,
+Shop,8,0,"{""Season"": 2, ""Days"": 24, ""SpecificSeason"": false, ""AdaptSeasonDaysScale"": false, ""Op"": "">=""}",unknown,,
+WeeklyActivity,0,0,"(#12: always (empty condition) AND #13: player rank >= Apprentice I AND #19002: {""Day"": 2, ""Op"": "">=""})",unknown,,
+WeeklyActivityPreview,0,0,(#12: always (empty condition) AND #13: player rank >= Apprentice I),yes,,
+MapGamePlayEnergyCollect,0,0,(#1111: map 11 (Verdantglade) region 0),unknown,,11
+MapGamePlayEntryPreview,0,0,player level >= 1,yes,,
+MapAutoInteraction,0,0,player level >= 25,yes,,
+QuickMopUp,1,0,map 14 (Loong Haven) condition (no region),unknown,,14
+QuickMopUp,2,0,map 14 (Loong Haven) condition (no region),unknown,,14
+QuickMopUp,3,0,map 14 (Loong Haven) condition (no region),unknown,,14
+QuickMopUp,4,0,map 14 (Loong Haven) condition (no region),unknown,,14
+Trade,0,0,counter 4020 >= 1,unknown,,
+HomeNaturalTime,0,0,(#3010: player level >= 10 OR #6: story FirstBattle played >= 1x),yes,FirstBattle,
+SkillGachaHightRankRule,0,0,(#20: counter 4004 >= 1 AND #21: server rank >= 2),unknown,,
+JointStrike,0,0,map 14 (Loong Haven) region 55,unknown,,14
+JointStrikeShow,0,0,map 14 (Loong Haven) condition (no region),unknown,,14
+JointStrikePreview,0,0,map 14 (Loong Haven) region 36,unknown,,14
+JointStrikeEndlessMode,0,0,always (empty condition),yes,,
+TreasureFastActive,0,0,"{""ItemType"": ""Treasure"", ""Count"": 10}",unknown,,
+TreasureFastPromotion,0,0,"{""ItemType"": ""Treasure"", ""Count"": 10}",unknown,,
+AstrologicalSeason,0,0,counter 4019 >= 1,unknown,,
+LegionFight,0,0,server rank >= Silver + 0 days,unknown,,
+ActivityFestivalMinigame,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+FastHangUp,0,0,"{""Furniture"": ""Bed""}",unknown,,
+LinkagePuzzleTask,1,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+ActivityTask,1,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+StoreReview,0,0,"(#20004: {""Channels"": [""150001""], ""Not"": true})",unknown,,
+EquipPurify,0,0,"{""SeasonId"": 2, ""Quality"": ""Gold""}",unknown,,
+EquipInherit,0,0,"{""SeasonId"": 2, ""Quality"": ""Gold""}",unknown,,
+AchievementGroup,0,0,map 14 (Loong Haven) condition (no region),unknown,,14
+DailyDungeonHosting,0,0,map 14 (Loong Haven) condition (no region),unknown,,14
+NpcAdventure,0,0,"(#60: {""Rank"": ""Saint"", ""Days"": 0, ""NeedUnlock"": true} AND #62: story FirstMeetWeiLan played >= 1x)",unknown,FirstMeetWeiLan,
+NpcAdventureTravel,0,0,"{""MapGroupId"": 11, ""RegionId"": 1, ""NodeId"": 1}",unknown,,
+MessagePush,0,0,player rank >= Apprentice I,yes,,
+HomeSkin,0,0,"(#1310: {""ItemType"": ""FurnitureSkin"", ""Count"": 1} OR #1311: {""ItemType"": ""HomeThemeSkin"", ""Count"": 1} OR #1317: {""ItemType"": ""HomeEnvironmentSkin"", ""Count"": 1})",unknown,,
+HomeFurnitureSkin,0,0,"(#1310: {""ItemType"": ""FurnitureSkin"", ""Count"": 1})",unknown,,
+HomeThemeSkin,0,0,"(#1311: {""ItemType"": ""HomeThemeSkin"", ""Count"": 1})",unknown,,
+HomeEnvironmentSkin,0,0,"(#1317: {""ItemType"": ""HomeEnvironmentSkin"", ""Count"": 1})",unknown,,
+StageWheelGachaSkipCanShow,0,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+PlayerBattleRoyale,-1,0,"(#525: {""ActivityType"": ""LinkageActivity"", ""Id"": 209, ""AheadTime"": 0} OR #527: ({""Season"": 2, ""Days"": 0, ""SpecificSeason"": false, ""AdaptSeasonDaysScale"": false, ""Op"": "">=""} AND {""RegionCodes"": [""US""], ""Not"": true}))",unknown,,
+PlayerBattleRoyale,0,0,"(#525: {""ActivityType"": ""LinkageActivity"", ""Id"": 209, ""AheadTime"": 0} OR #527: ({""Season"": 2, ""Days"": 0, ""SpecificSeason"": false, ""AdaptSeasonDaysScale"": false, ""Op"": "">=""} AND {""RegionCodes"": [""US""], ""Not"": true}))",unknown,,
+PlanesMerge,0,0,(#20300: server rank >= Silver + 0 days OR #20301: always (empty condition)),yes,,
+FreeBattle,0,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+SaveFightRecord,0,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+AwardRetrieve,0,0,"(#623: ({""Day"": 7, ""Op"": "">=""} AND ({""PlanesId"": 8008601, ""Op"": ""<""} AND {""RegionCodes"": [""CN""], ""Not"": false})) OR #619: {""Season"": 2, ""Days"": 0, ""SpecificSeason"": false, ""AdaptSeasonDaysScale"": false, ""Op"": "">=""})",unknown,,
+Room,0,0,player level >= 1,yes,,
+RoomMatch,0,0,player level >= 1,yes,,
+RoleTrade,0,0,"(#650: player level >= 100 AND #651: {""Day"": 30, ""Op"": "">=""} AND #652: {""CombatRating"": 2000000, ""Op"": "">=""} AND #653: {""Currency"": ""CNY"", ""Count"": 200, ""Op"": "">=""} AND #654: counter 15 <= 1000000 AND #655: counter 16 <= 100000)",no,,
+ActivityPayRebate,1,0,always (empty condition),yes,,
+ActivityPayRebate,2,0,"{""ActivityType"": ""ActivityPayRebate"", ""Id"": 2}",unknown,,
+HomeBedSpeedConfirm,0,0,player level >= 40,yes,,
+HomeVisit,0,0,player level >= 38,yes,,
+ItemBatchUse,0,0,player level >= 10,yes,,
+PlayerExpLimit,0,0,player level >= 1,yes,,
+SelfQuery,0,0,"(#20091: {""RegionCodes"": [""CN""], ""Not"": false} OR #20093: {""RegionCodes"": [""HKMOT""], ""Not"": false} OR #20095: {""RegionCodes"": [""JP""], ""Not"": false} OR #20099: {""RegionCodes"": [""US""], ""Not"": false})",unknown,,
+RedeemCodePay,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+CloudDouMiniGameSidebar,0,0,"(#11103: (map 11 (Verdantglade) condition (no region) AND player level >= 20 AND {""Channels"": [""130077""], ""Not"": false}))",unknown,,11
+CloudDouDownloadClient,0,0,(#11107: (player level >= 10 AND map 11 (Verdantglade) condition (no region))),unknown,,11
+GameMatchTimeoutAssist,0,0,"{""RegionCodes"": [], ""Not"": true}",unknown,,
+HangUpCalcLevelUp,0,0,map 12 (Cinder Ridge) condition (no region),unknown,,12
+ActivityComeback,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3010: player level >= 10),unknown,,11
+GrowthAcceleration,0,0,"(#171: ({""RegionCodes"": [""HKMOT""], ""Not"": false} OR {""RegionCodes"": [""JP""], ""Not"": false}) AND #201: player rank >= Apprentice I)",unknown,,
+SettingLongNumDisplayRule,0,0,map 14 (Loong Haven) condition (no region),unknown,,14
+CelebrationPhotoAlbumTask,0,0,always (empty condition),yes,,
+MapCharacterAction,0,0,(#201: player rank >= Apprentice I AND #12: always (empty condition)),yes,,
+GoogleLevelUp,0,0,player level >= 10,yes,,
+ClientVersionUpdateActivity,0,0,(#111: map 11 (Verdantglade) condition (no region) AND #3100: player level >= 100),no,,11
+LegionPlunder,0,0,"{""ReleaseTypes"": [""AdvanceTest""], ""Not"": false}",unknown,,
+ThirdPartyPayPopup,0,0,"(#40010: {""Currency"": ""CNY"", ""Count"": 68, ""Op"": "">=""} AND #40011: player level >= 30)",unknown,,
+LinkageActivity,232,0,(#111: map 11 (Verdantglade) condition (no region) AND #3020: player level >= 20),unknown,,11
+LinkageActivity,9103,0,"(#20233: ({""RegionCodes"": [""CN""], ""Not"": false} OR {""RegionCodes"": [""HKMOT""], ""Not"": false}))",unknown,,

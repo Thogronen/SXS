@@ -1,0 +1,18 @@
+RealmId,RealmType,ToolId,ToolName,MineId,MineName,SpawnPct,Durability,PerHitBase,PerHitSubRankScaled,OnBreakBase,OnBreakSubRankScaled
+1,RoughRefineStone,100,Iron Hammer,900,Raw Ore Mine,80.0,90,8xScale Raw Ore,Yes,120xScale Raw Ore,Yes
+1,RoughRefineStone,100,Iron Hammer,901,Refined Ore Mine,15.0,90,8xScale Raw Ore; 5 flat Refined Ore,Yes,75 flat Refined Ore,No
+1,RoughRefineStone,100,Iron Hammer,903,Abandoned Ore Chest: Raw Ore,5.0,0,,No,320xScale Raw Ore,Yes
+2,SilverCoin,101,Gold Pickaxe,910,Rolla Mine,90.0,90,80xScale Rolla,Yes,1200xScale Rolla,Yes
+2,SilverCoin,101,Gold Pickaxe,911,Dawnium Mine,5.0,90,80xScale Rolla; 10 flat Dawnium,Yes,75 flat Dawnium,No
+2,SilverCoin,101,Gold Pickaxe,913,Abandoned Ore Chest: Rolla,5.0,0,,No,3200xScale Rolla,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,920,Gnoll Bruiser,20.0,90,10xScale Battle Essence,Yes,150xScale Battle Essence,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,921,Gnoll Archor,20.0,90,10xScale Battle Essence,Yes,150xScale Battle Essence,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,922,Gnoll Shielder,20.0,90,10xScale Battle Essence,Yes,150xScale Battle Essence,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,923,Gnoll Sentinel,20.0,90,10xScale Battle Essence,Yes,150xScale Battle Essence,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,924,Gnoll Rider,7.5,180,15xScale Battle Essence,Yes,225xScale Battle Essence,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,925,Shielded Gnoll Warrior,7.5,180,15xScale Battle Essence,Yes,225xScale Battle Essence,Yes
+3,SkillSeniorMaterial,102,Worn Knuckles,926,Star Slime,2.0,150,10xScale Battle Essence; 10 flat Dawnium,Yes,75 flat Dawnium,No
+3,SkillSeniorMaterial,102,Worn Knuckles,927,Abandoned Chest,3.0,0,,No,400xScale Battle Essence,Yes
+4,SandsOfTime,103,Sand Shovel,930,Chrono Sand Mine,80.0,90,7xScale Chrono Sand,Yes,105xScale Chrono Sand,Yes
+4,SandsOfTime,103,Sand Shovel,931,Moment Sand Mine,15.0,90,2xScale Rare Chrono Sand,Yes,30xScale Rare Chrono Sand,Yes
+4,SandsOfTime,103,Sand Shovel,933,Abandoned Ore Chest: Chrono Sand,5.0,0,,No,280xScale Chrono Sand,Yes

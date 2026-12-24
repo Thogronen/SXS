@@ -1,0 +1,144 @@
+category,name,value,unit,notes
+speed_10_round,8_turns,1600,Speed,8 turns in 10 rounds; 4 casts of 1-CD skill
+speed_10_round,9_turns,2025,Speed,9 turns in 10 rounds; 4 casts of 1-CD skill
+speed_10_round,10_turns,2500,Speed,10 turns in 10 rounds; 5 casts of 1-CD skill
+speed_10_round,11_turns,3025,Speed,11 turns in 10 rounds; 5 casts of 1-CD skill
+speed_10_round,12_turns,3600,Speed,12 turns in 10 rounds; 6 casts of 1-CD skill
+speed_10_round,13_turns,4225,Speed,13 turns in 10 rounds; 6 casts of 1-CD skill
+speed_10_round,14_turns,4900,Speed,14 turns in 10 rounds; 7 casts of 1-CD skill
+speed_10_round,15_turns,5625,Speed,15 turns in 10 rounds; 7 casts of 1-CD skill
+speed_10_round,16_turns,6400,Speed,16 turns in 10 rounds; 8 casts of 1-CD skill
+speed_10_round,17_turns,7225,Speed,17 turns in 10 rounds; 8 casts of 1-CD skill
+speed_10_round,18_turns,8100,Speed,18 turns in 10 rounds; 9 casts of 1-CD skill
+speed_10_round,19_turns,9025,Speed,19 turns in 10 rounds; 9 casts of 1-CD skill
+speed_10_round,20_turns,10000,Speed,20 turns in 10 rounds; 10 casts of 1-CD skill
+speed_10_round,21_turns,11025,Speed,21 turns in 10 rounds; 10 casts of 1-CD skill
+cap_floor,min_crit_power,1.3,multiplier,Minimum crit multiplier even vs high Crit RES
+cap_floor,min_block_value,1.5,multiplier,Minimum block divisor even vs high Block Pierce
+cap_floor,crit_chance_base,0.05,rate,"Base crit chance before bonuses; clamped [0, 1]"
+cap_floor,dmg_reduce_denom_floor,0.1,multiplier,"Floor on max(0.1, 1 + DmgReducePercent)"
+cap_floor,effect_dodge_denom_floor,0.1,multiplier,"Floor on max(0.1, 1 + EffectDodge / BaseEffectDodge)"
+cap_floor,abnormal_debuff_decay,0.5,rate,Consecutive abnormal debuff rate decay
+cap_floor,cure_add_soft_cap_threshold,5.0,rate,Soft cap starts at +500% CureAdd
+cap_floor,cure_add_overflow_scale,2.5,rate,Overflow scale 2.5 (asymptote +750% = 8.5x)
+cap_floor,fixed_dmg_limit_pct,0.9,rate,Fixed damage reduction floor (-90%)
+rank_denominator,Norank/Blackiron_BaseEffectDodge,26.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseEffectDodge
+rank_denominator,Norank/Blackiron_BaseEffectRate,26.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseEffectRate
+rank_denominator,Norank/Blackiron_BaseElementMaster,36.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseElementMaster
+rank_denominator,Norank/Blackiron_BaseElementResistance,36.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseElementResistance
+rank_denominator,Norank/Blackiron_BaseKongFuMaster,36.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Norank/Blackiron_BaseKongFuResistance,36.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Norank/Blackiron_BaseCritRatePercentValue,30.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Norank/Blackiron_BaseCritAvoidPercentValue,30.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Norank/Blackiron_BaseBlockPercentValue,30.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Norank/Blackiron_BaseBlockAvoidPercentValue,30.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Norank/Blackiron_BaseCureAdd,30.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseCureAdd
+rank_denominator,Norank/Blackiron_BaseBeCureAdd,30.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Norank/Blackiron_BaseElementAdd,1702.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseElementAdd
+rank_denominator,Norank/Blackiron_BaseElementReduce,1702.0,rating_per_100pct,class_id=2 Lv1 denominator for BaseElementReduce
+rank_denominator,Elite (Bronze)_BaseEffectDodge,339.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseEffectDodge
+rank_denominator,Elite (Bronze)_BaseEffectRate,339.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseEffectRate
+rank_denominator,Elite (Bronze)_BaseElementMaster,469.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseElementMaster
+rank_denominator,Elite (Bronze)_BaseElementResistance,469.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseElementResistance
+rank_denominator,Elite (Bronze)_BaseKongFuMaster,469.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Elite (Bronze)_BaseKongFuResistance,469.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Elite (Bronze)_BaseCritRatePercentValue,381.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Elite (Bronze)_BaseCritAvoidPercentValue,381.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Elite (Bronze)_BaseBlockPercentValue,381.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Elite (Bronze)_BaseBlockAvoidPercentValue,381.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Elite (Bronze)_BaseCureAdd,381.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseCureAdd
+rank_denominator,Elite (Bronze)_BaseBeCureAdd,381.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Elite (Bronze)_BaseElementAdd,1702.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseElementAdd
+rank_denominator,Elite (Bronze)_BaseElementReduce,1702.0,rating_per_100pct,class_id=3 Lv1 denominator for BaseElementReduce
+rank_denominator,Silver_BaseEffectDodge,1167.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseEffectDodge
+rank_denominator,Silver_BaseEffectRate,1167.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseEffectRate
+rank_denominator,Silver_BaseElementMaster,1616.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseElementMaster
+rank_denominator,Silver_BaseElementResistance,1616.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseElementResistance
+rank_denominator,Silver_BaseKongFuMaster,1616.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Silver_BaseKongFuResistance,1616.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Silver_BaseCritRatePercentValue,1313.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Silver_BaseCritAvoidPercentValue,1313.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Silver_BaseBlockPercentValue,1313.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Silver_BaseBlockAvoidPercentValue,1313.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Silver_BaseCureAdd,1313.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseCureAdd
+rank_denominator,Silver_BaseBeCureAdd,1313.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Silver_BaseElementAdd,1702.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseElementAdd
+rank_denominator,Silver_BaseElementReduce,1702.0,rating_per_100pct,class_id=4 Lv1 denominator for BaseElementReduce
+rank_denominator,Gold_BaseEffectDodge,5946.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseEffectDodge
+rank_denominator,Gold_BaseEffectRate,5946.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseEffectRate
+rank_denominator,Gold_BaseElementMaster,5946.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseElementMaster
+rank_denominator,Gold_BaseElementResistance,5946.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseElementResistance
+rank_denominator,Gold_BaseKongFuMaster,5946.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Gold_BaseKongFuResistance,5946.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Gold_BaseCritRatePercentValue,5032.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Gold_BaseCritAvoidPercentValue,5032.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Gold_BaseBlockPercentValue,5032.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Gold_BaseBlockAvoidPercentValue,5032.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Gold_BaseCureAdd,5032.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseCureAdd
+rank_denominator,Gold_BaseBeCureAdd,5032.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Gold_BaseElementAdd,1702.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseElementAdd
+rank_denominator,Gold_BaseElementReduce,1702.0,rating_per_100pct,class_id=5 Lv1 denominator for BaseElementReduce
+rank_denominator,Gold_ProSkillDmgReduceScale,2200.0,rating_per_100pct,class_id=5 Lv1 denominator for ProSkillDmgReduceScale
+rank_denominator,Saint_BaseEffectDodge,8280.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseEffectDodge
+rank_denominator,Saint_BaseEffectRate,8280.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseEffectRate
+rank_denominator,Saint_BaseElementMaster,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseElementMaster
+rank_denominator,Saint_BaseElementResistance,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseElementResistance
+rank_denominator,Saint_BaseKongFuMaster,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Saint_BaseKongFuResistance,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Saint_BaseCritRatePercentValue,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Saint_BaseCritAvoidPercentValue,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Saint_BaseBlockPercentValue,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Saint_BaseBlockAvoidPercentValue,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Saint_BaseCureAdd,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseCureAdd
+rank_denominator,Saint_BaseBeCureAdd,14302.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Saint_BaseElementAdd,1702.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseElementAdd
+rank_denominator,Saint_BaseElementReduce,1702.0,rating_per_100pct,class_id=6 Lv1 denominator for BaseElementReduce
+rank_denominator,Saint_ProSkillDmgReduceScale,4500.0,rating_per_100pct,class_id=6 Lv1 denominator for ProSkillDmgReduceScale
+rank_denominator,Legend_BaseEffectDodge,101008.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseEffectDodge
+rank_denominator,Legend_BaseEffectRate,101008.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseEffectRate
+rank_denominator,Legend_BaseElementMaster,146921.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseElementMaster
+rank_denominator,Legend_BaseElementResistance,146921.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseElementResistance
+rank_denominator,Legend_BaseKongFuMaster,146921.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Legend_BaseKongFuResistance,146921.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Legend_BaseCritRatePercentValue,59414.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Legend_BaseCritAvoidPercentValue,59414.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Legend_BaseBlockPercentValue,59414.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Legend_BaseBlockAvoidPercentValue,59414.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Legend_BaseCureAdd,59414.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseCureAdd
+rank_denominator,Legend_BaseBeCureAdd,59414.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Legend_BaseElementAdd,7420.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseElementAdd
+rank_denominator,Legend_BaseElementReduce,7420.0,rating_per_100pct,class_id=7 Lv1 denominator for BaseElementReduce
+rank_denominator,Legend_PlayerSkillDmgReduceScale,3850.0,rating_per_100pct,class_id=7 Lv1 denominator for PlayerSkillDmgReduceScale
+rank_denominator,Legend_ProSkillDmgReduceScale,7100.0,rating_per_100pct,class_id=7 Lv1 denominator for ProSkillDmgReduceScale
+rank_denominator,Angel_BaseEffectDodge,240838.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseEffectDodge
+rank_denominator,Angel_BaseEffectRate,240838.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseEffectRate
+rank_denominator,Angel_BaseElementMaster,255955.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseElementMaster
+rank_denominator,Angel_BaseElementResistance,255955.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseElementResistance
+rank_denominator,Angel_BaseKongFuMaster,256894.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Angel_BaseKongFuResistance,256894.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Angel_BaseCritRatePercentValue,156394.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Angel_BaseCritAvoidPercentValue,156394.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Angel_BaseBlockPercentValue,156394.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Angel_BaseBlockAvoidPercentValue,156394.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Angel_BaseCureAdd,156394.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseCureAdd
+rank_denominator,Angel_BaseBeCureAdd,156394.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Angel_BaseElementAdd,4432.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseElementAdd
+rank_denominator,Angel_BaseElementReduce,4432.0,rating_per_100pct,class_id=8 Lv1 denominator for BaseElementReduce
+rank_denominator,Angel_PlayerSkillDmgReduceScale,3850.0,rating_per_100pct,class_id=8 Lv1 denominator for PlayerSkillDmgReduceScale
+rank_denominator,Angel_ProSkillDmgReduceScale,10100.0,rating_per_100pct,class_id=8 Lv1 denominator for ProSkillDmgReduceScale
+rank_denominator,Godtouched+_BaseEffectDodge,582013.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseEffectDodge
+rank_denominator,Godtouched+_BaseEffectRate,582013.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseEffectRate
+rank_denominator,Godtouched+_BaseElementMaster,619069.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseElementMaster
+rank_denominator,Godtouched+_BaseElementResistance,619069.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseElementResistance
+rank_denominator,Godtouched+_BaseKongFuMaster,619069.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseKongFuMaster
+rank_denominator,Godtouched+_BaseKongFuResistance,619069.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseKongFuResistance
+rank_denominator,Godtouched+_BaseCritRatePercentValue,385895.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseCritRatePercentValue
+rank_denominator,Godtouched+_BaseCritAvoidPercentValue,385895.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseCritAvoidPercentValue
+rank_denominator,Godtouched+_BaseBlockPercentValue,385895.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseBlockPercentValue
+rank_denominator,Godtouched+_BaseBlockAvoidPercentValue,385895.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseBlockAvoidPercentValue
+rank_denominator,Godtouched+_BaseCureAdd,385895.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseCureAdd
+rank_denominator,Godtouched+_BaseBeCureAdd,385895.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseBeCureAdd
+rank_denominator,Godtouched+_BaseElementAdd,9768.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseElementAdd
+rank_denominator,Godtouched+_BaseElementReduce,9768.0,rating_per_100pct,class_id=9 Lv1 denominator for BaseElementReduce
+rank_denominator,Godtouched+_PlayerSkillDmgReduceScale,3850.0,rating_per_100pct,class_id=9 Lv1 denominator for PlayerSkillDmgReduceScale
+rank_denominator,Godtouched+_ProSkillDmgReduceScale,13600.0,rating_per_100pct,class_id=9 Lv1 denominator for ProSkillDmgReduceScale

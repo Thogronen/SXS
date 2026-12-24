@@ -1,0 +1,8 @@
+from_rank,to_rank,promo_class_lv,badges_needed,current_class_skills,cumulative_line_skills,effective_current_share_pct,covenite_needed_premium,stellatie_needed_std_pity,stellatie_needed_std_with_rebate
+1,2,18,405,26,26,100.0,228,228,207
+2,3,16,335,11,37,33.2,188,566,435
+3,4,19,440,10,47,27.1,247,913,667
+4,5,40,1425,12,59,26.7,800,2997,2180
+5,6,50,2015,12,71,24.4,1131,4628,3284
+6,7,55,2340,12,83,22.9,1314,5729,3989
+7,8,55,2340,12,95,21.8,1314,6012,4124

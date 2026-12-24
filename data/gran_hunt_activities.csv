@@ -1,0 +1,85 @@
+activity,server_day_start,scheduled,raw_ore_240,chrono_sand_240,treats_240,L2_tool,L5_chest,S_per_energy_L1,best_L1,S_per_energy_L2,best_L2,S_per_energy_L3,best_L3,S_per_energy_L4,best_L4,S_per_energy_L5,best_L5,avg_S_per_energy_2040_to_L5
+1,7,True,12000,10000,1200,Iron Hammer,Mythic Relic Selection Chest - Cinder,0.124,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.515
+2,14,True,13800,11500,1380,Sand Shovel,Lucky Statue,0.143,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.517
+3,21,True,18500,15400,1850,Gold Pickaxe,Class III Skill Shard Selection Chest,0.192,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.523
+4,28,True,18500,15400,1850,Worn Knuckles,Primal Gem,0.192,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.523
+5,35,True,18500,15400,1850,Iron Hammer,Mythic Relic Selection Chest - Aqua,0.192,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.523
+6,42,True,18500,15400,1850,Sand Shovel,Lucky Statue,0.192,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.523
+7,49,True,24000,20000,2400,Gold Pickaxe,Class IV Skill Shard Selection Chest,0.249,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.53
+8,56,True,26000,21500,2600,Worn Knuckles,Primal Gem,0.269,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.532
+9,63,True,28800,24000,2880,Iron Hammer,Mythic Relic Selection Chest - Loong I,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+10,70,True,28800,24000,2880,Sand Shovel,Lucky Statue,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+11,77,True,28800,24000,2880,Gold Pickaxe,Class IV Skill Shard Selection Chest,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+12,84,True,28800,24000,2880,Worn Knuckles,Primal Gem,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+13,91,True,28800,24000,2880,Iron Hammer,Mythic Relic Selection Chest - Loong II,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+14,98,True,28800,24000,2880,Sand Shovel,Lucky Statue,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+15,105,True,28800,24000,2880,Gold Pickaxe,Class IV Skill Shard Selection Chest,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+16,112,True,28800,24000,2880,Worn Knuckles,Primal Gem,0.299,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.536
+17,119,True,48000,40000,4800,Iron Hammer,Mythic Relic Selection Chest - Aethyris I,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+18,126,True,48000,40000,4800,Sand Shovel,Special Relic Selection Chest I,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+19,133,True,48000,40000,4800,Gold Pickaxe,Class V Skill Shard Selection Chest,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+20,140,True,48000,40000,4800,Worn Knuckles,Special Relic Selection Chest II,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+21,147,True,48000,40000,4800,Iron Hammer,Mythic Relic Selection Chest - Aethyris II,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+22,154,True,48000,40000,4800,Sand Shovel,Special Relic Selection Chest I,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+23,161,True,48000,40000,4800,Gold Pickaxe,Class V Skill Shard Selection Chest,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+24,168,True,48000,40000,4800,Worn Knuckles,Special Relic Selection Chest II,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+25,175,True,48000,40000,4800,Iron Hammer,Mythic Relic Selection Chest - Aethyris III,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+26,182,True,48000,40000,4800,Sand Shovel,Special Relic Selection Chest I,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+27,189,True,48000,40000,4800,Gold Pickaxe,Class V Skill Shard Selection Chest,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+28,196,True,48000,40000,4800,Worn Knuckles,Special Relic Selection Chest II,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+29,203,True,48000,40000,4800,Iron Hammer,Mythic Relic Selection Chest - Aethyris III,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+30,210,True,48000,40000,4800,Sand Shovel,Special Relic Selection Chest I,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+31,217,True,48000,40000,4800,Gold Pickaxe,Class V Skill Shard Selection Chest,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+32,224,True,48000,40000,4800,Worn Knuckles,Special Relic Selection Chest II,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+33,231,True,48000,40000,4800,Iron Hammer,Mythic Relic Selection Chest - Aethyris III,0.498,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.482
+34,,False,102000,85000,10200,Sand Shovel,Special Relic Selection Chest III,1.057,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,0.995
+35,,False,108000,90000,10800,Gold Pickaxe,Class VI Skill Shard Selection Chest,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+36,,False,108000,90000,10800,Worn Knuckles,Special Relic Selection Chest IV,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+37,,False,108000,90000,10800,Iron Hammer,Mythic Relic Selection Chest - Harpadia I,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+38,,False,108000,90000,10800,Sand Shovel,Special Relic Selection Chest III,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+39,,False,108000,90000,10800,Gold Pickaxe,Class VI Skill Shard Selection Chest,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+40,,False,108000,90000,10800,Worn Knuckles,Special Relic Selection Chest IV,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+41,,False,108000,90000,10800,Iron Hammer,Mythic Relic Selection Chest - Harpadia II,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+42,,False,108000,90000,10800,Sand Shovel,Special Relic Selection Chest III,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+43,,False,108000,90000,10800,Gold Pickaxe,Class VI Skill Shard Selection Chest,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+44,,False,108000,90000,10800,Worn Knuckles,Special Relic Selection Chest IV,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+45,,False,108000,90000,10800,Iron Hammer,Mythic Relic Selection Chest - Harpadia III,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+46,,False,108000,90000,10800,Sand Shovel,Special Relic Selection Chest III,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+47,,False,108000,90000,10800,Gold Pickaxe,Class VI Skill Shard Selection Chest,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+48,,False,108000,90000,10800,Worn Knuckles,Special Relic Selection Chest IV,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+49,,False,108000,90000,10800,Iron Hammer,Mythic Relic Selection Chest - Harpadia III,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+50,,False,108000,90000,10800,Sand Shovel,Special Relic Selection Chest III,1.119,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.054
+51,,False,180000,150000,18000,Sand Shovel,Special Relic Selection Chest III,1.866,Raw Ore,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.756
+52,,False,190000,160000,19000,Gold Pickaxe,Class VII Skill Shard Selection Chest,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+53,,False,190000,160000,19000,Worn Knuckles,Special Relic Selection Chest IV,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+54,,False,190000,160000,19000,Iron Hammer,Mythic Relic Selection Chest - Ignis I,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+55,,False,190000,160000,19000,Sand Shovel,Special Relic Selection Chest III,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+56,,False,190000,160000,19000,Gold Pickaxe,Class VII Skill Shard Selection Chest,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+57,,False,190000,160000,19000,Worn Knuckles,Special Relic Selection Chest IV,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+58,,False,190000,160000,19000,Iron Hammer,Mythic Relic Selection Chest - Ignis II,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+59,,False,190000,160000,19000,Sand Shovel,Special Relic Selection Chest III,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+60,,False,190000,160000,19000,Gold Pickaxe,Class VII Skill Shard Selection Chest,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+61,,False,190000,160000,19000,Worn Knuckles,Special Relic Selection Chest IV,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+62,,False,190000,160000,19000,Iron Hammer,Mythic Relic Selection Chest - Ignis III,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+63,,False,190000,160000,19000,Sand Shovel,Special Relic Selection Chest III,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+64,,False,190000,160000,19000,Gold Pickaxe,Class VII Skill Shard Selection Chest,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+65,,False,190000,160000,19000,Worn Knuckles,Special Relic Selection Chest IV,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+66,,False,190000,160000,19000,Iron Hammer,Mythic Relic Selection Chest - Ignis III,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+67,,False,190000,160000,19000,Sand Shovel,Special Relic Selection Chest III,1.99,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,1.873
+68,,False,285000,240000,28500,Gold Pickaxe,Class VII Skill Shard Selection Chest,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+69,,False,285000,240000,28500,Worn Knuckles,Special Relic Selection Chest IV,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+70,,False,285000,240000,28500,Iron Hammer,Mythic Relic Selection Chest - Ignis III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+71,,False,285000,240000,28500,Sand Shovel,Special Relic Selection Chest III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+72,,False,285000,240000,28500,Gold Pickaxe,Class VII Skill Shard Selection Chest,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+73,,False,285000,240000,28500,Worn Knuckles,Special Relic Selection Chest IV,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+74,,False,285000,240000,28500,Iron Hammer,Mythic Relic Selection Chest - Ignis III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+75,,False,285000,240000,28500,Sand Shovel,Special Relic Selection Chest III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+76,,False,285000,240000,28500,Gold Pickaxe,Class VII Skill Shard Selection Chest,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+77,,False,285000,240000,28500,Worn Knuckles,Special Relic Selection Chest IV,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+78,,False,285000,240000,28500,Iron Hammer,Mythic Relic Selection Chest - Ignis III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+79,,False,285000,240000,28500,Sand Shovel,Special Relic Selection Chest III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+80,,False,285000,240000,28500,Gold Pickaxe,Class VII Skill Shard Selection Chest,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+81,,False,285000,240000,28500,Worn Knuckles,Special Relic Selection Chest IV,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+82,,False,285000,240000,28500,Iron Hammer,Mythic Relic Selection Chest - Ignis III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+83,,False,285000,240000,28500,Sand Shovel,Special Relic Selection Chest III,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809
+84,,False,285000,240000,28500,Gold Pickaxe,Class VII Skill Shard Selection Chest,2.985,Chrono Sand,0.469,Refined Ore,0.521,Epic Auroral Badge,0.651,Stellatie,0.694,Covenite,2.809

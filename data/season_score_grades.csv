@@ -1,0 +1,127 @@
+Season,Type,Grade,Score,Awards
+1,All,1,0,
+1,All,2,13000,
+1,All,3,20000,
+1,All,4,28000,
+1,All,5,36000,
+1,All,6,39000,
+1,All,7,43000,
+2,All,1,0,
+2,All,2,16000,
+2,All,3,26000,
+2,All,4,35000,
+2,All,5,45000,
+2,All,6,49000,
+2,All,7,54000,
+3,All,1,0,
+3,All,2,23000,
+3,All,3,37000,
+3,All,4,50000,
+3,All,5,64000,
+3,All,6,70000,
+3,All,7,77000,
+4,All,1,0,
+4,All,2,24000,
+4,All,3,37000,
+4,All,4,51000,
+4,All,5,65000,
+4,All,6,72000,
+4,All,7,79000,
+5,All,1,0,
+5,All,2,24000,
+5,All,3,38000,
+5,All,4,52000,
+5,All,5,66000,
+5,All,6,73000,
+5,All,7,80000,
+6,All,1,0,
+6,All,2,25000,
+6,All,3,39000,
+6,All,4,54000,
+6,All,5,68000,
+6,All,6,75000,
+6,All,7,82000,
+1,Gameplay,1,0,20x Stellatie; 200x Rare Auroral Badge; 20x Bond Trinket
+1,Gameplay,2,5000,30x Stellatie; 300x Rare Auroral Badge; 30x Bond Trinket
+1,Gameplay,3,7800,40x Stellatie; 400x Rare Auroral Badge; 40x Bond Trinket
+1,Gameplay,4,10700,50x Stellatie; 500x Rare Auroral Badge; 50x Bond Trinket
+1,Gameplay,5,13600,60x Stellatie; 600x Rare Auroral Badge; 60x Bond Trinket
+1,Gameplay,6,15000,70x Stellatie; 700x Rare Auroral Badge; 70x Bond Trinket
+1,Gameplay,7,16500,80x Stellatie; 800x Rare Auroral Badge; 80x Bond Trinket
+2,Gameplay,1,0,20x Stellatie; 200x Rare Auroral Badge; 20x Bond Trinket; 300x Fatum Sigil
+2,Gameplay,2,6400,30x Stellatie; 300x Rare Auroral Badge; 30x Bond Trinket; 450x Fatum Sigil
+2,Gameplay,3,10100,40x Stellatie; 400x Rare Auroral Badge; 40x Bond Trinket; 600x Fatum Sigil
+2,Gameplay,4,13800,50x Stellatie; 500x Rare Auroral Badge; 50x Bond Trinket; 750x Fatum Sigil
+2,Gameplay,5,17500,60x Stellatie; 600x Rare Auroral Badge; 60x Bond Trinket; 900x Fatum Sigil
+2,Gameplay,6,19300,70x Stellatie; 700x Rare Auroral Badge; 70x Bond Trinket; 1050x Fatum Sigil
+2,Gameplay,7,21100,80x Stellatie; 800x Rare Auroral Badge; 80x Bond Trinket; 1200x Fatum Sigil
+3,Gameplay,1,0,20x Stellatie; 200x Rare Auroral Badge; 20x Bond Trinket; 300x Fatum Sigil
+3,Gameplay,2,7900,30x Stellatie; 300x Rare Auroral Badge; 30x Bond Trinket; 450x Fatum Sigil
+3,Gameplay,3,12400,40x Stellatie; 400x Rare Auroral Badge; 40x Bond Trinket; 600x Fatum Sigil
+3,Gameplay,4,17000,50x Stellatie; 500x Rare Auroral Badge; 50x Bond Trinket; 750x Fatum Sigil
+3,Gameplay,5,21500,60x Stellatie; 600x Rare Auroral Badge; 60x Bond Trinket; 900x Fatum Sigil
+3,Gameplay,6,23800,70x Stellatie; 700x Rare Auroral Badge; 70x Bond Trinket; 1050x Fatum Sigil
+3,Gameplay,7,26100,80x Stellatie; 800x Rare Auroral Badge; 80x Bond Trinket; 1200x Fatum Sigil
+4,Gameplay,1,0,20x Stellatie; 200x Rare Auroral Badge; 20x Bond Trinket; 300x Fatum Sigil
+4,Gameplay,2,8200,30x Stellatie; 300x Rare Auroral Badge; 30x Bond Trinket; 450x Fatum Sigil
+4,Gameplay,3,13000,40x Stellatie; 400x Rare Auroral Badge; 40x Bond Trinket; 600x Fatum Sigil
+4,Gameplay,4,17700,50x Stellatie; 500x Rare Auroral Badge; 50x Bond Trinket; 750x Fatum Sigil
+4,Gameplay,5,22500,60x Stellatie; 600x Rare Auroral Badge; 60x Bond Trinket; 900x Fatum Sigil
+4,Gameplay,6,24800,70x Stellatie; 700x Rare Auroral Badge; 70x Bond Trinket; 1050x Fatum Sigil
+4,Gameplay,7,27200,80x Stellatie; 800x Rare Auroral Badge; 80x Bond Trinket; 1200x Fatum Sigil
+5,Gameplay,1,0,20x Stellatie; 200x Rare Auroral Badge; 20x Bond Trinket; 300x Fatum Sigil
+5,Gameplay,2,8200,30x Stellatie; 300x Rare Auroral Badge; 30x Bond Trinket; 450x Fatum Sigil
+5,Gameplay,3,13000,40x Stellatie; 400x Rare Auroral Badge; 40x Bond Trinket; 600x Fatum Sigil
+5,Gameplay,4,17700,50x Stellatie; 500x Rare Auroral Badge; 50x Bond Trinket; 750x Fatum Sigil
+5,Gameplay,5,22500,60x Stellatie; 600x Rare Auroral Badge; 60x Bond Trinket; 900x Fatum Sigil
+5,Gameplay,6,24800,70x Stellatie; 700x Rare Auroral Badge; 70x Bond Trinket; 1050x Fatum Sigil
+5,Gameplay,7,27200,80x Stellatie; 800x Rare Auroral Badge; 80x Bond Trinket; 1200x Fatum Sigil
+6,Gameplay,1,0,20x Stellatie; 200x Rare Auroral Badge; 20x Bond Trinket; 300x Fatum Sigil
+6,Gameplay,2,8200,30x Stellatie; 300x Rare Auroral Badge; 30x Bond Trinket; 450x Fatum Sigil
+6,Gameplay,3,13000,40x Stellatie; 400x Rare Auroral Badge; 40x Bond Trinket; 600x Fatum Sigil
+6,Gameplay,4,17700,50x Stellatie; 500x Rare Auroral Badge; 50x Bond Trinket; 750x Fatum Sigil
+6,Gameplay,5,22500,60x Stellatie; 600x Rare Auroral Badge; 60x Bond Trinket; 900x Fatum Sigil
+6,Gameplay,6,24800,70x Stellatie; 700x Rare Auroral Badge; 70x Bond Trinket; 1050x Fatum Sigil
+6,Gameplay,7,27200,80x Stellatie; 800x Rare Auroral Badge; 80x Bond Trinket; 1200x Fatum Sigil
+1,Bless,1,0,
+1,Bless,2,3900,
+1,Bless,3,6200,
+1,Bless,4,8500,
+1,Bless,5,10800,
+1,Bless,6,11900,
+1,Bless,7,13100,
+2,Bless,1,0,
+2,Bless,2,4800,
+2,Bless,3,7600,
+2,Bless,4,10400,
+2,Bless,5,13100,
+2,Bless,6,14500,
+2,Bless,7,15900,
+3,Bless,1,0,
+3,Bless,2,9300,
+3,Bless,3,14700,
+3,Bless,4,20000,
+3,Bless,5,25400,
+3,Bless,6,28000,
+3,Bless,7,30700,
+4,Bless,1,0,
+4,Bless,2,9500,
+4,Bless,3,14900,
+4,Bless,4,20300,
+4,Bless,5,25800,
+4,Bless,6,28500,
+4,Bless,7,31200,
+5,Bless,1,0,
+5,Bless,2,10000,
+5,Bless,3,15700,
+5,Bless,4,21400,
+5,Bless,5,27100,
+5,Bless,6,30000,
+5,Bless,7,32800,
+6,Bless,1,0,
+6,Bless,2,10600,
+6,Bless,3,16600,
+6,Bless,4,22700,
+6,Bless,5,28800,
+6,Bless,6,31800,
+6,Bless,7,34900,
