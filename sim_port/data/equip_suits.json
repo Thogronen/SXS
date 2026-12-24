@@ -1,0 +1,1093 @@
+[
+  {
+    "suit_id": 1,
+    "name": "Repulsion",
+    "ranks": "Silver",
+    "attr2_id": 50001,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +20%, Base DEF% +20%",
+    "stats2": {
+      "BaseAttackPercent": 0.2,
+      "BaseDefencePercent": 0.2
+    },
+    "attr4_id": 50002,
+    "type4": "SpecialProp",
+    "bonus4_desc": "DMG Reduction when Shielded (17037): The wearer takes {PropValue1} less Technique DMG when shielded.",
+    "stats4": {},
+    "passive4_skill_id": 17037
+  },
+  {
+    "suit_id": 2,
+    "name": "Barrier",
+    "ranks": "Silver",
+    "attr2_id": 50003,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base HP% +20%, Base SPD% +20%",
+    "stats2": {
+      "BaseMaxHpPercent": 0.2,
+      "BaseSpeedPercent": 0.2
+    },
+    "attr4_id": 50004,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Wind Shield (17019)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17019
+  },
+  {
+    "suit_id": 3,
+    "name": "Repression",
+    "ranks": "Silver",
+    "attr2_id": 50005,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +4%, Base ATK% +20%",
+    "stats2": {
+      "DmgAddPercent": 0.04,
+      "BaseAttackPercent": 0.2
+    },
+    "attr4_id": 50006,
+    "type4": "SpecialProp",
+    "bonus4_desc": "DMG Boost against Frozen/Stunned Enemies (17038): The wearer deals {PropValue1} more Technique DMG to frozen and stunned enemies.",
+    "stats4": {},
+    "passive4_skill_id": 17038
+  },
+  {
+    "suit_id": 4,
+    "name": "Heartsear",
+    "ranks": "Silver",
+    "attr2_id": 50007,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +8%, Base ATK% +20%",
+    "stats2": {
+      "CritRatePercent": 0.08,
+      "BaseAttackPercent": 0.2
+    },
+    "attr4_id": 50008,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Technique DMG, the wearer has a 15% chance to trigger **Fire Ring (17000)**.",
+    "stats4": {},
+    "passive4_skill_id": 17000
+  },
+  {
+    "suit_id": 5,
+    "name": "Thunder Wrath",
+    "ranks": "Silver",
+    "attr2_id": 50009,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +8%, Crit DMG% +12%",
+    "stats2": {
+      "CritRatePercent": 0.08,
+      "CritPowerPercent": 0.12
+    },
+    "attr4_id": 50010,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When an enemy within 3 grids of the wearer moves, the wearer has a 34% chance to trigger **Thunder Strike (17018)**.",
+    "stats4": {},
+    "passive4_skill_id": 17018
+  },
+  {
+    "suit_id": 6,
+    "name": "Balanced",
+    "ranks": "—",
+    "attr2_id": 50011,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +20%, Base DEF% +20%",
+    "stats2": {
+      "BaseAttackPercent": 0.2,
+      "BaseDefencePercent": 0.2
+    },
+    "attr4_id": 50012,
+    "type4": "MultipleProp",
+    "bonus4_desc": "Crit Rate% +8%, Block% +8%",
+    "stats4": {
+      "CritRatePercent": 0.08,
+      "BlockPercent": 0.08
+    },
+    "passive4_skill_id": 0
+  },
+  {
+    "suit_id": 11,
+    "name": "Assimilation",
+    "ranks": "Gold",
+    "attr2_id": 50031,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG- +4%, Base DEF% +20%",
+    "stats2": {
+      "DmgReducePercent": 0.04,
+      "BaseDefencePercent": 0.2
+    },
+    "attr4_id": 50032,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Technique DMG, the wearer has a 25% chance to trigger **Auto Protection (17003)**.",
+    "stats4": {},
+    "passive4_skill_id": 17003
+  },
+  {
+    "suit_id": 12,
+    "name": "Indomitable",
+    "ranks": "Gold",
+    "attr2_id": 50033,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +4%, Base ATK% +20%",
+    "stats2": {
+      "DmgAddPercent": 0.04,
+      "BaseAttackPercent": 0.2
+    },
+    "attr4_id": 50034,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Urgent Protection (17005)** the first time the wearer takes lethal DMG.",
+    "stats4": {},
+    "passive4_skill_id": 17005
+  },
+  {
+    "suit_id": 13,
+    "name": "Cratering",
+    "ranks": "Gold",
+    "attr2_id": 50035,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +20%, Base SPD% +20%",
+    "stats2": {
+      "BaseAttackPercent": 0.2,
+      "BaseSpeedPercent": 0.2
+    },
+    "attr4_id": 50036,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When landing, the wearer has a 45% chance to trigger **Assault (17007)**.",
+    "stats4": {},
+    "passive4_skill_id": 17007
+  },
+  {
+    "suit_id": 14,
+    "name": "Ephemeral",
+    "ranks": "Gold",
+    "attr2_id": 50037,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base DEF% +20%, Base HP% +20%",
+    "stats2": {
+      "BaseDefencePercent": 0.2,
+      "BaseMaxHpPercent": 0.2
+    },
+    "attr4_id": 50038,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Gear Affixes (17008): When taking Technique DMG, the wearer has a 12% chance to teleport to any empty grid within 2 grids.",
+    "stats4": {},
+    "passive4_skill_id": 17008
+  },
+  {
+    "suit_id": 15,
+    "name": "Pursuit",
+    "ranks": "Gold",
+    "attr2_id": 50039,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +8%, Base SPD% +20%",
+    "stats2": {
+      "BlockAvoidPercent": 0.08,
+      "BaseSpeedPercent": 0.2
+    },
+    "attr4_id": 50040,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When dealing DMG with a Technique, the wearer has a 22.5% chance to trigger **Chi Explosion (17011)**.",
+    "stats4": {},
+    "passive4_skill_id": 17011
+  },
+  {
+    "suit_id": 16,
+    "name": "Masterful",
+    "ranks": "Gold",
+    "attr2_id": 50041,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +8%, Base SPD% +20%",
+    "stats2": {
+      "CritRatePercent": 0.08,
+      "BaseSpeedPercent": 0.2
+    },
+    "attr4_id": 50042,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Gear Affixes (17015): After casting a Technique, the wearer has a 23% chance to reset its CD and cast again. Can trigger up to 1 times per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17015
+  },
+  {
+    "suit_id": 17,
+    "name": "Immolation",
+    "ranks": "Gold",
+    "attr2_id": 50043,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +8%, Base SPD% +20%",
+    "stats2": {
+      "BlockPercent": 0.08,
+      "BaseSpeedPercent": 0.2
+    },
+    "attr4_id": 50044,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "After moving, the wearer has a 45% chance to trigger **Magma (17006)**.",
+    "stats4": {},
+    "passive4_skill_id": 17006
+  },
+  {
+    "suit_id": 18,
+    "name": "Cold",
+    "ranks": "Gold",
+    "attr2_id": 50045,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +8%, Base HP% +20%",
+    "stats2": {
+      "BlockPercent": 0.08,
+      "BaseMaxHpPercent": 0.2
+    },
+    "attr4_id": 50046,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Gear Affixes (17001): When taking Technique DMG, the wearer has a 16% chance to inflict Frozen on the attacker for 1 turn.",
+    "stats4": {},
+    "passive4_skill_id": 17001
+  },
+  {
+    "suit_id": 19,
+    "name": "Chanting Prelude",
+    "ranks": "Gold",
+    "attr2_id": 50047,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +8%, Crit DMG% +12%",
+    "stats2": {
+      "CritRatePercent": 0.08,
+      "CritPowerPercent": 0.12
+    },
+    "attr4_id": 50048,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Gear Affixes (17016): Reduces the CD of the first Technique with the longest CD in the current loadout by 1 turn.",
+    "stats4": {},
+    "passive4_skill_id": 17016
+  },
+  {
+    "suit_id": 21,
+    "name": "Bulwark",
+    "ranks": "Saint",
+    "attr2_id": 50051,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base DEF% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50052,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When blocking a Technique attack, the wearer has a 30% chance to trigger **Energy Absorption (17039)**, up to 5 time(s) per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17039
+  },
+  {
+    "suit_id": 22,
+    "name": "Eidolon",
+    "ranks": "Saint",
+    "attr2_id": 50053,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base HP% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseMaxHpPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50054,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Voltjaw Beast Summon (17040)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17040
+  },
+  {
+    "suit_id": 23,
+    "name": "Ferocity",
+    "ranks": "Saint",
+    "attr2_id": 50055,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50056,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Obsession (17041)** each time lethal DMG is taken.",
+    "stats4": {},
+    "passive4_skill_id": 17041
+  },
+  {
+    "suit_id": 24,
+    "name": "Anchor",
+    "ranks": "Saint",
+    "attr2_id": 50057,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +25%, Base DEF% +25%",
+    "stats2": {
+      "BaseAttackPercent": 0.25,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50058,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the start of the wearer's turn, the wearer has a 100% chance to trigger **Unshakable (17042)**.",
+    "stats4": {},
+    "passive4_skill_id": 17042
+  },
+  {
+    "suit_id": 25,
+    "name": "Purify",
+    "ranks": "Saint",
+    "attr2_id": 50059,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base HP% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50060,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the start of the wearer's turn, the wearer has a 40% chance to trigger **Purify (17043)**.",
+    "stats4": {},
+    "passive4_skill_id": 17043
+  },
+  {
+    "suit_id": 26,
+    "name": "Divine Step",
+    "ranks": "Angel, Saint",
+    "attr2_id": 50061,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base SPD% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50062,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Divine Step (17044)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17044
+  },
+  {
+    "suit_id": 27,
+    "name": "Fervor",
+    "ranks": "Godtouched1, Saint",
+    "attr2_id": 50063,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base HP% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseMaxHpPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50064,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Gear Affixes (17045): When healing an ally with a Technique, the wearer has a 30% chance to advance the ally's action bar by 20%.",
+    "stats4": {},
+    "passive4_skill_id": 17045
+  },
+  {
+    "suit_id": 28,
+    "name": "Soul Devour",
+    "ranks": "Saint",
+    "attr2_id": 50065,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50066,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When killing an enemy, the wearer triggers **Soul Devour (17046)**, up to 2 time(s) per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17046
+  },
+  {
+    "suit_id": 29,
+    "name": "Antecedent",
+    "ranks": "Angel, Saint",
+    "attr2_id": 50067,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base DEF% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseDefencePercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50068,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the start of the wearer's turn, the wearer has a 30% chance to trigger **Lifemanship (17047)**, up to 2 time(s) per battle.",
+    "stats4": {},
+    "passive4_skill_id": 17047
+  },
+  {
+    "suit_id": 30,
+    "name": "Echo",
+    "ranks": "Saint",
+    "attr2_id": 50069,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG- +5%, Base HP% +25%",
+    "stats2": {
+      "DmgReducePercent": 0.05,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50070,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When the wearer's summon dies or expires, the wearer has a 75% chance to trigger **Soulbond Echo (17048)**, up to 2 time(s) per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17048
+  },
+  {
+    "suit_id": 31,
+    "name": "DNT",
+    "ranks": "Saint",
+    "attr2_id": 50071,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseAttackPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50072,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the start of the wearer's turn, the wearer has a 30% chance to trigger **Water Blast (17049)**.",
+    "stats4": {},
+    "passive4_skill_id": 17049
+  },
+  {
+    "suit_id": 32,
+    "name": "DNT",
+    "ranks": "Saint",
+    "attr2_id": 50073,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base HP% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50074,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Scarecrow (17050)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17050
+  },
+  {
+    "suit_id": 33,
+    "name": "Rampage",
+    "ranks": "Saint",
+    "attr2_id": 50075,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +5%, DMG- +5%",
+    "stats2": {
+      "DmgAddPercent": 0.05,
+      "DmgReducePercent": 0.05
+    },
+    "attr4_id": 50076,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When dealing DMG with a Technique, the wearer has a 60% chance to trigger **Frenzy Shark (17051)**. Can trigger only twice every 2 turns.",
+    "stats4": {},
+    "passive4_skill_id": 17051
+  },
+  {
+    "suit_id": 41,
+    "name": "Divination",
+    "ranks": "Legend",
+    "attr2_id": 50081,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseAttackPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50082,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Divination (17052)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17052
+  },
+  {
+    "suit_id": 42,
+    "name": "Thorn Lash",
+    "ranks": "Legend",
+    "attr2_id": 50083,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base DEF% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50084,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the end of enemy turns within a 1-grid square area of the wearer, there is a 100% chance to trigger **Thorn Lash (17053)**.",
+    "stats4": {},
+    "passive4_skill_id": 17053
+  },
+  {
+    "suit_id": 43,
+    "name": "Insight",
+    "ranks": "Legend",
+    "attr2_id": 50085,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50086,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When an enemy blocks Technique DMG dealt, the wearer has a 80% chance to trigger **Insight (17054)**.",
+    "stats4": {},
+    "passive4_skill_id": 17054
+  },
+  {
+    "suit_id": 44,
+    "name": "Fortitude",
+    "ranks": "Legend",
+    "attr2_id": 50087,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base HP% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50088,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Technique Crit DMG, the wearer has a 80% chance to trigger **Fortitude (17055)**.",
+    "stats4": {},
+    "passive4_skill_id": 17055
+  },
+  {
+    "suit_id": 45,
+    "name": "Resonance",
+    "ranks": "Legend",
+    "attr2_id": 50089,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base HP% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseMaxHpPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50090,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Resonance (17056)** when the wearer has a summon on the battlefield.",
+    "stats4": {},
+    "passive4_skill_id": 17056
+  },
+  {
+    "suit_id": 46,
+    "name": "Wind Slash",
+    "ranks": "Legend",
+    "attr2_id": 50091,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base DEF% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50092,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Technique DMG, the wearer has a 40% chance to trigger **Wind Slash (17057)**, up to 3 times per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17057
+  },
+  {
+    "suit_id": 47,
+    "name": "Backlash",
+    "ranks": "Legend",
+    "attr2_id": 50093,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Resist% +10%, Base SPD% +25%",
+    "stats2": {
+      "CritAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50094,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Whenever inflicted with Ailments or Debuffs, the wear has a 80% chance to trigger **Backlash (17058)**, up to 5 times per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17058
+  },
+  {
+    "suit_id": 48,
+    "name": "Fervor",
+    "ranks": "Legend",
+    "attr2_id": 50095,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base HP% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseMaxHpPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50096,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When killing an enemy, the wearer triggers **Fervor (17059)**, up to 1 time per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17059
+  },
+  {
+    "suit_id": 49,
+    "name": "Ghostfire Bloom",
+    "ranks": "Legend",
+    "attr2_id": 50097,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50098,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Ghostfire Bloom (17060)** the first time the wearer takes lethal DMG.",
+    "stats4": {},
+    "passive4_skill_id": 17060
+  },
+  {
+    "suit_id": 50,
+    "name": "Scorch",
+    "ranks": "Legend",
+    "attr2_id": 50099,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base SPD% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50100,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Before each battle turn starts, the wearer enters **Scorch (17061)** form.",
+    "stats4": {},
+    "passive4_skill_id": 17061
+  },
+  {
+    "suit_id": 51,
+    "name": "Battle Zeal Surge",
+    "ranks": "Legend",
+    "attr2_id": 50101,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +25%, Base DEF% +25%",
+    "stats2": {
+      "BaseAttackPercent": 0.25,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50102,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Battle Zeal Surge (17062)** the first time the wearer takes lethal DMG.",
+    "stats4": {},
+    "passive4_skill_id": 17062
+  },
+  {
+    "suit_id": 52,
+    "name": "Kinetic Strike",
+    "ranks": "Legend",
+    "attr2_id": 50103,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Resist% +10%, Base SPD% +25%",
+    "stats2": {
+      "CritAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50104,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When landing, the wearer has a 100% chance to trigger **Kinetic Strike (17063)**.",
+    "stats4": {},
+    "passive4_skill_id": 17063
+  },
+  {
+    "suit_id": 53,
+    "name": "Immunity",
+    "ranks": "Legend",
+    "attr2_id": 50105,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +5%, DMG- +5%",
+    "stats2": {
+      "DmgAddPercent": 0.05,
+      "DmgReducePercent": 0.05
+    },
+    "attr4_id": 50106,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Gear Affixes (17064): Immune to the first 3 Ailments or Debuffs inflicted by enemies.",
+    "stats4": {},
+    "passive4_skill_id": 17064
+  },
+  {
+    "suit_id": 59,
+    "name": "Ferocity",
+    "ranks": "Angel",
+    "attr2_id": 50109,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50110,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Obsession (17075)** each time lethal DMG is taken.",
+    "stats4": {},
+    "passive4_skill_id": 17075
+  },
+  {
+    "suit_id": 60,
+    "name": "Shielder",
+    "ranks": "Angel",
+    "attr2_id": 50111,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base HP% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50112,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Sylvanwolf Shielder Summon (17065)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17065
+  },
+  {
+    "suit_id": 61,
+    "name": "Phantom Blaze",
+    "ranks": "Angel",
+    "attr2_id": 50113,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50114,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When dealing Crit DMG with a Technique, the wearer has a 20% chance to trigger **Phantom Blaze (17066)**.",
+    "stats4": {},
+    "passive4_skill_id": 17066
+  },
+  {
+    "suit_id": 62,
+    "name": "Umbral Blaze",
+    "ranks": "Angel",
+    "attr2_id": 50115,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseAttackPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50116,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When an enemy ends their turn within 2 grids of the wearer, there is a 80% chance to trigger **Umbral Blaze (17067)**.",
+    "stats4": {},
+    "passive4_skill_id": 17067
+  },
+  {
+    "suit_id": 63,
+    "name": "Emergency Triage",
+    "ranks": "Angel",
+    "attr2_id": 50117,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Resist% +10%, Base SPD% +25%",
+    "stats2": {
+      "CritAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50118,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "For every 15% HP the wearer loses, triggers **Emergency Triage (17068)**.",
+    "stats4": {},
+    "passive4_skill_id": 17068
+  },
+  {
+    "suit_id": 64,
+    "name": "Thornstrike",
+    "ranks": "Angel",
+    "attr2_id": 50119,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base SPD% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50120,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When landing, triggers **Thornstrike (17069)**.",
+    "stats4": {},
+    "passive4_skill_id": 17069
+  },
+  {
+    "suit_id": 65,
+    "name": "Patronus",
+    "ranks": "Angel",
+    "attr2_id": 50121,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base DEF% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50122,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Technique DMG from an enemy within 2 grids of the wearer, there is a 30% chance to trigger **Patronus (17070)**.",
+    "stats4": {},
+    "passive4_skill_id": 17070
+  },
+  {
+    "suit_id": 66,
+    "name": "Spoils of War",
+    "ranks": "Angel",
+    "attr2_id": 50123,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50124,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When the wearer's HP drops below 50% for the first time, triggers **Spoils of War (17071)**.",
+    "stats4": {},
+    "passive4_skill_id": 17071
+  },
+  {
+    "suit_id": 67,
+    "name": "Energy Surge",
+    "ranks": "Angel",
+    "attr2_id": 50125,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base ATK% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50126,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Technique DMG, triggers **Energy Surge (17072)**.",
+    "stats4": {},
+    "passive4_skill_id": 17072
+  },
+  {
+    "suit_id": 68,
+    "name": "Purify",
+    "ranks": "Angel",
+    "attr2_id": 50127,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Resist% +10%, Base HP% +25%",
+    "stats2": {
+      "CritAvoidPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50128,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When blocking a Technique attack, the wearer has a 50% chance to trigger **Purify (17073)**, up to 1 time(s) per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17073
+  },
+  {
+    "suit_id": 69,
+    "name": "Benediction",
+    "ranks": "Angel",
+    "attr2_id": 50129,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +5%, DMG- +5%",
+    "stats2": {
+      "DmgAddPercent": 0.05,
+      "DmgReducePercent": 0.05
+    },
+    "attr4_id": 50130,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the start of the wearer's turn, triggers **Benediction (17074)**.",
+    "stats4": {},
+    "passive4_skill_id": 17074
+  },
+  {
+    "suit_id": 70,
+    "name": "Duskveil",
+    "ranks": "Godtouched1",
+    "attr2_id": 50131,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base HP% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50132,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Duskveil (17078)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17078
+  },
+  {
+    "suit_id": 71,
+    "name": "Windstride",
+    "ranks": "Godtouched1",
+    "attr2_id": 50133,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base SPD% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50134,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the start of the wearer's turn, the wearer has a 50% chance to trigger **Windstride (17079)**.",
+    "stats4": {},
+    "passive4_skill_id": 17079
+  },
+  {
+    "suit_id": 72,
+    "name": "Tidebreak",
+    "ranks": "Godtouched1",
+    "attr2_id": 50135,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Base ATK% +25%, Base SPD% +25%",
+    "stats2": {
+      "BaseAttackPercent": 0.25,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50136,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Tidebreak (17080)",
+    "stats4": {},
+    "passive4_skill_id": 17080
+  },
+  {
+    "suit_id": 73,
+    "name": "Magmaheart",
+    "ranks": "Godtouched1",
+    "attr2_id": 50137,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50138,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "At the end of the wearer's turn, the wearer has a 100% chance to trigger **Magmaheart (17081)**.",
+    "stats4": {},
+    "passive4_skill_id": 17081
+  },
+  {
+    "suit_id": 74,
+    "name": "Keen Edge",
+    "ranks": "Godtouched1",
+    "attr2_id": 50139,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Resist% +10%, Base SPD% +25%",
+    "stats2": {
+      "CritAvoidPercent": 0.1,
+      "BaseSpeedPercent": 0.25
+    },
+    "attr4_id": 50140,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "After casting a Single-Hit Technique, the wearer has a 30% chance to trigger **Keen Edge (17082)**.",
+    "stats4": {},
+    "passive4_skill_id": 17082
+  },
+  {
+    "suit_id": 75,
+    "name": "Counterblade",
+    "ranks": "Godtouched1",
+    "attr2_id": 50141,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block% +10%, Base DEF% +25%",
+    "stats2": {
+      "BlockPercent": 0.1,
+      "BaseDefencePercent": 0.25
+    },
+    "attr4_id": 50142,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When blocking a Technique attack, the wearer triggers **Counterblade (17083)**, up to 12 times every 2 turns.",
+    "stats4": {},
+    "passive4_skill_id": 17083
+  },
+  {
+    "suit_id": 76,
+    "name": "Mania",
+    "ranks": "Godtouched1",
+    "attr2_id": 50143,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50144,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "After casting a Technique, the wearer triggers **Mania (17084)**.",
+    "stats4": {},
+    "passive4_skill_id": 17084
+  },
+  {
+    "suit_id": 77,
+    "name": "Unstoppable",
+    "ranks": "Godtouched1",
+    "attr2_id": 50145,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Rate% +10%, Base ATK% +25%",
+    "stats2": {
+      "CritRatePercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50146,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "After killing an enemy, the wearer triggers **Unstoppable (17085)**.",
+    "stats4": {},
+    "passive4_skill_id": 17085
+  },
+  {
+    "suit_id": 78,
+    "name": "Steel Scales",
+    "ranks": "Godtouched1",
+    "attr2_id": 50147,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Crit Resist% +10%, Base HP% +25%",
+    "stats2": {
+      "CritAvoidPercent": 0.1,
+      "BaseMaxHpPercent": 0.25
+    },
+    "attr4_id": 50148,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Steel Scales (17086)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17086
+  },
+  {
+    "suit_id": 79,
+    "name": "Umbral Chain",
+    "ranks": "Godtouched1",
+    "attr2_id": 50149,
+    "type2": "MultipleProp",
+    "bonus2_desc": "Block Pen% +10%, Base ATK% +25%",
+    "stats2": {
+      "BlockAvoidPercent": 0.1,
+      "BaseAttackPercent": 0.25
+    },
+    "attr4_id": 50150,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "When taking Crit DMG from a Technique, the wearer has a 100% chance to trigger **Umbral Chain (17087)**, up to 2 times per turn.",
+    "stats4": {},
+    "passive4_skill_id": 17087
+  },
+  {
+    "suit_id": 80,
+    "name": "Sentinel",
+    "ranks": "Godtouched1",
+    "attr2_id": 50151,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +5%, DMG- +5%",
+    "stats2": {
+      "DmgAddPercent": 0.05,
+      "DmgReducePercent": 0.05
+    },
+    "attr4_id": 50152,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Triggers **Sylvanwolf Sentinel Summon (17088)** before battle starts.",
+    "stats4": {},
+    "passive4_skill_id": 17088
+  },
+  {
+    "suit_id": 81,
+    "name": "Bloodburn",
+    "ranks": "Godtouched1",
+    "attr2_id": 50153,
+    "type2": "MultipleProp",
+    "bonus2_desc": "DMG+ +5%, DMG- +5%",
+    "stats2": {
+      "DmgAddPercent": 0.05,
+      "DmgReducePercent": 0.05
+    },
+    "attr4_id": 50154,
+    "type4": "PassiveSkill",
+    "bonus4_desc": "Bloodburn (17089)",
+    "stats4": {},
+    "passive4_skill_id": 17089
+  }
+]

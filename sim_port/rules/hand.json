@@ -1,0 +1,42 @@
+{
+  "_about": "Everything the game tables do NOT hold. Each entry says why it is hand-set. The extractor takes the rest from the database / decoded fight entities.",
+  "actives": {
+    "10000": {"el": "Water", "mode": "once", "why_el": "element is not in any table (TbItemInfo.ElementType is None for skills); read from the in-game skill text/icon"},
+    "10001": {"el": "Wind",  "mode": "single", "why_mode": "5 hit entities; baseline strikes the FIRST enemy in the area 5 times (single-target skill)"},
+    "10003": {"el": "Water", "mode": "once", "falloff": 0.25, "why_falloff": "from the in-game text (companions.FALLOFF); 4 hit entities exist but baseline casts one hit"},
+    "10004": {"el": "Light", "mode": "once"},
+    "10005": {"el": "Wind",  "mode": "once"},
+    "10006": {"el": "Wind",  "mode": "once", "post": [{"op": "pull", "radius": 2, "skip_resilient": true, "why": "user-corrected: Cyclone pulls within a rotated square (diamond) 1/3/5/3/1 = radius 2 (table 13-cell scope and text agree); the old Python sim typed 3"}]},
+    "10019": {"el": "None",  "mode": "summon", "summon": {"life": 5, "mult": {"Attack": 0.7, "Defence": 0.8, "Speed": 0.7, "MaxHp": 0.18}, "hit_factor": 0.45, "why": "typed in mine.py; the baseline GRID fight gives this skill factor 0 and no summon unit (it does nothing there)"}},
+    "10028": {"el": "Fire",  "mode": "once"},
+    "10030": {"el": "Light", "mode": "once",
+              "shape": {"range": "diamond4", "areas": [[[0, 0]]], "anchor": 0, "near": false, "why": "skill has no hit entity; range 4 diamond from the skill text"},
+              "post": [{"op": "chain", "jumps": 8, "range": 4, "why": "chain length and reach are from the skill text, no table"}]},
+    "10031": {"el": "Fire",  "mode": "once"},
+    "10034": {"el": "Fire",  "mode": "each", "doom": true},
+    "10035": {"el": "Water", "mode": "once", "control": true, "why_control": "status entity 24xxx is a stat/skip status; that it means skip-the-turn is the baseline reading, the chance is from the database"},
+    "10036": {"el": "Wind",  "mode": "waves", "falloff": 0.35, "factor_expr": "0.323/0.7",
+              "why_factor": "TbEntityProp has no SkillAttack1 for this skill; 32.3% at rank 6 / 0.7 rank scale is read from the in-game description",
+              "why_falloff": "35% per repeat hit on a target is a guess in battle_sim"},
+    "10038": {"el": "Water", "mode": "once", "control": true},
+    "10041": {"el": "None",  "mode": "self", "post": [{"op": "buff_next_cast", "mult": 0.5, "why": "+50% next cast, from the in-game text"}]},
+    "10072": {"el": "Fire",  "mode": "each"},
+    "10075": {"el": "Light", "mode": "each", "doom": true}
+  },
+  "charms": {
+    "10502": {"order": 10, "el": "Light", "mult_is_chance": true},
+    "10569": {"order": 20, "el": "Wind", "counter": 3, "delay": {"frac": 0.2, "base": 0.5, "why": "turn-delay size and base chance are typed in cls_sim, not decoded"}},
+    "10512": {"order": 30, "el": "Wind", "knockback": {"chance_factor": 0.6, "dist": 1, "why": "60% base chance of the knockback is typed"}},
+    "10576": {"el": "Fire", "burn": {"factor": 0.443, "turns": 3, "why": "the entity graph shows a SUMMONED unit (FightHitSummon, 3320), not a burn; the burn reading and .443 are the baseline's"}},
+    "10578": {"max_statuses": 3, "statuses": ["burn", "control"], "why": "cap of 3 statuses counted and which statuses count are typed"},
+    "10602": {"max_elements": 4, "why": "cap 4 elements typed"}
+  },
+  "baseline_overrides": {
+    "_about": "Values the Python baseline types that DIFFER from the database. Applied only in rules_baseline.json so the interpreter can reproduce the baseline bit for bit; rules_db.json uses the database value.",
+    "10512": {"factor": 0.40, "scaled": false, "db_factor": 0.45, "note": "baseline hits .40 flat with no rank scaling; TbEntityProp(10850) says SkillAttack1 4500 on the rank-2010 curve"}
+  },
+  "pet": {
+    "name": "Kels", "skill": 16006, "on": "damage", "el": "Water", "limit": [1, 1], "radius": 0, "rank": 3,
+    "why": "assist skill: from companions.PETS (trigger, element, limit); factor from TbEntityProp of the skill's entity; rank 3 is an assumption (what-if)"
+  }
+}

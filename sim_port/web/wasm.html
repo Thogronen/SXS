@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>SXS port benchmark (Rust WASM)</title>
+<body style="font:14px monospace;background:#fff;color:#111"><h3>SXS build search: Rust WASM in the browser</h3><pre id="out">running...</pre>
+<script type="module">
+import { loadWasm } from "../js/wasm_runtime.mjs";
+import { buildModel } from "../js/engine.mjs";
+import { recommend } from "../js/search.mjs";
+import { createBrowserPool } from "../js/pool.mjs";
+const out = document.getElementById("out"); const log = s => { out.textContent += "\n" + s; };
+out.textContent = "navigator.hardwareConcurrency = " + navigator.hardwareConcurrency;
+let t = performance.now();
+const D = await (await fetch("../data/sxs_sim.json")).json();
+const W = await loadWasm(new URL("./sxs_sim.wasm", import.meta.url)); W.init(D);
+log(`wasm fetched, compiled, model built: ${(performance.now() - t).toFixed(0)} ms`);
+const ids = D.search.ids, charms = D.search.equipped.map(n => ids[n]); const order = D.search.pool.slice(1, 5).map(n => ids[n]);
+const res = {};
+for (const st of Object.keys(D.stages)) { const jobs = Array.from({ length: 200 }, (_, s) => ({ o: order, c: charms, st, seed: s, turns: 12 })); W.runJobs(jobs.slice(0, 20)); const t1 = performance.now(); W.runJobs(jobs); res[st] = (performance.now() - t1) / 200; log(`fight ${st}: ${res[st].toFixed(3)} ms`); }
+res.mean = Object.values(res).reduce((a, b) => a + b) / 5; log(`fight mean of 5 stages: ${res.mean.toFixed(3)} ms`);
+const single = {};
+for (const mode of ["quick", "fast", "thorough"]) { t = performance.now(); const r = W.recommend(mode, 2); single[mode] = performance.now() - t; log(`recommend ${mode}, wasm, one thread: ${single[mode].toFixed(0)} ms (${r.fights} fights) packs ${r.groups.packs.best_set.join("+")}`); }
+t = performance.now(); const rx = W.recommend("exact", 1); single.exact = performance.now() - t; log(`exact, wasm, one thread: ${single.exact.toFixed(0)} ms`);
+const nw = Math.max(1, navigator.hardwareConcurrency - 2);
+const M = buildModel(D);
+t = performance.now(); const pool = await createBrowserPool(nw, D, new URL("../js/wasm_worker.mjs", import.meta.url), { wasm: new URL("./sxs_sim.wasm", import.meta.url).href });
+const start = performance.now() - t; log(`${nw} wasm workers started (each fetches + compiles the module): ${start.toFixed(0)} ms`);
+const runN = {}; for (const mode of ["quick", "fast", "thorough"]) for (let s = 1; s <= 3; s++) { pool.memo.clear(); const r = await recommend(M, pool, { mode, seed: s }); runN[mode + s] = r.timing.total; log(`recommend ${mode} seed ${s}, ${nw} wasm workers (JS search): ${r.timing.total.toFixed(0)} ms (${r.fights} fights)`); }
+pool.memo.clear(); t = performance.now(); await recommend(M, pool, { mode: "exact", seed: 1 }); const ex = performance.now() - t; log(`exact, ${nw} wasm workers: ${ex.toFixed(0)} ms`);
+window.RESULT = { res, single, start, runN, ex }; log("DONE");
+</script>

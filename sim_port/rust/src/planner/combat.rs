@@ -1,0 +1,772 @@
+//! Account stats, Power (game combat rating), relic expectation and map fights.
+//! Ports of scripts/rating.py, scripts/progression/relics.py and planner.py's sim_account / power.
+use super::model::{interp, model, Equip, Model, MAX_LV};
+use crate::battle::{Skill, Stats};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
+
+pub fn add(a: &mut Stats, b: &Stats, k: f64) { for (p, v) in b { *a.entry(p.clone()).or_insert(0.0) += v * k; } }
+fn add1(a: &mut Stats, p: &str, v: f64) { *a.entry(p.to_string()).or_insert(0.0) += v; }
+const FOUR: [&str; 4] = ["Attack", "Defence", "MaxHp", "Speed"];
+
+/// Everything that decides the account's strength.
+#[derive(Clone, Debug, Default)]
+pub struct Build {
+    pub level: u32,
+    pub idx: usize,
+    pub up: u32,
+    pub slot: u32,
+    pub pulled: u32,
+    pub aff_lv: u32,
+    /// affinity level of each companion, in their order; missing = `aff_lv`
+    pub aff: Vec<u32>,
+    pub pet_lv: u32,
+    /// Fantomon expected to be owned by quality [Epic, Legendary, Mythic]; none = the assumed team of the rank
+    pub pets: Option<[f64; 3]>,
+    /// expected relic stats (raw, as progression/relics.py returns them)
+    pub relics: Stats,
+    /// per gear slot, the pieces that may be worn and how likely each is; empty = the tier's Blue/Purple average
+    pub worn: Vec<Vec<Worn>>,
+    /// appearance levels and dishes: raw values, 10000 = 100%
+    pub bonus: Stats,
+    pub companions: Vec<String>,
+    /// levels held in classes beyond the planner's own line (a player's profile); every class's level stats stack
+    pub classes: Vec<(String, i64)>,
+    /// worn gear sets as (suit id, pieces); None = the best two 2-piece sets of the tier
+    pub sets: Option<Vec<(i64, i64)>>,
+    /// reproduce planner.py (Elite I items at every tier, off-hand on the armour curves, no sets,
+    /// Mage class features only): parity test only
+    pub legacy: bool,
+}
+
+fn current_class(b: &Build) -> &'static str {
+    if b.legacy { return "Fashi"; }
+    let sorcerer = if b.classes.is_empty() { b.idx >= 5 } else { b.classes.iter().any(|c| c.0 == "Shushi") };
+    if sorcerer { "Shushi" } else { "Fashi" }
+}
+
+/// Levels held per class. All of them give stats (C: CalcTotalProfessionLevelProps); only the current class's
+/// percentage bonus applies (CS001). The Mage-line schedule is assumed.
+fn class_levels(b: &Build) -> Vec<(String, i64)> {
+    if !b.legacy && !b.classes.is_empty() { return b.classes.clone(); } // tracked from badges
+    let clv = class_level(b.level);
+    let mut out: Vec<(String, i64)> = if b.idx < 5 { vec![("Fashi".into(), clv)] }
+        else if b.legacy { vec![("Fashi".into(), clv.min(10)), ("Shushi".into(), clv)] }
+        else {
+        // the Sorcerer gate: this much Mage, and this much across classes (TbProfessionBaseInfo.PromoteConditon)
+        let (mage, total) = (model().gate2.0 as i64, model().gate2.1 as i64);
+        vec![("Fashi".into(), clv.max(mage)), ("Shushi".into(), clv), ("Zhanshi".into(), total - mage)] };
+    for (name, lv) in &b.classes {
+        match out.iter_mut().find(|x| x.0 == *name) { Some(x) => x.1 = x.1.max(*lv), None => out.push((name.clone(), *lv)) }
+    }
+    out
+}
+
+/// The set stats worn, as fractions.
+fn suit_stats(m: &Model, sets: &[(i64, i64)]) -> Stats {
+    let mut out = Stats::new();
+    for (id, pieces) in sets {
+        let Some((two, four)) = m.suit_stats.get(id) else { continue };
+        if *pieces >= 2 { add(&mut out, two, 1.0); }
+        if *pieces >= 4 { add(&mut out, four, 1.0); }
+    }
+    out
+}
+
+pub fn worn_sets(b: &Build) -> Vec<(i64, i64)> {
+    match &b.sets { Some(s) => s.clone(), None if b.legacy => vec![], None => best_pair(b.idx) }
+}
+
+/// The two 2-piece sets of this rank's tier that give the most Power (getting them is assumed).
+fn best_pair(idx: usize) -> Vec<(i64, i64)> {
+    thread_local!(static CACHE: RefCell<HashMap<usize, Vec<(i64, i64)>>> = RefCell::new(HashMap::new()));
+    if let Some(v) = CACHE.with(|c| c.borrow().get(&idx).cloned()) { return v; }
+    let m = model();
+    let cap = tier_spec(idx).2;
+    let ids = m.suits.get(&cap).cloned().unwrap_or_default();
+    let mut best = (0.0, vec![]);
+    for (i, a) in ids.iter().enumerate() {
+        for c in &ids[i + 1..] {
+            let pair = vec![(*a, 2), (*c, 2)];
+            let p = power(&Build { idx, level: cap, up: cap, slot: cap, sets: Some(pair.clone()), ..Default::default() });
+            if p > best.0 { best = (p, pair); }
+        }
+    }
+    CACHE.with(|c| c.borrow_mut().insert(idx, best.1.clone()));
+    best.1
+}
+
+pub fn skill_bonus(level: u32) -> i64 {
+    if level < 20 { 0 } else if level < 27 { 1 } else if level < 40 { 2 } else { 3 + (level as i64 - 40) / 15 }
+}
+/// Expected rank (fractional) of one skill of quality `kind` (0 Rare, 1 Epic, 2 Legendary) after `n` prayers, and the
+/// chance of having it at all. Its own drops count as the shards of its first rank; the shard drop is spread evenly.
+fn skill_rank(m: &Model, kind: usize, n: f64) -> (f64, f64) {
+    let (rate, count, first) = m.prayer_kinds[kind];
+    let pool: f64 = m.prayer_kinds.iter().map(|k| k.1).sum();
+    let drops = n * rate / count;
+    let owned = if kind == 0 { 1.0 } else { 1.0 - (-drops).exp() }; // the Rare skills are the starting kit
+    if owned <= 0.0 { return (0.0, first as f64); }
+    let shards = drops / owned * m.pieces[first] + n * (1.0 - m.prayer_kinds.iter().map(|k| k.0).sum::<f64>()) * m.shard_drop / pool;
+    let mut r = first;
+    while r + 1 < m.pieces.len() && m.pieces[r + 1] <= shards { r += 1; }
+    let part = match m.pieces.get(r + 1) { Some(next) => ((shards - m.pieces[r]) / (next - m.pieces[r])).clamp(0.0, 1.0), None => 0.0 };
+    (owned, r as f64 + part)
+}
+
+/// Expected skill score multiplier of a slot: the Legendary skill if drawn, else the Epic, else the Rare one.
+fn slot_rank_num(m: &Model, n: f64) -> f64 {
+    (0..3).fold(0.0, |value, kind| { let (p, r) = skill_rank(m, kind, n); p * rank_num(m, r) + (1.0 - p) * value })
+}
+
+/// The score curve at a fractional rank.
+fn rank_num(m: &Model, r: f64) -> f64 {
+    let top = m.rating.rank_nums.len() - 1;
+    let i = (r.floor() as usize).min(top);
+    m.rating.rank_nums[i] + (m.rating.rank_nums[(i + 1).min(top)] - m.rating.rank_nums[i]) * r.fract()
+}
+
+pub fn class_level(level: u32) -> i64 { interp(&model().class_lv, level as f64) as i64 }
+
+#[derive(Clone, Debug)]
+pub struct Worn { pub e: Equip, pub quality: String, pub ilv: i64, pub w: f64 }
+
+/// (main curve, secondary curve, item level cap) of the rank's gear tier.
+fn tier_spec(idx: usize) -> (i64, i64, u32) {
+    let tier = if idx <= 4 { 0 } else { (1 + (idx as i64 - 5) / 3).min(7) };
+    (1002 + 2 * tier, 1052 + 2 * tier, (40 + 30 * tier) as u32)
+}
+
+/// The team's stat curves by rank, best first (assumed make-up).
+fn pet_team(b: &Build) -> &'static [i64] {
+    if b.level < 10 { return &[]; }
+    match b.idx {
+        0..=1 => &[5080],
+        2..=3 => &[5080, 5080],
+        4 => &[5080, 5080, 5080],
+        5..=7 => &[5081, 5080, 5080, 5080],
+        8..=10 => &[5081, 5081, 5080, 5080],
+        _ => &[5082, 5081, 5081, 5081],
+    }
+}
+
+/// (stat curve, how many stand there, share of its stats) for every Fantomon that gives stats: the four team
+/// slots filled best quality first (PetFormationPropChangeFactor), every other one idle (PetIdlePropChangeFactor).
+fn pet_places(m: &Model, b: &Build) -> Vec<(i64, f64, f64)> {
+    let Some(own) = b.pets else {
+        return pet_team(b).iter().enumerate().map(|(i, c)| (*c, 1.0, if b.legacy { 1.0 } else { m.tr.pet_slots.get(i).copied().unwrap_or(0.0) })).collect();
+    };
+    if b.level < 10 { return vec![]; }
+    let (mut out, mut slot, mut used) = (vec![], 0usize, 0.0f64);
+    for (cid, n) in [(5082, own[2]), (5081, own[1]), (5080, own[0])] {
+        let mut left = n;
+        while left > 1e-9 && slot < m.tr.pet_slots.len() {
+            let take = left.min(1.0 - used);
+            out.push((cid, take, m.tr.pet_slots[slot]));
+            left -= take;
+            used += take;
+            if used >= 1.0 - 1e-9 { slot += 1; used = 0.0; }
+        }
+        if left > 1e-9 { out.push((cid, left, 0.0)); } // share 0 marks an idle one
+    }
+    out
+}
+
+/// Pet passive stats: the curves are the tables', each at its place's share.
+fn pet_stats(m: &Model, b: &Build) -> Stats {
+    let mut out = Stats::new();
+    for (cid, n, share) in pet_places(m, b) {
+        let share = if share == 0.0 { m.tr.pet_idle } else { share };
+        if let Some(r) = m.row(cid, b.pet_lv.clamp(1, MAX_LV as u32) as i64) { add(&mut out, r, n * share); }
+    }
+    out
+}
+
+/// Power from the team's skills (CalcPetsSupportCombatRatingToPlayer): the best assist and map skill in full, the
+/// others a tenth; `x` is the skill score base. A: skills at the rank they start with.
+fn pet_skill_rating(m: &Model, b: &Build, x: f64) -> f64 {
+    let team: Vec<(i64, f64)> = pet_places(m, b).into_iter().filter(|p| p.2 > 0.0).map(|p| (p.0, p.1)).collect();
+    let value = |map: bool| {
+        let mut v: Vec<(f64, f64)> = team.iter().filter_map(|(c, n)| m.tr.pet_skills.get(c).map(|s| (s, *n)))
+            .map(|(s, n)| (if map { if b.pet_lv >= s.2 { s.1 } else { 0.0 } } else { s.0 }, n)).map(|(f, n)| ((f * x).trunc(), n)).collect();
+        v.sort_by(|a, b| b.0.total_cmp(&a.0));
+        // one whole skill counts in full, the rest a tenth
+        let mut full = 1.0f64;
+        v.iter().map(|(y, n)| { let t = n.min(full); full -= t; y * t + (y * (n - t) * 0.1).trunc() }).sum::<f64>()
+    };
+    value(false) + value(true)
+}
+
+fn aff_of(b: &Build, i: usize) -> u32 { b.aff.get(i).copied().unwrap_or(b.aff_lv) }
+
+/// Power one partner gives at each affinity level (index = level), for choosing who gets the gifts.
+pub fn partner_worths(idx: usize, level: u32, name: &str, top: u32) -> Vec<f64> {
+    (0..=top).map(|lv| if lv == 0 { 0.0 } else {
+        let b = Build { idx, level: level.max(10), companions: vec![name.to_string()], aff_lv: lv, ..Default::default() };
+        power_parts(&b).iter().find(|x| x.0 == "companions").map_or(0.0, |x| x.1)
+    }).collect()
+}
+
+fn partner<'a>(m: &'a Model, name: &str, lv: u32) -> Option<&'a Stats> {
+    m.partner_stats.get(name).map(|v| &v[(lv as usize).min(v.len() - 1)])
+}
+
+/// entrance_sim.piece: main and secondary stat plus the expected value of the extra lines.
+fn piece(m: &Model, e: &Equip, quality: &[&str], ilv: i64, up: i64, out: &mut Stats) {
+    let n = quality.len() as f64;
+    let (mut bonus, mut lines, mut roll) = (0.0, 0.0, 0.0);
+    for q in quality { let v = m.quality[*q]; bonus += v.0; lines += v.1; roll += v.2; }
+    let (bonus, lines, roll) = (bonus / n, lines / n, roll / n);
+    let total: f64 = e.weights.iter().sum();
+    let mut parts: Vec<(i64, &str, f64)> = vec![(e.mc, e.main.as_str(), 1.0)];
+    for (t, w) in e.secs.iter().zip(&e.weights) { parts.push((e.sc, t.as_str(), w / total)); }
+    for (cur, p, share) in parts {
+        add1(out, p, m.scaled(p, m.raw(cur, ilv, p) * (1.0 + m.raw(1200, up, p) / 10000.0) * (1.0 + bonus) * share));
+    }
+    if lines > 0.0 {
+        for p in &e.pool { add1(out, p, m.scaled(p, m.raw(e.oc, ilv, p)) * lines * roll / e.pool.len() as f64); }
+    }
+}
+
+fn gear_stats(m: &Model, b: &Build) -> Stats {
+    let q: &[&str] = if m.s_rank { &["Orange"] } else { &["Blue", "Purple"] };
+    let mut out = Stats::new();
+    let lv = b.level as i64;
+    if !b.worn.is_empty() {
+        for slot in &b.worn {
+            for x in slot {
+                let mut one = Stats::new();
+                piece(m, &x.e, &[x.quality.as_str()], x.ilv, b.up as i64, &mut one);
+                add(&mut out, &one, x.w);
+            }
+        }
+    } else if b.idx <= 4 {
+        let level = lv.min(40);
+        let blue = if level < 12 { 0 } else if level < 15 { 2 } else { 4 };
+        for i in 0..4 {
+            if i < blue { piece(m, &m.route[i], q, level.min(40), b.up as i64, &mut out); }
+            else { piece(m, &m.starter[i], &["White"], 3, b.up as i64, &mut out); }
+        }
+    } else {
+        let (mc, _, cap) = tier_spec(b.idx);
+        let set = if b.legacy { &m.legacy } else { &m.tiers[&mc] };
+        for e in set { piece(m, e, q, lv.min(cap as i64), b.up as i64, &mut out); }
+    }
+    out
+}
+
+fn resonance_scaled(m: &Model, up: u32, pieces: usize) -> Stats {
+    let mut out = Stats::new();
+    for (count, lv, effect) in &m.resonance {
+        if (if up >= *lv { pieces } else { 0 }) >= *count { for (p, v) in effect { add1(&mut out, p, m.scaled(p, *v)); } }
+    }
+    out
+}
+
+/// Class stats in a fight: the current class's percentages on the base stats, plus every held class's level stats.
+fn class_part(m: &Model, base: &Stats, b: &Build) -> Stats {
+    let (_, feat) = &m.prof[current_class(b)];
+    let mut part = Stats::new();
+    let mut pct: HashMap<String, f64> = HashMap::new();
+    for (k, v) in feat {
+        if k.ends_with("Rate") && k.starts_with("Base") { pct.insert(k[..k.len() - 4].to_string(), v / 10000.0); }
+        else { add1(&mut part, k, m.scaled(k, *v)); }
+    }
+    let levels = class_levels(b);
+    // planner.py counted only the Mage curve here and dropped its percentages
+    let counted = if b.legacy { &levels[..0] } else { &levels[..] };
+    let mut flat = Stats::new();
+    for (name, lv) in counted {
+        let Some((lp, _)) = m.prof.get(name) else { continue };
+        for (k, v) in m.curve(*lp, *lv) {
+            match k.strip_suffix("Percent").filter(|x| x.starts_with("Base")) {
+                Some(stat) => *pct.entry(stat.to_string()).or_insert(0.0) += m.scaled(&k, v),
+                None if !k.starts_with("Base") => add1(&mut flat, &k, v),
+                None => {}
+            }
+        }
+    }
+    if b.legacy { for (k, v) in m.curve(m.prof["Fashi"].0, class_level(b.level)) { if !k.starts_with("Base") { add1(&mut flat, &k, v); } } }
+    for k in FOUR {
+        let key = format!("Base{k}");
+        part.insert(k.to_string(), base.get(&key).copied().unwrap_or(0.0) * (1.0 + pct.get(&key).copied().unwrap_or(0.0)));
+    }
+    add(&mut part, &flat, 1.0);
+    part
+}
+
+/// planner.sim_account: (sheet stats, skill loadout) for the fight model.
+pub fn account(b: &Build) -> (Stats, Vec<Skill>) {
+    let m = model();
+    let lv = b.level as i64;
+    let bonus = skill_bonus(b.level) + (b.pulled / 20) as i64; // planner.py's rank rule, for the comparison only
+    // a skill's rank in a fight: what its shards pay for, never below its first rank
+    let rank_of = |start: i64| if b.legacy { start + bonus } else {
+        let kind = m.prayer_kinds.iter().rposition(|k| k.2 as i64 <= start).unwrap_or(0);
+        (skill_rank(m, kind, b.pulled as f64).1.floor() as i64).max(start)
+    };
+    let mut base = m.curve(1, lv);
+    let rank_curve = m.curve(50, b.idx as i64);
+    add(&mut base, &rank_curve, 1.0);
+    let part = class_part(m, &base, b);
+    let gear = gear_stats(m, b);
+    // five pieces once the Off-Hand is worn
+    let res = resonance_scaled(m, b.up, if !b.legacy && b.idx >= 5 { 5 } else { 4 });
+    let mut friends = Stats::new();
+    if lv >= 10 {
+        for (i, n) in b.companions.iter().enumerate() {
+            if !m.companion_curve.contains_key(n) { if let Some(s) = partner(m, n, aff_of(b, i)) { add(&mut friends, s, 1.0); } }
+        }
+    }
+    let mut s = m.curve(3, lv.min(70));
+    for (k, v) in &rank_curve { if !k.starts_with("Base") { s.insert(k.clone(), *v); } }
+    let extra: Stats = b.bonus.iter().map(|(p, v)| (p.clone(), m.scaled(p, *v))).collect();
+    let worn = worn_sets(b);
+    let sets = suit_stats(m, &worn);
+    for src in [&part, &gear, &res, &friends, &extra, &sets] {
+        let mut got = Stats::new();
+        for (p, v) in src {
+            let four = p.strip_prefix("Base").and_then(|x| x.strip_suffix("Percent")).filter(|x| FOUR.contains(x));
+            if let Some(k) = four { add1(&mut got, k, base.get(&format!("Base{k}")).copied().unwrap_or(0.0) * v); }
+            else if !p.starts_with("Base") { add1(&mut got, p, *v); }
+        }
+        add(&mut s, &got, 1.0);
+    }
+    // planner.py scales only the names ending in Percent, which reads a relic's +0.08% MonsterDmgAddScale as +800% damage; kept for the parity test only
+    let pct = |p: &str, v: f64| if b.legacy { if p.ends_with("Percent") { v / 10000.0 } else { v } } else { m.scaled(p, v) };
+    if lv >= 10 {
+        for (i, n) in b.companions.iter().enumerate() {
+            if let Some(cid) = m.companion_curve.get(n) {
+                if aff_of(b, i) > 0 { if let Some(r) = m.row(*cid, aff_of(b, i) as i64) { for (p, v) in r { add1(&mut s, p, pct(p, *v)); } } }
+            }
+        }
+    }
+    add(&mut s, &pet_stats(m, b), 1.0);
+    for (id, pieces) in &worn { if *pieces >= 4 { crate::game::Game::apply_suit4_prebattle(&mut s, *id); } }
+    for (p, v) in &b.relics { add1(&mut s, p, pct(p, *v)); }
+    let charms = match b.idx { 0..=1 => 1.0, 2 => 2.0, 3..=4 => 3.0, _ => 4.0 };
+    let el = m.raw(1801, b.slot as i64, "ElementMaster") * m.raw(2051, rank_of(1), "ElementMaster") / 10000.0;
+    add1(&mut s, "ElementMaster", el * charms);
+    let n = if b.idx >= 2 { m.kit.len() } else { m.kit.len() - 1 };
+    let loadout = m.kit[..n].iter().map(|k| {
+        let (mut c, cd) = coef(m, &k.fac, k.rp, rank_of(k.start_rank), b.slot as i64);
+        if c.is_empty() { c = vec![(0.0, 0.0)]; }
+        let hits = (0..k.n_hits).map(|i| c[(c.len() - 1).min(if c.len() > 1 && i == k.n_hits - 1 { 1 } else { 0 })]).collect();
+        Skill { id: k.id, el: k.el.clone(), hits, area: k.area, cd, each: k.each, ..Default::default() }
+    }).collect();
+    (s, loadout)
+}
+
+/// battle_sim.coef
+fn coef(m: &Model, fac: &Stats, rp: i64, rank: i64, level: i64) -> (Vec<(f64, f64)>, f64) {
+    let player = rp == 2010;
+    let rc = m.row(rp, if player { rank } else { 1 });
+    let r = |k: &str| rc.and_then(|r| r.get(k)).map(|v| v / 10000.0).unwrap_or(1.0);
+    let mut out = vec![];
+    for i in 1..=2 {
+        let a = format!("SkillAttack{i}");
+        if let Some(x) = fac.get(&a) {
+            let f = format!("SkillFixedAttack{i}");
+            let fixed = if player { m.raw(1801, level, &f) * r(&f) * fac.get(&f).copied().unwrap_or(0.0) / 10000.0 } else { 0.0 };
+            out.push((x / 10000.0 * r(&a), fixed));
+        }
+    }
+    (out, (fac.get("CD").copied().unwrap_or(0.0) / 10000.0).floor())
+}
+
+// ------------------------------------------------------------------ Power (scripts/rating.py)
+fn value(m: &Model, props: &Stats, p: &str) -> f64 {
+    let v = props.get(p).copied().unwrap_or(0.0);
+    if m.rating.cfg[p].float { v / 10000.0 } else { v }
+}
+/// `es`: the level scale of the props that have one (elements); 1.0 for none.
+fn rate_by_props(m: &Model, props: &Stats, base: &Stats, only: Option<&[&str]>, es: f64) -> f64 {
+    let mut total = 0.0;
+    for p in props.keys() {
+        let Some(c) = m.rating.cfg.get(p) else { continue };
+        if only.is_some_and(|o| !o.contains(&p.as_str())) { continue; }
+        let one = match &c.base {
+            Some(sb) => { let sb: Vec<&str> = sb.iter().map(|x| x.as_str()).collect(); (c.score * value(m, props, p) * rate_by_props(m, base, &Stats::new(), Some(&sb), es)).trunc() }
+            None => (c.score * value(m, props, p)).trunc(),
+        };
+        total += if es != 1.0 && m.tr.scaled_prop(p) { (one * es).trunc() } else { one };
+    }
+    total
+}
+const BASE4: [&str; 4] = ["BaseAttack", "BaseSpeed", "BaseMaxHp", "BaseDefence"];
+fn apply_base_rates(m: &Model, props: &Stats) -> Stats {
+    let mut out = props.clone();
+    for b in BASE4 {
+        let rate = format!("{b}Rate");
+        if out.get(&rate).copied().unwrap_or(0.0) != 0.0 {
+            let v = out.get(b).copied().unwrap_or(0.0);
+            let add_v = (v.trunc() * value(m, &out, &rate)).trunc();
+            out.insert(b.to_string(), v + add_v);
+        }
+    }
+    out
+}
+fn common_rating(m: &Model, props: &Stats, pure: &Stats, formate: &Stats, es: f64) -> f64 {
+    let empty = Stats::new();
+    let mut total = 0.0;
+    for (sort, base) in [("Base", &empty), ("NonBase", &empty), ("BaseRate", pure), ("BasePercent", formate), ("Advanced", formate)] {
+        let sub: Stats = props.iter().filter(|(p, _)| m.rating.cfg.get(*p).is_some_and(|c| c.sort == sort)).map(|(p, v)| (p.clone(), *v)).collect();
+        total += rate_by_props(m, &sub, base, None, es);
+    }
+    total
+}
+
+struct Gear { ilv: u32, up: u32, main_curve: i64, sec_curve: i64, main: &'static str, sec: &'static str }
+fn gear_props(m: &Model, g: &Gear, quality: &[&str], with_upgrade: bool) -> Stats {
+    let secs: Vec<&str> = g.sec.split('|').collect();
+    let mut parts = vec![(g.main_curve, g.main, 1.0)];
+    for p in &secs { parts.push((g.sec_curve, *p, 1.0 / secs.len() as f64)); }
+    let mut out = Stats::new();
+    for (cid, p, share) in parts {
+        let v = m.raw(cid, g.ilv as i64, p);
+        let bonus: f64 = quality.iter().map(|q| m.raw(m.rating.quality[*q], 1, p)).sum::<f64>() / quality.len() as f64;
+        let up = if with_upgrade { m.raw(1200, g.up as i64, p) } else { 0.0 };
+        add1(&mut out, p, (v * (1.0 + up / 10000.0) * (1.0 + bonus / 10000.0) * share).trunc());
+    }
+    out
+}
+
+/// planner.power: the game's combat rating for this build.
+pub fn power(b: &Build) -> f64 { rate(b, None) }
+
+/// Power split by where it comes from (the parts add up to about `power`; for comparing with the in-game screens).
+pub fn power_parts(b: &Build) -> Vec<(&'static str, f64)> {
+    let mut out = vec![];
+    rate(b, Some(&mut out));
+    out
+}
+
+fn rate(b: &Build, mut parts_out: Option<&mut Vec<(&'static str, f64)>>) -> f64 {
+    let m = model();
+    let quality: &[&str] = if m.s_rank { &["Orange"] } else { &["Blue", "Purple"] };
+    let (mc, sc, cap) = tier_spec(b.idx);
+    let ilv = b.level.min(cap);
+    let g = |main, sec| Gear { ilv, up: b.up, main_curve: mc, sec_curve: sc, main, sec };
+    let mut gear = vec![g("Attack", "Attack|Speed|ElementMaster"), g("Defence", "MaxHp|Defence|ElementResistance|KongFuResistance"),
+        g("MaxHp", "MaxHp|Defence|ElementResistance|KongFuResistance"), g("Speed", "Attack|Speed|ElementMaster|KongFuMaster")];
+    // Off-Hand: the slot opens at Apprentice (AU003) but the lowest Mage book in the tables is Elite tier
+    if b.idx >= 5 {
+        let mut off = g("Attack", "ElementMaster|Speed|Attack");
+        if !b.legacy { off.main_curve += 500; off.sec_curve += 500; }
+        gear.push(off);
+    }
+    let class_levels = class_levels(b);
+
+    // random extra lines of each piece, expected over its pool; upgrades do not raise them
+    let mut affix = Stats::new();
+    for (i, slot) in b.worn.iter().enumerate().take(gear.len()) {
+        let _ = i;
+        for x in slot {
+            let v = m.quality[x.quality.as_str()];
+            for p in &x.e.pool { add1(&mut affix, p, m.raw(x.e.oc, x.ilv, p) * v.1 * v.2 * x.w / x.e.pool.len() as f64); }
+        }
+    }
+    if !b.legacy && b.worn.is_empty() {
+        let (mut lines, mut roll) = (0.0, 0.0);
+        for q in quality { lines += m.quality[*q].1 / quality.len() as f64; roll += m.quality[*q].2 / quality.len() as f64; }
+        let set = &m.tiers[&mc];
+        for i in 0..gear.len() {
+            let Some(e) = set.get(i).or_else(|| set.first()) else { continue };
+            for p in &e.pool { add1(&mut affix, p, m.raw(e.oc, ilv as i64, p) * lines * roll / e.pool.len() as f64); }
+        }
+    }
+
+    let mut extra = pet_stats(m, b);
+    let (lines, roll) = if m.s_rank { (4.0, 0.975) } else { (2.25, 0.85) };
+    for p in ["ElementMaster", "KongFuMaster", "ElementResistance", "KongFuResistance", "WindDamageAdd", "WaterDamageAdd", "FireDamageAdd", "LightDamageAdd", "DarkDamageAdd"] {
+        let raw = m.raw(1100, ilv as i64, p);
+        if b.legacy && raw != 0.0 { add1(&mut extra, p, raw * lines * roll * 0.5); }
+    }
+    if b.level >= 10 {
+        for (i, n) in b.companions.iter().enumerate() {
+            match m.companion_curve.get(n) {
+                Some(cid) => if aff_of(b, i) > 0 { if let Some(r) = m.row(*cid, aff_of(b, i) as i64) { add(&mut extra, r, 1.0); } },
+                None => if let Some(s) = partner(m, n, aff_of(b, i)) { add(&mut extra, s, 1.0); },
+            }
+        }
+    }
+    add(&mut extra, &b.relics, 1.0);
+    add(&mut extra, &b.bonus, 1.0);
+    for (p, v) in suit_stats(m, &worn_sets(b)) { add1(&mut extra, &p, if m.floats.contains(&p) { v * 10000.0 } else { v }); }
+
+    // base parts at a level: level curve, sub-rank curve, class level curves, Mage class features
+    let raw_row = |cid: i64, lv: i64| m.row(cid, lv).cloned().unwrap_or_default();
+    let parts = |level: u32| {
+        let mut cls = Stats::new();
+        for (p, l) in &class_levels { if let Some(c) = m.prof.get(p) { add(&mut cls, &raw_row(c.0, *l), 1.0); } }
+        [raw_row(1, level as i64), raw_row(50, b.idx as i64), cls, m.prof[current_class(b)].1.clone()]
+    };
+    let now = parts(b.level);
+    let mut props = Stats::new();
+    for x in &now { add(&mut props, x, 1.0); }
+    let pure: Stats = props.iter().filter(|(p, _)| m.rating.cfg.get(*p).is_some_and(|c| c.sort == "Base")).map(|(p, v)| (p.clone(), *v)).collect();
+    let formate = apply_base_rates(m, &props);
+    let es = if b.legacy { 1.0 } else { m.tr.score_scale(b.idx, b.level) };
+    let cr = |x: &Stats| common_rating(m, x, &pure, &formate, es);
+
+    let rank: Stats = now[1].iter().map(|(p, v)| (p.clone(), (v - m.rating.deduct.get(p).copied().unwrap_or(0.0)).max(0.0))).collect();
+    let mut gear_up = Stats::new();
+    // each slot: the worn pieces weighted by how likely each is, on the slot's own main and secondary stats
+    let slot_props_of = |i: usize, x: &Gear, up: bool| -> Stats {
+        let Some(slot) = b.worn.get(i) else { return gear_props(m, x, quality, up) };
+        let mut out = Stats::new();
+        for w in slot {
+            let g = Gear { ilv: w.ilv as u32, up: x.up, main_curve: w.e.mc, sec_curve: w.e.sc, main: x.main, sec: x.sec };
+            add(&mut out, &gear_props(m, &g, &[w.quality.as_str()], up), w.w);
+        }
+        out
+    };
+    for (i, x) in gear.iter().enumerate() { add(&mut gear_up, &slot_props_of(i, x, true), 1.0); }
+    let mut res = Stats::new();
+    for (count, lv, effect) in &m.resonance {
+        if gear.iter().filter(|x| x.up >= *lv).count() >= *count { add(&mut res, effect, 1.0); }
+    }
+
+    // skills: 4 active + 4 passive of one rank in slots of one level
+    let x = rate_by_props(m, &formate, &Stats::new(), Some(&BASE4), es);
+    let pet_skill = if b.legacy { 0.0 } else { pet_skill_rating(m, b, x) };
+    let mut slot_props = Stats::new();
+    for part in parts(b.slot) { add(&mut slot_props, &part, 1.0); }
+    slot_props.retain(|p, _| m.rating.cfg.get(p).is_some_and(|c| c.battle));
+    let x_slot = rate_by_props(m, &apply_base_rates(m, &apply_base_rates(m, &slot_props)), &Stats::new(), Some(&BASE4), es);
+    let eff_rank = 1 + skill_bonus(b.level) + (b.pulled / 20) as i64;
+    let score = m.rating.rank_factor1 * if b.legacy { m.rating.rank_nums[(eff_rank.max(0) as usize).min(m.rating.rank_nums.len() - 1)] }
+        else { slot_rank_num(m, b.pulled as f64) };
+    let total_slots = (m.rating.active_slots + m.rating.passive_slots) as f64;
+    let (mut q_sum, mut l_sum) = (0.0, 0.0);
+    for slots in [m.rating.active_slots, m.rating.passive_slots] {
+        for i in 0..4usize {
+            let weight = (if i < slots { 1.0 } else { 0.1 }) / total_slots;
+            q_sum += score * weight;
+            l_sum += m.rating.level_score * score * x_slot * weight;
+        }
+    }
+
+    // every owned skill counts, the unequipped ones at a tenth (C: CombatRatingCalculateIntent, CalcSkillQualityAttack)
+    if !b.legacy {
+        let owned: f64 = (0..3).map(|kind| { let (p, r) = skill_rank(m, kind, b.pulled as f64); p * m.prayer_kinds[kind].1 as f64 * rank_num(m, r) }).sum();
+        let equipped = total_slots * score / m.rating.rank_factor1;
+        let rest = 0.1 * m.rating.rank_factor1 * (owned - equipped).max(0.0) / total_slots;
+        q_sum += rest;
+        // an unequipped skill carries the lowest slot level (U: the inventory shows every skill at it)
+        l_sum += m.rating.level_score * rest * x_slot;
+    }
+
+    if let Some(out) = parts_out.as_deref_mut() {
+        let mut bare = Stats::new();
+        for (i, x) in gear.iter().enumerate() { add(&mut bare, &slot_props_of(i, x, false), 1.0); }
+        let mut pets = pet_stats(m, b);
+        let mut suits = Stats::new();
+        for (p, v) in suit_stats(m, &worn_sets(b)) { add1(&mut suits, &p, if m.floats.contains(&p) { v * 10000.0 } else { v }); }
+        let mut friends = Stats::new();
+        if b.level >= 10 {
+            for (i, n) in b.companions.iter().enumerate() {
+                match m.companion_curve.get(n) {
+                    Some(cid) => if aff_of(b, i) > 0 { if let Some(r) = m.row(*cid, aff_of(b, i) as i64) { add(&mut friends, r, 1.0); } },
+                    None => if let Some(s) = partner(m, n, aff_of(b, i)) { add(&mut friends, s, 1.0); },
+                }
+            }
+        }
+        out.extend([
+            ("level, rank and class", cr(&now[0]) + cr(&rank) + cr(&now[2]) + cr(&now[3])),
+            ("gear before upgrades", cr(&bare)),
+            ("gear upgrades", cr(&gear_up) - cr(&bare)),
+            ("gear extra lines", cr(&affix)),
+            ("gear resonance", cr(&res)),
+            ("skill quality", (m.rating.rank_score * q_sum * x).trunc()),
+            ("skill slot levels", l_sum.trunc()),
+            ("Fantomons", cr(&std::mem::take(&mut pets)) + pet_skill),
+            ("companions", cr(&friends)),
+            ("relics", cr(&b.relics)),
+            ("statues, dishes, visage", cr(&b.bonus)),
+            ("gear set bonuses", cr(&suits)),
+        ]);
+    }
+    cr(&now[0]) + cr(&rank) + cr(&now[2]) + cr(&now[3]) + cr(&gear_up) + cr(&res)
+        + (m.rating.rank_score * q_sum * x).trunc() + l_sum.trunc() + cr(&extra) + cr(&affix) + pet_skill
+}
+
+// ------------------------------------------------------------------ relics (scripts/progression/relics.py)
+const RELIC_STATS: [&str; 27] = ["WindDamageAdd", "WaterDamageAdd", "FireDamageAdd", "LightDamageAdd", "DarkDamageAdd",
+    "WindDamageReduce", "WaterDamageReduce", "FireDamageReduce", "LightDamageReduce", "DarkDamageReduce",
+    "ElementMaster", "ElementResistance", "KongFuMaster", "KongFuResistance",
+    "BaseAttackPercent", "BaseDefencePercent", "BaseMaxHpPercent", "BaseSpeedPercent",
+    "CritRatePercent", "CritAvoidPercent", "CritPowerPercent", "BlockPercent", "BlockAvoidPercent", "DmgAddPercent", "DmgReducePercent",
+    "MonsterDmgAddScale", "MonsterDmgReduceScale"];
+const SUIT_STATS: [&str; 19] = ["Attack", "Defence", "MaxHp", "Speed", "ElementMaster", "ElementResistance", "KongFuMaster", "KongFuResistance",
+    "BaseAttackPercent", "BaseDefencePercent", "BaseMaxHpPercent", "BaseSpeedPercent", "CritRatePercent", "CritAvoidPercent", "CritPowerPercent",
+    "BlockPercent", "BlockAvoidPercent", "DmgAddPercent", "DmgReducePercent"];
+fn quality_curve(q: &str) -> (i64, i64) {
+    match q { "Blue" => (4030, 4100), "Purple" => (4031, 4101), "Orange" => (4032, 4102), _ => (4033, 4104) }
+}
+fn badge_type(id: i64) -> &'static str {
+    match id { 301 => "BlueTreasure", 302 => "PurpleTreasure", 303 => "OrangeTreasure", _ => "GoldTreasure" }
+}
+
+/// (stats, distinct relics, Bed EXP bonus fraction)
+pub type Relics = Rc<(Stats, f64, f64)>;
+type RelicKey = (Vec<(i64, i64)>, Vec<i64>, Vec<(i64, i64)>, Option<u32>);
+
+/// Expected relics from badges 301..304, unlocked island maps and Chrono Sand 41400..41403.
+pub fn relics(badges: &[(i64, f64)], maps: &[i64], sand: &[(i64, f64)]) -> Relics { relics_cached(badges, maps, sand, None) }
+
+/// The same with the relic level already paid for (the walk spends the sand itself).
+pub fn relics_at(badges: &[(i64, f64)], maps: &[i64], level: u32) -> Relics { relics_cached(badges, maps, &[], Some(level)) }
+
+fn relics_cached(badges: &[(i64, f64)], maps: &[i64], sand: &[(i64, f64)], fixed: Option<u32>) -> Relics {
+    thread_local!(static CACHE: RefCell<HashMap<RelicKey, Relics>> = RefCell::new(HashMap::new()));
+    let mut bkey: Vec<(i64, i64)> = badges.iter().filter(|(_, v)| *v > 0.0).map(|(k, v)| (*k, *v as i64)).collect();
+    bkey.sort();
+    let mut mkey: Vec<i64> = maps.iter().copied().filter(|m| *m >= 11).collect();
+    mkey.sort();
+    mkey.dedup();
+    let mut skey: Vec<(i64, i64)> = sand.iter().filter(|(_, v)| *v > 0.0).map(|(k, v)| (*k, *v as i64 / 500)).collect();
+    skey.sort();
+    let key = (bkey, mkey, skey, fixed);
+    if let Some(r) = CACHE.with(|c| c.borrow().get(&key).cloned()) { return r; }
+    let out = Rc::new(relics_uncached(&key.0, &key.1, sand, fixed));
+    CACHE.with(|c| c.borrow_mut().insert(key, out.clone()));
+    out
+}
+
+fn relics_uncached(badges: &[(i64, i64)], maps: &[i64], sand: &[(i64, f64)], fixed: Option<u32>) -> (Stats, f64, f64) {
+    let m = model();
+    if badges.is_empty() { return (Stats::new(), 0.0, 0.0); }
+    let mut active: Vec<_> = m.pools.iter().filter(|p| maps.contains(&p.map)).collect();
+    if active.is_empty() { active = m.pools.iter().take(1).collect(); }
+    let n = active.len() as f64;
+    let mut draws: HashMap<&str, f64> = HashMap::new();
+    for (bid, count) in badges {
+        for (q, p) in m.odds.get(badge_type(*bid)).map(|v| v.as_slice()).unwrap_or(&[]) { *draws.entry(q.as_str()).or_insert(0.0) += *count as f64 / m.badges_per_draw.get(bid).copied().unwrap_or(10.0) * p / n; }
+    }
+    let distinct: Vec<Vec<f64>> = active.iter().map(|pool| pool.q_counts.iter().map(|(q, size)| {
+        let d = draws.get(q.as_str()).copied().unwrap_or(0.0);
+        if *size <= 0.0 || d <= 0.0 { 0.0 } else { size * (1.0 - (1.0 - 1.0 / size).powf(d)) }
+    }).collect()).collect();
+    let total: f64 = distinct.iter().flatten().sum();
+    // average relic level the earned Chrono Sand pays for
+    let mut level = fixed.unwrap_or(1) as i64;
+    if total > 0.0 && fixed.is_none() {
+        let mut left: HashMap<i64, f64> = sand.iter().copied().collect();
+        for (lv, mats) in &m.level_costs {
+            let need: Vec<(i64, f64)> = mats.iter().filter(|(k, _)| (41400..=41403).contains(k)).map(|(k, v)| (*k, v * total)).collect();
+            if need.is_empty() { continue; }
+            if need.iter().all(|(k, v)| left.get(k).copied().unwrap_or(0.0) >= *v) {
+                for (k, v) in need { *left.entry(k).or_insert(0.0) -= v; }
+                level = *lv as i64;
+            } else { break; }
+        }
+    }
+    let share = |p: &str, d: f64| m.prop_share.get(p).copied().unwrap_or(d);
+    let (mut stats, mut exp) = (Stats::new(), 0.0);
+    for (pool, row) in active.iter().zip(&distinct) {
+        for ((q, size), d) in pool.q_counts.iter().zip(row) {
+            if *d <= 0.0 { continue; }
+            let (rc_id, suit_id) = quality_curve(q);
+            let Some(rc) = m.row(rc_id, level).or_else(|| m.row(rc_id, 1)) else { continue };
+            for p in FOUR { add1(&mut stats, p, rc.get(p).copied().unwrap_or(0.0) * (d * share(p, 0.25))); }
+            for p in RELIC_STATS {
+                let s = share(p, 0.0);
+                if let Some(v) = rc.get(p) { if s > 0.0 { add1(&mut stats, p, v * (d * s)); } }
+            }
+            exp += rc.get("AddFinallyAwardExpPercent").copied().unwrap_or(0.0) / 10000.0 * (d * share("AddFinallyAwardExpPercent", 0.05));
+            let sets = pool.s_counts.get(q).copied().unwrap_or(0.0);
+            if sets > 0.0 {
+                if let Some(sc) = m.row(suit_id, 0) {
+                    let got = sets * (d / size).powi(4);
+                    for p in SUIT_STATS { if let Some(v) = sc.get(p) { add1(&mut stats, p, v * got); } }
+                }
+            }
+        }
+    }
+    stats.retain(|_, v| *v > 0.0);
+    (stats, total, exp)
+}
+
+// ------------------------------------------------------------------ fights
+type Mon = (Stats, Vec<Skill>, f64);
+
+fn monster(m: &Model, mid: i64, group: i64, level: f64, sub: &str) -> Option<Mon> {
+    let g = m.groups.get(&(mid, group))?;
+    let lp = *m.role.get(&(g.pg, sub.to_string()))?;
+    let row = m.row(lp, level as i64)?;
+    let mut stats: Stats = row.iter().map(|(p, v)| (p.clone(), m.scaled(p, *v) * g.factors.get(p).copied().unwrap_or(0.0) / 10000.0)).collect();
+    stats.insert("RankScale".into(), m.ranks.iter().find(|r| r.sub == sub).map(|r| r.rank_scale).unwrap_or(1.0));
+    for (el, v) in &g.elm { stats.insert(format!("Taken:{el}"), *v); }
+    if let Some(p) = m.monster_special.get(&mid) { stats.insert(format!("Weak:{p}"), 1.0); }
+    let mut skills = vec![];
+    for sid in &g.skills {
+        let Some(sk) = m.skills.get(sid) else { continue };
+        let (c, cd) = coef(m, &sk.fac, sk.rp, 1, 1);
+        let known = c.first().is_some_and(|x| x.0 > 0.0);
+        if known || !sk.el.is_empty() {
+            skills.push(Skill { id: *sid, el: if sk.el.is_empty() { "None".into() } else { sk.el.clone() },
+                hits: if known { vec![c[0]] } else { vec![(0.5, 0.0)] }, area: 1.0, cd, ..Default::default() });
+        }
+    }
+    if skills.is_empty() { skills.push(Skill { el: "None".into(), hits: vec![(0.5, 0.0)], area: 1.0, ..Default::default() }); }
+    Some((stats, skills, level))
+}
+
+fn stage(sid: i64, level: f64, sub: &str) -> Option<(Vec<Vec<Mon>>, f64)> {
+    let m = model();
+    let s = m.stages.get(&sid)?;
+    let lv = (level + s.add).max(1.0);
+    let waves = s.waves.iter().map(|w| w.iter().map(|id| monster(m, *id, s.group, lv, sub)).collect::<Option<Vec<_>>>()).collect::<Option<Vec<_>>>()?;
+    Some((waves, s.rounds))
+}
+
+/// How hard a stage hits and how much it takes: ATK x HP over its monsters (only to order fights of one region).
+pub fn toughness(sid: i64, level: f64, sub: &str) -> f64 {
+    let Some((waves, _)) = stage(sid, level, sub) else { return f64::INFINITY };
+    let sum = |k: &str| waves.iter().flatten().map(|x| x.0.get(k).copied().unwrap_or(0.0)).sum::<f64>();
+    sum("Attack") * sum("MaxHp")
+}
+
+/// Order of the major rank of a sub-rank name ("Silver3" and "Silver1" are the same rank).
+fn major(m: &Model, sub: &str) -> usize {
+    let name = |s: &str| s.trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
+    m.ranks.iter().position(|r| name(&r.sub) == name(sub)).unwrap_or(0)
+}
+
+/// Damage multiplier from your Power against the stage's recommended Power (T: CalcCombatRatingSuppression). None
+/// without a recommended Power, or when your rank is above the monster's. Monsters are not given the mirror of it
+/// (unknown: the value comes from the server).
+fn power_gap(m: &Model, b: &Build, rcmd: f64, mlevel: f64, msub: &str) -> Option<[f64; 2]> {
+    if rcmd <= 0.0 || major(m, &m.ranks[b.idx].sub) > major(m, msub) { return None; }
+    let bands = m.gap_bands.get(&(mlevel as i64))?;
+    let s = crate::region::suppression(bands, (power(b) - rcmd) / rcmd, m.gap_upper);
+    Some([if s > 0.0 { 1.0 + s } else { 1.0 / (1.0 - s) }, 1.0])
+}
+
+/// Win rate over `n` seeded fights, or None when the stage cannot be built from the tables.
+/// `rcmd`: the region's recommended Power, 0 when it has none.
+pub fn fight(b: &Build, acc: &(Stats, Vec<Skill>), sid: i64, mlevel: f64, msub: &str, rcmd: f64, n: usize) -> Option<(f64, f64)> {
+    let m = model();
+    let (waves, rounds) = stage(sid, mlevel, msub)?;
+    let mut rules = crate::battle::Rules::from_json(&m.rules);
+    rules.player_rank_scale = m.ranks[b.idx].rank_scale;
+    let lv = m.stages.get(&sid).map_or(mlevel, |s| (mlevel + s.add).max(1.0));
+    rules.gap = power_gap(m, b, rcmd, lv, msub);
+    let run = |a: &(Stats, Vec<Skill>)| crate::region::entrance_fight_rules(&rules, &a.0, &a.1, b.level as f64, &waves, rounds, n, 1.0, false);
+    let mut best = run(acc);
+    // a hard fight: try each 4-piece set of the tier whose effect the fight model has, keep the best
+    if best.0 < 1.0 && b.sets.is_none() && !b.legacy {
+        for id in m.suits.get(&tier_spec(b.idx).2).filter(|_| b.idx >= 5).into_iter().flatten() {
+            let mut probe = Stats::new();
+            crate::game::Game::apply_suit4_prebattle(&mut probe, *id);
+            if probe.is_empty() { continue; }
+            let got = run(&account(&Build { sets: Some(vec![(*id, 4)]), ..b.clone() }));
+            if got.0 > best.0 || (got.0 == best.0 && got.1 > best.1) { best = got; }
+        }
+    }
+    Some(best)
+}
+
+

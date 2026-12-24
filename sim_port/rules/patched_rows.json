@@ -1,0 +1,856 @@
+{
+ "_note": "Rows that were added to out/rules_all, rules_break and rules_surv.json by hand on 21 December 2026 (ten Sage summons, one Charm); extract_rules.py cannot make them itself. It copies them in when it writes the project's own out/ folder, so a rebuild keeps them. The summons' hit_factor 0.45 and stat shares are one guess for all of them, not table values.",
+ "skills": {
+  "10025": {
+   "id": 10025,
+   "name": "Treantling Summon",
+   "kind": "active",
+   "entity": 10770,
+   "cd": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbEntityProp(10770).PropFactors.CD"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(10770)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "None",
+    "src": "desc",
+    "ref": "inferred from Treantling Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 5,
+     "once": false,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10025_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10058": {
+   "id": 10058,
+   "name": "Flame Wolf Summon",
+   "kind": "active",
+   "entity": 11140,
+   "cd": {
+    "v": 2,
+    "src": "db",
+    "ref": "TbEntityProp(11140).PropFactors.CD"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(11140)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Fire",
+    "src": "desc",
+    "ref": "inferred from Flame Wolf Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 2,
+     "life": 2,
+     "once": false,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10058_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10071": {
+   "id": 10071,
+   "name": "Waterling Summon",
+   "kind": "active",
+   "entity": 10840,
+   "cd": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbEntityProp(10840).PropFactors.CD"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(10840)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Water",
+    "src": "desc",
+    "ref": "inferred from Waterling Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 5,
+     "once": false,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10071_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10095": {
+   "id": 10095,
+   "name": "Rock Rex Summon",
+   "kind": "active",
+   "entity": 12140,
+   "cd": {
+    "v": 0,
+    "src": "desc",
+    "ref": "once per battle, casts turn 1 (sm.once gates repeat)"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(12140)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "None",
+    "src": "desc",
+    "ref": "inferred from Rock Rex Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 99,
+     "once": true,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10095_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10119": {
+   "id": 10119,
+   "name": "Thalasson Summon",
+   "kind": "active",
+   "entity": 12360,
+   "cd": {
+    "v": 0,
+    "src": "desc",
+    "ref": "once per battle, casts turn 1 (sm.once gates repeat)"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(12360)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Water",
+    "src": "desc",
+    "ref": "inferred from Thalasson Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 99,
+     "once": true,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10119_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10141": {
+   "id": 10141,
+   "name": "Phantom Summon",
+   "kind": "active",
+   "entity": 12920,
+   "cd": {
+    "v": 0,
+    "src": "desc",
+    "ref": "once per battle, casts turn 1 (sm.once gates repeat)"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(12920)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Dark",
+    "src": "desc",
+    "ref": "inferred from Phantom Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 99,
+     "once": true,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10141_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10142": {
+   "id": 10142,
+   "name": "Flamewyrm Summon",
+   "kind": "active",
+   "entity": 12930,
+   "cd": {
+    "v": 2,
+    "src": "db",
+    "ref": "TbEntityProp(12930).PropFactors.CD"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(12930)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Fire",
+    "src": "desc",
+    "ref": "inferred from Flamewyrm Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 3,
+     "once": false,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10142_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10166": {
+   "id": 10166,
+   "name": "Flora Summon",
+   "kind": "active",
+   "entity": 13290,
+   "cd": {
+    "v": 2,
+    "src": "db",
+    "ref": "TbEntityProp(13290).PropFactors.CD"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(13290)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Wind",
+    "src": "desc",
+    "ref": "inferred from Flora Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 3,
+     "once": false,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10166_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10167": {
+   "id": 10167,
+   "name": "Wraithguard Summon",
+   "kind": "active",
+   "entity": 13300,
+   "cd": {
+    "v": 0,
+    "src": "desc",
+    "ref": "once per battle, casts turn 1 (sm.once gates repeat)"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(13300)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Dark",
+    "src": "desc",
+    "ref": "inferred from Wraithguard Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 3,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 99,
+     "once": true,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10167_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  },
+  "10189": {
+   "id": 10189,
+   "name": "Tideguard Summon",
+   "kind": "active",
+   "entity": 13670,
+   "cd": {
+    "v": 0,
+    "src": "desc",
+    "ref": "once per battle, casts turn 1 (sm.once gates repeat)"
+   },
+   "factor": {
+    "v": 0,
+    "src": "db",
+    "ref": "no SkillAttack1 in TbEntityProp(13670)"
+   },
+   "rank_curve": {
+    "v": 2010,
+    "src": "db",
+    "ref": "TbEntityProp.RankPropId"
+   },
+   "rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "el": {
+    "v": "Water",
+    "src": "desc",
+    "ref": "inferred from Tideguard Summon"
+   },
+   "skill_type": {
+    "v": 4,
+    "src": "db",
+    "ref": "TbSkillInfo.Tags contains Summon"
+   },
+   "base_rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank"
+   },
+   "mode": {
+    "v": "summon",
+    "src": "db",
+    "ref": "SkillType 4 (summon)"
+   },
+   "hits_db": {
+    "v": 1,
+    "src": "db",
+    "ref": "default summon cast"
+   },
+   "falloff": {
+    "v": 0,
+    "src": "derived",
+    "ref": "none"
+   },
+   "shape": {
+    "v": null,
+    "src": "db",
+    "ref": "summon skill"
+   },
+   "statuses_db": [],
+   "on_strike": [],
+   "post": [],
+   "summon": {
+    "v": {
+     "count": 1,
+     "life": 99,
+     "once": true,
+     "mult": {
+      "Attack": 0.7,
+      "Defence": 0.8,
+      "Speed": 0.7,
+      "MaxHp": 0.18
+     },
+     "hit_factor": 0.45
+    },
+    "src": "desc+assumed",
+    "ref": "count/life/once from item_10189_func_desc; stat mult/hit_factor reused from 10019 baseline"
+   }
+  }
+ },
+ "charms": {
+  "10561": {
+   "id": 10561,
+   "name": "Flaming Path",
+   "kind": "passive",
+   "rank": {
+    "v": 6,
+    "src": "db",
+    "ref": "TbItemInfo.Rank (Orange 6)"
+   },
+   "order": {
+    "v": 100,
+    "src": "hand",
+    "ref": "default proc order"
+   },
+   "triggers": [
+    {
+     "on": "turn_start",
+     "chance": {
+      "v": 0.3,
+      "src": "desc",
+      "ref": "item_10561_func_desc: 30% chance on move or turn start"
+     },
+     "do": [
+      {
+       "op": "burn",
+       "factor": {
+        "v": 0.6,
+        "src": "db",
+        "ref": "TbEntityProp(11320).SkillAttack1 = 6000 (0.60)"
+       },
+       "turns": {
+        "v": 3,
+        "src": "assumed",
+        "ref": "same 3-turn Burn zone duration as 10576"
+       },
+       "el": {
+        "v": "Fire",
+        "src": "desc",
+        "ref": "Burn = Fire"
+       },
+       "rank_curve": 2010,
+       "phase": "cast"
+      }
+     ]
+    }
+   ],
+   "modifiers": [],
+   "stat_mods": []
+  }
+ }
+}

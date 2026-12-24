@@ -92,7 +92,7 @@ export class Game {
     const p = this.p;
     const [mage] = this.classPart("Fashi");
     const [fresh, eff] = this.classPart(cls);
-    const s = this.curve(3, p.level);
+    const s = this.curve(this.roleProp.get("1|" + p.subrank) ?? 3, p.level);      // the player's level constants depend on the sub-rank (3 = Bronze)
     add(s, p.sheet);
     add(s, p.assumed);
     add(s, mage, -1);

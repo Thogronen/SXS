@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>SXS port benchmark</title>
+<body style="font:14px monospace;background:#fff;color:#111"><h3>SXS build search: JS port in the browser</h3><pre id="out">running...</pre>
+<script type="module">
+import { buildModel, runFight } from "../js/engine.mjs";
+import { LocalRunner, recommend } from "../js/search.mjs";
+import { createBrowserPool } from "../js/pool.mjs";
+const out = document.getElementById("out"); const log = s => { out.textContent += "\n" + s; };
+out.textContent = "navigator.hardwareConcurrency = " + navigator.hardwareConcurrency;
+const t0 = performance.now();
+const D = await (await fetch("../data/sxs_sim.json")).json();
+const M = buildModel(D); const ids = D.search.ids; const charms = D.search.equipped.map(n => ids[n]);
+log(`model loaded + built: ${(performance.now() - t0).toFixed(0)} ms`);
+const order = D.search.pool.slice(1, 5).map(n => ids[n]);
+const res = {};
+for (const st of Object.keys(D.stages)) { runFight(M, order, charms, st, 1, 12); const t = performance.now(); let k = 0; for (; k < 40; k++) runFight(M, order, charms, st, k, 12); res[st] = (performance.now() - t) / k; log(`fight ${st}: ${res[st].toFixed(2)} ms`); }
+res.mean = Object.values(res).reduce((a, b) => a + b) / 5; log(`fight mean of 5 stages: ${res.mean.toFixed(2)} ms`);
+const run1 = {}; for (const mode of ["quick", "fast"]) { const r = await recommend(M, new LocalRunner(M), { mode, seed: 2 }); run1[mode] = r.timing.total; log(`recommend ${mode}, main thread only: ${r.timing.total.toFixed(0)} ms (${r.fights} fights)  packs: ${r.groups.packs.best_set.join("+")} charms+${(100 * r.groups.packs.charm_gain).toFixed(1)}%  bosses: ${r.groups.bosses.best_set.join("+")}`); }
+const nw = Math.max(1, navigator.hardwareConcurrency - 2);
+let t = performance.now(); const pool = await createBrowserPool(nw, D, new URL("../js/worker.mjs", import.meta.url)); const start = performance.now() - t;
+log(`${nw} Web Workers started: ${start.toFixed(0)} ms`);
+const runN = {}; for (const mode of ["quick", "fast", "thorough"]) for (let s = 1; s <= 3; s++) { pool.memo.clear(); const r = await recommend(M, pool, { mode, seed: s }); runN[mode + s] = r.timing.total; log(`recommend ${mode} seed ${s}, ${nw} workers: ${r.timing.total.toFixed(0)} ms (${r.fights} fights)`); }
+pool.memo.clear(); t = performance.now(); const ex = await recommend(M, pool, { mode: "exact", seed: 1 }); log(`exact (1,820 sets): ${(performance.now() - t).toFixed(0)} ms, ${ex.fights} fights`);
+window.RESULT = { cores: navigator.hardwareConcurrency, fight: res, single: run1, workers: nw, start, pool: runN, exact: performance.now() - t, ua: navigator.userAgent };
+log("DONE");
+</script>

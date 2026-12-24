@@ -1,12 +1,29 @@
 // JSON-in / JSON-out front for the battle engine: one `handle(request) -> response` used by the WASM build (wasm_battle.rs)
 // and by the native CLI (bin\battle_cli.rs). Same code, so the browser runs exactly what the parity checks ran.
 // Ops: fight {cls, relics:[ids], stage|boss|opp, n} | tier {cls, pvp, pools, level} | relics {level, tasks} | player {player}
+//      badges {cls, relics, slots, regions, held, fights, ...}: where relic badges should go
 use crate::game::*;
 use crate::json::{self, Json};
 use crate::tier::*;
 use crate::pets::*;
 
-pub struct Api { data: Json, rules: Json, gm: Game }
+pub struct Api { data: Json, rules: Json, gm: Game, fantasia: std::collections::HashMap<i64, Json> }
+
+fn load_fantasia() -> std::collections::HashMap<i64, Json> {
+    let mut map = std::collections::HashMap::new();
+    for p in ["sim_port/data/fantasia_stages.json", "../data/fantasia_stages.json", "data/fantasia_stages.json"] {
+        if let Ok(txt) = std::fs::read_to_string(p) {
+            if let Json::Arr(items) = json::parse(&txt) {
+                for item in items {
+                    let id = item.get("id").f() as i64;
+                    if id > 0 { map.insert(id, item); }
+                }
+            }
+            break;
+        }
+    }
+    map
+}
 
 fn num(x: f64) -> String { if x.is_finite() { format!("{:?}", x) } else { "null".into() } }
 fn stats_json(s: &crate::battle::Stats) -> String { format!("{{{}}}", s.iter().map(|(k, v)| format!("{}:{}", esc(k), num(*v))).collect::<Vec<_>>().join(",")) }
@@ -21,12 +38,12 @@ impl Api {
         if let Json::Obj(v) = &mut player { for (k, x) in v.iter_mut() { if k == "companions" { if let Json::Obj(c) = x { for (k2, y) in c.iter_mut() { if k2 == "party" { *y = Json::Arr(vec![]); } } } } } }
         let rules = json::parse(rules_json);
         let gm = Game::new(data.clone(), &rules, Some(player));
-        Api { data, rules, gm }
+        Api { data, rules, gm, fantasia: load_fantasia() }
     }
     pub fn new(game_json: &str, rules_json: &str) -> Api {
         let data = json::parse(game_json); let rules = json::parse(rules_json);
         let gm = Game::new(data.clone(), &rules, None);
-        Api { data, rules, gm }
+        Api { data, rules, gm, fantasia: load_fantasia() }
     }
     pub fn handle(&mut self, req: &str) -> String {
         let r = json::parse(req);
@@ -60,6 +77,7 @@ impl Api {
             "petrun" => self.petrun(&r),
             "fight" => self.fight(&r),
             "tier" => self.tier(&r),
+            "badges" => self.badges(&r),
             "pets_tierlist" => self.pets_tierlist(&r),
             op => format!("{{\"error\":{}}}", esc(&format!("unknown op {}", op))),
         }
@@ -70,18 +88,32 @@ impl Api {
         use crate::pets::PetCfg;
         let cls = r.get("cls").s().to_string(); let stats = r.get("stats").fmap();
         let stages = self.gm.pve_stages();
-        let specs: Vec<Spec> = r.get("fights").arr().iter().map(|f| if f.has("stage") {
+        let specs: Vec<Spec> = r.get("fights").arr().iter().map(|f| if f.has("opp") {
+                let oc = f.get("opp").s().to_string();
+                let st = if f.has("stats") { f.get("stats").fmap() } else { self.gm.character(&oc).0 };
+                Spec::Pvp { cls: oc, stats: st, skills: None }
+            } else if f.has("stage") {
                 let n = f.get("stage").s(); let i = stages.iter().position(|s| s.0 == n).unwrap_or_else(|| panic!("stage {}", n));
                 self.gm.stage(self.gm.d.get("model").get("pve").get(n).arr()[0].f() as i64, None, true)
+            } else if f.has("fantasia") {
+                let fid = f.get("fantasia").f() as i64;
+                let fs = self.fantasia.get(&fid).unwrap_or_else(|| panic!("fantasia stage {}", fid));
+                self.gm.stage_from_json(fs, if f.get("level").is_null() { None } else { Some(f.get("level").f()) }, false)
             } else { self.gm.stage(f.get("boss").f() as i64, if f.get("level").is_null() { None } else { Some(f.get("level").f()) }, f.get("team").b()) }).collect();
         let refs: Vec<&Spec> = specs.iter().collect();
         self.gm.planner_patches(true);
+        let prev_arena = self.gm.r.arena;
+        let prev_fan = self.gm.r.fantasia_rank_scale.get();
+        self.gm.r.arena = r.get("arena").b();
+        self.gm.r.fantasia_rank_scale.set(if r.has("fantasia_rank_scale") && !r.get("fantasia_rank_scale").is_null() { r.get("fantasia_rank_scale").f() } else { 0.0 });
         let loadout: Option<Vec<i64>> = if r.has("loadout") && !r.get("loadout").is_null() { Some(r.get("loadout").arr().iter().map(|x| x.f() as i64).collect()) } else { None };
         let one = |gm: &Game, p: &Json| -> String {
             let cfg = if p.is_null() { None } else { Some(PetCfg::from_json(p)) };
             format!("[{}]", gm.pet_run_with(&cls, &stats, cfg.as_ref(), &refs, loadout.as_deref()).iter().map(|(k, d)| format!("[{},{}]", num(*k), num(*d))).collect::<Vec<_>>().join(","))
         };
         let out = if r.has("pets") { format!("[{}]", r.get("pets").arr().iter().map(|p| one(&self.gm, p)).collect::<Vec<_>>().join(",")) } else { one(&self.gm, r.get("pet")) };
+        self.gm.r.arena = prev_arena;
+        self.gm.r.fantasia_rank_scale.set(prev_fan);
         self.gm.planner_patches(false);
         out
     }
@@ -104,12 +136,19 @@ impl Api {
         let stages = self.gm.pve_stages();
         let owned;
         let spec: &Spec = if pvp { owned = Spec::Pvp { cls: r.get("opp").s().to_string(), stats: self.gm.character(r.get("opp").s()).0, skills: None }; &owned }
-            else if !r.get("stage").is_null() {
+            else if !r.get("fantasia").is_null() {
+                let fid = r.get("fantasia").f() as i64;
+                match self.fantasia.get(&fid) { Some(fs) => { owned = self.gm.stage_from_json(fs, None, false); &owned }, None => return format!("{{\"error\":{}}}", esc("unknown fantasia stage")) }
+            } else if !r.get("stage").is_null() {
                 match stages.iter().find(|s| s.0 == r.get("stage").s()) { Some(s) => &s.1, None => return format!("{{\"error\":{}}}", esc("unknown stage")) }
             } else { owned = self.gm.stage(r.get("boss").f() as i64, Some(if r.get("level").is_null() { 44.0 } else { r.get("level").f() }), false); &owned };
         let n = if r.get("n").is_null() { 200 } else { r.get("n").i() as usize };
+        let prev_fan = self.gm.r.fantasia_rank_scale.get();
+        self.gm.r.fantasia_rank_scale.set(if r.has("fantasia_rank_scale") && !r.get("fantasia_rank_scale").is_null() { r.get("fantasia_rank_scale").f() } else { 0.0 });
         let (k, d) = self.gm.ttk_ttd(cls, &stats, spec, pvp, None);
-        format!("{{\"ttk\":{},\"ttd\":{},\"win\":{}}}", num(k), num(d), num(self.gm.winrate(cls, &stats, spec, pvp, n, None)))
+        let w = self.gm.winrate(cls, &stats, spec, pvp, n, None);
+        self.gm.r.fantasia_rank_scale.set(prev_fan);
+        format!("{{\"ttk\":{},\"ttd\":{},\"win\":{}}}", num(k), num(d), num(w))
     }
     fn tier(&self, r: &Json) -> String {
         let cls = r.get("cls").s(); let pvp = r.get("pvp").b();
@@ -122,6 +161,41 @@ impl Api {
             b.singles[ei].iter().map(|(g, i)| format!("[{},{}]", relics[*i].id, num(*g))).collect::<Vec<_>>().join(","))).collect();
         format!("{{{}}}", els.join(","))
     }
+    /// Where relic badges should go (badges.rs; request and answer in sim_port\README.md "Relic badges").
+    fn badges(&self, r: &Json) -> String {
+        let q = match crate::badges::read(r) { Ok(q) => q, Err(e) => return format!("{{\"error\":{}}}", esc(&e)) };
+        let cls = r.get("cls").s();
+        if !CLASSES.contains(&cls) { return format!("{{\"error\":{}}}", esc("cls: unknown class")); }
+        let pvp = r.get("pvp").b();
+        let (mut stats, mut eff) = self.gm.character(cls);
+        for (k, v) in r.get("stats").obj() { stats.insert(k.clone(), v.f()); }
+        for (k, v) in r.get("base").obj() { eff.insert(k.clone(), v.f()); }
+        if r.has("base_scale") { for v in eff.values_mut() { *v *= r.get("base_scale").f(); } }
+        let named = self.gm.pve_stages();
+        let mut specs: Vec<Spec> = vec![];
+        for f in r.get("fights").arr() {
+            let level = if f.get("level").is_null() { None } else { Some(f.get("level").f()) };
+            specs.push(if f.has("opp") { let o = f.get("opp").s().to_string(); if !CLASSES.contains(&o.as_str()) { return format!("{{\"error\":{}}}", esc("fights: unknown class")); } Spec::Pvp { stats: self.gm.character(&o).0, cls: o, skills: None } }
+                else if f.has("stage") { match self.d_stage(f.get("stage").s()) { Some(id) => self.gm.stage(id, level, true), None => return format!("{{\"error\":{}}}", esc("fights: unknown stage")) } }
+                else { let id = f.get("boss").f() as i64; if !self.data.get("stages").has(&id.to_string()) { return format!("{{\"error\":{}}}", esc(&format!("fights: no stage {id} in game.json"))); } self.gm.stage(id, level, f.get("team").b()) });
+        }
+        let scen: Vec<&Spec> = if !specs.is_empty() { specs.iter().collect() } else { named.iter().map(|s| &s.1).collect() };
+        let skills = if r.get("skills").is_null() { self.gm.line_loadout(cls) } else { Some(self.gm.skills_by_ids(&r.get("skills").arr().iter().map(|x| x.f() as i64).collect::<Vec<_>>())) };
+        let t = crate::badges::tables();
+        let score = |x: &[f64]| {
+            let mut s = stats.clone();
+            for (i, v) in x.iter().enumerate().filter(|x| *x.1 != 0.0) {
+                let p = &t.props[i];
+                let v = if t.float[i] { v / 10000.0 } else { *v };
+                if p.starts_with("HangUp") || p.starts_with("MonsterSpecial") { continue; }
+                let (k, v) = match p.strip_prefix("Base").and_then(|q| q.strip_suffix("Percent")) { Some(q) => (q.to_string(), eff.get(&format!("Base{q}")).copied().unwrap_or(0.0) * v), None => (p.clone(), v) };
+                *s.entry(k).or_insert(0.0) += v;
+            }
+            1e4 * self.gm.score(cls, &s, &scen, pvp, skills.as_deref())
+        };
+        crate::badges::answer(&q, |b| eff.get(b).copied().unwrap_or(0.0), Some(&score))
+    }
+    fn d_stage(&self, name: &str) -> Option<i64> { self.data.get("model").get("pve").obj().iter().find(|x| x.0 == name).map(|x| x.1.arr()[0].f() as i64) }
     fn pets_tierlist(&self, r: &Json) -> String {
         let pets = self.gm.pets();
         let mut tierlist = Vec::new();

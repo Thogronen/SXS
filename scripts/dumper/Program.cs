@@ -1,4 +1,4 @@
-﻿using System.Reflection; using System.Text; using System.Text.RegularExpressions; using System.Collections;
+using System.Reflection; using System.Text; using System.Text.RegularExpressions; using System.Collections;
 using Luban;
 AppDomain.CurrentDomain.AssemblyResolve += (s,e)=>{ var n=new AssemblyName(e.Name).Name; var p=Path.Combine(AppContext.BaseDirectory,n+".dll"); return File.Exists(p)?Assembly.LoadFrom(p):null; };
 if (args.Length>3){ try{ var tt=typeof(Common.Tables).Assembly.GetType("Common."+args[3]); var inst=Activator.CreateInstance(tt,new ByteBuf(File.ReadAllBytes(Path.Combine(args[0],args[4])))); Console.WriteLine("ok"); }catch(Exception ex){ {var s=(ex.InnerException??ex).ToString(); Console.WriteLine(s.Substring(0,Math.Min(1800,s.Length)));} } return; } // DEBUGTYPE
@@ -32,6 +32,10 @@ static void Write(StringBuilder sb, object o, int d) {
   if (t.IsEnum) { sb.Append('"').Append(o.ToString()).Append('"'); return; }
   if (t.IsPrimitive) { if (o is float f) sb.Append(double.IsFinite(f)? f.ToString("R",System.Globalization.CultureInfo.InvariantCulture):"null"); else if (o is double dd) sb.Append(double.IsFinite(dd)? dd.ToString("R",System.Globalization.CultureInfo.InvariantCulture):"null"); else sb.Append(Convert.ToString(o,System.Globalization.CultureInfo.InvariantCulture)); return; }
   if (o is IDictionary dict) { sb.Append('{'); bool fi=true; foreach (DictionaryEntry e in dict){ if(!fi) sb.Append(','); fi=false; sb.Append(System.Text.Json.JsonSerializer.Serialize(Convert.ToString(e.Key))).Append(':'); Write(sb,e.Value,d+1);} sb.Append('}'); return; }
+  // the game's own map types are not IDictionary: any sequence of KeyValuePair is written as an object
+  if (o is IEnumerable kvs && t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition()==typeof(IEnumerable<>) && i.GetGenericArguments()[0].IsGenericType && i.GetGenericArguments()[0].GetGenericTypeDefinition()==typeof(KeyValuePair<,>))) {
+    sb.Append('{'); bool fk=true;
+    foreach (var e in kvs){ var et=e.GetType(); if(!fk) sb.Append(','); fk=false; sb.Append(System.Text.Json.JsonSerializer.Serialize(Convert.ToString(et.GetProperty("Key").GetValue(e)))).Append(':'); Write(sb,et.GetProperty("Value").GetValue(e),d+1);} sb.Append('}'); return; }
   if (o is IEnumerable en) { sb.Append('['); bool fi=true; foreach (var x in en){ if(!fi) sb.Append(','); fi=false; Write(sb,x,d+1);} sb.Append(']'); return; }
   sb.Append('{'); bool fs=true;
   foreach (var fld in t.GetFields(BindingFlags.Public|BindingFlags.Instance)) { if(!fs) sb.Append(','); fs=false; sb.Append('"').Append(fld.Name).Append("\":"); Write(sb,fld.GetValue(o),d+1); }

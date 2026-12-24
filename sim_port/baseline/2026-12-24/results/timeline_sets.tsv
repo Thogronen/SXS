@@ -1,0 +1,1265 @@
+region	fight	set	spread	win	turns
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10000, 10001, 10003, 10004]	false	1.0000	3.467
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10005, 10006, 10028, 10030]	false	1.0000	1.983
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10031, 10035, 10036, 10038]	false	1.0000	3.367
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10072, 10019, 10020, 10060]	false	1.0000	5.350
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10000, 10001, 10003, 10004]	true	1.0000	4.450
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10005, 10006, 10028, 10030]	true	1.0000	1.983
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10031, 10035, 10036, 10038]	true	1.0000	5.267
+Cinder Ridge II	4x Steam Lobster, 4x Mech Eagle	[10072, 10019, 10020, 10060]	true	1.0000	11.350
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10000, 10001, 10003, 10004]	false	1.0000	2.683
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10031, 10035, 10036, 10038]	false	1.0000	2.333
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10072, 10019, 10020, 10060]	false	1.0000	4.000
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10000, 10001, 10003, 10004]	true	1.0000	3.750
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10005, 10006, 10028, 10030]	true	1.0000	2.450
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10031, 10035, 10036, 10038]	true	1.0000	4.200
+Cinder Ridge II	1x Mechosaurus, 2x Steam Lobster, 2x Mech Eagle	[10072, 10019, 10020, 10060]	true	1.0000	9.350
+Cinder Ridge II	2x Steam Lobster	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge II	2x Steam Lobster	[10005, 10006, 10028, 10030]	false	1.0000	1.683
+Cinder Ridge II	2x Steam Lobster	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge II	2x Steam Lobster	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge II	2x Steam Lobster	[10000, 10001, 10003, 10004]	true	1.0000	2.000
+Cinder Ridge II	2x Steam Lobster	[10005, 10006, 10028, 10030]	true	1.0000	1.683
+Cinder Ridge II	2x Steam Lobster	[10031, 10035, 10036, 10038]	true	1.0000	2.000
+Cinder Ridge II	2x Steam Lobster	[10072, 10019, 10020, 10060]	true	1.0000	3.467
+Cinder Ridge II	2x Mech Eagle	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge II	2x Mech Eagle	[10005, 10006, 10028, 10030]	false	1.0000	1.683
+Cinder Ridge II	2x Mech Eagle	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge II	2x Mech Eagle	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge II	2x Mech Eagle	[10000, 10001, 10003, 10004]	true	1.0000	2.000
+Cinder Ridge II	2x Mech Eagle	[10005, 10006, 10028, 10030]	true	1.0000	1.683
+Cinder Ridge II	2x Mech Eagle	[10031, 10035, 10036, 10038]	true	1.0000	2.000
+Cinder Ridge II	2x Mech Eagle	[10072, 10019, 10020, 10060]	true	1.0000	3.517
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	1.0000	3.917
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	1.0000	2.033
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	1.0000	3.500
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	1.0000	5.900
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	1.0000	5.250
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	1.0000	2.300
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	1.0000	5.533
+Cinder Ridge III	4x Mech Serpent, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	1.0000	12.850
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	1.0000	4.083
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	1.0000	2.350
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	1.0000	3.967
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	1.0000	6.067
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	1.0000	5.817
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	1.0000	3.483
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	1.0000	6.100
+Cinder Ridge III	1x Mech Puppet, 4x Mech Serpent, 2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	1.0000	13.850
+Cinder Ridge III	2x Mech Serpent	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge III	2x Mech Serpent	[10005, 10006, 10028, 10030]	false	1.0000	1.783
+Cinder Ridge III	2x Mech Serpent	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge III	2x Mech Serpent	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge III	2x Mech Serpent	[10000, 10001, 10003, 10004]	true	1.0000	2.050
+Cinder Ridge III	2x Mech Serpent	[10005, 10006, 10028, 10030]	true	1.0000	1.783
+Cinder Ridge III	2x Mech Serpent	[10031, 10035, 10036, 10038]	true	1.0000	2.000
+Cinder Ridge III	2x Mech Serpent	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Cinder Ridge III	2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge III	2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	1.0000	1.783
+Cinder Ridge III	2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge III	2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge III	2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	1.0000	2.000
+Cinder Ridge III	2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	1.0000	1.783
+Cinder Ridge III	2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	1.0000	2.000
+Cinder Ridge III	2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	false	1.0000	4.117
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	false	1.0000	2.233
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	false	1.0000	3.867
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	false	1.0000	6.000
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	true	1.0000	6.400
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	true	1.0000	2.867
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	true	1.0000	6.500
+Sunlit Wilderness	4x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	true	1.0000	13.350
+Sunlit Wilderness	2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Sunlit Wilderness	2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Sunlit Wilderness	2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Sunlit Wilderness	2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Sunlit Wilderness	2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	1.0000	2.167
+Sunlit Wilderness	2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	1.0000	2.000
+Sunlit Wilderness	2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	1.0000	2.200
+Sunlit Wilderness	2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Sunlit Wilderness	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Sunlit Wilderness	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Sunlit Wilderness	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Sunlit Wilderness	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Sunlit Wilderness	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	1.0000	2.083
+Sunlit Wilderness	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	1.0000	2.000
+Sunlit Wilderness	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	1.0000	2.267
+Sunlit Wilderness	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	1.0000	5.717
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	1.0000	3.900
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	1.0000	4.467
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	1.0000	8.233
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	1.0000	8.283
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	1.0000	4.200
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	1.0000	8.400
+Cactus Cliff	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.8333	18.720
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	1.0000	4.000
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	1.0000	2.033
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	3.667
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	1.0000	6.000
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	1.0000	5.750
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	1.0000	2.367
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	1.0000	6.167
+Cinder Ridge IV	4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	1.0000	12.633
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	1.0000	5.783
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	1.0000	3.783
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	4.400
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	1.0000	8.550
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	1.0000	8.617
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	1.0000	4.217
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	1.0000	8.533
+Cinder Ridge IV	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 6x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	1.0000	21.617
+Cinder Ridge IV	2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge IV	2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	1.0000	1.783
+Cinder Ridge IV	2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge IV	2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge IV	2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	1.0000	2.050
+Cinder Ridge IV	2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	1.0000	1.783
+Cinder Ridge IV	2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	1.0000	2.000
+Cinder Ridge IV	2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Cinder Ridge IV	2x Rockwolf Shielder	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge IV	2x Rockwolf Shielder	[10005, 10006, 10028, 10030]	false	1.0000	1.783
+Cinder Ridge IV	2x Rockwolf Shielder	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge IV	2x Rockwolf Shielder	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge IV	2x Rockwolf Shielder	[10000, 10001, 10003, 10004]	true	1.0000	2.050
+Cinder Ridge IV	2x Rockwolf Shielder	[10005, 10006, 10028, 10030]	true	1.0000	1.783
+Cinder Ridge IV	2x Rockwolf Shielder	[10031, 10035, 10036, 10038]	true	1.0000	2.000
+Cinder Ridge IV	2x Rockwolf Shielder	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	1.0000	4.133
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	1.0000	3.167
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	1.0000	3.867
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	1.0000	5.283
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	1.0000	5.200
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	1.0000	4.283
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	1.0000	5.767
+Boulder Settlement	1x Mech Puppet, 1x Mechosaurus, 2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	1.0000	12.017
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	1.0000	6.367
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	1.0000	4.000
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	1.0000	4.967
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	1.0000	8.983
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	0.9500	9.088
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	1.0000	5.233
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	0.9000	9.370
+Cliff Camp	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 4x Rockwolf Bruiser, 4x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.2333	22.857
+Cliff Camp	2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cliff Camp	2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	1.0000	1.983
+Cliff Camp	2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cliff Camp	2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cliff Camp	2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	1.0000	2.050
+Cliff Camp	2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	1.0000	1.983
+Cliff Camp	2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	1.0000	2.200
+Cliff Camp	2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10000, 10001, 10003, 10004]	false	1.0000	4.267
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10005, 10006, 10028, 10030]	false	1.0000	2.350
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10031, 10035, 10036, 10038]	false	1.0000	3.867
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10072, 10019, 10020, 10060]	false	1.0000	6.000
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10000, 10001, 10003, 10004]	true	1.0000	6.667
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10005, 10006, 10028, 10030]	true	1.0000	3.050
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10031, 10035, 10036, 10038]	true	1.0000	6.367
+Cinder Ridge V	6x Sand Lizard, 2x Oasis Lizard	[10072, 10019, 10020, 10060]	true	1.0000	14.233
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	1.0000	4.117
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	1.0000	3.617
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	3.867
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	1.0000	5.650
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	1.0000	5.217
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	1.0000	3.967
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	1.0000	5.733
+Cinder Ridge V	1x Rockwolf Rider, 2x Rockwolf Shielder, 2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	1.0000	12.033
+Cinder Ridge V	1x Small Geocrusher	[10000, 10001, 10003, 10004]	false	1.0000	2.067
+Cinder Ridge V	1x Small Geocrusher	[10005, 10006, 10028, 10030]	false	1.0000	3.400
+Cinder Ridge V	1x Small Geocrusher	[10031, 10035, 10036, 10038]	false	1.0000	2.267
+Cinder Ridge V	1x Small Geocrusher	[10072, 10019, 10020, 10060]	false	1.0000	5.117
+Cinder Ridge V	1x Small Geocrusher	[10000, 10001, 10003, 10004]	true	1.0000	2.067
+Cinder Ridge V	1x Small Geocrusher	[10005, 10006, 10028, 10030]	true	1.0000	3.400
+Cinder Ridge V	1x Small Geocrusher	[10031, 10035, 10036, 10038]	true	1.0000	2.267
+Cinder Ridge V	1x Small Geocrusher	[10072, 10019, 10020, 10060]	true	1.0000	5.117
+Cinder Ridge V	2x Sand Lizard	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Cinder Ridge V	2x Sand Lizard	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Cinder Ridge V	2x Sand Lizard	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge V	2x Sand Lizard	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Cinder Ridge V	2x Sand Lizard	[10000, 10001, 10003, 10004]	true	1.0000	2.200
+Cinder Ridge V	2x Sand Lizard	[10005, 10006, 10028, 10030]	true	1.0000	2.000
+Cinder Ridge V	2x Sand Lizard	[10031, 10035, 10036, 10038]	true	1.0000	2.267
+Cinder Ridge V	2x Sand Lizard	[10072, 10019, 10020, 10060]	true	1.0000	4.000
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.9500	9.526
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	false	1.0000	6.500
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	false	1.0000	7.700
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.4833	13.414
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0167	14.000
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	true	1.0000	8.050
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0167	14.000
+Vale Settlement	1x Desert Lizard, 4x Sand Mantis, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	1.0000	6.350
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	1.0000	4.433
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	5.500
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	1.0000	8.883
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	1.0000	9.283
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	1.0000	5.050
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	0.9833	9.458
+Sand Vale	1x Rockwolf Rider, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	0.3833	20.565
+Sand Vale	2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	1.0000	2.000
+Sand Vale	2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Sand Vale	2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Sand Vale	2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	1.0000	2.000
+Sand Vale	2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	1.0000	2.200
+Sand Vale	2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	1.0000	2.017
+Sand Vale	2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	1.0000	2.333
+Sand Vale	2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	1.0000	4.017
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	0.5500	10.212
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	0.3167	10.000
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Sand Cluster	1x Shielded Rockwolf Warrior, 6x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10000, 10001, 10003, 10004]	false	1.0000	6.567
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10005, 10006, 10028, 10030]	false	1.0000	3.967
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10031, 10035, 10036, 10038]	false	1.0000	4.933
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10072, 10019, 10020, 10060]	false	1.0000	8.783
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10000, 10001, 10003, 10004]	true	1.0000	9.750
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10005, 10006, 10028, 10030]	true	1.0000	4.667
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10031, 10035, 10036, 10038]	true	1.0000	9.867
+Cinder Ridge VI	4x Mech Eagle, 4x Steam Lobster	[10072, 10019, 10020, 10060]	true	0.7167	22.395
+Cinder Ridge VI	2x Mechosaurus	[10000, 10001, 10003, 10004]	false	0.5333	6.469
+Cinder Ridge VI	2x Mechosaurus	[10005, 10006, 10028, 10030]	false	0.5333	6.000
+Cinder Ridge VI	2x Mechosaurus	[10031, 10035, 10036, 10038]	false	0.7167	5.953
+Cinder Ridge VI	2x Mechosaurus	[10072, 10019, 10020, 10060]	false	0.0167	10.000
+Cinder Ridge VI	2x Mechosaurus	[10000, 10001, 10003, 10004]	true	0.0833	8.000
+Cinder Ridge VI	2x Mechosaurus	[10005, 10006, 10028, 10030]	true	0.0333	7.000
+Cinder Ridge VI	2x Mechosaurus	[10031, 10035, 10036, 10038]	true	0.1000	7.333
+Cinder Ridge VI	2x Mechosaurus	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge VI	2x Steam Lobster	[10000, 10001, 10003, 10004]	false	1.0000	2.250
+Cinder Ridge VI	2x Steam Lobster	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Cinder Ridge VI	2x Steam Lobster	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge VI	2x Steam Lobster	[10072, 10019, 10020, 10060]	false	1.0000	3.633
+Cinder Ridge VI	2x Steam Lobster	[10000, 10001, 10003, 10004]	true	1.0000	3.067
+Cinder Ridge VI	2x Steam Lobster	[10005, 10006, 10028, 10030]	true	1.0000	2.683
+Cinder Ridge VI	2x Steam Lobster	[10031, 10035, 10036, 10038]	true	1.0000	3.267
+Cinder Ridge VI	2x Steam Lobster	[10072, 10019, 10020, 10060]	true	1.0000	5.733
+Cinder Ridge VI	2x Mech Eagle	[10000, 10001, 10003, 10004]	false	1.0000	2.250
+Cinder Ridge VI	2x Mech Eagle	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Cinder Ridge VI	2x Mech Eagle	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Cinder Ridge VI	2x Mech Eagle	[10072, 10019, 10020, 10060]	false	1.0000	3.483
+Cinder Ridge VI	2x Mech Eagle	[10000, 10001, 10003, 10004]	true	1.0000	3.017
+Cinder Ridge VI	2x Mech Eagle	[10005, 10006, 10028, 10030]	true	1.0000	2.533
+Cinder Ridge VI	2x Mech Eagle	[10031, 10035, 10036, 10038]	true	1.0000	3.133
+Cinder Ridge VI	2x Mech Eagle	[10072, 10019, 10020, 10060]	true	1.0000	5.417
+Colossus Ruins	1x Cyclopean Geocrusher	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Colossus Ruins	1x Cyclopean Geocrusher	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Colossus Ruins	2x Fire Slime	[10000, 10001, 10003, 10004]	false	1.0000	3.833
+Colossus Ruins	2x Fire Slime	[10005, 10006, 10028, 10030]	false	1.0000	3.367
+Colossus Ruins	2x Fire Slime	[10031, 10035, 10036, 10038]	false	1.0000	3.167
+Colossus Ruins	2x Fire Slime	[10072, 10019, 10020, 10060]	false	1.0000	5.233
+Colossus Ruins	2x Fire Slime	[10000, 10001, 10003, 10004]	true	1.0000	4.250
+Colossus Ruins	2x Fire Slime	[10005, 10006, 10028, 10030]	true	1.0000	4.150
+Colossus Ruins	2x Fire Slime	[10031, 10035, 10036, 10038]	true	1.0000	4.267
+Colossus Ruins	2x Fire Slime	[10072, 10019, 10020, 10060]	true	1.0000	9.217
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	false	1.0000	7.100
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	false	1.0000	4.050
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	false	1.0000	5.500
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	false	1.0000	9.850
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	true	1.0000	10.650
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	true	1.0000	5.367
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	true	1.0000	10.567
+Passion Orchard	4x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.4167	23.280
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.3333	6.800
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0333	6.000
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0167	7.000
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Passion Orchard	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Passion Orchard	2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	1.0000	2.433
+Passion Orchard	2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Passion Orchard	2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Passion Orchard	2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	1.0000	3.917
+Passion Orchard	2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	1.0000	3.400
+Passion Orchard	2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	1.0000	3.050
+Passion Orchard	2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	1.0000	3.600
+Passion Orchard	2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	1.0000	6.533
+Passion Orchard	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	1.0000	2.450
+Passion Orchard	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	1.0000	2.000
+Passion Orchard	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	1.0000	2.000
+Passion Orchard	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	1.0000	3.783
+Passion Orchard	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	1.0000	3.067
+Passion Orchard	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	1.0000	2.767
+Passion Orchard	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	1.0000	3.367
+Passion Orchard	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	1.0000	6.067
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Orchard Settlement	2x Colossal Cactus, 2x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.2500	13.800
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10005, 10006, 10028, 10030]	false	1.0000	8.033
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10031, 10035, 10036, 10038]	false	1.0000	10.100
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.3500	20.952
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10005, 10006, 10028, 10030]	true	1.0000	11.117
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Jagged Wilds	4x Sand Mantis, 4x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Jagged Wilds	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Jagged Wilds	2x Sand Mantis	[10000, 10001, 10003, 10004]	false	1.0000	5.617
+Jagged Wilds	2x Sand Mantis	[10005, 10006, 10028, 10030]	false	1.0000	4.750
+Jagged Wilds	2x Sand Mantis	[10031, 10035, 10036, 10038]	false	1.0000	4.300
+Jagged Wilds	2x Sand Mantis	[10072, 10019, 10020, 10060]	false	1.0000	8.367
+Jagged Wilds	2x Sand Mantis	[10000, 10001, 10003, 10004]	true	1.0000	6.317
+Jagged Wilds	2x Sand Mantis	[10005, 10006, 10028, 10030]	true	1.0000	6.467
+Jagged Wilds	2x Sand Mantis	[10031, 10035, 10036, 10038]	true	1.0000	6.333
+Jagged Wilds	2x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.9000	15.037
+Jagged Wilds	2x Sand Lizard	[10000, 10001, 10003, 10004]	false	1.0000	4.567
+Jagged Wilds	2x Sand Lizard	[10005, 10006, 10028, 10030]	false	1.0000	4.000
+Jagged Wilds	2x Sand Lizard	[10031, 10035, 10036, 10038]	false	1.0000	4.000
+Jagged Wilds	2x Sand Lizard	[10072, 10019, 10020, 10060]	false	1.0000	6.683
+Jagged Wilds	2x Sand Lizard	[10000, 10001, 10003, 10004]	true	1.0000	5.750
+Jagged Wilds	2x Sand Lizard	[10005, 10006, 10028, 10030]	true	1.0000	5.600
+Jagged Wilds	2x Sand Lizard	[10031, 10035, 10036, 10038]	true	1.0000	5.433
+Jagged Wilds	2x Sand Lizard	[10072, 10019, 10020, 10060]	true	1.0000	13.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Jagged Gorge	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10005, 10006, 10028, 10030]	false	0.9667	9.845
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10031, 10035, 10036, 10038]	false	0.4000	10.000
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10005, 10006, 10028, 10030]	true	0.0833	10.800
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Skyward Watchtower	1x Fire Gem Bull, 4x Mech Eagle, 4x Mech Serpent	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10000, 10001, 10003, 10004]	false	1.0000	11.117
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10005, 10006, 10028, 10030]	false	1.0000	6.083
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10031, 10035, 10036, 10038]	false	1.0000	8.033
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10072, 10019, 10020, 10060]	false	1.0000	16.000
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.8000	17.104
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10005, 10006, 10028, 10030]	true	1.0000	8.667
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.9667	16.345
+Cinder Ridge VIII	4x Cactus Spiker, 4x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge VIII	1x Colossal Cactus, 2x Cactus Spiker, 4x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge VIII	2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	1.0000	3.933
+Cinder Ridge VIII	2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	1.0000	3.617
+Cinder Ridge VIII	2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	1.0000	3.200
+Cinder Ridge VIII	2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	1.0000	5.417
+Cinder Ridge VIII	2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	1.0000	4.217
+Cinder Ridge VIII	2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	1.0000	4.150
+Cinder Ridge VIII	2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	1.0000	4.433
+Cinder Ridge VIII	2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	1.0000	9.633
+Cinder Ridge VIII	2x Sand Mantis	[10000, 10001, 10003, 10004]	false	1.0000	4.200
+Cinder Ridge VIII	2x Sand Mantis	[10005, 10006, 10028, 10030]	false	1.0000	3.983
+Cinder Ridge VIII	2x Sand Mantis	[10031, 10035, 10036, 10038]	false	1.0000	4.000
+Cinder Ridge VIII	2x Sand Mantis	[10072, 10019, 10020, 10060]	false	1.0000	6.367
+Cinder Ridge VIII	2x Sand Mantis	[10000, 10001, 10003, 10004]	true	1.0000	5.333
+Cinder Ridge VIII	2x Sand Mantis	[10005, 10006, 10028, 10030]	true	1.0000	5.067
+Cinder Ridge VIII	2x Sand Mantis	[10031, 10035, 10036, 10038]	true	1.0000	5.133
+Cinder Ridge VIII	2x Sand Mantis	[10072, 10019, 10020, 10060]	true	1.0000	11.617
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Trove Guard	1x Desert Lizard, 4x Hot Spring Crab, 4x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	0.7333	8.136
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	0.0500	10.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge IX	4x Mech Serpent, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge IX	1x Mech Puppet, 1x Mechosaurus	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge IX	1x Small Geocrusher	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge IX	2x Mech Serpent	[10000, 10001, 10003, 10004]	false	1.0000	5.667
+Cinder Ridge IX	2x Mech Serpent	[10005, 10006, 10028, 10030]	false	1.0000	4.967
+Cinder Ridge IX	2x Mech Serpent	[10031, 10035, 10036, 10038]	false	1.0000	4.333
+Cinder Ridge IX	2x Mech Serpent	[10072, 10019, 10020, 10060]	false	1.0000	8.417
+Cinder Ridge IX	2x Mech Serpent	[10000, 10001, 10003, 10004]	true	1.0000	6.950
+Cinder Ridge IX	2x Mech Serpent	[10005, 10006, 10028, 10030]	true	1.0000	6.533
+Cinder Ridge IX	2x Mech Serpent	[10031, 10035, 10036, 10038]	true	1.0000	6.533
+Cinder Ridge IX	2x Mech Serpent	[10072, 10019, 10020, 10060]	true	0.8833	15.396
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Water Supply Area	1x Mech Puppet, 4x Mech Serpent, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Gnoll Ridge	1x Rockwolf Rider, 6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Gnoll Ridge	1x Shielded Rockwolf Warrior, 4x Rockwolf Sentinel, 6x Rockwolf Shielder	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge X	2x Oasis Lizard, 6x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge X	1x Desert Lizard, 2x Sand Mantis, 4x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge X	1x Small Geocrusher	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge X	2x Sand Lizard	[10000, 10001, 10003, 10004]	false	1.0000	6.133
+Cinder Ridge X	2x Sand Lizard	[10005, 10006, 10028, 10030]	false	1.0000	5.883
+Cinder Ridge X	2x Sand Lizard	[10031, 10035, 10036, 10038]	false	1.0000	5.467
+Cinder Ridge X	2x Sand Lizard	[10072, 10019, 10020, 10060]	false	1.0000	10.017
+Cinder Ridge X	2x Sand Lizard	[10000, 10001, 10003, 10004]	true	1.0000	7.867
+Cinder Ridge X	2x Sand Lizard	[10005, 10006, 10028, 10030]	true	1.0000	7.933
+Cinder Ridge X	2x Sand Lizard	[10031, 10035, 10036, 10038]	true	1.0000	7.733
+Cinder Ridge X	2x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.1000	15.833
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Repose Settlement	1x Desert Lizard, 4x Sand Lizard, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XI	4x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XI	1x Fire Gem Bull, 4x Mine Meerkat, 2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XI	2x Coal Ball	[10000, 10001, 10003, 10004]	false	1.0000	5.733
+Cinder Ridge XI	2x Coal Ball	[10005, 10006, 10028, 10030]	false	1.0000	5.167
+Cinder Ridge XI	2x Coal Ball	[10031, 10035, 10036, 10038]	false	1.0000	4.367
+Cinder Ridge XI	2x Coal Ball	[10072, 10019, 10020, 10060]	false	1.0000	8.733
+Cinder Ridge XI	2x Coal Ball	[10000, 10001, 10003, 10004]	true	1.0000	6.783
+Cinder Ridge XI	2x Coal Ball	[10005, 10006, 10028, 10030]	true	1.0000	6.700
+Cinder Ridge XI	2x Coal Ball	[10031, 10035, 10036, 10038]	true	1.0000	6.533
+Cinder Ridge XI	2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.8000	15.354
+Cinder Ridge XI	2x Coal Ball	[10000, 10001, 10003, 10004]	false	1.0000	5.733
+Cinder Ridge XI	2x Coal Ball	[10005, 10006, 10028, 10030]	false	1.0000	5.167
+Cinder Ridge XI	2x Coal Ball	[10031, 10035, 10036, 10038]	false	1.0000	4.367
+Cinder Ridge XI	2x Coal Ball	[10072, 10019, 10020, 10060]	false	1.0000	8.733
+Cinder Ridge XI	2x Coal Ball	[10000, 10001, 10003, 10004]	true	1.0000	6.783
+Cinder Ridge XI	2x Coal Ball	[10005, 10006, 10028, 10030]	true	1.0000	6.700
+Cinder Ridge XI	2x Coal Ball	[10031, 10035, 10036, 10038]	true	1.0000	6.533
+Cinder Ridge XI	2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.8000	15.354
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Gorge Guard	6x Great Fire Slime, 6x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Gorge Guard	1x Fire Slime King, 4x Great Fire Slime, 2x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Gorge Guard	2x Great Fire Slime	[10000, 10001, 10003, 10004]	false	1.0000	9.217
+Gorge Guard	2x Great Fire Slime	[10005, 10006, 10028, 10030]	false	1.0000	8.550
+Gorge Guard	2x Great Fire Slime	[10031, 10035, 10036, 10038]	false	1.0000	8.000
+Gorge Guard	2x Great Fire Slime	[10072, 10019, 10020, 10060]	false	0.9000	15.463
+Gorge Guard	2x Great Fire Slime	[10000, 10001, 10003, 10004]	true	1.0000	11.550
+Gorge Guard	2x Great Fire Slime	[10005, 10006, 10028, 10030]	true	1.0000	11.633
+Gorge Guard	2x Great Fire Slime	[10031, 10035, 10036, 10038]	true	1.0000	11.067
+Gorge Guard	2x Great Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XII	4x Steam Lobster, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XII	4x Mineborn Scorpion, 4x Steam Lobster	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XII	1x Mech Puppet, 1x Mechosaurus	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XII	2x Steam Lobster	[10000, 10001, 10003, 10004]	false	1.0000	9.833
+Cinder Ridge XII	2x Steam Lobster	[10005, 10006, 10028, 10030]	false	1.0000	9.217
+Cinder Ridge XII	2x Steam Lobster	[10031, 10035, 10036, 10038]	false	1.0000	8.100
+Cinder Ridge XII	2x Steam Lobster	[10072, 10019, 10020, 10060]	false	0.6500	15.769
+Cinder Ridge XII	2x Steam Lobster	[10000, 10001, 10003, 10004]	true	1.0000	12.167
+Cinder Ridge XII	2x Steam Lobster	[10005, 10006, 10028, 10030]	true	1.0000	12.317
+Cinder Ridge XII	2x Steam Lobster	[10031, 10035, 10036, 10038]	true	1.0000	11.500
+Cinder Ridge XII	2x Steam Lobster	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 2x Rockwolf Bruiser, 4x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Chestnut Cliff	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Chestnut Cliff	2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	1.0000	6.500
+Chestnut Cliff	2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	1.0000	6.000
+Chestnut Cliff	2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	1.0000	5.967
+Chestnut Cliff	2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	1.0000	10.617
+Chestnut Cliff	2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	1.0000	8.300
+Chestnut Cliff	2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	1.0000	8.083
+Chestnut Cliff	2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	1.0000	7.700
+Chestnut Cliff	2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Hill Guard	1x Mech Puppet, 4x Mineborn Scorpion, 6x Steam Lobster	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Abandoned Mine	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Coal Ball Mine	6x Mine Meerkat, 6x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Titan Mine	1x Bovine Titan, 2x Fire Gem Bull	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Titan Mine	2x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.9667	11.897
+Titan Mine	2x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.9833	11.000
+Titan Mine	2x Mine Meerkat	[10031, 10035, 10036, 10038]	false	1.0000	10.000
+Titan Mine	2x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Titan Mine	2x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0667	14.250
+Titan Mine	2x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.1167	13.857
+Titan Mine	2x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.7833	13.532
+Titan Mine	2x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Watcher's Vale	1x Rockwolf Rider, 1x Shielded Rockwolf Warrior, 2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XIV	4x Rockwolf Flinger, 4x Rockwolf Bruiser	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XIV	1x Rockwolf Rider, 4x Rockwolf Bruiser, 2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10000, 10001, 10003, 10004]	false	0.5833	12.143
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10005, 10006, 10028, 10030]	false	0.9833	11.678
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10031, 10035, 10036, 10038]	false	1.0000	10.200
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10005, 10006, 10028, 10030]	true	0.0667	14.750
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10031, 10035, 10036, 10038]	true	0.7167	14.140
+Cinder Ridge XIV	2x Rockwolf Bruiser	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XIV	2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	false	1.0000	8.383
+Cinder Ridge XIV	2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	false	1.0000	7.900
+Cinder Ridge XIV	2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	false	1.0000	7.133
+Cinder Ridge XIV	2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	false	0.8833	14.113
+Cinder Ridge XIV	2x Rockwolf Flinger	[10000, 10001, 10003, 10004]	true	0.8500	10.373
+Cinder Ridge XIV	2x Rockwolf Flinger	[10005, 10006, 10028, 10030]	true	0.9333	10.518
+Cinder Ridge XIV	2x Rockwolf Flinger	[10031, 10035, 10036, 10038]	true	1.0000	10.033
+Cinder Ridge XIV	2x Rockwolf Flinger	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Volcano Watchtower	1x Shielded Rockwolf Warrior, 4x Rockwolf Flinger, 6x Rockwolf Bruiser	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XV	4x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XV	1x Mechosaurus, 1x Fire Gem Bull	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XV	2x Coal Ball	[10000, 10001, 10003, 10004]	false	0.4333	8.500
+Cinder Ridge XV	2x Coal Ball	[10005, 10006, 10028, 10030]	false	0.9667	8.190
+Cinder Ridge XV	2x Coal Ball	[10031, 10035, 10036, 10038]	false	0.9833	7.932
+Cinder Ridge XV	2x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XV	2x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XV	2x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0833	10.400
+Cinder Ridge XV	2x Coal Ball	[10031, 10035, 10036, 10038]	true	0.5000	10.067
+Cinder Ridge XV	2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XV	2x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.5500	12.000
+Cinder Ridge XV	2x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.9667	11.707
+Cinder Ridge XV	2x Mine Meerkat	[10031, 10035, 10036, 10038]	false	1.0000	10.233
+Cinder Ridge XV	2x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XV	2x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0167	15.000
+Cinder Ridge XV	2x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XV	2x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.4167	13.760
+Cinder Ridge XV	2x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Molten Stronghold	1x Fire Gem Bull, 4x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Oasis Throne	1x Regal Cactus, 1x Colossal Cactus, 4x Cactus Spiker, 2x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Oasis Throne	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Undercliff Gravel Beach	1x Desert Lizard, 4x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Undercliff Gravel Beach	2x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Ruin Cluster	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Corner	4x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Corner	1x Colossal Cactus, 6x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Corner	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVI	4x Coal Ball, 4x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVI	1x Fire Gem Bull, 2x Mech Serpent, 4x Mech Eagle	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mech Eagle	[10000, 10001, 10003, 10004]	false	0.1000	13.667
+Cinder Ridge XVI	2x Mech Eagle	[10005, 10006, 10028, 10030]	false	0.6833	13.610
+Cinder Ridge XVI	2x Mech Eagle	[10031, 10035, 10036, 10038]	false	1.0000	12.100
+Cinder Ridge XVI	2x Mech Eagle	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVI	2x Mech Eagle	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mech Eagle	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mech Eagle	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mech Eagle	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	false	0.5000	10.333
+Cinder Ridge XVI	2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVI	2x Mineborn Scorpion	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Obsidian Guard	1x Mech Puppet, 4x Mech Eagle, 4x Steam Lobster	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVII	4x Mech Serpent, 4x Mech Eagle	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVII	1x Mechosaurus, 4x Mech Serpent, 2x Mech Eagle	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Serpent	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Eagle	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVII	2x Mech Eagle	[10005, 10006, 10028, 10030]	false	0.0167	14.000
+Cinder Ridge XVII	2x Mech Eagle	[10031, 10035, 10036, 10038]	false	0.8167	13.592
+Cinder Ridge XVII	2x Mech Eagle	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVII	2x Mech Eagle	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Eagle	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Eagle	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVII	2x Mech Eagle	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Refuge Camp	1x Mechosaurus, 4x Mech Serpent, 4x Mech Eagle	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVIII	6x Oasis Lizard, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVIII	1x Colossal Cactus, 4x Hot Spring Crab, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Cinder Ridge XVIII	2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Shadow Gorge	10x Dark Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Shadow Gorge	12x Dark Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Rift Riverbank	1x Fire Gem Bull, 4x Mine Meerkat, 4x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0667	9.500
+Rift Riverbank	2x Coal Ball	[10031, 10035, 10036, 10038]	false	0.6000	8.500
+Rift Riverbank	2x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0667	9.500
+Rift Riverbank	2x Coal Ball	[10031, 10035, 10036, 10038]	false	0.6000	8.500
+Rift Riverbank	2x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Rift Riverbank	2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Solar Highland	4x Great Fire Slime, 4x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Solar Highland	1x Fire Slime King, 4x Great Fire Slime, 4x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Solar Highland	2x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Solar Highland	2x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Solar Highland	2x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Solar Highland	2x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Solar Highland	2x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Solar Highland	2x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Solar Highland	2x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Solar Highland	2x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime King, 2x Great Fire Slime, 2x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Skyfire Cliff	2x Great Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Skyfire Cliff	2x Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Crate Highland	2x Hot Spring Crab, 4x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Crate Highland	4x Cactus Spiker, 4x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Crate Highland	2x Desert Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Crate Highland	2x Colossal Cactus, 2x Cactus Spiker	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 2x Light Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Blighted Altar	1x Polyhedral Sun, 12x Light Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Wilderness	4x Oasis Lizard, 4x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Wilderness	1x Desert Lizard, 4x Hot Spring Crab, 6x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Wilderness	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vine Wilderness	2x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Peninsula	1x Fire Gem Bull, 6x Coal Ball, 4x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10031, 10035, 10036, 10038]	false	0.0167	12.000
+Boulder Peninsula	2x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10031, 10035, 10036, 10038]	false	0.0167	12.000
+Boulder Peninsula	2x Mine Meerkat	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Peninsula	2x Mine Meerkat	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Plain	6x Rockwolf Shielder, 2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Plain	1x Shielded Rockwolf Warrior, 4x Rockwolf Shielder, 4x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Shielder	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Boulder Plain	2x Rockwolf Shielder	[10005, 10006, 10028, 10030]	false	0.4167	14.200
+Boulder Plain	2x Rockwolf Shielder	[10031, 10035, 10036, 10038]	false	1.0000	13.033
+Boulder Plain	2x Rockwolf Shielder	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Plain	2x Rockwolf Shielder	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Shielder	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Shielder	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Shielder	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	false	0.6833	14.244
+Boulder Plain	2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	false	0.9500	13.825
+Boulder Plain	2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	false	1.0000	12.200
+Boulder Plain	2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Boulder Plain	2x Rockwolf Sentinel	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Sentinel	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Sentinel	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Boulder Plain	2x Rockwolf Sentinel	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Volcano Rift	4x Mine Meerkat, 4x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Volcano Rift	1x Fire Gem Bull, 4x Mine Meerkat, 6x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Volcano Rift	2x Coal Ball	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Nimbus Isle	1x Desert Lizard, 4x Hot Spring Crab, 4x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Nimbus Isle	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Nimbus Isle	2x Oasis Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Blissisle	1x Desert Lizard, 6x Sand Lizard, 4x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Blissisle	2x Sand Mantis	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Blissisle	2x Sand Mantis	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Blissisle	2x Sand Mantis	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Blissisle	2x Sand Mantis	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Blissisle	2x Sand Mantis	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Blissisle	2x Sand Mantis	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Blissisle	2x Sand Mantis	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Blissisle	2x Sand Mantis	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Blissisle	2x Sand Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Blissisle	2x Sand Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Blissisle	2x Sand Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Blissisle	2x Sand Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Blissisle	2x Sand Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Blissisle	2x Sand Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Blissisle	2x Sand Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Blissisle	2x Sand Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Sunset Isle	1x Desert Lizard, 4x Oasis Lizard, 4x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Sunset Isle	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vulture Cliff	1x Desert Lizard	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Vulture Cliff	2x Hot Spring Crab	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Eroded Pillars	6x Fire Slime, 6x Great Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10000, 10001, 10003, 10004]	false	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10005, 10006, 10028, 10030]	false	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10031, 10035, 10036, 10038]	false	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10072, 10019, 10020, 10060]	false	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10000, 10001, 10003, 10004]	true	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10005, 10006, 10028, 10030]	true	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10031, 10035, 10036, 10038]	true	0.0000	99.000
+Eroded Isle	1x Fire Slime King, 4x Fire Slime, 6x Great Fire Slime	[10072, 10019, 10020, 10060]	true	0.0000	99.000
