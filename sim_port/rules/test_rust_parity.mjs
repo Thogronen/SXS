@@ -55,8 +55,8 @@ const exe = process.env.RULES_PARITY_EXE || here + "../rust/target/release/rules
 const t1 = Date.now(); const out = execFileSync(exe, [simPath, rulesPath, casesPath], { maxBuffer: 1 << 28 }).toString().trim().split("\n"); const tr = Date.now() - t1;
 let bad = 0, worst = 0; const rows = [];
 cases.forEach((c, i) => {
-  const [a, b, m, h, dt, tk] = out[i].split(" ").map(Number), j = js[i];
-  if (a !== j[0] || b !== j[1] || m !== j[2] || (j.length > 3 && (h !== j[3] || dt !== j[4] || tk !== j[5]))) { bad++; worst = Math.max(worst, Math.abs(a - j[0]) / Math.max(1, j[0])); if (rows.length < 6) rows.push([c.build, c.charms, c.stage, c.seed, j, [a, b, m]]); }
+  const v = out[i].split(" ").map(Number), [a, b, m, h, dt, tk] = v, kill = v[v.length - 1], j = js[i];
+  if (a !== j[0] || b !== j[1] || m !== j[2] || kill !== j.kill || (j.length > 3 && (h !== j[3] || dt !== j[4] || tk !== j[5]))) { bad++; worst = Math.max(worst, Math.abs(a - j[0]) / Math.max(1, j[0])); if (rows.length < 6) rows.push([c.build, c.charms, c.stage, c.seed, j, [a, b, m]]); }
 });
 console.log(`variant ${variant}: ${cases.length} fights, ${cases.length - bad} bit-identical (Rust vs JS rules engine), ${bad} differ, worst relative ${worst.toExponential(2)}; JS ${tj} ms, Rust ${tr} ms incl. start-up`);
 for (const r of rows) console.log(JSON.stringify(r));

@@ -3,7 +3,7 @@ const LINES_ = [...[['Verdantglade', 'XVIII'], ['Cinder Ridge', 'XVIII'], ['Aqua
   ...['Apprentice', 'Elite', 'Expert', 'Champion', 'Master', 'Paragon', 'Ethereal'].map(r => ['Promote to', r + ' III', 'First thing today']),
   ...['Elite Era', 'Champion Era', 'Ethereal I Era', 'Season Shop'].map(e => [e, 'opens tomorrow', 'Sell your spare shards']), ['Elite Era', 'opens in 3 days', 'Save your Mop-up tools'],
   ...['Battle Pass', '7-Day Quest', 'Lucky Scratch', 'Lucky Bingo', 'Sign-in', 'Puzzle Game'].flatMap(e => [[e, 'ends at 07:00', 'Use your Scratch Cards'], [e, 'starts today', 'Claim what is free']]),
-  ['Starfrost Fete', 'until 28 December', '5 quests a day'], ['New boss in', 'the Crucible', 'From 26 December'], ['Get ready for', 'Champion III', 'Reach level 100']];
+  ['Starfrost Fete', 'until 28 December', '5 quests a day'], ['New boss in', 'the Crucible', 'From 26 December'], ...['Cinder Ridge', 'Loong Haven', 'Aethyris'].map(e => [e, 'opens tomorrow', 'Sell or scrap old gear']), ['Get ready for', 'Champion III', 'Reach level 100']];
 function airTest() {
   const c = document.querySelector('.card'), [a, b] = c.querySelectorAll('h2 span'), st = c.querySelector('.st'), bad = []; let max = 0, maxS = 0;
   const w = el => { const r = document.createRange(); r.selectNodeContents(el); const k = c.getBoundingClientRect().width / 430; return r.getBoundingClientRect().width / k; };

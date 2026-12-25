@@ -14,7 +14,7 @@ if (!isMainThread) {
     let s = [set[0].map(String), set[1].map(String)]; const start = s, b0 = ev(s, 40, 5000), steps = [];
     for (let r = 0; r < 4; r++) {      // climb: best swap, checked with fresh fights, until none helps by 1%
       const c = [], base = ev(s, 8, 100); for (const side of [0, 1]) for (const x of side ? j.charms : j.pool) if (!s[side].includes(String(x))) for (let k = 0; k < 4; k++) { const n = s.map(a => [...a]); n[side][k] = String(x); c.push([ev(n, 8, 100) - base, n, s[side][k], String(x)]); }
-      c.sort((a, b) => b[0] - a[0]); const b = ev(s, 40, 9000), w = c.slice(0, 5).map(x => [ev(x[1], 40, 9000) - b, ...x.slice(1)]).sort((a, b) => b[0] - a[0])[0]; if (!w || w[0] < .01) break; s = w[1]; steps.push([w[2], w[3], +(Math.exp(w[0]) - 1).toFixed(3)]);
+      c.sort((a, b) => b[0] - a[0]); const b = ev(s, 40, 9000), w = c.slice(0, 5).map(x => [ev(x[1], 40, 9000) - b, ...x.slice(1)]).sort((a, b) => b[0] - a[0])[0]; if (!w || !(w[0] >= .01 || (w[0] > 0 && w[0] <= 2e-6))) break; s = w[1]; steps.push([w[2], w[3], +(Math.exp(w[0]) - 1).toFixed(3)]);
     }
     parentPort.postMessage({ key: j.key + "|" + g, gain: +(Math.exp(ev(s, 40, 5000) - b0) - 1).toFixed(3), old: old ? +(Math.exp(ev(old.map(a => a.map(String)), 40, 5000) - b0) - 1).toFixed(3) : null, steps, set: s.map(a => a.map(Number)) });
   });

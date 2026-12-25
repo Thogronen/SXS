@@ -30,8 +30,8 @@ pub fn now_ms() -> f64 { use std::sync::OnceLock; static T0: OnceLock<std::time:
 pub fn now_ms() -> f64 { 0.0 }   // no clock in plain wasm32: the host times calls
 
 pub const PAD: i32 = 24;
-const GH: usize = 69;
-const GN: usize = 69 * 69;
+const GH: usize = 112;          // maps reach square 58; plus the padding on both sides
+const GN: usize = 112 * 112;
 const FACES: [(i32, i32); 4] = [(0, 1), (0, -1), (-1, 0), (1, 0)];
 pub const EL_FIRE: usize = 2; pub const EL_WIND: usize = 0; pub const EL_LIGHT: usize = 3; pub const EL_NONE: usize = 5;
 const ELN: [&str; 5] = ["Wind", "Water", "Fire", "Light", "Dark"];

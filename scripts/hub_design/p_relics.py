@@ -1,11 +1,12 @@
+import released
 import json, glob
 from core import *
 
 RV = json.load(open(glob.glob(os.path.join(SXS, 'site/public/data/relic_values.*.json'))[0], encoding='utf-8'))
-AG = json.load(open(os.path.join(SXS, 'sim_port/data/aeonic_gacha.json'), encoding='utf-8'))
+AG = json.load(open(released.path('sim_port/data/aeonic_gacha.json'), encoding='utf-8'))
 REL = RV['relics']
 STAT = {}
-for line in open(os.path.join(SXS, 'data/game_names.csv'), encoding='utf-8-sig'):
+for line in open(released.path('data/game_names.csv'), encoding='utf-8-sig'):
     p = line.rstrip('\n').split(',')
     if p[0] == 'stat': STAT[p[1]] = p[2]
 OWNED = {'61405', '61004', '61901', '61501', '62013', '62014', '62016', '61913', '61914'}

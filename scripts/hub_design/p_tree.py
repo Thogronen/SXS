@@ -1,9 +1,10 @@
 """Pets: you walk up to the tree. Three boards: the tier list (one card per pet, a skill colour slider moves the cards), Upgrades (a calculator) and Summon (try your luck).
 Numbers: data/pet_bundle.json (fight model, Mage on Cinder Ridge) and the tables (PT017, PT036, PT039, LM016 in notes/facts.md). Owned pets and levels are examples."""
+import released
 import random
 from p_one import *
 
-B = json.load(open(os.path.join(SXS, 'data', 'pet_bundle.json'), encoding='utf-8'))
+B = json.load(open(released.path('data/pet_bundle.json'), encoding='utf-8'))
 PETS = {p['name']: p for p in B['pets']}
 RM = B['model']['by_region']['1']['Fashi']
 RES = {n: {k: v[2] for k, v in o.items()} for n, o in RM['res'].items()}

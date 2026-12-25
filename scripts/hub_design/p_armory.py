@@ -1,5 +1,6 @@
 """Gear page, first picture (24 Dec): a stone armory. One steel stand per armor family of the island, with the class's own five pieces on it and the one or two sets it can carry; your own stand on the right.
 Only Divine pieces carry a set (TbEquipInfo.SuitId), from Expert rank on; a family rolls one of its two sets. Sets are not rated yet, so no tiers here. Families named DNT are left out. Still a picture: nothing clicks."""
+import released
 import json, os, sqlite3
 import numpy as np
 from PIL import Image
@@ -64,7 +65,7 @@ CSS = A.CSS[A.CSS.index('.sh *'):A.CSS.index('/* the stone wall */')] + """
 
 
 def page(isl, row, cls, line, fight):
-    con = sqlite3.connect('file:' + os.path.join(S.SXS, 'data', 'sxs_public.db') + '?mode=ro', uri=True); lv = S.P3.data()['isl'][isl]; cap = lv['cap']; off = OFF[row]
+    con = sqlite3.connect('file:' + released.path('data/sxs_public.db') + '?mode=ro', uri=True); lv = S.P3.data()['isl'][isl]; cap = lv['cap']; off = OFF[row]
     main = 20500 if row in ('Sorcerer', 'Sage') else 20000; worth = json.load(open(os.path.join(HERE, 'line_worth.json')))[f'{isl}|{line}|{fight}']; fam = []
     for i, su in con.execute('select ClassId,SuitId from TbEquipInfo where SuitId is not null and LevelLimit=? and ClassId between ? and ? order by ClassId', (cap, main, main + 499)):
         s = [int(k) for k in json.loads(su)]

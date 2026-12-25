@@ -219,7 +219,11 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
         put("pet_roll", pet_roll::pet_roll(w));
         let names: Vec<(i64, String)> = partners.iter().map(|p| (p.1, p.2.clone())).collect();
         put("partner_rewards", partner_rewards::partner_rewards(w, &names));
-        put("level_achievements", achievements::level_achievements(w));
+        let mut awards = achievements::level_achievements(w).arr().to_vec();
+        awards.extend(achievements::growth_funds(w));
+        put("level_achievements", Val::Arr(awards));
+        put("home_visitors", economy::home_visitors(w));
+        put("weekly_tasks", events::weekly_tasks(w, &seasons));
         put("partner_achievements", achievements::partner_achievements(w, &names));
         put("unlock", Val::Arr(partners.into_iter().map(|p| p.3).collect()));
     }
@@ -495,7 +499,9 @@ fn relic_fight(w: &World) -> Val {
         return Val::Obj(vec![]);
     };
     let all = val::parse(&text);
-    Val::Obj(["Fashi", "Shushi"].iter().map(|class| (class.to_string(), Val::Arr((0..8).map(|i| {
+    // the Python exporter knows the Mage line only
+    let classes: &[&str] = if w.parity { &["Fashi", "Shushi"] } else { &["Fashi", "Shushi", "Xianzhe", "Zhanshi", "Huwei", "Doushi"] };
+    Val::Obj(classes.iter().map(|class| (class.to_string(), Val::Arr((0..8).map(|i| {
         let x = all.get(&i.to_string()).get("bosses").get(class);
         if x.has("r") { x.get("r").clone() } else { Val::Obj(vec![]) }
     }).collect()))).collect())

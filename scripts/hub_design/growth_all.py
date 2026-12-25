@@ -1,11 +1,12 @@
 """How everything you wear on the profile grows: every relic, Technique, Charm, piece of gear and pet (with its skill) at every level up to the released top. -> growth_all.json
 Same rules as growth.py (one example each); curves that many things share are stored once. Checked against setup_details.json at the example levels."""
+import released
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [os.path.join(ROOT, 'scripts'), HERE]
 import battle_sim as B, p_setup as S, p_pets3 as P3, pet_model as pm
 q = B.q; TOP = 250; LV = 70; EX = json.load(open(os.path.join(HERE, 'growth.json'), encoding='utf-8')); DT = json.load(open(os.path.join(HERE, 'setup_details.json'), encoding='utf-8'))
 import csv
-NAME = {x[1]: x[2] for x in csv.reader(open(os.path.join(ROOT, 'data', 'game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
+NAME = {x[1]: x[2] for x in csv.reader(open(released.path('data/game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
 CAP = q('select SubRank,max(SkillLevel) from TbSystemLevelLimitInfo group by SubRank order by 2'); RANK = [next(r for r, s in CAP if s >= l) for l in range(1, TOP + 1)]
 grp = lambda g: dict(q('select SubRank,LevelPropId from TbEntityPropGroupLevelInfo where GroupId=?', g))
 CH = {s: q('select PassiveRankPropId,PassiveGroupLevelPropId,PassiveRankFactorId,PassivePropFactors from TbSkillInfo where ClassId=?', s)[0] for s in S.CHARMS}; GR = {g: grp(g) for g in {1, 31, *(c[1] for c in CH.values())}}
@@ -22,7 +23,7 @@ def hits(sid):
     return [(w, by, f[a], a, f.get(x, 0), x, rp) for a, x, w, by in [('SkillAttack1', 'SkillFixedAttack1', 'Damage', 'ATK'), ('SkillAttack2', 'SkillFixedAttack2', 'Last hit', 'ATK'), ('SkillCureByHp', 'SkillFixedCure', 'Heals', 'HP'), ('SkillCureByAttack', 'SkillFixedCure', 'Heals', 'ATK'), ('ShieldByDefence', 'SkillFixedShield', 'Shield', 'DEF')] if a in f]
 PETS = {P3.PETS[n]['id']: n for n in S.OWN}; HIT = {s: hits(s) for s in [*S.XT, *(s for s, c in CH.items() if not json.loads(c[3] or '{}')), *(16000 + i - 1600 for i in PETS)]}
 ids |= {str(h[6]) for v in HIT.values() for h in v}; C = {}
-for l in open(os.path.join(ROOT, 'data', 'level_props.csv'), encoding='utf-8'):
+for l in open(released.path(released.path('data/level_props.csv')), encoding='utf-8'):
     a = l.split(',')
     if a[0] in ids and int(a[1]) <= TOP: C.setdefault((a[0], int(a[1])), {})[a[2]] = int(a[3])
 P = []; IX = {}      # shared curves

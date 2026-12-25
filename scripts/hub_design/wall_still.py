@@ -1,8 +1,9 @@
 """One still of the companions page: framed portraits on a wall. Writes out/wall.html (a fragment put over the pets page's bar). Not a board yet."""
+import released
 import csv, collections, json, tiers
 hue = {int(k): v for k, v in json.load(open('npc_hue.json')).items()}
 cv = collections.defaultdict(dict)
-for r in csv.reader(open('../../data/level_props.csv')):
+for r in csv.reader(open(released.path('data/level_props.csv'))):
     if r[0].isdigit() and 5000 <= int(r[0]) <= 5018: cv[int(r[0])].setdefault(int(r[1]), {})[r[2]] = int(r[3])
 TOT = {'Attack': 6630, 'MaxHp': 25600, 'Defence': 4290, 'Speed': 3690}; SH = 1880 / 6630
 def eff(c, l):
@@ -12,7 +13,7 @@ W = {'Shushi': (1, .3), 'Xianzhe': (.7, .7), 'Huwei': (.4, 1), 'Doushi': (1, .3)
 # id, name, class, stat curve, gift, special, affinity level (example; None = not met)
 P = [(8401, 'Reina', 'Doushi', 5015, 'Flowers', 1, None), (8402, 'Akane', 'Shushi', 5000, 'Flowers', 0, 17), (8404, 'Chief', 'Xianzhe', 5001, 'Daily goods', 0, 12), (8406, 'Hermes', 'Shushi', 5008, 'Valuables', 0, 24), (8407, 'Carol', 'Shushi', 5002, 'Books', 0, None), (8408, 'Qin', 'Doushi', 5009, 'Daily goods', 0, 20), (8409, 'Killian', 'Xianzhe', 5010, 'Books', 0, 22), (8411, 'Molly', 'Huwei', 5003, 'Valuables', 1, None), (8416, 'Mysterious Merchant', 'Xianzhe', 5004, 'Flowers', 1, 8), (8421, 'Karlos', 'Doushi', 5005, 'Daily goods', 0, 6), (8422, 'Micaela', '', 5006, 'Valuables', 0, None), (8423, 'Naira', 'Doushi', 5015, 'Flowers', 1, 20), (8424, 'Mateo', 'Shushi', 5016, 'Books', 1, None), (8427, 'Braulio', '', 5011, 'Valuables', 0, 10)]
 import sqlite3
-db = sqlite3.connect('file:../../data/sxs.db?mode=ro', uri=True); prof = dict(db.execute('select Id, TravelProfession from TbNpcInfo'))
+db = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); prof = dict(db.execute('select Id, TravelProfession from TbNpcInfo'))
 GI = {'Flowers': 1130, 'Books': 1100, 'Valuables': 1110, 'Daily goods': 1120}
 sc = lambda c, k, l=30: sum(a * b for a, b in zip(eff(c, l), W[k])); best = {k: max(sc(p[3], k) for p in P) for k in W}
 def T(c, k): r = sc(c, k) / best[k]; return 'S' if r >= .95 else 'A' if r >= .85 else 'B' if r >= .65 else 'C'

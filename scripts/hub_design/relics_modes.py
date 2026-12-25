@@ -1,9 +1,10 @@
 """Relic values for packs and each event fight -> relics_modes.json. Bosses run again too, as a control: they must equal the site's relic values.
 Packs: up to 6 groups of 2+ monsters from the island's own dungeons. Events: that event's real monsters at the island's level, judged on damage only (their rewards go by damage)."""
+import released
 import json, os, subprocess, sys, tempfile, sqlite3
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); sys.path[:0] = [os.path.join(ROOT, 'scripts'), HERE]; os.chdir(ROOT)
 import engine_data, page_data, region_characters, relic_values, tier_page as tp
-con = sqlite3.connect('file:data/sxs.db?mode=ro', uri=True)
+con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
 EVENTS = {'starfrost': [21153], 'conquest': [4101, 4102, 4103, 4104], 'tyrant': [4800], 'invasion': [4801, 4805, 4806, 4807]}      # Crucible of Hieromon: one boss per island, 7000-7006
 modes, extra, ROWS14 = {}, set(), []
 ONLY = os.environ.get('ONLY')      # rerun one mode and keep the rest
@@ -35,7 +36,7 @@ need = {}
 for i in range(8):
     g_ = regs[str(i)] if str(i) in regs else regs[i]; sr, lv = g_['subrank'], int(g_['level']); cid = con.execute('select LevelPropID from TbRolePropGroupInfo where ID=14 and SubRank=?', (sr,)).fetchone()[0]; need.setdefault(str(cid), set()).add(str(lv)); ROWS14.append([14, sr, cid])
 raw = {}
-for l in open('data/level_props.csv', encoding='utf-8'):
+for l in open(released.path('data/level_props.csv'), encoding='utf-8'):
     c0, lv, pr, v = l.split(',')[:4]
     if c0 in need and lv in need[c0]: raw.setdefault(c0, {}).setdefault(lv, {})[pr] = int(v)
 for c0, L in raw.items():

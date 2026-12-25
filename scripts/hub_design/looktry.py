@@ -1,7 +1,8 @@
 # a few obtainable outfits on the walking character: proof that layering works
+import released
 import csv, sqlite3, chardraw as C, spine
 from PIL import Image
-rows = [x for x in csv.DictReader(open('../../data/cosmetics.csv', encoding='utf-8')) if not x['hidden'] and x['on_walker'] == '1' and x['obtained'] != 'Character creator']
+rows = [x for x in csv.DictReader(open(released.path('data/cosmetics.csv'), encoding='utf-8')) if not x['hidden'] and x['on_walker'] == '1' and x['obtained'] != 'Character creator']
 def first(slot, g, contains):
     for x in rows:
         w = x['who'].split('/'); s = x['skin'].split('/')

@@ -91,6 +91,7 @@ for g in groups:
             coverage["unmodelled"]["%d:%d" % (mid, g)] = sorted({x for v in R.UNMODELLED.values() for x in v})
     total += len(R.MONSTERS)
     write("g%d.json" % g, {"level": 0, "ground": [], "groups": {}, "buffs": {}, "unmodelled": {},
+                           "keep_away": R.AI["HasEnemyRoundDistanceAfterKeepAway"],
                            "monsters": {str(k): v for k, v in R.MONSTERS.items()},
                            "prio": {str(k): v for k, v in R.PRIO.items()}})
 coverage["not_in_group_table"] = [i for (i,) in R.db.execute(

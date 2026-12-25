@@ -11,7 +11,8 @@ export interface SectionOptions {
 export function sectionCard(opts: SectionOptions, ...body: (Node | string)[]): HTMLElement {
   const heading = el("h2", {}, opts.title);
   if (opts.marks) {
-    for (const m of opts.marks) heading.append(" ", mark(m));
+    // only assumed figures are marked; where a value comes from is not shown
+    for (const m of opts.marks) if (m === "A") heading.append(" ", mark(m));
   }
   const head = el("div", { className: "ds-section-head" }, heading);
   if (opts.subtitle) {

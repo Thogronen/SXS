@@ -2,7 +2,7 @@
 python scripts\\hub_design\\gen.py            -> preview copies in out/project (local sprite paths)
 python scripts\\hub_design\\gen.py --canvas   -> canvas copies in out_canvas/project (/_blob urls from blobs.json)
 """
-import json, os, sys, importlib
+import hashlib, json, os, re, sys, importlib
 import core
 from core import board
 
@@ -29,6 +29,20 @@ def rows():
         if items: R.append((title, items))
     return R
 
+# the canvas silently drops any board over 2 MiB
+LIMIT = 2 * 1024 * 1024
+def lighten(html):
+    """Canvas only: the figures' and pets' animations go in one uploaded data file that the board loads, so the board itself stays small."""
+    m = re.search(r"^const PETRIG = (\{.*\});$", html, re.M)
+    if not m: return html
+    n = re.search(r"^(const LIVEAT = '[^']*', LIVEPACK = )(\{.*\});$", html, re.M)
+    js = f'window.SXRIGS={{pets:{m[1]},you:{n[2]}}};'; name = f'rigs_{hashlib.sha256(js.encode()).hexdigest()[:10]}.js'
+    d = os.path.join(core.ROOT, 'out_canvas', 'assets'); os.makedirs(d, exist_ok=True); open(os.path.join(d, name), 'w', encoding='utf-8', newline='').write(js)
+    url = json.load(open(core.BLOBS_FILE)).get(name)
+    if not url: raise KeyError(f'not uploaded: out_canvas/assets/{name}')
+    html = html.replace(m[0], 'const PETRIG = window.SXRIGS.pets;').replace(n[0], n[1] + 'window.SXRIGS.you;')
+    return html.replace('<script src="./support.js"></script>', f'<script src="./support.js"></script>\n<script src="{url}"></script>', 1)
+
 def main(only=None):
     written = []
     for title, items in rows():
@@ -36,6 +50,9 @@ def main(only=None):
             if only and only not in f:
                 continue
             html = links.connect(f, board(t, fn(), w, h))
+            if CANVAS:
+                html = lighten(html); size = len(html.encode())
+                if size > LIMIT: raise ValueError(f'{f} is {size} bytes: the canvas drops boards over {LIMIT}')
             open(os.path.join(OUT, f), 'w', encoding='utf-8').write(html)
             written.append((f, len(html)))
     json.dump([[f, w, h] for _, items in rows() for f, _, _, w, h in items], open(os.path.join(core.ROOT, 'boards.json'), 'w'))

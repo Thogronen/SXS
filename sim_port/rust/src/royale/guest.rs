@@ -36,7 +36,7 @@ impl Data {
         self.ground = ground;
         let n = body.len() as f64;
         let centre = (body.iter().map(|c| c.0 as f64).sum::<f64>() / n, body.iter().map(|c| c.1 as f64).sum::<f64>() / n);
-        self.monsters.insert(HOST, Monster { name: "player".into(), hp: 1e18, atk: 0.0, def: 1.0, speed: 1.0, mv: 0, crit: 0.0, crit_avoid: 0.0,
+        self.monsters.insert(HOST, Monster { prio: vec![], name: "player".into(), hp: 1e18, atk: 0.0, def: 1.0, speed: 1.0, mv: 0, crit: 0.0, crit_avoid: 0.0,
             crit_power: 0.0, block: 0.0, block_avoid: 0.0, add: 0.0, red: 0.0, body, centre, skills: vec![], passives: vec![],
             elem_add: [0.0; 5], elem_red: [0.0; 5], base_add: 1.0, base_red: 1.0 });
     }
@@ -58,7 +58,7 @@ impl<'a> Guest<'a> {
     pub fn new(d: &'a Data, rules: &'a Rules, seed: u32, host: P, monsters: &[(i32, i32, i32, usize)]) -> Guest<'a> {
         let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN],
             log: None, falls: HashMap::new(), later: vec![], now: None, scorch: HashMap::new(), eyes: 0,
-            el: 0, sid: 0, pending: vec![], tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), nbest: 0,
+            el: 0, sid: 0, pending: vec![], tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0,
             sink: Some(0), events: vec![], mv_over: None };
         f.spawn(HOST, 0, host, None, 0, vec![]);
         for &(mid, x, y, face) in monsters {

@@ -1,6 +1,7 @@
 """Event page, the template for every event: when it runs, what to do, the boss with your setup, and a shop where you plan your list.
 First one: Starfrost Fete (activity 209). Quests TbActivityTaskInfo/TbTaskInfo, sign-in TbActivitySignDaysInfo, shop 508, boss TbActivityDomainBossInfo, party limit TbActivityAwardLimitInfo (750 Crests, 1,500 from its 8th day).
 Art from the APK (data/icons/events/209). What you have and what is ticked are examples."""
+import released
 import json, sqlite3
 from p_one import *
 import p_setup as SU, p_pets3 as P3, kit
@@ -16,7 +17,7 @@ ONCE = [('Reach the top 4 in Savage Epoch', 250, 0), ('Reach the top 4 twice', 3
 
 
 def facts():
-    con = sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs.db') + '?mode=ro', uri=True)
+    con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
     sign = [(next(iter(json.loads(r).items()))) for _, r in con.execute('select Days,Rewards from TbActivitySignDaysInfo where Id=209 order by Days')]
     nm = lambda i: con.execute('select name from items where id=?', (int(i),)).fetchone()[0]
     return dict(goods=GOODS, daily=DAILY, once=ONCE, sign=[[int(i), n, nm(i)] for i, n in sign])

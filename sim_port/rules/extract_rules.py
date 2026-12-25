@@ -16,7 +16,10 @@ import layout as LY
 import mechanics as MC
 ROOT = g.ROOT
 OUT = os.environ.get("RULES_OUT") or os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
-SLOT = 38
+# Level of the player's skill SLOTS: the one input for the flat part of every player skill (damage, heal, summon stats; also the level-scaled Charm stats).
+# The game gives an equipped skill its slot's level, not the player's (facts SL001). 38 is the measured account of 2026-12-16 (B026); SXS_SLOT=n switches it,
+# and the engines also take a changed `slot_level` in the rules at run time (that leaves the Charm stats baked here as they are).
+SLOT = int(os.environ.get("SXS_SLOT") or 38)
 EXPORT = json.load(open(os.environ.get("SXS_SIM_DATA") or os.path.join(os.path.dirname(HERE), "data", "sxs_sim.json")))     # SXS_SIM_DATA=..\data\sxs_sim_scen.json RULES_OUT=out_scen: the scenario stages (export_data.py --scen)
 HAND = json.load(open(os.path.join(HERE, "hand.json")))
 RANK_ENV = int(os.environ["SXS_RANK"]) if os.environ.get("SXS_RANK") else None     # SXS_RANK=n: every player skill and charm row is generated at rank n (rank_tabs.py uses this to write the per-rank patches `at_rank`)
@@ -28,6 +31,12 @@ def P(v, src, ref=None):
 
 # ---------------------------------------------------------------- curves (rank / level curves the rows refer to)
 NEED = {2010: "SkillAttack1,SkillFixedAttack1,SkillCureByHp,SkillFixedCure", 2011: "SkillAttack1,SkillFixedAttack1,SkillCureByHp,SkillFixedCure", 3021: "*", 3000: "*", 3001: "*", 3012: "*", 1801: "SkillFixedAttack1,ElementMaster,SkillFixedShield,SkillFixedCure,FixedAttack,FixedDefence,FixedSpeed,FixedStatusDmgAdd,FixedStatusDmgReduce,FixedstatusDmgVulnerable,FixedBlockValue,FixedDamageByDamage,FixedSuckHp,StatusFixedAdd1,StatusFixedAdd2,KongFuResistance,FixedCritPower,CritPower,FixedStatusIgnoreDefence,BeCureAdd,CureAdd,FixedMaxHp,MaxHp,Attack,Defence,Speed,EffectRate,EffectDodge,CritRatePercentValue,BlockAvoidPercentValue,WindDamageAdd,WaterDamageAdd,FireDamageAdd,LightDamageAdd,DarkDamageAdd,StatusFixedShieldAdd", 3030: "*", 2051: "*"}   # "*" = every prop of the rank curve (status buffs)
+# Which level curve a skill's flat part is read on depends on the skill's group and the CHARACTER's sub rank (TbEntityPropGroupLevelInfo; facts SL002, SL003).
+# SXS_SUBRANK=Silver1 switches it; the default is the exported character (battle_sim.SUBRANK).
+SUB_RANK = os.environ.get("SXS_SUBRANK") or g.G.bs.SUBRANK
+GROUP_CURVE = {str(a): c for a, c in g.q("select GroupId, LevelPropId from TbEntityPropGroupLevelInfo where SubRank=?", SUB_RANK)}
+assert GROUP_CURVE, "unknown sub rank " + SUB_RANK
+for c in GROUP_CURVE.values(): NEED.setdefault(c, "SkillFixedAttack1,SkillFixedCure")
 def load_curves():
     cur = {}
     with open(os.path.join(ROOT, "data", "level_props.csv"), encoding="utf-8") as f:
@@ -330,7 +339,7 @@ def stat_full(pid):
         for cid, names, d in g.q("select ClassId, PropTypes, DefaultValue from TbLevelPropDefaultValue"):
             for n in json.loads(names or "[]"): _SLOT_PROPS.setdefault(cid, {}).setdefault(n, d)
     C = g.G.bs.COMP; rp, grp, rf, fac = g.q("select PassiveRankPropId, PassiveGroupLevelPropId, PassiveRankFactorId, PassivePropFactors from TbSkillInfo where ClassId=?", pid)[0]
-    props = lambda gr: _SLOT_PROPS.get((g.q("select LevelPropId from TbEntityPropGroupLevelInfo where GroupId=? and SubRank=?", gr, g.G.bs.SUBRANK) or [[0]])[0][0], {})
+    props = lambda gr: _SLOT_PROPS.get((g.q("select LevelPropId from TbEntityPropGroupLevelInfo where GroupId=? and SubRank=?", gr, SUB_RANK) or [[0]])[0][0], {})
     old = stat_by_rank(pid); own, first = props(grp), props(1 if grp < 30 else 31); base = {p: own[p] if own.get(p) == 10000 or any(d.get(p) for d in old.values()) else first.get(p, 0) for p in own}; out = {}
     for rk in range(1, 35):
         for p, f in json.loads(fac or "{}").items():
@@ -459,7 +468,7 @@ def build(baseline):
             if sk["falloff"].get("typed") is not None: sk["falloff"]["v"] = sk["falloff"]["typed"]
     if baseline:
         sk = skills["10036"]; sk["factor"] = dict(sk["factor_typed"], ref="baseline typed .323/.7; table child skill says %s" % sk["factor"]["v"])
-    out = dict(meta=dict(variant="baseline" if baseline else "db", dropped=dropped, note="rows generated from the game tables; see src on every parameter"),
+    out = dict(slot_level=SLOT, meta=dict(variant="baseline" if baseline else "db", dropped=dropped, note="rows generated from the game tables; see src on every parameter"),
                curves=CURVES, classes=classes, skills=skills, charms=charms, pet=pet_row())
     if not baseline:
         add_break(skills)
@@ -694,6 +703,10 @@ def all_class_rows():
                     row["counter"] = P(lp[1], "db-entity", lp[2])
                 else:
                     row["noop_reasons"] = sorted(set(row.get("noop_reasons", []) + [lp[1]]))
+            frozen = [b for b in row.get("buffs") or [] if b["id"] == 24215]          # Frozen takes the turn away (entry 24215): a control roll, as Ice Spike has, not a status with no effect
+            if frozen and row["mode"]["v"] not in ("self", "summon"):
+                if not row["on_strike"]: row["on_strike"].append(dict(op="control", base=frozen[0]["chance"], first_only=sid not in KIT.STUN_EACH))
+                row["buffs"] = [b for b in row["buffs"] if b["id"] != 24215]
             if row["mode"]["v"] in ("self", "summon") and not row["post"] and not any(row.get(k) for k in ("buffs", "counter", "shields", "heal", "kit")): row["noop"] = P(True, "derived", "buff/summon/defensive skill with no modelled effect on dealt damage: casts do nothing in this interpreter")
             skills[str(sid)] = row
         except Exception as e:
@@ -733,7 +746,30 @@ def mark_dispel(x, seen={}):
         for v in x.values(): mark_dispel(v)
     elif isinstance(x, list):
         for v in x: mark_dispel(v)
+# The rank of the class that brings a skill or Charm (TbProfessionBaseInfo.Skills / FightUsedSkills); searches only offer rows up to the character's rank.
+RANKS = ["Norank", "Blackiron", "Bronze", "Silver", "Gold", "Saint", "Legend", "Angel", "Godtouched1", "Godtouched2", "Godtouched3", "Demigod1", "Demigod2", "Demigod3"]   # enum Rank, 1-based
+CHAR_RANK = 1 + max(i for i, n in enumerate(RANKS) if SUB_RANK.startswith(n))
+CLASS_RANK = {}
+for r, a, b in g.q("select Rank, Skills, FightUsedSkills from TbProfessionBaseInfo where Profession not in ('None')"):
+    for i in json.loads(a or "[]") + json.loads(b or "[]"): CLASS_RANK[i] = min(int(r), CLASS_RANK.get(i, 99))
+def add_level_groups(rules):
+    """row['level_group'] + rules['group_curve']: the engines read the flat part of damage and heals on that curve. Not in the baseline variant (bit parity with the Python sim)."""
+    if rules.get("meta", {}).get("variant") == "baseline": return
+    rules["sub_rank"], rules["group_curve"], rules["char_rank"] = SUB_RANK, GROUP_CURVE, CHAR_RANK
+    for sec in ("skills", "charms"):
+        for i, row in rules.get(sec, {}).items():
+            if int(i) in CLASS_RANK: row["class_rank"] = CLASS_RANK[int(i)]
+    def of_entity(e):
+        r = g.q("select GroupLevelPropId from TbEntityProp where EntityId=?", e); return r[0][0] if r else None
+    for row in rules["skills"].values():
+        row["level_group"] = of_entity(row["entity"])
+        u = row.get("units")
+        if u and str(u["v"]["unit"]) in rules.get("units", {}): rules["units"][str(u["v"]["unit"])]["level_group"] = row["level_group"]
+    for cid, row in rules.get("charms", {}).items():
+        row["level_group"] = g.q("select PassiveGroupLevelPropId from TbSkillInfo where ClassId=?", int(cid))[0][0]
+    if rules.get("pet") and rules["pet"].get("entity"): rules["pet"]["level_group"] = of_entity(rules["pet"]["entity"])
 def dump(rules, path):
+    add_level_groups(rules)
     mark_dispel(rules); json.dump(rules, open(path, "w"), separators=(",", ":"))
 def main():
     res = {}

@@ -1,5 +1,7 @@
 # What each class should aim for (2026-12-24)
 
+> **Out of date (2026-12-25).** The stat values were rebuilt with one test character per island (facts IC001). The ceilings table and round rule still stand; do not rely on the stat order or play styles below until this guide is redone.
+
 Marks: **[table]** read or derived from game tables; **[sim]** fight engine result, not checked in game; **[assumed]** rests on a guess.
 Numbers and method: facts.md SW008-SW016; scripts/hub_design/stat_worth.mjs.
 

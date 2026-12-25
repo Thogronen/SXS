@@ -1,6 +1,7 @@
 """The other fights for the Pets board, per island, same setup as pet_model.region_model (your sheet at the island's last rank, pets and skills at its cap). -> pets_modes.json
 Packs: groups of 2+ monsters from the island's own dungeons, 8 spread over the list. Arena: 1v1 against the island's four classes at the same strength, Arena rules on, their pets left out.
 Events need no run: the bosses, judged on kill speed alone. usage: python pets_modes.py  (all islands in parallel) | python pets_modes.py <island 1-7>"""
+import released
 import json, os, sys, subprocess, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(HERE, 'pets_modes.json')
@@ -36,7 +37,7 @@ def arena(cls, name, rank=None, mode=None):
 
 
 out = dict(groups=len(packs), packs={}, arena={}, base={'packs': {}, 'arena': {}, 'events': {}}, off=0)
-old = json.load(open(os.path.join(ROOT, 'data', 'pet_bundle.json'), encoding='utf-8'))['model']['by_region'][str(i)]
+old = json.load(open(released.path('data/pet_bundle.json'), encoding='utf-8'))['model']['by_region'][str(i)]
 for cls in CLS:
     st = sheet[cls]
     pm.SCN[0] = list(BOSS.values()); b0 = pm.run(cls, st, None)      # control: the boss numbers must come out as in the bundle

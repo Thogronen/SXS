@@ -10,6 +10,8 @@ export async function loadRulesWasm(wasmBytesOrUrl) {
   const x = instance.exports; let stageNames = [];
   const put = (arr, Type) => { const p = x.sxr_alloc(arr.length * Type.BYTES_PER_ELEMENT); new Type(x.memory.buffer, p, arr.length).set(arr); return p; };
   const text = s => { const b = new TextEncoder().encode(typeof s === "string" ? s : JSON.stringify(s)); const p = x.sxr_alloc(b.length); new Uint8Array(x.memory.buffer, p, b.length).set(b); return [p, b.length]; };
+  // turns to kill of the last batch (a build older than the tie-breaker has none: 0)
+  const kills = n => (x.sxr_kills ? Float64Array.from(new Float64Array(x.memory.buffer, x.sxr_kills(), n)) : new Float64Array(n));
   return {
     init(sim, rules) {
       const D = typeof sim === "string" ? JSON.parse(sim) : sim; stageNames = Object.keys(D.stages);
@@ -25,10 +27,10 @@ export async function loadRulesWasm(wasmBytesOrUrl) {
       return JSON.parse(new TextDecoder().decode(new Uint8Array(x.memory.buffer, x.sxs_search_result(), n)));
     },
     stageIndex: name => stageNames.indexOf(name),
-    // raw jobs as one Int32Array (11 ints per job, see runJobs) -> Float64Array (6 per job); used by the worker pool
+    // raw jobs as one Int32Array (11 ints per job, see runJobs) -> Float64Array (6 per job) with .kill (turns to kill per job); used by the worker pool
     runRaw(a) {
       const n = a.length / 11, pj = put(a, Int32Array), po = x.sxr_alloc(n * 48);
-      x.sxr_run_jobs_ex(pj, n, po); const f = Float64Array.from(new Float64Array(x.memory.buffer, po, n * 6)); x.sxr_free(pj, a.byteLength); x.sxr_free(po, n * 48); return f;
+      x.sxr_run_jobs_ex(pj, n, po); const f = Float64Array.from(new Float64Array(x.memory.buffer, po, n * 6)); x.sxr_free(pj, a.byteLength); x.sxr_free(po, n * 48); f.kill = kills(n); return f;
     },
     runJobs(jobs) {
       const n = jobs.length, a = new Int32Array(n * 11);
@@ -37,7 +39,8 @@ export async function loadRulesWasm(wasmBytesOrUrl) {
       x.sxr_run_jobs_ex(pj, n, po);
       const f = Float64Array.from(new Float64Array(x.memory.buffer, po, n * 6));
       x.sxr_free(pj, a.byteLength); x.sxr_free(po, n * 48);
-      return jobs.map((_, i) => ({ dealt: f[i * 6], early: f[i * 6 + 1], missed: f[i * 6 + 2], hpLeft: f[i * 6 + 3], death: f[i * 6 + 4], taken: f[i * 6 + 5] }));
+      const k = kills(n);
+      return jobs.map((_, i) => ({ kill: k[i], dealt: f[i * 6], early: f[i * 6 + 1], missed: f[i * 6 + 2], hpLeft: f[i * 6 + 3], death: f[i * 6 + 4], taken: f[i * 6 + 5] }));
     },
   };
 }

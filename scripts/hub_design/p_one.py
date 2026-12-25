@@ -2,6 +2,7 @@
 profile card (picture, class, gear, techniques | charms) + a path of targets on the graphite bar, each with its steps in order.
 The objects are the buttons: no labels, no outlines. Airship, tree and owl move a little all the time; Bed bubbles and Cart sparkles show when they are full; hover only lights things up.
 Everything outside the panels is moved by CSS, so the scene behind is exported without the objects (extract_home_scene.py --bare)."""
+import released
 import json, math, re, sqlite3
 from core import *
 from p_scene import LAYOUT, HS
@@ -118,7 +119,7 @@ def sheet(night):
 
 
 # ---------- the plan shown (server day 12 of the engine run, amounts from the tables) ----------
-MULT = json.loads(sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs.db') + '?mode=ro', uri=True).execute('select Nums from TbLevelNumber where Id=6').fetchone()[0])
+MULT = json.loads(sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True).execute('select Nums from TbLevelNumber where Id=6').fetchone()[0])
 ELITE3, EXPERT1 = MULT[7], MULT[8]
 one = lambda sql: json.loads(q(sql)[0][0])
 ESSENCE = 8 * one('select LevelCostItems from TbSkillSlotUpgradeMaterialInfo where Level=70')['42200']      # 8 slots, 70 to 71

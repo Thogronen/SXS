@@ -427,8 +427,8 @@ export function startPage({ page, game, rules, wasm, relic_values }, source, sto
           return chip(page.islands[i].name, state.from.has(i), !state.from.has(i) ? [...state.from, i] : rest.length ? rest : [i]);
         }));
     };
-    if (pre) box.append(el("div", { className: "howto" }, el("b", { textContent: "Values from the build, simulated, not checked against the game." }),
-      el("div", { textContent: (pre.character?.model || "") + ". Regions 4 to 8 are unchecked. Your stat inputs do not change these values (the stats of each region come from its recommended combat rating)." })));
+    if (pre) box.append(el("div", { className: "howto" }, el("b", { textContent: "Simulated estimates, not checked against the game." }),
+      el("div", { textContent: "Each region uses a typical character for that region, so your stat inputs do not change these values. Regions 4 to 8 are less certain." })));
     if (state.view === "Sets") box.append(row("Sets from", fromBar()));
     if (state.view === "Relics") box.append(row("Stars up to", bar("maxStars", [0, 1, 2, 3, 4, 5, 6].map(s => [s, s + "★"]))),
       el("div", { className: "howto" },

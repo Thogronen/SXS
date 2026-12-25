@@ -1,6 +1,6 @@
 // Skills page: skill + charm sets per encounter situation.
 import type { Bundle } from "../data.ts";
-import { el, mark, SURE } from "../kit/dom.ts";
+import { el } from "../kit/dom.ts";
 import type { ProfileStore } from "../profile/store.ts";
 
 type SkilledItem = { name: string; tags: string[] };
@@ -177,8 +177,6 @@ export function skillsPage(root: HTMLElement, data: Bundle, profileData: any, st
           el("h3", {}, "Recommended charms"),
           el("span", { className: "count" }, ownedCharmCount + " / " + recCharms.length + " owned")),
         recCharms.length ? charmGrid : el("p", { className: "dim" }, "No charms match this group.")),
-      el("p", { className: "dim" },
-        ...(Object.keys(SURE) as (keyof typeof SURE)[]).flatMap(k => [mark(k), ` ${SURE[k]}. `])),
     );
   }
 

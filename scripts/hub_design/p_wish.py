@@ -1,8 +1,9 @@
+import released
 import json
 from math import comb
 from core import *
 
-AG = json.load(open(os.path.join(SXS, 'sim_port/data/aeonic_gacha.json'), encoding='utf-8'))
+AG = json.load(open(released.path('sim_port/data/aeonic_gacha.json'), encoding='utf-8'))
 
 def wd(gt):
     return q('select drop_category, quality_or_item, count, effective_prob_pct, ev_shards_per_wish from decoded_wish_drop_tables where gacha_type=?', gt)

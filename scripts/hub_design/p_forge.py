@@ -1,6 +1,8 @@
-"""Gear page, fourth picture (24 Dec, user: one page for profile, best gear and next upgrade; five pieces turning slowly in a ring; click one and the backpack opens; hover a piece to see what changes in your stats; own stat goals).
+"""Gear page (24 Dec, layout agreed with the user, drafts gear8draft.js to gear13draft.js): bag or sets on the left, your five in a slowly turning ring, first swap and then upgrade in the middle, what it does to your stats on the right.
+Another class needs data only: its own spread in D['spr'] (spread.mjs -> spread_fit.py) and the class of the player; rolls (sec), sets (sw) and pieces (fam) are there for all four. Your gear is kept by gear_store.js, shared with every page.
 Room = the game's own painted forge (out/forge.png, ImgBg_Synthesis). Logic in forge.js. Character, worn pieces and backpack are examples; the arithmetic is the game's (gear_scaling.md section 0, checked on the user's staff, helmet and armor).
 What counts as best: spread.json, thousands of possible stat sheets fought against the same foes; an estimate. 4 pieces of a set: set_worth.json."""
+import released
 import csv, json, math, os, random, sqlite3
 from PIL import Image, ImageOps
 import p_setup as S, p_shrine as A, p_armory as G
@@ -25,23 +27,26 @@ EVENTS = [('cru0', 'Storm Griffin', 'Crucible of Hieromon', 3703, 'cru0', '2026-
 ALSO = [('Grand Treasure Hunt', '2026-12-19', '2026-12-26', 7), ('Witching Hours', '2026-12-23', '2027-01-27', 0)]          # running, but nothing to gear up for
 CLS = [('Shushi', 20500, 24400), ('Xianzhe', 20500, 24900), ('Huwei', 20000, 23400), ('Doushi', 20000, 23900)]
 FAM = {101: ([1, 2], 601, 'Rubyheart Shard', [6, 8]), 103: ([3, 4], 602, 'Sakura Shard', [6, 10]), 104: ([5], 603, 'Thor Shard', None)}
+# the Nightmare dungeon whose shards make the pieces (facts GR005); Thor shards: no dungeon known
+FROM = {101: 'Aquorigin Shrine', 103: 'Hellhold'}
 FOUR = {1: 'Take 18% less damage while you have a shield', 2: 'Start every fight with a shield of 9.5% of your HP', 3: 'Deal 22% more damage to frozen or stunned enemies', 4: 'When you are hit: 15% chance of a Fire Ring around you', 5: 'When an enemy near you moves: 34% chance of a Thunder Strike'}
 GEMS = [('Ruby', 5000), ('Obsidian', 5100), ('Amethyst', 5200), ('Beryl', 5300), ('Sapphire', 5400), ('Moonstone', 5500), ('Citrine', 5600), ('Amber', 5700)]
 POS = {'Weapon': 0, 'SecondWeapon': 1, 'Helmet': 2, 'Clothes': 3, 'Boot': 4}
 
 
-def room():
+def room(th=''):
     """1440 x 900: the painted forge at 1200 wide, its edges mirrored outwards so barrel and pillar stay whole."""
     o = os.path.join(A.SPRITES, 'forge_room.webp')
     if not os.path.exists(o):
         im = Image.open(os.path.join(HERE, 'out', 'forge.png')).convert('RGB'); h = round(im.height * 1200 / im.width); im = im.resize((1200, h), Image.LANCZOS); sh = Image.new('RGB', (1440, h)); sh.paste(im, (120, 0))
         sh.paste(ImageOps.mirror(im.crop((0, 0, 120, h))), (0, 0)); sh.paste(ImageOps.mirror(im.crop((1080, 0, 1200, h))), (1320, 0)); sh.crop((0, 78, 1440, 978)).save(o, quality=90, method=6)
+    if th: import p_chest; return p_chest.moon(o, 'forge_room_night.webp')
     return url('forge_room.webp')
 
 
 def data():
-    con = sqlite3.connect('file:' + os.path.join(S.SXS, 'data', 'sxs_public.db') + '?mode=ro', uri=True); C = json.load(open(os.path.join(S.SXS, 'sim_port', 'data', 'gear_curves.json')))['curves']; other, base, cur = {}, {}, {}
-    for r in csv.DictReader(open(os.path.join(S.SXS, 'data', 'level_props.csv'), encoding='utf-8-sig')):
+    con = sqlite3.connect('file:' + released.path('data/sxs_public.db') + '?mode=ro', uri=True); C = json.load(open(released.path('sim_port/data/gear_curves.json')))['curves']; other, base, cur = {}, {}, {}
+    for r in csv.DictReader(open(released.path(released.path('data/level_props.csv')), encoding='utf-8-sig')):
         if r['class_id'] == '1102' and MINLV <= int(r['level']) <= 100: other[(int(r['level']), r['prop'])] = float(r['value_raw'])
         if r['class_id'] in ('1005', '1006', '1055', '1056', '1505', '1506', '1555', '1556') and MINLV <= int(r['level']) <= 100: cur[(int(r['class_id']), int(r['level']), r['prop'])] = float(r['value_raw'])
         if r['class_id'] == '81' and r['level'] == str(LV) and r['prop'].startswith('Base'): base[r['prop'][4:]] = float(r['value_raw'])
@@ -61,24 +66,33 @@ def data():
     # sets: worth in percent of 2 and of 4 pieces per class and fight, the measuring error taken off (set_worth.mjs)
     sw = {c: {f: [[round(lo(SWO[f'2|{k}|{f}'][f'{n}|{s}'])[0], 1) for s in SETS] for n in (2, 4)] for f in ['packs', 'boss'] + [e[0] for e in EVENTS]} for c, (k, *_) in enumerate(CLS)}
     avg = {k: other[(LV, k)] * 1.02 for k in ('ElementMaster', 'ElementResistance', 'KongFuResistance', 'CritRatePercent', 'CritPowerPercent', 'BlockPercent', 'BlockAvoidPercent')}; con2 = {int(a): json.loads(b) for a, b in con.execute('select UpgradeLevel,Items from TbEquipUpgradeMatInfo where UpgradeLevel between 50 and 101')}
-    res = [[r['equip_level'], r['prop'], r['value']] for r in json.load(open(os.path.join(S.SXS, 'sim_port', 'data', 'gear_curves.json')))['resonance'] if r['equip_level'] <= 100]
-    one = [150, 300, 600, 1200, 1800, 2700]; two = [100, 200, 450, 1000, 1550, 2400]; x = [10, 20, 30, 40, 50, 60]; L = {'Ruby': ('BaseAttackPercent',), 'Obsidian': ('BaseAttackPercent', 'DmgAddPercent', 1), 'Amethyst': ('BaseSpeedPercent', 'CritRatePercent', 2), 'Beryl': ('BaseMaxHpPercent',), 'Sapphire': ('BaseDefencePercent',), 'Moonstone': ('BaseDefencePercent', 'DmgReducePercent', 1), 'Citrine': ('BaseSpeedPercent',), 'Amber': ('BaseMaxHpPercent', 'CureAddPercent', 4)}
-    gems = [dict(n=n, id=i, on=[POS[p] for p in json.loads(con.execute('select InlayEquipPos from TbGemPartInfo where ClassId=?', (i + 1,)).fetchone()[0])], v=[[[L[n][0], (two if len(L[n]) > 1 else one)[t]]] + ([[L[n][1], x[t] * L[n][2]]] if len(L[n]) > 1 else []) for t in range(6)]) for n, i in GEMS]
-    inc = json.load(open(os.path.join(HERE, 'gear_income.json')))['ranks']['Expert']; fam = [dict(f=f, nk={101: 'Rubyheart', 103: 'Sakura', 104: 'Thor'}[f], sets=s, sh=sh, sn=sn, run=run, ids=[b + f for _, b in SLOT], cid=[[w + f, o + f] + [b + f for _, b in SLOT[2:]] for _, w, o in CLS], cn=[[con.execute('select name from items where id=?', (b + f,)).fetchone()[0] for b in (w, o, 22000, 22500, 23000)] for _, w, o in CLS], nm=[con.execute('select name from items where id=?', (b + f,)).fetchone()[0] for _, b in SLOT]) for f, (s, sh, sn, run) in FAM.items()]
-    mb, = {float(r['value_raw']) for r in csv.DictReader(open(os.path.join(S.SXS, 'data', 'level_props.csv'), encoding='utf-8-sig')) if r['class_id'] == '451' and r['level'] == str(LV) and r['prop'] == 'BaseElementMaster'}
+    res = [[r['equip_level'], r['prop'], r['value']] for r in json.load(open(released.path('sim_port/data/gear_curves.json')))['resonance'] if r['equip_level'] <= 100]
+    # gems: which slots a kind fits, what it gives per tier 1-15, and what a certain merge to the next tier takes (facts GSUP008/009)
+    gem = lambda i: (lambda pos, p: ([POS[x] for x in json.loads(pos)], json.loads(con.execute('select Props from TbEquipAttributesPropsInfo where Id=?', (p,)).fetchone()[0])[0]))(*con.execute('select InlayEquipPos,SpecialPropId from TbGemPartInfo where ClassId=?', (i,)).fetchone())
+    gems = [dict(n=n, id=i, on=gem(i + 1)[0], v=[sorted([[k, v] for k, v in gem(i + r)[1].items()], key=lambda x: x[0] not in BASEP) for r in range(1, 16)]) for n, i in GEMS]
+    gmg = [[r - 1, 1, m, c * (miss + 1 if rate < 10000 else 1), rate / 100] if hi else [r - 1, 1, m, c, 100] for r, c, m, hi, rate, miss in con.execute('select Rank,RequireCount,NeedMaterialRank,IsHighRankMerge,BaseRate,PercentMininum from TbGemMergeInfo order by Rank')]
+    inc = json.load(open(os.path.join(HERE, 'gear_income.json')))['ranks']['Expert']; fam = [dict(f=f, **{'from': FROM.get(f)}, nk={101: 'Rubyheart', 103: 'Sakura', 104: 'Thor'}[f], sets=s, sh=sh, sn=sn, run=run, ids=[b + f for _, b in SLOT], cid=[[w + f, o + f] + [b + f for _, b in SLOT[2:]] for _, w, o in CLS], cn=[[con.execute('select name from items where id=?', (b + f,)).fetchone()[0] for b in (w, o, 22000, 22500, 23000)] for _, w, o in CLS], nm=[con.execute('select name from items where id=?', (b + f,)).fetchone()[0] for _, b in SLOT]) for f, (s, sh, sn, run) in FAM.items()]
+    k20 = json.loads(con.execute("select OtherPropTypes from TbEquipTypeInfo where ItemType='Wand'").fetchone()[0]); av = {k: round(other[(100, k)] * 1.025) for k in k20}          # one line of a level 100 Mythic or Divine piece, average roll
+    # the second stats a slot can roll per class, with their weight (facts GR004)
+    sec = [[(lambda r: [[k, w] for k, w in zip(json.loads(r[0]), json.loads(r[1]))])(con.execute('select SecPropTypes,SecPropWeights from TbEquipInfo where ClassId=?', (b + 103,)).fetchone()) for b in (w, o, 22000, 22500, 23000)] for _, w, o in CLS]
+    mb, = {float(r['value_raw']) for r in csv.DictReader(open(released.path(released.path('data/level_props.csv')), encoding='utf-8-sig')) if r['class_id'] == '451' and r['level'] == str(LV) and r['prop'] == 'BaseElementMaster'}
     mult = [0, 1000, 2500, 4200, 6200, 8000, 9000]; pool = [[dict(id=r[0], n=r[1], q=min(r[2] - 1210, 5), mu=1 + mult[r[2] - 1210] / 1e4, mu2=1 + mult[r[8] - 1210] / 1e4, mc=r[3], cc=r[4], m=r[5], c=[x for x in json.loads(r[6]) if x in keys], sets=[int(x) for x in json.loads(r[7] or '{}')], k=[0, 2, 3, 4, 4, 4, 4][r[2] - 1210]) for r in con.execute('select e.ClassId,i.name,e.MainRankPropId,e.MainPropId,e.SecPropId,e.MainPropType,e.SecPropTypes,e.SuitId,e.SecRankPropId from TbEquipInfo e join items i on i.id=e.ClassId where e.ClassId between ? and ? and e.MainPropId in (1006,1506) order by e.ClassId desc', (b, b + 104))] for _, b in SLOT]
-    return dict(pool=pool, av2={k: other[(LV, k)] * 1.02 for k in ('Attack', 'MaxHp', 'Defence')}, mb=mb, gems=gems, inc=inc, fam=fam, four=FOUR, stats=STATS, basep=BASEP, base=base, rest=rest, items=items, worn=WORN, plus=PLUS, up=[0] + [up(p) for p in range(1, 101)], spr=spr, avg=avg, kinds=kinds, minlv=MINLV, cv={c: {p: [round(cur[c, l, p], 2) for l in range(MINLV, 101)] for (c1, l1, p) in cur if c1 == c and l1 == 100 and p in keys} for c in {c for c, _, _ in cur}}, sw=sw, events=[[k, n, t, a, b, r] for k, n, t, _, _, a, b, r in EVENTS], also=ALSO, sets=SETS, slots=[s for s, _ in SLOT], cost={k: [v.get('41300', 0), v.get('41301', 0), v.get('1', 0)] for k, v in con2.items()}, res=res)
+    # scrapping a piece: Raw and Refined Ore, or 20 shards of its set (facts GSUP001); what one such shard trades for at the standard price (TbTradingPostItemInfo, lots of 10)
+    ids = {p['id'] for q in pool for p in q} | {t['id'] for t in items} | {b + f for f in FAM for _, w, o in CLS for b in (w, o, 22000, 22500, 23000)}
+    ry = {i: [[int(k), n] for k, n in json.loads(v or '{}').items()] for i, v in con.execute('select ClassId,RecycleReward from TbItemInfo where ClassId in (%s)' % ','.join(map(str, ids)))}
+    unit = {i: p / n for i, p, n in con.execute('select ClassId,StandardPrice,TradeFixedCount from TbTradingPostItemInfo')}; shp = {i: unit[y[0][0]] for i, y in ry.items() if len(y) == 1 and y[0][0] in unit and y[0][1] == 20}
+    return dict(ry=ry, shp=shp, k20=k20, av=av, sec=sec, pool=pool, av2={k: other[(LV, k)] * 1.02 for k in ('Attack', 'MaxHp', 'Defence')}, mb=mb, gems=gems, gmg=gmg, inc=inc, fam=fam, four=FOUR, stats=STATS, basep=BASEP, base=base, rest=rest, items=items, worn=WORN, plus=PLUS, gem0=[dict(g=0, t=2), None, None, None, None], up=[0] + [up(p) for p in range(1, 101)], spr={0: spr}, avg=avg, kinds=kinds, minlv=MINLV, cv={c: {p: [round(cur[c, l, p], 2) for l in range(MINLV, 101)] for (c1, l1, p) in cur if c1 == c and l1 == 100 and p in keys} for c in {c for c, _, _ in cur}}, sw=sw, events=[[k, n, t, a, b, r] for k, n, t, _, _, a, b, r in EVENTS], also=ALSO, sets=SETS, slots=[s for s, _ in SLOT], cost={k: [v.get('41300', 0), v.get('41301', 0), v.get('1', 0)] for k, v in con2.items()}, res=res)
 
 
 CSS = A.CSS[A.CSS.index('.sh *'):A.CSS.index('/* the stone wall */')] + open(os.path.join(HERE, 'forge.css'), encoding='utf-8').read()
 
 
-def page():
-    D = data(); D['art'] = {t['id']: G.art(t['id']) for t in D['items']}; D['art'].update({i: G.art(i) for f in D['fam'] for q in f['cid'] for i in q}); D['art'].update({p['id']: G.art(p['id']) for q in D['pool'] for p in q}); D['ga'] = [[S.trim(f"items/{g['id'] + t + 1}") for t in range(6)] for g in D['gems']]; D['sh'] = {f['sh']: S.trim(f"items/{f['sh']}") for f in D['fam']}; D['em'] = {k: S.trim(f'monsters/{m}') for k, _, _, m, *_ in EVENTS}; D['cls'] = S.P3.data()['isl'][ISL]['cls']; D['mat'] = [S.trim(f'items/{i}') for i in (41300, 41301, 1)]; css = S.images() + CSS.replace('ROOM', room()).replace('GFX', url('gear_fx.webp')).replace('BETTER', url('gear_better.png')).replace('HOLEON', url('hole_on.png')).replace('HOLEOFF', url('hole_off.png')).replace('F1', F1).replace('F2', F2)
+def page(th=''):
+    D = data(); D['art'] = {t['id']: G.art(t['id']) for t in D['items']}; D['art'].update({i: G.art(i) for f in D['fam'] for q in f['cid'] for i in q}); D['art'].update({p['id']: G.art(p['id']) for q in D['pool'] for p in q}); D['ga'] = [[S.trim(f"items/{g['id'] + t + 1}") for t in range(15)] for g in D['gems']]; D['sh'] = {f['sh']: S.trim(f"items/{f['sh']}") for f in D['fam']}; D['em'] = {k: S.trim(f'monsters/{m}') for k, _, _, m, *_ in EVENTS}; D['cls'] = S.P3.data()['isl'][ISL]['cls']; D['mat'] = [S.trim(f'items/{i}') for i in (41300, 41301, 1, 2)]; D['yi'] = {k: S.trim(f'items/{k}') for y in D['ry'].values() for k, _ in y}; css = S.images() + CSS.replace('ROOM', room(th)).replace('GFX', url('gear_fx.webp')).replace('BETTER', url('gear_better.png')).replace('SHIRT', url('wd_shirt.png')).replace('CHECK', url('game_check.png')).replace('HOLEON', url('hole_on.png')).replace('HOLEOFF', url('hole_off.png')).replace('F1', F1).replace('F2', F2)
     ic = lambda c, on='', t='': f'<div class="ic{" on" if on else ""}"><i class="im {c}"></i>{on and f"<span>{on}{t}</span>"}</div>'; I = S.P3.data()['isl']
-    head = ('<div class="sbar"><div><span class="hm">' + HOME + '</span>' + ''.join(f'<button class="tb{" on" if i == 0 else ""}" data-tab="{i}">{n}</button>' for i, n in enumerate(('My gear', 'Sets'))) + '<div class="en"><button data-add="1">Add gear</button></div></div><div>'
+    head = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a>' + '<span class="tb on">My gear</span>' + '<div class="en"><button data-add="1">Add gear</button></div></div><div>'
             + ''.join(ic(f'ki{i}', I[i]['n'] if i == ISL else '', f'<small>Level {I[i]["cap"]}</small>') for i in range(8)) + '<u class="ln"></u>' + ''.join(f'<button class="ic cl" data-c="{i}" aria-label="{I[ISL]["cls"][i]}"><i class="im kem ke{ISL}{i}"></i><span>{I[ISL]["cls"][i]}</span></button>' for i in range(4)) + '<u class="ln"></u><div class="sg" id="sg"></div></div></div>')
-    return f'<style>{css}</style><div class="frg sh">{head}<div class="stg" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'forge.js'), encoding='utf-8').read()
+    return f'<style>{css}</style><div class="frg sh {th}">{head}<div class="stg" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'gear_store.js'), encoding='utf-8').read() + open(os.path.join(HERE, 'forge.js'), encoding='utf-8').read()
 
 
-BOARDS = [('Gear_Forge_L.dc.html', 'Gear · forge · day', page, 1440, 900)]
+BOARDS = [('Gear_Forge_L.dc.html', 'Gear · forge · day', page, 1440, 900), ('Gear_Forge_D.dc.html', 'Gear · forge · night', lambda: page('dk'), 1440, 900)]

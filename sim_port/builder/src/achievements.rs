@@ -28,6 +28,24 @@ fn rows_of<'a>(rows: &'a [Val], kind: &str) -> Vec<&'a Val> {
     out
 }
 
+/// The free track of the growth funds that are open from the start (T: groups with no activity, so not a season's),
+/// each step claimed at its player level, in the level award layout. A: the free track needs no purchase. Funds only
+/// open to a test server are left out; the paid track is not counted.
+pub fn growth_funds(w: &World) -> Vec<Val> {
+    let groups: Vec<i64> = w.d.t("TbActivityGrowthFundGroupInfo").rows.iter()
+        .filter(|g| g.get("ActivityId").i() == 0).map(|g| g.get("GroupId").i()).collect();
+    let funds: Vec<i64> = w.d.t("TbActivityGrowthFundInfo").rows.iter()
+        .filter(|f| groups.contains(&f.get("GroupId").i()) && !f.get("OpenCondition").has("ReleaseTypes"))
+        .map(|f| f.get("FundId").i()).collect();
+    w.d.t("TbActivityGrowthFundRewardInfo").rows.iter()
+        .filter(|r| funds.contains(&r.get("FundId").i()))
+        .map(|r| {
+            let items: Vec<Val> = r.get("Rewards").obj().iter().map(|(k, v)| arr![k.parse::<i64>().unwrap(), v.clone()]).collect();
+            arr![r.get("TargetVal").i(), 0i64, 1i64, Val::Arr(items)]
+        })
+        .collect()
+}
+
 /// [[player level, repeat step (0 = once), repeat count, [[item, count]]]]. A group's row with a CycleCount is claimed
 /// once at its own level; the rows after it with an increment take turns, CycleCount rounds of them.
 pub fn level_achievements(w: &World) -> Val {

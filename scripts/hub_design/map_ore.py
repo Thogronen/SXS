@@ -1,10 +1,11 @@
 """Refined Ore (node 8024) -> map_ore.json: how a game tile becomes a square on the map, the most at once per island, the icon. python map_ore.py
 It has no spots at all, only areas that list refresh group 11 (facts PL043, PL055); where it is comes from the live reader."""
+import released
 import base64, io, json, os, sqlite3
 from PIL import Image
 from mapart import M, ISLES
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, '..', '..', 'data'); ro = lambda p: sqlite3.connect('file:' + os.path.join(D, p).replace('\\', '/') + '?mode=ro', uri=True)
-MAPS = json.load(open(os.path.join(H, 'out', 'mapref', 'MAPS.json'), encoding='utf-8')); W = json.load(open(os.path.join(H, 'map_data.json'), encoding='utf-8')); sxs = ro('sxs.db')
+MAPS = json.load(open(os.path.join(H, 'out', 'mapref', 'MAPS.json'), encoding='utf-8')); W = json.load(open(os.path.join(H, 'map_data.json'), encoding='utf-8')); sxs = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
 
 
 def ore(i, m):

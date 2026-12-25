@@ -4,12 +4,19 @@
 import fs from "node:fs"; import { execFileSync } from "node:child_process"; import { buildModel, runFight } from "./engine_rules.mjs";
 const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"), OUT = process.env.RULES_OUT ? process.env.RULES_OUT.replace(/\\/g, "/").replace(/\/?$/, "/") : here + "out/";
 const data = JSON.parse(fs.readFileSync(here + "../data/sxs_sim.json", "utf8")), rules = JSON.parse(fs.readFileSync(OUT + "rules_surv.json", "utf8"));
+// This file tests mechanics, one Technique of any tier on a low-rank character: with the curve by skill tier (facts SL003) a Legend-tier row one-shots every
+// enemy and no difference shows. So every row reads the first curve here (and the Rust run below gets the same rows).
+delete rules.group_curve;
+const RULES_FILE = OUT + "rules_kit_test.json"; fs.writeFileSync(RULES_FILE, JSON.stringify(rules));
 data.player.stats.BlockPercent = .3; data.player.stats.MaxHp *= 12;           // a sheet that blocks and lives long enough to be hit often
 const stages = Object.keys(data.stages), T = 12, seeds = [101, 102, 103], all = [];
 const M1 = buildModel(data, rules);
 const low = JSON.parse(JSON.stringify(data)); low.player.stats.MaxHp /= 6; const allLow = [];          // a sheet with normal HP, for what needs big hits or little HP left
 const without = (id, keys, sheet = data) => { const sec = id >= 10500 ? "charms" : "skills", row = { ...rules[sec][id] }; for (const k of keys) delete row[k]; if (keys.includes("on_strike")) row.on_strike = []; return buildModel(sheet, { ...rules, [sec]: { ...rules[sec], [id]: row } }); };
-const play = (M, b, c, keep, sd = seeds) => { const o = { dealt: 0, taken: 0, hp: 0, dead: 0 }; for (const st of stages) for (const seed of sd) { const r = runFight(M, b, c, st, seed, T); if (keep) (M.data === low ? allLow : all).push({ c: { build: b, charms: c, stage: st, seed, turns: T }, r }); o.dealt += r[0]; o.hp += r[3]; o.dead += r[4] > 0; o.taken += r[5]; } return o; };
+// Checks that need the extra damage to land on a living enemy (a dead one takes none): monsters with three times the HP, and the turns given here (long enough to wear one low, not to kill all).
+const tough = JSON.parse(JSON.stringify(data)); for (const s of Object.values(tough.stages)) for (const k of s.kinds) k.stats.MaxHp *= 3; const allTough = [];
+const TOUGH = new Map([[10121, 12], [10201, 40], [10645, 12]]);
+const play = (M, b, c, keep, sd = seeds, T = 12) => { const o = { dealt: 0, taken: 0, hp: 0, dead: 0 }; for (const st of stages) for (const seed of sd) { const r = runFight(M, b, c, st, seed, T); if (keep) (M.data === low ? allLow : M.data === tough ? allTough : all).push({ c: { build: b, charms: c, stage: st, seed, turns: T }, r }); o.dealt += r[0]; o.hp += r[3]; o.dead += r[4] > 0; o.taken += r[5]; } return o; };
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 const pc = (a, b) => (100 * (a / b - 1)).toFixed(1) + "%", nm = i => (rules.skills[i] || rules.charms[i]).name;
 // [id, keys taken out, build, other Charms, what must hold (with, without), text, build where the mechanic has nothing to work on: must change nothing]
@@ -68,7 +75,7 @@ const rows = [
   [10196, ["kit"], [10196, 10197], [], more("dealt"), "7% more per Charge used", [10196]],
   [10197, ["kit"], [10196, 10197], [], more("dealt"), "one Charge per hit", [10197]],
   [10198, ["kit"], [10198, 10138], [], less("taken"), "hits on enemies with Cold give Rimeward: less damage taken", [10198]],
-  [10201, ["kit"], [10201], [], more("dealt"), "50% more on enemies below 30% HP"],
+  [10201, ["kit"], [10201, HIT], [], more("dealt"), "50% more on enemies below 30% HP"],
   [10694, ["kit"], [LIGHT, 10107, 10137], [10635], more("dealt"), "Charge for every second Light Technique", [HIT]],
   [10694, ["heals"], [10196, 10197], [], more("hp"), "heals when 5 or more Charge are used at once", [HIT]],
   [10695, ["kit"], [SH], [10590], (a, b) => a.dealt > b.dealt && a.hp > b.hp, "shield below 40% HP once, hits and may Stun when it goes"],
@@ -169,10 +176,10 @@ const L1 = buildModel(low, rules);
 const MANY = new Set([10165, 10670]), many = Array.from({ length: 100 }, (_, i) => 101 + i);   // small effects that three seeds cannot tell from noise: averaged over 100 (the Rust comparison keeps the three)
 for (const [id, keys, b, c, want, txt, none, lowHp] of rows) {
   if (!(rules.skills[id] || rules.charms[id])) { ok(false, id + " has no row"); continue; }
-  const ch = id >= 10500 ? [id, ...c] : c, M0 = without(id, keys, lowHp ? low : data); let a = play(lowHp ? L1 : M1, b, ch, true), z = play(M0, b, ch);
+  const ch = id >= 10500 ? [id, ...c] : c, M0 = without(id, keys, TOUGH.has(id) ? tough : lowHp ? low : data), MW = TOUGH.has(id) ? buildModel(tough, rules) : lowHp ? L1 : M1; const n = TOUGH.get(id) ?? 12; let a = play(MW, b, ch, true, seeds, n), z = play(M0, b, ch, false, seeds, n);
   if (MANY.has(id)) { a = play(lowHp ? L1 : M1, b, ch, false, many); z = play(M0, b, ch, false, many); }
   let t = `${id} ${nm(id)}: ${txt} (dealt ${z.dealt ? pc(a.dealt, z.dealt) : Math.round(a.dealt)}, taken ${pc(a.taken, z.taken)}, HP left ${z.hp ? pc(a.hp, z.hp) : a.hp})`, good = want(a, z);
-  if (none) { const p = play(M1, none, ch), q = play(M0, none, ch), same = p.dealt === q.dealt && p.taken === q.taken && p.hp === q.hp; good = good && same; t += same ? "; changes nothing without its condition" : `; CHANGES something without its condition (dealt ${pc(p.dealt, q.dealt)}, taken ${pc(p.taken, q.taken)})`; }
+  if (none) { const p = play(TOUGH.has(id) ? MW : M1, none, ch, false, seeds, n), q = play(M0, none, ch, false, seeds, n), same = p.dealt === q.dealt && p.taken === q.taken && p.hp === q.hp; good = good && same; t += same ? "; changes nothing without its condition" : `; CHANGES something without its condition (dealt ${pc(p.dealt, q.dealt)}, taken ${pc(p.taken, q.taken)})`; }
   ok(good, t);
 }
 // the enemies' knockback (Wild Stampede) and counterattack stance (Momentum Backlash), and the Charms that answer them
@@ -202,10 +209,11 @@ for (const s of Object.values(rules.skills).filter(s => s.slices)) {
   const r = runFight(buildModel(d, rules), [10003], [], "far", 101, T); ok(r[0] > 0, `Water Assault alone against one enemy: ${Math.round(r[0])} damage`); }
 // Rust plays the same fights
 const exe = process.env.RULES_PARITY_EXE || here + "../rust/target/release/rules_parity.exe"; let bad = 0;
-for (const [sheet, list] of [[data, all], [low, allLow], [still, allStill]]) {
+for (const [sheet, list] of [[data, all], [low, allLow], [tough, allTough], [still, allStill]]) {
   const dir = fs.mkdtempSync((process.env.TEMP || "/tmp") + "/kit-"); fs.writeFileSync(dir + "/sim.json", JSON.stringify(sheet)); fs.writeFileSync(dir + "/cases.json", JSON.stringify(list.map(x => x.c)));
-  const out = execFileSync(exe, [dir + "/sim.json", OUT + "rules_surv.json", dir + "/cases.json"], { maxBuffer: 1 << 28 }).toString().trim().split("\n").map(l => l.split(" ").map(Number)); fs.rmSync(dir, { recursive: true });
-  bad += list.filter((x, i) => { const d = x.r.some((v, k) => v !== out[i][k]); if (d && process.env.SHOW) console.log("differs", JSON.stringify(x.c), x.r.join(" "), "|", out[i].join(" ")); return d; }).length;
+  const out = execFileSync(exe, [dir + "/sim.json", RULES_FILE, dir + "/cases.json"], { maxBuffer: 1 << 28 }).toString().trim().split("\n").map(l => l.split(" ").map(Number)); fs.rmSync(dir, { recursive: true });
+  bad += list.filter((x, i) => { const d = x.r.kill !== out[i].at(-1) || x.r.some((v, k) => v !== out[i][k]); if (d && process.env.SHOW) console.log("differs", JSON.stringify(x.c), x.r.join(" "), "|", out[i].join(" ")); return d; }).length;
 }
-ok(bad === 0, `Rust: ${all.length + allLow.length + allStill.length - bad} of ${all.length + allLow.length + allStill.length} of these fights identical`);
+const played = all.length + allLow.length + allTough.length + allStill.length;
+ok(bad === 0, `Rust: ${played - bad} of ${played} of these fights identical`);
 console.log(fails ? fails + " failed" : "all ok"); process.exitCode = fails ? 1 : 0;

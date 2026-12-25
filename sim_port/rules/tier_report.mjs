@@ -1,7 +1,7 @@
 // Reads out\tier_list.json (tier_list.mjs), adds each top build's score at every rank level, writes out\tier_list.md (report) and updates out\tier_list.json (site data).
 //   node tier_report.mjs [out]
 import fs from "node:fs";
-import { buildModel, rankedRules, runFight } from "./engine_rules.mjs"; import { scenarioGroups } from "./search_rules.mjs";
+import { buildModel, rankedRules, runFight, rankScore } from "./engine_rules.mjs"; import { scenarioGroups } from "./search_rules.mjs";
 const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"), OUT = here + (process.argv[2] || "out") + "/";
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : (process.argv[i + 1] ?? true); };
 const T = JSON.parse(fs.readFileSync(OUT + "tier_list.json", "utf8"));
@@ -48,7 +48,7 @@ const allGroups = scenarioGroups(M(6));
 const GROUPS = {};
 for (const [cls, C] of Object.entries(T.classes)) for (const L of Object.values(C.levels)) for (const g of Object.keys(L.groups)) if (allGroups[g]) GROUPS[g] = allGroups[g];
 const gmean = xs => Math.exp(xs.reduce((a, x) => a + Math.log(Math.max(x, 1e-9)), 0) / xs.length);
-const score = (rank, b, g, p, seeds = T.meta.metric_seeds) => gmean(GROUPS[g].map(st => { let s = 0; for (let k = 0; k < seeds; k++) { const r = runFight(M(rank), b.order.map(n => ids[n]), b.charms.map(n => ids[n]), st, 100 + k, 12, { suppressionMult: suppressionMult(st) }); s += r[3] <= 0 ? r[0] * (1 - p) : r[0]; } return s / seeds; }));
+const score = (rank, b, g, p, seeds = T.meta.metric_seeds) => gmean(GROUPS[g].map(st => { let s = 0; for (let k = 0; k < seeds; k++) { const r = runFight(M(rank), b.order.map(n => ids[n]), b.charms.map(n => ids[n]), st, 100 + k, 12, { suppressionMult: suppressionMult(st) }); s += rankScore(r[3] <= 0 ? r[0] * (1 - p) : r[0], r.kill, 12); } return s / seeds; }));
 const f0 = x => Math.round(x).toLocaleString("en-US"), pc = (x, d = 1) => (x >= 0 ? "+" : "") + x.toFixed(d) + "%";
 // provenance of a skill row: table-verified if every parameter is db / db-entity / derived; description-stated if one comes from the item text; assumed if one is hand / assumed
 function basis(name) {

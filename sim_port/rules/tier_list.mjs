@@ -8,7 +8,7 @@
 //  5. rank sensitivity: the best build of the lowest rank level, each skill / charm raised alone to the higher levels (gain in score), all at once.
 //  6. charm variants per build: score with default charms, score with best charm swap set.
 import fs from "node:fs"; import os from "node:os";
-import { buildModel, rankedRules, runFight, newFight } from "./engine_rules.mjs";
+import { buildModel, rankedRules, runFight, newFight, rankScore } from "./engine_rules.mjs";
 import { scenarioGroups } from "./search_rules.mjs"; import { createSearchPool } from "./search_pool.mjs";
 const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : (process.argv[i + 1] ?? true); };
@@ -94,7 +94,7 @@ function evalBuild(sp, order, charms, group, p, seeds = METRIC_SEEDS) {
     let sum = 0; if (!maxhp) maxhp = newFight(M, oid, cid, st).ctx.A.MaxHp;
     for (let k = 0; k < seeds; k++) {
       const r = runFight(M, oid, cid, st, 100 + k, 12, { suppressionMult: suppressionMult(st) }), d = r[3] <= 0;
-      sum += d ? r[0] * (1 - p) : r[0]; dead += d; taken += r[5]; c4 += r[1] / stageHp[st]; c12 += r[0] / stageHp[st]; n++;
+      sum += rankScore(d ? r[0] * (1 - p) : r[0], r.kill, 12); dead += d; taken += r[5]; c4 += r[1] / stageHp[st]; c12 += r[0] / stageHp[st]; n++;
     }
     per.push(sum / seeds);
   }

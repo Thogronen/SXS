@@ -4,7 +4,7 @@
 //  * the stage groups (a scenario group = a list of stage names) are a parameter, so one run can rank packs, bosses and shielded targets separately;
 //  * the objective is a parameter (see score()).
 // Model output is NOT verified against the real game: scores are expected values of the model, not measurements.
-import { runFight, Rng, buildModel, rankedRules, rankSpec } from "./engine_rules.mjs";
+import { runFight, Rng, buildModel, rankedRules, rankSpec, rankScore, beats } from "./engine_rules.mjs";
 
 // Objective. Per fight, from the engine result [dealt, early, missed, hpLeft, deathTurn, taken]:
 //   damage:    score = dealt                                   (total damage over the fight, as before)
@@ -16,10 +16,10 @@ export function makeScore(M, obj = { kind: "damage" }) {
   if (obj.kind === "survival") {
     if (!M.surv) throw new Error("objective survival needs the survival rules (rules_surv.json)");
     const f = 1 - (obj.death_penalty ?? 0.5);
-    return r => (r[3] <= 0 ? r[0] * f : r[0]);
+    return (r, turns) => rankScore(r[3] <= 0 ? r[0] * f : r[0], r.kill, turns);
   }
   if (obj.kind !== "damage") throw new Error("unknown objective " + obj.kind);
-  return r => r[0];
+  return (r, turns) => rankScore(r[0], r.kill, turns);
 }
 
 export class Runner {            // runs fights in this thread, memoises identical jobs
@@ -28,7 +28,7 @@ export class Runner {            // runs fights in this thread, memoises identic
     return jobs.map(j => {
       const key = j.o.join(",") + "|" + j.c.join(",") + "|" + j.st + "|" + j.seed + "|" + j.turns;
       let v = this.memo.get(key);
-      if (v === undefined) { v = this.score(runFight(this.M, j.o, j.c, j.st, j.seed, j.turns, this.rounds ? { rounds: this.rounds } : {})); this.memo.set(key, v); this.fights++; } else this.hits++;
+      if (v === undefined) { v = this.score(runFight(this.M, j.o, j.c, j.st, j.seed, j.turns, this.rounds ? { rounds: this.rounds } : {}), j.turns); this.memo.set(key, v); this.fights++; } else this.hits++;
       return v;
     });
   }
@@ -93,7 +93,10 @@ export function* recommendGen(M, req, rt) {
   const S = M.data.search, ids = S.ids, names = Object.fromEntries(Object.entries(ids).map(([k, v]) => [v, k]));
   const toId = x => typeof x === "number" ? x : ids[x];
   const mode = req.mode || "fast", seed = req.seed ?? 1;
-  const poolIds = (req.pool || S.pool).map(toId), charms = (req.charms || S.equipped).map(toId), charmPool = (req.charm_pool || S.charm_pool).map(toId);
+  // only what the character can own: rows of a class above its rank are left out (rules.char_rank, extract_rules.py)
+  const owns = id => !(((M.rules.skills[id] || M.rules.charms[id] || {}).class_rank || 0) > (M.rules.char_rank || 99));
+  const poolIds = (req.pool || S.pool).map(toId).filter(owns), charms = (req.charms || S.equipped).map(toId).filter(owns), charmPool = (req.charm_pool || S.charm_pool).map(toId).filter(owns);
+  if (poolIds.length < 4) throw new Error("fewer than 4 Techniques the character can own at rank " + M.rules.char_rank);
   const groups = req.groups === "scenario" ? scenarioGroups(M) : (req.groups || S.groups);
   const P = (req.modes || S.modes)[mode] || S.modes.fast, exact = mode === "exact", rng = new Rng(seed);
   const cost = req.cost || S.cost, gseed = req.group_seeds || S.group_seeds, n = poolIds.length;
@@ -142,7 +145,7 @@ export function* recommendGen(M, req, rt) {
         return { key: l, orders: nb, charms, stages: groups[l], seeds: osd, turns: 12 };
       });
       const res = yield* batch(rt, cost, reqs);
-      for (const r of reqs) { const sc = res.get(r.key); if (!sc.length) continue; let b = 0; sc.forEach((v, i) => { if (v > sc[b]) b = i; }); if (sc[b] > osc[r.key] * 1.01) { cur[r.key] = r.orders[b]; osc[r.key] = sc[b]; } }
+      for (const r of reqs) { const sc = res.get(r.key); if (!sc.length) continue; let b = 0; sc.forEach((v, i) => { if (v > sc[b]) b = i; }); if (beats(sc[b], osc[r.key], 0.01)) { cur[r.key] = r.orders[b]; osc[r.key] = sc[b]; } }
     }
     for (const l of labs) order[l] = cur[l];
   }
@@ -166,7 +169,7 @@ export function* recommendGen(M, req, rt) {
     for (const l of active) {
       const tot = short[l].map(a => [a, v.get(l + "#" + a.join(","))[0]]).sort((x, y) => y[1] - x[1]);
       if (rnd === 0) swaps[l] = tot.slice(0, 3);
-      if (tot[0][1] > ref[l] * 1.01) { cur[l] = tot[0][0].slice(); ref[l] = tot[0][1]; nxt.add(l); }
+      if (beats(tot[0][1], ref[l], 0.01)) { cur[l] = tot[0][0].slice(); ref[l] = tot[0][1]; nxt.add(l); }
     }
     active = nxt; if (!active.size) break;
   }

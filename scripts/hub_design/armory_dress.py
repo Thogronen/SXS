@@ -1,6 +1,7 @@
 """Armor worn on a body (Gear page). The game has no worn version of helmets, armor and boots, only their item pictures, so those are fitted here onto the game's own character rig.
 A mannequin is the same rig without face and hair, in linen. Staffs, swords and off-hands are the game's own held looks (TbEquipInfo.AppendAppearanceItemId).
 figure(pieces, who) -> picture; feet stand at AT (share of width / height). python armory_dress.py = test sheet in out/."""
+import released
 import os, sys, csv, json, sqlite3
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -45,8 +46,8 @@ def held(i):
     """the held look of a weapon, tip up"""
     if i in _w: return _w[i]
     import weapons_home as W
-    con = sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs_public.db') + '?mode=ro', uri=True); a = str(con.execute('select AppendAppearanceItemId from TbEquipInfo where ClassId=?', (i,)).fetchone()[0])
-    s = next(r['skin'].split('/')[0] for r in csv.DictReader(open(os.path.join(SXS, 'data', 'cosmetics.csv'), encoding='utf-8-sig')) if r['item_id'] == a); main = s.startswith('p')
+    con = sqlite3.connect('file:' + released.path('data/sxs_public.db') + '?mode=ro', uri=True); a = str(con.execute('select AppendAppearanceItemId from TbEquipInfo where ClassId=?', (i,)).fetchone()[0])
+    s = next(r['skin'].split('/')[0] for r in csv.DictReader(open(released.path(released.path('data/cosmetics.csv')), encoding='utf-8-sig')) if r['item_id'] == a); main = s.startswith('p')
     kind = s.split('_')[1]; clip = ('100/100_loop' if kind == '100' else '200/200_loop') if main else {'11': '100_11_loop_A', '12': '100_12_loop_A', '21': '200_21_loop_A', '22': '200_22_loop_A'}[kind]
     _w[i] = W.picture('pweapon' if main else 'sweapon', s, clip, 1.6); return _w[i]
 

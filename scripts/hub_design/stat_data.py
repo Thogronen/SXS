@@ -3,13 +3,14 @@
 Per island: the secondary stats (crit, block, Accuracy, crit resist, damage cuts, masteries, effect hit / resist) of the monsters that are really on that island
 (its region bosses, at the region's level and rank), written as ratios so they can be put on the fight engine's test monsters. Per class line and island: class bonuses.
   python scripts\\hub_design\\stat_data.py            (also re-extracts the fight rules, every skill at Legendary)"""
+import released
 import csv, json, os, re, sqlite3, statistics, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); OUT = os.path.join(HERE, 'stat_data'); os.makedirs(OUT, exist_ok=True)
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import battle_sim as bs
-con = sqlite3.connect('file:' + os.path.join(ROOT, 'data', 'sxs.db') + '?mode=ro', uri=True)
-ISL = json.load(open(os.path.join(ROOT, 'data', 'region_characters.json')))['islands']
-REGIONS = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'entities', 'region_requirements.csv'), encoding='utf-8-sig')))
+con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
+ISL = json.load(open(released.path('data/region_characters.json')))['islands']
+REGIONS = list(csv.DictReader(open(released.path('data/entities/region_requirements.csv'), encoding='utf-8-sig')))
 PCT = ['CritRatePercent', 'CritAvoidPercent', 'CritPowerPercent', 'BlockPercent', 'BlockAvoidPercent', 'BlockValuePercent', 'DmgAddPercent', 'DmgReducePercent', 'PlayerDmgAddScale',
        'PlayerDmgReduceScale', 'MonsterDmgAddScale', 'MonsterDmgReduceScale', 'PlayerSkillDmgReduceScale', 'ProSkillDmgReduceScale']
 RATIO = {'ElementMaster': 'BaseElementMaster', 'ElementResistance': 'BaseElementResistance', 'KongFuMaster': 'BaseKongFuMaster', 'KongFuResistance': 'BaseKongFuResistance',
@@ -57,7 +58,7 @@ def classes():
 
 if __name__ == '__main__':
     C = classes(); json.dump(dict(islands=[profile(i) for i in range(8)], classes=C), open(os.path.join(OUT, 'profiles.json'), 'w'), indent=0)
-    env = dict(os.environ, SXS_RANK='6', SXS_SIM_DATA=os.path.join(ROOT, 'sim_port', 'data', 'sxs_sim_scen.json'), RULES_OUT=OUT, PYTHONDONTWRITEBYTECODE='1')
+    env = dict(os.environ, SXS_RANK='6', SXS_SIM_DATA=released.path('sim_port/data/sxs_sim_scen.json'), RULES_OUT=OUT, PYTHONDONTWRITEBYTECODE='1')
     subprocess.run([sys.executable, os.path.join(ROOT, 'sim_port', 'rules', 'extract_rules.py')], env=env, check=True, stdout=subprocess.DEVNULL)
     # each class's Techniques and Charms (its own and those of the classes before it) that the engine can play, for the play-style search
     R = json.load(open(os.path.join(OUT, 'rules_surv.json'), encoding='utf-8')); P = {p: (json.loads(s or '[]'), pre) for p, s, pre in con.execute('select Profession, Skills, PrePro from TbProfessionBaseInfo')}

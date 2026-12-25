@@ -233,12 +233,12 @@ def sources(cid):
         elif table == "TbDemonKingTopInfo":
             out.append("Demon King ranking reward")
         elif table == "TbFixedRewardInfo":
-            out.append("a one-off reward (which one not traced)")
+            out.append("a one-off reward")
     if chests:
         order = "I II III IV V VI VII VIII".split()
         out.append("pick from Special Relic Selection Chest %s (shop, 1200 Auroradrasil Energy)"
                    % ", ".join(sorted(set(chests), key=order.index)))
-    return "; ".join(dict.fromkeys(out)) or "no source in the game tables"
+    return "; ".join(dict.fromkeys(out)) or "source not known yet"
 
 
 def special_relics():

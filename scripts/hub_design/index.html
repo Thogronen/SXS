@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>SxS hub</title>
+<p><a href="out/project/You_Home_L.dc.html">Home</a> · <a href="out/project/Map_Gather_L.dc.html">Map, gather</a></p>
+<script>
+// The way in on this computer: from here on the map is yours (no examples, keeps your marks in this browser). index.html#map opens the map at once.
+try { localStorage.setItem('sxs.mine', '1'); } catch (e) {}
+location.replace('out/project/' + (location.hash === '#map' ? 'Map_Gather' : 'You_Home') + '_L.dc.html');
+</script></html>

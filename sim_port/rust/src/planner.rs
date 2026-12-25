@@ -40,6 +40,23 @@ impl Policy {
 /// (505 of 10,000), Molly is 150 of 505 in it, shop 51 is 1 of her 3 shops.
 pub(crate) const MERCH_VISIT: f64 = 0.0505 * (150.0 / 505.0) / 3.0;
 
+/// Homes visited a day (A: the tables say how often a home has a shop, not how often a player visits one).
+const HOMES_A_DAY: f64 = 1.0;
+
+/// Players' blessing cards received a day (A: not in the tables; the tables only cap the rewarded ones).
+pub(crate) const CARDS_IN_A_DAY: f64 = 1.0;
+
+/// Whether today's visits meet this home visit offer. Each home rolls one good and discount or nothing
+/// (T: TbHomeVisitShopInfo weights, VisitShopActivePercent); the rolls are spread evenly instead of drawn at
+/// random, so every offer turns up as often as its chance says.
+fn visit_met(day: u32, o: &model::DawnOffer) -> bool {
+    let seen = |d: u32| (d as f64 * HOMES_A_DAY).floor() as u64;
+    (seen(day.saturating_sub(1))..seen(day)).any(|k| {
+        let roll = ((k + 1) as f64 * 0.618_033_988_749_895).fract();
+        roll >= o.from && roll < o.from + o.chance
+    })
+}
+
 /// What an offer costs right now and how many it gives, or None when it is not on offer to this account today.
 /// `bought` is how often it was bought today.
 fn on_offer(s: &State, o: &model::DawnOffer, bought: i64) -> Option<(f64, f64)> {
@@ -48,6 +65,13 @@ fn on_offer(s: &State, o: &model::DawnOffer, bought: i64) -> Option<(f64, f64)> 
             // on offer every 1/chance days, once
             let d = s.day as f64;
             (bought == 0 && (d * o.chance).floor() > ((d - 1.0) * o.chance).floor()).then_some((o.price, o.count))
+        }
+        "visit" => {
+            // A: visits open with the daily tasks (the tables' own unlock level is not found)
+            if bought > 0 || s.level() < model::model().tr.consts.daily_level || !visit_met(s.day, o) { return None; }
+            let week = |d: u32| (d.max(1) - 1) / 7;
+            let made = s.history.iter().filter(|h| week(h.0) == week(s.day) && h.1.ends_with("(home visit)")).count();
+            (made < o.weekly).then_some((o.price, o.count))
         }
         "merchant" => {
             let met = (s.merch_rolls * MERCH_VISIT * o.chance).floor() as usize;

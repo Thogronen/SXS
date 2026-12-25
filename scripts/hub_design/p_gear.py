@@ -1,7 +1,8 @@
+import released
 import json
 from core import *
 
-GC = json.load(open(os.path.join(SXS, 'sim_port/data/gear_curves.json'), encoding='utf-8'))
+GC = json.load(open(released.path('sim_port/data/gear_curves.json'), encoding='utf-8'))
 RANKS = {'Silver': 'Expert', 'Gold': 'Champion', 'Saint': 'Master', 'Legend': 'Paragon', 'Angel': 'Saint', 'Godtouched1': 'Ethereal I'}
 REC = {'Repression': '2-piece pick', 'Divination': '4-piece pick', 'Scorch': '4-piece alt'}
 LOAD = [('Main', 20600, 90), ('Off-Hand', 25000, 88), ('Helmet', 22100, 90), ('Armor', 22600, 86), ('Boots', 23100, 90)]

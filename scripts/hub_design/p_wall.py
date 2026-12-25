@@ -1,5 +1,6 @@
 """Gear page, third picture (24 Dec, user: the armory wall, all five pieces of each family on display, readable; no mannequins): castle wall with six displays, on the right your own five pieces, large.
 Pieces as clothes on the character (`armory_dress.py`, `armory_clothes.py`) were tried and dropped by the user. Set texts and helpers come from p_armory. Still a picture: nothing clicks."""
+import released
 import json, math, os, random, sqlite3
 import p_setup as S, p_shrine as A, p_armory as G
 from p_one import url
@@ -48,7 +49,7 @@ CSS = A.CSS[A.CSS.index('.sh *'):A.CSS.index('/* the stone wall */')] + """
 
 
 def page(isl, row, cls, line, fight):
-    con = sqlite3.connect('file:' + os.path.join(S.SXS, 'data', 'sxs_public.db') + '?mode=ro', uri=True); lv = S.P3.data()['isl'][isl]; cap = lv['cap']; off = G.OFF[row]; main = 20500 if row in ('Sorcerer', 'Sage') else 20000
+    con = sqlite3.connect('file:' + released.path('data/sxs_public.db') + '?mode=ro', uri=True); lv = S.P3.data()['isl'][isl]; cap = lv['cap']; off = G.OFF[row]; main = 20500 if row in ('Sorcerer', 'Sage') else 20000
     worth = json.load(open(os.path.join(G.HERE, 'line_worth.json')))[f'{isl}|{line}|{fight}']; names = dict(con.execute('select SuitId,SuitName_en from TbEquipSuitInfo'))
     fam = [(f, [int(k) for k in json.loads(con.execute('select SuitId from TbEquipInfo where ClassId=?', (22000 + f,)).fetchone()[0])]) for f in (131, 132, 133, 134, 135, 137)]; on = {23}; full = {23}
     def bon(s): a, b = G.SETS[s]; return f'<div class="bn{" on" if s in on else ""}"><b>2</b><span>{a}</span></div><div class="bn{" on" if s in full else ""}"><b>4</b><span>{b}</span></div>'

@@ -3,10 +3,11 @@ Counts: scripts/gift_income.py (facts PL090/PL091) plus the Crucible of Hieromon
 Per day: the daily task gift (800), the Vault's free refresh (28), the weekly task (2 Epic = 1,600 a week), the Crucible's score rewards. Once: talks, free events, stages, achievements, the Crucible's first-clear gift per boss.
 Not counted: bought gifts, commissions (they go to whoever posted the order), dated events.
 Assumed: the Crucible is open from day 2 and played daily at SCORE of the boss's HP; achievements and Demon Battlefield stages spread over the first four islands by days; companion adventures on Aethyris (season 3); every gift goes to someone who likes it (x1.25)."""
+import released
 import collections, contextlib, io, os, sqlite3, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); os.chdir(ROOT); sys.path.insert(0, 'scripts')
 with contextlib.redirect_stdout(io.StringIO()): import gift_income as G
-db = sqlite3.connect('file:data/sxs.db?mode=ro', uri=True)
+db = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
 SCORE = 2500  # best damage share of the boss, 10,000 = beaten
 RANKS = ['Blackiron', 'Bronze', 'Silver', 'Gold', 'Saint', 'Legend', 'Angel', 'Godtouched1']
 DAYS = [3, 8, 35, 67, 101, 101, 101, 101]; END = [sum(DAYS[:i + 1]) for i in range(8)]

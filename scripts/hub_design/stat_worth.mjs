@@ -6,10 +6,9 @@
 // "Better" = damage done in the round limit, halved if you die. Averaged over many slightly different characters and foe strengths.
 // A round is the measured fight-wide round (facts RT003-RT006), counted by the engine. Assumed: the gear states below. Stages that count your own turns (RT001) are not this case.
 import fs from "node:fs"; import os from "node:os"; import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads"; import { fileURLToPath } from "node:url";
-import { buildModel, runFight } from "../../sim_port/rules/engine_rules.mjs"; import { makeScore, recommend } from "../../sim_port/rules/search_rules.mjs";
+import { buildModel, runFight } from "../../sim_port/rules/engine_rules.mjs"; import { makeScore, recommend } from "../../sim_port/rules/search_rules.mjs"; import { islandRules, character, GROUPS } from "./island.mjs";
 const HERE = fileURLToPath(new URL(".", import.meta.url)), rd = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const LINES = ["Shushi", "Xianzhe", "Huwei", "Doushi"], EL = ["Wind", "Water", "Fire", "Light", "Dark"];
-const GROUPS = { boss: ["Golem", "boss: Sylvanwolf Chieftain", "boss: Spider Queen", "boss: Chaos Hound", "boss: Yamata no Orochi"], packs: ["farm wolves", "farm rider pack", "slime boss pack", "pack: Rockwolf pair", "pack: Feywolf riders"], arena: ["boss: Fallen Hero", "shield: Shielded Wolf Warrior"] };
 const PT = k => [k, 0.05], RT = (k, b) => [k, 0.05, b];
 const T = { ATK: ["Attack", 1.1, "x"], HP: ["MaxHp", 1.1, "x"], DEF: ["Defence", 1.1, "x"], SPD: ["Speed", 1.1, "x"], dmgAdd: PT("DmgAddPercent"), dmgRed: PT("DmgReducePercent"), crit: PT("CritRatePercent"), critPow: PT("CritPowerPercent"),
   critRes: PT("CritAvoidPercent"), block: PT("BlockPercent"), pierce: PT("BlockAvoidPercent"), blockPow: PT("BlockValuePercent"), cure: PT("CureAddPercent"),
@@ -18,34 +17,17 @@ const T = { ATK: ["Attack", 1.1, "x"], HP: ["MaxHp", 1.1, "x"], DEF: ["Defence",
 const median = a => { const s = [...a].sort((x, y) => x - y); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2; };
 const rnd = seed => { let x = (seed * 7919 + 13) % 2147483647; return () => (x = (x * 48271) % 2147483647) / 2147483647; };
 
-// one character (class, island, gear state, small random differences) and the test monsters wearing that island's secondary stats
+// one character (class, island, gear state, small random differences) and the test monsters of that island
 function world(W, j, jit, hard) {
-  const { sim, prof, stages } = W, isl = prof.islands[j.i], C = prof.classes[`${j.i}|${j.c}`], mage = prof.classes["0|Shushi"].main, d = { ...sim, player: structuredClone(sim.player), stages: {} }, P = d.player.stats;
-  for (const k of ["DamageAdd", "DamageReduce"]) { const m = EL.reduce((a, e) => a + P[e + k], 0) / 5; for (const e of EL) P[e + k] = m; }
-  P.KongFuMaster = P.ElementMaster; P.BlockAvoidPercent = 0;      // the sheet is a Mage's: its Accuracy and main-stat bonus are replaced by this class's
-  P.BlockValuePercent += 1;      // every sub-rank gives +100% block strength; the exported sheet lacks it
-  for (const [k, v] of Object.entries(C.main)) P[k] *= (1 + v) / (1 + mage[k]);
-  for (const [k, v] of Object.entries(C.add)) P[k] = (P[k] || 0) + v;
-  if (j.gear === "kept") {      // assumed: gear has kept up with the monsters, about half way to countering each thing they have
-    const m = isl.pct, r = isl.ratio; P.CritRatePercent += m.CritAvoidPercent; P.BlockPercent += m.BlockAvoidPercent; P.BlockAvoidPercent += m.BlockPercent / 2; P.CritAvoidPercent += m.CritRatePercent / 2;
-    for (const [mine, theirs] of [["ElementMaster", "ElementResistance"], ["ElementResistance", "ElementMaster"], ["KongFuMaster", "KongFuResistance"], ["KongFuResistance", "KongFuMaster"], ["EffectRate", "EffectDodge"], ["EffectDodge", "EffectRate"]]) P[mine] = (P[mine] || 0) + 0.5 * r[theirs] * P["Base" + mine];
-  }
+  const { sim, prof, stages } = W, at = character(sim, prof, j.i, j.c, j.gear === "kept"), d = { ...at, stages: {} }, P = d.player.stats;
   ["Attack", "MaxHp", "Defence", "Speed"].forEach((k, i) => (P[k] *= jit[i]));
-  for (const s of stages) {
-    const S = structuredClone(sim.stages[s]); S.level = d.player.level;
-    for (const k of S.kinds) {
-      const m = k.stats; for (const [n, v] of Object.entries(isl.pct)) m[n] = v;
-      for (const [n, v] of Object.entries(isl.ratio)) { const base = n.endsWith("DamageAdd") ? "BaseElementReduce" : n.endsWith("DamageReduce") ? "BaseElementAdd" : "Base" + n; m[n] = v * m[base]; }
-      m.RankScale = d.player.rank_scale; m.Attack *= hard; m.MaxHp *= hard;
-    }
-    d.stages[s] = S;
-  }
+  for (const s of stages) { const S = structuredClone(at.stages[s]); for (const { stats: m } of S.kinds) { m.Attack *= hard; m.MaxHp *= hard; } d.stages[s] = S; }
   return d;
 }
 if (!isMainThread) {
-  const { sim, prof, rules } = workerData;
+  const { sim, prof } = workerData;
   parentPort.on("message", j => {
-    const r = rnd(j.seed * 31 + j.i), stages = GROUPS[j.g], W = { sim, prof, stages };
+    const rules = islandRules(j.i), r = rnd(j.seed * 31 + j.i), stages = GROUPS[j.g], W = { sim, prof, stages };
     if (j.mode === "search") {
       const d = world(W, j, [1, 1, 1, 1], 1.4); d.search = { ...d.search, ids: Object.fromEntries([...Object.keys(rules.skills), ...Object.keys(rules.charms)].map(i => [i, +i])) };
       const M = buildModel(d, rules, { arena: j.g === "arena" });
@@ -63,7 +45,7 @@ if (!isMainThread) {
           for (let k = 0; k < 3; k++) {
             const f = runFight(model, set[0], set[1], st, 200 + k, turns, turns ? {} : { rounds: j.rounds + shift });
             if (count) { n++; died += f[3] <= 0; full += f[0] >= 0.98 * hp; }
-            s += Math.log(Math.max(sc(f), 1e-9));
+            s += Math.log(Math.max(sc(f, turns || j.rounds + shift), 1e-9));
           }
         });
         return s / stages.length / 3;
@@ -95,9 +77,9 @@ if (!isMainThread) {
   const t0 = Date.now(), base = [];
   for (let i = 0; i < 8; i++) for (const c of LINES) for (const g in GROUPS) base.push({ i, c, g });
   if (mode === "worth") {
-    const jobs = base.flatMap(b => ["kept", "plain"].flatMap(gear => [10, 25].flatMap(rounds => [1, 2, 3, 4, 5, 6].map(seed => ({ ...b, gear, rounds, seed, N: 18, sets: setsFor(b.i, b.c) })))));
+    const jobs = base.flatMap(b => (process.env.PAGES ? ["kept"] : ["kept", "plain"]).flatMap(gear => (process.env.PAGES ? [10] : [10, 25]).flatMap(rounds => [1, 2, 3, 4, 5, 6].map(seed => ({ ...b, gear, rounds, seed, N: 18, sets: setsFor(b.i, b.c) })))));
     const out = await pool(jobs), all = Object.fromEntries(Object.entries(group(out, j => `${j.gear}|${j.rounds}|${j.i}|${j.c}|${j.g}`)).map(([k, v]) => [k, summary(v)]));
-    fs.writeFileSync(D + "detail.json", JSON.stringify(all));
+    if (!process.env.PAGES) fs.writeFileSync(D + "detail.json", JSON.stringify(all));      // PAGES=1: only the case people_data.py reads, a quarter of the run
     fs.writeFileSync(HERE + "stat_worth.json", JSON.stringify(Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith("kept|10|")).map(([k, v]) => [k.slice(8), v]))));
   } else if (mode === "turns") {
     const jobs = base.flatMap(b => [1, 2, 3].map(seed => ({ ...b, gear: "kept", rounds: 10, seed, N: 9, mode, sets: setsFor(b.i, b.c) }))), out = await pool(jobs);

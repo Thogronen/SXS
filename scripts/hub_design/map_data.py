@@ -1,6 +1,7 @@
 """Data and icon sheet for the map page, all eight islands. python map_data.py -> map_data.json, sprites/map_icons.webp
 Areas, level, suggested Power, what is in them and how they open: data/entities. Dishes: data/dish_values.csv. Shop: data/region_shop_ingredients.csv.
 Squares count from the top left of the picture mapart.py makes: the island plus M empty squares around it."""
+import released
 import csv, json, os, re, sqlite3, zlib, struct, base64, collections, sys
 from PIL import Image
 from mapart import M, ISLES, cells as squares
@@ -10,7 +11,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, '..', '..', 'data'); E = os.path.join(D, 'entities'); IC = os.path.join(D, 'icons')
 rd = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8')); cs = lambda p: list(csv.DictReader(open(os.path.join(D, p), encoding='utf-8-sig')))
 MAPS = rd(HERE, 'out', 'mapref', 'MAPS.json'); REQ = rd(E, 'region_requirements.json')['regions']
-ent = sqlite3.connect(f'file:{E}/entities.db?mode=ro'.replace('\\', '/'), uri=True); sxs = sqlite3.connect(f'file:{D}/sxs.db?mode=ro'.replace('\\', '/'), uri=True)
+ent = sqlite3.connect(f'file:{E}/entities.db?mode=ro'.replace('\\', '/'), uri=True); sxs = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
 NAMES = dict(zip(ISLES, ('Verdantglade', 'Cinder Ridge', 'Aqualis', 'Loong Haven', 'Aethyris', 'Harpadia', 'Ignis', 'Aeperis')))
 # what blocks a side area, by the object in the way: [item it takes]. Golden Beetles (325) start a puzzle inside an area, they block nothing
 # 317 and 318 have no English name in the client yet: translated here
@@ -115,7 +116,7 @@ def isle(m):
 ISLE = [isle(m) for m in ISLES]
 # dishes and what goes in them
 ST = dict(BaseAttackPercent='ATK', BaseDefencePercent='DEF', BaseMaxHpPercent='HP', BaseSpeedPercent='SPD'); FIX = {'琥珀酱': 'Amber Sauce', '月石果': 'Moonstone Fruit'}      # not translated in the client yet
-item = lambda n: sxs.execute("select ClassId,RawIcon,Quality from TbItemInfo where (Name_en=? or Name=?) and RawIcon like 'ItemIcon/%' and (ClassId between 7000 and 8999 or ClassId between 43000 and 43099) limit 1", (n, n)).fetchone()
+item = lambda n: sxs.execute('select ClassId,RawIcon,Quality from TbItemInfo where ClassId=?', (TWIN[n],)).fetchone() if n in TWIN else sxs.execute("select ClassId,RawIcon,Quality from TbItemInfo where (Name_en=? or Name=?) and RawIcon like 'ItemIcon/%' and (ClassId between 7000 and 8999 or ClassId between 43000 and 43099) limit 1", (n, n)).fetchone()
 icons = {os.path.basename(f)[:-4]: os.path.join(IC, 'items', f) for f in os.listdir(os.path.join(IC, 'items'))}
 def art(cid, rawi):
     for k in (rawi.split('_')[-1], str(cid)):
@@ -125,10 +126,11 @@ SHOP = collections.defaultdict(dict)
 for r in cs('region_shop_ingredients.csv'):
     if int(r['map_group']) in ISLES: SHOP[r['name']][ISLES.index(int(r['map_group']))] = [int(r['price']), int(r['shop_level'])]
 KIND = [[[] for _ in range(3)] for _ in ISLES]; GROW = {}      # per island and kind of spot: the usual one and the better one
+TWIN = {'Bounceberry 2': 8225}      # two rarities with one English name
 for r in cs('ingredient_nodes_by_map.csv'):
-    i, t = ISLES.index(int(r['map'])), 'ABC'.index(r['tier'])
-    if r['ingredient'] in GROW: i0, t0, c0, k0 = GROW[r['ingredient']]; GROW[r['ingredient']] = [i0, t0, c0 + float(r['chance']), k0]; continue
-    KIND[i][t].append(r['ingredient']); GROW[r['ingredient']] = [i, t, float(r['chance']), int(r['units_per_harvest'])]
+    i, t, g = ISLES.index(int(r['map'])), 'ABC'.index(r['tier']), r['ingredient']
+    if g in GROW: g += ' 2'; assert g in TWIN, g
+    KIND[i][t].append(g); GROW[g] = [i, t, float(r['chance']), int(r['units_per_harvest'])]
 sheet = {}; order = []
 def cellof(key, path):
     if key not in sheet: sheet[key] = len(order); order.append(path)
@@ -144,6 +146,13 @@ def ing(n):
     return e
 for r in cs('dish_values.csv'):
     c = item(r['dish']); DISH.append(dict(id=int(r['dish_id']), n=r['dish'], q=c[2], c=cellof('d' + r['dish_id'], art(*c[:2])), v={ST[r['stat']]: round(float(r['pct_per_use']), 1)}, ing=[[ing(b), int(a)] for a, b in (x.split('x', 1) for x in r['ingredients'].split(';'))]))
+for x in DISH:      # which of the two rarities a dish takes
+    if '"8225"' in sxs.execute('select Materials from TbCookingInfo where Id=?', (x['id'],)).fetchone()[0]: x['ing'] = [[ing('Bounceberry 2') if a == 'Bounceberry' else a, k] for a, k in x['ing']]
+# dishes that only help for a short time in fights: b is what they raise. 7950 and up belong to an island that is not out yet
+BUFF = dict(AttackScale='ATK', DefenceScale='DEF', MaxHpScale='HP', SpeedScale='SPD', CritPowerPercent='crit damage', CureAddPercent='healing', BlockPercent='block', CookFinalDmgAddPercent='damage')
+for i, n, m, p in sxs.execute("select c.Id,i.name,c.Materials,p.PropFactors from TbCookingInfo c join items i on i.id=c.Id join TbEntityProp p on p.EntityId=20000+c.Id where c.Type='Buff' and i.quality='Blue' and c.Id<7950 order by c.Id").fetchall():
+    c = item(n) or sxs.execute('select ClassId,RawIcon,Quality from TbItemInfo where ClassId=?', (i,)).fetchone()
+    DISH.append(dict(id=i, n=n, q=c[2], c=cellof(f'd{i}', art(*c[:2])), v={}, b=BUFF[next(iter(json.loads(p)))], ing=[[ing(sxs.execute('select name from items where id=?', (int(k),)).fetchone()[0]), a] for k, a in json.loads(m).items()]))
 for i, n, v in ((7520, 'Stir-Fried Cabbage', dict(ATK=1)), (7521, "Adventurer's Special Platter", dict(ATK=1.5)), (7525, 'Anniversary Feast', dict(ATK=2, DEF=2, HP=2, SPD=2)), (7526, 'Imperial Green Zongzi', dict(HP=3)), (7527, 'Gilded Mooncake', dict(ATK=3))):
     c = sxs.execute('select ClassId,RawIcon,Quality from TbItemInfo where ClassId=?', (i,)).fetchone(); DISH.append(dict(id=i, n=n, q=c[2], c=cellof(f'd{i}', art(*c[:2])), v=v, ing=[]))
 for n in GROW: ing(n)      # some are in no recipe, but they still grow somewhere
@@ -159,12 +168,42 @@ for i in GATE:
         for k in COIN:
             if COIN[k] == cur: sale.setdefault(i, {})[k] = p
 gate = {i: dict(n=n, c=mm['g%d' % i], sale=sale.get(i, {})) for i, n in GATE.items()}
+# recipes: where each comes from and what it costs. b shop [price, shop level], c commissions, m Traveling Merchant, a Auction House start price, e events; t: what the dish itself trades for [usual, lowest, highest]
+MER = set(json.loads(sxs.execute('select ShopGoodsList from TbShopGoodsGroupInfo where GroupId=4300').fetchone()[0]))
+KSH = {g: lv for fx, lv in sxs.execute('select s.FixedGoodsList, l.Level from TbShopInfo s join TbShopLevelGroupInfo l on l.ShopId=s.Id where s.Id between 111 and 166') for g in json.loads(fx or '[]')}
+COM = {int(r['recipe_id']) for r in cs('recipe_sources.csv') if r['commission_group']}
+for x in DISH:
+    m = re.search(r'"ClassId":(\d+)', sxs.execute('select Condition from TbCookingInfo where Id=?', (x['id'],)).fetchone()[0] or '') if x['ing'] else None
+    if not m: continue
+    k = int(m[1]); r = x['rc'] = dict(i=(k - 7050) // 50 if k >= 7050 else -1)
+    for g, cur, p in sxs.execute('select Id, Currency, OriginalPrice from TbShopGoodsInfo where ItemId=?', (k,)):
+        if g in MER: r['m'] = p
+        elif g in KSH: r['b'] = [p, KSH[g]]; assert COIN[r['i']] == cur
+    if k in COM: r['c'] = 1
+    a = sxs.execute('select Price from TbAuctionGoodsInfo where ClassId=?', (k,)).fetchone(); t = sxs.execute('select StandardPrice, MinPrice, MaxPrice from TbTradingPostItemInfo where ClassId=?', (x['id'],)).fetchone()
+    if a: r['a'] = a[0]
+    if t: r['t'] = list(t)
+    if len(r) == 1: r['e'] = 1
+# what eating one does in a fight: f [[stat, percent], ..], where it works and for how many fights (run: one dungeon run)
+FX = dict(AttackScale='ATK', DefenceScale='DEF', MaxHpScale='HP', SpeedScale='SPD', CritPowerPercent='crit damage', CritRatePercent='crit rate', CureAddPercent='healing', BlockPercent='block', BlockAvoidPercent='Accuracy', CookFinalDmgAddPercent='damage', CookFinalDmgReducePercent='damage taken')
+WHERE = {2: 'Terrain Quest', 3: 'Fantasia Ascent', 4: 'Daily Dungeon', 5: 'Crucible of Hieromon', 6: 'Raid: Chaos Tyrant', 7: 'Split Mirage', 8: 'Bond Odyssey'}
+# what a recipe is worth, our estimate: the item's own Dawnium price, moved by what the dish raises. WORTH: gain in fights per same share of each base stat (line_worth.json, boss and monster fights).
+# Epic dishes cannot be sold, so only the stat counts. Legendary and Mythic dishes also sell, whatever they raise, so half of the price stays
+LW = {k: v for k, v in rd(HERE, 'line_worth.json').items() if not k.endswith('arena')}; WORTH = {s: sum(v['b' + s][0] for v in LW.values()) / len(LW) for s in ST.values()}; MEAN = sum(WORTH.values()) / 4; print('worth', WORTH)
+for x in DISH:
+    sc, n, run = sxs.execute('select Scopes, MaxActivateTimes, IsReduceOncePerPlay from TbStatusEffectInfo where ClassId=?', (x['id'],)).fetchone(); p = json.loads(sxs.execute('select PropFactors from TbEntityProp where EntityId=?', (20000 + x['id'],)).fetchone()[0])
+    x['f'] = [[FX[k], v // 100 * (-1 if FX[k] == 'damage taken' else 1)] for k, v in p.items()]; x['at'] = [' or '.join(WHERE[i] for i in json.loads(sc)), n, run]
+    r = x.get('rc')
+    if r and 'a' in r:
+        k = json.loads(re.search(r'"ClassId":(\d+)', sxs.execute('select Condition from TbCookingInfo where Id=?', (x['id'],)).fetchone()[0])[1]); base = json.loads(sxs.execute('select Price from TbItemInfo where ClassId=?', (k,)).fetchone()[0])['2']
+        g = sum(WORTH[s] for s in x['v']) / MEAN; w = base * (g if x['q'] == 'Purple' else .5 + .5 * g); u = 10 if w < 300 else 50 if w < 1000 else 100; r['w'] = max(r['a'], round(w / u) * u)
+money = dict(d=cellof('cd', art(2, 'Money_2')), l=cellof('cl', art(15, 'Money_15')))
 # one sheet, 12 across
 N, S = 12, 104; rows = -(-len(order) // N); sh = Image.new('RGBA', (N * S, rows * S))
 for i, p in enumerate(order):
     im = Image.open(p).convert('RGBA'); im = im.crop(im.getbbox()); k = min(96 / im.width, 96 / im.height); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS); sh.paste(im, (i % N * S + (S - im.width) // 2, i // N * S + (S - im.height) // 2))
 sh.save(os.path.join(HERE, 'sprites', 'map_icons.webp'), quality=90, method=5)
-out = dict(isl=ISLE, kind=[[[FIX.get(n, n) for n in t] for t in i] for i in KIND], live=[36, 15, 3], back=['5 min', '12 min', '1 hour'], ing=ING, dish=DISH, mm=mm, coin=coin, gate=gate, n=N, rows=rows)
+out = dict(isl=ISLE, kind=[[[FIX.get(n, n) for n in t] for t in i] for i in KIND], back=['5 min', '12 min', '1 hour'], ing=ING, dish=DISH, mm=mm, coin=coin, money=money, gate=gate, n=N, rows=rows)
 json.dump(out, open(os.path.join(HERE, 'map_data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 for i in ISLE: print(i['n'], i['w'], i['h'], len(i['areas']), 'areas', {k: len(v) for k, v in i['pins'].items()}, [sum(n[2] == t for n in i['nodes']) for t in range(3)], 'gates', dict(collections.Counter(GATE[g[2]] for g in i['gates'])), 'first', i['areas'][i['first']]['n'])
 print(len(ING), 'ingredients', len(DISH), 'dishes', len(order), 'icons', os.path.getsize(os.path.join(HERE, 'map_data.json')) // 1024, 'KB', os.path.getsize(os.path.join(HERE, 'sprites', 'map_icons.webp')) // 1024, 'KB sheet', KIND[5], sale)

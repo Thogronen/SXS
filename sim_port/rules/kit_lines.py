@@ -251,7 +251,7 @@ CHARM[10625] = lambda c: [on("hit", dict(k="consume", id=24441, do=[hit(c.hit(12
 CHARM[10626] = lambda c: [dict(op="red", **c.less(25148)), on("hurt", dict(k="warp", r=4), p=c.t(.5), lim=1)]
 CHARM[10557] = lambda c: [on("thaw", hit(c.hit(11410)))]
 CHARM[10566] = lambda c: [on("enter", hit(c.hit(11370)), knock(2), p=c.t(.75), r=2)]
-CHARM[10693] = lambda c: [on("enter", hit(c.hit(13810)), p=c.t(.5), r=2, moving=True)]
+CHARM[10693] = lambda c: [on("enter", hit(c.hit(13810)), foe(blind(c, c.t(.2))), p=c.t(.5), r=6, moving=True)]
 @tech(10102)
 def _(c, row):
     b = c.buff(24201, rounds=3); b["red_boost"] = P(.2, "db-entity", "NotActiveSkillScale 1.2 of status 24201"); row["buffs"] = [b]; return []

@@ -1,5 +1,6 @@
 """Skills page, first picture: the Goddess Statue with your four Techniques beside her and your four Charms on the altar, and every skill of the class on pale stone shelves, best first. Material of this page: stone.
 Tiers: skill_rate.mjs (how much more a random set does with the skill than without, on our own fight engine, not checked against the game). A still picture: nothing clicks yet."""
+import released
 import json, os
 from PIL import Image, ImageOps
 import kit, tiers, p_setup as S
@@ -31,7 +32,7 @@ def scene():
 def elements(ids):
     """The first element in a Technique's own text; Physical, heals and boosts have none."""
     import re
-    tx = json.load(open(os.path.join(S.SXS, 'data', 'text', 'resolved_keys.json'), encoding='utf-8'))['keys']; o = {}
+    tx = json.load(open(released.path('data/text/resolved_keys.json'), encoding='utf-8'))['keys']; o = {}
     for i in map(int, ids): o[i] = [S.ELEM.index(e) for e in re.findall(r'(Wind|Water|Fire|Light|Dark) (?:Doom )?DMG', re.sub('<[^>]+>', '', tx[f'item_{i}_func_desc']['5eaa2fd3']))][:1]
     return o
 
@@ -62,7 +63,7 @@ CSS = """
 
 def page():
     bg, gd = scene(); f = S.facts(); R = json.load(open(os.path.join(HERE, 'skills_rate.json'), encoding='utf-8'))[f'{KEY}|{FIGHT}']; foe = f['foe']['c'][0]; te = elements(R['tech']); eff = dict(map(tuple, foe[2]))
-    import sqlite3; con = sqlite3.connect('file:' + os.path.join(S.SXS, 'data', 'sxs.db') + '?mode=ro', uri=True); nm = lambda i: con.execute('select name from items where id=?', (i,)).fetchone()[0]
+    import sqlite3; con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); nm = lambda i: con.execute('select name from items where id=?', (i,)).fetchone()[0]
     E = S.ELEM; q0 = {'Blue': 0, 'Purple': 1, 'Orange': 2}; css = {}
     def pic(i):
         q = 2 if i in MINE[0] + MINE[1] else q0[con.execute('select quality from items where id=?', (i,)).fetchone()[0]]

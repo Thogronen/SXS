@@ -199,3 +199,19 @@ fn real_summons_join() {
     }
     assert!(joined > 0, "no summon in 20 fights");
 }
+
+#[test]
+fn a_dead_monster_leaves_the_board_and_overkill_is_not_counted() {
+    let m = model(idle, &[]);
+    let mut sc = Scratch::new();
+    let mut f = fight(&m, &mut sc);
+    let (hp, x, y, body) = (f.units[1].hp, f.units[1].x, f.units[1].y, f.units[1].body.clone());
+    assert!(!f.body_free(&body, 0, x, y), "a living monster holds its square");
+    f.deal(1, hp * 3.0);
+    assert!((f.dealt - hp).abs() < 1e-6, "only the health it had: {} of {hp}", f.dealt);
+    f.deal(1, 1000.0);
+    assert!((f.dealt - hp).abs() < 1e-6, "nothing more from the body");
+    assert!(corpse(&m, &f.units[1]) && f.body_free(&body, 0, x, y), "its square is free");
+    for u in 1..f.units.len() { let left = f.units[u].hp; f.deal(u, left.max(0.0)); }
+    assert!(f.cleared());
+}

@@ -152,6 +152,7 @@ Split `edges` and `detail` by kind so a page loads only its part. The hub's plan
 - One row in the register (table, field, basis, evidence) covers all its rows. The export reads the register.
 - `hidden` values are left out of the published files, not just off the screen.
 - `rough` ranges are built from the table values, so they still come from extraction; the game's terms (section 7) apply to them too.
+- **To do in the wiki work** (user, 2026-12-24): find out which monster stats and skill numbers cannot be seen in game, because the site ships them as plain data. The user says stats show on the stage screen and believes skill numbers do not; neither is checked. Today `site\public\data\search*.json` carries 190 monsters with all stats, and each skill's damage per hit, area and cooldown.
 - Reading "rough numbers between X and Y" as the treatment for never-seen combat values is mine.
 
 ## 5. Certainty

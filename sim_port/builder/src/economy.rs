@@ -406,7 +406,38 @@ pub fn dawnium_offers(w: &World) -> Val {
             "daily" => r.get("RefreshType").s() == "Daily", "ranked" => r.get("SubRankScaleId").f() == 6.0,
             "level" => or0("Level"), "map" => or0("MapClassId")});
     }
+    if !w.parity {
+        home_visit_offers(w, &mut out);
+    }
     Val::Arr(out)
+}
+
+/// Home visit shops: one row per good and discount, `chance` that one visited home offers it (the share of homes
+/// with a shop, times the good's weight, times the discount's weight) and the visitor's buys a week.
+fn home_visit_offers(w: &World, out: &mut Vec<Val>) {
+    let setting = w.d.t("TbGameSettings").rows[0].get("HomeVisitSetting").clone();
+    let (active, weekly) = (setting.get("VisitShopActivePercent").f() / 100.0, setting.get("WeeklyVisitShopBuyLimit"));
+    let shops = w.d.t("TbHomeVisitShopInfo");
+    let shop = shops.one("Id", setting.get("DefaultVisitShopId"));
+    assert_eq!(shop.get("GoodsCount").i(), 1, "a home shop sells one good");
+    let (ids, weights) = (shop.get("GoodsIdList").arr(), shop.get("WeightList").arr());
+    let total = pysum(weights).f();
+    let goods = w.d.t("TbHomeVisitShopGoodsInfo");
+    for (id, weight) in ids.iter().zip(weights) {
+        let good = goods.one("Id", id);
+        if good.get("Currency").i() != 2 {
+            continue;
+        }
+        // keys are the fraction of the price paid, with a comma for the point
+        let offs = good.get("PriceOffWeights").obj();
+        let all: f64 = offs.iter().map(|x| x.1.f()).sum();
+        for (off, share) in offs.iter() {
+            let paid: f64 = off.replace(',', ".").parse().expect("price off");
+            out.push(obj! {"kind" => "visit", "item" => good.get("ItemId"), "count" => good.get("Count"),
+                "price" => good.get("OriginalPrice").f() * paid,
+                "chance" => active * weight.f() / total * share.f() / all, "weekly" => weekly});
+        }
+    }
 }
 
 // ---------------------------------------------------------------- gear sources
@@ -915,4 +946,33 @@ pub fn recipe_prices(w: &World) -> Val {
             .map(|r| arr![r.get("ClassId"), r.get("Price")])
             .collect(),
     )
+}
+
+/// Blessing cards (T: TbHomeVisitBlessingCardInfo): the expected items of a companion's card left at home (per day),
+/// of a player's card received and of a card sent (per card), and the card's item. A card's target
+/// is the home's owner, its self awards go to the sender.
+pub fn home_visitors(w: &World) -> Val {
+    let setting = w.d.t("TbGameSettings").rows[0].get("HomeVisitSetting").clone();
+    let cards = w.d.t("TbHomeVisitBlessingCardInfo");
+    let card_item = setting.get("DefaultCardItemId").i();
+    let npc = w.d.t("TbHomeVisitNpcBlessingInfo").one("NpcClassId", setting.get("DefaultNpcBlessingInfoId").i()).get("CardId").i();
+    let companion = cards.one("Id", npc);
+    let player = cards.rows.iter().find(|r| r.get("ItemIds").arr().iter().any(|i| i.i() == card_item))
+        .unwrap_or_else(|| panic!("no blessing card takes item {card_item}"));
+    let pays = |rules: &Val, times: f64| -> Val {
+        let mut items: std::collections::BTreeMap<i64, f64> = std::collections::BTreeMap::new();
+        for rid in rules.arr() {
+            for (i, n) in crate::events::rule_items(w, rid) {
+                *items.entry(i).or_insert(0.0) += n * times;
+            }
+        }
+        Val::Arr(items.iter().map(|(k, v)| arr![*k, *v]).collect())
+    };
+    obj! {
+        "companion" => pays(companion.get("TargetAwardRuleIds"), setting.get("DailyNpcBlessingBaseNum").f()),
+        "received" => pays(player.get("TargetAwardRuleIds"), 1.0),
+        "sent" => pays(player.get("SelfAwardRuleIds"), 1.0),
+        "received_cap" => setting.get("DailyReceiveCardAwardCountLimit").i(),
+        "card" => card_item
+    }
 }

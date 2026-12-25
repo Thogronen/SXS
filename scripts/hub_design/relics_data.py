@@ -1,5 +1,6 @@
 """Data and art for the relics page: relics_page.json, one picture sheet, the workshop backdrop. Reads the site's relic values and the tables; writes only in this folder.
 Values: fight value of a relic at 0-6 stars, per island, against monsters or in the Arena, per class (simulated)."""
+import released
 import csv, glob, json, os, re, sqlite3
 from PIL import Image, ImageFilter
 from core import ICONS, SPRITES
@@ -31,8 +32,8 @@ def build(owned):
     best = {s for s in best | mine if s in sets}
     for s in best: keep |= set(map(str, sets[s]['pieces']))
     keep = sorted((x for x in keep if x in R), key=lambda x: (R[x]['region'], ELEM.index(R[x]['element']), x))
-    con = sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs.db') + '?mode=ro', uri=True)
-    st = {x[1]: x[2] for x in csv.reader(open(os.path.join(SXS, 'data', 'game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
+    con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
+    st = {x[1]: x[2] for x in csv.reader(open(released.path('data/game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
     relics, vals = [], {}
     for n, x in enumerate(keep):
         r = R[x]; a, b = con.execute('select LevelPropTypes, StarPropTypes from TbTreasureInfo where ClassId=?', (int(x),)).fetchone()

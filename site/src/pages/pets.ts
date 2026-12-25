@@ -87,7 +87,7 @@ export function petsPage(root: HTMLElement, bundle: PetsBundle, profile: Profile
         "p",
         {},
         "Compare main-slot assist skills and sub-slot stat curves. Click a card for details; right-click to toggle Owned. ",
-        mark("T"), " game tables, ", mark("M"), " battle model, ", mark("A"), " assumed.",
+        mark("A"), " marks an estimate.",
       ),
     );
 
@@ -250,7 +250,7 @@ export function petsPage(root: HTMLElement, bundle: PetsBundle, profile: Profile
             title: `${sel.name} (${sel.quality} ${sel.role})`,
             right: infoPill(sel.gate, sel.week1 ? "ok" : "warn"),
           },
-          el("p", {}, el("b", { textContent: `${sel.skill || "Assist skill"}: ` }), sel.text || "No description in tables."),
+          el("p", {}, el("b", { textContent: `${sel.skill || "Assist skill"}: ` }), sel.text || "No description yet."),
           el("p", {
             textContent: sc.score
               ? `${modeLabel} · ${cls}: Score ${sc.score.toFixed(1)} (+${sc.fast.toFixed(1)}% kill speed / +${sc.long.toFixed(1)}% survival)${sc.modeExact ? "" : " — Elite I baseline score (not yet re-run on this mode)"}.`
@@ -315,11 +315,11 @@ export function petsPage(root: HTMLElement, bundle: PetsBundle, profile: Profile
       sectionCard(
         {
           title: "1. Pet Unlocks & Mythic Shop Rotation",
-          subtitle: `Calendar dates assume Server Day 1 = ${bundle.day1} (from TbConditionInfo 523/531/532)`,
+          subtitle: `Calendar dates assume Server Day 1 = ${bundle.day1}`,
           marks: ["T", "A"],
         },
         dataTable(
-          [{ label: "Pet" }, { label: "Source" }, { label: "Table Gate [T]" }, { label: "Estimated Timing [A]" }],
+          [{ label: "Pet" }, { label: "Source" }, { label: "Unlock" }, { label: "Estimated Timing" }],
           scheduleRows,
         ),
       ),

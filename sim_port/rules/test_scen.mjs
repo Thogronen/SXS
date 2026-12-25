@@ -21,19 +21,19 @@ for (const st of stages) {
 }
 {       // Blight Armor: less damage while the player carries a debuff (Hornbreaker's); nothing changes where no enemy puts one on the player; Rust plays the same fights
   const id = 10657, row = { ...rules.charms[id] }; delete row.kit; const M0 = E.buildModel(data, { ...rules, charms: { ...rules.charms, [id]: row } });
-  const cases = [], run = (X, st) => [101, 102, 103, 104].map(s => { const r = E.runFight(X, order, [id], st, s, 6); if (X === M) cases.push({ c: { build: order, charms: [id], stage: st, seed: s, turns: 6 }, r }); return r[5]; }).reduce((x, y) => x + y) / 4;
+  const cases = [], run = (X, st) => [101, 102, 103, 104].map(s => { const r = E.runFight(X, order, [id], st, s, 4); if (X === M) cases.push({ c: { build: order, charms: [id], stage: st, seed: s, turns: 4 }, r }); return r[5]; }).reduce((x, y) => x + y) / 4;
   const st = "pack: Scorpion + Fire Gem Bull", a = run(M, st), b = run(M0, st), g = run(M, "Golem"), h = run(M0, "Golem");
   ok(a < b, "Blight Armor: mean damage taken " + Math.round(a) + " < " + Math.round(b) + " without it");
   ok(g === h, "Blight Armor: changes nothing against enemies that put no debuff on the player");
   const exe = process.env.RULES_PARITY_EXE || "../rust/target/release/rules_parity.exe", dir = fs.mkdtempSync((process.env.TEMP || "/tmp") + "/scen-");
   fs.writeFileSync(dir + "/cases.json", JSON.stringify(cases.map(x => x.c)));
   const out = execFileSync(exe, ["../data/sxs_sim_scen.json", "out_scen/rules_surv.json", dir + "/cases.json"], { maxBuffer: 1 << 26 }).toString().trim().split("\n").map(l => l.split(" ").map(Number)); fs.rmSync(dir, { recursive: true });
-  ok(out.length === cases.length && cases.every((x, i) => x.r.every((v, j) => v === out[i][j])), "Rust: the " + cases.length + " Blight Armor fights are identical");
+  ok(out.length === cases.length && cases.every((x, i) => x.r.kill === out[i].at(-1) && x.r.every((v, j) => v === out[i][j])), "Rust: the " + cases.length + " Blight Armor fights are identical");
 }
 {       // Soul Protection (a won fight gives the shield's health back) and Potential Rebirth (removes what can be removed); Rust plays the same fights
   const runRust = (sim, list) => { const dir = fs.mkdtempSync((process.env.TEMP || "/tmp") + "/scen-"); fs.writeFileSync(dir + "/sim.json", JSON.stringify(sim)); fs.writeFileSync(dir + "/cases.json", JSON.stringify(list.map(x => x.c)));
     const out = execFileSync(process.env.RULES_PARITY_EXE || "../rust/target/release/rules_parity.exe", [dir + "/sim.json", "out_scen/rules_surv.json", dir + "/cases.json"], { maxBuffer: 1 << 26 }).toString().trim().split("\n").map(l => l.split(" ").map(Number)); fs.rmSync(dir, { recursive: true });
-    return out.length === list.length && list.every((x, i) => x.r.every((v, j) => v === out[i][j])); };
+    return out.length === list.length && list.every((x, i) => x.r.kill === out[i].at(-1) && x.r.every((v, j) => v === out[i][j])); };
   const weak = structuredClone(data); for (const k of weak.stages.Golem.kinds) k.stats.MaxHp /= 1000;          // a fight that is surely won
   const R2 = JSON.parse(JSON.stringify(rules)); for (const o of R2.charms[10575].kit) delete o.back;
   const A = E.buildModel(weak, rules), B = E.buildModel(weak, R2), cases = [];
@@ -59,7 +59,7 @@ for (const st of stages) {
   for (const nameIt of ["First Light", "Decoy Clone"]) { const b = [nm(nameIt), ...order.slice(0, 3)]; const r = run(M, b, [], st, 101, false); ok(r.every(Number.isFinite), nameIt + " in the first slot: dealt " + Math.round(r[0])); seeds.forEach(s => run(M, b, [], st, s, false)); }
   const dir = fs.mkdtempSync((process.env.TEMP || "/tmp") + "/scen-"); fs.writeFileSync(dir + "/cases.json", JSON.stringify(cases.map(x => x.c)));
   const out = execFileSync(process.env.RULES_PARITY_EXE || "../rust/target/release/rules_parity.exe", ["../data/sxs_sim_scen.json", "out_scen/rules_surv.json", dir + "/cases.json"], { maxBuffer: 1 << 26 }).toString().trim().split("\n").map(l => l.split(" ").map(Number)); fs.rmSync(dir, { recursive: true });
-  const off = cases.filter((x, i) => x.r.length !== out[i].length || x.r.some((v, j) => v !== out[i][j]));
+  const off = cases.filter((x, i) => x.r.length + 1 !== out[i].length || x.r.kill !== out[i].at(-1) || x.r.some((v, j) => v !== out[i][j]));
   ok(!off.length, "Rust: " + (cases.length - off.length) + " of " + cases.length + " of these fights identical" + (off.length ? " (first differing: " + JSON.stringify(off[0].c) + ")" : ""));
 }
 console.log(bad ? bad + " failed" : "all ok"); process.exit(bad ? 1 : 0);

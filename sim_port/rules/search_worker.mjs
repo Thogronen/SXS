@@ -8,6 +8,6 @@ let W = null;
 listen(async m => {
   try {
     if (m.t === "init") { W = await loadRulesWasm(m.module); W.init(m.sim, m.rules); send({ t: "ready" }); }
-    else if (m.t === "run") { const out = W.runRaw(m.jobs); send({ t: "done", id: m.id, out }, [out.buffer]); }
+    else if (m.t === "run") { const out = W.runRaw(m.jobs); send({ t: "done", id: m.id, out, kill: out.kill }, [out.buffer, out.kill.buffer]); }
   } catch (e) { send({ t: "error", id: m.id, message: String(e && e.stack || e) }); }
 });

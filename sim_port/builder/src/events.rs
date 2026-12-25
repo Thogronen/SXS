@@ -7,7 +7,7 @@ use crate::{arr, obj};
 use std::collections::{BTreeMap, HashMap};
 
 /// (item, expected count) of one draw of every listed reward rule
-fn rule_items<'a>(w: &'a World, rid: &Val) -> Vec<(i64, f64)> {
+pub(crate) fn rule_items<'a>(w: &'a World, rid: &Val) -> Vec<(i64, f64)> {
     let Some((ids, weights, counts)) = w.reward_rules.get(&rid.i()) else { return Vec::new() };
     let total = pysum(weights.arr());
     let total = if total.truthy() { total.f() } else { 1.0 };
@@ -23,11 +23,40 @@ fn rule_items<'a>(w: &'a World, rid: &Val) -> Vec<(i64, f64)> {
 
 /// What the daily tasks pay, with the level or region that opens each.
 pub fn daily_tasks(w: &World) -> Val {
+    Val::Arr(tasks_of(w, "Daily").into_iter().map(|(_, level, region, items)| obj! {"level" => level, "region" => region, "items" => items}).collect())
+}
+
+/// The weekly tasks, in the daily tasks' layout with the first server day their season gate allows.
+pub fn weekly_tasks(w: &World, seasons: &[Season]) -> Val {
+    let conditions = w.d.t("TbConditionInfo");
+    let rows = tasks_of(w, "Weekly").into_iter().map(|(gates, mut level, region, items)| {
+        let mut day = 1i64;
+        for id in gates.arr() {
+            let c = or_json(conditions.one("ClassId", id.i()).get("Condition"), "{}");
+            if c.has("Level") && c.get("Level").i() > level.i() {
+                level = c.get("Level").clone();
+            }
+            if c.has("Season") {
+                // A: season n starts with the first rank era the season tables put in it
+                let first = seasons.iter().filter(|s| s.season >= c.get("Season").i()).filter_map(|s| w.era_start.get(&s.rank).copied()).min();
+                day = day.max(first.unwrap_or(i64::from(u32::MAX)));
+            }
+            // a region gate that shuts out named servers only; this account's server is not one of them
+            assert!(!c.has("RegionCodes") || c.get("Not").truthy(), "weekly task gate {} opens on named servers only", id.i());
+            assert!(c.obj().iter().all(|(k, _)| ["Level", "Op", "Season", "Days", "SpecificSeason", "AdaptSeasonDaysScale", "RegionCodes", "Not", "Jumpable"].contains(&k.as_str())),
+                "weekly task gate {} has a kind the planner does not read", id.i());
+        }
+        obj! {"level" => level, "region" => region, "items" => items, "day" => day}
+    });
+    Val::Arr(rows.collect())
+}
+
+/// Per task of one type: its gate ids, level, region and expected rewards.
+fn tasks_of(w: &World, kind: &str) -> Vec<(Val, Val, Val, Vec<Val>)> {
     let tasks = w.d.t("TbTaskInfo");
-    let mut rows: Vec<&Val> = tasks.rows.iter().filter(|r| r.get("TaskType").s() == "Daily").collect();
+    let mut rows: Vec<&Val> = tasks.rows.iter().filter(|r| r.get("TaskType").s() == kind).collect();
     rows.sort_by_key(|r| r.get("ClassId").i());
-    let out = rows
-        .iter()
+    rows.iter()
         .map(|r| {
             let mut items: BTreeMap<i64, f64> = BTreeMap::new();
             for (k, v) in r.get("Reward").obj() {
@@ -43,10 +72,10 @@ pub fn daily_tasks(w: &World) -> Val {
             let level = if c.has("Level") { c.get("Level").clone() } else { Val::Int(10) };
             let region = if c.has("MapClassId") { arr![c.get("MapClassId"), c.get("Region")] } else { Val::Arr(vec![]) };
             let items: Vec<Val> = items.iter().map(|(k, v)| arr![*k, *v]).collect();
-            obj! {"level" => level, "region" => region, "items" => items}
+            let gates = if c.has("Ids") { c.get("Ids").clone() } else { Val::Arr(vec![]) };
+            (gates, level, region, items)
         })
-        .collect::<Vec<Val>>();
-    Val::Arr(out)
+        .collect()
 }
 
 pub fn commissions(w: &World) -> Val {
@@ -184,10 +213,46 @@ fn box_items(w: &World, id: i64) -> (i64, Vec<(i64, f64)>) {
     (cost, out)
 }
 
+/// A pass's free track over `days` days (T: TbBattlePassInfo, TbBattlePassLevelInfo; its tasks' points). A: every
+/// task is done, one-off points spread over the pass. The paid track is not counted.
+fn free_pass(w: &World, claims: &mut Claims, season: i64, day0: i64, days: i64, id: i64) {
+    let (passes, levels, tasks) = (w.d.t("TbBattlePassInfo"), w.d.t("TbBattlePassLevelInfo"), w.d.t("TbTaskInfo"));
+    let Some(row) = passes.first("Id", &Val::Int(id)) else { return };
+    let need = w.level_exp(row.get("ExpCfgId").i());
+    let ts: Vec<(String, Val)> = row.get("Tasks").arr().iter().filter_map(|t| tasks.first("ClassId", t)).map(|r| {
+        let rt = r.get("RefreshType");
+        (if rt.truthy() { rt.key() } else { "None".into() }, or_json(r.get("Reward"), "{}"))
+    }).collect();
+    let xp_item = row.get("ExpItemId").key();
+    let per = |kind: &str| -> f64 {
+        pysum(ts.iter().filter(|t| t.0 == kind).map(|t| if t.1.has(&xp_item) { t.1.get(&xp_item) } else { &Val::Int(0) })).f()
+    };
+    let (daily, weekly, once) = (per("Daily"), per("Weekly"), per("None"));
+    let mut got = 0i64;
+    for day in 1..=days {
+        let xp = daily * day as f64 + weekly * (day + 6).div_euclid(7) as f64 + once * day as f64 / days as f64;
+        let level = need.arr().iter().enumerate().filter(|(_, v)| v.f() <= xp).map(|(lv, _)| lv as i64).max().unwrap_or(0);
+        for r in levels.by("Id", &Val::Int(id)) {
+            let lv = r.get("Level").i();
+            if lv > got && lv <= level {
+                for rid in r.get("NormalReward").arr() {
+                    // pass rewards are reward-rule numbers; a repeated item keeps its last amount
+                    let mut m: BTreeMap<String, f64> = BTreeMap::new();
+                    for (iid, n) in rule_items(w, rid) {
+                        m.insert(iid.to_string(), n);
+                    }
+                    claims.add(season, day0 + day - 1, m.iter().map(|(k, v)| (k, *v)), 1.0);
+                }
+            }
+        }
+        got = got.max(level);
+    }
+}
+
 /// What one dated event gives for free: sign-ins, daily and one-off tasks, story and fight stages, the bosses, the party
 /// game, its shop and the boxes. A: every task done, every stage and boss difficulty won, the daily fights fought every
 /// day, the party game played to its cap, and everything spent on the last day. Not counted (no fixed amount in the
-/// tables, or paid): home visits, mini games, map pickups, the pass, score steps and rank rewards.
+/// tables, or paid): home visits, mini games, map pickups, the pass's paid track, score steps and rank rewards.
 fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
     let rows = |table: &str, id: i64| -> Vec<Val> {
         w.d.t(table).rows.iter().filter(|r| r.get("ActivityId").i() == id).cloned().collect()
@@ -266,9 +331,10 @@ fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
                     }
                 }
             }
+            "BattlePass" => free_pass(w, claims, 0, p.day0, p.days, p.id),
             // no fixed free amount in the tables, paid, or handled below
             "LinkageActivity" | "ActivityFestivalShop" | "ActivityMap" | "ActivityHomeVisit" | "FestivalMinigame"
-            | "LinkagePuzzleTask" | "BattlePass" | "ActivityPayGift" | "LinkagePayGift" | "ThirdPartyPayPopup" | "AppearanceGift" => {}
+            | "LinkagePuzzleTask" | "ActivityPayGift" | "LinkagePayGift" | "ThirdPartyPayPopup" | "AppearanceGift" => {}
             new => panic!(
                 "event {} has a kind the planner has never seen: {new} (activity {}). Count its free rewards in dated_event, or add it to the not-counted list",
                 event.id, p.id
@@ -486,36 +552,9 @@ pub fn events(w: &World, seasons: &[Season]) -> Val {
         .map(|r| (0, r.get("DaysSinceServerStart").i() + 1, r.get("Id").i()))
         .collect();
     pass.extend(of("BattlePass").into_iter().filter(|x| x.0 != 0));
-    let (passes, levels) = (d.t("TbBattlePassInfo"), d.t("TbBattlePassLevelInfo"));
     for (season, day0, i) in pass {
-        let Some(row) = passes.first("Id", &Val::Int(i)) else { continue };
-        let need = w.level_exp(row.get("ExpCfgId").i());
-        let ts = of_tasks(row.get("Tasks"));
-        let xp_item = row.get("ExpItemId").key();
-        let per = |kind: &str| -> f64 {
-            pysum(ts.iter().filter(|t| t.0 == kind).map(|t| if t.1.has(&xp_item) { t.1.get(&xp_item) } else { &Val::Int(0) })).f()
-        };
         let days = if season != 0 { length.get(&season).copied().unwrap_or(42) } else { 14 };
-        let (daily, weekly, once) = (per("Daily"), per("Weekly"), per("None"));
-        let mut got = 0i64;
-        for day in 1..=days {
-            let xp = daily * day as f64 + weekly * (day + 6).div_euclid(7) as f64 + once * day as f64 / days as f64;
-            let level = need.arr().iter().enumerate().filter(|(_, v)| v.f() <= xp).map(|(lv, _)| lv as i64).max().unwrap_or(0);
-            for r in levels.by("Id", &Val::Int(i)) {
-                let lv = r.get("Level").i();
-                if lv > got && lv <= level {
-                    for rid in r.get("NormalReward").arr() {
-                        // pass rewards are reward-rule numbers; a repeated item keeps its last amount
-                        let mut m: BTreeMap<String, f64> = BTreeMap::new();
-                        for (iid, n) in rule_items(w, rid) {
-                            m.insert(iid.to_string(), n);
-                        }
-                        claims.add(season, day0 + day - 1, m.iter().map(|(k, v)| (k, *v)), 1.0);
-                    }
-                }
-            }
-            got = got.max(level);
-        }
+        free_pass(w, &mut claims, season, day0, days, i);
     }
 
     // season growth funds, free track (A: every step reached by the season's last day)

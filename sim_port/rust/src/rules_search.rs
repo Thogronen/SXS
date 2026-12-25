@@ -13,9 +13,10 @@
 // Objective (per fight; the score of a build is the mean over seeds, combined over a group's stages by the geometric mean):
 //   damage:   dealt                                      (total damage)
 //   survival: dealt * (1 - death_penalty) if the player ends the fight with 0 HP, else dealt     (needs rules_surv.json; death_penalty in [0,1])
+//   both: builds with equal damage (all that clear a stage) are ranked by fewer turns to kill (rules_engine::rank_score)
 // The model is NOT verified against the real game: scores are model expected values, not measurements.
 use crate::json::{self, Json};
-use crate::rules_engine::{RankSpec, run_fight_pet, Model, Scratch};
+use crate::rules_engine::{beats, rank_score, RankSpec, run_fight_pet, Model, Scratch};
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -27,8 +28,8 @@ impl Objective {
         match j.get("kind").s() { "survival" => Objective::Survival { death_penalty: if j.has("death_penalty") { j.get("death_penalty").f() } else { 0.5 } }, _ => Objective::Damage }
     }
     /// r = (dealt, early, missed, hpLeft, deathTurn, taken) from the engine
-    #[inline] fn score(&self, r: &(f64, f64, i32, f64, i32, f64)) -> f64 {
-        match *self { Objective::Damage => r.0, Objective::Survival { death_penalty } => if r.3 <= 0.0 { r.0 * (1.0 - death_penalty) } else { r.0 } }
+    #[inline] fn score(&self, r: &(f64, f64, i32, f64, i32, f64), kill: f64, turns: f64) -> f64 {
+        rank_score(match *self { Objective::Damage => r.0, Objective::Survival { death_penalty } => if r.3 <= 0.0 { r.0 * (1.0 - death_penalty) } else { r.0 } }, kill, turns)
     }
 }
 
@@ -74,7 +75,7 @@ impl Runner {
         let mut todo: Vec<usize> = vec![]; let mut seen: HashSet<Key> = HashSet::new();
         for (i, k) in jobs.iter().enumerate() { if self.memo.contains_key(k) || !seen.insert(*k) { self.hits += 1; } else { todo.push(i); } }
         let obj = self.obj;
-        let one = |p: &mut Pair, k: &Key| { let r = run_fight_pet(&p.m, &mut p.sc, &k.o, &k.c, k.st, k.seed, k.turns, false); obj.score(&r) };
+        let one = |p: &mut Pair, k: &Key| { let r = run_fight_pet(&p.m, &mut p.sc, &k.o, &k.c, k.st, k.seed, k.turns, false); obj.score(&r, p.sc.kill, k.turns as f64) };
         let results: Vec<(usize, f64)> = if self.pairs.len() <= 1 || todo.len() < 8 {
             let p = &mut self.pairs[0]; todo.iter().map(|&i| (i, one(p, &jobs[i]))).collect()
         } else {
@@ -220,13 +221,16 @@ pub fn recommend(rt: &mut Runner, rq: &Json) -> Rec {
     rt.set_objective(Objective::parse(rq.get("objective")));
     let f0 = rt.fights; let h0 = rt.hits;
     let (names, ids, search, stage_ix);
-    let (pool, charms, charm_pool, groups, cost, mp, mode, exact, seed, gseed);
+    let (mut pool, mut charms, mut charm_pool, groups, cost, mp, mode, exact, seed, gseed);
     {
         let m = rt.model();
         search = m.data.get("search"); ids = &m.ids; names = m.names.clone(); stage_ix = &m.stage_ix;
         let to_id = |j: &Json| -> i32 { match j { Json::Num(n) => *n as i32, _ => *ids.get(j.s()).unwrap_or_else(|| panic!("unknown name {}", j.s())) } };
         let list = |k: &str| -> Vec<i32> { let v = if rq.has(k) { rq.get(k) } else { search.get(k) }; v.arr().iter().map(to_id).collect() };
         pool = list("pool"); charms = (if rq.has("charms") { rq.get("charms") } else { search.get("equipped") }).arr().iter().map(to_id).collect::<Vec<i32>>(); charm_pool = list("charm_pool");
+        // only what the character can own (rules.char_rank)
+        pool.retain(|i| !m.locked.contains(i)); charms.retain(|i| !m.locked.contains(i)); charm_pool.retain(|i| !m.locked.contains(i));
+        assert!(pool.len() >= 4, "fewer than 4 Techniques the character can own at its rank");
         let gj: Vec<(String, Vec<String>)> = if rq.get("groups").s() == "scenario" { scenario_groups(m) } else {
             let g = if rq.has("groups") { rq.get("groups") } else { search.get("groups") };
             g.obj().iter().map(|(l, v)| (l.clone(), v.arr().iter().map(|n| n.s().to_string()).collect())).collect() };
@@ -297,7 +301,7 @@ pub fn recommend(rt: &mut Runner, rq: &Json) -> Rec {
                 reqs.push(req(nb, &charms, st, osd, 12));
             }
             let res = batch(rt, &cost, &reqs);
-            for (gi, r) in reqs.iter().enumerate() { let sc = &res[gi]; if sc.is_empty() { continue; } let b = argmax(sc); if sc[b] > osc[gi] * 1.01 { order[gi] = r.orders[b].clone(); osc[gi] = sc[b]; } }
+            for (gi, r) in reqs.iter().enumerate() { let sc = &res[gi]; if sc.is_empty() { continue; } let b = argmax(sc); if beats(sc[b], osc[gi], 0.01) { order[gi] = r.orders[b].clone(); osc[gi] = sc[b]; } }
         }
     }
     lap(&mut timing, "order", t); t = crate::now_ms();       // charm swaps
@@ -336,7 +340,7 @@ pub fn recommend(rt: &mut Runner, rq: &Json) -> Rec {
             let mut tot: Vec<(Vec<i32>, f64)> = short[gi].iter().map(|a| (a.clone(), vs[&(gi, a.clone())])).collect();
             tot.sort_by(|x, y| y.1.partial_cmp(&x.1).unwrap_or(std::cmp::Ordering::Equal));
             if rnd == 0 { swaps[gi] = tot.iter().take(3).cloned().collect(); }
-            if tot[0].1 > refv[gi] * 1.01 { cur[gi] = tot[0].0.clone(); refv[gi] = tot[0].1; nxt.push(gi); }
+            if beats(tot[0].1, refv[gi], 0.01) { cur[gi] = tot[0].0.clone(); refv[gi] = tot[0].1; nxt.push(gi); }
         }
         active = nxt; if active.is_empty() { break; }
     }

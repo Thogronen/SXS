@@ -15,7 +15,7 @@ for (const st of Object.keys(data.stages)) {
   ok(a[0] <= b[0] + 1e-6, st + ": dealt " + Math.round(a[0]) + " <= " + Math.round(b[0]) + " (a dead player stops casting; monster attacks add no damage to the monsters)");
 }
 for (const st of ["Golem", "Geocrusher"]) {       // a shield skill in the build lowers the damage the player takes
-  const withS = E.runFight(M, ["Frosty Nova", "Ice Spike", "Iron Thorn", "Guardian Ring"].map(nm), charms, st, 101, 6), without = E.runFight(M, ["Frosty Nova", "Ice Spike", "Iron Thorn", "Fireball"].map(nm), charms, st, 101, 6);
+  const withS = E.runFight(M, ["Frosty Nova", "Ice Spike", "Iron Thorn", "Guardian Ring"].map(nm), charms, st, 101, 4), without = E.runFight(M, ["Frosty Nova", "Ice Spike", "Iron Thorn", "Fireball"].map(nm), charms, st, 101, 4);          // 4: both builds are still alive (past death, "taken" is the size of the last blow)
   ok(withS[5] < without[5], st + ": Guardian Ring in the build: damage taken " + Math.round(withS[5]) + " < " + Math.round(without[5]) + " with Fireball instead");
 }
 {       // a heal skill: casts only below full HP, amount = (MaxHp x SkillCureByHp + SkillFixedCure) x (1 + CureAdd) from the tables
@@ -41,4 +41,17 @@ for (const st of ["Golem", "Geocrusher"]) {       // a shield skill in the build
 }
 const x = E.runFight(M, order, charms, "farm wolves", 101, 16), y = E.runFight(M, order, charms, "farm wolves", 101, 16);
 ok(JSON.stringify(x) === JSON.stringify(y), "deterministic for a seed");
+const x0 = E.runFight(M, order, charms, "Golem", 101, 16);
+{       // the skill slot level is one input of the rules (default 38): a higher one raises the flat part of the player's skills
+  const H = E.buildModel(data, { ...rules, slot_level: 58 }), h = E.runFight(H, order, charms, "Golem", 101, 16), d38 = E.runFight(E.buildModel(data, { ...rules, slot_level: 38 }), order, charms, "Golem", 101, 16);
+  ok(d38[0] === x0[0] && h[0] > d38[0], "skill slot level 38 is the default; level 58 deals more: " + Math.round(d38[0]) + " -> " + Math.round(h[0]));
+}
+{       // tie-breaker: a cleared fight scores the monsters' total HP whatever the set, so sets that clear are ranked by fewer turns to kill
+  const weak = structuredClone(data); for (const k of weak.stages.Golem.kinds) k.stats.MaxHp /= 8;
+  const W = E.buildModel(weak, rules), slow = Object.assign([1000, 0, 0, 1, 0, 0], { kill: 9 }), fast = Object.assign([1000, 0, 0, 1, 0, 0], { kill: 4 }), rank = r => E.rankScore(r[0], r.kill, 12);
+  const a = E.runFight(W, order, charms, "Golem", 101, 30), b = E.runFight(W, order, charms, "Golem", 101, 1);
+  ok(a.kill > 0 && b.kill === 0, "turns to kill: " + a.kill.toFixed(2) + " with time to clear, 0 when the fight is not cleared");
+  ok(rank(fast) > rank(slow) && rank(slow) > 1000 && Math.abs(rank(fast) / 3000 - 1) < 1e-5 && E.rankScore(1000, 0, 12) === 1000, "a cleared fight scores damage x (turn limit / turns to kill); an uncleared one its damage");
+  ok(E.beats(rank(fast), rank(slow), 0.01) && !E.beats(rank(slow), rank(fast), 0.01) && !E.beats(1005, 1000, 0.01), "the search takes a faster kill, and keeps the 1% margin for damage");
+}
 console.log(bad ? bad + " failed" : "all ok"); process.exit(bad ? 1 : 0);

@@ -1,5 +1,6 @@
 """Every wearable cut into layers that can be mixed in the page: sprites/wd_<m|f>_<slot>.webp + wardrobe.json (names, where each layer sits, sets, what is limited).
 One still pose (map/idle_01, first frame). A layer's depth is the game's own draw order. python wardrobe_data.py"""
+import released
 import csv, json, os, re, sqlite3, collections, sys
 from multiprocessing import Pool
 import numpy as np
@@ -53,7 +54,7 @@ BANDS = {}
 def init(b): BANDS.update(b)
 
 def rows():
-    R = [r for r in csv.DictReader(open('../../data/cosmetics.csv', encoding='utf-8-sig')) if not r['hidden'] and not r['name'].startswith('DNT') and r['slot'] in SLOT]      # DNT: not translated, so not in the game here yet
+    R = [r for r in csv.DictReader(open(released.path('data/cosmetics.csv'), encoding='utf-8-sig')) if not r['hidden'] and not r['name'].startswith('DNT') and r['slot'] in SLOT]      # DNT: not translated, so not in the game here yet
     out = {'m': [], 'f': []}
     for g, G in (('m', 'Male'), ('f', 'Female')):
         by = {}
@@ -67,7 +68,7 @@ def rows():
             if k in by and not by[k]['lent']: by[k].setdefault('same', []).append(it['id']); continue
             by[k] = it
         # hair, ears or hats that only come with another piece: not in any list, but drawn with it
-        c = sqlite3.connect('file:../../data/sxs.db?mode=ro', uri=True); S = {i: n for i, n in c.execute('select Id, SkinName from TbSpineSkinInfo')}; B = {n: json.loads(b or '[]') for n, b in c.execute('select SkinName, BindingIdList from TbSpineSkinInfo')}
+        c = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); S = {i: n for i, n in c.execute('select Id, SkinName from TbSpineSkinInfo')}; B = {n: json.loads(b or '[]') for n, b in c.execute('select SkinName, BindingIdList from TbSpineSkinInfo')}
         for x in list(by.values()):
             for i in B.get(x['sk'], []):
                 s = S[i]; k = (KIND[s.split('_')[0]], s)
@@ -109,7 +110,7 @@ def main():
             hows = x['how'].split('; '); free = [OPEN[h] for h in hows if h in OPEN]; lim = [LIM[h] for h in hows if h in LIM]
             J[g].append(dict(id=str(x['id']), n=x['n'], s=x['s'], q=x['q'], i=ics.index(x['ic']) if x['ic'] else -1, l=sorted(x['l']) if 'l' in x else [], w=(free or lim or ['Not known'])[0], lim=int(not free and bool(lim)), d7=int(x['lent']), free=int(x['free']), p=int(x['p'] or 0), same=[str(q) for q in x.get('same', [])], **({'x': 1} if x.get('extra') else {})))
     # what the game hides: a worn piece hides whole kinds of piece, bar a few exceptions, and can bring its own ears or hat
-    c = sqlite3.connect('file:../../data/sxs.db?mode=ro', uri=True); T = {n: (i, *[json.loads(v or '[]') for v in r]) for i, n, *r in c.execute('select Id, SkinName, BlackTypeList, BlackIdList, WhiteCustomTypeList, WhiteIdList, BindingIdList from TbSpineSkinInfo')}
+    c = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); T = {n: (i, *[json.loads(v or '[]') for v in r]) for i, n, *r in c.execute('select Id, SkinName, BlackTypeList, BlackIdList, WhiteCustomTypeList, WhiteIdList, BindingIdList from TbSpineSkinInfo')}
     KN = {'headDecoration': 'head', 'ethnicity': 'ears', 'backDecoration': 'back', 'faceDecoration': 'face', 'facePaint': 'paint'}; cus = collections.defaultdict(list); lost = set()
     for i, k in c.execute("select Id, SkinCustomType from TbSpineSkinInfo where SkinCustomType <> ''"): cus[k].append(i)
     for g in 'mf':
@@ -126,7 +127,7 @@ def main():
             if w: o['b'] = w
     print('own extras not found:', sorted(lost))
     # sets: the outfit packs the game sells together
-    c = sqlite3.connect('file:../../data/sxs.db?mode=ro', uri=True); st = {'m': {}, 'f': {}}
+    c = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); st = {'m': {}, 'f': {}}
     for g in 'mf':
         have = {i: x for x in J[g] for i in [x['id']] + x['same']}
         for n, aw in c.execute("select GiftName_en, AwardDict from TbActivityAppearanceGiftInfo where AppearanceType in ('Skin','All') order by GiftId"):

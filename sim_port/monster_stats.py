@@ -30,20 +30,26 @@ def stats(mid, group, subrank, level):
     raw = {p: v * cfg["PropFactors"].get(p, 0) / 10000 for p, v in curve.items()}
     for p, v in extra.items():
         raw[p] = raw.get(p, 0) + v
-    return {p: v / 10000 if p in FLOAT else float(v) for p, v in raw.items() if v}
+    return {p: v / 10000 if p in FLOAT else float(v) for p, v in raw.items()}          # zeros kept: the engine reads stats by name
 
 
-def stage(sid, arrays):
-    """(level, subrank, group, waves of (monster id, x, y, level))"""
+def stage(sid, arrays, at_level=None):
+    """(level, subrank, group, waves of (monster id, x, y, level)). at_level replaces the table level, for the
+    stages whose level the server sets."""
     level, subrank, group, add, waves, layouts = db.execute(
         "select Level, SubRank, MonsterGroupNo, MonsterLevelAdd, WaveMonsterIds, WaveArrayIds from TbStageInfo where Id=?", (sid,)).fetchone()
+    level = level if at_level is None else at_level
     out = []
     for ids, a in zip(json.loads(waves or "[]"), json.loads(layouts or "[]")):
-        placed = []
+        placed, slot, last = [], 0, None
         for p in arrays[str(a)]["Monsters"]:
-            if not 1 <= p["GroupId"] <= len(ids):
-                raise ValueError("the layout asks for monster %d of %d" % (p["GroupId"], len(ids)))
-            placed.append((ids[p["GroupId"] - 1], p["Pos"]["X"], p["Pos"]["Y"], int(level + add + p.get("LevelAdd", 0))))
+            # the game's rule (GenerateMonsters): the next listed monster each time the group number changes
+            if last is not None and p["GroupId"] != last:
+                slot += 1
+            last = p["GroupId"]
+            if slot >= len(ids):
+                raise ValueError("the layout asks for monster %d of %d" % (slot + 1, len(ids)))
+            placed.append((ids[slot], p["Pos"]["X"], p["Pos"]["Y"], int(level + add + p.get("LevelAdd", 0))))
         out.append(placed)
     return level, subrank, group, out
 
@@ -60,8 +66,8 @@ def main():
                 for mid, x, y, lv in placed:
                     key = (mid, group, subrank, lv)
                     if key not in index:
-                        index[key] = len(sets)
-                        sets.append(stats(*key))
+                        sets.append(stats(*key))          # may raise: index it only once it exists
+                        index[key] = len(sets) - 1
                     row.append([mid, x, y, lv, index[key]])
                 out.append(row)
             stages[str(sid)] = {"level": level, "subrank": subrank, "group": group, "waves": out}

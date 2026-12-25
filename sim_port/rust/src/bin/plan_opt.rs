@@ -19,6 +19,8 @@ fn main() {
     let mut start = State::new_day1();
     start.monthly_pass = args.iter().any(|s| s == "monthly" || s == "--monthly");
 
+    // class=<sorcerer|sage|knight|duelist|any>: whose relics to collect
+    if let Some(c) = args.iter().find_map(|a| a.strip_prefix("class=")) { start.class = sxs_sim::planner::walk::Class::parse(c).expect("class=sorcerer|sage|knight|duelist|any"); }
     start.season_skills = !args.iter().any(|s| s == "holdbe");
     // lumi=<n>: Luminium to spend on recipes
     if let Some(n) = args.iter().find_map(|a| a.strip_prefix("lumi=").and_then(|v| v.parse::<f64>().ok())) { start.give(sxs_sim::planner::walk::LUMINIUM, n); }

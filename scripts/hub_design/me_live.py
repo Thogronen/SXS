@@ -12,11 +12,15 @@ class Follow(threading.Thread):
         D.SC = D.Schema(); types = W.message_types(); self.P = P
 
         class Mine(L.Stream):
-            def __init__(s, t): super().__init__(t); s.login = b''; s.me = s.walk = s.pos = s.acc = None; s.cls = {}; s.go = None; s.seq = 0; s.took = []; s.ids = {}
+            def __init__(s, t): super().__init__(t); s.login = b''; s.me = s.walk = s.pos = s.acc = None; s.cls = {}; s.go = None; s.seq = 0; s.took = []; s.got = []; s.ids = {}
             def set(s, pos, go=None): s.pos, s.go, s.seq = pos, go, s.seq + 1
             def apply(s, t, kind, body):
                 n = types.get(kind)
                 if n == 'PLAYER_DATAS': s.login, s.acc = body, None
+                if n == 'PLAYER_AWARD':      # what a spot on the map gave
+                    v = D.decode_record(body)[1]; src = v.get('SourceData')
+                    if src and src[0] == 'AsMapEntity': s.got = (s.got + [[t, x['AwardId'], x['Amount']] for x in v['DataList']])[-40:]
+                    return
                 if n not in ('MAP_ENTITY_LIST', 'MAP_MSG_PACKAGE'): return
                 reg, ev = D.build_events([(t, kind, body)], types)
                 for _, what, i, c, x in ev:
@@ -57,6 +61,6 @@ class Follow(threading.Thread):
     def now(self):
         s = self.tail and self.tail.streams.get(self.tail.shown)
         if not s or not s.me or not s.pos: return {'on': False, 'now': time.time()}
-        m = self.P.map_of(s.cls.get(s.me[0], ())); o = {'on': m is not None, 'map': m, 'x': s.pos[0], 'y': s.pos[1], 'seq': s.seq, 'now': time.time(), 'took': s.took}
+        m = self.P.map_of(s.cls.get(s.me[0], ())); o = {'on': m is not None, 'map': m, 'x': s.pos[0], 'y': s.pos[1], 'seq': s.seq, 'now': time.time(), 'took': s.took, 'got': s.got}
         if s.go: o['go'] = {'ago': time.time() - s.go[0], 'path': s.go[1], 'step': s.go[2]}
         return o

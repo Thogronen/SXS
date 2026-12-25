@@ -11,7 +11,7 @@ Table values unless marked. Nothing here is checked in game.
 | 100,001 to 200,000 | 50% (40%) | 30% (20%) |
 | over 200,000 | 70% (60%) | 30% (20%) |
 
-In brackets: with the Membership Badge (item 330; the link to the tax rate is assumed). No listing fee was found. Unknown: whether a bracket counts one sale or a running total over some period.
+In brackets: with the Membership Badge (item 330; the link to the tax rate is assumed). No listing fee was found. The bracket follows your sales income of the current month, separately for the Trading Post and the Auction House (client code, facts AU005).
 
 ## When to sell
 - **Gear shards are rank-locked:** you can only trade shards of your current rank's gear. Sell spare ones before you promote; a listing left over is returned.

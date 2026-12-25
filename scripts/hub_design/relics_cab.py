@@ -1,4 +1,5 @@
 """Everything the relic cabinet shows -> relics_cab.json + sprites (relic sheet, chests, island banners). Values: relics_modes.json (bosses, packs, five events) and the site's Arena values; simulated."""
+import released
 import csv, glob, json, os, re, sqlite3, subprocess, sys, tempfile
 from PIL import Image
 from core import ICONS, SPRITES
@@ -35,8 +36,8 @@ def build(owned):
     sets = {str(s['id']): s for s in page['sets']}; mine = {s for s, x in sets.items() if len(set(x['pieces']) & set(owned)) > 1}; best = sorted((s for s, x in sets.items() if all(R.get(str(q), {'region': 99})['region'] != 99 for q in x['pieces'])), key=int); keep |= {x for x in R if R[x]["region"] != 99}      # all 1,330; the four old event relics have one special stat and no rating
     for s in best: keep |= set(map(str, sets[s]['pieces']))
     keep = sorted((x for x in keep if x in R), key=lambda x: (R[x]['region'], ELEM.index(R[x]['element']), x))
-    con = sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs.db') + '?mode=ro', uri=True)
-    st = {x[1]: x[2] for x in csv.reader(open(os.path.join(SXS, 'data', 'game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
+    con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
+    st = {x[1]: x[2] for x in csv.reader(open(released.path('data/game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
     coll = [dict(id=a, m=b, t=t, s=json.loads(x)) for a, b, x, t in con.execute('select ChestGachaId,MapClassId,ChestGachaItems,Subtitle_en from TbTreasureGachaInfo order by ChestGachaId')]
     pick = {}
     for x, ch, n in con.execute("select f.item_id,f.row_id,i.name from item_flows f join items i on i.id=f.row_id where f.source_table='TbChestInfo' and f.item_id between 61000 and 63000 order by f.row_id desc"): pick[str(x)] = [int(ch), n]

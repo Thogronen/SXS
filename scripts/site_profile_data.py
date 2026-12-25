@@ -4,9 +4,13 @@ Read-only on the tables.
   python scripts\site_profile_data.py
 """
 import csv, json, os, sqlite3, hashlib
+import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "public", "data")
 DB = os.path.join(ROOT, "data", "sxs.db")
+
+
+HAN = re.compile(r"[\u4e00-\u9fff]")
 
 
 def main():
@@ -24,10 +28,10 @@ def main():
     # Skills: id -> name + tags (all skill item types)
     skills = {}
     skill_types = ["ActiveSkill", "PassiveSkill", "ActiveSkillPiece", "PassiveSkillPiece",
-                   "MonsterActiveSkill", "MonsterPassiveSkill", "EntitySkill", "PropActiveSkill", "PropPassiveSkill"]
+                   "PropActiveSkill", "PropPassiveSkill"]                 # monster and object skills are internal
     placeholders = ",".join("?" for _ in skill_types)
     for cid, name, tags in db.execute(
-            f"select i.ClassId, i.Name, s.Tags from TbItemInfo i left join TbSkillInfo s on i.ClassId=s.ClassId "
+            f"select i.ClassId, i.Name_en, s.Tags from TbItemInfo i left join TbSkillInfo s on i.ClassId=s.ClassId "
             f"where i.ItemType in ({placeholders}) order by i.ClassId",
             skill_types):
         skills[str(cid)] = {"name": name, "tags": json.loads(tags) if tags else []}
@@ -37,7 +41,7 @@ def main():
     charm_types = ["HonorTitle", "Badge", "SeasonBadge", "NpcGift"]
     placeholders = ",".join("?" for _ in charm_types)
     for cid, name, icon in db.execute(
-            f"select ClassId, Name, RawIcon from TbItemInfo where ItemType in ({placeholders}) order by ClassId",
+            f"select ClassId, Name_en, RawIcon from TbItemInfo where ItemType in ({placeholders}) order by ClassId",
             charm_types):
         charms[str(cid)] = {"name": name, "icon": icon}
 
@@ -54,12 +58,11 @@ def main():
 
     # Random rewards: chest/box items that drop a random item from a pool
     random_rewards = {}
-    for cid, idlist, weights, itemtypes, itemfilters, elementtypes, rank, quality, minc, maxc in db.execute(
-            "select r.Id, r.IdList, r.WeightOfIdList, r.ItemTypes, r.ItemFilters, r.ElementTypes, r.Rank, r.Quality, r.MinCount, r.MaxCount "
+    for cid, idlist, itemtypes, itemfilters, elementtypes, rank, quality, minc, maxc in db.execute(
+            "select r.Id, r.IdList, r.ItemTypes, r.ItemFilters, r.ElementTypes, r.Rank, r.Quality, r.MinCount, r.MaxCount "
             "from TbRandomRewardInfo r order by r.Id"):
         random_rewards[str(cid)] = {
             "idList": json.loads(idlist or "[]"),
-            "weights": json.loads(weights or "[]"),
             "itemTypes": json.loads(itemtypes or "[]"),
             "itemFilters": json.loads(itemfilters or "[]"),
             "elementTypes": json.loads(elementtypes or "[]"),
@@ -68,6 +71,13 @@ def main():
             "minCount": minc,
             "maxCount": maxc,
         }
+
+    # only what has English text is published
+    for table in (items, skills, charms, pets):
+        for key in [k for k, v in table.items() if not v["name"] or HAN.search(v["name"])]:
+            del table[key]
+    for pool in random_rewards.values():
+        pool["idList"] = [i for i in pool["idList"] if str(i) in items]
 
     blob = json.dumps(dict(items=items, skills=skills, charms=charms, companions=companions, pets=pets,
                            random_rewards=random_rewards),

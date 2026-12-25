@@ -1,7 +1,7 @@
 // My account: the profile overview, and saving it to or loading it from a file.
 // Sprite-backed cards for gear, inventory, skills, companions, pets; links to every list.
 import type { Bundle } from "../data.ts";
-import { el, mark, SURE } from "../kit/dom.ts";
+import { el } from "../kit/dom.ts";
 import { emptyProfile, formatProfile, MAIN_STATS, parseProfile, type Profile } from "../profile/schema.ts";
 import type { ProfileStore } from "../profile/store.ts";
 
@@ -236,9 +236,6 @@ export function accountPage(root: HTMLElement, data: Bundle, profileData: any, s
           : [button("Erase profile…", () => { confirmClear = true; draw(); })])))
     );
 
-    kids.push(
-      el("p", { className: "dim" }, "How sure a figure is: ",
-        ...(Object.keys(SURE) as (keyof typeof SURE)[]).flatMap(k => [mark(k), "` ${SURE[k]}. "])));
     root.replaceChildren(...kids);
   }
 

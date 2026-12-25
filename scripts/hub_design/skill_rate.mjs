@@ -1,14 +1,14 @@
 // How good each Technique and Charm is for one class on one island and fight: how much more a random set does with it than without it. -> skills_rate.json
 // node skill_rate.mjs <rules dir> <key like 1|Shushi> <fight like c0 or boss>      Same rules, player and seeds as sets_search.mjs. Not checked against the real game.
-import fs from "node:fs"; import { fileURLToPath } from "node:url"; import { buildModel, runFight } from "../../sim_port/rules/engine_rules.mjs"; import { makeScore } from "../../sim_port/rules/search_rules.mjs";
+import fs from "node:fs"; import { fileURLToPath } from "node:url"; import { buildModel, runFight } from "../../sim_port/rules/engine_rules.mjs"; import { makeScore } from "../../sim_port/rules/search_rules.mjs"; import { islands, islandRules, onIsland } from "./island.mjs";
 const HERE = fileURLToPath(new URL(".", import.meta.url)), rd = f => JSON.parse(fs.readFileSync(f, "utf8")), [dir, key, g] = process.argv.slice(2);
-const J = rd(dir + "/jobs.json"), j = J.jobs.find(x => x.key === key), rules = rd(dir + "/rules_surv.json"), d = rd(J.sim || HERE + "../../sim_port/data/sxs_sim_scen.json"), set = rd(HERE + "sets.json").sets[key + "|" + g];
+const J = rd(dir + "/jobs.json"), j = J.jobs.find(x => x.key === key), rules = J.sim ? rd(dir + "/rules_surv.json") : islandRules(+key.split("|")[0]), sim0 = rd(J.sim || HERE + "../../sim_port/data/sxs_sim_scen.json"), d = J.sim ? sim0 : onIsland(sim0, islands()[+key.split("|")[0]]), set = rd(HERE + "sets.json").sets[key + "|" + g];
 const GROUPS = J.groups || { boss: ["Golem", "boss: Sylvanwolf Chieftain", "boss: Spider Queen", "boss: Chaos Hound", "boss: Yamata no Orochi"] }, stages = GROUPS[g];
 d.search.ids = Object.fromEntries([...Object.keys(rules.skills), ...Object.keys(rules.charms)].map(i => [i, +i]));
 const P = d.player.stats, el = ["Wind", "Water", "Fire", "Light", "Dark"]; for (const k of ["DamageAdd", "DamageReduce"]) { const m = el.reduce((a, e) => a + P[e + k], 0) / 5; for (const e of el) P[e + k] = m; } P.KongFuMaster = P.ElementMaster;
 for (const [k, v] of Object.entries(j.mul)) P[k] *= v; for (const [k, v] of Object.entries(j.add)) P[k] = (P[k] || 0) + v; for (const s of stages) for (const k of d.stages[s].kinds) for (const [n, v] of Object.entries(j.mon)) k.stats[n] *= v;
 const M = buildModel(d, rules, {}), sc = makeScore(M, { kind: "survival", death_penalty: .5 }), N = 2;
-const ev = (o, c) => Math.exp(stages.reduce((a, st) => { let t = 0; for (let k = 0; k < N; k++) t += sc(runFight(M, o, c, st, 100 + k, 12)); return a + Math.log(Math.max(t / N, 1e-9)); }, 0) / stages.length);
+const ev = (o, c) => Math.exp(stages.reduce((a, st) => { let t = 0; for (let k = 0; k < N; k++) t += sc(runFight(M, o, c, st, 100 + k, 12), 12); return a + Math.log(Math.max(t / N, 1e-9)); }, 0) / stages.length);
 const [T, C] = set, pool = j.pool.map(Number), cp = j.charms.map(Number), rnd = (() => { let x = 7; return n => (x = (x * 48271) % 2147483647) % n; })(), draw = p => { const a = [...p]; for (let i = 0; i < 4; i++) { const k = i + rnd(a.length - i); [a[i], a[k]] = [a[k], a[i]]; } return a.slice(0, 4); };
 // Swapping one skill in the best set is a cliff (that set only just survives), so a skill is judged over many random sets: how much more those with it do than those without it.
 const sets = [...Array(3000)].map(() => [draw(pool), draw(cp)]), y = sets.map(([a, c]) => Math.log(ev(a, c)));

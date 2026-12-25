@@ -17,9 +17,25 @@ def read(name):
         return json.load(f)
 
 
+def example_player(player):
+    """engine\\data\\game.json holds one real account: the public files get an example character instead."""
+    def rough(v):                                                       # two significant figures
+        if isinstance(v, dict):
+            return {k: rough(x) for k, x in v.items()}
+        return float("%.2g" % v) if isinstance(v, float) else int(float("%.2g" % v))
+    out = dict(player)
+    for key in ("sheet", "assumed", "mage_charms"):
+        out[key] = rough(player[key])
+    out["companions"] = {"pet": {"name": None, "level": 30, "skill_rank": None, "skill_level": 38},
+                         "partners": {}, "party": [], "partner_level": 44}
+    return out
+
+
 def main():
     import release_gate; release_gate.require_public_tree()
-    data = dict(page=page_data.build(), game=read("game.json"), rules=read("rules.json"))
+    game = read("game.json")
+    game["player"] = example_player(game["player"])
+    data = dict(page=page_data.build(), game=game, rules=read("rules.json"))
     blob = json.dumps(data, separators=(",", ":")).encode("utf-8")
     name = "relics.%s.json" % hashlib.sha256(blob).hexdigest()[:10]
     os.makedirs(OUT, exist_ok=True)

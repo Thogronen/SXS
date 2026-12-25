@@ -13,7 +13,7 @@ const isNode = typeof process !== "undefined" && !!process.versions?.node && typ
 export async function createSearchPool({ wasm, sim, rules, workers = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4, chunk = 0 }) {
   const simText = typeof sim === "string" ? sim : JSON.stringify(sim), rulesText = typeof rules === "string" ? rules : JSON.stringify(rules);
   const D = typeof sim === "string" ? JSON.parse(sim) : sim, R = typeof rules === "string" ? JSON.parse(rules) : rules;
-  const M = { data: D, surv: !!R.monster_skills };                       // only what the search algorithm reads (data.search, data.stages, surv)
+  const M = { data: D, rules: R, surv: !!R.monster_skills };             // only what the search algorithm reads (data.search, data.stages, surv, rules' class ranks)
   const stageIdx = new Map(Object.keys(D.stages).map((n, i) => [n, i]));
   let bytes = wasm; if (typeof wasm === "string" || wasm instanceof URL) bytes = await (await fetch(wasm)).arrayBuffer();
   const module = bytes instanceof WebAssembly.Module ? bytes : await WebAssembly.compile(bytes);
@@ -24,7 +24,7 @@ export async function createSearchPool({ wasm, sim, rules, workers = (typeof nav
     const w = await mk(), on = (f) => isNode ? w.on("message", f) : (w.onmessage = e => f(e.data));
     const slot = { w, idle: true, job: null, ready: null };
     slot.arm = () => { slot.ready = new Promise((res, rej) => { slot.onReady = res; slot.onFail = rej; }); }; slot.arm();
-    on(m => { if (m.t === "ready") slot.onReady(); else if (m.t === "error") (slot.job ? slot.job.rej : slot.onFail)(new Error(m.message)); else if (m.t === "done") { const j = slot.job; slot.job = null; j.res(m.out); } });
+    on(m => { if (m.t === "ready") slot.onReady(); else if (m.t === "error") (slot.job ? slot.job.rej : slot.onFail)(new Error(m.message)); else if (m.t === "done") { const j = slot.job; slot.job = null; m.out.kill = m.kill; j.res(m.out); } });
     if (isNode) w.on("error", e => (slot.job ? slot.job.rej : slot.onFail)(e)); else w.onerror = e => (slot.job ? slot.job.rej : slot.onFail)(new Error(e.message));
     w.postMessage({ t: "init", module, sim: simText, rules: rulesText }); ws.push(slot);
   }
@@ -39,15 +39,16 @@ export async function createSearchPool({ wasm, sim, rules, workers = (typeof nav
 
   // run unique jobs (Int32Array, 11 ints each) over the workers; returns Float64Array (6 per job) in job order
   async function runRaw(a) {
-    const n = a.length / 11, out = new Float64Array(n * 6); let next = 0, id = 0; const size = chunk || Math.max(4, Math.min(256, Math.ceil(n / (ws.length * 8))));      // many small chunks, handed out as workers become free (jobs are sorted heavy first)
+    const n = a.length / 11, out = new Float64Array(n * 6), kill = new Float64Array(n); let next = 0, id = 0; const size = chunk || Math.max(4, Math.min(256, Math.ceil(n / (ws.length * 8))));      // many small chunks, handed out as workers become free (jobs are sorted heavy first)
     await Promise.all(ws.map(async s => {
       while (next < n) {
         const from = next, to = Math.min(n, from + size); next = to;
         const jobs = a.slice(from * 11, to * 11);
         const o = await new Promise((res, rej) => { s.job = { res, rej }; s.w.postMessage({ t: "run", id: id++, jobs }, [jobs.buffer]); });
-        out.set(o, from * 6);
+        out.set(o, from * 6); kill.set(o.kill, from);
       }
     }));
+    out.kill = kill;
     return out;
   }
   async function search(req = {}) {
@@ -63,7 +64,7 @@ export async function createSearchPool({ wasm, sim, rules, workers = (typeof nav
         const a = new Int32Array(fresh.length * 11);
         fresh.forEach((ji, k) => { const j = jobs[ji]; a.set(j.o, k * 11); a.set(j.c, k * 11 + 4); a[k * 11 + 8] = stageIdx.get(j.st); a[k * 11 + 9] = j.seed; a[k * 11 + 10] = j.turns; });
         const f = await runRaw(a);
-        fresh.forEach((ji, k) => { memo.set(keys[ji], score([f[k * 6], f[k * 6 + 1], f[k * 6 + 2], f[k * 6 + 3], f[k * 6 + 4], f[k * 6 + 5]])); });
+        fresh.forEach((ji, k) => { memo.set(keys[ji], score(Object.assign([f[k * 6], f[k * 6 + 1], f[k * 6 + 2], f[k * 6 + 3], f[k * 6 + 4], f[k * 6 + 5]], { kill: f.kill[k] }), jobs[ji].turns)); });
         fights += fresh.length;
       }
       r = g.next(keys.map(k => memo.get(k)));

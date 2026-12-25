@@ -10,8 +10,8 @@ mod guest;
 use guest::{GuestLink, GuestStage};
 
 pub const PAD: i32 = 24;
-const GH: usize = 69;
-const GN: usize = 69 * 69;
+const GH: usize = 112;          // maps reach square 58; plus the padding on both sides
+const GN: usize = 112 * 112;
 const FACES: [(i32, i32); 4] = [(0, 1), (0, -1), (-1, 0), (1, 0)];
 pub const EL_FIRE: usize = 2; pub const EL_WATER: usize = 1; pub const EL_WIND: usize = 0; pub const EL_LIGHT: usize = 3; pub const EL_NONE: usize = 5;
 const ELN: [&str; 5] = ["Wind", "Water", "Fire", "Light", "Dark"];
@@ -321,10 +321,12 @@ struct Potion { h: (f64, f64), count: i32, every: i32, cap: i32, below: f64, mul
 pub struct CharmRow { stat: Option<HashMap<String, f64>>, stat_mods: Vec<StatMod>, hit_trig: Vec<Trig>, cast_trig: Vec<Trig>, hit_mods: Vec<HitMod>, heals: Vec<HealPass>, kit: Kit }
 pub struct KindSkill { id: i32, cd: i32, last0: i32, near: bool, shape: usize, geo: usize }
 pub struct Kind { rinfo: Option<(i32, f64, f64, i32)>, bar0: f64, elm: [f64; 6], stats: HashMap<String, f64>, body: Vec<(i32, i32)>, centre: (f64, f64), interval: f64, resil: bool, mv: i32, prio: (i32, i32), skills: Vec<KindSkill> }
-pub struct Stage { pub name: String, kinds: Vec<Kind>, units: Vec<(usize, i32, i32, usize)>, level: f64, fixed_mon: f64 }
+pub struct Stage { pub name: String, kinds: Vec<Kind>, units: Vec<(usize, i32, i32, usize)>, level: f64, fixed_mon: f64, own_turns: bool }
 /// survival: a monster skill that hits the player (rules.monster_skills, variant rules_surv.json). fr / fxk: factor x rank curve 2011; fx = stage.fixed_mon x fxk
 pub struct MSkill { id: i32, el: usize, mode: Mode, hits_n: i32, falloff: f64, fr: f64, fxk: f64, shape: Option<usize>, buffs: Vec<Rc<BuffDef>>, fall_pow: Vec<f64>, slices: Vec<usize>, knock: i32, knock_p: f64, stance: Option<Rc<MSkill>> }
 pub struct Model {
+    /// Techniques and Charms of a class above the character's rank (rules.char_rank): searches leave them out
+    pub locked: std::collections::HashSet<i32>,
     pub data: Json, ground: Vec<u8>, prio: HashMap<i32, Vec<u8>>, shapes: Vec<Shape>, geos: Vec<[Geo; 4]>,
     pub skills: HashMap<i32, SkillDef>, pub stages: Vec<Stage>, pub stage_ix: HashMap<String, usize>, charms: HashMap<i32, CharmRow>, n_trig: usize,
     player_body: Vec<(i32, i32)>, player_centre: (f64, f64), player_pos: (i32, i32), player_face: usize, player_move: i32,
@@ -436,10 +438,21 @@ impl Model {
             geos.push([geometry(&shapes[sh], id, c, 0), geometry(&shapes[sh], id, c, 1), geometry(&shapes[sh], id, c, 2), geometry(&shapes[sh], id, c, 3)]); geos.len() - 1 };
         let curves = rules.get("curves");
         let rc = |cid: &str, rank: i32, prop: &str| -> f64 { let c = curves.get(cid).get(&rank.to_string()); (if c.has(prop) { c.get(prop).f() } else { 10000.0 }) / 10000.0 };
-        let fixed_base = curves.get("1801").get("38").get("SkillFixedAttack1").f();
+        // level of the player's skill slots: the flat part of every player skill (extract_rules.py SLOT, facts SL001)
+        let slot = if rules.has("slot_level") { rules.get("slot_level").i().to_string() } else { "38".to_string() };
+        assert!(curves.get("1801").has(&slot), "no skill level {} in the rules", slot);
+        // flat part of damage and heals: the curve of the row's group at the character's sub rank (rules.group_curve), at the skill slot level (facts SL003).
+        // A curve without the prop gives 0; rows with no group (baseline rules) read curve 1801.
+        let bases = |row: &Json| -> (f64, f64) {
+            let group = if row.has("level_group") && !row.get("level_group").is_null() { row.get("level_group").i().to_string() } else { String::new() };
+            let cid = if rules.has("group_curve") && rules.get("group_curve").has(&group) { rules.get("group_curve").get(&group).i().to_string() } else { "1801".to_string() };
+            if !curves.has(&cid) || !curves.get(&cid).has(&slot) { return (0.0, 0.0); }
+            let at = curves.get(&cid).get(&slot); let v = |p: &str| if at.has(p) { at.get(p).f() } else { 0.0 };
+            (v("SkillFixedAttack1"), v("SkillFixedCure"))
+        };
         let mut uranks = vec![1]; let mut skills = HashMap::new(); let mut ids = HashMap::new(); let mut names = HashMap::new();
         for (id, r) in rules.get("skills").obj() {
-            let id: i32 = id.parse().unwrap();
+            let id: i32 = id.parse().unwrap(); let (fixed_base, cure_base) = bases(r);
             let rank = r.get("rank").get("v").i(); let cv = r.get("rank_curve").get("v").i().to_string(); let f = r.get("factor").get("v").f();
             let fr = f * rc(&cv, rank, "SkillAttack1"); let fx = fixed_base * rc(&cv, rank, "SkillFixedAttack1") * f;
             let control = r.get("on_strike").arr().iter().find(|o| o.get("op").s() == "control").map_or(0.0, |o| o.get("base").get("v").f());
@@ -454,7 +467,7 @@ impl Model {
             let (sh, geo) = if shv.is_null() { (0, 0) } else { let sh = shapes.len(); let mut q = mk_shape(shv); if r.has("leap") { q.leap = true; q.anchor = 0; } shapes.push(q); (sh, add_geo(&shapes, &mut geos, sh, id, player_centre)) };
             let mk_hit = |h: &Json| -> KHit { let cvk = h.get("rank_curve").i().to_string(); let f = h.get("factor").get("v").f();
                 KHit { fr: f * rc(&cvk, rank, "SkillAttack1"), fx: fixed_base * rc(&cvk, rank, "SkillFixedAttack1") * h.get("fixed").get("v").f(), el: el_index(h.get("el").get("v").s()), by_def: h.get("by_def").get("v").b() } };
-            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); (h.get("by_hp").get("v").f() * rc(&c, rank, "SkillCureByHp"), h.get("fixed").get("v").f() * rc(&c, rank, "SkillFixedCure") * curves.get("1801").get("38").get("SkillFixedCure").f()) };
+            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); (h.get("by_hp").get("v").f() * rc(&c, rank, "SkillCureByHp"), h.get("fixed").get("v").f() * rc(&c, rank, "SkillFixedCure") * cure_base) };
             let mk = Mk { hit: &mk_hit, heal: &mk_heal, rank, hp_curve: rc("3030", rank, "MaxHp") };
             let buffs: Vec<Rc<BuffDef>> = if r.has("buffs") { r.get("buffs").arr().iter().map(|b| with_lac(mk_buff(b), b, &mk)).collect() } else { vec![] };
             let (kit, second) = mk_skill_kit(r, &mk);
@@ -473,7 +486,7 @@ impl Model {
                     let nz = |k: &str, d: f64| if c.has(k) && !c.get(k).is_null() { c.get(k).f() } else { d };
                     Some(CounterState { h: KHit { fr: fc * rc(&cvc, rank, "SkillAttack1"), fx: fixed_base * rc(&cvc, rank, "SkillFixedAttack1") * fc, el: el_index(r.get("el").get("v").s()), by_def: c.has("by_def") && c.get("by_def").b() },
                         r: nz("area_r", 0.0) as i32, stun: nz("stun", 0.0), chance: nz("chance", 1.0), charges: nz("charges", 99.0) as i32, turns: nz("turns", 99.0) as i32, live: 1.0, tech: false }) } else { None },
-                heal: if r.has("heal") { Some((r.get("heal").get("by_hp").get("v").f() * rc(&cv, rank, "SkillCureByHp"), r.get("heal").get("fixed").get("v").f() * rc(&cv, rank, "SkillFixedCure") * curves.get("1801").get("38").get("SkillFixedCure").f())) } else { None },
+                heal: if r.has("heal") { Some((r.get("heal").get("by_hp").get("v").f() * rc(&cv, rank, "SkillCureByHp"), r.get("heal").get("fixed").get("v").f() * rc(&cv, rank, "SkillFixedCure") * cure_base)) } else { None },
                 summon: if r.has("summon") && r.get("summon").has("v") && !r.get("summon").get("v").is_null() {
                     let sv = r.get("summon").get("v");
                     let am = if sv.has("mult") && sv.get("mult").has("Attack") { sv.get("mult").get("Attack").f() } else { 1.0 };
@@ -485,11 +498,12 @@ impl Model {
         for (n, v) in data.get("search").get("ids").obj() { ids.insert(n.clone(), v.i()); names.insert(v.i(), n.clone()); }
         let mut charms: HashMap<i32, CharmRow> = HashMap::new(); let mut n_trig = 0usize;
         for (id, c) in rules.get("charms").obj() {
+            let (fixed_base, cure_base) = bases(c);
             let rank = c.get("rank").get("v").i(); let order = c.get("order").get("v").i();
             let stat = if c.has("stat") { let s = c.get("stat").get("v").get(&rank.to_string()); if s.is_null() { None } else { Some(s.fmap()) } } else { None };
             let mut stat_mods = vec![];
             for sm in c.get("stat_mods").arr() {
-                let prop = sm.get("prop").s().to_string(); let lvl = curves.get("1801").get("38"); let lv = if lvl.has(&prop) { lvl.get(&prop).f() } else { 225.0 };
+                let prop = sm.get("prop").s().to_string(); let lvl = curves.get("1801").get(&slot); let lv = if lvl.has(&prop) { lvl.get(&prop).f() } else { 225.0 };
                 stat_mods.push(StatMod { per: sm.get("per").get("v").f() * rc(&sm.get("rank_curve").i().to_string(), rank, &prop) * lv, max: sm.get("max").get("v").f(), prop });
             }
             let (mut hit_trig, mut cast_trig) = (vec![], vec![]);
@@ -527,13 +541,13 @@ impl Model {
                     let on = match hl.get("on").get("v").s() { "turn_start" => 0u8, "turn_end_idle" => 1, "turn_end_lock" => 2, "light_casts" => 3, "lethal" => 4, "potion" => 5, "potion_mod" => 6, "charge_spent" => 7, x => panic!("unknown heal trigger {}", x) };
                     let gi = |k: &str| if hl.has(k) { hl.get(k).get("v").i() } else { 0 };
                     let h = if hl.has("heal") { let cvh = hl.get("heal").get("rank_curve").get("v").i().to_string();
-                        (hl.get("heal").get("by_hp").get("v").f() * rc(&cvh, rank, "SkillCureByHp"), hl.get("heal").get("fixed").get("v").f() * rc(&cvh, rank, "SkillFixedCure") * curves.get("1801").get("38").get("SkillFixedCure").f()) } else { (0.0, 0.0) };
+                        (hl.get("heal").get("by_hp").get("v").f() * rc(&cvh, rank, "SkillCureByHp"), hl.get("heal").get("fixed").get("v").f() * rc(&cvh, rank, "SkillFixedCure") * cure_base) } else { (0.0, 0.0) };
                     heals.push(HealPass { purge: hl.has("purge") && hl.get("purge").b(), on, n: gi("n"), every: gi("every"), cap: gi("cap"), start: gi("start"), lock: gi("lock"), below: if hl.has("below") { hl.get("below").get("v").f() } else { 0.0 }, mult: if hl.has("mult") { hl.get("mult").get("v").f() } else { 1.0 }, h });
                 }
             }
             let mk_hit = |h: &Json| -> KHit { let cvk = h.get("rank_curve").i().to_string(); let f = h.get("factor").get("v").f();
                 KHit { fr: f * rc(&cvk, rank, "SkillAttack1"), fx: fixed_base * rc(&cvk, rank, "SkillFixedAttack1") * h.get("fixed").get("v").f(), el: el_index(h.get("el").get("v").s()), by_def: h.get("by_def").get("v").b() } };
-            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); (h.get("by_hp").get("v").f() * rc(&c, rank, "SkillCureByHp"), h.get("fixed").get("v").f() * rc(&c, rank, "SkillFixedCure") * curves.get("1801").get("38").get("SkillFixedCure").f()) };
+            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); (h.get("by_hp").get("v").f() * rc(&c, rank, "SkillCureByHp"), h.get("fixed").get("v").f() * rc(&c, rank, "SkillFixedCure") * cure_base) };
             let kit = if c.has("kit") { mk_kit(c.get("kit"), &Mk { hit: &mk_hit, heal: &mk_heal, rank, hp_curve: 1.0 }) } else { Kit::default() };
             charms.insert(id.parse().unwrap(), CharmRow { stat, stat_mods, hit_trig, cast_trig, hit_mods, heals, kit });
             let _ = order;
@@ -541,6 +555,7 @@ impl Model {
         for r in rules.get("charms").obj().iter().filter(|(_, c)| c.has("kit")) { uranks.push(r.1.get("rank").get("v").i()); }
         uranks.sort(); uranks.dedup(); let mut udefs: HashMap<(i32, i32), Rc<UDef>> = HashMap::new();
         if rules.has("units") { for (uid, u) in rules.get("units").obj() { let uid: i32 = uid.parse().unwrap(); for &rank in &uranks {
+            let (fixed_base, cure_base) = bases(u);
             let hit = |h: &Json| -> KHit { let cvk = h.get("rank_curve").i().to_string(); let f = h.get("factor").get("v").f();
                 KHit { fr: f * rc(&cvk, rank, "SkillAttack1"), fx: fixed_base * rc(&cvk, rank, "SkillFixedAttack1") * h.get("fixed").get("v").f(), el: el_index(h.get("el").get("v").s()), by_def: h.get("by_def").get("v").b() } };
             let gt = u.get("rank_share").get("v"); let gr = if gt.has(&rank.to_string()) { gt.get(&rank.to_string()) } else { let top = gt.obj().iter().map(|(k, _)| k.parse::<i32>().unwrap()).max().unwrap(); gt.get(&top.to_string()) };
@@ -554,7 +569,7 @@ impl Model {
                 let (sh, geo) = if shv.is_null() { (0, 0) } else { let sh = shapes.len(); let mut q = mk_shape(shv); if ob(r, "leap") { q.leap = true; q.anchor = 0; } shapes.push(q); (sh, add_geo(&shapes, &mut geos, sh, id, centre)) };
                 us.push(UTech { id, el: el_index(r.get("el").get("v").s()), cd: r.get("cd").get("v").i(), mode, hits_n: r.get("hits_db").get("v").i(), falloff: r.get("falloff").get("v").f(), slices: slices_of(r), fr: f * rc(&cv, rank, "SkillAttack1"), fx: fixed_base * rc(&cv, rank, "SkillFixedAttack1") * f,
                     control: r.get("on_strike").arr().iter().find(|o| o.get("op").s() == "control").map_or(0.0, |o| o.get("base").get("v").f()), buffs: mk_buffs(r), zero: r.has("zero_cd"), shape: sh, geo,
-                    heal: if r.has("heal") { Some((r.get("heal").get("by_hp").get("v").f() * rc(&cv, rank, "SkillCureByHp"), r.get("heal").get("fixed").get("v").f() * rc(&cv, rank, "SkillFixedCure") * curves.get("1801").get("38").get("SkillFixedCure").f())) } else { None }, heal_all: ob(r, "heal_all"), heal_r: oi(r, "heal_r", 0) });
+                    heal: if r.has("heal") { Some((r.get("heal").get("by_hp").get("v").f() * rc(&cv, rank, "SkillCureByHp"), r.get("heal").get("fixed").get("v").f() * rc(&cv, rank, "SkillFixedCure") * cure_base)) } else { None }, heal_all: ob(r, "heal_all"), heal_r: oi(r, "heal_r", 0) });
             }
             let q = |k: &str| if u.has(k) && !u.get(k).is_null() { Some(u.get(k)) } else { None };
             udefs.insert((uid, rank), Rc::new(UDef { id: uid, key: format!("{}:{}", uid, rank), far: u.get("far").b(), mv: u.get("move").get("v").i(), body, centre, mul, add,
@@ -566,7 +581,7 @@ impl Model {
         } } }
         let surv = rules.has("monster_skills");
         let mut mskills: HashMap<i32, MSkill> = HashMap::new();
-        let pet = if rules.has("pet") && !rules.get("pet").is_null() { let p = rules.get("pet"); let cvp = p.get("rank_curve").i().to_string(); let rk = p.get("rank").get("v").i(); let f = p.get("factor").get("v").f(); let lim = p.get("limit").get("v").arr();
+        let pet = if rules.has("pet") && !rules.get("pet").is_null() { let p = rules.get("pet"); let (fixed_base, _) = bases(p); let cvp = p.get("rank_curve").i().to_string(); let rk = p.get("rank").get("v").i(); let f = p.get("factor").get("v").f(); let lim = p.get("limit").get("v").arr();
             Some(PetDef { times: lim[0].i(), window: lim[1].i(), fr: f * rc(&cvp, rk, "SkillAttack1"), fx: fixed_base * rc(&cvp, rk, "SkillFixedAttack1") * f, el: el_index(p.get("el").get("v").s()) }) } else { None };
         let cure_cap = if surv { (rules.get("cure_softcap").get("threshold").get("v").f(), rules.get("cure_softcap").get("overflow").get("v").f()) } else { (0.0, 0.0) };
         let atk_down = Rc::new(BuffDef { dispel: false, leech: 0.0, id: 24278, self_: false, rounds: 1, max: 1, add: 1, chance: 1.0, er: false, mods: vec![("AttackScale".to_string(), if surv { rules.get("monster_atk_down").get("v").f() } else { 0.0 })], debuff: false, taunt: false, next: false, start: false, red_boost: 0.0, root: false, wet: false, blind: 0.0, lac: None, dodge: 0.0, pos: false, ail: false });
@@ -607,13 +622,15 @@ impl Model {
             }
             let units = st.get("units").arr().iter().map(|u| { let p = u.get("pos").pair(); (u.get("kind").i() as usize, p.0, p.1, face_of(u.get("face").pair())) }).collect();
             stage_ix.insert(name.clone(), stages.len());
-            stages.push(Stage { name: name.clone(), kinds, units, level: st.get("level").f(), fixed_mon: if surv { curves.get("1801").get(&(st.get("level").f() as i64).to_string()).get("SkillFixedAttack1").f() } else { 0.0 } });
+            stages.push(Stage { name: name.clone(), kinds, units, level: st.get("level").f(), fixed_mon: if surv { curves.get("1801").get(&(st.get("level").f() as i64).to_string()).get("SkillFixedAttack1").f() } else { 0.0 }, own_turns: st.get("own_turns").b() });
         }
         let ai = data.get("ai");
         let fcj = data.get("formula"); let lo_obj = fcj.get("LEVEL_OFFSET");
         let fc = FormulaC { lo: lo_obj.obj().iter().map(|(k, v)| (k.parse::<f64>().unwrap(), v.f())).collect(), max_lo: lo_obj.obj().iter().map(|(_, v)| v.f()).fold(0.0, f64::max),
             min_crit: fcj.get("MIN_CRIT").f(), min_block: fcj.get("MIN_BLOCK").f(), plevel: player.get("level").f(), prank: player.get("rank_scale").f() };
-        Model { ground, prio, shapes, geos, skills, stages, stage_ix, charms, n_trig, player_body, player_centre, player_pos: player.get("pos").pair(),
+        let top = if rules.has("char_rank") { rules.get("char_rank").i() } else { 99 };
+        let locked = ["skills", "charms"].iter().flat_map(|s| rules.get(s).obj().iter()).filter(|(_, r)| r.has("class_rank") && r.get("class_rank").i() > top).map(|(i, _)| i.parse().unwrap()).collect();
+        Model { locked, ground, prio, shapes, geos, skills, stages, stage_ix, charms, n_trig, player_body, player_centre, player_pos: player.get("pos").pair(),
             player_face: face_of(player.get("face").pair()), player_move: player.get("move").i(), ai_player: (ai.get("PlayerAiPriorityId").i(), ai.get("PlayerLastAiPriorityId").i()),
             ai_near: ai.get("MonsterNearAiPriorityId").i(), ids, names, fixed_limit: data.get("formula").get("FIXED_LIMIT").f(), fc, surv, mskills, atk_down, cure_cap, pet, udefs, arena: false, ally: false, guests: HashMap::new(), data }
     }
@@ -668,6 +685,8 @@ fn kind_tab(m: &Model, a: &HashMap<String, f64>, d: &HashMap<String, f64>, elm: 
             ma = (g(a, "ElementMaster") / d["BaseElementResistance"]).max(0.0); mr = (g(d, "ElementResistance") / a["BaseElementMaster"]).max(0.0);
         }
         let mut n = (1.0 + add_ + ma) / (1.0 + red + mr);
+        n /= (1.0 + g(d, "ProSkillDmgReduceScale")).max(1.0);      // monsters' second cut (BattleFormulaHandler, measured SL003)
+        n /= (1.0 + g(d, "PlayerSkillDmgReduceScale")).max(1.0);   // and the one against player skills, on higher-island monsters
         n *= (1.0 + g(a, "DmgAddPercent") + g(a, "MonsterDmgAddScale")) / (1.0 + g(d, "DmgReducePercent") + g(d, "PlayerDmgReduceScale")).max(0.1);
         n = if diff > 0.0 { n * lk } else { n / lk };
         n = if gap > 0.0 { n * (1.0 + gap) } else { n / (1.0 - gap) };
@@ -735,7 +754,9 @@ fn make_ctx(m: &Model, charms: &[i32], order: &[i32]) -> Ctx {
 }
 
 // ---------------------------------------------------------------- scratch + units
-pub struct Scratch {
+pub struct Scratch { pub standing: usize,
+    /// turns until the last enemy fell in the last fight (0 = not cleared); `kill` of runFight in engine_rules.mjs
+    pub kill: f64,
     /// pretend teammate's HP after the last fight (0 = dead, or switch off)
     pub ally_hp: f64,
     gen: i32, taken: Vec<i32>, enemy: Vec<i32>, seen: Vec<i32>, mval: Vec<u32>, area_mark: Vec<i32>, agen: i32, touched: Vec<usize>,
@@ -745,7 +766,7 @@ pub struct Scratch {
 }
 impl Scratch {
     pub fn new() -> Scratch {
-        Scratch { ally_hp: 0.0, gen: 0, taken: vec![0; GN], enemy: vec![0; GN], seen: vec![0; GN], mval: vec![0; GN], area_mark: vec![0; GN], agen: 0, touched: Vec::new(),
+        Scratch { standing: 0, kill: 0.0, ally_hp: 0.0, gen: 0, taken: vec![0; GN], enemy: vec![0; GN], seen: vec![0; GN], mval: vec![0; GN], area_mark: vec![0; GN], agen: 0, touched: Vec::new(),
             rpx: vec![], rpy: vec![], rst: vec![], bx: vec![], by: vec![], bs: vec![], cp: vec![], cc: vec![], ch: vec![], cv: vec![], sm: vec![], ss: vec![], ctx_cache: HashMap::new(), fights: 0 }
     }
 }
@@ -765,10 +786,13 @@ pub struct Unit {
 const NO: usize = usize::MAX;
 pub struct Chosen { x: i32, y: i32, steps: i32, cx: i32, cy: i32, pub nties: usize }
 
+/// A monster that has died: not a target, and its squares are free.
+#[inline] fn corpse(m: &Model, u: &Unit) -> bool { m.surv && u.side != 0 && u.hp <= 0.0 }
+
 fn reachable(m: &Model, sc: &mut Scratch, gi: usize, units: &[Unit], budget: i32) -> usize {
     sc.gen += 1; let gen = sc.gen;
     let gu = &units[gi];
-    for (oi, o) in units.iter().enumerate() { if oi != gi { for b in &o.body { let k = idx(o.x + b.0, o.y + b.1); sc.taken[k] = gen; if o.side != gu.side { sc.enemy[k] = gen; } } } }
+    for (oi, o) in units.iter().enumerate() { if oi != gi && !corpse(m, o) { for b in &o.body { let k = idx(o.x + b.0, o.y + b.1); sc.taken[k] = gen; if o.side != gu.side { sc.enemy[k] = gen; } } } }
     sc.bx.clear(); sc.by.clear(); sc.bs.clear();
     sc.bx.push(gu.x); sc.by.push(gu.y); sc.bs.push(0); sc.seen[idx(gu.x, gu.y)] = gen;
     let (mut fs, mut fe) = (0usize, 1usize);
@@ -804,7 +828,7 @@ fn approach(m: &Model, sc: &mut Scratch, gi: usize, units: &[Unit], budget: i32)
     let (mut bd, mut bn, mut bx, mut by, mut found) = (1e9f64, 0, gu.x, gu.y, false);
     for i in 0..rn {
         let mut d = 1e9f64;
-        for o in units { if o.side != gu.side && !o.hid {
+        for o in units { if o.side != gu.side && !o.hid && !corpse(m, o) {
             for a in &gu.body { let (x, y) = (sc.rpx[i] + a.0, sc.rpy[i] + a.1);
                 for b in &o.body { let v = ((x - o.x - b.0).abs() + (y - o.y - b.1).abs()) as f64; if v < d { d = v; } } }
         } }
@@ -822,12 +846,12 @@ pub fn choose(m: &Model, sc: &mut Scratch, gi: usize, units: &[Unit], skill: &US
     let geo = &m.geos[skill.geo][gu.face];
     let lim = budget + geo.r;
     let mut near = false;
-    'o: for o in units { if o.side != gu.side && !o.hid { for c in &o.body { if (o.x + c.0 - gu.x).abs() + (o.y + c.1 - gu.y).abs() <= lim { near = true; break 'o; } } } }
+    'o: for o in units { if o.side != gu.side && !o.hid && !corpse(m, o) { for c in &o.body { if (o.x + c.0 - gu.x).abs() + (o.y + c.1 - gu.y).abs() <= lim { near = true; break 'o; } } } }
     if !near { return None; }
     let pn = reachable(m, sc, gi, units, budget);
     if pn == 0 { return None; }
     let (cn, k, np) = (geo.c, geo.k, geo.np); let leap = m.shapes[skill.shape].leap;
-    let foes: Vec<usize> = (0..units.len()).filter(|&i| units[i].side != gu.side && !units[i].hid).collect();
+    let foes: Vec<usize> = (0..units.len()).filter(|&i| units[i].side != gu.side && !units[i].hid && !corpse(m, &units[i])).collect();
     sc.touched.clear();
     for (i, &fi) in foes.iter().enumerate() { let o = &units[fi]; let bit = 1u32 << i;
         for b in &o.body { let kx = idx(o.x + b.0, o.y + b.1); sc.mval[kx] |= bit; sc.touched.push(kx); } }
@@ -1036,6 +1060,9 @@ impl<'a> Fight<'a> {
         if self.m.surv && !self.in_stance && self.units[di].hp > 0.0 && self.units[0].hp > 0.0 { if let Some(st) = self.units[di].stance.clone() { self.in_stance = true; self.mon_hit(di, &st, 1.0); self.in_stance = false; } }          // counterattack stance
     }
 
+    /// Every enemy is down: the fight is over.
+    fn cleared(&self) -> bool { !self.units.iter().any(|u| u.side != 0 && !u.gone && u.hp > 0.0) }
+
     // ---- kit helpers (mirror of the functions of the same purpose in engine_rules.mjs)
     fn deal(&mut self, di: usize, dmg: f64) { self.deal_t(di, dmg, false); }
     fn deal_t(&mut self, di: usize, dmg: f64, tru: bool) {          // the blow that brings an enemy to 0 counts as a kill
@@ -1043,7 +1070,8 @@ impl<'a> Fight<'a> {
             let lost = dmg.min(self.units[di].hp.max(0.0)); self.units[di].hp -= dmg; if self.units[di].hp <= 0.0 { self.park(di); }
             if lost > 0.0 && self.units[l].hp > 0.0 { self.deal_t(l, lost, true); } return;
         }
-        let was = self.units[di].hp; let soaked = if self.guest.is_some() { self.guest_soak(di, dmg) } else { dmg }; self.units[di].hp -= soaked; self.dealt += dmg;
+        let was = self.units[di].hp; let soaked = if self.guest.is_some() { self.guest_soak(di, dmg) } else { dmg }; self.units[di].hp -= soaked;
+        self.dealt += if self.m.surv && self.units[di].side != 0 { soaked.min(was.max(0.0)) + (dmg - soaked) } else { dmg };          // overkill is not counted (facts B024)
         if !tru { if let Some(h) = self.units[di].hex.as_mut() { h.2 += dmg.min(was.max(0.0)); } }
         if was > 0.0 && self.units[di].hp <= 0.0 && self.by { self.emit("unit_kill", di, -1, false, 0.0, 1.0); return; }
         if was > 0.0 && self.units[di].hp <= 0.0 {
@@ -1191,7 +1219,7 @@ impl<'a> Fight<'a> {
     }
     fn body_free(&self, body: &[(i32, i32)], skip: usize, x: i32, y: i32) -> bool {
         for c in body { if self.m.ground[idx(x + c.0, y + c.1)] == 0 { return false; } }
-        for (ui, u) in self.units.iter().enumerate() { if ui != skip { for c in &u.body { for d in body { if u.x + c.0 == x + d.0 && u.y + c.1 == y + d.1 { return false; } } } } }
+        for (ui, u) in self.units.iter().enumerate() { if ui != skip && !corpse(self.m, u) { for c in &u.body { for d in body { if u.x + c.0 == x + d.0 && u.y + c.1 == y + d.1 { return false; } } } } }
         true
     }
     fn free_spot(&self, body: &[(i32, i32)], x: i32, y: i32) -> Option<(i32, i32)> {
@@ -1241,7 +1269,7 @@ impl<'a> Fight<'a> {
         let m = self.m; let def = self.units[gi].own.as_ref().unwrap().def.clone(); let q = &def.skills[k]; let sh = &m.shapes[q.shape];
         let c0 = self.units[gi].centre; let d = facing_idx(cx as f64 - c0.0, cy as f64 - c0.1, self.units[gi].face); self.units[gi].face = d;
         let (picks, areas) = self.mon_areas(gi, sh, q.id, px, py, px + cx, py + cy, d);
-        let foes: Vec<usize> = (1..self.units.len()).filter(|&o| self.units[o].side != 0 && !self.units[o].gone).collect(); let sure = def.sure.filter(|s| s.0 == q.id);
+        let foes: Vec<usize> = (1..self.units.len()).filter(|&o| self.units[o].side != 0 && !self.units[o].gone && !corpse(self.m, &self.units[o])).collect(); let sure = def.sure.filter(|s| s.0 == q.id);
         if sh.leap { self.units[gi].x = px + cx; self.units[gi].y = py + cy; }
         let mut seen: HashMap<usize, f64> = HashMap::new(); let mut struck: Vec<usize> = vec![]; let h = KHit { fr: q.fr, fx: q.fx, el: q.el, by_def: false };
         macro_rules! strike { ($o:expr) => {{ let o: usize = $o; let w = seen.get(&o).map_or(1.0, |v| v * (1.0 - q.falloff)); seen.insert(o, w); self.unit_hit(gi, o, &h, w, sure, true); if q.control != 0.0 && w == 1.0 { self.control(o, q.control, 1.0); } if !struck.contains(&o) { struck.push(o); } }}; }
@@ -1794,7 +1822,7 @@ impl<'a> Fight<'a> {
     fn free_at(&self, m: &Model, oi: usize, x: i32, y: i32) -> bool {
         let o = &self.units[oi];
         for c in &o.body { if m.ground[idx(x + c.0, y + c.1)] == 0 { return false; } }
-        for (ui, u) in self.units.iter().enumerate() { if ui != oi { for c in &u.body { for d in &o.body { if u.x + c.0 == x + d.0 && u.y + c.1 == y + d.1 { return false; } } } } }
+        for (ui, u) in self.units.iter().enumerate() { if ui != oi && !corpse(m, u) { for c in &u.body { for d in &o.body { if u.x + c.0 == x + d.0 && u.y + c.1 == y + d.1 { return false; } } } } }
         true
     }
 
@@ -1828,7 +1856,7 @@ impl<'a> Fight<'a> {
         let me_centre = self.units[0].centre; let me_face = self.units[0].face;
         let d = facing_idx(cx as f64 - me_centre.0, cy as f64 - me_centre.1, me_face);
         self.units[0].face = d;
-        let foes: Vec<usize> = (1..self.units.len()).filter(|&o| self.units[o].side != 0 && !self.units[o].gone).collect();
+        let foes: Vec<usize> = (1..self.units.len()).filter(|&o| self.units[o].side != 0 && !self.units[o].gone && !corpse(self.m, &self.units[o])).collect();
         let mut picks: Vec<(i32, i32)> = vec![];
         let mut areas: Vec<Vec<(i32, i32)>> = if sh.waves > 0 {
             picks = sh.pick.iter().map(|c| { let r = rotate(c.0, c.1, d, 0.0, 0.0); (tx + r.0, ty + r.1) }).collect();
@@ -2002,6 +2030,11 @@ impl<'a> Fight<'a> {
     }
 }
 
+// Ranking (engine_rules.mjs TIE, rankScore, beats): score first, then fewer turns to kill
+pub const TIE: f64 = 1e-6;
+pub fn rank_score(score: f64, kill: f64, turns: f64) -> f64 { if kill > 0.0 { score * (if turns > 0.0 { turns / kill } else { 1.0 }).max(1.0) * (1.0 + TIE * (1.0 - kill.min(1000.0) / 1000.0)) } else { score } }
+pub fn beats(a: f64, b: f64, margin: f64) -> bool { a > b * (1.0 + margin) || (a > b && a <= b * (1.0 + 2.0 * TIE)) }
+
 /// One fight: returns (dealt, damage after 4 turns, missed casts)
 pub fn run_fight(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32], stage: usize, seed: u32, turns: i32) -> (f64, f64, i32) {
     let r = run_fight_ex(m, sc, order, charms, stage, seed, turns); (r.0, r.1, r.2)
@@ -2020,17 +2053,17 @@ pub fn run_fight_opts(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32]
     let (mut n, mut early, mut missed) = (0, 0.0, 0); let mut death_turn = 0;
     f.anchor = f.ctx.kit.anchor.map_or(0, |a| a.0);
     f.kit_start();
-    // `turns` is the fight's round limit: the round is the average number of turns of the units still alive, rounded up
-    // (measured in game, notes/facts.md RT003-RT005); summoned units do not count. RECORDED_RULES: the old count of
-    // your own turns, for the comparison with the JavaScript engine.
-    let old = crate::battle::recorded();
+    // `turns` is the limit, counted the way the stage says (notes/facts.md RT001, RT003-RT006): a stage with a player-turn
+    // limit counts your own turns; every other one a round, the average turns of the units still alive (summons left out), rounded up.
+    let own_turns = m.stages[f.stage].own_turns;
     loop {
-        if old && n >= turns { break; }
+        if own_turns && n >= turns { break; }
         f.turn = n + 1;
         f.guest_flush();
+        if m.surv && f.cleared() { break; }
         let mut gi = 0;
         for i in 1..f.units.len() { if f.units[i].t < f.units[gi].t { gi = i; } }
-        if !old {
+        if !own_turns {
             let (mut sum, mut live) = (0i64, 0i64);
             for (i, u) in f.units.iter().enumerate() { if u.own.is_none() && !u.minion && (i == 0 || u.hp > 0.0) { sum += u.round as i64; live += 1; } }
             if (sum + 1 + live - 1) / live > turns as i64 { break; }
@@ -2186,7 +2219,17 @@ pub fn run_fight_opts(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32]
     }
     if let Some(id) = f.conv { if m.surv && f.units[0].hp > 0.0 && !f.units.iter().any(|o| o.side != 0 && o.hp > 0.0) { let back: f64 = f.units[0].shields.iter().filter(|s| s.id == id).map(|s| s.amount.trunc()).sum(); let u = &mut f.units[0]; u.hp = u.mx.min(u.hp + back); } }          // Soul Protection
     sc.ally_hp = if m.ally { f.ally_of().hp.max(0.0) } else { 0.0 };
-    if m.surv { (f.dealt, early, missed, f.units[0].hp.max(0.0), death_turn, f.taken) } else { (f.dealt, early, missed, 0.0, 0, 0.0) }
+    if m.surv && n < 4 && f.cleared() { early = f.dealt; }
+    let kill = if !(m.surv && f.cleared()) { 0.0 } else if own_turns { (n as f64).max(0.5) } else {
+        let (mut sum, mut live) = (0i64, 0i64);
+        for u in f.units.iter() { if u.own.is_none() && !u.minion && u.t < 1e17 { sum += u.round as i64; live += 1; } }
+        (sum as f64 / live as f64).max(0.5) };
+    let standing = f.units.iter().filter(|u| u.side == 1 && u.own.is_none() && u.hp > 0.0).count();
+    let out = if m.surv { (f.dealt, early, missed, f.units[0].hp.max(0.0), death_turn, f.taken) } else { (f.dealt, early, missed, 0.0, 0, 0.0) };
+    drop(f);
+    sc.standing = standing;          // monsters still up when the fight ended
+    sc.kill = kill;
+    out
 }
 
 /// Chooser test hook: tie set of one recorded Python call. units: positions and hp of [player, monsters...]
@@ -2216,6 +2259,10 @@ pub mod wasm_rules {
     use super::*;
     struct State { m: Model, sc: Scratch }
     static mut STATE: Option<State> = None;
+    static mut KILLS: Vec<f64> = Vec::new();
+    /// turns to kill of every job of the last sxr_run_jobs_ex (0 = not cleared)
+    #[allow(static_mut_refs)]
+    #[no_mangle] pub extern "C" fn sxr_kills() -> *const f64 { unsafe { KILLS.as_ptr() } }
     #[allow(static_mut_refs)]
     fn st() -> &'static mut State { unsafe { STATE.as_mut().unwrap() } }
     #[no_mangle] pub extern "C" fn sxr_alloc(n: usize) -> *mut u8 { let mut v = Vec::<u8>::with_capacity(n.max(8)); let p = v.as_mut_ptr(); std::mem::forget(v); p }
@@ -2229,8 +2276,10 @@ pub mod wasm_rules {
     /// like sxr_run_jobs, 6 f64 per job: [dealt, dealt after 4 turns, missed casts, player HP left, turn of death (0 = alive), damage taken] (the last three are 0 without monster_skills in the rules)
     #[no_mangle] pub extern "C" fn sxr_run_jobs_ex(jobs: *const i32, n: usize, out: *mut f64) {
         let s = st(); let j = unsafe { std::slice::from_raw_parts(jobs, n * 11) }; let o = unsafe { std::slice::from_raw_parts_mut(out, n * 6) };
+        #[allow(static_mut_refs)]
+        let kills = unsafe { KILLS.clear(); &mut KILLS };
         for i in 0..n { let b = &j[i * 11..i * 11 + 11]; let r = run_fight_pet(&s.m, &mut s.sc, &b[0..4], &b[4..8], b[8] as usize, b[9] as u32, b[10] & 0xffff, b[10] & 0x10000 != 0);
-            o[i * 6] = r.0; o[i * 6 + 1] = r.1; o[i * 6 + 2] = r.2 as f64; o[i * 6 + 3] = r.3; o[i * 6 + 4] = r.4 as f64; o[i * 6 + 5] = r.5; }
+            o[i * 6] = r.0; o[i * 6 + 1] = r.1; o[i * 6 + 2] = r.2 as f64; o[i * 6 + 3] = r.3; o[i * 6 + 4] = r.4 as f64; o[i * 6 + 5] = r.5; kills.push(s.sc.kill); }
     }
     #[no_mangle] pub extern "C" fn sxr_run_jobs(jobs: *const i32, n: usize, out: *mut f64) {
         let s = st(); let j = unsafe { std::slice::from_raw_parts(jobs, n * 11) }; let o = unsafe { std::slice::from_raw_parts_mut(out, n * 3) };

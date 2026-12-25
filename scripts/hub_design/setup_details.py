@@ -1,16 +1,17 @@
 """What you see when you click something in your full setup: real values from the tables for the example levels, ranks and stars. -> setup_details.json
 Gear: CalcEquipMainProps/SecProps (curve x upgrade x rarity), extra lines from curve 1101 at a middle roll. Techniques: attack share + fixed damage (battle_sim.coef). Charms: CalcSkillProps. Relics: LevelProp x star scale x 1.2 on display. Pets: pets_stats.json."""
+import released
 import csv, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [os.path.join(ROOT, 'scripts'), HERE]
 import battle_sim as B, p_setup as S, p_pets3 as P3
 LV, UP = 70, 48
-NAME = {x[1]: x[2] for x in csv.reader(open(os.path.join(ROOT, 'data', 'game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
+NAME = {x[1]: x[2] for x in csv.reader(open(released.path('data/game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'}
 C = {}
 rows = B.q("select ClassId,MainPropType,MainPropId,MainRankPropId,SecPropTypes,SecPropId from TbEquipInfo where ClassId in (%s)" % ','.join(map(str, {*S.GEARS['main'].values(), *S.GEARS['off'].values(), *S.GEARS['worn']})))
 CH = S.CHARMS; grp = {s: B.q('select PassiveRankPropId,PassiveGroupLevelPropId,PassiveRankFactorId,PassivePropFactors,PassiveStatusIdList from TbSkillInfo where ClassId=?', s)[0] for s in CH}
 lpid = {s: (B.q('select LevelPropId from TbEntityPropGroupLevelInfo where GroupId=? and SubRank=?', g[1], B.SUBRANK) or [[0]])[0][0] for s, g in grp.items()}
 want = {'2050', '3', '1200', '1214', '1101', '2001', '2051', '1801', '2010', '2011', '2021', '2022', '2023', '1901', '3000', '3012'} | {str(r[2]) for r in rows} | {str(r[5]) for r in rows} | {str(x) for x in lpid.values()}
-for l in open(os.path.join(ROOT, 'data', 'level_props.csv'), encoding='utf-8'):
+for l in open(released.path(released.path('data/level_props.csv')), encoding='utf-8'):
     a = l.split(',')
     if a[0] in want: C.setdefault((a[0], a[1]), {})[a[2]] = int(a[3])
 fmt = lambda p, raw: f'{raw / 100:.1f}%' if p in B.FLOAT else format(int(raw), ',')

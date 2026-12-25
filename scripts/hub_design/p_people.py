@@ -1,5 +1,6 @@
 """Companions page, first picture: a portrait gallery. Every companion is a painting in front of its own island (the game's portrait on the game's scene), gilt frame = Special, pewter = the rest, not met yet = a faded sketch.
 Right: the one you picked, large, with what the next levels add and which gifts get you there. Levels and who you have met are examples. Tiers: worth of the bonuses for the class at Affinity 30 (companion_priority.py; the class weights are assumed). A still: nothing clicks yet."""
+import released
 import base64
 import csv, collections, json, os, sqlite3, sys
 import numpy as np
@@ -19,9 +20,9 @@ JOURNAL = 1312      # any journal: they all look alike
 
 
 def people():
-    con = sqlite3.connect('file:' + os.path.join(S.SXS, 'data', 'sxs.db') + '?mode=ro', uri=True); nm = {int(r['id']): r['name'] for r in csv.DictReader(open(os.path.join(S.SXS, 'data', 'affinity_partners.csv'), encoding='utf-8'))}
+    con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); nm = {int(r['id']): r['name'] for r in csv.DictReader(open(released.path('data/affinity_partners.csv'), encoding='utf-8'))}
     cv = collections.defaultdict(dict)
-    for r in csv.reader(open(os.path.join(S.SXS, 'data', 'level_props.csv'))):
+    for r in csv.reader(open(released.path(released.path('data/level_props.csv')))):
         if r[0].isdigit() and 5000 <= int(r[0]) <= 5018: cv[int(r[0])].setdefault(int(r[1]), {})[r[2]] = int(r[3])
     o = []
     for i, role, mg, g, p, c in con.execute("select Id,NpcRoleType,MapGroupId,PreferenceGiftType,TravelProfession,LevelPropId from TbNpcInfo where (Id between 8401 and 8455 or Id between 10501 and 10507 or Id between 10601 and 10608 or Id between 10701 and 10708 or Id between 10801 and 10806) and NpcRoleType in ('Common','Special','StarGod')"):

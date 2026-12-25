@@ -1,5 +1,6 @@
 """Data for the Pets board: every pet for every class on every island, and the real aptitude trees (game grid, costs, order). -> pets_data.json
 Grid: TbPetAbilityGraphInfo. Costs: TbPetAbilityPropInfo. Page gates: UnlockCondition of each page's first node (rank), so pages belong to islands."""
+import released
 import json, os, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'scripts')); os.chdir(ROOT)
@@ -35,7 +36,7 @@ for typ, abil in (('Attacker', 4), ('Tank', 5), ('Assistance', 6)):
     trees[typ] = {pg: dict(order=order[pg], nodes={n: nodes[n] for n in order[pg]}) for pg in order}
     assert sum(len(t['nodes']) for t in trees[typ].values()) == len(rows)
     print(typ, {pg: len(t['nodes']) for pg, t in trees[typ].items()}, order[1])
-B = json.load(open(os.path.join(ROOT, 'data', 'pet_bundle.json'), encoding='utf-8'))
+B = json.load(open(released.path('data/pet_bundle.json'), encoding='utf-8'))
 br = B['model']['by_region']
 res = {i: {c: br[str(i)][c]['res'] for c in pm.tp.lines_at(i)} for i in range(0, 8)}
 base = {i: {c: {q: v['1.0'] for q, v in br[str(i)][c]['invest']['share_cap'].items()} for c in res[i]} for i in range(0, 8)}

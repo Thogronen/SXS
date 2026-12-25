@@ -257,6 +257,9 @@ def hit(hid, src, ent_factor, owner, depth, leech=0):
                            rates=[s.get("Rate") or 0.0 for s in v.get("SummonScope") or []], rounds=base.get("DurationRound") or 3,
                            skills=[skill(c["SkillId"], None, owner, depth + 1) for c in trig.get(key) or []],
                            end=[skill(c["SkillId"], None, owner, depth + 1) for c in end.get("StatusTriggerSkillCfgs") or []])
+                # an item with its own trigger (not "walked near") that also goes off by itself is a time bomb: nothing sets
+                # it off early (MEASURED: 105 of 109 recorded Deep Water Bombs went off on the bomb's own turn)
+                out["timed"] = key == "StatusTriggerSkillCfgs" and bool(out["end"])
                 # MEASURED: Netherlion's Fireball (ground item 56622) left nothing in 13 recorded casts, about 32 cells
                 # expected from the table rate of 50%; the reason is not in the tables
                 if st_id == 56622:
@@ -282,6 +285,17 @@ def hit(hid, src, ent_factor, owner, depth, leech=0):
         return out
     note(owner, "hit %s of an unhandled kind" % hid)
     return None
+
+
+# TbGameSettings.Battle.Ai: which priority list a monster's attack uses when it names none, and how far a unit keeping
+# away backs off. ASSUMED: a monster whose MonsterArrayType is Near... is the "near" kind (the two lists match the
+# recorded arena decisions about equally well).
+AI = json.loads(one("select Battle from TbGameSettings")[0])["Ai"]
+
+
+def monster_list(array_type):
+    lid = AI["MonsterNearAiPriorityId" if str(array_type).startswith("Near") else "MonsterAiPriorityId"]
+    return [PRIO_ENUM.get(t, str(t)) for t in PRIO[lid]]
 
 
 def monster_exists(mid):
@@ -514,9 +528,10 @@ def monster(mid):
     curve = CURVE[one("select LevelPropID from TbRolePropGroupInfo where ID=? and SubRank=?",
                       cfg["PropGroupId"], SUBRANK)[0]]
     st = {k: v * cfg["PropFactors"].get(k, 0) / 10000 for k, v in curve.items()}
-    info = one("select TempEntityId, Memo_en from TbMonsterInfo where Id=?", mid)
+    info = one("select TempEntityId, Memo_en, MonsterArrayType from TbMonsterInfo where Id=?", mid)
     name = info[1] or str(mid)
-    m = MONSTERS[mid] = {"name": name, "stats": {k: st.get(k, 0) for k in STATS}, "body": body(info[0]), "skills": []}
+    m = MONSTERS[mid] = {"name": name, "stats": {k: st.get(k, 0) for k in STATS}, "body": body(info[0]), "skills": [],
+                         "prio": monster_list(info[2])}
     for sid in json.loads(active or "[]"):
         e = one("select EcEntityId from TbSkillInfo where ClassId=?", sid)
         if e:
@@ -647,6 +662,7 @@ def main():
     UNMODELLED.pop("round buffs", None)
     with open(os.path.join(ROOT, "data", "royale.json"), "w", encoding="utf-8") as fh:
         json.dump({"level": LEVEL, "ground": spots, "groups": groups,
+                   "keep_away": AI["HasEnemyRoundDistanceAfterKeepAway"],
                    "monsters": {str(k): v for k, v in MONSTERS.items()},
                    "prio": {str(k): v for k, v in PRIO.items()}, "buffs": buff_table,
                    "unmodelled": {k: sorted(v) for k, v in UNMODELLED.items()}}, fh)

@@ -1,12 +1,12 @@
 // Inventory page: item tabs — items (consumables), gear/gems (only imported), dish (ingredients & dishes), random rewards (what each chest can drop).
 import type { Bundle } from "../data.ts";
-import { el, mark, SURE } from "../kit/dom.ts";
+import { el } from "../kit/dom.ts";
 import type { ProfileStore } from "../profile/store.ts";
 
 type Item = { name: string; quality: string; type: string; icon: string };
 type ItemLookup = Record<string, Item>;
 type RandomReward = {
-  idList: number[]; weights: number[]; itemTypes: string[]; itemFilters: string[]; elementTypes: string[];
+  idList: number[]; itemTypes: string[]; itemFilters: string[]; elementTypes: string[];
   rank: number; quality: string; minCount: number; maxCount: number;
 };
 type RandomRewardLookup = Record<string, RandomReward>;
@@ -121,7 +121,7 @@ export function inventoryPage(root: HTMLElement, data: Bundle, profileData: any,
     const pool = expandRandomPool(rr);
     const poolNames = pool.slice(0, 6).join(", ") + (pool.length > 6 ? " …" : "");
     const cardName = el("div", { className: "card-name" }, it ? it.name : ("item " + id));
-    const cardSub = el("div", { className: "card-sub" }, id + "  ·  " + rr.quality + "  ·  " + pool.length + " possible");
+    const cardSub = el("div", { className: "card-sub" }, rr.quality + "  ·  " + pool.length + " possible");
     const details = el("div", { className: "card-sub" }, poolNames);
     details.style.fontSize = "10px";
     details.style.color = "var(--dim)";
@@ -155,7 +155,7 @@ export function inventoryPage(root: HTMLElement, data: Bundle, profileData: any,
   }
 
   const search = el("input", {
-    type: "text", placeholder: "Search items (name or id)…", spellcheck: false,
+    type: "text", placeholder: "Search items…", spellcheck: false,
     value: "",
   });
   search.style.width = "min(100%, 340px)";
@@ -215,11 +215,6 @@ export function inventoryPage(root: HTMLElement, data: Bundle, profileData: any,
           grid),
       );
     }
-
-    kids.push(
-      el("p", { className: "dim" },
-        ...(Object.keys(SURE) as (keyof typeof SURE)[]).flatMap(k => [mark(k), ` ${SURE[k]}. `])),
-    );
 
     root.replaceChildren(...kids);
 

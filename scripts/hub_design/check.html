@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>fit check</title></head>
+<body style="font:13px monospace">
+<pre id="o">running…</pre>
+<script>
+async function check(f, w, h) {
+  const fr = document.createElement('iframe'); fr.style.cssText = `width:${w}px;height:${h}px;border:0;position:absolute;left:-9999px`;
+  document.body.appendChild(fr);
+  await new Promise(r => { fr.onload = r; fr.src = 'out/project/' + f; });
+  const d = fr.contentDocument; await d.fonts.ready; await new Promise(r => setTimeout(r, 150));
+  const out = []; const R = d.querySelector('.R'); const rb = R.getBoundingClientRect();
+  const m = d.querySelector('.main');
+  if (m) { const mb = m.getBoundingClientRect(); m.querySelectorAll('.pan, :scope > *').forEach(e => { const b = e.getBoundingClientRect(); if (b.bottom > mb.bottom - 14) out.push('MAIN ' + (e.querySelector('h2,h1') || {}).textContent + ' +' + Math.round(b.bottom - mb.bottom + 14)); }); }
+  d.querySelectorAll('.pan,.card').forEach(p => { const pb = p.getBoundingClientRect(); for (const e of p.querySelectorAll('*:not(.cb):not(.n):not(.el)')) { const b = e.getBoundingClientRect(); if (!b.width) continue;
+    if (b.bottom > pb.bottom + 2 || b.right > pb.right + 2) { out.push('OVER ' + ((p.querySelector('h2,h3,b') || {}).textContent || '').slice(0, 30) + ' <- ' + (e.textContent || '').trim().slice(0, 25) + ' by ' + Math.round(Math.max(b.bottom - pb.bottom, b.right - pb.right))); break; } } });
+  R.querySelectorAll('img').forEach(i => { if (!i.complete || !i.naturalWidth) out.push('IMG ' + i.getAttribute('src')); });
+  fr.remove();
+  return f + ': ' + (out.length ? '\n   ' + out.slice(0, 8).join('\n   ') : 'ok');
+}
+(async () => {
+  const list = await (await fetch('boards.json')).json(); const only = new URLSearchParams(location.search).get('f') || ''; const res = [];
+  for (const [f, w, h] of list) { if (only && !f.includes(only)) continue; res.push(await check(f, w, h)); }
+  document.getElementById('o').textContent = res.join('\n'); document.title = 'done';
+})();
+</script></body></html>

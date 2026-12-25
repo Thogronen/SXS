@@ -1,11 +1,12 @@
 """Three ideas for the right side of the full setup (still pictures, not boards). python setup_ideas.py -> out/project/idea_*.html
 Relic stats and pet skills are the game's (TbTreasureInfo, pets_words); every level, star and stat number is an example."""
+import released
 import csv, json, os, sqlite3
 from p_one import *
 import p_setup as SU, p_pets3 as P3, pets_words as PW
 
-con = sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs.db') + '?mode=ro', uri=True)
-N = {r[1]: r[2] for r in csv.reader(open(os.path.join(SXS, 'data', 'game_names.csv'), encoding='utf-8-sig')) if r[0] == 'stat'}
+con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
+N = {r[1]: r[2] for r in csv.reader(open(released.path('data/game_names.csv'), encoding='utf-8-sig')) if r[0] == 'stat'}
 P, Rl = SU.picks(); PETS_ = P[1][0][0]; REL = Rl[1][0][0]; PN = {P3.PETS[n]['id']: n for n in SU.OWN}
 name = lambda i: con.execute('select name from items where id=?', (i,)).fetchone()[0]
 qual = lambda i: con.execute('select quality from items where id=?', (i,)).fetchone()[0]

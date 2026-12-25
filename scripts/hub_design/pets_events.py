@@ -1,5 +1,6 @@
 """Every pet in each event's own fight, per island: that event's real monsters, same setup as pets_modes.py. Only damage counts there, so only kill speed is kept. -> pets_events.json
 usage: python pets_events.py (all islands in parallel) | python pets_events.py <island>"""
+import released
 import json, os, sys, subprocess, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); OUT = os.path.join(HERE, 'pets_events.json')
 EVENTS = {'starfrost': [21153], 'crucible': None, 'conquest': [4101, 4102, 4103, 4104], 'tyrant': [4800], 'invasion': [4801, 4805, 4806, 4807]}      # same order as the event list on Relics
@@ -10,7 +11,7 @@ if len(sys.argv) < 2:
     json.dump(r, open(OUT, 'w'), separators=(',', ':')); print(os.path.getsize(OUT) // 1024, 'KB; control, worst difference with the boss numbers:', {i: x['off'] for i, x in r.items()}); sys.exit()
 src = open(os.path.join(HERE, 'pets_modes.py'), encoding='utf-8').read(); a, b_ = src.index("sys.path.insert(0"), src.index("packs, seen = [], set()"); exec(src[a:b_])
 sheet = {c: pm.sheet_at(b.character(c)[0], last) for c in CLS}; BOSS = tp.bosses(i); FC = pm.FIRST; QP = (('Purple', 'Boaro'), ('Orange', 'Armopi'), ('Gold', 'Aegiswing'))
-old = json.load(open(os.path.join(ROOT, 'data', 'pet_bundle.json'), encoding='utf-8'))['model']['by_region'][str(i)]; out = dict(ev={}, base={}, off=0)
+old = json.load(open(released.path('data/pet_bundle.json'), encoding='utf-8'))['model']['by_region'][str(i)]; out = dict(ev={}, base={}, off=0)
 for k, ids in EVENTS.items():
     spec = []
     for sid in ids or [7000 + min(i, 6)]:

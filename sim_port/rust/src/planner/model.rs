@@ -38,6 +38,9 @@ pub struct DawnOffer {
     /// quick buy: (price, times at that price; -1 = no limit)
     pub ladder: Vec<(f64, i64)>,
     pub daily: bool,
+    /// home visit: where this offer's share of one home's roll starts, and the visitor's buys a week
+    pub from: f64,
+    pub weekly: usize,
     pub ranked: bool,
     pub level: u32,
     pub map: i64,
@@ -114,6 +117,9 @@ pub struct LevelAward { pub partner: Option<String>, pub level: u32, pub step: u
 
 pub struct Model {
     pub level_awards: Vec<LevelAward>,
+    pub visitors: Visitors,
+    /// (level, region, items, first day) per weekly task
+    pub weekly_tasks: Vec<(u32, Option<(i64, i64)>, Vec<(i64, f64)>, u32)>,
     pub partner_rewards: Vec<PartnerReward>,
     pub unlock: Vec<Unlock>,
     pub pet_roll: PetRoll,
@@ -449,6 +455,10 @@ fn load(d: &Json) -> Model {
         recipe_prices: pairs_list(d.get("recipe_prices")),
         ingredient_nodes: d.get("ingredient_nodes").arr().iter().map(|n| (n.get("cap").f(), n.get("maps").arr().iter().map(|x| (x.get("map").f() as i64, pairs(x.get("items")))).collect())).collect(),
         daily_nodes: d.get("daily_nodes").arr().iter().map(|n| (n.get("cap").f(), n.get("items").obj().iter().map(|(k, v)| (num(k), v.f())).collect(), n.get("maps").arr().iter().map(|m| m.f() as i64).collect())).collect(),
+        weekly_tasks: d.get("weekly_tasks").arr().iter().map(|t| {
+            let at = t.get("region").arr();
+            (t.get("level").f() as u32, (at.len() == 2).then(|| (at[0].f() as i64, at[1].f() as i64)), t.get("items").arr().iter().map(|y| (y.arr()[0].f() as i64, y.arr()[1].f())).collect(), t.get("day").f() as u32)
+        }).collect(),
         daily_tasks: d.get("daily_tasks").arr().iter().map(|t| {
             let at = t.get("region").arr();
             (t.get("level").f() as u32, (at.len() == 2).then(|| (at[0].f() as i64, at[1].f() as i64)), t.get("items").arr().iter().map(|y| (y.arr()[0].f() as i64, y.arr()[1].f())).collect())
@@ -507,23 +517,25 @@ fn load(d: &Json) -> Model {
         shard_drop: d.get("prayer").get("shard_drop").f(),
         arena_daily: d.get("arena").get("daily").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect(),
         arena_goods: d.get("arena").get("goods").arr().iter().map(|x| { let a = x.arr(); (a[0].f() as i64, a[1].f(), a[2].f(), a[3].f() as u32) }).collect(),
-        offers: d.get("dawnium_offers").arr().iter().map(|o| {
+        offers: home_rolls(d.get("dawnium_offers").arr().iter().map(|o| {
             let kind = o.get("kind").s().to_string();
             let item = o.get("item").f() as i64;
             let name = d.get("items").get(&item.to_string()).s();
             DawnOffer {
                 item, count: o.get("count").f(),
-                label: Box::leak(format!("{name} ({})", match kind.as_str() { "quick" => "quick buy", "merchant" => "merchant", _ => "daily shop" }).into_boxed_str()),
+                label: Box::leak(format!("{name} ({})", match kind.as_str() { "quick" => "quick buy", "merchant" => "merchant", "visit" => "home visit", _ => "daily shop" }).into_boxed_str()),
                 price: if kind == "quick" { 0.0 } else { o.get("price").f() },
                 chance: if kind == "quick" { 1.0 } else { o.get("chance").f() },
                 ladder: if kind == "quick" { o.get("ladder").arr().iter().map(|x| (x.arr()[0].f(), x.arr()[1].f() as i64)).collect() } else { vec![] },
                 daily: kind == "quick" && o.get("daily").b(),
+                from: 0.0,
+                weekly: if kind == "visit" { o.get("weekly").f() as usize } else { 0 },
                 ranked: kind == "quick" && o.get("ranked").b(),
                 level: if kind == "quick" { o.get("level").f() as u32 } else { 0 },
                 map: if kind == "quick" { o.get("map").f() as i64 } else { 0 },
                 kind,
             }
-        }).collect(),
+        }).collect()),
         promo_areas: d.get("promo_areas").obj().iter().map(|(k, v)| (num(k), v.arr().iter().map(|a| (a.arr()[0].f() as i64, a.arr()[1].f() as i64)).collect())).collect(),
         level_exp: nums(d.get("level_exp")),
         pet_exp: nums(d.get("pet_exp")),
@@ -539,6 +551,11 @@ fn load(d: &Json) -> Model {
         regions,
         region_index,
         unlock,
+        visitors: {
+            let v = d.get("home_visitors");
+            let items = |k: &str| v.get(k).arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect::<Vec<_>>();
+            Visitors { companion: items("companion"), received: items("received"), sent: items("sent"), received_cap: v.get("received_cap").f(), card: v.get("card").f() as i64 }
+        },
         level_awards: {
             let items = |v: &crate::json::Json| v.arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect::<Vec<_>>();
             let own = d.get("level_achievements").arr().iter().map(|x| { let a = x.arr(); LevelAward { partner: None, level: a[0].f() as u32, step: a[1].f() as u32, times: a[2].f() as u32, items: items(&a[3]) } });
@@ -655,4 +672,24 @@ impl Model {
     pub fn curve(&self, cid: i64, lv: i64) -> Stats {
         self.row(cid, lv).map(|r| r.iter().map(|(p, v)| (p.clone(), self.scaled(p, *v))).collect()).unwrap_or_default()
     }
+}
+
+/// The home visit offers share one roll per home: each takes its chance's stretch of it.
+fn home_rolls(mut offers: Vec<DawnOffer>) -> Vec<DawnOffer> {
+    let mut from = 0.0;
+    for o in offers.iter_mut().filter(|o| o.kind == "visit") {
+        o.from = from;
+        from += o.chance;
+    }
+    offers
+}
+
+/// Blessing cards: what a day's companion card, a player's card received and a card sent pay (expected), the most
+/// players' cards rewarded in a day, and the card's item.
+pub struct Visitors {
+    pub companion: Vec<(i64, f64)>,
+    pub received: Vec<(i64, f64)>,
+    pub sent: Vec<(i64, f64)>,
+    pub received_cap: f64,
+    pub card: i64,
 }

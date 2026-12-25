@@ -1,6 +1,7 @@
 """Growth lines for the detail cards: what a relic, Technique, Charm, piece of gear or pet gives at every level, one line per star, rarity or finished aptitude page. -> growth.json
 Relics: LevelProp x star scale x 1.2 (slotted). Techniques: share of ATK + fixed damage; the fixed part follows the curve of your rank, so it jumps when you rank up. Gear: stat x (1 + upgrade) x (1 + rarity). Pets: (level + points) x (1 + points in %).
 The examples are the ones you wear on the You boards (setup_details.py)."""
+import released
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path[:0] = [os.path.join(ROOT, 'scripts'), HERE]
 import battle_sim as B, p_setup as S, p_pets3 as P3
@@ -15,7 +16,7 @@ rel = [61713, 62113]; ids |= {json.loads(q('select LevelPropId from TbTreasureIn
 tech, charm, gear, pet = 10036, 10501, 20027, 'Kels'
 c = q('select PassiveRankPropId,PassiveGroupLevelPropId,PassivePropFactors,PassiveRankFactorId from TbSkillInfo where ClassId=?', charm)[0]; cl = dict(q('select SubRank,LevelPropId from TbEntityPropGroupLevelInfo where GroupId=?', c[1])); ids |= {str(c[0]), str(c[3])} | {str(x) for x in cl.values()}
 mp, mc, sc = q('select MainPropType,MainPropId,SecPropId from TbEquipInfo where ClassId=?', gear)[0]; ids |= {str(mc), str(sc)}; C = {}
-for l in open(os.path.join(ROOT, 'data', 'level_props.csv'), encoding='utf-8'):
+for l in open(released.path(released.path('data/level_props.csv')), encoding='utf-8'):
     a = l.split(',')
     if a[0] in ids: C.setdefault((a[0], int(a[1])), {})[a[2]] = int(a[3])
 print('missing', sorted(i for i in ids if not any(k[0] == i for k in C))); out = {}
@@ -50,7 +51,7 @@ acc = RT.Account(level=LV, subrank='Bronze3', profession='Shushi'); N = [RT.RANK
 out['skp'] = dict(n=N, a=RT.SKILL_RANK_SCORE * x0 / n8, b=[RT.SKILL_LEVEL_SCORE * RT.x_slot(acc, l) / n8 for l in range(1, TOP + 1)]); print('skill power', x0, out['skp']['a'], out['skp']['b'][69])
 # a companion: what every affinity level gives you, and the rank that opens it
 NPC = 8409; c5 = str(q('select LevelPropId from TbNpcInfo where Id=?', NPC)[0][0]); F5 = {}
-for l in open(os.path.join(ROOT, 'data', 'level_props.csv'), encoding='utf-8'):
+for l in open(released.path(released.path('data/level_props.csv')), encoding='utf-8'):
     a = l.split(',')
     if a[0] == c5: F5.setdefault(int(a[1]), {})[a[2]] = int(a[3])
 out['npc'] = dict(id=NPC, n='Killian', at=30, lv=[F5.get(i, {}) for i in range(1, 101)], cap=[r for r, in q('select SubRankLimit from TbNpcFriendshipLevelInfo where Id=? order by Level', NPC)][:100]); print({i: F5.get(i) for i in (10, 30, 100)})

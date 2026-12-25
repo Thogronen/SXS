@@ -1,5 +1,6 @@
 """Skills page, second picture (user, 24 Dec): a spell book, Techniques on the left page, Charms on the right, best first, 20 a page, so later regions turn a page instead of getting crowded; class ribbons on the edge. Stars and rarity on every skill.
 Right: the Goddess Statue between the best four of each from what you own (skill_mine.mjs). Charm tiers go with those four Techniques. No arrows: the tier already counts the boss. Still a picture: nothing clicks."""
+import released
 import json, os, sqlite3
 import tiers, p_setup as S, p_shrine as A
 from p_one import trim, url
@@ -47,7 +48,7 @@ def sheet():
 
 def page(key, isl, cls, late=0):
     bg, gd = A.scene(); R = json.load(open(os.path.join(HERE, 'skills_mine.json'), encoding='utf-8'))[key]; O = {int(i): v for i, v in json.load(open(os.path.join(HERE, 'skills_example.json')))[key].items()}
-    f = S.facts(); foe = f['foe']['c'][0]; te = A.elements(R['tech']); con = sqlite3.connect('file:' + os.path.join(S.SXS, 'data', 'sxs.db') + '?mode=ro', uri=True); nm = lambda i: con.execute('select name from items where id=?', (i,)).fetchone()[0]; best = R['best']
+    f = S.facts(); foe = f['foe']['c'][0]; te = A.elements(R['tech']); con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); nm = lambda i: con.execute('select name from items where id=?', (i,)).fetchone()[0]; best = R['best']
     def ring(i):
         r = O[i][1]; q = max(k for k in range(6) if START[k] <= r); n = r - START[q] if O[i][0] else 0; st = ''
         import math

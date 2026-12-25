@@ -12,7 +12,7 @@ const BAG: [number, string][] = [[1, "Rolla"], [2, "Dawnium"], [41300, "Raw Ore"
 /** engine sub-rank and in-game name */
 const RANKS: [string, string][] = ["Blackiron:Apprentice", "Bronze:Elite", "Silver:Expert", "Gold:Champion", "Saint:Master", "Legend:Paragon"]
   .flatMap(pair => { const [sub, name] = pair.split(":"); return ["I", "II", "III"].map((n, i): [string, string] => [sub + (i + 1), `${name} ${n}`]); });
-const BUYS: Record<string, string> = {
+export const BUYS: Record<string, string> = {
   vault_stell: "Vault: Stellatie", extra_dungeon: "An extra Daily Dungeon reward", vault_rare_badges: "Vault: Rare Auroral Badges",
   vault_epic_badges: "Vault: Epic Auroral Badges", vault_bond_trinket: "Vault: Bond Trinket", vault_comp_gifts: "Vault: partner gifts",
   merch_orange_badges: "Travelling merchant: Legendary Auroral Badges", merch_gold_badges: "Travelling merchant: Mythic badges",

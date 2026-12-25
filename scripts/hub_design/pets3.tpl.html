@@ -1,0 +1,63 @@
+<div class="R @THEME tr1 {{ed}}" style="width:100%;min-width:1440px">
+<input type="checkbox" class="hid" id="go">
+<img class="bd" src="@BG" alt=""><img class="bd mir" src="@BG" alt=""><img class="bd m3" src="@BG" alt="">
+<sc-if value="{{isSummon}}"><canvas class="kc" ref="{{scene}}" onClick="{{skip}}" aria-label="You at the tree"></canvas></sc-if>
+@BAR
+
+<sc-for list="{{team}}" as="s"><div class="{{s.cls}}">
+<button class="pt" onClick="{{s.pick}}" aria-label="Change this pet"><i class="im {{s.im}}" style="width:{{s.w}};height:{{s.h}}"></i><span class="pl"></span></button>
+<small>{{s.role}}</small><b>{{s.n}}</b>
+<sc-if value="{{notEdit}}"><button class="lvt" onClick="{{startEdit}}" title="Edit levels">Level {{s.lv}}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19 4 20Z"/></svg></button></sc-if>
+<sc-if value="{{edit}}"><div class="lve"><button onPointerDown="{{s.dn}}" onPointerUp="{{stop}}" onPointerLeave="{{stop}}" onClick="{{s.k1}}" aria-label="Lower level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><input inputmode="numeric" value="{{s.lv}}" onChange="{{s.setLv}}" aria-label="Level of this pet"><button onPointerDown="{{s.up}}" onPointerUp="{{stop}}" onPointerLeave="{{stop}}" onClick="{{s.k2}}" aria-label="Higher level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button></div></sc-if>
+</div></sc-for>
+<sc-if value="{{notBest}}"><button class="bst" onClick="{{useBest}}">{{bestText}}</button></sc-if>
+
+
+
+@SMN
+
+<section class="pn">
+
+
+
+<sc-if value="{{isList}}"><div class="sc fl">
+<sc-if value="{{early}}"><p class="nt" style="margin-top:16px!important">You can start summoning pets on Cinder Ridge, at level 50.</p></sc-if>
+<sc-for list="{{bands}}" as="b"><div class="bd2"><b class="{{b.tc}}">{{b.t}}</b><div class="kg"><sc-for list="{{b.cards}}" as="c">@CARD_C</sc-for></div></div></sc-for>
+<sc-if value="{{none}}"><p class="emp">You haven’t added any pets yet. Use Edit pets to add yours.</p></sc-if>
+<sc-if value="{{hasEvents}}"><div class="bd2 wd"><h3>From events</h3><p>Rated the same way, but you can only get them while their event runs.</p><div class="kg"><sc-for list="{{events}}" as="c">@CARD_C</sc-for></div></div></sc-if>
+<sc-if value="{{hasLater}}"><div class="bd2 wd"><h3>Not here yet</h3><p>They come to the Summon Shop on a later island. The dates are assumed.</p><div class="kg"><sc-for list="{{later}}" as="c">@CARD_C</sc-for></div></div></sc-if>
+<p class="nt">Pets of the same rarity and level give you the same stats, so it is the skill that sets them apart. Only your main uses its skill. Supports give half their stats. Ratings assume the level cap of the island.</p>
+</div></sc-if>
+
+<sc-if value="{{isPet}}"><div class="sc pg"><button class="lnk" onClick="{{toList}}">‹ All pets</button>
+<div class="p1"><div class="pc">@CARD_D<p class="sst"><b>{{d.st1}}</b> {{d.st2}}</p><sc-if value="{{d.canSet}}"><button class="pbt" onClick="{{d.setMine}}">{{d.setText}}</button></sc-if><sc-if value="{{d.canDrop}}"><button class="lnk" style="margin-top:6px" onClick="{{d.dropMine}}">I don’t have it</button></sc-if></div>
+<div><h2>{{d.n}}<i class="im {{d.food}}"></i></h2><p>{{d.kind}}</p><h3 style="margin-top:14px">{{d.skill}}</h3><p class="ink">{{d.text}}</p>
+<h3 style="margin-top:20px">Where to get it</h3><sc-for list="{{d.where}}" as="w"><div class="wh"><i class="im {{w.im}}"></i><div><b>{{w.t}}</b><p>{{w.d}}</p></div></div></sc-for></div></div>
+<div class="mb"><div><h3>{{d.mT}}</h3><div class="fxx"><sc-for list="{{d.mx}}" as="m"><span><i class="im cv {{m.a}}"></i>{{m.t}}</span></sc-for></div><p>{{d.mS}}</p></div><sc-if value="{{d.canMain}}"><button class="pbt" onClick="{{d.makeMain}}">Make it my main</button></sc-if></div>
+<div class="p2"><div><h3>What it does well</h3><p class="ink">{{d.why}}</p></div><div><h3>Keep in mind</h3><p class="ink">{{d.less}}</p></div></div>
+<div class="p3"><div class="th"><h3>Every fight, every island</h3><div class="sw cc"><sc-for list="{{classes}}" as="c"><button class="{{c.cls}}" onClick="{{c.go}}"><i class="im {{c.im}}"></i>{{c.n}}</button></sc-for></div></div>
+<div class="tg"><span></span><sc-for list="{{d.heads}}" as="h"><span class="{{h.cls}}"><i class="im {{h.im}}"></i>{{h.n}}</span></sc-for></div>
+<sc-for list="{{d.rows}}" as="r"><div class="tg r"><b>{{r.n}}</b><sc-for list="{{r.cells}}" as="x"><button class="{{x.cls}}" onClick="{{x.go}}">{{x.t}}<i class="im cv {{x.a}}"></i></button></sc-for></div></sc-for>
+<p style="margin-top:10px">{{d.moved}}</p>
+<h3 style="margin-top:22px">{{d.rkT}}</h3><p>{{d.rkS}}</p><div class="rk"><sc-for list="{{d.rk}}" as="r"><button class="{{r.cls}}" onClick="{{r.go}}"><i class="im {{r.im}}"></i><b>{{r.n}}</b><i class="rkt">{{r.t}}</i></button></sc-for></div></div>
+</div></sc-if>
+
+<sc-if value="{{isSlot}}"><div class="sc" style="padding-top:12px"><button class="lnk" onClick="{{toList}}">‹ All pets</button><h3 style="font-size:24px;line-height:32px;margin:10px 0 4px">{{sl.title}}</h3><p style="max-width:660px">{{sl.say}}</p>
+<div class="kg" style="margin-top:18px"><sc-for list="{{sl.cards}}" as="o">@CARD_O</sc-for></div></div></sc-if>
+
+<sc-if value="{{isUp}}"><div class="ups"><div class="pst"><sc-for list="{{ups}}" as="u"><button class="{{u.cls}}" onClick="{{u.go}}" title="{{u.n}}" aria-label="{{u.n}}"><i class="im {{u.im}}"></i></button></sc-for></div>
+<div class="up" style="margin:0;border:0"><div><div class="uh"><h2>{{u.n}}</h2><i class="im {{u.food}}"></i><button class="lnk" onClick="{{u.toPet}}">About this pet ›</button></div>
+<div class="bl w"><div class="hd"><h3>Feeding</h3><div class="uhv">You have<sc-for list="{{u.hav0}}" as="b"><i class="im {{b.im}}" title="{{b.n}}"></i><input class="nf" inputmode="numeric" value="{{b.v}}" onChange="{{b.set}}" aria-label="{{b.n}}"></sc-for></div></div><sc-if value="{{u.slotted}}"><div class="lv"><span>Level</span><button class="stp" onPointerDown="{{u.dn}}" onPointerUp="{{stop}}" onPointerLeave="{{stop}}" onClick="{{u.k1}}" aria-label="One level down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><input class="nf" inputmode="numeric" value="{{u.lv}}" onChange="{{u.setLv}}" aria-label="Level now"><button class="stp" onPointerDown="{{u.up}}" onPointerUp="{{stop}}" onPointerLeave="{{stop}}" onClick="{{u.k2}}" aria-label="One level up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>@AR<b>{{u.cap}}</b><span>{{u.capText}}</span></div></sc-if>
+<p>{{u.need}}</p><sc-if value="{{u.more}}"><div class="or"><sc-for list="{{u.treats}}" as="t"><i class="im {{t.im}}"></i><b>{{t.v}}</b><span>{{t.or}}</span></sc-for></div></sc-if></div>
+<div class="bl w"><div class="hd"><h3>{{u.ptT}}</h3><div class="uhv">You have<sc-for list="{{u.hav1}}" as="b"><i class="im {{b.im}}" title="{{b.n}}"></i><input class="nf" inputmode="numeric" value="{{b.v}}" onChange="{{b.set}}" aria-label="{{b.n}}"></sc-for></div></div><sc-if value="{{u.hasPt}}"><div class="pt1"><span class="nd"><i class="im {{u.pbg}}"></i><i class="im {{u.pgl}}"></i></span><div><b>{{u.pn}}</b><p>{{u.pgain}}</p></div><div class="r"><button class="stp" onPointerDown="{{u.pdn}}" onPointerUp="{{stop}}" onPointerLeave="{{stop}}" onClick="{{u.pk1}}" aria-label="Lower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><input class="nf s" inputmode="numeric" value="{{u.plv}}" onChange="{{u.pset}}" aria-label="Level of this point"><span>of 10</span><button class="stp" onPointerDown="{{u.pup}}" onPointerUp="{{stop}}" onPointerLeave="{{stop}}" onClick="{{u.pk2}}" aria-label="Higher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+<sc-if value="{{u.pcan}}"><div class="cst"><span>To fill it</span><span class="ct"><sc-for list="{{u.pcost}}" as="c"><i class="im {{c.im}}"></i><span class="{{c.cls}}">{{c.v}}</span></sc-for></span></div></sc-if></sc-if>
+<div class="cst"><span>{{u.restText}}</span><span class="ct"><sc-for list="{{u.rest}}" as="c"><i class="im {{c.im}}"></i><span class="{{c.cls}}">{{c.v}}</span></sc-for></span></div></div>
+<div class="bl w"><div class="hd"><h3>What {{u.n}} gives you</h3><div class="sw"><sc-for list="{{u.whens}}" as="r"><button class="{{r.cls}}" onClick="{{r.go}}">{{r.n}}</button></sc-for></div></div>
+<div class="sg"><span class="h"></span><sc-for list="{{u.roles}}" as="r"><span class="{{r.cls}}">{{r.n}}</span></sc-for></div><sc-for list="{{u.stats}}" as="x"><div class="sg"><span>{{x.n}}</span><sc-for list="{{x.v}}" as="y"><b class="{{y.cls}}">{{y.t}}</b></sc-for></div></sc-for><p style="margin-top:7px">{{u.whenT}}</p></div></div>
+<div><div class="uh"><h3>Aptitude</h3><span class="uhi">{{u.hint}}</span><span class="ua"><sc-if value="{{u.canUndo}}"><button class="lnk" onClick="{{u.undo}}">Undo</button></sc-if><sc-if value="{{u.any}}"><button class="lnk" onClick="{{u.clear}}">Clear page</button></sc-if></span></div>
+<p class="gte">{{u.gateT}}</p><div class="trb">@PICK
+<sc-if value="{{u.locked}}"><div class="lkd"><i class="im lck"></i><b>{{u.lockT}}</b><button class="pbt" onClick="{{u.lockGo}}">{{u.lockB}}</button></div></sc-if>
+<div class="trv" ref="{{u.view}}"><div class="{{u.trc}}" style="height:{{u.trh}}"><sc-for list="{{u.lines}}" as="l"><i class="{{l.cls}}" style="left:{{l.x}};top:{{l.y}};width:{{l.w}};height:{{l.h}}"></i></sc-for><sc-for list="{{u.nodes}}" as="n"><button class="{{n.cls}}" style="left:{{n.x}};top:{{n.y}}" onPointerDown="{{n.down}}" onPointerUp="{{n.up}}" onPointerLeave="{{stop}}" onClick="{{n.key}}" title="{{n.tip}}"><i class="im {{n.bg}}"></i><i class="im {{n.gl}}"></i><i class="rg" style="--a:{{n.a}}"></i></button></sc-for></div></div></div></div></div></div></sc-if>
+
+</section>
+</div>

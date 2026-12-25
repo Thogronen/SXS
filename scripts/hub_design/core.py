@@ -4,6 +4,7 @@ Generates static .dc.html artboards (no holes/loops: everything is expanded here
 in two themes from the same markup: light G (class R) and dark (class R dk).
 Sprites: spr('relics/61405') -> local preview path or /_blob/<id> from blobs.json.
 """
+import released
 import json, os, sqlite3, html
 from PIL import Image
 
@@ -16,7 +17,7 @@ MODE = {'canvas': False}
 NEEDED = set()
 
 def db():
-    return sqlite3.connect('file:' + os.path.join(SXS, 'data', 'sxs.db') + '?mode=ro', uri=True)
+    return sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
 
 def q(sql, *a):
     c = db(); r = c.execute(sql, a).fetchall(); c.close(); return r

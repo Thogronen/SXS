@@ -1,4 +1,5 @@
 """The game's own wings at the size the game wears them (its prefabs draw them at half scale, Warp Wings 0.45) and moving (loop_A, 8 seconds): sprites/wd_back_NN.webp, and their place in wardrobe.json. Run after wardrobe_data.py. python wings.py"""
+import released
 import json, os, csv
 from multiprocessing import Pool
 import numpy as np
@@ -26,7 +27,7 @@ def save(j):
     im = F[0].copy(); im.thumbnail((420, 420)); im.save(f'sprites/wd_still_{n}.webp', quality=80); print(f, F[0].size, os.path.getsize(f) // 1024, 'KB', flush=True)
 if __name__ == '__main__':
     J = json.load(open('wardrobe.json', encoding='utf-8')); sk = {}
-    for r in csv.DictReader(open('../../data/cosmetics.csv', encoding='utf-8-sig')): sk[r['item_id']] = r['skin'].split('/')[0]
+    for r in csv.DictReader(open(released.path('data/cosmetics.csv'), encoding='utf-8-sig')): sk[r['item_id']] = r['skin'].split('/')[0]
     names = sorted({sk[x['id']] for x in J['m'] if x['s'] == 'back' and x['l']}); r = rig(); F = {n: [None] * N for n in names}
     with Pool(8) as p:
         B = dict(p.map(box, names, 1))

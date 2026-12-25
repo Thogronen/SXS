@@ -66,6 +66,11 @@ def c_notice(d, word, cut, pic, line):
     return dict(msg(n['tone'], pic, n['text'][:i].strip(), n['text'][i:], line), day=d)
 
 
+def c_region(name, days):
+    """For everyone, whatever they own: old gear and its shards should go before the next region opens. Shown in the last week (user, 24 Dec)."""
+    return msg('red', f'isle{ISLE[name]}', name, 'opens tomorrow' if days == 1 else 'opens today' if days < 1 else f'opens in {days} days', 'Sell or scrap old gear')
+
+
 FETE = msg('red', 'fete', 'Starfrost Fete', 'until 8 January', '5 quests a day')
 
 
@@ -134,7 +139,7 @@ def posters(theme):
     eng = lambda d: f'From the plan, server day {d}'
     return grid(theme, 'Airship cards', 'a headline and one short line. The steps are in the list below the home',
                 [(c_push(8), 'Today\'s goal', eng(8) + ' · the picture is the island'), (c_rank(16), 'Rank up', eng(16)),
-                 (c_notice(11, 'Era', 'opens', 'opens', 'Sell your spare shards'), 'Something opens', eng(11)),
+                 (c_region('Loong Haven', 7), 'A new region opens', 'In the last week, for everyone'),
                  (c_notice(14, 'Battle Pass', 'ends', 'rewards', 'Claim your rewards'), 'Something ends', eng(14)),
                  (FETE, 'Event', 'Event dates · the picture is the event\'s own'), (msg('red', 'boss', 'New boss in', 'the Crucible', 'From 26 December'), 'New boss', 'Example date, follows your server day')], 'Airship cards')
 

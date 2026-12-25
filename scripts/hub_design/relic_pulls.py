@@ -1,11 +1,12 @@
+import released
 import json,random,re,sys,sqlite3,statistics as st
 sys.path.insert(0,'.'); from relics_data import load,Q
 sys.path.insert(0,'C:/Github/SXS/scripts'); import os
 js=open('cabinet.js',encoding='utf-8').read(); g=lambda n:json.loads(re.search(n+r'\s*=\s*(\[[^\]]*\])',js).group(1).replace(' .',' 0.').replace('[.','[0.').replace(',.',',0.'))
 MUL,MUE=g('MUL'),g('MUE')
-page=load('relics')['page']; A=load('relic_values')['relics']; C=json.load(open('relics_cab.json',encoding='utf-8')); G=json.load(open('../../sim_port/data/aeonic_gacha.json',encoding='utf-8'))
+page=load('relics')['page']; A=load('relic_values')['relics']; C=json.load(open('relics_cab.json',encoding='utf-8')); G=json.load(open(released.path('sim_port/data/aeonic_gacha.json'),encoding='utf-8'))
 here=os.getcwd(); os.chdir('../..'); import rating; os.chdir(here)
-con=sqlite3.connect('file:../../data/sxs.db?mode=ro',uri=True); L={x:json.loads(a)[0] for x,a in con.execute('select ClassId,LevelPropTypes from TbTreasureInfo') if json.loads(a)}
+con=sqlite3.connect('file:'+released.path('data/sxs.db')+'?mode=ro',uri=True); L={x:json.loads(a)[0] for x,a in con.execute('select ClassId,LevelPropTypes from TbTreasureInfo') if json.loads(a)}
 BS=['BaseAttack','BaseDefence','BaseMaxHp','BaseSpeed']
 def pw(x,i,k):
     r=A[str(x)]; j=max(i,r['region']%99); s=[re.search(r'\+[\d.,]+%?',y).group(0)[1:] for y in re.split(r', (?=[A-Za-z])',page['relics'][str(x)]['s'][j])]; f=lambda y:float(y.replace(',','').rstrip('%'))

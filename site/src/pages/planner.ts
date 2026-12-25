@@ -1,48 +1,23 @@
-/** #/planner: Live browser runner for the zero-dependency Rust Beam Search exports in /wasm/sxs_sim.wasm.
- *  - Home Cart Optimizer: exact TbHangUpInfo 3..9 costs + live backpack Wood / Stone / Rolla inputs.
- *  - 60-Day Progression Beam Search: rule-free single-objective action mix in ~25 ms.
- */
+/** #/planner: the player's backpack, shop helpers, and the planner running in the browser (/wasm/sxs_sim.wasm). */
 import { dataTable, infoPill, sectionCard } from "../kit/index.ts";
 import type { ProfileStore } from "../profile/store.ts";
-import { guideCard } from "./guide.ts";
+import { BUYS, guideCard } from "./guide.ts";
 import { runCartOpt, runPlanOpt, type CartOptResult, type PlanOptResult } from "../wasm/plannerWasm.ts";
 
 const CART_LABELS = ["Wood", "Stone", "Rolla", "Raw Ore", "Chrono Sand", "Enlightenment", "Basic Treats"] as const;
-const DEFAULT_LVS: [number, number, number, number, number, number, number] = [32, 32, 29, 30, 30, 30, 20];
+/** what the planner calls each cart -> the name shown */
+const CART_SHOWN: Record<string, string> = { Enlightenment: "Battle Essence", "Basic Treats": "Treats" };
+const cartName = (name: string) => CART_SHOWN[name] ?? name;
 
-const BAG_STORAGE_KEY = "sxs_planner_backpack_v1";
-const DEFAULT_BAG = {
-  Dawnium: 6640,
-  Rolla: 137000,
-  Luminium: 3060,
-  GuildToken: 3950,
-  ArenaToken: 7850,
-  AffectionToken: 190,
-  AlloyGear: 3550,
-  AbundanceLeaf: 585,
-  StarfrostCrest: 1320,
-  Wood: 4690,
-  Stone: 66,
-  RawOre: 10700,
-  RefinedOre: 427,
-  ChronoSand: 38300,
-  BattleEssence: 950,
-  DestinyFruit: 167,
-  PrimalDestinyFruit: 11,
-  Hammer: 235,
-  Pickaxe: 210,
-  Glove: 206,
-  Shovel: 127,
-  WheelTicket: 2,
-  BasicTreats: 473,
-  PremiumTreats: 8,
-  DeluxeTreats: 4,
-  CopperRose: 334,
-  Bellflower: 36,
-  SpikyBall: 17,
-} as const;
+const BAG_STORAGE_KEY = "sxs_planner_backpack_v2";
+const BAG_KEYS = [
+  "Dawnium", "Rolla", "Luminium", "GuildToken", "ArenaToken", "AffectionToken", "AlloyGear", "AbundanceLeaf",
+  "StarfrostCrest", "Wood", "Stone", "RawOre", "RefinedOre", "ChronoSand", "BattleEssence", "DestinyFruit",
+  "PrimalDestinyFruit", "Hammer", "Pickaxe", "Glove", "Shovel", "WheelTicket", "BasicTreats", "PremiumTreats",
+  "DeluxeTreats", "CopperRose", "Bellflower", "SpikyBall",
+] as const;
 
-type BagKey = keyof typeof DEFAULT_BAG;
+type BagKey = (typeof BAG_KEYS)[number];
 type BagState = Record<BagKey, number>;
 
 const BAG_GROUPS: { title: string; items: { key: BagKey; label: string; step: number }[] }[] = [
@@ -96,19 +71,21 @@ const BAG_GROUPS: { title: string; items: { key: BagKey; label: string; step: nu
   },
 ];
 
+const emptyBag = (): BagState => Object.fromEntries(BAG_KEYS.map(k => [k, 0])) as BagState;
+
 function loadBag(): BagState {
   try {
     const raw = localStorage.getItem(BAG_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<BagState>;
-      const out: BagState = { ...DEFAULT_BAG };
-      for (const k of Object.keys(DEFAULT_BAG) as BagKey[]) {
+      const out = emptyBag();
+      for (const k of BAG_KEYS) {
         if (typeof parsed[k] === "number" && Number.isFinite(parsed[k])) out[k] = Math.max(0, parsed[k]!);
       }
       return out;
     }
   } catch { /* ignore storage errors */ }
-  return { ...DEFAULT_BAG };
+  return emptyBag();
 }
 
 function saveBag(bag: BagState): void {
@@ -165,13 +142,13 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
 
     const head = document.createElement("header");
     const h1 = document.createElement("h1");
-    h1.textContent = "Planner & Rust Optimizer";
+    h1.textContent = "Planner";
     const sub = document.createElement("p");
     sub.className = "dim";
-    sub.textContent = "Runs the zero-dependency Rust Beam Search directly in your browser via WebAssembly (/wasm/sxs_sim.wasm). Zero heuristics — enter your real cart levels and backpack resources.";
+    sub.textContent = "Enter your own cart levels and backpack. Everything stays in this browser.";
     head.append(h1, sub);
 
-    // ------------------------------------------------------------------ 0. Live Backpack / Chest + Fix Your Account
+    // ------------------------------------------------------------------ 0. Backpack and next moves
     const bag: BagState = loadBag();
     const bagInputs = {} as Record<BagKey, HTMLInputElement>;
     const bagBody = document.createElement("div");
@@ -310,7 +287,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
 
     const resetBagBtn = document.createElement("button");
     resetBagBtn.type = "button";
-    resetBagBtn.textContent = "Reset to Megane Lv. 69";
+    resetBagBtn.textContent = "Clear backpack";
     resetBagBtn.style.padding = "8px 12px";
     resetBagBtn.style.borderRadius = "8px";
     resetBagBtn.style.border = "1px solid var(--ds-line, rgba(255,255,255,0.2))";
@@ -328,18 +305,17 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
 
     const bagCard = sectionCard(
       {
-        title: "Backpack & Chest (Megane Lv. 69)",
-        subtitle: "Pre-filled from your screen recording snapshot and auto-saved in localStorage. Edit any count to update recommendations live.",
-        marks: ["T"],
+        title: "Backpack & Chest",
+        subtitle: "Type what you hold. It is saved in this browser.",
       },
       bagBody,
     );
 
     const calloutsCard = sectionCard(
       {
-        title: "Fix Your Account (Live Callouts)",
-        subtitle: "Updates immediately as you edit your Backpack above — zero hardcoding, driven directly by verified shop/cap rules.",
-        marks: ["T", "A"],
+        title: "Next moves",
+        subtitle: "Follows what you type in the backpack.",
+        marks: ["A"],
       },
       calloutsOut,
     );
@@ -437,8 +413,8 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     const dealCard = sectionCard(
       {
         title: "Flash-Deal Evaluator (Should I Buy This Surprise?)",
-        subtitle: "Test any Vendor Booth, Merchant, or Vault offer against verified benchmarks and your live Backpack Dawnium + buffer.",
-        marks: ["T", "A"],
+        subtitle: "Check a Vendor Booth, Merchant or Vault offer against the usual price and the Dawnium in your backpack.",
+        marks: ["A"],
       },
       dealBody,
     );
@@ -451,7 +427,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     cartGrid.style.marginBottom = "12px";
 
     const cartInputs = CART_LABELS.map((name, i) => {
-      const f = numInput(`${name} Lv.`, DEFAULT_LVS[i], 1, 1);
+      const f = numInput(`${cartName(name)} Lv.`, 1, 1, 1);
       cartGrid.append(f.wrap);
       return f.input;
     });
@@ -485,7 +461,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
         };
         const inv = parsed.inventory ?? (parsed as unknown as Record<string, unknown>);
         let updated = 0;
-        for (const k of Object.keys(DEFAULT_BAG) as BagKey[]) {
+        for (const k of BAG_KEYS) {
           const v = inv[k];
           if (typeof v === "number" && Number.isFinite(v)) {
             bag[k] = Math.max(0, v);
@@ -542,16 +518,17 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
       uploadStatus.textContent = "Exported sxs_backpack.json.";
     });
     resetBagBtn.addEventListener("click", () => {
-      for (const k of Object.keys(DEFAULT_BAG) as BagKey[]) {
-        bag[k] = DEFAULT_BAG[k];
-        bagInputs[k].value = String(DEFAULT_BAG[k]);
+      for (const k of BAG_KEYS) {
+        bag[k] = 0;
+        bagInputs[k].value = "0";
       }
       saveBag(bag);
       renderCallouts();
+      renderDeal();
     });
     renderCallouts();
 
-    const cartBtn = makeButton("Optimize Carts (WASM)");
+    const cartBtn = makeButton("Plan cart upgrades");
     const cartStatus = document.createElement("span");
     cartStatus.className = "dim";
     cartStatus.style.marginLeft = "10px";
@@ -561,15 +538,15 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
 
     const cartOut = document.createElement("div");
 
-    function renderCart(r: CartOptResult, ms: number) {
-      cartStatus.textContent = `Computed in ${ms.toFixed(1)} ms · ${r.moves.length} upgrade(s)`;
+    function renderCart(r: CartOptResult) {
+      cartStatus.textContent = `${r.moves.length} upgrade(s)`;
       const summaryRow = CART_LABELS.map((name, i) => [
-        name,
+        cartName(name),
         String(r.start[i]),
         String(r.end[i]),
         r.end[i] - r.start[i] > 0 ? `+${r.end[i] - r.start[i]}` : "—",
       ]);
-      const moveRows = r.moves.map(m => [`Day ${m.day}`, m.cart, `Lv. ${m.level}`]);
+      const moveRows = r.moves.map(m => [`Day ${m.day}`, cartName(m.cart), `Lv. ${m.level}`]);
       const pills = document.createElement("div");
       pills.style.display = "flex";
       pills.style.flexWrap = "wrap";
@@ -606,13 +583,12 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     }
 
     cartBtn.addEventListener("click", async () => {
-      cartStatus.textContent = "Running WASM…";
+      cartStatus.textContent = "Working…";
       cartBtn.disabled = true;
       try {
         const lvs = cartInputs.map(el => Math.max(1, Number(el.value) || 1)) as [
           number, number, number, number, number, number, number,
         ];
-        const t0 = performance.now();
         const res = await runCartOpt(
           lvs,
           Math.max(0, Number(woodIn.input.value) || 0),
@@ -621,7 +597,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
           Math.max(1, Math.min(60, Number(daysIn.input.value) || 14)),
           64,
         );
-        renderCart(res, performance.now() - t0);
+        renderCart(res);
       } catch (err) {
         cartStatus.textContent = `Error: ${(err as Error).message}`;
       } finally {
@@ -633,16 +609,14 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     cartBody.append(cartGrid, resGrid, cartActionRow, cartOut);
     const cartCard = sectionCard(
       {
-        title: "Home Cart Optimizer (exact TbHangUpInfo tables)",
-        subtitle: "Pre-filled with your current levels [32, 32, 29, 30, 30, 30, 20]. Sync from Backpack or edit Wood / Stone / Rolla and re-run anytime.",
-        marks: ["T"],
+        title: "Home Cart Planner",
+        subtitle: "Set your cart levels, take Wood, Stone and Rolla from the backpack, then plan.",
       },
       cartBody,
     );
 
-    // ------------------------------------------------------------------ 2. Progression Beam Search + Buyers / Passes
+    // ------------------------------------------------------------------ 2. Progression plan
     const planDaysIn = numInput("Days", 250, 10, 1);
-    const planBeamIn = numInput("Beam width", 64, 16, 8);
 
     const monthlyLabel = document.createElement("label");
     monthlyLabel.style.display = "inline-flex";
@@ -673,15 +647,15 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     planControls.style.alignItems = "flex-end";
     planControls.style.marginBottom = "12px";
 
-    const planBtn = makeButton("Run Beam Search (WASM)");
+    const planBtn = makeButton("Plan the days");
     const planStatus = document.createElement("span");
     planStatus.className = "dim";
-    planControls.append(planDaysIn.wrap, planBeamIn.wrap, planBtn, planStatus);
+    planControls.append(planDaysIn.wrap, planBtn, planStatus);
 
     const planOut = document.createElement("div");
 
-    function renderPlan(r: PlanOptResult, ms: number) {
-      planStatus.textContent = `Computed in ${ms.toFixed(1)} ms${monthlyChk.checked ? " · Monthly Pass" : " · F2P"}`;
+    function renderPlan(r: PlanOptResult) {
+      planStatus.textContent = monthlyChk.checked ? "With the Monthly Pass" : "Free to play";
       const pills = document.createElement("div");
       pills.style.display = "flex";
       pills.style.flexWrap = "wrap";
@@ -693,7 +667,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
         ...(r.boss_gate != null
           ? [infoPill(`Boss gate: ${r.gate_clear ? "PASS" : "BLOCKED"} (${r.boss_gate.toLocaleString()})`, r.gate_clear ? "ok" : "warn")]
           : []),
-        infoPill(`Stellatie/Cov eq: ${r.stell_pulled}`),
+        infoPill(`Stellatie pulls: ${r.stell_pulled}`),
         infoPill(`Relics: ${r.relics.toFixed(1)}`),
         infoPill(`Pet Lv: ${r.pet_lv}`),
         infoPill(`Companions: ${r.comp_aff.toFixed(0)}`),
@@ -701,11 +675,11 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
       );
       const rows = Object.entries(r.actions)
         .sort((a, b) => b[1] - a[1])
-        .map(([action, days]) => [action, `${days} d`]);
+        .map(([action, days]) => [BUYS[action] ?? action.replace(/_/g, " "), String(days)]);
       const tbl = dataTable(
         [
-          { label: "Action chosen (no heuristics)" },
-          { label: "Days picked", numeric: true },
+          { label: "What to do" },
+          { label: "Times", numeric: true },
         ],
         rows,
       );
@@ -713,16 +687,15 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     }
 
     planBtn.addEventListener("click", async () => {
-      planStatus.textContent = "Running WASM…";
+      planStatus.textContent = "Working…";
       planBtn.disabled = true;
       try {
-        const t0 = performance.now();
         const res = await runPlanOpt(
           Math.max(1, Math.min(365, Number(planDaysIn.input.value) || 250)),
-          Math.max(8, Math.min(256, Number(planBeamIn.input.value) || 64)),
+          64,
           monthlyChk.checked,
         );
-        renderPlan(res, performance.now() - t0);
+        renderPlan(res);
       } catch (err) {
         planStatus.textContent = `Error: ${(err as Error).message}`;
       } finally {
@@ -734,9 +707,9 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     planBody.append(buyersRow, planControls, planOut);
     const planCard = sectionCard(
       {
-        title: "Progression Optimizer (250-day Horizon + Buyers)",
-        subtitle: "Decoupled Dawnium / Rolla / Stamina channels with exact SevenDay, Bingo, ScratchCard, Puzzle, and monthly tables. Toggle any pass you bought above.",
-        marks: ["T", "M"],
+        title: "Progression Plan",
+        subtitle: "A standard account from day one. Tick the pass if you bought it.",
+        marks: ["A"],
       },
       planBody,
     );
@@ -834,9 +807,8 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     mktBody.append(mktTop, mktOut);
     const mktCard = sectionCard(
       {
-        title: "Market & Auction Value Guide (330 decoded items)",
-        subtitle: "Backed by decoded_market_guide_table with StageGate, Luminium→Dawnium net after fee, and verdict.",
-        marks: ["T"],
+        title: "Market & Auction Value Guide",
+        subtitle: "Price range, what you get back in Dawnium after the fee, and whether to buy or sell.",
       },
       mktBody,
     );
@@ -933,12 +905,16 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
       return { box, pwr: pwr.input, lv: lv.input, price: price.input, basePct: basePct.input, critSpd: critSpd.input, offStat: offStat.input, setChk };
     }
 
-    const gA = gearCol("Piece A (Current: Mist Mask)", 20700, 70, 0, 1, 1, 2, false);
-    const gB = gearCol("Piece B (Market: Thunderstrike Helm)", 44200, 100, 10000, 2, 2, 0, false);
+    const gA = gearCol("Piece A (yours)", 0, 1, 0, 0, 0, 0, false);
+    const gB = gearCol("Piece B (offered)", 0, 1, 0, 0, 0, 0, false);
     gWrap.append(gA.box, gB.box);
     const gOut = document.createElement("div");
 
     function renderGearCmp() {
+      if (!(Number(gA.pwr.value) > 0 && Number(gB.pwr.value) > 0)) {
+        gOut.replaceChildren(Object.assign(document.createElement("p"), { className: "dim", textContent: "Enter the listed Power of both pieces to compare them." }));
+        return;
+      }
       const pA = Math.max(1, Number(gA.pwr.value) || 0);
       const pB = Math.max(1, Number(gB.pwr.value) || 0);
       const lvA = Math.max(1, Number(gA.lv.value) || 1);
@@ -1029,9 +1005,9 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     gearBody.append(gWrap, gOut);
     const gearCard = sectionCard(
       {
-        title: "Gear Comparison & Resale Dilemma",
-        subtitle: "Separates raw listed Power from real effective DPS (Base% / Crit vs DEF / Heal bloat) and flags when an aging piece should be sold before demand dies.",
-        marks: ["T", "A"],
+        title: "Gear Comparison & Resale",
+        subtitle: "Rough estimate: listed Power against the lines that add damage, and when to sell the older piece.",
+        marks: ["A"],
       },
       gearBody,
     );
@@ -1120,9 +1096,8 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     recBody.append(recTop, recOut);
     const recCard = sectionCard(
       {
-        title: "Recipe Value Checker (66 decoded dishes)",
-        subtitle: "Compare permanent Base% stat cost in Dawnium-equivalent ingredients (uses 1–10 at 100%, 11–30 at 50%). Best deals first.",
-        marks: ["T"],
+        title: "Recipe Value Checker",
+        subtitle: "What each permanent stat costs in ingredients, counted in Dawnium (uses 1–10 in full, 11–30 at half). Best deals first.",
       },
       recBody,
     );
@@ -1135,11 +1110,11 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
       const raw = localStorage.getItem(LOG_KEY);
       if (raw) logRows = JSON.parse(raw) as LogRow[];
     } catch { /* ignore */ }
-    const lDay = numInput("Day", 12, 1, 1);
-    const lLv = numInput("Level", 69, 1, 1);
-    const lPwr = numInput("Power", 251000, 5000, 0);
-    const lRel = numInput("Relics", 33, 1, 0);
-    const lPet = numInput("Pet Lv", 70, 1, 1);
+    const lDay = numInput("Day", 1, 1, 1);
+    const lLv = numInput("Level", 1, 1, 1);
+    const lPwr = numInput("Power", 0, 5000, 0);
+    const lRel = numInput("Relics", 0, 1, 0);
+    const lPet = numInput("Pet Lv", 1, 1, 1);
     const logBtn = makeButton("Log Today");
     const logCtrl = document.createElement("div");
     logCtrl.style.display = "flex";
@@ -1152,7 +1127,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
 
     function renderLogs() {
       if (!logRows.length) {
-        logOut.replaceChildren(Object.assign(document.createElement("p"), { className: "dim", textContent: "No check-ins yet — log your day above to track against F2P / Monthly Pass targets." }));
+        logOut.replaceChildren(Object.assign(document.createElement("p"), { className: "dim", textContent: "No check-ins yet. Log your day above to see how you grow." }));
         return;
       }
       const tbl = dataTable(
@@ -1162,13 +1137,13 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
           { label: "Power", numeric: true },
           { label: "Relics", numeric: true },
           { label: "Pet Lv", numeric: true },
-          { label: "vs F2P Curve", numeric: true },
+          { label: "Power since last", numeric: true },
         ],
-        [...logRows].sort((a, b) => b.day - a.day).map(r => {
-          // Rough smooth benchmark from verified Day 8 (217K) -> Day 60 (2.25M) -> Day 262 (6.46M)
-          const target = r.day <= 12 ? 250000 : r.day <= 60 ? 250000 + ((r.day - 12) / 48) * 2000000 : 2250000 + ((r.day - 60) / 202) * 4210000;
-          const pct = ((r.power - target) / target) * 100;
-          return [String(r.day), String(r.level), r.power.toLocaleString(), String(r.relics), String(r.petLv), `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`];
+        [...logRows].sort((a, b) => b.day - a.day).map((r, i, all) => {
+          const before = all[i + 1];
+          const gain = before ? r.power - before.power : null;
+          return [String(r.day), String(r.level), r.power.toLocaleString(), String(r.relics), String(r.petLv),
+            gain === null ? "—" : `${gain >= 0 ? "+" : ""}${gain.toLocaleString()}`];
         }),
       );
       logOut.replaceChildren(tbl);
@@ -1191,9 +1166,8 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     logBody.append(logCtrl, logOut);
     const logCard = sectionCard(
       {
-        title: "Daily Progress Check-in (You vs Engine)",
-        subtitle: "Saved in localStorage — compare your live Day / Power / Relics against the verified F2P trajectory.",
-        marks: ["M"],
+        title: "Daily Check-in",
+        subtitle: "Saved in this browser.",
       },
       logBody,
     );
@@ -1228,8 +1202,7 @@ export function plannerPage(host: HTMLElement, profile?: ProfileStore): { show()
     const paidCard = sectionCard(
       {
         title: "Paid Shop Value & Tier List",
-        subtitle: "Decoded from TbActivityGrowthFundInfo, TbDailyPayGiftInfo, TbWeeklyPayGiftInfo, and TbMoneyCostInfo — English item names, USD price, and table value rating.",
-        marks: ["T"],
+        subtitle: "Price in USD and how much each pack gives for it.",
       },
       paidOut,
     );

@@ -83,6 +83,10 @@ pub const ASSUMPTIONS: &[&str] = &[
     "Ingredients are sold weekly at the standard price, buyers assumed; tax bracket per sale",
     "Gems are merged (a failed merge loses the materials only) and socketed, and a tier 5 is sold when that is worth more; the socket level is taken as the gear + level (assumed)",
     "Gem income assumes every Split Mirage daily tier is cleared, three of its milestones each rotation, and the smallest Nexus Tournament server reward every two weeks",
+    "Home visit shops: one home visited a day (not in the tables), open from the daily task level (unlock not found), the good still in stock; rolls are spread evenly at their table odds and nothing is held for them",
+    "Blessing cards: one companion card and one player's card a day, and every card held sent (only the companion's is in the tables); rewards at their expected value",
+    "Weekly tasks: all done, paid on each week's last day, once their level, region and season gates are met",
+    "Growth funds open from the start: the free track is claimed at each player level without buying anything",
     "Vault offers turn up at their table odds; discounts assumed equally likely (80% of list on average)",
     "A season ends when the next rank era opens (days 47, 114, 215); a season level adds the stats of an ordinary level; the skill score counts all 8 slots",
     "Promotion items are farmed with stamina as if their drop area were reached; the readiness table says when it is not",
@@ -119,8 +123,38 @@ fn gem_weight(prop: &str) -> f64 {
 
 fn income_star(n: f64) -> usize { [120.0, 240.0, 420.0, 660.0, 960.0].iter().take_while(|c| n * 60.0 >= **c).count() }
 
+/// The class the account is played as. `Any`: none chosen, so relics are judged by what serves every class.
+/// Only relic fight values follow it: skills and Power are still the Mage line's until the fight engine has the others.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Class { Sorcerer, Sage, Knight, Duelist, Any }
+
+impl Class {
+    pub fn parse(s: &str) -> Option<Class> {
+        [Class::Sorcerer, Class::Sage, Class::Knight, Class::Duelist, Class::Any].into_iter().find(|c| format!("{c:?}").eq_ignore_ascii_case(s))
+    }
+
+    /// Fight values of one relic by stars, on an island (the first is fought as the base class).
+    fn values(self, island: usize, relic: i64) -> Option<std::borrow::Cow<'static, [f64]>> {
+        let lines: &[[&str; 2]] = match self {
+            Class::Sorcerer => &[["Fashi", "Shushi"]],
+            Class::Sage => &[["Fashi", "Xianzhe"]],
+            Class::Knight => &[["Zhanshi", "Huwei"]],
+            Class::Duelist => &[["Zhanshi", "Doushi"]],
+            Class::Any => &[["Fashi", "Shushi"], ["Fashi", "Xianzhe"], ["Zhanshi", "Huwei"], ["Zhanshi", "Doushi"]],
+        };
+        let found: Vec<&'static Vec<f64>> = lines.iter().filter_map(|l| model().relic_fight.get(&(l[(island > 0) as usize].to_string(), island, relic))).collect();
+        match found.as_slice() {
+            [] => None,
+            [one] => Some(std::borrow::Cow::Borrowed(one.as_slice())),
+            all => Some(std::borrow::Cow::Owned((0..7).map(|s| all.iter().map(|v| v[s]).sum::<f64>() / all.len() as f64).collect())),
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct State {
+    /// whose relics are being collected
+    pub class: Class,
     pub day: u32,
     pub hour: u32,
     pub xp: f64,
@@ -297,7 +331,7 @@ impl State {
         let m = model();
         let n = m.regions.len();
         State {
-            day: 0, hour: 0, xp: 0.0, idx: 1, inv: BTreeMap::new(), flow: BTreeMap::new(), stamina: 150.0, up: 0, slot: 1,
+            class: Class::Sorcerer, day: 0, hour: 0, xp: 0.0, idx: 1, inv: BTreeMap::new(), flow: BTreeMap::new(), stamina: 150.0, up: 0, slot: 1,
             entered: vec![false; n], cleared: vec![false; n], done_obj: vec![0; n], done_fight: HashMap::new(), statue_done: vec![false; n],
             goddess: 0, lost_statues: 0, cart_bonus: [0.0; 7], bed_store: 0.0, bed_on: false, claimed: 0, vault_day: 0, hunt_on: 0, hunt_spent: 0.0, hunt_bought: 0, pulled: 0, gear_rev: stamp(), people_rev: stamp(), gear_drops: BTreeMap::new(), mythics: vec![0.0; model().gear_dungeons.len()],
             class_lv: [1, 1], class_badges: [0.0; 2], class2: false, covenite: 0.0, sold: 0.0,
@@ -981,11 +1015,9 @@ impl State {
         w
     }
 
-    /// Pull ten badges at a time into the open region (and element) that gains the most, and hold the rest once a pull
-    /// now is worth less than the same pull kept for the next island's region. Pulling now is worth its gain for the
-    /// whole horizon; keeping it is worth the later gain only from the day that region opens.
-    /// A: the island opens at the pace of those before it; the horizon is the first season start
-    /// at least 30 days after that.
+    /// Pull ten badges at a time into the open region (and element) that gains the most. A pull is worth what the
+    /// worn relics add in the class's fights and what every relic owned adds in stats, worn or not. Nothing is held
+    /// back for a later region. Under the recommended Power, only Power counts (user's ruling, facts PL116).
     /// Order: Mythic, Legendary, Elemental, Epic, Rare.
     pub fn pull_relics(&mut self) {
         let m = model();
@@ -1001,22 +1033,6 @@ impl State {
         // A: an island's second and third relic region open with the island (T: they need a finished task there)
         let open: Vec<usize> = (0..t.pools.len()).filter(|p| maps.contains(&t.pools[*p].map)).collect();
         if open.is_empty() { return; }
-        let top = maps.iter().copied().max().unwrap_or(11);
-        let next = t.pools.iter().map(|p| p.map).filter(|x| *x > top).min();
-        let later: Vec<usize> = (0..t.pools.len()).filter(|p| Some(t.pools[*p].map) == next).collect();
-        // share of the horizon that is left once the next region is open
-        let kept = {
-            let mut days: Vec<u32> = self.arrived.iter().filter(|(map, _)| **map >= 11 && **map <= top).map(|(_, a)| a.0).collect();
-            days.sort();
-            let pace = match days.as_slice() { [first, .., last] => ((last - first) as f64 / (days.len() - 1) as f64).max(1.0), _ => (self.day as f64).max(3.0) };
-            let last = days.last().copied().unwrap_or(self.day) as f64;
-            // T: its first region needs a rank, and a new major rank only opens with its season
-            let gate = m.regions.iter().find(|r| Some(r.map) == next && r.r == 0).and_then(|r| m.era_start.get(r.sub.trim_end_matches(|c: char| c.is_ascii_digit()))).map_or(0.0, |d| *d as f64 - self.day as f64);
-            // an island later than its pace is taken to be as far off again as it is late
-            let wait = (last + pace - self.day as f64).max(self.day as f64 - last - pace).max(gate).max(1.0);
-            let end = m.era_start.values().copied().filter(|d| *d >= self.day + wait as u32 + 30).min().unwrap_or(self.day + wait as u32 + 90);
-            (1.0 - wait / (end - self.day) as f64).max(0.0)
-        };
         let level = self.relic_lv + self.relic_season;
         let mut changed = false;
         for b in [3usize, 2, 4, 1, 0] {
@@ -1029,7 +1045,10 @@ impl State {
                 let look = (want - done).max(100);
                 // what is worn is judged by the class's fights; by Power only while under the recommended Power
                 let by_fight = self.power_short().is_none() && self.fight_worth(&self.relic_pulls) >= 0.0 && !m.relic_fight.is_empty();
-                let rate = |p: &badges::Pulls| if by_fight { self.fight_worth(p) } else { worth(p, level) };
+                // fight values are 10,000 x the log gain in the fights; owned stats go on the same scale as a share of today's Power
+                // A: a gain in Power is worth the same gain in fights
+                let now = self.power().max(1.0);
+                let rate = |p: &badges::Pulls| if by_fight { self.fight_worth(p) + 1e4 * worth(p, level) / now } else { worth(p, level) };
                 let base = rate(&self.relic_pulls);
                 let each = |s: badges::Spot| { let mut p = self.relic_pulls.clone(); badges::put(&mut p, s, look); (rate(&p) - base) / look as f64 };
                 let best = |pools: &[usize]| if by_fight {
@@ -1038,8 +1057,6 @@ impl State {
                     badges::plan_choose(&self.relic_pulls, &self.chosen, b, n, look, pools, level, &weights)
                 };
                 let Some(spot) = best(&open) else { break };
-                let save = best(&later).map_or(0.0, each) * kept;
-                if each(spot) < save { break; }
                 badges::put(&mut self.relic_pulls, spot, n);
                 changed = true;
             }
@@ -1770,25 +1787,24 @@ impl State {
     }
 
     /// Fight value of what is held after these pulls: per element the four best, by the class's boss fights.
-    fn fight_worth(&self, pulls: &badges::Pulls) -> f64 {
+    pub fn fight_worth(&self, pulls: &badges::Pulls) -> f64 {
         let t = badges::tables();
-        let (class, island) = self.relic_line();
+        let island = self.relic_island();
         let mut by: [Vec<f64>; 5] = Default::default();
         for (i, star) in badges::plan_all(pulls, &self.chosen) {
-            let Some(v) = model().relic_fight.get(&(class.to_string(), island, t.relics[i].id)) else { continue };
+            let Some(v) = self.class.values(island, t.relics[i].id) else { continue };
             let x: f64 = (0..7).map(|k| star[k] * v[k]).sum();
             if x > 0.0 { by[t.relics[i].e].push(x); }
         }
         by.iter_mut().map(|l| { l.sort_by(|a, b| b.total_cmp(a)); l.iter().take(4).sum::<f64>() }).sum()
     }
 
-    /// The class line and island the fight values are read for.
-    fn relic_line(&self) -> (&'static str, usize) {
+    /// The island the fight values are read for: the furthest one entered.
+    fn relic_island(&self) -> usize {
         let mut maps: Vec<i64> = badges::tables().pools.iter().map(|p| p.map).collect();
         maps.sort();
         maps.dedup();
-        let island = maps.iter().rposition(|x| self.has_entered(*x)).unwrap_or(0);
-        (if island == 0 { "Fashi" } else { "Shushi" }, island)
+        maps.iter().rposition(|x| self.has_entered(*x)).unwrap_or(0)
     }
 
     /// The recommended Power the account should not be under: the lowest of the areas open to it and not yet
@@ -1807,9 +1823,9 @@ impl State {
         let m = model();
         let [(id, _)] = line else { return None };
         let k = badges::tables().relic(*id)?;
-        let (class, island) = self.relic_line();
+        let island = self.relic_island();
         // a relic from an island not reached yet is judged where it first appears (assumed: that is when it is used)
-        let v = (island..8).find_map(|i| m.relic_fight.get(&(if i == 0 { class } else { "Shushi" }.to_string(), i, *id)))?;
+        let v = (island..8).find_map(|i| self.class.values(i, *id))?;
         let star = badges::plan_star(&self.relic_pulls, &self.chosen, k);
         let none = (1.0 - star.iter().sum::<f64>()).max(0.0);
         Some(none * v[0] + (0..6).map(|s| star[s] * (v[s + 1] - v[s]).max(0.0)).sum::<f64>())
@@ -1839,6 +1855,8 @@ impl State {
         self.claimed = self.day;
         let mult = self.mult();
         self.daily_tasks();
+        self.weekly_tasks();
+        self.visitor_cards();
         if let Some(r) = m.daily_login.get(&self.day) { for (i, v) in r { self.give(*i, *v); } } // T: TbDailyRewardInfo
         self.level_awards();
         self.release_tools();
@@ -1854,6 +1872,32 @@ impl State {
         self.power_achievements();
         self.open_pets();
         self.feed_pet();
+    }
+
+    /// The open weekly tasks, paid on each week's last day (T: rewards and gates; A: all done).
+    fn weekly_tasks(&mut self) {
+        if self.day % 7 != 0 { return; }
+        let lv = self.level();
+        for (need, at, items, from) in &model().weekly_tasks {
+            if lv < *need || self.day < *from || at.is_some_and(|k| !model().region_index.get(&k).is_some_and(|i| self.entered[*i])) { continue; }
+            for &(i, v) in items {
+                if !self.grant(i, v) { self.give(i, v); }
+            }
+        }
+    }
+
+    /// A day of blessing cards: the companion's card, the players' cards received, and the cards held sent
+    /// (A: every card is sent as soon as it is held; open with the daily tasks).
+    fn visitor_cards(&mut self) {
+        let v = &model().visitors;
+        let came = crate::planner::CARDS_IN_A_DAY.min(v.received_cap);
+        let held = self.have(v.card).max(0.0);
+        if held > 0.0 { self.give(v.card, -held); }
+        for (list, n) in [(&v.companion, 1.0), (&v.received, came), (&v.sent, held)] {
+            for &(i, x) in list {
+                if !self.grant(i, x * n) { self.give(i, x * n); }
+            }
+        }
     }
 
     /// Tools are kept for the rank of the goal, which pays most. Before that only a wall opens them: items the next

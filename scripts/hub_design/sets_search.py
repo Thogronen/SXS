@@ -1,8 +1,9 @@
 """Jobs for sets_search.mjs, then sets.json: per island, fight (boss, packs, arena) and class: 4 Techniques in slot order, 4 Charms. python sets_search.py <rules dir> [islands]
 Crucible bosses, keys island|class|c0..c6: python crucible_fights.py <dir>, extract_rules.py on it, python sets_search.py <dir> 0,1,2,3,4,5,6,7 cru"""
+import released
 import json, os, sqlite3, subprocess, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); D = sys.argv[1]; ISL = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '0,1,2,3,4,5,6,7').split(',')]
-con = sqlite3.connect('file:' + os.path.join(ROOT, 'data', 'sxs.db') + '?mode=ro', uri=True); R = json.load(open(D + '/rules_surv.json', encoding='utf-8')); NM = dict(con.execute('select id,name from items'))
+con = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); R = json.load(open(D + '/rules_surv.json', encoding='utf-8')); NM = dict(con.execute('select id,name from items'))
 P = {p: (r, json.loads(s or '[]'), pre) for p, r, s, pre in con.execute('select Profession,Rank,Skills,PrePro from TbProfessionBaseInfo')}
 ST = {r[0]: [float(x or 0) for x in r[1:]] for r in con.execute('select internal_name, base_hp_pct, base_atk_pct, base_def_pct, base_spd_pct, block_pct, crit_pct, block_pierce_pct, crit_res_pct, cure_add_pct from decoded_class_stats')}
 def line(c):
@@ -25,7 +26,7 @@ CRU = len(sys.argv) > 3 and dict(sim=os.path.abspath(D + '/sxs_sim_scen.json'), 
 json.dump(dict(jobs=jobs, seeds=[1, 2], **CRU), open(D + '/jobs.json', 'w')); subprocess.run(['node', os.path.join(HERE, 'sets_search.mjs'), D, D + '/jobs.json', D + '/found.json'], check=True)
 res = collections.defaultdict(list)
 for r in json.load(open(D + '/found.json')): res[r['key']].append(r)
-f = os.path.join(HERE, 'sets.json'); old = json.load(open(f, encoding='utf-8')) if os.path.exists(f) and (CRU or len(ISL) < 8) else dict(sets={}, left={})
+f = os.path.join(HERE, 'sets.json'); old = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else dict(sets={}, left={})
 for k, v in sorted(res.items()):
     v.sort(key=lambda r: -r['score']); b = v[0]; old['sets'][k] = [[int(x) for x in b['order']], [int(x) for x in b['charms']]]
     print(k, [NM[int(x)] for x in b['order']], [NM[int(x)] for x in b['charms']], '| second search', f"{v[-1]['score'] / b['score']:.3f}", len(set(v[-1]['order']) & set(b['order'])), 'same')

@@ -224,6 +224,8 @@ def monsters(work):
         shutil.copy(new, old)
         print(run([py, p("sim_port", "export_royale_pve.py")]).strip()[-300:])
         print(run([py, p("sim_port", "monster_stats.py")]).strip()[-500:])
+        run([py, p("sim_port", "export_stage.py"), "--rules"])
+        run([py, p("scripts", "wave_positions.py"), os.path.join(work, "Config")])
     except Exception as e:
         print("\nMONSTER DATA NOT UPDATED: %s" % e)
 

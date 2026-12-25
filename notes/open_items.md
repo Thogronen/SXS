@@ -82,6 +82,8 @@ These override the tables below where they differ.
 | 11 | Patch procedure steps 3b and 6 never run | | Report: handover |
 | 12 | Not started | Resource realm and tier 4/5 gem sources; companion gift sorting by class. | Report: handover (gem income partly covered by PL124) |
 | 13 | Housekeeping | `CLAUDE.md` still says "Not a git repo"; duplicate fact ids (PL126 appears twice); `wiki_plan.md` says two relic lists are missing. | Checked (first two); report (third) |
+| 14 | Pilgrimage pass | Added by you 25 Dec: we had forgotten it. Not looked into. | Your note |
+| 15 | Growth Fund | Added by you 25 Dec. Not looked into. | Your note |
 
 ## 4. Ideas for later (from your notes; not to start unasked)
 

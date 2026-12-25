@@ -1,0 +1,33 @@
+const T = D.T, th = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ','), [, SC, SR] = D.sh, im = k => `<i class="im pic" style="background-position:${k % SC / (SC - 1) * 100}% ${Math.floor(k / SC) / (SR - 1) * 100}%"></i>`, cu = (v, c) => `${im(D.cu[c])}${th(v)}`, usd = v => '$' + v.toFixed(2);
+class Component extends DCLogic {
+  s = { t: 0, l: 0, c: 0, k: 0, i: 0, h: null, f: '', p: {} };
+  renderVals() { return { root: e => { if (e && e !== this.el) { this.el = e; this.build(); } } }; }
+  build() { const e = this.el, P = e.closest('.cst'), s = this.s; this.sg = P.querySelector('.lsts'); this.tb = P.querySelector('.tbs'); this.fnd = P.querySelector('.fnd'); e.innerHTML = '<div class="shl"><div class="hd"></div><div class="lst2"></div></div><div class="dsk"></div><div class="pag"></div>';
+    const R = o => { Object.assign(s, { h: null, k: 0 }, o); if (!('f' in o)) s.f = this.fnd.value = ''; this.draw(1); };
+    P.addEventListener('click', v => { const b = v.target.closest('[data-t],[data-l],[data-c],[data-k],[data-i]'), d = b?.dataset; if (!d) return; if (d.t) R({ t: +d.t, l: 0, c: 0 }); else if (d.l) R({ l: +d.l, c: 0 }); else if (d.c) R({ c: +d.c }); else if (d.k) R({ k: +d.k }); else { s.i = +d.i; s.h = null; e.querySelector('.til.on')?.classList.remove('on'); b.classList.add('on'); this.show(); } });
+    this.fnd.addEventListener('input', () => { const f = this.fnd.value.trim().toLowerCase(); R(f ? { t: 0, l: 3, f } : { f }); });
+    e.addEventListener('pointerover', v => { const d = v.target.closest?.('.til'), h = d && v.pointerType === 'mouse' ? +d.dataset.i : null; if (h !== s.h && !(h == null && v.target.closest?.('.pag'))) { s.h = h; this.show(); } }); e.addEventListener('pointerleave', () => { if (s.h != null) { s.h = null; this.show(); } });
+    e.addEventListener('input', v => { const q = v.target; if (!q.matches('.see input')) return; const t = T[s.i]; s.p[s.i] = +q.value.replace(/\D/g, '') || 0; this.pin(t, s.p[s.i]); }); this.draw(1); }
+  get L() { return D.tabs[this.s.t].l[this.s.l]; }
+  // searching looks through both currencies at once
+  groups() { const s = this.s, S = this.L.s; if (s.f) return S.flatMap(x => x.g.map(g => ({ ...g, h: `${g.h}, ${x.n}`, i: g.i.filter(i => T[i].t.toLowerCase().includes(s.f)) }))).filter(g => g.i.length); const g = S[s.c].g; return s.k ? [g[s.k - 1]] : g; }
+  price(t) { return t.usd != null ? (t.usd ? `${usd(t.usd)}<u>${t.x}×</u>` : 'Free') : !t.p ? '<u>Skip</u>' : t.p[2] ? `${t.p[0] ? `<u>${t.p[0]}</u>` : ''}${cu(t.p[2], t.p[1])}` : 'Free'; }
+  tile(i) { const t = T[i]; return `<button class="til ${t.v[1]}${i === this.s.i ? ' on' : ''}" data-i="${i}">${im(t.a)}${t.pin != null ? `<i class="im rg ki${t.pin}"></i>` : ''}<em>${t.t}${t.n > 1 ? ` × ${t.n}` : ''}</em><b>${this.price(t)}</b></button>`; }
+  draw(first) { const s = this.s, S = this.L.s, g = this.groups(), on = (a, b) => a === b ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'; if (first && g.length) s.i = g[0].i[0];
+    this.tb.innerHTML = D.tabs.map((t, k) => `<button data-t="${k}" class="tb${k === s.t ? ' on' : ''}">${t.n}</button>`).join('');
+    this.sg.innerHTML = D.tabs[s.t].l.map((l, k) => `<button data-l="${k}"${on(k, s.l)}>${l.n}</button>`).join('');
+    const h = this.el.querySelector('.hd'), l = this.el.querySelector('.lst2'), rows = g.reduce((a, x) => a + Math.ceil(x.i.length / 4), 0);
+    h.innerHTML = s.f ? `<h4>${th(g.reduce((a, x) => a + x.i.length, 0))} found</h4>` : `<div class="pay">${S.map((x, k) => S.length > 1 ? `<button data-c="${k}"${on(k, s.c)}>${x.c ? im(D.cu[x.c]) : ''}${x.n}</button>` : `<span>${x.c ? im(D.cu[x.c]) : ''}${x.n}</span>`).join('')}</div>${this.L.all ? `<div class="kds">${['All', ...S[s.c].g.map(x => x.h)].map((n, k) => `<button data-k="${k}"${on(k, s.k)}>${n}</button>`).join('')}</div>` : ''}`;
+    l.className = 'lst2' + (rows === 4 && g.length < 5 ? ' cmp' : ''); l.innerHTML = g.map(x => `<h4>${x.ic != null ? `<i class="im ki${x.ic}"></i>` : ''}${x.h}</h4><div class="grd">${x.i.map(i => this.tile(i)).join('')}</div>`).join('') || '<h4>Nothing found</h4>'; l.scrollTop = 0; this.show(); }
+  at(t, v) { const [lo, hi] = t.bar; return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); }
+  // the price band the game allows: green is cheap enough to buy, gold is high enough to sell
+  band(t, i) { const [lo, hi, b, s, u] = t.bar, B = b ? this.at(t, b) : 0, S = s ? this.at(t, s) : 100, U = this.at(t, u); return `<div class="caps">${b ? `<div><small>Buy up to</small><b>${cu(b, t.cu)}</b></div>` : ''}${s ? `<div class="r"><small>Sell from</small><b>${cu(s, 2)}</b></div>` : ''}</div>
+    <div class="bar"><div class="trk"><i class="bu" style="width:${B}%"></i><i class="se" style="left:${S}%"></i></div><i class="nib" hidden></i><s style="left:${U}%"></s></div><div class="ax"><span>${th(lo)}</span>${U > 12 && U < 88 ? `<span class="us" style="left:${U}%">usual ${th(u)}</span>` : ''}<span>${th(hi)}</span></div>`; }
+  say(t, p) { const [, , b, s] = t.bar; return !p ? '' : b && p <= b ? ['g', 'Buy'] : s && p >= s ? ['o', 'Sell'] : ['', 'Wait']; }
+  pin(t, p) { const v = this.say(t, p), e = this.el.querySelector('.ver'); e.className = 'ver ' + (v[0] || ''); e.textContent = v[1] || ''; const n = this.el.querySelector('.nib'); n.hidden = !p; if (p) n.style.left = this.at(t, p) + '%'; }
+  show() { const s = this.s, i = s.h ?? s.i, t = T[i], E = this.el; E.querySelector('.dsk').innerHTML = im(t.a);
+    const top = t.bar ? this.band(t, i) : t.has ? `<div class="caps"><div><small>Price</small><b>${t.usd ? usd(t.usd) : 'Free'}</b></div>${t.usd ? `<div class="r"><small>Against a top-up</small><b>${t.x}× the value</b></div>` : ''}</div><div class="has">${t.has.map(([a, n, c]) => `<div title="${n}">${im(a)}<b>${c >= 1e4 ? Math.floor(c / 1e3) + 'K' : th(c)}</b></div>`).join('')}</div>` : t.cap ? `<div class="caps">${t.cap.map(([n, v, c]) => `<div><small>${n}</small><b>${v ? cu(v, c) : 'Free'}</b></div>`).join('')}</div>` : '';
+    E.querySelector('.pag').innerHTML = `<header><h3>${t.t}${t.n > 1 ? ` <small>× ${t.n}</small>` : t.lot > 1 ? ` <small>per ${t.lot}</small>` : ''}</h3><span class="stp ${t.v[1]}">${t.v[0]}</span></header>${top}
+    <ul>${t.why.map(([a, v, c, o]) => `<li><span>${a}</span>${v != null ? `<b class="${o}">${cu(v, c)}</b>` : ''}</li>`).join('')}</ul>
+    ${t.till ? `<div class="till">${t.till[0] != null ? `<i class="im ki${t.till[0]}"></i>` : ''}<p><b>${t.till[1]}</b>${t.till[2] || ''}</p></div>` : ''}${t.bar ? `<label class="see"><span>Today's price</span><input inputmode="numeric" value="${s.p[i] ? th(s.p[i]) : ''}" placeholder="${th(t.bar[4])}"><span class="ver"></span></label>` : ''}`; if (t.bar) this.pin(t, s.p[i]); }
+}

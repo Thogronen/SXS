@@ -1,8 +1,9 @@
 """Everything a character can wear -> data/cosmetics.csv, notes counts, icons in sprites/cosm/.
 Names are the game's English ones. 'hidden' rows are ones a player could not be shown to have seen."""
+import released
 import re, sqlite3, json, csv, collections, os, spine, charlib, chardraw as C
 ROOT = charlib.ROOT
-c = sqlite3.connect(f'file:{ROOT}/data/sxs.db?mode=ro', uri=True)
+c = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True)
 J = lambda s: json.loads(s) if s else {}
 SLOT = dict(ClothesAppearance='Outfit', HairAppearance='Hair', HeadAppearance='Headwear', FaceAppearance='Face', FacePaintAppearance='Face paint',
             BackAppearance='Back', MainWeaponAppearance='Main weapon look', SecondWeaponAppearance='Off-hand look', HonorTitle='Title')
