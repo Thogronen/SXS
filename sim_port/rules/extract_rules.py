@@ -30,7 +30,7 @@ def P(v, src, ref=None):
     return d
 
 # ---------------------------------------------------------------- curves (rank / level curves the rows refer to)
-NEED = {2010: "SkillAttack1,SkillFixedAttack1,SkillCureByHp,SkillFixedCure", 2011: "SkillAttack1,SkillFixedAttack1,SkillCureByHp,SkillFixedCure", 3021: "*", 3000: "*", 3001: "*", 3012: "*", 1801: "SkillFixedAttack1,ElementMaster,SkillFixedShield,SkillFixedCure,FixedAttack,FixedDefence,FixedSpeed,FixedStatusDmgAdd,FixedStatusDmgReduce,FixedstatusDmgVulnerable,FixedBlockValue,FixedDamageByDamage,FixedSuckHp,StatusFixedAdd1,StatusFixedAdd2,KongFuResistance,FixedCritPower,CritPower,FixedStatusIgnoreDefence,BeCureAdd,CureAdd,FixedMaxHp,MaxHp,Attack,Defence,Speed,EffectRate,EffectDodge,CritRatePercentValue,BlockAvoidPercentValue,WindDamageAdd,WaterDamageAdd,FireDamageAdd,LightDamageAdd,DarkDamageAdd,StatusFixedShieldAdd", 3030: "*", 2051: "*"}   # "*" = every prop of the rank curve (status buffs)
+NEED = {2022: "SkillAttack1,SkillFixedAttack1", 2010: "SkillAttack1,SkillFixedAttack1,SkillCureByHp,SkillFixedCure", 2011: "SkillAttack1,SkillFixedAttack1,SkillCureByHp,SkillFixedCure", 3021: "*", 3000: "*", 3001: "*", 3012: "*", 1801: "SkillFixedAttack1,ElementMaster,SkillFixedShield,SkillFixedCure,FixedAttack,FixedDefence,FixedSpeed,FixedStatusDmgAdd,FixedStatusDmgReduce,FixedstatusDmgVulnerable,FixedBlockValue,FixedDamageByDamage,FixedSuckHp,StatusFixedAdd1,StatusFixedAdd2,KongFuResistance,FixedCritPower,CritPower,FixedStatusIgnoreDefence,BeCureAdd,CureAdd,FixedMaxHp,MaxHp,Attack,Defence,Speed,EffectRate,EffectDodge,CritRatePercentValue,BlockAvoidPercentValue,WindDamageAdd,WaterDamageAdd,FireDamageAdd,LightDamageAdd,DarkDamageAdd,StatusFixedShieldAdd", 3030: "*", 2051: "*"}   # "*" = every prop of the rank curve (status buffs)
 # Which level curve a skill's flat part is read on depends on the skill's group and the CHARACTER's sub rank (TbEntityPropGroupLevelInfo; facts SL002, SL003).
 # SXS_SUBRANK=Silver1 switches it; the default is the exported character (battle_sim.SUBRANK).
 SUB_RANK = os.environ.get("SXS_SUBRANK") or g.G.bs.SUBRANK
@@ -203,7 +203,51 @@ def hit_parts(ec, pr, row):
         areas = (row["shape"]["v"] or {}).get("areas") or []
         if row["mode"]["v"] == "each" and len(areas) == len(hs): row["shape"]["v"]["areas"] = [areas[i] for i, _ in dm]
 
-def active_row(sid, name):
+def ally_reach(sid, hits):
+    """Who a Technique's heal or shield reaches when there are teammates (team fights only; alone it is the caster).
+    pick: low = the n allies with the lowest HP share; all; chain (jumps in the row's post); self_low = the caster and the lowest other.
+    A chain also takes Back from its hit entity: false = a jump cannot return to the one healed just before (read from the field's name and tooltip)."""
+    t = DS.func(sid) or ""
+    for pat, f in ((r"Heals all allies within (\d+) grids", lambda m: dict(pick="all", r=int(m[1]))),
+                   (r"Heals an ally with the lowest HP percentage within (\d+) grids", lambda m: dict(pick="low", n=1, r=int(m[1]))),
+                   (r"Heals the (\d+) allies with the lowest HP percentage within (\d+) grids", lambda m: dict(pick="low", n=int(m[1]), r=int(m[2]))),
+                   (r"Heals an ally within (\d+) grids of the caster once\. The effect then chains .*diminished by (\d+)%", lambda m: dict(pick="chain", r=int(m[1]), fall=int(m[2]) / 100)),
+                   (r"to the caster and the ally with the lowest HP percentage within (\d+) grids", lambda m: dict(pick="self_low", n=1, r=int(m[1]))),
+                   (r"shield based on the caster's DEF to the ally with the lowest HP percentage within (\d+) grids", lambda m: dict(pick="low", n=1, r=int(m[1])))):
+        m = re.search(pat, t)
+        if not m: continue
+        d = f(m)
+        if d["pick"] == "chain": d["back"] = bool(LY.decode(hits[0], "FightHitChainedComponent")["Back"])
+        return P(d, "desc", "item_%d text" % sid + ("; back: FightHitChainedComponent.Back of hit %d" % hits[0] if "back" in d else ""))
+    return None
+
+def ai_cfg(ec):
+    """SkillAiCfg (FightSkillComponent key 23, 15 fields) of a skill entity, or None. Found by its shape near the end of the blob."""
+    b = g.raw(ec, "FightSkillComponent")
+    def rd(i):
+        c = b[i]; i += 1
+        if c < 0x80: return c, i
+        if c >= 0xe0: return c - 256, i
+        if 0x90 <= c <= 0x9f or c == 0xdc:
+            n = c & 15
+            if c == 0xdc: n, i = int.from_bytes(b[i:i + 2], "big"), i + 2
+            out = []
+            for _ in range(n): v, i = rd(i); out.append(v)
+            return out, i
+        if c in (0xc2, 0xc3): return c == 0xc3, i
+        size = {0xcc: 1, 0xcd: 2, 0xce: 4, 0xd0: 1, 0xd1: 2, 0xd2: 4}
+        if c in size: return int.from_bytes(b[i:i + size[c]], "big", signed=c >= 0xd0), i + size[c]
+        raise ValueError(c)
+    kinds = (bool, list, list, list, int, bool, bool, None, bool, int, bool, list, int, bool, list)
+    found = []
+    for off in range(len(b or b"") - 1):
+        if b[off] != 0x9f or b[off + 1] not in (0xc2, 0xc3): continue
+        try: v, _ = rd(off)
+        except (ValueError, IndexError): continue
+        if all(k is None or type(x) is k for x, k in zip(v, kinds)) and 0 <= v[4] <= 9: found.append(v)
+    return found[0] if len(found) == 1 else None
+
+def active_row(sid, name, rank=None):
     auto = str(sid) not in HAND["actives"]
     h = HAND["actives"].get(str(sid)) or {"auto": True}
     r = g.q("select EcEntityId, UpgradeMaterialId from TbSkillInfo where ClassId=?", sid)[0]
@@ -224,7 +268,7 @@ def active_row(sid, name):
     if "SkillCureByHp" in pr["f"] or "SkillFixedCure" in pr["f"]:          # heal: BattleFormulaHandler.Cure = (MaxHp x SkillCureByHp + SkillFixedCure) x (1 + CureAdd) x (1 + FinalCureScale), healer = target = the player
         row["heal"] = dict(by_hp=P(pr["f"].get("SkillCureByHp", 0), "db", "TbEntityProp(%d).SkillCureByHp x rank curve (BattleFormulaHandler.Cure: caster MaxHp x this)" % ec),
                            fixed=P(pr["f"].get("SkillFixedCure", 0), "assumed", "TbEntityProp(%d).SkillFixedCure x rank curve x level-1801 SkillFixedCure at the slot level: the level scaling is ASSUMED to work like SkillFixedAttack1 / SkillFixedShield" % ec))
-    row["rank"] = P(RANK_ENV or (EXPORT["skills"][str(sid)]["rank"] if str(sid) in EXPORT["skills"] else 3), "state", "character: skill rank (screenshot import later); 3 = what-if default" if auto else "character: skill rank (screenshot import later)")
+    row["rank"] = P(rank or RANK_ENV or (EXPORT["skills"][str(sid)]["rank"] if str(sid) in EXPORT["skills"] else 3), "state", "character: skill rank (screenshot import later); 3 = what-if default" if auto else "character: skill rank (screenshot import later)")
     el_db, skill_type = entity_element(ec)
     if "el" in h: assert el_db == h["el"], (sid, el_db, h["el"])           # hand.json 'el' is only a cross-check now
     row["el"] = P(el_db, "db-entity", "FightSkillComponentInfo.Key5 ElementType of entity %d" % ec)
@@ -305,6 +349,10 @@ def active_row(sid, name):
         KIT.active_kit(sid, ec, row, row["rank"]["v"], CURVES)
         if sid in KIT.ACTIVE_OK: row["mech_unsupported"] = []
         if row["shape"]["v"] and re.match(r"Leaps to any empty", DS.func(sid) or ""): row["leap"] = P(True, "desc", "item_%d text: leaps to the target grid; the area is laid out from there" % sid)
+        # "1 enemy within 1 grid of the caster" after the leap: the hit entity only marks the landing square, so the reach comes from the text
+        if row.get("leap") and row["shape"]["v"]["areas"] == [[[0, 0]]] and re.search(r"1 enemy within 1 grid of the caster", DS.func(sid) or ""):
+            row["shape"]["v"]["areas"] = [[[-1, 0], [0, -1], [0, 1], [1, 0]]]
+            row["mode"] = P("single", "desc", "item_%d text: 1 enemy within 1 grid of where the caster lands" % sid)
     if h.get("summon"):
         row["summon"] = P(dict(h["summon"]), "hand", h["summon"]["why"])
         life = DS.num(DS.func(sid), r"up to (\d+) turns", conv=int)
@@ -314,6 +362,17 @@ def active_row(sid, name):
         life = DS.num(DS.func(sid), r"up to (\d+) turns", conv=int) or DS.num(DS.func(sid), r"for (\d+) turns", conv=int) or 5
         hf = row["factor"]["v"] if row["factor"]["v"] > 0 else 0.45
         row["summon"] = P({"life": life, "mult": {"Attack": 0.7, "Defence": 0.8, "Speed": 0.7, "MaxHp": 0.18}, "hit_factor": hf}, "db-entity", "FightHitSummonComponent + item_%d_func_desc" % sid)
+    if row.get("heal") or row.get("shields"):
+        reach = ally_reach(sid, hits)
+        if reach: row["ally"] = reach
+        if reach and row.get("shields"):          # a shield for others has its own walk lists (turn's earlier casts, last cast), read by the engines like the heal lists
+            pr = g.q("select AiPriorityId, LastAiPriorityId from TbSkillInfo where ClassId=?", sid)[0]
+            if pr[0] > 0 and pr[1] > 0: row["move_prio"] = P([pr[0], pr[1]], "db", "TbSkillInfo(%d).AiPriorityId / LastAiPriorityId" % sid)
+    if not (row.get("heal") or row.get("shields")):          # an attack's own walk lists and its distance setting
+        pr = g.q("select AiPriorityId, LastAiPriorityId from TbSkillInfo where ClassId=?", sid)
+        if pr and pr[0][0] > 0 and pr[0][1] > 0: row["own_prio"] = P([pr[0][0], pr[0][1]], "db", "TbSkillInfo(%d).AiPriorityId / LastAiPriorityId" % sid)
+    cfg = ai_cfg(ec)
+    if cfg and cfg[0]: row["no_keep"] = P(True, "db-entity", "SkillAiCfg.DontKeepDistance: the last cast does not step away")
     return row
 
 # ---------------------------------------------------------------- charms
@@ -419,7 +478,7 @@ def charm_rows(names):
             mm = re.search(rb"\x9b\xc3(.)\x92(.)(.)\x90(.)(.)", blob)        # FightStatusStatusTypeCfg: Target, AnyStatusTypes[2], logic tags, CountType, MaxStatusCount
             kinds = {2: "Debuff", 3: "AbnormalDebuff"}
             row["modifiers"].append(dict(on="tech_hit", op="mult_per_status", per=P(pr["f"]["StatusDmgAddPer"], "db", "TbEntityProp(%d).StatusDmgAddPer" % sts[0]),
-                                         rank_curve=pr["rank_curve"], max=P(mm.group(5)[0], "db-entity", "FightStatusStatusTypeCfg.MaxStatusCount of status %d" % sts[0]),
+                                         rank_curve=pr["rank_curve"], flat=P(pr["f"]["FixedStatusDmgAdd"] * CURVES["1801"][MC.SLOT_LV]["FixedStatusDmgAdd"], "assumed", "TbEntityProp(%d).FixedStatusDmgAdd x level-1801 value at the slot level (x rank curve in the engine): flat DMG per status, like SkillFixedAttack1" % sts[0]), max=P(mm.group(5)[0], "db-entity", "FightStatusStatusTypeCfg.MaxStatusCount of status %d" % sts[0]),
                                          statuses=["burn", "control"], status_types=P([kinds[mm.group(2)[0]], kinds[mm.group(3)[0]]], "db-entity", "AnyStatusTypes: baseline reads burn and control as these two kinds")))
         if pid == 10602:
             ref = [e for e in g.walk(10602)[1] if "FightStatusPropComponent" in g.comps(e)][0]
@@ -431,7 +490,23 @@ def charm_rows(names):
     return rows
 
 # ---------------------------------------------------------------- pet (what-if, no baseline in the fast sim)
+def account_pet(spec):
+    """SXS_PET = "<fantomon id>:<level>:<skill rank or 0>": the account's own Fantomon (use_fighter.py). Only the damage assists."""
+    sys.path.append(os.path.join(ROOT, "scripts"))
+    import companions as CO
+    pid, level, rank = (int(x) for x in spec.split(":"))
+    name, d = next(((n, d) for n, d in CO.PETS.items() if d["id"] == pid), (None, None))
+    if not d or d.get("on") != "damage": return None
+    ec = g.q("select EcEntityId from TbSkillInfo where ClassId=?", d["skill"])[0][0]
+    pr = prop_row(ec)
+    rank = rank or g.q("select Rank from TbItemInfo where ClassId=?", d["skill"])[0][0]
+    why = "companions.PETS; facts AF013"
+    return dict(name=name, skill=d["skill"], entity=ec, on=P("damage", "hand", why), el=P(d["el"], "hand", why), limit=P(list(d["limit"]), "hand", why),
+                radius=P(d["radius"], "hand", "distance counted as rows + columns (assumed)"), large=P(d.get("large", 0), "hand", "as a factor of its own, for targets of more than one grid (assumed)"),
+                rank=P(rank, "state"), rank_curve=pr["rank_curve"], factor=P(pr["f"].get("SkillAttack1", 0), "db", "TbEntityProp(%d).SkillAttack1" % ec), level=level, slot_level=level)
+
 def pet_row():
+    if os.environ.get("SXS_PET"): return account_pet(os.environ["SXS_PET"])
     p = HAND["pet"]
     ec = g.q("select EcEntityId from TbSkillInfo where ClassId=?", p["skill"])[0][0]
     pr = prop_row(ec)
@@ -499,7 +574,6 @@ def monster_resil():
                                      statuses=v.get("DisappearStatusIds"), self_skill=v.get("DisappearSkillId")))
     return out
 
-MONSTER_SKILL_RANK = 3      # ASSUMED: the rank (curve 2011 SkillFixedAttack1) of a monster skill is not in any table we decoded; 3 = the what-if default used for passives. Only the fixed part of a hit (about 5-8% of it) depends on it.
 # heal passives: WHEN they heal is stated in the item text (desc), HOW MUCH is the heal entity's SkillCureByHp / SkillFixedCure (db). Everything the text states that the model skips is listed under 'unmodelled'.
 HEAL_PASSIVES = {
     10572: dict(on="turn_start", ent=11560, why="item_10572 text: heals the caster once at the start of the caster's turn"),
@@ -536,19 +610,28 @@ def monster_skill_rows():
     """every active skill of the monsters in the 5 sim stages (+ the self-cast of a broken resilience bar), decoded like a player skill (active_row): factor (SkillAttack1 of the skill entity), element, hit-to-area mode, hit count, falloff, shape, cooldown.
     Rank curve 2011 (monster skills): SkillAttack1 is 1.0 at every rank, SkillFixedAttack1 grows with the rank."""
     ids = {s["id"] for st in EXPORT["stages"].values() for k in st["kinds"] for s in k["skills"]}
+    for st in EXPORT["stages"].values():          # an export_stage stage names no skills: its monsters are played by the arena behaviour, which still needs their buffs, knockback and stances
+        if "spots" in st:
+            with open(os.path.join(HERE, "..", "data", "royale_pve", "g%d.json" % st["group"]), encoding="utf-8") as fh:
+                pve = json.load(fh)["monsters"]
+            for mid in [s[0] for s in st["spots"]] + [int(m) for m in st.get("summons", {})]:
+                ids.update(s["id"] for s in pve[str(mid)]["skills"])
     for v in monster_resil().values():
         if v.get("self_skill"): ids.add(v["self_skill"])
     out = {}
     for sid in sorted(ids):
         nm = g.q("select Name_en from TbItemInfo where ClassId=?", sid)
+        rank = g.q("select Rank from TbItemInfo where ClassId=?", sid)[0][0]          # FightRoleMonsterSkilItem: a monster skill's rank is its item's
         try:
-            row = active_row(sid, nm[0][0] if nm else str(sid))
+            row = active_row(sid, nm[0][0] if nm else str(sid), rank=rank)
             monster_push_and_stance(row)
             for b in row.get("buffs", []):
                 if b["target"] != "self": b["debuff"] = True          # what a monster puts on the player is a debuff there (Blight Armor counts it, dispels remove it)
         except Exception as e:
             out[str(sid)] = dict(id=sid, error=str(e)[:80]); continue
-        row["rank"] = P(MONSTER_SKILL_RANK, "assumed", "monster skill rank is not in the tables: what-if default (see MONSTER_SKILL_RANK)")
+        row["rank"] = P(rank, "db", "TbItemInfo.Rank of the skill (FightRoleMonsterSkilItem / FightSkillItemFactory)")
+        m = re.search(r"TbEntityProp\((\d+)\)", str(row.get("factor", {}).get("ref", "")))
+        if m: row["fixed_factor"] = P(prop_row(int(m.group(1)))["f"].get("SkillFixedAttack1", 0), "db", "TbEntityProp(%s).SkillFixedAttack1: the client only computes the factors an entity lists (facts AF014)" % m.group(1))
         row["fixed_level"] = P(EXPORT["formula"]["monster_level"], "assumed", "SkillFixedAttack1 base read from curve 1801 at the monster level of the stage (the player's skills use slot level 38)")
         out[str(sid)] = row
     return out
@@ -752,6 +835,32 @@ CHAR_RANK = 1 + max(i for i, n in enumerate(RANKS) if SUB_RANK.startswith(n))
 CLASS_RANK = {}
 for r, a, b in g.q("select Rank, Skills, FightUsedSkills from TbProfessionBaseInfo where Profession not in ('None')"):
     for i in json.loads(a or "[]") + json.loads(b or "[]"): CLASS_RANK[i] = min(int(r), CLASS_RANK.get(i, 99))
+def slot_level_buffs(rules):
+    """A built fighter's Techniques (SXS_SLOTS="id:level,...", use_fighter.py): the flat part of a buff comes from the status's own group curve at the
+    character's sub rank and that slot's level, fractions dropped after each step like a heal (Void Blessing exact on recordings, facts AF018).
+    Without SXS_SLOTS the what-if rows keep curve 1801 at level 38."""
+    slots = dict(x.split(":") for x in (os.environ.get("SXS_SLOTS") or "").split(",") if x)
+    if not slots: return
+    levels = {}
+    with open(os.path.join(ROOT, "data", "level_props.csv"), encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            cid, lv, prop, raw, _ = line.rstrip("\n").split(",")
+            if lv in slots.values(): levels[(cid, lv, prop)] = int(raw)
+    for sid, lv in slots.items():
+        for buff in rules["skills"].get(sid, {}).get("buffs", []):
+            for mod in buff["mods"]:
+                m = re.match(r"TbEntityProp\((\d+)\)\.(\w*Fixed\w*) = .* rank (\d+) \(", mod["val"]["ref"])
+                if not m or m[2] == "FixedMoveDist": continue
+                eid, prop, rank = int(m[1]), m[2], m[3]
+                rank_curve, group, factors = g.q("select RankPropId, GroupLevelPropId, PropFactors from TbEntityProp where EntityId=?", eid)[0]
+                curve = str(GROUP_CURVE[str(group)])
+                if (curve, lv, prop) not in levels: continue          # no row: the what-if value stays
+                k = CURVES.get(str(rank_curve), {}).get(rank, {}).get(prop, 10000)
+                flat = int(int(levels[(curve, lv, prop)] * k / 10000) * json.loads(factors)[prop] / 10000)
+                sign = -1 if mod["val"]["v"] < 0 else 1
+                mod["val"] = P(sign * flat, "db", "TbEntityProp(%d).%s x rank curve %s rank %s x level curve %s level %s" % (eid, prop, rank_curve, rank, curve, lv))
+
 def add_level_groups(rules):
     """row['level_group'] + rules['group_curve']: the engines read the flat part of damage and heals on that curve. Not in the baseline variant (bit parity with the Python sim)."""
     if rules.get("meta", {}).get("variant") == "baseline": return
@@ -768,8 +877,145 @@ def add_level_groups(rules):
     for cid, row in rules.get("charms", {}).items():
         row["level_group"] = g.q("select PassiveGroupLevelPropId from TbSkillInfo where ClassId=?", int(cid))[0][0]
     if rules.get("pet") and rules["pet"].get("entity"): rules["pet"]["level_group"] = of_entity(rules["pet"]["entity"])
+# ---------------------------------------------------------------- stage rules (TbStageInfo.Status -> TbFightStageStatusInfo; notes/ue_stage_rules.md)
+STAGE_MONSTER = ("AttackScale", "MaxHpScale", "BlockPercent", "BlockValuePercent", "CritAvoidPercent", "BlockAvoidPercent", "CritRatePercent", "CritPowerPercent", "StatusDmgAddPer", "StatusDmgReducePer", "FinalCureScale", "FinalShieldScale")   # what the engines apply to monsters (their heals: none modelled)
+STAGE_ALLY = ("FinalCureScale", "FinalShieldScale", "StatusDmgAddPer", "StatusDmgReducePer", "AttackScale", "DefenceScale", "MaxHpScale", "SpeedScale")
+def stage_sets():
+    """class_depth is beside it in rules: how far down the class tree a class sits. set id -> {monster: props, ally: {class: {status, props}}, round: {status, props, max}, from_round, stages}. A set with anything the engines cannot apply says so in `unsupported` and is not built."""
+    mf = str(g.q("select MonsterFaction from TbGameSettings")[0][0])
+    used = {}
+    for st, ty, n in g.q("select Status, Type, count(*) from TbStageInfo where Status != 0 group by 1, 2"): used.setdefault(st, {})[ty] = n
+    def props(ids, allowed, who, bad):
+        out = {}
+        for i in ids:
+            r = g.q("select PropFactors from TbEntityProp where EntityId=?", i)
+            for k, v in (json.loads(r[0][0]) if r and r[0][0] else {}).items():
+                if k in allowed: out[k] = out.get(k, 0.0) + v / 10000
+                else: bad.append("%s %d %s" % (who, i, k))
+        return out
+    res = {}
+    pre = dict(g.q("select Profession, PrePro from TbProfessionBaseInfo where Profession != 'None'"))
+    def chain(p):
+        while p in pre: yield p; p = pre[p]
+    cols = "ClassId, Status, CharacterStatus, FactionStatus, ProfessionStatus, GlobalRoundStatus, GlobalRoundStatusDelay, TargetIdStatus, FactionGlobalRoundStatus"
+    for row in g.q("select %s from TbFightStageStatusInfo" % cols):
+        sid, every, chars, facs, profs, rnd, delay, targets, facrnd = [row[0]] + [json.loads(x or "null") if isinstance(x, str) else x for x in row[1:]]
+        if sid not in used: continue
+        bad = []
+        if every: bad.append("Status (everyone) %s" % every)
+        if targets: bad.append("TargetIdStatus")
+        if facrnd: bad.append("FactionGlobalRoundStatus")
+        mon = list((chars or {}).get("Monster", [])) + list((facs or {}).get(mf, []))
+        ally = {}
+        for prof, ids in (profs or {}).items():
+            ids = ids + (chars or {}).get("Player", [])
+            ally[prof] = dict(status=ids[0], props=props(ids, STAGE_ALLY, "class " + prof, bad))
+        for p in pre:          # an advanced class gets what the class it grew from gets
+            hit = next((q for q in chain(p) if q in (profs or {})), None)
+            if hit: ally[p] = ally[hit]
+        others = {t: v for t, v in (chars or {}).items() if t not in ("Monster", "Player") and v}          # companions, summons, pets: the engines have no stage rule for them
+        if not profs and (chars or {}).get("Player"): ally["*"] = dict(status=chars["Player"][0], props=props(chars["Player"], STAGE_ALLY, "player", bad))
+        e = dict(monster=props(mon, STAGE_MONSTER, "monster", bad), ally=ally, stages=used[sid], source="db, TbFightStageStatusInfo(%d) + TbEntityProp.PropFactors / 10000" % sid)
+        if rnd:
+            caps = [(MC.dec_loose(i, "FightStatusComponent") or {}).get("MaxStackedCount") or 1 for i in rnd]
+            e["round"] = dict(status=rnd[0], props=props(rnd, ("StatusDmgAddPer",), "round", bad), max=min(caps)); e["from_round"] = delay
+        # your summoned units get the "Summon" status. Pets only strike (no heal or shield of theirs to cut) and companions are not fought by the engines.
+        if others.get("Summon"): e["units"] = props(others["Summon"], STAGE_ALLY, "summon", bad)
+        others = {t: v for t, v in others.items() if t == "Npc"}
+        if others:
+            e["no_companions"] = True
+            if not mon and not ally and not rnd and not e.get("units"): bad.append("only companions")
+        if bad: e["unsupported"] = bad
+        res[str(sid)] = e
+    return res
+
+def arena_rules():
+    """the Arena's stage rules (TbStageInfo type Arena): the engines' arena mode reads every number from here"""
+    sid = g.q("select Status from TbStageInfo where Type='Arena'")[0][0]
+    base, rnd, delay = g.q("select Status, GlobalRoundStatus, GlobalRoundStatusDelay from TbFightStageStatusInfo where ClassId=?", sid)[0]
+    def add(ids):
+        out, cap = {}, {}
+        for i in ids:
+            r = g.q("select PropFactors from TbEntityProp where EntityId=?", i)
+            n = (MC.dec_loose(i, "FightStatusComponent") or {}).get("MaxStackedCount") or 1
+            for k, v in (json.loads(r[0][0]) if r and r[0][0] else {}).items(): out[k] = out.get(k, 0.0) + v / 10000; cap[k] = n
+        return out, cap
+    b, _ = add(json.loads(base)); r, cap = add(json.loads(rnd))
+    return dict(char=b["FinalCharacterDamageScale"], summon=b["FinalSummonDamageScale"], chance=b["AbnormalDebuffRateScale"], from_round=delay,
+                ramp=r["FinalCharacterDamageScale"], ramp_summon=r["FinalSummonDamageScale"], ramp_max=cap["FinalCharacterDamageScale"],
+                cure=r["FinalCureScale"], shield=r["FinalShieldScale"], fade_max=cap["FinalCureScale"],
+                source="db, TbFightStageStatusInfo(%d) + TbEntityProp.PropFactors / 10000; stack caps from FightStatusComponent" % sid)
+
+def status_effects():
+    """carry-in effects (dishes, statue blessings, witch curses): TbStatusEffectInfo. id -> where it works and the fight statuses it adds for the whole battle, one stack each.
+    Stats are the status's PropFactors / 10000, applied flat as the client's preview does (notes/ue_buff_rules.md)."""
+    scope = {r[0]: json.loads(r[1] or "[]") for r in g.q("select Id, StageTypes from TbStatusEffectScopeInfo")}
+    dishes = {r[0] for r in g.q("select json_extract(EffectInfos,'$.Buff.StatusEffectId') from TbCookingInfo") if r[0] is not None}
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "strings_en_zh.csv"), encoding="utf-8-sig") as fh:
+        names = {r["key_or_source"]: r["english"] for r in csv.DictReader(fh) if r["key_or_source"].startswith("entry_")}
+    out = {}
+    for cid, fight, mode, scopes, uses, once, entry, etype in g.q("select ClassId, FightStatusIds, ActivateModeType, Scopes, MaxActivateTimes, IsReduceOncePerPlay, EntryId, EffectType from TbStatusEffectInfo"):
+        statuses, partial = [], False
+        for sid in json.loads(fight or "[]"):
+            pr = MC.prop_row(sid)
+            statuses.append(dict(status=sid, props={k: v for k, v in pr["f"].items() if v}))
+            partial = partial or any(c != "FightStatusPropComponent" for c in MC.status_core(sid)[0] if c != "FightStatusComponent")
+        if not statuses: continue
+        name = names.get("entry_%d_name" % entry, "")
+        e = dict(statuses=statuses, uses=uses, once_per_play=bool(once), name=name, kind="dish" if cid in dishes else "blessing" if etype == "Buff" else "curse",
+                 released=bool(name) and name.isascii())          # no English name: taken as not released yet
+        types = sorted({t for s in json.loads(scopes or "[]") for t in scope.get(s, [])})
+        if mode == "ActivateOnly": e["only"] = types
+        elif mode == "DeactivateOnly": e["not"] = types
+        if partial: e["partial"] = True          # the status does something besides stats; only the stats are applied
+        out[str(cid)] = e
+    return out
+
+def statue_weights():
+    """how often a statue gives each entry of its list (strongest first): TbMapPeriodicityRandomAwardInteractionInfo, group 1, award group 2"""
+    rows = g.q("select StageResultComps, Weight from TbMapPeriodicityRandomAwardInteractionInfo where PeriodicityGroupId=1 and AwardGroupId=2")
+    w = {json.loads(c)["ResultAwardStatusEffect"]: v for c, v in rows if "ResultAwardStatusEffect" in json.loads(c)}
+    return [w[i] for i in sorted(w)]
+
+def formula_extras():
+    """two numbers of the damage and turn formulas: the damage bonus for a level gap past the table, and each rank's Speed multiplier (only the ranks where it is not 1)"""
+    beyond = g.q("select json_extract(Battle,'$.MaxLevelOffsetDamageScale') from TbGameSettings")[0][0] / 10000
+    return beyond, [[d / 10000, s] for d, s in g.q("select DamageScale, SpeedScale from TbFightRankOffsetDamageInfo") if s != 1]
+
+def team_pos():
+    """where the members of a four-player team start, from the start grid (TbGamePlayModeInfo.TeamPosOffset, Daily Dungeon)"""
+    row = g.q("select TeamPosOffset from TbGamePlayModeInfo where GamePlayMode = 'DailyDungeon'")[0][0]
+    return [[p["X"], p["Y"]] for p in json.loads(row)]
+
+
+def pvp_rules():
+    """numbers only player-against-player fights use (PVPSkillPropsScaleOnBattleProcessor): each entity's own scale, the balance value by level and rank,
+    the average Technique rank by server day, the rank curve (TbLevelNumber 456, FightConst) and the smallest number of hits a fighter must be able to take"""
+    return dict(
+        scale={str(e): s / 10000 for e, s in g.q("select EntityId, PvpPropScale from TbEntityProp where PvpPropScale > 0 and PvpPropScale != 10000")},
+        balance={"%d,%d" % (l, r): v / 10000 for l, r, v in g.q("select Level, Rank, BalanceValue from TbBalanceValuInfo")},
+        avg_rank=[[d, r] for d, r in g.q("select ServerDays, AvgSkillRank from TbAvgSkillRankInfo order by ServerDays")],
+        rank_curve=json.loads(g.q("select Nums from TbLevelNumber where Id = 456")[0][0]),
+        min_survival=g.q("select json_extract(Battle,'$.MinSurvivalRatio') from TbGameSettings")[0][0] / 10000)
+
+def power_gap():
+    """Power gap rows (facts AF012): [lower bound of (Power - recommended) / recommended, a, b, first level, last level]; factor s = a x + b, capped."""
+    rows = [[float(lo), float(a), float(b), f, t] for lo, a, b, f, t in g.q("select RangeLimit, ParameterA, ParameterB, min(Level), max(Level) from TbFightCombatRatingSuppressionInfo group by 1, 2, 3 order by 1, 4")]
+    return dict(rows=rows, cap=float(g.q("select json_extract(Battle, '$.CombatRatingSuppressionUpperLimit') from TbGameSettings")[0][0]))
+
 def dump(rules, path):
+    if rules.get("meta", {}).get("variant") != "baseline": rules["power_gap"] = power_gap()
+    if rules.get("meta", {}).get("variant") != "baseline": rules["pvp"], rules["team_pos"] = pvp_rules(), team_pos()
+    rules["level_offset_beyond"], rules["speed_scale"] = formula_extras()
+    rules["arena"] = arena_rules()
+    if rules.get("meta", {}).get("variant") != "baseline": rules["effects"], rules["statue_weights"] = status_effects(), statue_weights()
     add_level_groups(rules)
+    slot_level_buffs(rules)
+    if rules.get("meta", {}).get("variant") != "baseline": rules["stage_sets"] = stage_sets()
+    if "stage_sets" in rules:
+        pre = dict(g.q("select Profession, PrePro from TbProfessionBaseInfo where Profession != 'None'"))
+        def depth(p): return 1 + depth(pre[p]) if p in pre else 0
+        rules["class_depth"] = {p: depth(p) for p in pre}
     mark_dispel(rules); json.dump(rules, open(path, "w"), separators=(",", ":"))
 def main():
     res = {}

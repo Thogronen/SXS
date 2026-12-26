@@ -111,7 +111,51 @@ pub fn table_rules(w: &World) -> Val {
     }
     let promo_drop = Val::Obj(drop.keys.iter().zip(&drop.vals).map(|(k, v)| (k.clone(), Val::Float(*v))).collect());
 
-    obj! {"object_xp" => object_xp, "score_scale" => score_scale, "pet" => pet, "promo_drop" => promo_drop, "season_days" => season_days(w), "consts" => consts(w)}
+    obj! {"object_xp" => object_xp, "score_scale" => score_scale, "pet" => pet, "promo_drop" => promo_drop, "season_days" => season_days(w), "consts" => consts(w), "statue" => statue(w)}
+}
+
+/// The Lost Goddess Statue met in Destiny exploration (not the map's Lost Statues, which give idle income only):
+/// its chance per Destiny Fruit and pity count, the token that summons it, and what one visit is worth on average
+/// (stats, character levels, skill ranks).
+fn statue(w: &World) -> Val {
+    let d = &w.d;
+    // Lost Goddess Statue's Token: the exploration it opens holds the statue alone
+    const TOKEN: i64 = 2016;
+    let tokens = d.t("TbExploreTokenGroupInfo");
+    let groups = d.t("TbExploreEntityGroupInfo");
+    let entity = groups.one("Id", tokens.one("ItemId", TOKEN).get("ExploreGroups").at(0).i()).get("EntityGroups").at(0).i();
+    // the throw without a token: the share of its weight that leads to the same entity group
+    let free = tokens.one("ItemId", 0i64);
+    let (mut hit, mut all, mut pity) = (0.0, 0.0, 0);
+    for (i, (g, weight)) in free.get("ExploreGroups").arr().iter().zip(free.get("ExploreWeights").arr()).enumerate() {
+        all += weight.f();
+        let inside = groups.one("Id", g.i()).get("EntityGroups");
+        if inside.arr().iter().any(|e| e.i() == entity) {
+            hit += weight.f();
+            // the client shows this as the pity count (ExploreProbabilityContent)
+            pity = free.get("ExploreMininums").at(i).i();
+        }
+    }
+    // the statue draws one reward type by weight
+    let settings = &d.t("TbGameSettings").rows[0];
+    let types = settings.get("LostGoddnessAwardWeights");
+    let total: f64 = ["GemLevel", "SkillRank", "CharacterLevel", "PlayerProp", "HangUpEfficiency", "SkillNextQuailty", "TreasureAwaken", "PetSkillMax", "NpcFriendshipMax"]
+        .iter().map(|k| types.get(k).f()).sum();
+    let options = settings.get("LostGoddnessPropAwardWeights").arr();
+    let option_total: f64 = options.iter().map(|o| o.get("Wegiht").f()).sum();
+    let mut stats: BTreeMap<String, f64> = BTreeMap::new();
+    for o in options {
+        let share = types.get("PlayerProp").f() / total * o.get("Wegiht").f() / option_total;
+        for p in o.get("Props").arr() {
+            let prop = p.get("PropType").s();
+            let value = w.curves.row(p.get("PropId").i(), p.get("Level").i()).iter().find(|x| &*x.0 == prop).map(|x| x.1).unwrap_or(0);
+            *stats.entry(prop.to_string()).or_insert(0.0) += share * value as f64;
+        }
+    }
+    let stats = Val::Obj(stats.iter().map(|(k, v)| (k.clone(), Val::Float(*v))).collect());
+    let level_up = types.get("CharacterLevel").f() / total * settings.get("LostGoddnessLevelUpCount").f();
+    let skill_up = types.get("SkillRank").f() / total;
+    obj! {"per_throw" => Val::Float(hit / all), "pity" => pity, "token" => TOKEN, "stats" => stats, "level_up" => Val::Float(level_up), "skill_up" => Val::Float(skill_up)}
 }
 
 /// Plain numbers the planner used to type.

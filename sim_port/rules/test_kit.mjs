@@ -149,7 +149,7 @@ const rows = [
   [10119, ["units", "summon"], [10119], [], only, "Thalasson"], [10141, ["units", "summon"], [10141], [], only, "Phantom"], [10142, ["units", "summon"], [10142], [], only, "Flamewyrm"],
   [10166, ["units", "summon"], [10166, HIT], [], more("dealt"), "Flora"], [10167, ["units", "summon"], [10167], [], only, "Wraithguard"], [10189, ["units", "summon"], [10189], [], only, "Tideguard"],
   [10527, ["kit"], [10058], [], more("dealt"), "summons with more ATK", [HIT]], [10603, ["kit"], [10142], [], (a, b) => a.dealt !== b.dealt, "more ATK, fewer turns", [HIT]],
-  [10640, ["kit"], [10119], [], more("dealt"), "more ATK, a summon acts earlier", [HIT]], [10584, ["kit"], [10019], [], (a, b) => a.taken !== b.taken, "HP paid for sturdier summons", [HIT]],
+  [10640, ["kit"], [10119], [], more("dealt"), "more ATK, a summon acts earlier", [HIT]], [10584, ["kit"], [10019, HIT], [], (a, b) => a.taken !== b.taken, "HP paid for sturdier summons", [HIT]],
   [10687, ["kit"], [10119], [], more("dealt"), "Elemental Mastery for summons", [HIT]], [10665, ["kit"], [10119], [], more("dealt"), "first summon without a limit is stronger", [HIT]],
   [10591, ["kit"], [10119, HIT], [], more("dealt"), "ATK while a summon is there", [HIT]], [10530, ["kit"], [10058], [], more("dealt"), "a summon that goes away hits around it", [HIT]],
   [10641, ["kit"], [10119], [], more("dealt"), "hits around a summon at the end of its turn", [HIT]], [10686, ["kit"], [10119], [], more("dealt"), "a kill by a summon brings a Shadeborn", [HIT]],
@@ -173,7 +173,7 @@ const rows = [
   [10682, ["kit"], [10202], [], more("hp"), "Evernight heals", [HIT]], [10684, ["kit"], [10096], [], less("taken"), "less damage per healing Technique", [HIT]], [10668, ["kit"], [10096], [10632], more("hp"), "more healing per Potion"],
 ];
 const L1 = buildModel(low, rules);
-const MANY = new Set([10165, 10670]), many = Array.from({ length: 100 }, (_, i) => 101 + i);   // small effects that three seeds cannot tell from noise: averaged over 100 (the Rust comparison keeps the three)
+const MANY = new Set([10165, 10670, 10584]), many = Array.from({ length: 100 }, (_, i) => 101 + i);   // small effects that three seeds cannot tell from noise: averaged over 100 (the Rust comparison keeps the three)
 for (const [id, keys, b, c, want, txt, none, lowHp] of rows) {
   if (!(rules.skills[id] || rules.charms[id])) { ok(false, id + " has no row"); continue; }
   const ch = id >= 10500 ? [id, ...c] : c, M0 = without(id, keys, TOUGH.has(id) ? tough : lowHp ? low : data), MW = TOUGH.has(id) ? buildModel(tough, rules) : lowHp ? L1 : M1; const n = TOUGH.get(id) ?? 12; let a = play(MW, b, ch, true, seeds, n), z = play(M0, b, ch, false, seeds, n);

@@ -42,7 +42,9 @@ pub fn unlock(w: &World) -> Vec<(i64, i64, String, Val)> {
                 panic!("partner {id}: unknown CanMeetCondition")
             };
             let curve = r.get("LevelPropId").i();
-            (curve, id, name.clone(), arr![name, curve, map, level, item, count])
+            // the gifts the partner likes (T: TbNpcInfo.PreferenceGiftType), in the order of the gift items' id blocks
+            let pref = ["Book", "Valuables", "Commodity", "Flower"].iter().position(|x| *x == r.get("PreferenceGiftType").s()).map_or(-1, |x| x as i64);
+            (curve, id, name.clone(), arr![name, curve, map, level, item, count, pref])
         })
         .collect()
 }

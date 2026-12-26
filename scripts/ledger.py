@@ -81,12 +81,17 @@ def build_ledger(con, tables, keycols, item_en, zh2en):
     # ---- decide which scalar/list columns reference pools: data-driven by overlap
     refcols = {}  # (table,col) -> kind
     HINT = re.compile(r"rule|reward|award|random|drop|gacha|loot|step", re.I)
+    # numbers that are how many, not which pool: "RewardTimes", "AwardCount", "...Weight", and {item: amount} lists
+    NOTPOOL = re.compile(r"(Counts?|Times|Hours|CacheTime|Step|Multiplier|Weight(List)?|Weight|Offset(Upper|Lower)?|Diff|Indexs)$|TimesOf|GachaId$")
+
+    def amounts(d):
+        return bool(d) and all(k.isdigit() and int(k) in items for k in d) and all(isnum(x) for x in d.values())
     for t, rows in tables.items():
         if t in ("TbRewardRuleInfo", "TbRandomRewardInfo", "TbItemInfo") or not rows: continue
         cols = set()
         for r in rows[:2000]: cols |= set(r)
         for c in cols:
-            if not HINT.search(c): continue
+            if not HINT.search(c) or NOTPOOL.search(c) or c == "RuleInfo": continue
             vals = []
             def grab(v):
                 if isinstance(v, bool): return
@@ -94,6 +99,7 @@ def build_ledger(con, tables, keycols, item_en, zh2en):
                 elif isinstance(v, list):
                     for x in v: grab(x)
                 elif isinstance(v, dict):
+                    if amounts(v) and "Rule" not in c: return
                     for x in v.values(): grab(x)
             for r in rows:
                 if c in r: grab(r[c])
@@ -157,7 +163,7 @@ def build_ledger(con, tables, keycols, item_en, zh2en):
                         if isinstance(x, int): ids.append(x)
                         elif isinstance(x, list):
                             for y in x: g(y)
-                        elif isinstance(x, dict):
+                        elif isinstance(x, dict) and ("Rule" in c or not amounts(x)):
                             for y in x.values(): g(y)
                     g(v)
                     role = role_for(t, c)

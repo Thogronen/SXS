@@ -31,6 +31,10 @@ fn main() {
     for r in args.iter().filter_map(|a| a.strip_prefix("recipe=").and_then(|v| v.parse::<i64>().ok())) { start.give(r, 1.0); }
 
     let mut rates: Vec<f64> = vec![];
+    // tools=<file>: a line a day of mop-up tools received and bought, per tool
+    let tools_file = args.iter().find_map(|a| a.strip_prefix("tools="));
+    let mut tools = vec!["day,tool,received,for_dawnium,rolla_shop,island_coins,weekly_tokens".to_string()];
+    let (mut got_was, mut bought_was) = ([0.0f64; 4], [[0.0f64; 4]; 4]);
     let t0 = std::time::Instant::now();
     #[cfg(not(target_arch = "wasm32"))] // the search needs threads
     if args.iter().any(|s| s == "search") {
@@ -74,6 +78,18 @@ fn main() {
         eprintln!("{row}");
         rows.push(row);
         rates.push(s.dawn_rate);
+        // offers=<d1,d2>: what each offer is worth per Dawnium at the end of those days
+        if args.iter().any(|a| a.strip_prefix("offers=").is_some_and(|l| l.split(',').any(|d| d.parse().ok() == Some(s.day)))) {
+            println!("offers on day {} (held {:.0} Dawnium)", s.day, s.have(2));
+            for (name, price, count, v) in sxs_sim::planner::offer_values(s) { println!("  {v:10.2} | {price:6.0} | {count:6.0} | {name}"); }
+        }
+        for k in 0..4 {
+            let got = s.flow.get(&(100 + k as i64)).map_or(0.0, |f| f.0);
+            let b: Vec<String> = (0..4).map(|j| format!("{:.1}", s.tool_buys[k][j] - bought_was[k][j])).collect();
+            tools.push(format!("{},{},{:.1},{}", s.day, 100 + k, got - got_was[k], b.join(",")));
+            got_was[k] = got;
+        }
+        bought_was = s.tool_buys;
         // price=<day>: what is worth paying for each dish's ingredients and recipe
         if args.iter().any(|a| a.strip_prefix("price=").and_then(|d| d.parse().ok()) == Some(s.day)) {
             let m = sxs_sim::planner::model::model();
@@ -149,8 +165,19 @@ fn main() {
     spots.sort_by_key(|x| (std::cmp::Reverse(t.badges[x.0.badge].item == 311), x.0.badge, std::cmp::Reverse(x.1)));
     out += &format!("Relics owned (expected): {:.0}\n\n### Where the relic badges went\n\n| Badge | Region | Pulls of 10 |\n|---|---|---|\n", best.relic_info().1);
     for (s, n) in spots { out += &format!("| {} | {} ({}{}) | {n} |\n", t.badges[s.badge].name, t.pools[s.pool].island, t.pools[s.pool].name, s.element.map(|e| format!(", {}", ["Wind", "Water", "Fire", "Light", "Dark"][e])).unwrap_or_default()); }
-    out += &format!("Class levels at the end: Mage {}, Sorcerer {} (third class {}); Covenite held {:.0}\n", best.class_lv[0], best.class_lv[1], if best.gate_met() && best.class2 { "open" } else { "not open yet" }, best.covenite);
+    out += &format!("Class levels at the end, in order of the line: {:?}; Covenite held {:.0}\n", &best.class_lv[..=best.class_at], best.covenite);
     out += &format!("Dawnium earned by selling ingredients and gems: {:.0}\n", best.sold);
+    let got = best.flow.get(&2).copied().unwrap_or((0.0, 0.0));
+    out += &format!("\nDawnium received {:.0}, spent {:.0}, held {:.0}\n\n| Bought | Times | Dawnium | Days 1-30 | Days 31-92 | Days 93+ | Mean value per Dawnium |\n|---|---|---|---|---|---|---|\n", got.0, got.1, best.have(2));
+    let mut by: std::collections::HashMap<&str, [f64; 6]> = Default::default();
+    for (day, what, price, v) in &best.dawn_log {
+        let x = by.entry(what.as_str()).or_default();
+        x[0] += 1.0; x[1] += price; x[if *day <= 30 { 2 } else if *day <= 92 { 3 } else { 4 }] += price; x[5] += v;
+    }
+    let mut by: Vec<_> = by.into_iter().collect();
+    by.sort_by(|a, b| b.1[1].total_cmp(&a.1[1]));
+    for (what, x) in by { out += &format!("| {what} | {:.0} | {:.0} | {:.0} | {:.0} | {:.0} | {:.2} |\n", x[0], x[1], x[2], x[3], x[4], x[5] / x[0]); }
+    out += &format!("Demon Battlefield layers cleared: {} of {}; daily dungeon days used: {}\n", best.demon_done, sxs_sim::planner::model::model().demon_layers.len(), best.dungeon_days);
     out += "\n### Gear sets worn (two 2-piece sets, picked by Power)\n\n";
     let suits = sxs_sim::json::parse(include_str!("../../../data/equip_suits.json"));
     let name = |id: i64| suits.arr().iter().find(|r| r.get("suit_id").f() as i64 == id).map(|r| r.get("name").s().to_string()).unwrap_or_default();
@@ -161,6 +188,7 @@ fn main() {
     out += "\n### Assumed inputs (not table values)\n\n";
     for a in ASSUMPTIONS { out += &format!("- {a}\n"); }
     println!("{out}");
+    if let Some(f) = tools_file { std::fs::write(f, tools.join("\n")).expect("write tools"); }
     println!("({days} days, beam {width}, {:.1} s)", t0.elapsed().as_secs_f64());
     if args.iter().any(|s| s == "log") { for (d, h, t) in &best.log { println!("d{d} {h:02}h {t}"); } }
     if let Some(path) = md { std::fs::write(path, out).expect("write md"); }

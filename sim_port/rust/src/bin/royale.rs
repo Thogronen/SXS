@@ -1,19 +1,18 @@
 //! Which side wins an arena vote fight (monster group against monster group), with movement and skill effects.
 //! usage (from the repository root): royale <groupA> <groupB> [fights] [--buffs "Blazing Momentum,Electric Arc,..."]
-//!        [--table-rates] [--log [--seed n]]          royale --list-buffs          Data: data/royale.json
+//!        [--log [--seed n]]          royale --list-buffs          Data: data/royale.json
 //! --buffs takes every buff in force, by in-game name, part of its description, or id (python scripts/royale_export.py).
 use sxs_sim::royale::*;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut plain = vec![];
-    let (mut wanted, mut table, mut log, mut list, mut seed) = (None, false, false, false, 1u32);
+    let (mut wanted, mut log, mut list, mut seed) = (None, false, false, 1u32);
     let mut script = None;
     let mut it = args.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--buffs" => wanted = Some(it.next().cloned().unwrap_or_default()),
-            "--table-rates" => table = true,
             "--replay" => script = it.next().cloned(),
             "--log" => log = true,
             "--seed" => seed = it.next().and_then(|x| x.parse().ok()).unwrap_or(1),
@@ -21,7 +20,7 @@ fn main() {
             _ => plain.push(a.parse::<i32>().unwrap_or_else(|_| { eprintln!("not a number: {a}"); std::process::exit(2) })),
         }
     }
-    if !list && plain.len() < 2 { eprintln!("usage: royale <groupA> <groupB> [fights] [--buffs names] [--table-rates] [--log] | royale --list-buffs"); std::process::exit(2); }
+    if !list && plain.len() < 2 { eprintln!("usage: royale <groupA> <groupB> [fights] [--buffs names] [--log] | royale --list-buffs"); std::process::exit(2); }
     let data = Data::load("data/royale.json");
     if list { for (i, b) in data.buffs() { println!("{i:5}  {}{}", b.name, if b.name.ends_with(b.desc.trim_end_matches('.')) { String::new() } else { format!(": {}", b.desc) }); } return; }
     let (a, b, fights) = (plain[0], plain[1], plain.get(2).map_or(1000, |&n| n.max(1) as u32));
@@ -30,7 +29,7 @@ fn main() {
         None => DEFAULT_BUFFS.to_vec(),
         Some(w) => w.split(',').filter(|x| !x.trim().is_empty()).map(|x| data.find_buff(x).unwrap_or_else(|e| { eprintln!("{e} (royale --list-buffs)"); std::process::exit(2) })).collect(),
     };
-    let rules = Rules::new(&data, &buffs, table);
+    let rules = Rules::new(&data, &buffs);
     let names: Vec<&str> = data.buffs().into_iter().filter(|x| buffs.contains(&x.0)).map(|x| x.1.name.as_str()).collect();
     println!("round buffs: {}{}", names.join(", "), if wanted.is_none() { "   (the captured game's; give today's with --buffs)" } else { "" });
     if let Some(path) = script {

@@ -375,7 +375,55 @@ fn cond_tree(w: &World, cs: &Conds, c: &Val, cid: Option<i64>, depth: u32) -> Va
             obj! {"k" => "map", "m" => c.get("MapClassId")}
         };
     }
+    // a story that must have played, placed by `place_stories`
+    if keys.contains(&"StoryKey") && (keys.contains(&"Status") || (keys.contains(&"Op") && c.get("Op").s() == ">=")) {
+        return obj! {"k" => "story", "key" => c.get("StoryKey")};
+    }
     obj! {"k" => "unknown"}
+}
+
+/// The area each story plays in (data/story_triggers.csv). A story no table sets shares the area of the one named
+/// like it (the talk before a battle and the one after it).
+fn story_places(w: &World) -> HashMap<String, (i64, i64)> {
+    let num = |t: &str| t.chars().take_while(|c| c.is_ascii_digit()).collect::<String>().parse::<i64>().ok();
+    let mut out = HashMap::new();
+    for r in w.d.csv("data/story_triggers.csv") {
+        let at = r.get("where");
+        let at = at.s();
+        let map = at.strip_prefix("map ").and_then(num);
+        let region = at.split_once(", region ").and_then(|x| num(x.1));
+        if let (Some(m), Some(r2)) = (map, region) {
+            out.entry(r.get("story").s().to_string()).or_insert((m, r2));
+        }
+    }
+    out
+}
+
+fn stem(key: &str) -> &str {
+    ["AfterBattle", "BeforeBattle", "Finish", "After", "Before"].iter().find_map(|x| key.strip_suffix(x)).unwrap_or(key)
+}
+
+/// Each story lock as an area to clear: where the story plays, or, when the tables give no place (A: it follows play
+/// on the way there), the area before the locked one.
+fn place_stories(c: &Val, places: &HashMap<String, (i64, i64)>, here: (i64, i64), before: Option<i64>) -> Val {
+    match c.get("k").s() {
+        "and" | "or" => {
+            let parts: Vec<Val> = c.get("parts").arr().iter().map(|x| place_stories(x, places, here, before)).collect();
+            obj! {"k" => c.get("k"), "parts" => parts}
+        }
+        "story" => {
+            let key = c.get("key").s();
+            let found = places.get(key).copied().or_else(|| places.iter().filter(|x| x.1.0 == here.0 && stem(x.0) == stem(key)).map(|x| *x.1).min());
+            match found.filter(|x| *x != here) {
+                Some((m, r)) => obj! {"k" => "region", "m" => m, "r" => r},
+                None => match before {
+                    Some(r) => obj! {"k" => "region", "m" => here.0, "r" => r},
+                    None => obj! {"k" => "unknown"},
+                },
+            }
+        }
+        _ => c.clone(),
+    }
 }
 
 /// export_planner_model.regions (with unlocks.region_rows' condition lists).
@@ -411,6 +459,7 @@ pub fn regions(w: &World, stat: &[Region]) -> Val {
     let mut order: Vec<&Region> = stat.iter().collect();
     order.sort_by_key(|d| (d.m, d.r));
     let loot = |l: &OMap<i64, [f64; 2]>| -> Val { Val::Arr(l.sorted().iter().map(|(k, v)| arr![**k, v[0], v[1]]).collect()) };
+    let places = story_places(w);
     Val::Arr(
         order
             .iter()
@@ -433,6 +482,8 @@ pub fn regions(w: &World, stat: &[Region]) -> Val {
                     let c = obj! {"Rank" => srank, "Days" => off, "IsOnlyRank" => false, "Op" => ">="};
                     conds.push(cond_tree(w, &cs, &c, None, 0));
                 }
+                let before = d.adj.arr().iter().map(|a| a.i()).filter(|a| *a < d.r).max();
+                let conds: Vec<Val> = conds.iter().map(|c| place_stories(c, &places, (d.m, d.r), before)).collect();
                 let fights: Vec<Val> = d
                     .fights
                     .iter()

@@ -88,3 +88,77 @@ pub fn partner_achievements(w: &World, partners: &[(i64, String)]) -> Val {
     }
     Val::Arr(out)
 }
+
+/// The number after `name:` in a params string such as `{ItemId:115,SourceOperate:'x'}`; None when absent.
+fn field(row: &Val, column: &str, name: &str) -> Option<i64> {
+    let s = row.get(column).s();
+    let at = s.find(&format!("{name}:"))? + name.len() + 1;
+    s[at..].chars().take_while(|c| c.is_ascii_digit()).collect::<String>().parse().ok()
+}
+
+/// [[counter, first threshold, repeat step (0 = once), repeat count, [[item, count]]]]: achievements on things the
+/// planner counts. Repeating rows follow the level awards' claim rule. A: a daily dungeon is taken to reach grade S
+/// on Normal once its island is entered (as the gear source assumes); the higher difficulties are not claimed.
+pub fn counter_achievements(w: &World) -> Val {
+    const KINDS: [(&str, &str, &str); 10] = [
+        ("SkillGacha", "prayers", "Count"),
+        ("SkillGachaScoreCount", "prayers", "Count"),
+        ("TotalProfessionLevel", "class_levels", "Level"),
+        ("CostItem", "spent", "Count"),
+        ("DailyDungeonGetRewardCount", "dungeon_days", "Count"),
+        ("MapGroupProgress", "map", "Progress"),
+        ("DemonBattlefield", "demon", "Layer"),
+        ("PetGacha", "pet_rolls", "Count"),
+        ("PetMaxExpCost", "pet_xp", "Count"),
+        ("NpcAdventureTravelFinishedCount", "trips", "Count"),
+    ];
+    let table = w.d.t("TbAchievementRawInfo");
+    let mut out = Vec::new();
+    for (kind, counter, name) in KINDS {
+        let rows = rows_of(&table.rows, kind);
+        for r in &rows {
+            let cycles = r.get("CycleCount").i();
+            if cycles == 0 && !r.get("CycleIncrementParams").s().is_empty() {
+                continue;
+            }
+            let counter = match counter {
+                "spent" => format!("spent:{}", field(r, "GroupParams", "ItemId").expect("CostItem without an item")),
+                "map" => format!("map:{}", field(r, "GroupParams", "MapGroupId").expect("map achievement without a map")),
+                "demon" => format!("demon:{}", field(r, "GroupParams", "EntryIndex").expect("layer achievement without a track")),
+                c => c.to_string(),
+            };
+            // a repeating row with no threshold of its own comes one increment after the group's last single step
+            let start = field(r, "CompleteParams", name).unwrap_or_else(|| {
+                let last = rows.iter().filter(|x| x.get("Group").i() == r.get("Group").i()).filter_map(|x| field(x, "CompleteParams", name)).max().unwrap_or(0);
+                last + field(r, "CycleIncrementParams", name).unwrap_or_else(|| panic!("achievement {}: no {name}", r.get("Id").i()))
+            });
+            out.push(arr![counter.clone(), start, 0i64, 1i64, items(r)]);
+            if cycles > 0 {
+                let turn: Vec<&&Val> = rows.iter().filter(|x| x.get("Group").i() == r.get("Group").i()
+                    && x.get("CycleCount").i() == 0 && field(x, "CycleIncrementParams", name).is_some_and(|n| n > 0)).collect();
+                let step: i64 = turn.iter().filter_map(|x| field(x, "CycleIncrementParams", name)).sum();
+                let mut at = start;
+                for x in turn {
+                    at += field(x, "CycleIncrementParams", name).unwrap_or(0);
+                    out.push(arr![counter.clone(), at, step, cycles, items(x)]);
+                }
+            }
+        }
+    }
+    let battles = w.d.t("TbDailyDungeonBattleInfo");
+    for r in rows_of(&table.rows, "DailyDungeonPersonalGrade") {
+        if !r.get("GroupParams").s().contains("'Normal'") {
+            continue;
+        }
+        let id = field(r, "GroupParams", "DungeonId").expect("grade achievement without a dungeon");
+        let Some(b) = battles.first("DungeonBattleId", &Val::Int(id)) else { continue };
+        // the Power the Normal run asks for, where the table has an entry condition
+        let gate = b.get("EntryConditionIdDict").get("Normal");
+        let rating = if gate.truthy() {
+            let c = crate::or_json(w.d.t("TbConditionInfo").one("ClassId", gate.clone()).get("Condition"), "{}");
+            if c.get("CombatRating").truthy() { c.get("CombatRating").f() } else { 0.0 }
+        } else { 0.0 };
+        out.push(arr![format!("grade:{}:{}", b.get("EntryMapClassId").i(), rating as i64), 1i64, 0i64, 1i64, items(r)]);
+    }
+    Val::Arr(out)
+}

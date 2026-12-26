@@ -23,7 +23,7 @@ fn arena(monsters: &[String]) -> (Data, Rules) {
     let mut ground = vec![false; GN];
     for x in 0..15 { for y in 0..15 { ground[idx(x, y)] = true; } }
     d.host(ground, vec![(0, 0)]);
-    let r = Rules::new(&d, &[], false);
+    let r = Rules::new(&d, &[]);
     (d, r)
 }
 fn hits(ev: &[Event]) -> Vec<&Landed> { ev.iter().filter_map(|e| if let Event::Hit(h) = e { Some(h) } else { None }).collect() }
@@ -170,7 +170,7 @@ fn every_exported_monster_plays() {
         let mut ground = vec![false; GN];
         for x in -5..25 { for y in -5..25 { ground[idx(x, y)] = true; } }
         d.host(ground, vec![(0, 0)]);
-        let r = Rules::new(&d, &[], false);
+        let r = Rules::new(&d, &[]);
         let mut ids: Vec<i32> = d.monsters.keys().copied().filter(|&i| i != HOST).collect();
         ids.sort();
         for id in ids {

@@ -3,7 +3,7 @@
 //! planner.rs had. `// A:` marks a number that is assumed (not a table value); they are listed by `ASSUMPTIONS`.
 use super::combat::{self, Build, Worn};
 use super::decide::{item_name, Worth};
-use super::model::{model, Cond, Dish, GearDrop, Loot, Model, Region, Season};
+use super::model::{model, Cond, Dish, Dungeon, GearDrop, Loot, Model, Region, Season};
 use crate::badges;
 use crate::battle::Stats;
 use std::cell::RefCell;
@@ -21,6 +21,8 @@ pub const BE: i64 = 42200;
 const COVENITE: i64 = 118;
 pub(crate) const STAMINA: i64 = 57;
 const GUILD_TOKEN: i64 = 5;
+/// The most a Shop building reaches at guild Hall 9 (T: TbLegionMapBuildingLevelInfo); A: it stays there all run.
+const GUILD_SHOP_LEVEL: usize = 4;
 const ARENA_TOKEN: i64 = 7;
 /// The Power a purchase adds is read off a block of this much currency, so lumpy gains (ten badges a pull, one gear
 /// level) are not missed.
@@ -37,6 +39,9 @@ const CART_STATUE: [&str; 7] = ["Wood", "Stone", "Money", "RoughStone", "Sand", 
 pub(crate) const RELIC_COUNT: f64 = 20.0;
 /// Fantomon slots: one per team share (T: PetFormationPropChangeFactor).
 fn pet_slots() -> f64 { model().tr.pet_slots.len().max(1) as f64 }
+/// affinity from a gift the partner likes, against any other (T: TbNpcInfo.PreferenceGiftType; factor as scripts/affinity.py)
+const GIFT_LIKED: f64 = 1.25;
+const ASTRAL_STATS: [&str; 4] = ["BaseAttackPercent", "BaseDefencePercent", "BaseSpeedPercent", "BaseMaxHpPercent"];
 const BADGES_PER_PULL: f64 = 1.78; // T: 8.91 shards a prayer, 0.2 badges a shard (notes/goddess_prayer.md)
 fn consts() -> &'static super::model::Consts { &model().tr.consts }
 pub(crate) fn skill_slots() -> f64 { consts().skill_slots }
@@ -56,7 +61,7 @@ pub const ASSUMPTIONS: &[&str] = &[
     "Pet team make-up by rank follows planner.py's schedule; companion affinity is split evenly over the day-1 partners",
     "Modelled gear quality is the Blue/Purple average, item level = player level up to the tier cap",
     "Stamina starts at 150; tap yields 1,200 Rolla, 120 Raw Ore, 150 Battle Essence per 5 stamina x rank multiplier",
-    "Daily tasks: all done each day once their level or region is met; a mop-up tool is bought and used by what it adds now against after a coming rank-up (Power x days, season score through the Pact ladder), and used at once to pass a wall",
+    "Daily tasks: all done each day once their level or region is met; a mop-up tool is bought by what it pays at the next rank; held tools are used to reach the next region's Power, or when this season ends before the next rank, and otherwise kept for it",
     "Mop-up: one tool pays the measured hit at Elite I times the rank multiplier; side resources are the table's one swing; break rewards and free chests are left out",
     "Commissions: 4 orders a day dealt by table weight over entered islands; all finished; delivery costs not charged",
     "Arena weekly shop: 3 Stellatie; guild: 500 tokens a day; weekly guild-shop picks as listed in weekly_legion",
@@ -69,8 +74,11 @@ pub const ASSUMPTIONS: &[&str] = &[
     "Gear sets: from Expert, the two 2-piece sets with the most Power are owned; a 4-piece effect set is swapped in for a fight the pairs do not win",
     "Fights: Power against the region's recommended Power changes your damage, not the monsters' (unknown); no recommended Power, no change",
     "Chests: opened the day they arrive, at their expected contents (pity rewards not counted); a choice takes the line with the most Power x days, and a chest with nothing the planner can value stays shut",
-    "Season levels: each adds an ordinary level's stats; a gear cost is per piece, a relic cost per slot, each of 4 Fantomon slots has its own; bought when affordable after keeping what next season's first steps need. Primostars = base + score / (rate / 1000), scale unconfirmed; Astral Pact dungeon and gem bonuses not applied",
-    "Classes: Mage, then Sorcerer; class levels are bought with the badges earned; no other classes",
+    "Season levels: each adds an ordinary level's stats; a gear cost is per piece, a relic cost per slot, each of 4 Fantomon slots has its own; bought when affordable. Primostars = base + score / (rate / 1000), scale unconfirmed; Astral Pact dungeon and gem bonuses not applied",
+    "Daily Dungeon: three others of equal strength, grade S on Normal once its island, Power and rank are met; free runs are held a day when a higher one opens tomorrow",
+    "Crucible of Hieromon and Split Mirage: open every day once unlocked, phases in table order from the rank era's first day, the whole daily step track finished",
+    "Demon Battlefield: a layer is cleared once, as soon as Power reaches what the game recommends; no daily limit is assumed",
+    "Classes: the line of the class picked (Mage and Sorcerer when none is), each taken once its levels are there and its tutor's area is reached; levels are bought with the badges earned",
     "Power achievements: the planner's Power is taken as the in-game number",
     "Capped map nodes (Refined Ore, gems): every one is found each day, from the day dailies open",
     "Cart: output collected every day; an upgrade is bought when its extra output to the end of the next season adds more Power than its cost",
@@ -78,13 +86,16 @@ pub const ASSUMPTIONS: &[&str] = &[
     "Relic badges are spent as they come, each badge in the open region where the next 20 pulls gain the most Power",
     "An island's second and third relic region are taken as open with the island (in game they need a finished task there)",
     "Relic slots: all 20 raised one level at a time up to the rank's cap, when that gives more Power per Rolla than the next gear step; treats are fed up to the Fantomon cap",
-    "Every skill shard is ranked up, so class badges arrive as prayers are made; Sorcerer is taken as soon as its gate and rank allow",
+    "Every skill shard is ranked up, so class badges arrive as prayers are made; each next class is taken as soon as it can be",
     "Covenite is spent until the next class is open, then held; Bond Trinkets open the Fantomon chest from level 50 (expected pets; skill colours, aptitude and pets from shops or events are not valued)",
     "Ingredients are sold weekly at the standard price, buyers assumed; tax bracket per sale",
     "Gems are merged (a failed merge loses the materials only) and socketed, and a tier 5 is sold when that is worth more; the socket level is taken as the gear + level (assumed)",
     "Gem income assumes every Split Mirage daily tier is cleared, three of its milestones each rotation, and the smallest Nexus Tournament server reward every two weeks",
     "Home visit shops: one home visited a day (not in the tables), open from the daily task level (unlock not found), the good still in stock; rolls are spread evenly at their table odds and nothing is held for them",
     "Blessing cards: one companion card and one player's card a day, and every card held sent (only the companion's is in the tables); rewards at their expected value",
+    "Home: one animal or leaf pile appears per refresh interval (how many a refresh brings is server-side) and all are picked up; furniture slots are left out",
+    "Companion visits: two a day, the base one and the extra one; every gift that comes in is given at once",
+    "A real account: levels stay with the team slot (treats go to the first slot), a better Fantomon takes a slot over, and ability trees stay as they are",
     "Weekly tasks: all done, paid on each week's last day, once their level, region and season gates are met",
     "Growth funds open from the start: the free track is claimed at each player level without buying anything",
     "Vault offers turn up at their table odds; discounts assumed equally likely (80% of list on average)",
@@ -133,6 +144,12 @@ impl Class {
         [Class::Sorcerer, Class::Sage, Class::Knight, Class::Duelist, Class::Any].into_iter().find(|c| format!("{c:?}").eq_ignore_ascii_case(s))
     }
 
+    /// The classes levelled, first to last. With none chosen, the Mage and Sorcerer line.
+    pub fn line(self) -> &'static [super::model::ClassStep] {
+        let key = match self { Class::Sage => "Xianzhe", Class::Knight => "Huwei", Class::Duelist => "Doushi", _ => "Shushi" };
+        &model().lines.iter().find(|l| l.0 == key).expect("class line").1
+    }
+
     /// Fight values of one relic by stars, on an island (the first is fought as the base class).
     fn values(self, island: usize, relic: i64) -> Option<std::borrow::Cow<'static, [f64]>> {
         let lines: &[[&str; 2]] = match self {
@@ -151,6 +168,16 @@ impl Class {
     }
 }
 
+/// classes in the longest line
+pub const CLASS_RANKS: usize = 9;
+
+/// A collection that copies of the account share until one of them changes it, so what-if copies cost little.
+#[derive(Clone, Default, Debug)]
+pub struct Shared<T: Clone>(std::sync::Arc<T>);
+impl<T: Clone> std::ops::Deref for Shared<T> { type Target = T; fn deref(&self) -> &T { &self.0 } }
+impl<T: Clone> std::ops::DerefMut for Shared<T> { fn deref_mut(&mut self) -> &mut T { std::sync::Arc::make_mut(&mut self.0) } }
+impl<T: Clone> From<T> for Shared<T> { fn from(x: T) -> Self { Shared(std::sync::Arc::new(x)) } }
+
 #[derive(Clone, Debug)]
 pub struct State {
     /// whose relics are being collected
@@ -159,21 +186,21 @@ pub struct State {
     pub hour: u32,
     pub xp: f64,
     pub idx: usize,
-    pub inv: BTreeMap<i64, f64>,
+    pub inv: Shared<BTreeMap<i64, f64>>,
     /// per item: (ever received, ever spent)
-    pub flow: BTreeMap<i64, (f64, f64)>,
+    pub flow: Shared<BTreeMap<i64, (f64, f64)>>,
     pub stamina: f64,
     /// AFK gear: (slot, piece's curve, quality) -> expected copies dropped, and the piece
-    pub gear_drops: BTreeMap<(usize, i64, String), (f64, GearDrop)>,
+    pub gear_drops: Shared<BTreeMap<(usize, i64, String), (f64, GearDrop)>>,
     /// Mythic pieces each daily gear dungeon has paid (shards counted as fractions)
-    pub mythics: Vec<f64>,
+    pub mythics: Shared<Vec<f64>>,
     /// change stamps (`stamp()`) of the gear owned, and of the maps entered and journals received: copies share
     /// them, so what is derived from those is worked out once
     gear_rev: u64,
-    people_rev: u64,
+    pub(crate) people_rev: u64,
     pub up: u32,
     pub slot: u32,
-    pub entered: Vec<bool>,
+    pub entered: Shared<Vec<bool>>,
     pub cleared: Vec<bool>,
     done_obj: Vec<u32>,
     done_fight: HashMap<(usize, i64), u32>,
@@ -192,46 +219,75 @@ pub struct State {
     pub(crate) hunt_bought: u64,
     pub pulled: u32,
     /// [Mage, Sorcerer] class level and unspent class badges; Sorcerer once its gate is met
-    pub class_lv: [u32; 2],
-    pub class_badges: [f64; 2],
-    pub class2: bool,
+    pub class_lv: [u32; CLASS_RANKS],
+    pub class_badges: [f64; CLASS_RANKS],
+    /// which class of the line is held: 0 Mage, 1 Sorcerer, ...
+    pub class_at: usize,
     pub covenite: f64,
     /// Dawnium earned by selling on the Trading Post
     pub sold: f64,
     /// companion affinity points (commissions and gifts), all partners together
     pub affinity_fp: f64,
+    /// how much of it came as gifts of each kind: a partner takes a quarter more from the kind it likes
+    pub gift_fp: [f64; 4],
     pub pet_xp: f64,
+    /// a real account: experience of the three team slots after the first
+    pub slot_xp: [f64; 3],
+    /// a real account: per held Fantomon, its next tree step and the tree's stats so far
+    pub pet_trees: Vec<(usize, crate::battle::Stats)>,
     /// pulls made on the Fantomon chest
     pub pet_rolls: f64,
     /// partner rewards already taken (row of the table)
-    pub partner_paid: HashSet<usize>,
+    pub partner_paid: Shared<HashSet<usize>>,
     /// fights (region, stage) this account can win, and those it lost with the push (day, level, rank) and win rate then
     beaten: HashSet<(usize, i64)>,
     /// what items are worth, and the account at the goal, for one push (day, level, rank)
     pub(crate) prices: RefCell<((u32, u32, usize), HashMap<i64, f64>)>,
     pub(crate) goal: RefCell<Option<((u32, u32, usize), std::rc::Rc<(State, f64)>)>>,
+    /// The account at later days of the long run: (days from now, account, its Power), for pricing over time.
+    pub(crate) line: RefCell<Option<((u32, u32, usize), std::rc::Rc<Vec<(f64, State, f64)>>)>>,
     lost_at: HashMap<(usize, i64), ((u32, u32, usize), f64)>,
     /// claims made on each level award (row of the table)
-    pub awards_taken: HashMap<usize, u32>,
+    pub awards_taken: Shared<HashMap<usize, u32>>,
     pub merch_rolls: f64,
+    /// Lost Goddess Statue visits whose character-level draw has been paid out
+    pub(crate) statue_paid: f64,
     /// times each permanent-stat dish has been eaten
-    pub cooked: Vec<u32>,
+    pub cooked: Shared<Vec<u32>>,
     /// Power the last Dawnium purchase added per Dawnium: what a sale is worth
     pub dawn_rate: f64,
     pub appearance_exp: f64,
     /// island shop offers bought (by offer index)
-    pub island_bought: HashMap<usize, u32>,
+    pub island_bought: Shared<HashMap<usize, u32>>,
     pub cart_lv: [u32; 7],
     pub sand_claimed: usize,
     pub power_claimed: usize,
+    /// pieces and slots already bought of the level being worked on (each is bought on its own)
+    /// mop-up tools bought so far, per tool (ids 100-103): for Dawnium, in the Rolla shop, with island coins, with weekly tokens
+    pub tool_buys: [[f64; 4]; 4],
+    pub gear_part: u32,
+    pub slot_part: u32,
+    pub relic_part: u32,
+    /// claims taken per counter achievement, and the days a daily dungeon was run
+    pub counter_claimed: Shared<Vec<f64>>,
+    pub dungeon_days: f64,
+    /// every Dawnium purchase: (day, what, price, Power at the goal per Dawnium)
+    pub dawn_log: Vec<(u32, String, f64, f64)>,
+    /// daily dungeon runs not yet used
+    pub dungeon_runs: f64,
+    /// Demon Battlefield layers cleared, and partner adventure trips made
+    pub demon_done: usize,
+    pub trips: f64,
     /// average relic level paid for (0 = none yet), and the Chrono Sand spent on it in plain-sand units
     pub relic_lv: u32,
     pub sand_used: f64,
     /// where every badge pull went, and what the relics from them are expected to give at `relic_lv`
-    pub relic_pulls: badges::Pulls,
-    pub chosen: badges::Chosen,
+    pub relic_pulls: Shared<badges::Pulls>,
+    pub chosen: Shared<badges::Chosen>,
     pub relics: std::sync::Arc<(Stats, f64)>,
     pub monthly_pass: bool,
+    /// what a real account holds in place of the standard account's (guide.rs)
+    pub real: std::sync::Arc<Real>,
     pub xp_lost: f64,
     /// XP past the rank's cap in the running season, and season levels bought on every skill slot
     pub season_xp: f64,
@@ -258,9 +314,39 @@ pub struct State {
     pub why: Vec<(u32, String)>,
     pub(crate) noted: HashMap<String, u32>,
     /// Dawnium received in total at the end of recent days
-    pub(crate) dawn_in: Vec<f64>,
+    pub(crate) dawn_in: Shared<Vec<f64>>,
     pub log: Vec<(u32, u32, String)>,
     pub last_blocked: Option<Block>,
+}
+
+/// A real account's holdings. `id` is 0 for the standard account and marks the Power caches otherwise.
+#[derive(Clone, Debug, Default)]
+pub struct Real {
+    pub id: u64,
+    /// affinity points each companion already has, by name; None = the standard account's companions
+    pub companion_fp: Option<HashMap<String, f64>>,
+    /// partners open at the start that the account does not have
+    pub not_held: HashSet<String>,
+    /// stats no purchase changes (extra stats, Visage), raw
+    pub fixed: Stats,
+    /// worn gear sets; None = the assumed pair of the tier
+    pub sets: Option<Vec<(i64, i64)>>,
+    /// Fantomons held by quality [Epic, Legendary, Mythic]
+    pub pets: Option<[f64; 3]>,
+    pub team: Option<combat::Team>,
+    /// Shop building level of the account's guild, and its glyph bonus on Guild Tokens
+    pub shop_level: Option<usize>,
+    pub token_bonus: f64,
+    /// per held Fantomon, the node levels of its ability tree still to buy, in order
+    pub trees: std::sync::Arc<Vec<Vec<TreeStep>>>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct TreeStep {
+    /// lowest rank (place in the rank list) that can buy it
+    pub rank: usize,
+    pub cost: Vec<(i64, f64)>,
+    pub add: crate::battle::Stats,
 }
 
 #[derive(Clone, Debug)]
@@ -297,7 +383,7 @@ fn stars_of(s: &super::model::Season, score: f64) -> f64 {
 }
 
 /// A number never handed out before.
-fn stamp() -> u64 {
+pub(crate) fn stamp() -> u64 {
     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
     NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
 }
@@ -331,20 +417,28 @@ impl State {
         let m = model();
         let n = m.regions.len();
         State {
-            class: Class::Sorcerer, day: 0, hour: 0, xp: 0.0, idx: 1, inv: BTreeMap::new(), flow: BTreeMap::new(), stamina: 150.0, up: 0, slot: 1,
-            entered: vec![false; n], cleared: vec![false; n], done_obj: vec![0; n], done_fight: HashMap::new(), statue_done: vec![false; n],
-            goddess: 0, lost_statues: 0, cart_bonus: [0.0; 7], bed_store: 0.0, bed_on: false, claimed: 0, vault_day: 0, hunt_on: 0, hunt_spent: 0.0, hunt_bought: 0, pulled: 0, gear_rev: stamp(), people_rev: stamp(), gear_drops: BTreeMap::new(), mythics: vec![0.0; model().gear_dungeons.len()],
-            class_lv: [1, 1], class_badges: [0.0; 2], class2: false, covenite: 0.0, sold: 0.0,
-            affinity_fp: 0.0, pet_xp: 0.0, pet_rolls: 0.0, partner_paid: HashSet::new(), prices: Default::default(), goal: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: HashMap::new(), merch_rolls: 0.0, cooked: vec![0; model().dishes.len()], dawn_rate: 0.0, appearance_exp: 0.0,
-            island_bought: HashMap::new(), cart_lv: [1; 7], sand_claimed: 0, power_claimed: 0, relic_lv: 1, sand_used: 0.0, relic_pulls: vec![], chosen: vec![], relics: Default::default(), monthly_pass: false, xp_lost: 0.0, season_xp: 0.0, skill_season: 0, season_skills: true, gear_season: 0, relic_season: 0, pet_season_xp: 0.0, stars: 0.0, astral: Default::default(), past_seasons: vec![], xp_objects: 0.0, xp_fights: 0.0, xp_bed: 0.0,
-            history: vec![], arrived: BTreeMap::new(), log: vec![], last_blocked: None, why: vec![], noted: HashMap::new(), dawn_in: vec![],
+            class: Class::Sorcerer, day: 0, hour: 0, xp: 0.0, idx: 1, inv: Default::default(), flow: Default::default(), stamina: 150.0, up: 0, slot: 1,
+            entered: vec![false; n].into(), cleared: vec![false; n], done_obj: vec![0; n], done_fight: HashMap::new(), statue_done: vec![false; n],
+            goddess: 0, lost_statues: 0, cart_bonus: [0.0; 7], bed_store: 0.0, bed_on: false, claimed: 0, vault_day: 0, hunt_on: 0, hunt_spent: 0.0, hunt_bought: 0, pulled: 0, gear_rev: stamp(), people_rev: stamp(), gear_drops: Default::default(), mythics: vec![0.0; model().gear_dungeons.len()].into(),
+            class_lv: [1; CLASS_RANKS], class_badges: [0.0; CLASS_RANKS], class_at: 0, covenite: 0.0, sold: 0.0,
+            affinity_fp: 0.0, gift_fp: [0.0; 4], pet_xp: 0.0, slot_xp: [0.0; 3], pet_trees: Vec::new(), pet_rolls: 0.0, partner_paid: Default::default(), prices: Default::default(), goal: Default::default(), line: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: Default::default(), merch_rolls: 0.0, statue_paid: 0.0, cooked: vec![0; model().dishes.len()].into(), dawn_rate: 0.0, appearance_exp: 0.0,
+            island_bought: Default::default(), cart_lv: [1; 7], sand_claimed: 0, power_claimed: 0, tool_buys: Default::default(), gear_part: 0, slot_part: 0, relic_part: 0, counter_claimed: Default::default(), dungeon_days: 0.0, dawn_log: vec![], dungeon_runs: 0.0, demon_done: 0, trips: 0.0, relic_lv: 1, sand_used: 0.0, relic_pulls: Default::default(), chosen: Default::default(), relics: Default::default(), monthly_pass: false, real: Default::default(), xp_lost: 0.0, season_xp: 0.0, skill_season: 0, season_skills: true, gear_season: 0, relic_season: 0, pet_season_xp: 0.0, stars: 0.0, astral: Default::default(), past_seasons: vec![], xp_objects: 0.0, xp_fights: 0.0, xp_bed: 0.0,
+            history: vec![], arrived: BTreeMap::new(), log: vec![], last_blocked: None, why: vec![], noted: HashMap::new(), dawn_in: Default::default(),
         }
     }
 
     // ---------------------------------------------------------------- small helpers
     pub fn have(&self, i: i64) -> f64 { self.inv.get(&i).copied().unwrap_or(0.0) }
     pub fn give(&mut self, i: i64, v: f64) {
-        *self.inv.entry(i).or_insert(0.0) += v;
+        // a seed, chick or sheep is planted as soon as it is held: its expected harvest comes in instead
+        if v > 0.0 {
+            if let Some(harvest) = model().crops.get(&i) {
+                for (item, n) in harvest { self.give(*item, n * v); }
+                return;
+            }
+        }
+        // a gift that comes in goes to a partner, whatever it came from
+        if v > 0.0 && model().gifts.contains_key(&i) { self.gift(i, v); } else { *self.inv.entry(i).or_insert(0.0) += v; }
         // a relic by name: it is held, each copy a relic's worth of shards, and every price is worked out anew
         if let Some(k) = badges::tables().relic(i).filter(|_| v >= 1.0) {
             let t = badges::tables();
@@ -395,15 +489,22 @@ impl State {
         self.note(format!("season {} ends: {lv} season levels; per slot {} skill, {} gear, {} relic, {pet} Fantomon; score {score:.0}, {stars:.0} Primostars, Astral Pact level {bought}", s.num, self.skill_season, self.gear_season, self.relic_season));
         self.past_seasons.push((s.num, lv, self.skill_season, score));
         (self.season_xp, self.skill_season, self.stamina, self.bed_store) = (0.0, 0, 0.0, 0.0);
+        if self.up >= self.equip_cap() { self.gear_part = 0; }
+        if self.slot >= self.level_cap() { self.slot_part = 0; }
+        if self.relic_lv >= self.relic_cap() { self.relic_part = 0; }
         (self.gear_season, self.relic_season, self.pet_season_xp) = (0, 0, 0.0);
         self.relic_stats();
     }
 
     /// The score the season's levels would give if it ended now.
     fn season_score(&self, s: &super::model::Season) -> f64 {
-        self.season_level() as f64 * s.player_score + self.skill_season as f64 * skill_slots() * s.skill_score
-            + self.gear_season as f64 * self.pieces() * s.equip_score + self.relic_season as f64 * RELIC_COUNT * s.relic_score
-            + self.pet_season_level() as f64 * pet_slots() * s.pet_score
+        // every piece and slot counts on its own
+        let part = |p: u32, season: bool| if season { p as f64 } else { 0.0 };
+        self.season_level() as f64 * s.player_score
+            + (self.skill_season as f64 * skill_slots() + part(self.slot_part, self.slot >= self.level_cap())) * s.skill_score
+            + (self.gear_season as f64 * self.pieces() + part(self.gear_part, self.up >= self.equip_cap())) * s.equip_score
+            + (self.relic_season as f64 * RELIC_COUNT + part(self.relic_part, self.relic_lv >= self.relic_cap())) * s.relic_score
+            + self.pet_season_slots() * s.pet_score
     }
 
     /// Power the Pact levels bought by this season's score would add, for every season after it.
@@ -443,7 +544,25 @@ impl State {
             None => 0,
         }
     }
-    /// The next relic level of all slots: (item, amount). Season levels follow once the slots are at the rank's cap.
+    /// Fantomon slot levels of the season, counting the slots already past the last whole level.
+    fn pet_season_slots(&self) -> f64 {
+        let lv = self.pet_season_level();
+        let whole = lv as f64 * pet_slots();
+        let Some(s) = self.season() else { return whole };
+        if lv >= self.season_cap(|s| &s.pet_cap) { return whole; }
+        let from = if lv == 0 { 0.0 } else { s.pet_exp[lv as usize - 1] };
+        let Some(next) = s.pet_exp.get(lv as usize) else { return whole };
+        whole + ((self.pet_season_xp - from) / (next - from).max(1.0) * pet_slots()).floor().clamp(0.0, pet_slots() - 1.0)
+    }
+    /// Materials already paid towards the levels being worked on.
+    pub(crate) fn paid(&self, item: i64) -> f64 {
+        let of = |c: Option<Vec<(i64, f64)>>| c.into_iter().flatten().filter(|x| x.0 == item).map(|x| x.1).sum::<f64>();
+        let gear = if self.gear_part > 0 { of(self.gear_cost()) * self.gear_part as f64 } else { 0.0 };
+        let slot = if self.slot_part > 0 { of(self.slot_cost()) * self.slot_part as f64 } else { 0.0 };
+        let relic = if self.relic_part > 0 { of(self.relic_next()) * self.relic_part as f64 } else { 0.0 };
+        gear + slot + relic
+    }
+    /// The next relic level of one slot: (item, amount). Season levels follow once the slots are at the rank's cap.
     fn relic_next(&self) -> Option<Vec<(i64, f64)>> {
         let cost = if self.relic_lv < self.relic_cap() {
             &model().level_costs.iter().find(|x| x.0 == self.relic_lv + 1)?.1
@@ -451,12 +570,22 @@ impl State {
             if self.relic_season >= self.season_cap(|s| &s.relic_cap) { return None; }
             self.season()?.relic_cost.get(self.relic_season as usize)?
         };
-        Some(cost.iter().map(|(i, v)| (*i, v * RELIC_COUNT)).collect())
+        Some(cost.to_vec())
     }
-    fn add_relic(&mut self) { if self.relic_lv < self.relic_cap() { self.relic_lv += 1 } else { self.relic_season += 1 } self.relic_stats(); }
-    fn add_gear(&mut self) { if self.up < self.equip_cap() { self.up += 1 } else { self.gear_season += 1 } }
-    /// What must stay for next season when buying a season level: its item, held back for the permanent steps.
-    fn season_keep(&self, item: i64) -> f64 { self.next_season_need(item) }
+    /// One slot up; the stats follow once every slot has the level.
+    fn add_relic(&mut self) {
+        self.relic_part += 1;
+        if (self.relic_part as f64) < RELIC_COUNT { self.relic_stats(); return; }
+        self.relic_part = 0;
+        if self.relic_lv < self.relic_cap() { self.relic_lv += 1 } else { self.relic_season += 1 }
+        self.relic_stats();
+    }
+    fn add_gear(&mut self) {
+        self.gear_part += 1;
+        if (self.gear_part as f64) < self.pieces() { return; }
+        self.gear_part = 0;
+        if self.up < self.equip_cap() { self.up += 1 } else { self.gear_season += 1 }
+    }
 
     pub fn level_cap(&self) -> u32 { model().ranks[self.idx].level_limit }
     pub fn equip_cap(&self) -> u32 { model().ranks[self.idx].equip_cap }
@@ -486,12 +615,12 @@ impl State {
     fn unlocked(&self) -> Vec<&'static super::model::Unlock> {
         let m = model();
         // every map entered, once: this runs on each Power rating
-        let mut maps: Vec<i64> = m.regions.iter().zip(&self.entered).filter(|(_, e)| **e).map(|(r, _)| r.map).collect();
+        let mut maps: Vec<i64> = m.regions.iter().zip(self.entered.iter()).filter(|(_, e)| **e).map(|(r, _)| r.map).collect();
         maps.dedup();
         m.unlock.iter().filter(|u| {
             let (have, need, _) = self.journals_of(u);
             let there = u.map == 0 || maps.contains(&u.map);
-            there && self.level() >= u.level && have >= need - 1e-6
+            there && self.level() >= u.level && have >= need - 1e-6 && !self.real.not_held.contains(&u.name)
         }).collect()
     }
 
@@ -500,7 +629,7 @@ impl State {
     pub fn partners(&self) -> std::rc::Rc<Vec<(String, u32)>> {
         type Now = (u64, usize, u32, u64);
         thread_local!(static SEEN: RefCell<HashMap<Now, std::rc::Rc<Vec<(String, u32)>>>> = RefCell::new(HashMap::new()));
-        let now: Now = (self.people_rev, self.idx, self.level(), self.affinity_fp.to_bits());
+        let now: Now = (self.people_rev, self.idx, self.level(), self.affinity_fp.to_bits() ^ self.gift_fp.iter().fold(0u64, |a, x| a.rotate_left(13) ^ x.to_bits()));
         if let Some(v) = SEEN.with(|c| c.borrow().get(&now).cloned()) { return v; }
         let v = self.share_affinity();
         SEEN.with(|c| { let mut c = c.borrow_mut(); if c.len() > 20_000 { c.clear(); } c.insert(now, v.clone()); });
@@ -508,14 +637,15 @@ impl State {
     }
 
     fn share_affinity(&self) -> std::rc::Rc<Vec<(String, u32)>> {
-        type Key = (usize, u32, i64, Vec<(usize, i64)>);
+        type Key = (usize, u32, i64, [i64; 4], Vec<(usize, i64)>);
         thread_local!(static CACHE: RefCell<HashMap<Key, std::rc::Rc<Vec<(String, u32)>>>> = RefCell::new(HashMap::new()));
         let m = model();
         let open = self.unlocked();
         let own: Vec<f64> = open.iter().map(|u| {
             m.journals.get(&u.item).map_or(0.0, |v| v * self.journals_of(u).2)
+                + self.real.companion_fp.as_ref().and_then(|x| x.get(&u.name)).copied().unwrap_or(0.0)
         }).collect();
-        let key: Key = (self.idx, self.level() / 5, (self.affinity_fp / 100.0) as i64,
+        let key: Key = (self.idx, self.level() / 5, (self.affinity_fp / 100.0) as i64, self.gift_fp.map(|x| (x / 100.0) as i64),
             open.iter().zip(&own).map(|(u, o)| (u.curve as usize * 64 + u.name.len(), (*o / 100.0) as i64)).collect());
         if let Some(v) = CACHE.with(|c| c.borrow().get(&key).cloned()) { return v; }
         let top = m.friend.iter().enumerate().filter(|(_, (_, sub))| m.ranks.iter().position(|r| &r.sub == sub).is_some_and(|x| x <= self.idx)).map(|(i, _)| i + 1).max().unwrap_or(1);
@@ -527,18 +657,38 @@ impl State {
         }).collect();
         let mut lv: Vec<usize> = own.iter().map(|o| (1..=top).filter(|l| exp(*l) <= *o).max().unwrap_or(1)).collect();
         let mut spent: Vec<f64> = own.clone();
-        let mut pool = self.affinity_fp;
+        // gifts by kind, and last what suits no one in particular
+        let mut pool = [self.gift_fp[0], self.gift_fp[1], self.gift_fp[2], self.gift_fp[3], 0.0];
+        pool[4] = (self.affinity_fp - self.gift_fp.iter().sum::<f64>()).max(0.0);
+        let liked: Vec<Option<usize>> = open.iter().map(|u| (0..4).contains(&u.pref).then_some(u.pref as usize)).collect();
         loop {
             let mut best: Option<(f64, usize, usize, f64)> = None;
             for i in 0..open.len() {
                 for to in lv[i] + 1..=top.min(lv[i] + 10) {
                     let cost = (exp(to) - spent[i]).max(0.0);
-                    let rate = (worth[i][to] - worth[i][lv[i]]) / cost.max(1.0);
-                    if cost <= pool && rate > best.map_or(0.0, |b| b.0) { best = Some((rate, i, to, cost)); }
+                    // the points handed over: fewer when the liked kind is there to give
+                    let fine = liked[i].map_or(0.0, |k| pool[k] * GIFT_LIKED).min(cost);
+                    let raw = fine / GIFT_LIKED + (cost - fine);
+                    let rest = pool.iter().sum::<f64>() - fine / GIFT_LIKED;
+                    let rate = (worth[i][to] - worth[i][lv[i]]) / raw.max(1.0);
+                    if cost - fine <= rest && rate > best.map_or(0.0, |b| b.0) { best = Some((rate, i, to, cost)); }
                 }
             }
             let Some((_, i, to, cost)) = best else { break };
-            pool -= cost;
+            let mut left = cost;
+            if let Some(k) = liked[i] {
+                let fine = (pool[k] * GIFT_LIKED).min(left);
+                pool[k] -= fine / GIFT_LIKED;
+                left -= fine;
+            }
+            // the rest from what no one likes better first, then the largest pile
+            let mut order = [4usize, 0, 1, 2, 3];
+            order[1..].sort_by(|a, b| pool[*b].total_cmp(&pool[*a]));
+            for k in order {
+                let take = pool[k].min(left);
+                pool[k] -= take;
+                left -= take;
+            }
             spent[i] += cost;
             lv[i] = to;
         }
@@ -552,19 +702,53 @@ impl State {
     /// All partners' affinity levels together.
     pub fn affinity_level(&self) -> u32 { self.partners().iter().map(|x| x.1).sum() }
 
+    /// Lost Goddess Statues met so far, expected (T: TbExploreTokenGroupInfo): the chance per Destiny Fruit, the
+    /// pity count's guarantee for a block of throws without one, and one visit per token held.
+    pub fn statue_visits(&self) -> f64 {
+        let t = &model().tr;
+        let pity = if t.statue_pity > 0.0 { (self.merch_rolls / t.statue_pity).floor() * (1.0 - t.statue_per_throw).powf(t.statue_pity) } else { 0.0 };
+        self.merch_rolls * t.statue_per_throw + pity + self.have(t.statue_token)
+    }
+
+    /// The statue's character-level draw: that share of the next level's XP for each new visit.
+    fn statue_levels(&mut self) {
+        let visits = self.statue_visits();
+        let new = visits - self.statue_paid;
+        if new <= 0.0 { return; }
+        self.statue_paid = visits;
+        let e = &model().level_exp;
+        let level = self.level() as usize;
+        let need = e.get(level + 1).map_or(0.0, |next| next - e[level]);
+        self.add_xp(new * model().tr.statue_level_up * need);
+    }
+
     /// Appearance levels and dishes (T), raw values with 10000 = 100%.
-    fn bonus(&self) -> Stats {
+    /// Worked out once for each set of things it depends on: every Power check asks for it.
+    fn bonus(&self) -> std::sync::Arc<Stats> {
+        use std::hash::{Hash, Hasher};
+        thread_local!(static SEEN: RefCell<HashMap<u64, std::sync::Arc<Stats>>> = RefCell::new(HashMap::new()));
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        (self.appearance_exp.to_bits(), self.statue_visits().to_bits(), self.real.id).hash(&mut h);
+        for k in ASTRAL_STATS { self.astral.get(k).map(|v| v.to_bits()).hash(&mut h); }
+        self.cooked.hash(&mut h);
+        let g = &model().gems;
+        (self.level() >= g.level, self.up + self.gear_season, self.gem_top()).hash(&mut h);
+        for t in g.lines.iter().flat_map(|l| &l.tiers) { self.have(t.0).to_bits().hash(&mut h); }
+        let key = h.finish();
+        if let Some(v) = SEEN.with(|c| c.borrow().get(&key).cloned()) { return v; }
+        let v = std::sync::Arc::new(self.bonus_now());
+        SEEN.with(|c| c.borrow_mut().insert(key, v.clone()));
+        v
+    }
+
+    fn bonus_now(&self) -> Stats {
         let m = model();
         let mut out = Stats::new();
         let lv = m.appearance_exp.iter().skip(1).filter(|x| **x <= self.appearance_exp).count();
         for row in m.appearance_attr.iter().take(lv + 1) { combat::add(&mut out, row, 1.0); }
-        // a lost statue draws one of three rewards with equal weight (T: TbGameSettings); one of them is stats:
-        // 1% Attack, or 1% Speed and HP (equal weights). Its skill-rank and level rewards are not modelled.
-        let each = self.lost_statues as f64 / 3.0 / 2.0 * 100.0;
-        if each > 0.0 {
-            for k in ["BaseAttackPercent", "BaseSpeedPercent", "BaseMaxHpPercent"] { *out.entry(k.into()).or_insert(0.0) += each; }
-        }
-        for k in ["BaseAttackPercent", "BaseDefencePercent", "BaseSpeedPercent", "BaseMaxHpPercent"] {
+        // the Destiny exploration statue's stat draws; map Lost Statues give idle income only
+        combat::add(&mut out, &model().tr.statue_stats, self.statue_visits());
+        for k in ASTRAL_STATS {
             if let Some(v) = self.astral.get(k) { *out.entry(k.into()).or_insert(0.0) += v; }
         }
         for (k, &n) in self.cooked.iter().enumerate() {
@@ -572,6 +756,7 @@ impl State {
             for (p, v) in &d.props { *out.entry(p.clone()).or_insert(0.0) += v * dish_uses_worth(&d.tiers, n); }
         }
         self.gem_stats(&mut out);
+        combat::add(&mut out, &self.real.fixed, 1.0);
         out
     }
 
@@ -666,12 +851,12 @@ impl State {
         }
     }
 
-    /// Split Mirage (table name Joint Strike; from Champion, once its map is reached) and the Nexus Tournament server
+    /// Split Mirage's wave record boxes (from Champion, once unlocked) and the Nexus Tournament server
     /// reward boxes (from Champion; the tournament is every two weeks, in-game text).
     fn gem_day(&mut self) {
         let m = model();
         if !self.rank_reached("Gold") { return; }
-        if self.has_entered(14) {
+        if self.event_open(1) {
             for &(item, n) in &m.gems.joint { let more = 1.0 + self.income_bonus("GemAwardProp"); self.give(item, n * more); }
         }
         if self.day % 14 != 0 || !self.has_entered(12) { return; }
@@ -682,49 +867,58 @@ impl State {
 
     // ---------------------------------------------------------------- classes
     /// Whether the class levels for the next class are already there.
+    /// The class levels and total the next class asks are there (T: TbProfessionBaseInfo.PromoteConditon).
     pub fn gate_met(&self) -> bool {
+        self.class.line().get(self.class_at + 1).is_some_and(|c| self.class_lv[self.class_at] >= c.gate.0 && self.class_total() >= c.gate.1)
+    }
+
+    fn class_total(&self) -> u32 { self.class_lv[..=self.class_at].iter().sum() }
+
+    /// Whether the area of the next class's tutor has been reached.
+    fn tutor_reached(&self) -> bool {
         let m = model();
-        let (lv, total) = if self.class2 { m.gate3 } else { m.gate2 };
-        self.class_lv[self.class2 as usize] >= lv && self.class_lv[0] + if self.class2 { self.class_lv[1] } else { 0 } >= total
+        self.class.line().get(self.class_at + 1).and_then(|c| c.tutor).is_some_and(|k| m.region_index.get(&k).is_some_and(|i| self.entered[*i]))
     }
 
     /// Standard Prayers: skill ranks pay badges to the skill's class. Only the current class's badges can be spent.
     pub fn pulls(&mut self, n: u32) {
         self.pulled += n;
-        let m = model();
-        let share = if self.class2 {
-            let own = m.class_pool[1] / (m.class_pool[0] + m.class_pool[1]);
+        let line = self.class.line();
+        let at = self.class_at;
+        let lower: f64 = line[..at].iter().map(|c| c.pool).sum();
+        let share = if at > 0 {
+            let own = line[at].pool / (lower + line[at].pool);
             1.0 - (1.0 - own) * 8.0 / 9.0 // T: every 8th lower-class drop guarantees one of the highest class (trigger assumed)
         } else { 1.0 };
-        // the lower class's drops still level it
-        if self.class2 { self.class_badges[0] += BADGES_PER_PULL * n as f64 * (1.0 - share); }
-        self.class_badges[self.class2 as usize] += BADGES_PER_PULL * n as f64 * share;
+        // the lower classes' drops still level them
+        for c in 0..at { self.class_badges[c] += BADGES_PER_PULL * n as f64 * (1.0 - share) * line[c].pool / lower; }
+        self.class_badges[at] += BADGES_PER_PULL * n as f64 * share;
         self.level_classes();
     }
 
     /// Covenite (Premium Prayer) pays the current class only, so it is held once the next class is open.
     pub fn level_classes(&mut self) {
-        let m = model();
+        let line = self.class.line();
         // Covenite from commissions and shops arrives as an item
         let n = self.have(COVENITE).floor();
         if n > 0.0 && !self.gate_met() { self.give(COVENITE, -n); self.covenite += n; }
         loop {
-            for c in 0..=self.class2 as usize {
-                while let Some((_, cost)) = m.class_cost[c].iter().find(|x| x.0 == self.class_lv[c] + 1) {
+            for c in 0..=self.class_at {
+                while let Some((_, cost)) = line[c].cost.iter().find(|x| x.0 == self.class_lv[c] + 1) {
                     if self.class_badges[c] < *cost { break; }
                     self.class_badges[c] -= cost;
                     self.class_lv[c] += 1;
                 }
             }
-            if !self.class2 && self.idx >= 5 && self.gate_met() {
-                self.class2 = true;
-                self.note("took the Sorcerer class");
+            if self.gate_met() && self.tutor_reached() {
+                self.class_at += 1;
+                self.note(format!("took the {} class", line[self.class_at].name));
                 continue;
             }
             if self.covenite >= 1.0 && !self.gate_met() {
                 self.covenite -= 1.0;
                 self.pulled += 1;
-                self.class_badges[self.class2 as usize] += BADGES_PER_PULL;
+                self.class_badges[self.class_at] += BADGES_PER_PULL;
                 continue;
             }
             break;
@@ -1106,9 +1300,22 @@ impl State {
         let Some(cost) = self.gear_cost() else { return 0.0 };
         let mut t = self.clone_light();
         t.up += 1;
-        (t.power() - self.power()) / cost.iter().filter(|x| x.0 == ROLLA).map(|x| x.1).sum::<f64>().max(1.0)
+        (t.power() - self.power()) / (cost.iter().filter(|x| x.0 == ROLLA).map(|x| x.1).sum::<f64>() * self.pieces()).max(1.0)
     }
-    pub(crate) fn relic_stats(&mut self) { self.relics = std::sync::Arc::new(badges::plan_stats(&self.relic_pulls, &self.chosen, self.relic_lv + self.relic_season, &self.relic_weights())); }
+    pub(crate) fn relic_stats(&mut self) {
+        let (lv, w) = (self.relic_lv + self.relic_season, self.relic_weights());
+        let mut now = badges::plan_stats(&self.relic_pulls, &self.chosen, lv, &w);
+        if self.relic_part > 0 {
+            let next = badges::plan_stats(&self.relic_pulls, &self.chosen, lv + 1, &w);
+            let share = self.relic_part as f64 / RELIC_COUNT;
+            for (p, v) in &next.0 { let e = now.0.entry(p.clone()).or_insert(0.0); *e += (v - *e) * share; }
+            now.1 += (next.1 - now.1) * share;
+        }
+        self.relics = std::sync::Arc::new(now);
+    }
+    /// The gear and slot levels held, pieces ahead included, as one number each for the caches.
+    fn up_key(&self) -> u32 { (self.up + self.gear_season) * 16 + self.gear_part }
+    fn slot_key(&self) -> u32 { (self.slot + self.skill_season) * 16 + self.slot_part }
 
     /// The next relic level as a target: (Power per Rolla, its Rolla, plain sand still missing). Missing sand is
     /// priced at the shop, so a level short of it can still be saved for.
@@ -1126,7 +1333,7 @@ impl State {
         let price = m.shop_offers.get(self.idx)?.iter().filter(|x| x.0 == SAND).map(|x| x.2 / x.1).fold(f64::INFINITY, f64::min);
         if missing > 0.0 && !price.is_finite() { return None; }
         let all = rolla + if missing > 0.0 { missing * price } else { 0.0 };
-        Some((self.relic_gain() / all.max(1.0), rolla, missing))
+        Some((self.relic_gain() / (all * RELIC_COUNT).max(1.0), rolla, missing))
     }
 
     /// Raise all 20 relic slots a level at a time while the sand and Rolla last, up to the rank's cap (T: TbSystemLevelLimitInfo).
@@ -1137,10 +1344,8 @@ impl State {
         loop {
             if self.relics.1 <= 0.0 { return; }
             let Some(mats) = self.relic_next() else { return };
-            let season = self.relic_lv >= self.relic_cap();
             let rolla: f64 = mats.iter().filter(|x| x.0 == ROLLA).map(|x| x.1).sum();
-            let keep = if season { self.season_keep(ROLLA) } else { 0.0 };
-            if self.have(ROLLA) < self.hold(ROLLA).max(keep) + rolla { return; }
+            if self.have(ROLLA) < self.hold(ROLLA) + rolla { return; }
             let mut held: Vec<f64> = SANDS.iter().map(|i| self.have(*i)).collect();
             for (item, v) in &mats {
                 let Some(k) = SANDS.iter().position(|x| x == item) else { continue };
@@ -1157,7 +1362,7 @@ impl State {
             // gear waits on Rolla too: the better Power per Rolla goes first (the sand has no other use), but only
             // while the next gear step is short of nothing else; a step waiting on ore does not hold relics back
             let gear_ready = self.gear_cost().is_some_and(|c| c.iter().all(|(i, v)| *i == ROLLA || self.have(*i) >= *v));
-            if gear_ready && self.relic_gain() / rolla < self.gear_gain() { return; }
+            if gear_ready && self.relic_gain() / (rolla * RELIC_COUNT) < self.gear_gain() { return; }
             for (j, id) in SANDS.iter().enumerate() {
                 let used = self.have(*id) - held[j];
                 if used > 0.0 { self.give(*id, -used); self.sand_used += used * 5f64.powi(j as i32); }
@@ -1183,12 +1388,101 @@ impl State {
         if let Some(rows) = m.gear_melt.get(&m.ranks[self.idx].sub) {
             for &(item, n) in rows { self.give(item, n * 24.0 * m.gear_per_hour); }
         }
-        // free runs go to the highest dungeon entered
-        let best = (0..m.gear_dungeons.len()).filter(|&i| self.has_entered(m.gear_dungeons[i].map)).max_by_key(|&i| m.gear_dungeons[i].map);
-        if let Some(i) = best {
-            self.gear_rev = stamp();
-            self.add_mythics(i, m.gear_dungeons[i].per_day * (1.0 + self.income_bonus("DailyDungeonFinalyAwardProp")));
-            for &(item, n) in &m.gear_dungeons[i].ore { self.give(item, n); }
+    }
+
+    /// The highest daily dungeon the account may run: island entered, its Power and rank met. Three others of the
+    /// same strength fill the party and the run ends at grade S (user).
+    pub(crate) fn best_dungeon(&self) -> Option<usize> {
+        let m = model();
+        (0..m.gear_dungeons.len()).filter(|&i| { let d = &m.gear_dungeons[i]; self.has_entered(d.map) && self.meets(d, self.idx) }).max_by_key(|&i| (m.gear_dungeons[i].map, i))
+    }
+
+    fn meets(&self, d: &Dungeon, idx: usize) -> bool {
+        let m = model();
+        (d.rank.is_empty() || m.ranks.iter().position(|r| r.sub.starts_with(&d.rank)).is_some_and(|x| idx >= x)) && self.power() >= d.rating
+    }
+
+    /// Whether the rank opening tomorrow, with its cost already held, brings a higher dungeon within reach.
+    fn better_dungeon_tomorrow(&self, best: usize) -> bool {
+        let m = model();
+        let Some((cost, need, day)) = self.promo_cost() else { return false };
+        if day != self.day + 1 || self.level() < need || cost.iter().any(|(i, v)| self.have(*i) < *v) { return false; }
+        let idx = self.idx + 1;
+        (best + 1..m.gear_dungeons.len()).any(|i| {
+            let d = &m.gear_dungeons[i];
+            let island = self.has_entered(d.map) || m.maps.iter().position(|x| *x == d.map).filter(|k| *k > 0).is_some_and(|k| {
+                m.regions.iter().any(|r| r.map == d.map && r.r == 0 && m.ranks.iter().position(|x| x.sub == r.sub).is_some_and(|x| idx >= x))
+                    && m.regions.iter().enumerate().any(|(j, r)| r.map == m.maps[k - 1] && self.cleared[j])
+            });
+            island && self.meets(d, idx)
+        })
+    }
+
+    /// The day's free dungeon runs, after the day's play. They are held for a day when a higher dungeon opens
+    /// tomorrow and there is room for them (T: held runs are capped).
+    fn dungeon_day(&mut self) {
+        let m = model();
+        if self.level() < 10 { return; }
+        let Some(i) = self.best_dungeon() else { return };
+        let d = &m.gear_dungeons[i];
+        self.dungeon_runs = (self.dungeon_runs + d.runs).min(d.hold);
+        if self.dungeon_runs + d.runs <= d.hold && self.better_dungeon_tomorrow(i) { return; }
+        let days = self.dungeon_runs / d.runs;
+        self.dungeon_runs = 0.0;
+        self.gear_rev = stamp();
+        self.add_mythics(i, d.per_day * days * (1.0 + self.income_bonus("DailyDungeonFinalyAwardProp")));
+        for &(item, n) in &d.ore { self.give(item, n * days); }
+        self.dungeon_days += 1.0;
+        self.spend_upgrades();
+    }
+
+    /// Every Demon Battlefield layer the account's Power reaches is cleared once, in order; a track opens with its
+    /// island and rank (T: TbFunctionLimitInfo) after the one before it.
+    fn demon_day(&mut self) {
+        let m = model();
+        loop {
+            let power = self.power();
+            let mut got: Vec<(i64, f64)> = vec![];
+            while let Some((track, need, rewards)) = m.demon_layers.get(self.demon_done) {
+                let (map, region, rank) = &m.demon_gates[*track - 1];
+                let open = self.has_entered(*map) && (*region < 0 || m.region_index.get(&(*map, *region)).is_some_and(|i| self.cleared[*i]))
+                    && m.ranks.iter().position(|r| r.sub.starts_with(rank.trim_end_matches('1'))).is_some_and(|x| self.idx >= x);
+                if !open || power < *need { break; }
+                self.demon_done += 1;
+                for &(i, v) in rewards { match got.iter_mut().find(|x| x.0 == i) { Some(x) => x.1 += v, None => got.push((i, v)) } }
+            }
+            if got.is_empty() { break; }
+            for (i, v) in got { if !self.grant(i, v) { self.use_item(i, v); } }
+        }
+    }
+
+    /// Whether a region that opens the event is cleared (0 = Crucible of Hieromon, 1 = Split Mirage).
+    fn event_open(&self, event: usize) -> bool {
+        let m = model();
+        m.daily_events.get(event).is_some_and(|e| e.0.iter().any(|k| m.region_index.get(k).is_some_and(|i| self.cleared[*i])))
+    }
+
+    /// Crucible of Hieromon and Split Mirage, once unlocked: today's phase of the rank era the
+    /// server is in pays its whole daily step track. A: phases follow one another in table order from the day the
+    /// era opens, both events run every day, and the track is finished (all but Rolla and gifts comes by 800 score).
+    fn daily_event_day(&mut self) {
+        let m = model();
+        for (event, (_, ranks)) in m.daily_events.iter().enumerate() {
+            if !self.event_open(event) { continue; }
+            // the latest rank era that has opened and has phases
+            let Some((start, phases)) = ranks.iter().filter_map(|(rank, phases)| {
+                let era = m.ranks.iter().find(|r| r.sub.trim_end_matches(char::is_numeric) == rank.trim_end_matches(char::is_numeric) && (!rank.ends_with(char::is_numeric) || r.sub == *rank))?.era;
+                self.era_day(era).filter(|d| *d <= self.day).map(|d| (d, phases))
+            }).max_by_key(|x| x.0) else { continue };
+            let all: u32 = phases.iter().map(|p| p.0).sum();
+            if all == 0 { continue; }
+            let mut at = (self.day - start) % all;
+            let Some(today) = phases.iter().find(|p| { if at < p.0 { true } else { at -= p.0; false } }) else { continue };
+            for &(i, v) in &today.1 {
+                let gem = (5001..=5715).contains(&i) || (6450..=6454).contains(&i) || (51001..=51015).contains(&i);
+                let v = if gem { v * (1.0 + self.income_bonus("GemAwardProp")) } else { v };
+                if !self.grant(i, v) { self.use_item(i, v); }
+            }
         }
     }
 
@@ -1200,6 +1494,12 @@ impl State {
         let v = self.worn().iter().flatten().map(|x| (x.w * x.ilv as f64 * x.e.mc as f64 * 0.01) as i64 + x.quality.len() as i64).sum::<i64>();
         SEEN.with(|c| { let mut c = c.borrow_mut(); if c.len() > 20_000 { c.clear(); } c.insert(now, v); });
         v
+    }
+
+    /// A piece the player already has: enough expected copies that its chance of being owned is 1.
+    pub(crate) fn wear(&mut self, slot: usize, d: GearDrop) {
+        self.gear_drops.insert((slot, d.e.mc, d.quality.clone()), (50.0, d));
+        self.gear_rev = stamp();
     }
 
     /// What each slot wears: the strongest piece owned, weighted by the chance of owning it.
@@ -1235,10 +1535,11 @@ impl State {
     pub fn build(&self) -> Build {
         Build {
             worn: self.worn(),
-            level: self.stat_level(), idx: self.idx, up: self.up + self.gear_season, slot: self.slot + self.skill_season, pulled: self.pulled,
-            aff_lv: 1, aff: self.partners().iter().map(|x| x.1).collect(), pet_lv: self.pet_lv() + self.pet_season_level(), pets: Some(self.pets_owned()), relics: self.relics.0.clone(), bonus: self.bonus(),
-            companions: self.companions(),
-            classes: [("Fashi", self.class_lv[0]), ("Shushi", self.class_lv[1])].iter().take(1 + self.class2 as usize).map(|c| (c.0.to_string(), c.1 as i64)).collect(),
+            skill_up: self.statue_visits() * model().tr.statue_skill_up,
+            level: self.stat_level(), idx: self.idx, up: self.up + self.gear_season, slot: self.slot + self.skill_season, up_extra: self.gear_part, slot_extra: self.slot_part, pulled: self.pulled,
+            aff_lv: 1, aff: self.partners().iter().map(|x| x.1).collect(), pet_lv: self.pet_lv() + self.pet_season_level(), pets: Some(self.pets_owned()), relics: self.relics.0.clone(), bonus: (*self.bonus()).clone(),
+            companions: self.companions(), sets: self.real.sets.clone(), team: self.team_now(),
+            classes: self.class.line().iter().zip(self.class_lv).take(1 + self.class_at).map(|c| (c.0.id.clone(), c.1 as i64)).collect(),
             ..Default::default()
         }
     }
@@ -1246,7 +1547,7 @@ impl State {
     pub fn power(&self) -> f64 {
         let r = self.relic_info();
         let sum: f64 = r.0.values().sum();
-        let key = (self.stat_level(), self.idx, self.up + self.gear_season, self.slot + self.skill_season, self.pulled / 10, self.affinity_level(), self.pet_lv() + self.pet_season_level() + 1000 * self.pet_rolls as u32, sum as i64, self.bonus().values().sum::<f64>() as i64, self.companions().len() + 16 * (self.class_lv[0] + 1000 * self.class_lv[1]) as usize,
+        let key = (self.stat_level(), self.idx, self.up_key(), self.slot_key(), self.pulled / 10, self.affinity_level(), self.pet_lv() + self.pet_season_level() + 1000 * self.pet_rolls as u32 + self.team_key(), sum as i64, self.bonus().values().sum::<f64>() as i64, self.companions().len().wrapping_add((self.real.id as usize).wrapping_mul(1 << 48)).wrapping_add(16usize.wrapping_mul(self.class_lv.iter().fold(0usize, |a, x| a.wrapping_mul(1_000_003).wrapping_add(*x as usize)))),
             self.worn_key());
         if let Some(v) = POWERS.with(|c| c.borrow().get(&key).copied()) { return v; }
         let v = combat::power(&self.build());
@@ -1329,7 +1630,7 @@ impl State {
         let sum: f64 = r.0.values().sum();
         let bonus: f64 = self.bonus().values().sum();
         let subkey = model().ranks.iter().position(|x| x.sub == d.sub).unwrap_or(0);
-        let key = ((sid, d.level as i64, subkey), self.stat_level(), self.idx, self.up + self.gear_season, self.slot + self.skill_season, sum as i64, bonus as i64, self.pulled / 10, self.affinity_level(), self.pet_lv() + self.pet_season_level() + 1000 * self.pet_rolls as u32, self.companions().len() + 16 * (self.class_lv[0] + 1000 * self.class_lv[1]) as usize, d.rcmd as i64);
+        let key = ((sid, d.level as i64, subkey), self.stat_level(), self.idx, self.up_key(), self.slot_key(), sum as i64, bonus as i64, self.pulled / 10, self.affinity_level(), self.pet_lv() + self.pet_season_level() + 1000 * self.pet_rolls as u32 + self.team_key(), self.companions().len().wrapping_add((self.real.id as usize).wrapping_mul(1 << 48)).wrapping_add(16usize.wrapping_mul(self.class_lv.iter().fold(0usize, |a, x| a.wrapping_mul(1_000_003).wrapping_add(*x as usize)))), d.rcmd as i64);
         if let Some(v) = FIGHTS.with(|c| c.borrow().get(&key).copied()) { return v; }
         let b = self.build();
         // a stage the tables cannot build (no monster stats) counts as lost
@@ -1515,16 +1816,15 @@ impl State {
 
     // ---------------------------------------------------------------- upgrades
     pub fn gear_cost(&self) -> Option<Vec<(i64, f64)>> {
-        let n = self.pieces();
         if self.up + 1 > self.equip_cap() {
             if self.gear_season >= self.season_cap(|s| &s.equip_cap) { return None; }
-            return self.season()?.equip_cost.get(self.gear_season as usize).map(|c| c.iter().map(|(i, v)| (*i, v * n)).collect());
+            return self.season()?.equip_cost.get(self.gear_season as usize).map(|c| c.to_vec());
         }
-        model().upg.get(&(self.up + 1)).map(|c| c.iter().map(|(i, v)| (*i, v * n)).collect())
+        model().upg.get(&(self.up + 1)).map(|c| c.to_vec())
     }
     pub fn slot_cost(&self) -> Option<Vec<(i64, f64)>> {
         if self.slot + 1 > self.level() { return self.season_slot_cost(); } // T: skill cap = player level (LM003)
-        model().slot.get(&self.slot).map(|v| vec![(BE, v * skill_slots())])
+        model().slot.get(&self.slot).map(|v| vec![(BE, *v)])
     }
 
     /// The next season skill level: only once every slot is at the rank's cap (T: game text), up to the cap that the
@@ -1533,29 +1833,24 @@ impl State {
         let s = self.season()?;
         if !self.season_skills || !self.season_open() || self.slot < self.level_cap() { return None; }
         if self.skill_season >= s.skill_cap.get(self.season_level() as usize).copied().unwrap_or(0) { return None; }
-        s.skill_cost.get(self.skill_season as usize).map(|v| vec![(BE, v * skill_slots())])
+        s.skill_cost.get(self.skill_season as usize).map(|v| vec![(BE, *v)])
     }
 
     /// Gear and skill slot levels use different materials, so every affordable step is taken. Gear waits only for a
-    /// relic level that adds more Power per Rolla (the one resource the two share). Season skill levels end at the
-    /// reset, so the essence next season needs is kept from them.
+    /// relic level that adds more Power per Rolla (the one resource the two share). Nothing is kept from season
+    /// levels for next season: spending it now tested stronger and scored higher in both seasons (facts SC005).
     pub(crate) fn spend_upgrades(&mut self) {
         loop {
             let mut bought = false;
             if let Some(cost) = self.slot_cost() {
-                let season = self.slot + 1 > self.level();
-                let keep = if season { self.season_keep(BE) } else { 0.0 };
-                if cost.iter().all(|(i, v)| self.have(*i) - self.hold(*i).max(if *i == BE { keep } else { 0.0 }) >= *v) {
+                if cost.iter().all(|(i, v)| self.have(*i) - self.hold(*i) >= *v) {
                     for (i, v) in cost { self.give(i, -v); }
                     self.add_slot();
                     bought = true;
-                } else if season && keep > 0.0 && cost.iter().all(|(i, v)| self.have(*i) >= *v) && self.noted.get("essence").is_none_or(|d| self.day >= d + 7) {
-                    self.explain("essence".into(), format!("keeping {keep:.0} Battle Essence for next season's skill levels; season skill levels end at the reset"));
                 }
             }
             if let Some(cost) = self.gear_cost() {
-                let season = self.up >= self.equip_cap();
-                if cost.iter().all(|(i, v)| self.have(*i) - self.hold(*i).max(if season { self.season_keep(*i) } else { 0.0 }) >= *v) {
+                if cost.iter().all(|(i, v)| self.have(*i) - self.hold(*i) >= *v) {
                     let rolla: f64 = cost.iter().filter(|x| x.0 == ROLLA).map(|x| x.1).sum();
                     let relic_first = self.relic_target().is_some_and(|(ratio, need, missing)| missing <= 0.0 && self.have(ROLLA) - self.hold(ROLLA) - rolla < need && ratio > self.gear_gain());
                     if !relic_first {
@@ -1569,11 +1864,16 @@ impl State {
         }
     }
 
-    fn add_slot(&mut self) { if self.slot < self.level() { self.slot += 1 } else { self.skill_season += 1 } }
+    fn add_slot(&mut self) {
+        self.slot_part += 1;
+        if (self.slot_part as f64) < skill_slots() { return; }
+        self.slot_part = 0;
+        if self.slot < self.level() { self.slot += 1 } else { self.skill_season += 1 }
+    }
 
     /// A copy without the logs, for what-if Power.
     pub(crate) fn clone_light(&self) -> State {
-        State { history: vec![], why: vec![], noted: HashMap::new(), dawn_in: self.dawn_in.clone(), arrived: BTreeMap::new(), log: vec![], inv: self.inv.clone(), flow: self.flow.clone(), entered: self.entered.clone(), cleared: vec![], done_obj: vec![], done_fight: HashMap::new(), statue_done: vec![], island_bought: self.island_bought.clone(), partner_paid: self.partner_paid.clone(), prices: Default::default(), goal: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: self.awards_taken.clone(), last_blocked: None, relic_pulls: self.relic_pulls.clone(), chosen: self.chosen.clone(), relics: self.relics.clone(), astral: self.astral.clone(), past_seasons: vec![], cooked: self.cooked.clone(), gear_drops: self.gear_drops.clone(), mythics: self.mythics.clone(), ..*self }
+        State { history: vec![], dawn_log: vec![], why: vec![], noted: HashMap::new(), dawn_in: self.dawn_in.clone(), arrived: BTreeMap::new(), log: vec![], inv: self.inv.clone(), flow: self.flow.clone(), entered: self.entered.clone(), cleared: vec![], done_obj: vec![], done_fight: HashMap::new(), statue_done: vec![], island_bought: self.island_bought.clone(), partner_paid: self.partner_paid.clone(), prices: Default::default(), goal: Default::default(), line: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: self.awards_taken.clone(), last_blocked: None, relic_pulls: self.relic_pulls.clone(), chosen: self.chosen.clone(), relics: self.relics.clone(), astral: self.astral.clone(), past_seasons: vec![], cooked: self.cooked.clone(), gear_drops: self.gear_drops.clone(), mythics: self.mythics.clone(), counter_claimed: self.counter_claimed.clone(), real: self.real.clone(), pet_trees: self.pet_trees.clone(), ..*self }
     }
 
     // ---------------------------------------------------------------- stamina
@@ -1599,6 +1899,7 @@ impl State {
             }
         }
         if let Some((cost, _, _)) = self.promo_cost() { for (i, v) in cost { *need.entry(*i).or_insert(0.0) += v; } }
+        for (i, v) in need.iter_mut() { *v = (*v - self.paid(*i)).max(0.0); }
         need
     }
 
@@ -1690,7 +1991,7 @@ impl State {
                 }
                 self.give(id, -n);
                 for (i, v) in got {
-                    if let Some(f) = m.gifts.get(&i) { self.affinity_fp += f * v * n; } else { self.give(i, v * n); }
+                    if m.gifts.contains_key(&i) { self.gift(i, v * n); } else { self.give(i, v * n); }
                 }
             }
         }
@@ -1739,7 +2040,7 @@ impl State {
                 power = (t.power() - self.power()).max(0.0);
             }
             "DailyDungeonFinalyAwardProp" => {
-                let i = (0..m.gear_dungeons.len()).filter(|&i| self.has_entered(m.gear_dungeons[i].map)).max_by_key(|&i| m.gear_dungeons[i].map);
+                let i = self.best_dungeon();
                 if let Some(i) = i {
                     let d = &m.gear_dungeons[i];
                     let more = d.per_day * delta * days;
@@ -1831,12 +2132,16 @@ impl State {
         Some(none * v[0] + (0..6).map(|s| star[s] * (v[s + 1] - v[s]).max(0.0)).sum::<f64>())
     }
 
+    pub(crate) fn count_buy(&mut self, item: i64, n: f64, source: usize) {
+        if (100..104).contains(&item) { self.tool_buys[(item - 100) as usize][source] += n; }
+    }
+
     /// Put `n` of an item to use the way the walk does, so its worth shows up as Power.
     pub(crate) fn use_item(&mut self, item: i64, n: f64) {
         let m = model();
         let banked: Vec<(i64, f64)> = m.mop_up.iter().map(|x| (x.0, self.have(x.0))).collect();
         if item == STAMINA { self.stamina += n; self.spend_stamina(true); }
-        else if let Some(f) = m.gifts.get(&item) { self.affinity_fp += f * n; }
+        else if m.gifts.contains_key(&item) { self.gift(item, n); }
         else { self.give(item, n); }
         self.level_classes();
         // only what this item brought is used: banked tools are not its worth
@@ -1844,9 +2149,17 @@ impl State {
         self.pull_stellatie();
         self.open_pets();
         self.feed_pet();
+        self.feed_trees();
         self.pull_relics();
         self.upgrade_relics();
         self.spend_upgrades();
+    }
+
+    /// A gift taken: its points, and its kind (T: TbNpcGiftInfo; the items come in blocks of ten by kind).
+    pub(crate) fn gift(&mut self, item: i64, n: f64) {
+        let fp = model().gifts.get(&item).copied().unwrap_or(0.0) * n;
+        self.affinity_fp += fp;
+        if let Some(k) = self.gift_fp.get_mut(((item - 1100) / 10) as usize) { *k += fp; }
     }
 
     fn claim_dailies(&mut self) {
@@ -1857,9 +2170,13 @@ impl State {
         self.daily_tasks();
         self.weekly_tasks();
         self.visitor_cards();
+        // the home's animals and leaf piles (A: open with the daily tasks)
+        for &(i, v) in &m.home_rewards {
+            if !self.grant(i, v) { self.give(i, v); }
+        }
         if let Some(r) = m.daily_login.get(&self.day) { for (i, v) in r { self.give(*i, *v); } } // T: TbDailyRewardInfo
         self.level_awards();
-        self.release_tools();
+        self.use_tools();
         self.commissions();
         self.partner_rewards();
         self.daily_nodes();
@@ -1870,8 +2187,10 @@ impl State {
         self.upgrade_relics();
         self.sand_achievements();
         self.power_achievements();
+        self.counter_achievements();
         self.open_pets();
         self.feed_pet();
+        self.feed_trees();
     }
 
     /// The open weekly tasks, paid on each week's last day (T: rewards and gates; A: all done).
@@ -1900,40 +2219,52 @@ impl State {
         }
     }
 
-    /// Tools are kept for the rank of the goal, which pays most. Before that only a wall opens them: items the next
-    /// rank still needs, or an entrance fight that stops the walk.
-    fn release_tools(&mut self) {
-        let m = model();
-        if !m.mop_up.iter().any(|t| self.have(t.0) >= 1.0) { return; }
-        if let Some((cost, need_level, first_day)) = self.promo_cost() {
-            let short = |s: &State| cost.iter().any(|(i, v)| s.have(*i) < *v);
-            let wall = self.last_blocked.as_ref().map(|b| b.region);
-            let promo_due = self.level() >= need_level && self.day >= first_day && short(self);
-            // the smallest share of the bank that passes; none if even all of it does not
-            for share in [0.25, 0.5, 1.0] {
-                if !promo_due && wall.is_none() { break; }
-                let mut t = self.clone_light();
-                for (tool, _) in &m.mop_up { let n = (t.have(*tool) * share).floor(); t.swing(*tool, n); }
-                t.spend_upgrades();
-                let passes = (promo_due && !short(&t)) || wall.is_some_and(|i| t.fight_win(m.regions[i].ent, i) >= 0.5);
-                if passes {
-                    for (tool, _) in &m.mop_up { let n = (self.have(*tool) * share).floor(); self.swing(*tool, n); }
-                    self.spend_upgrades();
-                    break;
-                }
-            }
-        }
-        // the goal's own rank is reached: no better payout to wait for before it
-        if self.goal_reached() {
-            for (tool, _) in &m.mop_up { if self.worth(*tool).power > 0.0 { let n = self.have(*tool); self.swing(*tool, n); } }
-            self.upgrade_relics();
-            self.spend_upgrades();
-        }
+    /// Tools are a stock: what is used today works from today, what is kept pays more at the next rank.
+    fn use_tools(&mut self) {
+        let share = self.tool_share();
+        if share <= 0.0 || !self.swing_share(share) { return; }
+        self.upgrade_relics();
+        self.spend_upgrades();
     }
 
-    /// Every held tool is used in its Material Realm.
-    fn mop_up(&mut self) {
-        for (tool, _) in &model().mop_up { let n = self.have(*tool); self.swing(*tool, n); }
+    fn swing_share(&mut self, share: f64) -> bool {
+        let mut any = false;
+        for (tool, _) in &model().mop_up {
+            let n = (self.have(*tool).floor() * share).ceil();
+            if n >= 1.0 { self.swing(*tool, n); any = true; }
+        }
+        any
+    }
+
+    /// How much of the held tools is worth using today. All of them when waiting gains nothing: no larger payout
+    /// comes, or this season's levels are open and the season ends first (T: rank payouts, season dates). Otherwise
+    /// only as many as reach a target today (T: the next region's recommended Power), and none when none would.
+    fn tool_share(&self) -> f64 {
+        let m = model();
+        if !m.mop_up.iter().any(|t| self.have(t.0) >= 1.0) { return 0.0; }
+        let Some(next) = m.ranks.get(self.idx + 1) else { return 1.0 };
+        let Some(open) = self.era_day(next.era) else { return 1.0 };
+        if next.mult <= self.mult() { return 1.0; }
+        let need_xp = m.level_exp.get(m.ranks[self.idx].level_limit as usize).copied().unwrap_or(0.0);
+        let to_level = ((need_xp - self.xp).max(0.0) / (self.xp / self.day.max(1) as f64).max(1.0)).ceil() as u32;
+        let up = open.max(self.day + to_level);
+        if self.season_open() && self.season().is_some_and(|s| s.end <= up) { return 1.0; }
+        let Some(gap) = self.power_short() else { return 0.0 };
+        let goal = self.power() + gap;
+        let reaches = |share: f64| {
+            let mut t = self.clone_light();
+            if !t.swing_share(share) { return false; }
+            t.upgrade_relics();
+            t.spend_upgrades();
+            t.power() >= goal
+        };
+        if !reaches(1.0) { return 0.0; }
+        let (mut low, mut high) = (0.0, 1.0);
+        for _ in 0..4 {
+            let mid = (low + high) / 2.0;
+            if reaches(mid) { high = mid; } else { low = mid; }
+        }
+        high
     }
 
     /// `n` of one tool used in its Material Realm.
@@ -1977,6 +2308,7 @@ impl State {
 
     fn travel_day(&mut self) {
         if !self.travel_open() { return; }
+        self.trips += model().travel.trips;
         for (i, v) in self.travel_items(0.0, 0.0) {
             if !self.grant(i, v) { self.give(i, v); }
         }
@@ -2076,7 +2408,7 @@ impl State {
         loop {
             let scale = self.goal_scale();
             let mut spent: HashMap<i64, f64> = HashMap::new();
-            for (k, n) in &self.island_bought { let o = &m.island[*k]; *spent.entry(o.map).or_insert(0.0) += o.price * *n as f64; }
+            for (k, n) in self.island_bought.iter() { let o = &m.island[*k]; *spent.entry(o.map).or_insert(0.0) += o.price * *n as f64; }
             let (mut best, mut open, mut wanted) = (None::<(f64, usize)>, vec![], HashSet::new());
             for (k, o) in m.island.iter().enumerate() {
                 if self.island_bought.get(&k).copied().unwrap_or(0) >= o.stock || o.price <= 0.0 { continue; }
@@ -2112,6 +2444,7 @@ impl State {
             self.explain(format!("island {}", o.item), text);
             self.give(o.coin, -o.price);
             *self.island_bought.entry(k).or_insert(0) += 1;
+            self.count_buy(o.item, o.count, 2);
             self.use_item(o.item, o.count);        }
     }
 
@@ -2169,6 +2502,8 @@ impl State {
     fn weekly_shop(&mut self, currency: i64, goods: &[(i64, f64, f64, u32)]) {
         if self.day % 7 != 0 { return; }
         let mut bought = vec![0u32; goods.len()];
+        // paid guild donations taken this week, per step of the day's ladder (seven days)
+        let mut given = vec![0u32; model().donations.len()];
         loop {
             let mut best: Option<(f64, usize)> = None;
             for (k, &(item, n, price, stock)) in goods.iter().enumerate() {
@@ -2176,13 +2511,34 @@ impl State {
                 let score = self.worth(item).power * n / price;
                 if score > 1e-9 && best.is_none_or(|b| score > b.0) { best = Some((score, k)); }
             }
-            let Some((_, k)) = best else { break };
+            let Some((_, k)) = best else {
+                if currency == GUILD_TOKEN && self.donate(goods, &bought, &mut given) { continue; }
+                break;
+            };
             let (item, n, price, _) = goods[k];
             let w = self.worth(item);
             self.explain(format!("shop {currency} {item}"), format!("{} for {price:.0} {}: +{:.0} Power at the goal", item_name(item), item_name(currency), w.power * n));
             self.give(currency, -price);
             bought[k] += 1;
+            self.count_buy(item, n, 3);
             self.use_item(item, n);        }
+    }
+
+    /// A paid donation, when the tokens left do not cover a shop line whose Power beats what its Dawnium buys
+    /// elsewhere. Each step of the ladder can be taken once a day.
+    fn donate(&mut self, goods: &[(i64, f64, f64, u32)], bought: &[u32], given: &mut [u32]) -> bool {
+        let Some(k) = (0..given.len()).find(|&k| given[k] < 7) else { return false };
+        let (price, tokens) = model().donations[k];
+        let best = goods.iter().enumerate().filter(|(j, g)| bought[*j] < g.3)
+            .map(|(_, g)| self.worth(g.0).power * g.1 / g.2).fold(0.0, f64::max);
+        let value = best * tokens / price;
+        // not below what Dawnium brings elsewhere, and not from what is being kept for a better offer
+        if value <= self.dawn_rate + 1e-12 || self.have(DAWN) - price < self.dawn_reserve(value, |s, i| s.worth(i)).0 { return false; }
+        self.explain(format!("donate {k}"), format!("paid {price:.0} Dawnium for {tokens:.0} Guild Token"));
+        given[k] += 1;
+        self.give(DAWN, -price);
+        self.give(GUILD_TOKEN, tokens);
+        true
     }
 
     /// Chrono Sand goes into relics; spending it completes achievements that pay Refined Ore.
@@ -2197,6 +2553,41 @@ impl State {
     }
 
     /// Reaching a Power pays Dawnium once (T: MaxCombatRating achievements).
+    /// Achievements on counted things (T: rewards and thresholds): prayers, class levels, materials spent, dungeon
+    /// days, islands fully cleared, dungeon grades.
+    fn counter_achievements(&mut self) {
+        let m = model();
+        if self.counter_claimed.len() != m.counter_ach.len() { self.counter_claimed.resize(m.counter_ach.len(), 0.0); }
+        for (k, (counter, start, step, cycles, rewards)) in m.counter_ach.iter().enumerate() {
+            let mut parts = counter.split(':');
+            let kind = parts.next().unwrap_or("");
+            let id = parts.next().and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            let rating = parts.next().and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
+            let v = match kind {
+                "prayers" => self.pulled as f64,
+                "class_levels" => self.class_total() as f64,
+                "spent" => self.flow.get(&id).map_or(0.0, |f| f.1),
+                "dungeon_days" => self.dungeon_days,
+                "map" => {
+                    let mut of = m.regions.iter().enumerate().filter(|(_, r)| r.map == id).peekable();
+                    if of.peek().is_some() && of.all(|(i, _)| self.cleared[i]) { 10000.0 } else { 0.0 }
+                }
+                "grade" => if self.level() >= 10 && self.has_entered(id) && self.power() >= rating { 1.0 } else { 0.0 },
+                "demon" => m.demon_layers.iter().take(self.demon_done).filter(|x| x.0 == id as usize).count().saturating_sub(1) as f64,
+                "pet_rolls" => self.pet_rolls,
+                "pet_xp" => self.pet_xp,
+                "trips" => self.trips,
+                _ => 0.0,
+            };
+            if v < *start { continue; }
+            let due = if *step <= 0.0 { 1.0 } else { (((v - start) / step).floor() + 1.0).min(*cycles) };
+            let new = due - self.counter_claimed[k];
+            if new <= 0.0 { continue; }
+            self.counter_claimed[k] = due;
+            for (i, n) in rewards { self.give(*i, n * new); }
+        }
+    }
+
     fn power_achievements(&mut self) {
         let m = model();
         if m.power_ach.get(self.power_claimed).is_none() { return; }
@@ -2218,10 +2609,7 @@ impl State {
             if !partners.iter().any(|(n, lv)| *n == r.name && *lv >= r.level) { continue; }
             if r.map != 0 && !m.region_index.get(&(r.map, r.region)).is_some_and(|i| self.cleared[*i]) { continue; }
             self.partner_paid.insert(k);
-            match m.gifts.get(&r.item) {
-                Some(f) => self.affinity_fp += f * r.count,
-                None => self.give(r.item, r.count),
-            }
+            if m.gifts.contains_key(&r.item) { self.gift(r.item, r.count); } else { self.give(r.item, r.count); }
         }
     }
 
@@ -2277,34 +2665,151 @@ impl State {
             own[q as usize] = pool * (1.0 - (-dropped).exp() * short);
         }
         own[0] = own[0].max(1.0);
+        // never fewer than the account already holds
+        if let Some(held) = self.real.pets { for q in 0..3 { own[q] = own[q].max(held[q]); } }
         own
     }
 
     /// Treats go to the Fantomon until it reaches the rank's cap; then they are kept.
     fn feed_pet(&mut self) {
         for &(item, xp) in treats() {
+            if self.real.team.is_some() { self.feed_slots(item, xp); }
             let mut n = self.have(item).floor();
-            if self.pet_lv() < self.pet_cap() {
+            if self.real.team.is_some() {
+                if (0..4).any(|s| self.slot_level(s) < self.pet_cap()) { continue; }
+            } else if self.pet_lv() < self.pet_cap() {
                 if n > 0.0 { self.give(item, -n); self.add_pet_xp(n * xp); }
                 continue;
             }
             // season levels: each slot has its own, so a treat spreads over all of them
             let cap = self.season_cap(|s| &s.pet_cap) as usize;
             let Some(need) = self.season().and_then(|s| s.pet_exp.get(cap.checked_sub(1)?)).copied() else { continue };
-            n = (self.have(item) - self.season_keep(item)).min((need - self.pet_season_xp).max(0.0) * pet_slots() / xp).floor();
+            n = self.have(item).min((need - self.pet_season_xp).max(0.0) * pet_slots() / xp).floor();
             if n > 0.0 { self.give(item, -n); self.pet_season_xp += n * xp / pet_slots(); }
         }
     }
 
+    /// Standard Prayers, ten at a time, only up to what the next class asks: past that they are kept for it, as
+    /// Premium Prayers are (`level_classes`).
     fn pull_stellatie(&mut self) {
-        if self.have(STELL) >= 10.0 {
-            let n = (self.have(STELL) / 10.0).floor() * 10.0;
-            self.give(STELL, -n);
-            self.pulls(n as u32);
+        self.level_classes(); // the tutor may just have been reached
+        while self.have(STELL) >= 10.0 && !self.gate_met() {
+            self.give(STELL, -10.0);
+            self.pulls(10);
         }
     }
 
     pub fn add_pet_xp(&mut self, x: f64) { self.pet_xp += x; }
+
+    fn slot_exp(&self, slot: usize) -> f64 { if slot == 0 { self.pet_xp } else { self.slot_xp[slot - 1] } }
+
+    fn slot_level(&self, slot: usize) -> u32 {
+        let e = &model().pet_exp;
+        (e.partition_point(|x| *x <= self.slot_exp(slot)).saturating_sub(1).max(1) as u32).min(self.pet_cap().max(1))
+    }
+
+    /// The team as bought so far: slot levels and tree stats over the account's own.
+    fn team_now(&self) -> Option<combat::Team> {
+        let mut t = self.real.team.clone()?;
+        t.slot_lv = [1, 2, 3].map(|s| self.slot_level(s) + self.pet_season_level());
+        for (h, now) in t.pets.iter_mut().zip(&self.pet_trees) { h.tree = now.1.clone(); }
+        Some(t)
+    }
+
+    fn team_key(&self) -> u32 {
+        if self.real.team.is_none() { return 0; }
+        let slots = [1, 2, 3].iter().fold(0u32, |a, &s| a.wrapping_mul(311).wrapping_add(self.slot_level(s)));
+        self.pet_trees.iter().fold(slots, |a, x| a.wrapping_mul(4099).wrapping_add(x.0 as u32)).wrapping_mul(1009)
+    }
+
+    /// What one Fantomon gives where it stands, weighed as Power weighs flat stats.
+    fn held_worth(&self, pet: usize, lv: u32, tree: &crate::battle::Stats) -> f64 {
+        let m = model();
+        let Some(h) = self.real.team.as_ref().map(|t| &t.pets[pet]) else { return 0.0 };
+        let share = if h.slot >= 0 { m.tr.pet_slots.get(h.slot as usize).copied().unwrap_or(m.tr.pet_idle) } else { m.tr.pet_idle };
+        combat::flat_worth(m, &combat::held_stats(m, h.quality, lv, tree)) * (share + h.potential)
+    }
+
+    /// Treats go to the slot whose next level gives the most per experience (the idle ones rise with the lowest
+    /// slot); no slot goes above the first (T: PetUtils).
+    pub(crate) fn feed_slots(&mut self, item: i64, xp: f64) {
+        let e = &model().pet_exp;
+        loop {
+            let n = self.have(item).floor();
+            if n < 1.0 { return; }
+            let lv = [0, 1, 2, 3].map(|s| self.slot_level(s));
+            let low = lv.iter().copied().min().unwrap_or(1);
+            let mut best: Option<(f64, usize, f64)> = None;
+            for s in 0..4 {
+                if lv[s] >= self.pet_cap() || (s > 0 && lv[s] >= lv[0]) { continue; }
+                let Some(&next) = e.get(lv[s] as usize + 1) else { continue };
+                let need = next - self.slot_exp(s);
+                let alone = lv.iter().enumerate().all(|(i, x)| i == s || *x > low);
+                let gain: f64 = self.real.team.as_ref().map_or(0.0, |t| t.pets.iter().enumerate().map(|(i, h)| {
+                    let (from, to) = if h.slot == s as i64 { (lv[s], lv[s] + 1) } else if h.slot < 0 && alone && lv[s] == low { (low, low + 1) } else { return 0.0 };
+                    let tree = &self.pet_trees[i].1;
+                    self.held_worth(i, to, tree) - self.held_worth(i, from, tree)
+                }).sum());
+                if best.is_none_or(|b| gain / need > b.0) { best = Some((gain / need, s, need)); }
+            }
+            let Some((_, s, need)) = best else { return };
+            let k = (need / xp).ceil().max(1.0).min(n);
+            self.give(item, -k);
+            if s == 0 { self.pet_xp += k * xp; } else { self.slot_xp[s - 1] += k * xp; }
+        }
+    }
+
+    /// Ability nodes: per material family (essence, wool, egg), the held Fantomon whose next steps give the most per
+    /// material gets its next node level; while that one cannot be paid yet, the material waits.
+    pub(crate) fn feed_trees(&mut self) {
+        let trees = self.real.trees.clone();
+        if trees.is_empty() { return; }
+        for family in [1530i64, 1540, 1550] {
+            loop {
+                let held: f64 = (0..3).map(|t| self.have(family + t)).sum();
+                if held < 1.0 { break; }
+                let mut best: Option<(f64, usize)> = None;
+                for (i, steps) in trees.iter().enumerate() {
+                    let (at, tree) = &self.pet_trees[i];
+                    let Some(first) = steps.get(*at) else { continue };
+                    if first.rank > self.idx || first.cost.first().is_none_or(|c| c.0 / 10 != family / 10) { continue; }
+                    let lv = match self.real.team.as_ref().map_or(-1, |t| t.pets[i].slot) { s @ 0..=3 => self.slot_level(s as usize), _ => (0..4).map(|s| self.slot_level(s)).min().unwrap_or(1) };
+                    let was = self.held_worth(i, lv, tree);
+                    // the next steps together: a weak node is worth what it opens
+                    let (mut after, mut units) = (tree.clone(), 0.0);
+                    for step in steps[*at..].iter().take(20).take_while(|x| x.rank <= self.idx) {
+                        combat::add(&mut after, &step.add, 1.0);
+                        units += step.cost.iter().map(|c| c.1 * 4f64.powi((c.0 % 10) as i32)).sum::<f64>();
+                        let score = (self.held_worth(i, lv, &after) - was) / units.max(1.0);
+                        if best.is_none_or(|b| score > b.0) { best = Some((score, i)); }
+                    }
+                }
+                let Some((_, i)) = best else { break };
+                let step = &trees[i][self.pet_trees[i].0];
+                // four of a tier merge into one of the next; a higher tier never pays a lower one
+                let mut have = [self.have(family), self.have(family + 1), self.have(family + 2)];
+                let ok = step.cost.iter().all(|&(item, n)| {
+                    let (mut tier, mut want) = ((item % 10) as usize, n);
+                    loop {
+                        let used = have[tier].floor().min(want);
+                        have[tier] -= used;
+                        want -= used;
+                        if want <= 0.0 { return true; }
+                        if tier == 0 { return false; }
+                        tier -= 1;
+                        want *= 4.0;
+                    }
+                });
+                if !ok { break; }
+                for t in 0..3 {
+                    let spent = have[t as usize] - self.have(family + t);
+                    if spent != 0.0 { self.give(family + t, spent); }
+                }
+                combat::add(&mut self.pet_trees[i].1, &step.add, 1.0);
+                self.pet_trees[i].0 += 1;
+            }
+        }
+    }
 
     /// Once a day after playing: general shop and pet food from spare Rolla.
     fn spare_rolla(&mut self) {
@@ -2339,9 +2844,11 @@ impl State {
                 if !useful || self.have(ROLLA) < keep + price { continue; }
                 self.give(ROLLA, -price);
                 self.give(item, n);
+                self.count_buy(item, n, 1);
             }
             self.open_pets();
             self.feed_pet();
+            self.feed_trees();
             self.pull_stellatie();
             self.spend_upgrades();
             self.upgrade_relics();
@@ -2354,6 +2861,7 @@ impl State {
         let d = self.day;
         let fruit = self.have(TOOL_FRUIT);
         if fruit >= 1.0 { self.give(TOOL_FRUIT, -fruit); self.merch_rolls += fruit; }
+        self.statue_levels();
         for (season, day, items) in &m.events {
             let at = if *season == 0 { *day } else {
                 match m.seasons.iter().filter(|s| s.num == *season).map(|s| s.start).min() {
@@ -2402,13 +2910,15 @@ impl State {
         self.day += 1;
         self.why.clear();
         self.track_income();
-        self.give(GUILD_TOKEN, m_guild_tokens());
+        self.give(GUILD_TOKEN, m_guild_tokens() + (model().guild_work * (1.0 + self.real.token_bonus)).floor());
+        if self.day % 7 == 0 { for &(i, v) in &model().guild_war { self.give(i, v); } }
         self.give(TOOL_FRUIT, 4.0); // A
         // the fruit relic: more of the tree's own fruit, each taken as one Destiny Fruit throw (assumed)
         let grown = model().travel.fruit_hour * 24.0 * self.income_bonus("HangUpFateFruitAddPercent");
         if grown > 0.0 { self.give(TOOL_FRUIT, grown); }
         if self.monthly_pass { self.give(DAWN, 200.0); }
-        self.weekly_shop(GUILD_TOKEN, &model().guild);
+        let shops = &model().guild;
+        if !shops.is_empty() { self.weekly_shop(GUILD_TOKEN, &shops[self.real.shop_level.unwrap_or(GUILD_SHOP_LEVEL).min(shops.len() - 1)]); }
         // the Arena opens with Cinder Ridge (T: TbFunctionLimitInfo)
         if self.has_entered(12) { for &(i, v) in &model().arena_daily { self.give(i, v); } }
         self.weekly_shop(ARENA_TOKEN, &model().arena_goods);
@@ -2429,6 +2939,9 @@ impl State {
                 self.add_xp(gain);
             }
         }
+        self.dungeon_day();
+        self.demon_day();
+        self.daily_event_day();
         self.buy_recipes();
         self.cook(false);
         self.spare_rolla();

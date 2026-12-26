@@ -13,6 +13,8 @@ pub struct GuestStage { data: Data, rules: Rules, ids: Vec<i32>, summons: HashMa
 
 pub struct GuestLink<'a> {
     g: Guest<'a>,
+    /// the player who is unit 0 just now
+    pub(super) host: usize,
     st: &'a GuestStage,
     /// arena monster number -> unit index here
     map: Vec<usize>,
@@ -21,7 +23,7 @@ pub struct GuestLink<'a> {
     hits: Vec<u32>,
     /// events from the player's own movement, applied once the current action is over
     queue: Vec<Event>,
-    landed: Vec<(usize, i32)>,
+    landed: Vec<(usize, usize, i32)>,
 }
 
 impl Model {
@@ -41,22 +43,30 @@ impl Model {
         for (k, &mid) in self.stages[si].units.iter().map(|u| u.0).zip(&ids) { summons.insert(mid, k); }
         let st = self.data.get("stages").get(name);
         if st.has("summons") { for (mid, k) in st.get("summons").obj() { summons.insert(mid.parse().map_err(|_| format!("bad summon id {mid}"))?, k.i() as usize); } }
-        for (&mid, &k) in &summons { data.set_body(mid, self.stages[si].kinds[k].body.clone()); }
+        for (&mid, &k) in &summons {
+            let kind = &self.stages[si].kinds[k];
+            data.set_body(mid, kind.body.clone());
+            data.set_stats(mid, kind.stats["MaxHp"], kind.stats["Attack"], kind.stats["Defence"]);
+        }
         data.host(self.ground.iter().map(|g| *g != 0).collect(), self.player_body.clone());
-        let rules = Rules::new(&data, &[], false);
+        let rules = Rules::new(&data, &[]);
         self.guests.insert(si, GuestStage { data, rules, ids, summons });
         Ok(())
     }
 }
 
 impl<'a> GuestLink<'a> {
-    pub(super) fn new(m: &'a Model, stage: usize, seed: u32) -> Option<GuestLink<'a>> {
+    pub(super) fn new(m: &'a Model, stage: usize, seed: u32) -> Option<GuestLink<'a>> { GuestLink::at(m, stage, seed, &[m.player_pos]) }
+
+    /// with the players standing on `players`
+    pub(super) fn at(m: &'a Model, stage: usize, seed: u32, players: &[(i32, i32)]) -> Option<GuestLink<'a>> {
         let gs = m.guests.get(&stage).filter(|_| m.surv)?;
         let st = &m.stages[stage];
         let spots: Vec<(i32, i32, i32, usize)> = st.units.iter().zip(&gs.ids).map(|(u, &id)| (id, u.1, u.2, u.3)).collect();
         let n = spots.len();
-        Some(GuestLink { g: Guest::new(&gs.data, &gs.rules, seed ^ 0x5eed, m.player_pos, &spots), st: gs, map: (1..=n).collect(), told: vec![(1.0, 0.0); n], hits: vec![0; n], queue: vec![], landed: vec![] })
+        Some(GuestLink { host: 0, g: Guest::party(&gs.data, &gs.rules, seed ^ 0x5eed, players, &spots), st: gs, map: (1..=n).collect(), told: vec![(1.0, 0.0); n], hits: vec![0; n], queue: vec![], landed: vec![] })
     }
+    pub(super) fn player_gone(&mut self, p: usize) { self.g.player_gone(p); }
     fn number(&self, gi: usize) -> Option<usize> { self.map.iter().position(|&i| i == gi) }
 }
 
@@ -143,7 +153,7 @@ impl<'a> Fight<'a> {
     fn guest_apply(&mut self, events: Vec<Event>, acting: Option<usize>) {
         let m = self.m;
         for e in events {
-            if self.units[0].hp <= 0.0 { return; }
+            if !self.anyone_up() { return; }
             let who = match &e { Event::At { k, .. } | Event::Cast { k, .. } => Some(*k), Event::Hit(h) => Some(h.by), Event::Spawn { .. } => None };
             if who.map_or(false, |k| self.guest.as_ref().unwrap().map[k] == usize::MAX) { continue; }
             match e {
@@ -152,6 +162,8 @@ impl<'a> Fight<'a> {
                     if self.units[i].hp > 0.0 && pos != (self.units[i].x, self.units[i].y) { self.foe_moved(i, pos.0, pos.1); }
                 }
                 Event::Hit(h) => {
+                    self.activate(h.to);
+                    if self.units[0].hp <= 0.0 { continue; }
                     let i = self.guest.as_ref().unwrap().map[h.by];
                     if acting == Some(i) && self.units[i].hp <= 0.0 { continue; }          // fell on the way
                     let more = h.mods.iter().find(|x| x.0 == "StatusDmgAddPer").map_or(0.0, |x| x.1);
@@ -159,13 +171,15 @@ impl<'a> Fight<'a> {
                     let el = if (100..=104).contains(&h.el) { (h.el - 100) as usize } else { EL_NONE };
                     let sk = MSkill { id: h.sid, el, mode: Mode::Once, hits_n: 1, falloff: 0.0, fr: h.f, fxk: 0.0, shape: None, buffs: vec![], fall_pow: vec![], slices: vec![], knock: 0, knock_p: 0.0, stance: None };
                     self.mon_hit(i, &sk, 1.0 + more);
-                    self.guest.as_mut().unwrap().landed.push((i, h.sid));
+                    self.guest.as_mut().unwrap().landed.push((h.to, i, h.sid));
                 }
-                Event::Cast { k, sid, left } => {
+                Event::Cast { to, k, sid, left } => {
+                    self.activate(to);
+                    if self.units[0].hp <= 0.0 { continue; }
                     let l = self.guest.as_mut().unwrap();
                     let i = l.map[k];
-                    let reached = l.landed.contains(&(i, sid));
-                    l.landed.retain(|x| *x != (i, sid));
+                    let reached = l.landed.contains(&(to, i, sid));
+                    l.landed.retain(|x| *x != (to, i, sid));
                     if self.units[i].hp <= 0.0 { continue; }
                     let known = m.mskills.get(&sid);
                     let mut debuffed = false;
@@ -173,7 +187,7 @@ impl<'a> Fight<'a> {
                         if let Some(st) = &sk.stance { self.units[i].stance = Some(st.clone()); }
                         if reached {
                             for b in &sk.buffs { if !b.self_ { debuffed = true; if b.chance >= 1.0 || self.rng.random() < b.chance { self.add_status(0, b); } } }
-                            if sk.knock > 0 { self.push_unit(i, 0, sk.knock, sk.knock_p); let p = (self.units[0].x, self.units[0].y); let q = self.guest.as_mut().unwrap().g.host_moved(p); self.guest.as_mut().unwrap().queue.extend(q); }
+                            if sk.knock > 0 { self.push_unit(i, 0, sk.knock, sk.knock_p); let p = (self.units[0].x, self.units[0].y); let q = self.guest.as_mut().unwrap().g.player_moved(to, p); self.guest.as_mut().unwrap().queue.extend(q); }
                         }
                     }
                     if !debuffed { for (id, mods, rounds) in left { if !mods.is_empty() { let b = buff(DEBUFF + id % 100_000, mods, rounds, true); self.add_status(0, &b); } } }
@@ -207,10 +221,11 @@ impl<'a> Fight<'a> {
         self.guest_flush();
         if self.units[gi].hp <= 0.0 { return; }
         let round = self.fight_round();
-        let p = (self.units[0].x, self.units[0].y);
+        let at: Vec<(i32, i32)> = (0..self.players()).map(|p| { let u = &self.units[self.unit_of(p)]; (u.x, u.y) }).collect();
         let l = self.guest.as_mut().unwrap();
         let k = l.number(gi).unwrap();
-        let mut ev = l.g.host_moved(p);
+        let mut ev = vec![];
+        for (p, &at) in at.iter().enumerate() { ev.extend(l.g.player_moved(p, at)); }
         ev.extend(l.g.turn(k, budget, round));
         self.guest_apply(ev, Some(gi));
         self.guest_read(k);
@@ -229,14 +244,14 @@ impl<'a> Fight<'a> {
         if self.guest.is_none() { return; }
         let p = (self.units[0].x, self.units[0].y);
         let l = self.guest.as_mut().unwrap();
-        let mut ev = l.g.host_moved(p);
-        ev.extend(l.g.host_turn());
+        let mut ev = l.g.player_moved(l.host, p);
+        ev.extend(l.g.player_turn(l.host));
         self.guest_apply(ev, None);
     }
 
     pub(super) fn guest_moved(&mut self) {
         let p = (self.units[0].x, self.units[0].y);
-        if let Some(l) = self.guest.as_mut() { let ev = l.g.host_moved(p); l.queue.extend(ev); }
+        if let Some(l) = self.guest.as_mut() { let ev = l.g.player_moved(l.host, p); l.queue.extend(ev); }
     }
 }
 

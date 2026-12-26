@@ -51,6 +51,23 @@ def behaviour(group):
     return PVE[group]
 
 
+def summon_rank(group, owners, mid):
+    """Rank of the Technique that calls creature `mid`: the first of these monsters' skills that does. A monster skill's rank
+    is its item's (TbItemInfo.Rank, FightRoleMonsterSkilItem)."""
+    def calls(v):
+        if isinstance(v, dict):
+            if v.get("summon") == mid or (v.get("kind") == "summon" and (v.get("mid") == mid or mid in (v.get("pool") or []))):
+                return True
+            v = list(v.values())
+        return isinstance(v, list) and any(calls(x) for x in v)
+
+    for owner in owners:
+        for skill in behaviour(group).get(str(owner), {}).get("skills", []):
+            if calls(skill):
+                return owner, table("select Rank from TbItemInfo where ClassId=?", skill["id"])[0]
+    raise ValueError("creature %d: no skill of a placed monster calls it" % mid)
+
+
 def summoned(group, ids):
     """Every monster these can call up, the called ones' own calls included."""
     monsters = behaviour(group)
@@ -85,7 +102,40 @@ def kind(mid, stats, subrank):
             "body": body, "prio": [AI, AI], "skills": []}
 
 
+def table(sql, *args):
+    return db.execute(sql, args).fetchone()
+
+
+def summon_stats(mid, owner, level, subrank, skill_rank):
+    """Stats of a summoned Technique creature (TbSummonMonsterFix): BattleFormulaHandler.CalcSummonMonsterInheritProp. A share of its
+    summoner's stats (TbSummonMonsterAdditive x the rank factor, a stat without one counts 0) plus a fixed part (level curve x rank
+    curve x factor). Both use the summoning skill's rank. ASSUMED: the level is the stage's; the Base* divisors are the summoner's."""
+    fix = table("select PropFactors, GroupLevelPropId, RankPropId from TbSummonMonsterFix where EntityId=?", mid)
+    add = table("select RankGroup, PropAdditions from TbSummonMonsterAdditive where ClassId=?", mid)
+    factors, group_prop, rank_prop = json.loads(fix[0]), fix[1], fix[2]
+    lp = table("select LevelPropId from TbEntityPropGroupLevelInfo where GroupId=? and SubRank=?", group_prop, subrank)[0]
+    curve = S.CURVES[(lp, min(level, S.TOP.get(lp, level)))]
+    rank = S.CURVES.get((rank_prop, min(skill_rank, S.TOP.get(rank_prop, skill_rank))), {})
+    rank_add = json.loads(table("select PropFactors from TbSummonRankAdditiveFactor where RankGroup=? and Rank=?", add[0], skill_rank)[0])
+    out = {p: (v if p.startswith("Base") else 0.0) for p, v in owner.items()}
+    for p, share in json.loads(add[1]).items():
+        out[p] = share / 10000 * owner.get(p, 0) * rank_add.get(p, 0) / 10000
+    for p, f in factors.items():
+        v = curve.get(p, 0) * rank.get(p, 10000) / 10000 * f / 10000
+        out[p] = out.get(p, 0) + (v / 10000 if p in S.FLOAT else v)
+    cfg = table("select PropCfg from TbMonsterGroupInfo where MonsterId=? order by GroupNo", mid)
+    out["MoveDist"] = json.loads(cfg[0])["PropFactors"].get("MoveDist", 40000) / 10000
+    return out
+
+
 def stage(sid, at_level=None):
+    if at_level is not None and at_level != int(at_level):          # a server level between two: the monsters' stats lie on the line (facts AF011)
+        (a, ground, start), (b, _, _) = stage(sid, int(at_level)), stage(sid, int(at_level) + 1)
+        w = at_level - int(at_level)
+        for x, y in zip(a["kinds"], b["kinds"]):
+            x["stats"] = {k: v + (y["stats"][k] - v) * w for k, v in x["stats"].items()}
+        a["level"] = at_level
+        return a, ground, start
     level, subrank, group, waves = S.stage(sid, ARRAYS, at_level)
     game, layout, own, own_limit, rounds = db.execute("select GameId, WaveArrayIds, IsPlayerRoundLimit, PlayerRoundLimit, MaxRound "
                                                       "from TbStageInfo where Id=?", (sid,)).fetchone()
@@ -106,7 +156,12 @@ def stage(sid, at_level=None):
         raise ValueError("a placed monster has no health in the tables")
     summons, left_out = {}, []
     for mid in summoned(group, [s[0] for s in spots]):
-        stats = S.stats(mid, group if (mid, group) in S.MONSTERS else 0, subrank, int(level))          # caller's level
+        if table("select 1 from TbSummonMonsterFix where EntityId=?", mid):
+            owner, skill_rank = summon_rank(group, [s[0] for s in spots], mid)          # the first placed monster that calls it (assumed)
+            sub = db.execute("select SubRank from TbStageInfo where Id=?", (sid,)).fetchone()[0]
+            stats = summon_stats(mid, kinds[next(u["kind"] for u, s in zip(units, spots) if s[0] == owner)]["stats"], int(level), sub, skill_rank)
+        else:
+            stats = S.stats(mid, group if (mid, group) in S.MONSTERS else 0, subrank, int(level))          # caller's level
         if stats.get("MaxHp", 0) <= 0:          # its stats are not in the monster tables: the engine counts it and leaves it out
             left_out.append(mid)
             continue
@@ -114,6 +169,9 @@ def stage(sid, at_level=None):
         kinds.append(kind(mid, stats, subrank))
     out = {"id": sid, "kinds": kinds, "units": units, "level": int(level), "waves": len(waves), "group": group, "spots": spots}
     out["limit"] = own_limit if own else rounds          # -1: the stage has none
+    status, out["type"] = db.execute("select Status, Type from TbStageInfo where Id=?", (sid,)).fetchone()
+    if status:
+        out["stage_set"] = status          # the engines apply this stage's rules (rules.stage_sets) on their own
     if own:
         out["own_turns"] = True          # the limit counts your own turns, not fight-wide rounds
     if summons:
@@ -135,7 +193,8 @@ def write(t, sid, path, at_level=None):
     st, ground, start = stage(sid, at_level)
     data = dict(t, ground=ground, stages={"stage %d" % sid: st})
     data["player"] = dict(t["player"], pos=start)
-    data["formula"] = dict(t["formula"], monster_level=st["level"])
+    data["formula"] = dict(t["formula"], monster_level=int(st["level"]))
+    data["ai"] = dict(t["ai"], **{k: B.battle["Ai"][k] for k in ("CureSkillAiPriorityId", "CureSkillLastAiPriorityId")})          # where heals are cast from
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, separators=(",", ":"))
 
@@ -179,7 +238,7 @@ def main(args):
     for arg in args:
         sid, _, level = arg.partition("@")
         try:
-            write(t, int(sid), os.path.join(DATA, "stages", "%s.json" % sid), int(level) if level else None)
+            write(t, int(sid), os.path.join(DATA, "stages", "%s.json" % sid), float(level) if level and "." in level else int(level) if level else None)
             print("wrote data\\stages\\%s.json" % sid)
         except (KeyError, ValueError, TypeError) as e:
             print("stage %s cannot be built: %s: %s" % (sid, type(e).__name__, e))

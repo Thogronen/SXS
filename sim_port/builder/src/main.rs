@@ -10,6 +10,7 @@ mod economy;
 mod event_export;
 mod events;
 mod fight_rules;
+mod fighter;
 mod partner_rewards;
 mod pet_roll;
 mod regions;
@@ -216,12 +217,17 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
         put("astral_ladder", astral_ladder(w));
         put("gap", fight_rules::gap(w));
         put("chests", chests::chests(w));
+        put("home_rewards", chests::home_rewards(w));
+        put("crops", chests::crops(w));
         put("pet_roll", pet_roll::pet_roll(w));
         let names: Vec<(i64, String)> = partners.iter().map(|p| (p.1, p.2.clone())).collect();
         put("partner_rewards", partner_rewards::partner_rewards(w, &names));
         let mut awards = achievements::level_achievements(w).arr().to_vec();
         awards.extend(achievements::growth_funds(w));
         put("level_achievements", Val::Arr(awards));
+        put("counter_achievements", achievements::counter_achievements(w));
+        put("demon", economy::demon_battlefield(w));
+        put("daily_events", economy::daily_events(w));
         put("home_visitors", economy::home_visitors(w));
         put("weekly_tasks", events::weekly_tasks(w, &seasons));
         put("partner_achievements", achievements::partner_achievements(w, &names));
@@ -450,10 +456,9 @@ fn gems(w: &World) -> Val {
     ])
 }
 
-/// Gems a day of Joint Strike pays: every damage step of a phase's daily list (assumed all reached), weighted by the
-/// phases' days, and the boxes of its first three wave records each phase (assumed that far).
+/// Gems a day Split Mirage (JointStrike) pays on top of its daily step list (economy::daily_events): the boxes of the
+/// first three wave records of each phase (assumed that far), spread over the phases' days.
 fn joint_gems(w: &World) -> Val {
-    let steps = w.d.t("TbStepAwardInfo");
     let pools = w.d.t("TbRewardRuleInfo");
     let gem = |id: i64| (5001..=5715).contains(&id) || (6450..=6454).contains(&id) || (51001..=51015).contains(&id);
     let drawn = |rule: i64| -> Vec<(i64, f64)> {
@@ -467,9 +472,6 @@ fn joint_gems(w: &World) -> Val {
     for p in &phases.rows {
         let open = p.get("OpenDays").i() as f64;
         days += open;
-        for s in steps.rows.iter().filter(|s| s.get("Index").i() == p.get("DailyStepAwardId").i()) {
-            for (item, n) in drawn(s.get("RewardId").i()) { *got.entry(item).or_insert(0.0) += n * open; }
-        }
         let waves = p.get("RecordWavesToAwards");
         let mut records: Vec<(i64, Val)> = waves.obj().iter().map(|(k, v)| (k.parse().unwrap_or(0), v.clone())).collect();
         records.sort_by_key(|x| x.0);
@@ -510,7 +512,7 @@ fn relic_fight(w: &World) -> Val {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let usage = || {
-        eprintln!("usage: sxs-builder build <data root> <out.json> [--rules <rules.json>] [--cached-regions] [--python-parity]\n       sxs-builder events <data root> <today yyyy-mm-dd> <out.json>\n       sxs-builder compare <a.json> <b.json>");
+        eprintln!("usage: sxs-builder build <data root> <out.json> [--rules <rules.json>] [--cached-regions] [--python-parity]\n       sxs-builder events <data root> <today yyyy-mm-dd> <out.json>\n       sxs-builder fighter <data root> <account.json> [unit.json]\n       sxs-builder compare <a.json> <b.json>");
         ExitCode::from(2)
     };
     match args.first().map(|s| s.as_str()) {
@@ -533,6 +535,22 @@ fn main() -> ExitCode {
                 println!("{same} of {} top-level blocks match", a.obj().len());
             }
             ExitCode::from((d.bad > 0) as u8)
+        }
+        Some("fighter") if args.len() == 3 || args.len() == 4 => {
+            let world = World::load(data::Data::new(PathBuf::from(&args[1])));
+            let account = val::parse(&std::fs::read_to_string(&args[2]).unwrap_or_else(|e| panic!("cannot read {}: {e}", args[2])));
+            print!("{}", fighter::report(&world, &account));
+            if let Some(out) = args.get(3) {
+                let unit = fighter::unit(&world, &account, &fighter::build(&world, &account).0);
+                std::fs::write(out, unit).unwrap_or_else(|e| panic!("cannot write {out}: {e}"));
+            }
+            ExitCode::SUCCESS
+        }
+        Some("sources") if args.len() == 3 => {
+            let world = World::load(data::Data::new(PathBuf::from(&args[1])));
+            let account = val::parse(&std::fs::read_to_string(&args[2]).unwrap_or_else(|e| panic!("cannot read {}: {e}", args[2])));
+            print!("{}", fighter::sources_json(&world, &account));
+            ExitCode::SUCCESS
         }
         Some("events") if args.len() == 4 => {
             let root = PathBuf::from(&args[1]);

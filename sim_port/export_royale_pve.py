@@ -75,7 +75,6 @@ total = 0
 for g in groups:
     R.GROUP_NO = g
     R.MONSTERS.clear()
-    R.PRIO.clear()
     ids = [i for (i,) in R.db.execute("select distinct MonsterId from TbMonsterGroupInfo where GroupNo=? order by 1", (g,))]
     for mid in ids:
         R.UNMODELLED.clear()
@@ -92,6 +91,7 @@ for g in groups:
     total += len(R.MONSTERS)
     write("g%d.json" % g, {"level": 0, "ground": [], "groups": {}, "buffs": {}, "unmodelled": {},
                            "keep_away": R.AI["HasEnemyRoundDistanceAfterKeepAway"],
+                           "preferred_distance": R.AI["PreferredDistance"], "too_close_penalty": R.AI["TooClosePenalty"],
                            "monsters": {str(k): v for k, v in R.MONSTERS.items()},
                            "prio": {str(k): v for k, v in R.PRIO.items()}})
 coverage["not_in_group_table"] = [i for (i,) in R.db.execute(

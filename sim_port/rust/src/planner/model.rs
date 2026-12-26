@@ -89,7 +89,9 @@ pub struct Season { pub num: u32, pub sub: String, pub start: u32, pub end: u32,
 pub struct GearDrop { pub e: Equip, pub level: i64, pub cap: i64, pub quality: String }
 pub struct Dungeon { pub map: i64, pub pieces: Vec<GearDrop>, pub per_day: f64,
     /// what one melted spare piece gives
-    pub melt: Vec<(i64, f64)>, pub ore: Vec<(i64, f64)> }
+    pub melt: Vec<(i64, f64)>, pub ore: Vec<(i64, f64)>,
+    /// Power and rank the run asks for (0 and "" where the island is enough), free runs a day and runs that can be held
+    pub rating: f64, pub rank: String, pub runs: f64, pub hold: f64 }
 
 pub struct HuntGood { pub level: usize, pub item: i64, pub count: f64, pub price: f64 }
 /// `tiers`: energy spent in the hunt that opens each; `daily` energy a day and `once` per hunt, from its tasks.
@@ -98,7 +100,7 @@ pub struct Hunt { pub day: u32, pub days: u32, pub item: i64, pub daily: f64, pu
 pub struct Dish { pub id: i64, pub recipe: i64, pub mats: Vec<(i64, f64)>, pub props: Vec<(String, f64)>, pub tiers: Vec<(u32, f64)> }
 
 /// A companion partner and what opens it (T: TbNpcInfo.CanMeetCondition): a map and player level, or journals.
-pub struct Unlock { pub name: String, pub curve: i64, pub map: i64, pub level: u32, pub item: i64, pub count: f64 }
+pub struct Unlock { pub name: String, pub curve: i64, pub map: i64, pub level: u32, pub item: i64, pub count: f64, pub pref: i64 }
 
 /// The Fantomon chest (T: TbChestInfo, TbRewardRuleInfo, TbRandomRewardInfo, TbPetInfo): one `item` a pull from
 /// player `level`. Every `every`th pull has its own guarantees.
@@ -114,6 +116,33 @@ pub struct PartnerReward { pub name: String, pub level: u32, pub map: i64, pub r
 /// A reward for reaching a level: `level` of the player (no `partner`) or of that partner's affinity, again every
 /// `step` levels up to `times` times (T: TbAchievementRawInfo).
 pub struct LevelAward { pub partner: Option<String>, pub level: u32, pub step: u32, pub times: u32, pub items: Vec<(i64, f64)> }
+
+/// One class of a line (T: TbProfessionBaseInfo, TbProfessionLevelCostInfo, TbNpcInfo).
+pub struct ClassStep {
+    pub id: String,
+    pub name: String,
+    /// (level, badge cost)
+    pub cost: Vec<(u32, f64)>,
+    /// skills in the class pool
+    pub pool: f64,
+    /// levels in the class before and across the line that taking this one asks
+    pub gate: (u32, u32),
+    /// (map, region) of the tutor
+    pub tutor: Option<(i64, i64)>,
+}
+
+fn class_step(x: &Json) -> ClassStep {
+    let gate = x.get("gate").arr();
+    let tutor = x.get("tutor").arr();
+    ClassStep {
+        id: x.get("id").s().to_string(),
+        name: x.get("name").s().to_string(),
+        cost: x.get("cost").arr().iter().map(|x| (x.arr()[0].f() as u32, x.arr()[1].f())).collect(),
+        pool: x.get("pool").f(),
+        gate: (gate[0].f() as u32, gate[1].f() as u32),
+        tutor: (tutor.len() == 2).then(|| (tutor[0].f() as i64, tutor[1].f() as i64)),
+    }
+}
 
 pub struct Model {
     pub level_awards: Vec<LevelAward>,
@@ -158,9 +187,17 @@ pub struct Model {
     pub prayer_kinds: Vec<(f64, f64, usize)>,
     pub shard_drop: f64,
     /// guild shop lines (item, count, price, stock a week) and free Guild Tokens a day
-    pub guild: Vec<(i64, f64, f64, u32)>,
+    pub guild: Vec<Vec<(i64, f64, f64, u32)>>,
     pub guild_tokens: f64,
+    /// Guild Tokens from a day of guild work, [(item, count)] a week from guild war, paid donations [(Dawnium, tokens)]
+    pub guild_work: f64,
+    pub guild_war: Vec<(i64, f64)>,
+    pub donations: Vec<(f64, f64)>,
     pub arena_daily: Vec<(i64, f64)>,
+    /// the home's animals and leaf piles in a day, expected
+    pub home_rewards: Vec<(i64, f64)>,
+    /// what one seed, chick or sheep of a guild plot brings, expected
+    pub crops: std::collections::BTreeMap<i64, Vec<(i64, f64)>>,
     pub arena_goods: Vec<(i64, f64, f64, u32)>,
     /// event claims: (season, or 0 for server days; day; items)
     pub events: Vec<(u32, u32, Vec<(i64, f64)>)>,
@@ -218,12 +255,18 @@ pub struct Model {
     pub sand_ach: Vec<(f64, Vec<(i64, f64)>)>,
     /// (own highest Power, rewards)
     pub power_ach: Vec<(f64, Vec<(i64, f64)>)>,
-    /// [Mage, Sorcerer]: (level, badge cost) and skills in the class pool
-    pub class_cost: [Vec<(u32, f64)>; 2],
-    pub class_pool: [f64; 2],
+    /// (counter, first threshold, repeat step, repeat count, rewards): achievements on counted things
+    /// Demon Battlefield: per track (map, region to clear or -1, rank), and every layer (track, Power, rewards)
+    /// Crucible of Hieromon then Split Mirage: (regions any one of which opens it, per rank its phases: days open,
+    /// daily rewards)
+    pub daily_events: Vec<(Vec<(i64, i64)>, Vec<(String, Vec<(u32, Vec<(i64, f64)>)>)>)>,
+    pub demon_gates: Vec<(i64, i64, String)>,
+    pub demon_layers: Vec<(usize, f64, Vec<(i64, f64)>)>,
+    pub counter_ach: Vec<(String, f64, f64, f64, Vec<(i64, f64)>)>,
+    /// every class line, keyed by its second class (Shushi, Xianzhe, Huwei, Doushi)
+    pub lines: Vec<(String, Vec<ClassStep>)>,
     /// (class level, total class level) to open the second and third class
     pub gate2: (u32, u32),
-    pub gate3: (u32, u32),
     pub journals: HashMap<i64, f64>,
     /// gift item -> affinity it gives
     pub gifts: HashMap<i64, f64>,
@@ -290,6 +333,14 @@ fn pairs_list(j: &Json) -> HashMap<i64, f64> { j.arr().iter().map(|x| (x.arr()[0
 pub struct TableRules {
     /// object XP at sub-rank multiplier 1
     pub object_xp: f64,
+    /// Destiny exploration's Lost Goddess Statue: chance per Destiny Fruit, and the average stats of one visit
+    pub statue_per_throw: f64,
+    pub statue_stats: Stats,
+    /// throws that guarantee one (0 = none), the token that summons one, and character levels / skill ranks per visit
+    pub statue_pity: f64,
+    pub statue_token: i64,
+    pub statue_level_up: f64,
+    pub statue_skill_up: f64,
     /// props whose Power score is scaled by level, the curve used at each rank, and the curves
     scale_props: HashSet<String>,
     scale_by_rank: Vec<i64>,
@@ -350,6 +401,12 @@ fn table_rules(t: &Json) -> TableRules {
     let pet = t.get("pet");
     TableRules {
         object_xp: t.get("object_xp").f(),
+        statue_per_throw: t.get("statue").get("per_throw").f(),
+        statue_stats: t.get("statue").get("stats").fmap(),
+        statue_pity: t.get("statue").get("pity").f(),
+        statue_token: t.get("statue").get("token").f() as i64,
+        statue_level_up: t.get("statue").get("level_up").f(),
+        statue_skill_up: t.get("statue").get("skill_up").f(),
         scale_props: strs(s.get("props")).into_iter().collect(),
         scale_by_rank: s.get("by_rank").arr().iter().map(|x| x.f() as i64).collect(),
         scale_nums: s.get("nums").obj().iter().map(|(k, v)| (num(k), nums(v))).collect(),
@@ -363,6 +420,8 @@ fn table_rules(t: &Json) -> TableRules {
 }
 
 fn drop_piece(j: &Json) -> GearDrop { GearDrop { e: equip(j), level: j.get("level").f() as i64, cap: j.get("cap").f() as i64, quality: j.get("quality").s().into() } }
+/// One gear piece in the export's shape (a player's own, entered through the guide).
+pub(crate) fn gear_piece(j: &Json) -> GearDrop { drop_piece(j) }
 fn cond(j: &Json) -> Cond {
     match j.get("k").s() {
         "true" => Cond::True,
@@ -409,7 +468,7 @@ fn load(d: &Json) -> Model {
     let region_index = regions.iter().enumerate().map(|(i, r)| ((r.map, r.r), i)).collect();
     let mut companions = HashMap::new();
     let mut companion_curve = HashMap::new();
-    let unlock: Vec<Unlock> = d.get("unlock").arr().iter().map(|x| { let a = x.arr(); Unlock { name: a[0].s().to_string(), curve: a[1].f() as i64, map: a[2].f() as i64, level: a[3].f() as u32, item: a[4].f() as i64, count: a[5].f() } }).collect();
+    let unlock: Vec<Unlock> = d.get("unlock").arr().iter().map(|x| { let a = x.arr(); Unlock { name: a[0].s().to_string(), curve: a[1].f() as i64, map: a[2].f() as i64, level: a[3].f() as u32, item: a[4].f() as i64, count: a[5].f(), pref: a.get(6).map_or(-1, |v| v.f() as i64) } }).collect();
     for (m, list) in d.get("companions").obj() {
         let v: Vec<(String, i64)> = list.arr().iter().map(|x| (x.arr()[0].s().to_string(), x.arr()[1].f() as i64)).collect();
         for (n, c) in &v { companion_curve.insert(n.clone(), *c); }
@@ -510,12 +569,17 @@ fn load(d: &Json) -> Model {
         }).collect(),
         events: d.get("events").arr().iter().map(|e| { let a = e.arr(); (a[0].f() as u32, a[1].f() as u32,
             a[2].arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect()) }).collect(),
-        guild: d.get("guild").get("goods").arr().iter().map(|x| { let a = x.arr(); (a[0].f() as i64, a[1].f(), a[2].f(), a[3].f() as u32) }).collect(),
+        guild: d.get("guild").get("goods").arr().iter().map(|lv| lv.arr().iter().map(|x| { let a = x.arr(); (a[0].f() as i64, a[1].f(), a[2].f(), a[3].f() as u32) }).collect()).collect(),
         guild_tokens: d.get("guild").get("tokens_a_day").f(),
+        guild_work: d.get("guild").get("work_a_day").f(),
+        guild_war: d.get("guild").get("war_a_week").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect(),
+        donations: d.get("guild").get("donations").arr().iter().map(|x| (x.arr()[0].f(), x.arr()[1].f())).collect(),
         pieces: d.get("prayer").get("pieces").arr().iter().map(|x| x.f()).collect(),
         prayer_kinds: d.get("prayer").get("kinds").arr().iter().map(|x| { let a = x.arr(); (a[0].f(), a[1].f(), a[2].f() as usize) }).collect(),
         shard_drop: d.get("prayer").get("shard_drop").f(),
         arena_daily: d.get("arena").get("daily").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect(),
+        crops: d.get("crops").obj().iter().map(|(k, v)| (num(k), v.arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect())).collect(),
+        home_rewards: d.get("home_rewards").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect(),
         arena_goods: d.get("arena").get("goods").arr().iter().map(|x| { let a = x.arr(); (a[0].f() as i64, a[1].f(), a[2].f(), a[3].f() as u32) }).collect(),
         offers: home_rolls(d.get("dawnium_offers").arr().iter().map(|o| {
             let kind = o.get("kind").s().to_string();
@@ -601,7 +665,8 @@ fn load(d: &Json) -> Model {
         gear_afk: d.get("gear_sources").get("afk").obj().iter().map(|(k, v)| (k.clone(), v.arr().iter()
             .map(|x| { let a = x.arr(); (a[0].f() as usize, drop_piece(&a[1]), a[2].f()) }).collect())).collect(),
         gear_dungeons: d.get("gear_sources").get("dungeons").arr().iter().map(|x| Dungeon { map: x.get("map").f() as i64,
-            pieces: x.get("pieces").arr().iter().map(drop_piece).collect(), per_day: x.get("per_day").f(), ore: pairs(x.get("ore")), melt: pairs(x.get("melt")) }).collect(),
+            pieces: x.get("pieces").arr().iter().map(drop_piece).collect(), per_day: x.get("per_day").f(), ore: pairs(x.get("ore")), melt: pairs(x.get("melt")),
+            rating: x.get("rating").f(), rank: x.get("rank").s().into(), runs: x.get("runs").f(), hold: x.get("hold").f() }).collect(),
         gear_melt: d.get("gear_sources").get("melt").obj().iter().map(|(k, v)| (k.clone(), pairs(v))).collect(),
         rules: d.get("rules").clone(),
         starter: d.get("gear").get("starter").arr().iter().map(equip).collect(),
@@ -618,10 +683,8 @@ fn load(d: &Json) -> Model {
             .collect(),
         island: d.get("island").arr().iter().map(|x| { let a = x.arr(); Offer { map: a[0].f() as i64, coin: a[1].f() as i64,
             unlock_spent: a[2].f(), item: a[3].f() as i64, count: a[4].f(), price: a[5].f(), stock: a[6].f() as u32 } }).collect(),
-        class_cost: ["Fashi", "Shushi"].map(|n| d.get("classes").get(n).get("cost").arr().iter().map(|x| (x.arr()[0].f() as u32, x.arr()[1].f())).collect()),
-        class_pool: ["Fashi", "Shushi"].map(|n| d.get("classes").get(n).get("pool").f()),
+        lines: d.get("classes").get("lines").obj().iter().map(|(line, steps)| (line.clone(), steps.arr().iter().map(class_step).collect())).collect(),
         gate2: { let a = d.get("classes").get("gate2").arr(); (a[0].f() as u32, a[1].f() as u32) },
-        gate3: { let a = d.get("classes").get("gate3").arr(); (a[0].f() as u32, a[1].f() as u32) },
         gifts: d.get("gifts").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect(),
         journals: d.get("journals").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f())).collect(),
         vault: d.get("vault").obj().iter().map(|(k, v)| (k.to_string(), (v.arr()[0].f(), v.arr()[1].f(), v.arr()[2].f()))).collect(),
@@ -629,6 +692,11 @@ fn load(d: &Json) -> Model {
             std: a[3].f(), min: a[4].f(), max: a[5].f(), opens: a[6].f() as u32, rank_locked: a[7].f() > 0.0, fixed: a[8].f() > 0.0 } }).collect(),
         tax: d.get("market").get("tax").arr().iter().map(|x| { let a = x.arr(); (a[0].f(), a[1].f(), a[2].f(), a[3].f()) }).collect(),
         power_ach: d.get("power_ach").arr().iter().map(|x| (x.arr()[0].f(), x.arr()[1].arr().iter().map(|y| (y.arr()[0].f() as i64, y.arr()[1].f())).collect())).collect(),
+        daily_events: d.get("daily_events").arr().iter().map(|x| (x.arr()[0].arr().iter().map(|p| (p.arr()[0].f() as i64, p.arr()[1].f() as i64)).collect(),
+            x.arr()[1].arr().iter().map(|r| (r.arr()[0].s().into(), r.arr()[1].arr().iter().map(|p| (p.arr()[0].f() as u32, pairs(&p.arr()[1]))).collect())).collect())).collect(),
+        demon_gates: d.get("demon").get("gates").arr().iter().map(|x| (x.arr()[0].f() as i64, x.arr()[1].f() as i64, x.arr()[2].s().into())).collect(),
+        demon_layers: d.get("demon").get("layers").arr().iter().map(|x| (x.arr()[0].f() as usize, x.arr()[1].f(), pairs(&x.arr()[2]))).collect(),
+        counter_ach: d.get("counter_achievements").arr().iter().map(|x| { let a = x.arr(); (a[0].s().into(), a[1].f(), a[2].f(), a[3].f(), a[4].arr().iter().map(|y| (y.arr()[0].f() as i64, y.arr()[1].f())).collect()) }).collect(),
         sand_ach: d.get("sand_ach").arr().iter().map(|x| (x.arr()[0].f(), x.arr()[1].arr().iter().map(|y| (y.arr()[0].f() as i64, y.arr()[1].f())).collect())).collect(),
         carts: { let t = crate::json::parse(include_str!("../../../data/planner_tables.json"));
             (3..10).map(|i| t.get("carts").get(&i.to_string()).arr().iter().map(|x| { let a = x.arr();

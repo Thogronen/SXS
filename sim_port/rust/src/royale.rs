@@ -39,6 +39,7 @@ pub const DEFAULT_BUFFS: [i32; 5] = [12, 15, 1131, 1102, 1112];
 enum Kind { Area, Random, Summon, Trap }
 
 struct Hit {
+    ally: i32, others: bool, heal: f64, convert: f64,   // for the caster's own side: 1 every one in the area, 2 the most hurt
     timed: bool,                               // a ground item only its own turn sets off
     no_repeat: bool, need_target: bool,        // random picks: the game's placement flags
     kind: Kind, src: bool, cells: Vec<P>, f: f64, leech: f64, statuses: Vec<usize>, child: Vec<usize>,
@@ -57,7 +58,7 @@ struct Skill { cd: i32, limit: i32, range: Vec<P>, own: bool, pos: bool, moves: 
 struct StatusDef {
     id: i32, rounds: i32, stacks: i32, pct: f64, to_self: bool, mods: Vec<(String, f64)>, start: Vec<usize>, start_times: i32,
     on_stack_n: i32, on_stack: Vec<usize>, falloff: f64, falloff_max: i32, counter: Vec<usize>,
-    init: i32, only: Vec<i32>, consume: bool, shed: bool, immobile: bool, seal: bool, shield: f64, delay: f64,
+    init: i32, only: Vec<i32>, consume: bool, on_block: bool, shed: bool, immobile: bool, seal: bool, shield: f64, delay: f64,
     on_move: Vec<usize>, unlock: Vec<usize>,
 }
 
@@ -97,7 +98,7 @@ impl Buff {
 pub struct Data {
     buffs: HashMap<i32, Buff>,
     ground: Vec<bool>, groups: HashMap<i32, Vec<(i32, i32, i32)>>, monsters: HashMap<i32, Monster>, skills: Vec<Skill>,
-    statuses: Vec<StatusDef>, prio: HashMap<i32, Vec<String>>, keep_away: i32, unmodelled: HashMap<String, Vec<String>>,
+    statuses: Vec<StatusDef>, prio: HashMap<i32, Vec<String>>, keep_away: i32, prefer: (f64, f64), unmodelled: HashMap<String, Vec<String>>,
 }
 
 fn strings(j: &Json) -> Vec<String> { j.arr().iter().map(|x| x.s().to_string()).collect() }
@@ -119,7 +120,8 @@ impl Data {
             hits: b.get("hits").arr().iter().map(|h| (h.get("cells").pairs(), h.get("f").f(), h.get("flat").f(), h.get("el").i())).collect(),
         })).collect();
         let keep_away = j.get("keep_away").i();
-        let mut d = Data { buffs, ground, groups, monsters: HashMap::new(), skills: vec![], statuses: vec![], prio, keep_away, unmodelled };
+        let prefer = (j.get("preferred_distance").f(), j.get("too_close_penalty").f());
+        let mut d = Data { buffs, ground, groups, monsters: HashMap::new(), skills: vec![], statuses: vec![], prio, keep_away, prefer, unmodelled };
         for (mid, m) in j.get("monsters").obj() {
             let s = m.get("stats");
             let pc = |k: &str| s.get(k).f() / 10000.0;
@@ -179,7 +181,7 @@ impl Data {
         let after = j.get(key).arr().iter().map(|s| self.skill(s)).collect();
         let fuse = if kind == Kind::Trap { j.get("end").arr().iter().map(|s| self.skill(s)).collect() } else { vec![] };
         let flag = |k: &str| j.has(k) && j.get(k).b();
-        Hit { timed: flag("timed"), no_repeat: flag("no_repeat"), need_target: flag("need_target"), kind, enter: !j.has("enter") || j.get("enter").b(), once: j.has("once") && j.get("once").b(), t: if j.has("t") { j.get("t").f() } else { 0.0 }, direct: j.has("direct") && j.get("direct").b(), rates: j.get("rates").arr().iter().map(|x| x.f()).collect(), src: j.get("src").b(), cells: j.get("cells").pairs(), f: j.get("f").f(), leech: j.get("leech").f(), statuses, child,
+        Hit { ally: j.get("ally").i(), others: flag("others"), heal: j.get("heal").f(), convert: j.get("convert").f(), timed: flag("timed"), no_repeat: flag("no_repeat"), need_target: flag("need_target"), kind, enter: !j.has("enter") || j.get("enter").b(), once: j.has("once") && j.get("once").b(), t: if j.has("t") { j.get("t").f() } else { 0.0 }, direct: j.has("direct") && j.get("direct").b(), rates: j.get("rates").arr().iter().map(|x| x.f()).collect(), src: j.get("src").b(), cells: j.get("cells").pairs(), f: j.get("f").f(), leech: j.get("leech").f(), statuses, child,
             subs, mid: j.get("mid").i(), spots: j.get("spots").pairs(), rounds: j.get("rounds").i(), after, fuse,
             chain: if j.has("chain") { j.get("chain").i() } else { 0 },
             pool: if j.has("pool") { j.get("pool").arr().iter().map(|x| x.i()).collect() } else { vec![] } }
@@ -196,6 +198,7 @@ impl Data {
         s.on_stack = st.get("skills").arr().iter().map(|x| self.skill(x)).collect();
         if j.has("falloff") { let a = j.get("falloff").arr(); s.falloff = a[0].f(); s.falloff_max = a[1].i(); }
         if j.has("counter") { s.counter = vec![self.skill(j.get("counter"))]; }
+        s.on_block = j.has("on_block") && j.get("on_block").b();
         s.init = if j.has("init") { j.get("init").i().max(1) } else { 1 };
         if j.has("only") { s.only = j.get("only").arr().iter().map(|x| x.i()).collect(); }
         let flag = |k: &str| j.has(k);
@@ -249,16 +252,12 @@ impl Data {
 
 // ---------------------------------------------------------------- rules
 #[derive(Clone)]
-pub struct Rules { on: HashMap<i32, Buff>, arc: f64, blaze: f64 }
+pub struct Rules { on: HashMap<i32, Buff> }
 
 impl Rules {
-    /// Trigger chances come from the tables, except Electric Arc and Blazing Burst: MEASURED (65 and 158 procs in 3119
-    /// hits) unless `table` asks for the table values.
-    pub fn new(data: &Data, buffs: &[i32], table: bool) -> Rules {
-        let on: HashMap<i32, Buff> = buffs.iter().filter_map(|i| data.buffs.get(i).map(|b| (*i, b.clone()))).collect();
-        let pick = |i: i32, measured: f64| on.get(&i).map_or(0.0, |b| if table { b.rate() } else { measured });
-        let (arc, blaze) = (pick(1102, 0.021), pick(1112, 0.051));
-        Rules { on, arc, blaze }
+    /// Trigger chances come from the tables.
+    pub fn new(data: &Data, buffs: &[i32]) -> Rules {
+        Rules { on: buffs.iter().filter_map(|i| data.buffs.get(i).map(|b| (*i, b.clone()))).collect() }
     }
     fn get(&self, i: i32) -> Option<&Buff> { self.on.get(&i) }
     fn val(&self, i: i32, k: &str) -> f64 { self.on.get(&i).map_or(0.0, |b| b.val(k)) }
@@ -294,7 +293,7 @@ struct Fight<'a> {
     probe: Option<(P, P)>,                              // test aid: a recorded (stand, aim) to rank
     probed: (Option<[i64; 8]>, [i64; 8], Vec<String>),  // its key, the best key, the rule names
     ties: Vec<(P, P)>,                                  // test aid: every equal-best (stand, aim) of the last probed choice
-    sink: Option<usize>,                                // guest fight: the unit whose hits are handed back
+    sink: Option<usize>,                                // guest fight: units below this number stand in for players; hits on them are handed back
     events: Vec<Event>,                                 // guest fight: what happened, for the host
     mv_over: Option<i32>,                               // guest fight: steps the host allows this turn
 }
@@ -342,7 +341,7 @@ impl<'a> Fight<'a> {
             self.units[u].cut = cut;
         }
         self.place(u, pos);
-        if self.sink.is_some() && owner.is_some() { self.events.push(Event::Spawn { k: u - 1, mid, pos }); }
+        if let Some(n) = self.sink { if owner.is_some() { self.events.push(Event::Spawn { k: u - n, mid, pos }); } }
         u
     }
 
@@ -370,10 +369,9 @@ impl<'a> Fight<'a> {
         None
     }
 
-    /// Positions reachable in `budget` steps: allies can be walked through, nobody can be stood on.
+    /// Positions reachable in `budget` steps: anyone can be walked through, nobody can be stood on.
     fn reachable(&self, u: usize, budget: i32) -> Vec<(P, i32)> {
         let start = self.units[u].pos;
-        let side = self.units[u].side;
         let body = &self.mon(u).body;
         let mut seen = vec![(start, 0)];
         let mut mark = [false; GN];
@@ -387,8 +385,10 @@ impl<'a> Fight<'a> {
                 let q = add(p, s);
                 if mark[idx(q.0, q.1)] { continue; }
                 let ok = body.iter().all(|c| {
-                    let k = idx(q.0 + c.0, q.1 + c.1);
-                    self.d.ground[k] && (self.occ[k] == 0 || self.units[self.occ[k] as usize - 1].side == side)
+                    // MEASURED: a walker passes through units of either side (recorded attacks made from a square the
+                    // engine could not walk to: 291 of 6963 with only its own side passable, 41 with both); it cannot
+                    // stop on one
+                    self.d.ground[idx(q.0 + c.0, q.1 + c.1)]
                 });
                 if ok { mark[idx(q.0, q.1)] = true; seen.push((q, n + 1)); }
             }
@@ -464,15 +464,15 @@ impl<'a> Fight<'a> {
                 for &s in &x.status { up += self.d.statuses[s].mods.iter().filter(|m| m.0 == "AttackScale").map(|m| m.1).sum::<f64>(); }
             }
         }
-        if self.sink == Some(t) {
+        if self.sink.map_or(false, |n| t < n) {
             if f > 0.0 && a > 0 {
                 let mods = self.state_mods(a);
-                self.events.push(Event::Hit(Landed { by: a - 1, f, el: self.el, sid: self.sid, mods }));
+                self.events.push(Event::Hit(Landed { to: t, by: a - self.hosts(), f, el: self.el, sid: self.sid, mods }));
                 if src == Src::Skill { match self.now { Some(at) => self.later.push((at + EFFECT_DELAY, Later::Hit(a, t, false, false))), None => self.on_hit(a, t, false, false) } }
             }
             return 1.0;
         }
-        boost += self.status_boost(a) - self.modsum(t, "StatusDmgReducePer");
+        boost += self.status_boost(a) + self.modsum(t, "StatusDmgVulnerablePer") - self.modsum(t, "StatusDmgReducePer");
         if src == Src::Skill && !sealed {
             boost += self.eyes as f64 * rules.val(0, "StatusDmgAddPer");
             flat += self.eyes as f64 * rules.val(0, "FixedStatusDmgAdd");
@@ -498,8 +498,9 @@ impl<'a> Fight<'a> {
             blocked = true;
             n /= (1.0 + BLOCK_BASE - am.block_avoid).max(1.0);
         }
-        self.wound(t, n);
-        self.say(|s| format!("    {} takes {:.0}{} ({:.0} left) [{}]", s.label(t), n, if crit { " crit" } else { "" }, s.units[t].hp.max(0.0), s.tag));
+        let held = self.wound(t, n);
+        self.say(|s| format!("    {} takes {:.0}{}{} ({:.0} left) [{}]", s.label(t), n, if crit { " crit" } else { "" },
+            if held > 0.0 { format!(", {held:.0} on shields") } else { String::new() }, s.units[t].hp.max(0.0), s.tag));
         if src == Src::Skill {
             match self.now { Some(at) => self.later.push((at + EFFECT_DELAY, Later::Hit(a, t, crit, blocked))), None => self.on_hit(a, t, crit, blocked) }
         }
@@ -508,7 +509,7 @@ impl<'a> Fight<'a> {
     }
 
     /// Damage past the shields; Void Bubble answers the first fall below half HP.
-    fn wound(&mut self, t: usize, n: f64) {
+    fn wound(&mut self, t: usize, n: f64) -> f64 {
         let max = self.mon(t).hp;
         let rules = self.rules;
         let u = &mut self.units[t];
@@ -529,6 +530,7 @@ impl<'a> Fight<'a> {
                 u.evade_left = 2;
             }
         }
+        a + b
     }
 
     /// Passives that answer lost HP are queued, to act once the hit has landed.
@@ -621,7 +623,8 @@ impl<'a> Fight<'a> {
         // the attacker's buffs
         let buffed = !self.holds(a, |s| s.seal);
         if buffed && crit { self.burst(a, 12, at, Src::Proc); }
-        if buffed && rules.blaze > 0.0 && self.rng.random() < rules.blaze { self.burst(a, 1112, at, Src::Proc); }
+        // TABLE: Blazing Burst and Electric Arc are flagged to answer critical hits only
+        if buffed && crit && self.roll(1112) { self.burst(a, 1112, at, Src::Proc); }
         for b in [7, 21] { if buffed && self.roll(b) { self.burst(a, b, at, Src::Proc); } }
         if buffed && rules.get(28).is_some() {
             self.units[t].marks += 1;
@@ -636,9 +639,9 @@ impl<'a> Fight<'a> {
         self.answer(t, a);
         for s in &mut self.units[t].st { if self.d.statuses[s.def].shed { s.stacks -= 1; } }
         self.units[t].st.retain(|s| s.stacks > 0);
-        if self.holds(t, |s| s.seal) { return self.counters(a, t); }
+        if self.holds(t, |s| s.seal) { return self.counters(a, t, blocked); }
         // the buffs of the one being hit
-        if rules.arc > 0.0 && self.rng.random() < rules.arc { self.chain(t, a); }
+        if crit && self.roll(1102) { self.chain(t, a); }
         if self.units[t].alive {
             if self.roll(1100) { let p = self.units[t].pos; self.burst(t, 1100, p, Src::Counter); }
             if self.roll(1103) {
@@ -650,12 +653,14 @@ impl<'a> Fight<'a> {
             if blocked && rules.get(3).is_some() { let p = self.units[a].pos; self.burst(t, 3, p, Src::Rebound); }
             if rules.get(0).is_some() { self.units[t].eye = (self.units[t].eye + 1).min(10); }
         }
-        self.counters(a, t);
+        self.counters(a, t, blocked);
     }
 
     /// Counter stances from statuses.
-    fn counters(&mut self, a: usize, t: usize) {
-        let counters: Vec<usize> = self.units[t].st.iter().flat_map(|x| self.d.statuses[x.def].counter.iter().copied()).collect();
+    fn counters(&mut self, a: usize, t: usize, blocked: bool) {
+        // TABLE: some stances answer a blocked hit only
+        let counters: Vec<usize> = self.units[t].st.iter().filter(|x| blocked || !self.d.statuses[x.def].on_block)
+            .flat_map(|x| self.d.statuses[x.def].counter.iter().copied()).collect();
         for s in counters { let p = self.units[a].pos; self.proc(t, s, p, 1); }
     }
 
@@ -748,7 +753,9 @@ impl<'a> Fight<'a> {
         let rules = self.rules;
         // Obsession: the fallen one strikes back at its killer
         if let Some(b) = rules.get(1126) {
+            let tag = self.retag(&b.name);
             for &(_, f, flat, el) in &b.hits { self.el = el; self.hurt(t, a, f, flat, Src::Counter); }
+            self.tag = tag;
         }
         // Soul Devour's numbers are (times per round, chance), unlike the other buffs'
         let chance = rules.get(1131).and_then(|b| b.params.get(1)).map_or(0.0, |x| x / 10000.0);
@@ -804,13 +811,17 @@ impl<'a> Fight<'a> {
         let t = if s.to_self { by } else { t };
         if !self.units[t].alive || (s.pct < 1.0 && self.rng.random() >= s.pct) { return; }
         let left = if s.rounds < 0 { i32::MAX } else { s.rounds };
+        let again = self.units[t].st.iter().any(|a| self.d.statuses[a.def].id == s.id);
         let stacks = match self.units[t].st.iter_mut().find(|a| self.d.statuses[a.def].id == s.id) {
             Some(a) => { a.stacks = (a.stacks + s.init.max(1)).min(s.stacks.max(1)); a.left = left; a.by = by; a.stacks }
             None => { let n = s.init.max(1).min(s.stacks.max(1)); self.units[t].st.push(Active { def, stacks: n, left, times: s.start_times, by }); n }
         };
         if s.shield > 0.0 {
             let max = self.mon(t).hp;
-            self.units[t].guard += s.shield * max * SHIELD_SCALE;
+            // the same shield again refreshes it (MEASURED: recorded shields took 4.5% of damage over 31 rounds;
+            // replacing gives 5.2% here, stacking 35%)
+            let n = s.shield * max * SHIELD_SCALE;
+            self.units[t].guard = if again { self.units[t].guard.max(n) } else { self.units[t].guard + n };
             self.units[t].guard_left = if s.rounds < 0 { i32::MAX } else { s.rounds };
         }
         if s.delay > 0.0 { let m = self.mon(t); self.units[t].next += s.delay * 100000.0 / m.speed.max(1.0).sqrt(); }
@@ -904,6 +915,7 @@ impl<'a> Fight<'a> {
             }
             match h.kind {
                 Kind::Area => {
+                    if h.ally > 0 { self.aid(u, sk, h, pos, target, d); continue; }
                     if sk.own { for &s in &h.statuses { self.apply(u, u, s); } continue; }
                     let cells: Vec<P> = self.area(u, h, pos, target, d).collect();
                     self.strike(u, h, cells, src, depth);
@@ -953,6 +965,28 @@ impl<'a> Fight<'a> {
         if outer { self.flush(f64::INFINITY); self.now = None; }
         (self.el, self.sid) = before;
         self.tag = tag;
+    }
+
+    /// Heals, shields and boosts for the caster's side. MEASURED: Ice Shield, Nature's Awakening and the rest reach teammates.
+    fn aid(&mut self, u: usize, sk: &'a Skill, h: &'a Hit, pos: P, target: P, d: usize) {
+        let side = self.units[u].side;
+        let mut cells: Vec<P> = self.area(u, h, pos, target, d).collect();
+        if h.ally == 2 { cells.extend(sk.range.iter().map(|c| add(pos, *c))); }
+        let mut mates: Vec<usize> = (0..self.units.len())
+            .filter(|&o| self.units[o].alive && self.units[o].side == side && !(h.others && o == u) && self.cells(o).any(|c| cells.contains(&c))).collect();
+        if h.ally == 2 {
+            mates.sort_by(|&a, &b| (self.units[a].hp / self.mon(a).hp).total_cmp(&(self.units[b].hp / self.mon(b).hp)));
+            mates.truncate(1);
+        }
+        // MEASURED: a heal is a share of the CASTER's max HP, whoever gets it (all 876 heals recorded in 31 rounds)
+        let heal = h.heal * self.mon(u).hp * CURE_SCALE;
+        for t in mates {
+            let max = self.mon(t).hp;
+            let x = &mut self.units[t];
+            if heal > 0.0 { x.hp = (x.hp + heal).min(max); }
+            if h.convert > 0.0 { let n = x.hp * h.convert; x.hp -= n; x.shield += n; }
+            for &s in &h.statuses { self.apply(u, t, s); }
+        }
     }
 
     /// An enemy is on a ground item. MEASURED: it fires on landing, on being walked onto and at the start of the
@@ -1298,16 +1332,21 @@ impl<'a> Fight<'a> {
         if self.units[u].alive { let p = self.units[u].pos; self.burst(u, 35, p, Src::Proc); }
     }
 
+    /// A turn without an attack walks toward the square whose distance to the nearest enemy (between the units' own
+    /// squares) is closest to the table's PreferredDistance, too close counting TooClosePenalty times; fewest steps
+    /// among equals. The reading is MEASURED: 43% of 586 recorded walks end on that square (the game often stops short).
     fn approach(&mut self, u: usize, budget: i32) {
         let side = self.units[u].side;
-        let foes: Vec<P> = (0..self.units.len()).filter(|&o| self.units[o].alive && self.units[o].side != side).flat_map(|o| self.cells(o)).collect();
-        let body = &self.mon(u).body;
-        let best = self.reachable(u, budget).into_iter().min_by_key(|&(p, n)| {
-            (foes.iter().map(|f| body.iter().map(|b| man(*f, add(p, *b))).min().unwrap()).min().unwrap_or(0), n, p)
-        });
+        let foes: Vec<P> = self.units.iter().filter(|o| o.alive && o.side != side).map(|o| o.pos).collect();
+        let (want, close) = self.d.prefer;
+        let off = |p: P| {
+            let d = foes.iter().map(|f| man(*f, p)).min().unwrap_or(0) as f64;
+            ((if d < want { (want - d) * close } else { d - want }) * 1000.0) as i64
+        };
+        let best = self.reachable(u, budget).into_iter().min_by_key(|&(p, n)| (off(p), n, p));
         if let Some((p, _)) = best {
             let from = self.units[u].pos;
-            if p != from { self.walk(u, p); }
+            if p != from && !foes.is_empty() { self.walk(u, p); }
         }
     }
 

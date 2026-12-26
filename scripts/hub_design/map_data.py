@@ -156,8 +156,32 @@ for i, n, m, p in sxs.execute("select c.Id,i.name,c.Materials,p.PropFactors from
 for i, n, v in ((7520, 'Stir-Fried Cabbage', dict(ATK=1)), (7521, "Adventurer's Special Platter", dict(ATK=1.5)), (7525, 'Anniversary Feast', dict(ATK=2, DEF=2, HP=2, SPD=2)), (7526, 'Imperial Green Zongzi', dict(HP=3)), (7527, 'Gilded Mooncake', dict(ATK=3))):
     c = sxs.execute('select ClassId,RawIcon,Quality from TbItemInfo where ClassId=?', (i,)).fetchone(); DISH.append(dict(id=i, n=n, q=c[2], c=cellof(f'd{i}', art(*c[:2])), v=v, ing=[]))
 for n in GROW: ing(n)      # some are in no recipe, but they still grow somewhere
+# where to get an ingredient (w), as islands and prices: m monsters and g picked up (the game's own item locator, TbItemMapLocationInfo), c commissions, t Trading Post [usual price, for how many], mi the first of those monsters [icon, name], mm the Mysterious Merchant's price, s island shop [island, price, shop level or 0], r the Shop, in Rolla, e event shop
+SLEVEL = {50: 1, 150: 2, 450: 3, 1350: 4}      # the same on every island in region_shop_ingredients.csv; the last two islands are not in it
+def where(n):
+    i = item(next((k for k, v in FIX.items() if v == n), n))[0]; o = {}; q = lambda s: sxs.execute(s, (i,)).fetchall(); loc = q('select Data from TbItemMapLocationInfo where ItemId=?')
+    if loc and (l := json.loads(loc[0][0]))['StageType'] in ('NormalMonster', 'TapHpGrass'): o['m' if l['StageType'] == 'NormalMonster' else 'g'] = [ISLES.index(a['MapClassId']) for a in l['AreaDatas'] if a['MapClassId'] in ISLES]
+    if 'g' not in o and (ru := q("select distinct note from item_flows where item_id=? and source_table='TbMonsterRewardInfo'")):
+        # the monsters themselves; the locator leaves out the very rare Exquisite Meat, but it drops by the same rule as the other meat
+        rule = min(int(re.search(r'rule (\d+)', a)[1]) for a, in ru); ids = sorted({m for m, r in sxs.execute('select MonsterId, RuleIds from TbMonsterRewardInfo') if rule in json.loads(r)})
+        if 'm' not in o: o['m'] = next([ISLES.index(a['MapClassId']) for a in l['AreaDatas'] if a['MapClassId'] in ISLES] for d, in sxs.execute('select Data from TbItemMapLocationInfo') if rule in ((l := json.loads(d)).get('RuleIds') or []))
+        o['mi'] = [cellof(f'mo{ids[0]}', os.path.join(IC, 'monsters', f'{ids[0]}.png')), sxs.execute('select Memo_en from TbMonsterInfo where Id=?', (ids[0],)).fetchone()[0].split()[-1] + 's']
+    c = sorted({int(m[1]) for a, in q("select distinct note from item_flows where item_id=? and role='reward' and note like '%rule 315%'") if (m := re.search(r'rule 315(\d)', a))})
+    if c: o['c'] = c
+    t = q('select StandardPrice, TradeFixedCount from TbTradingPostItemInfo where ClassId=? and IsObsolete=0')
+    if t: o['t'] = list(t[0])
+    for cur, p in q('select Currency, min(OriginalPrice) from TbShopGoodsInfo where ItemId=? group by Currency'):
+        if cur == 1: o['r'] = p
+        elif cur == 3020: o['e'] = 1
+        elif cur == 2: o['mm'] = p      # the Mysterious Merchant (shop 58), in Dawnium
+        elif cur in (11, 12, 13, 14, 18, 19, 21, 22): k = (11, 12, 13, 14, 18, 19, 21, 22).index(cur); o['s'] = [k, p, SLEVEL[p] if k < 6 else 0]
+    return o
+for n in ING: ING[n]['w'] = where(n); ING[n]['w'] or print('no source', n)
 MM = {'portal': 'C_MiniMap_Entry', 'statue': 'C_MiniMap_Goddess', 'small': 'S_MiniMap_Goddess', 'chest': 'C_MiniMap_Box', 'boss': 'S_MiniMap_Monster5', 'elite': 'C_MiniMap_Monster3', 'camp': 'S_MiniMap_Monster2', 'cave': 'S_MiniMap_Cave', 'gold': 'S_MiniMap_TapGold', 'iron': 'S_MiniMap_TapIron', 'sand': 'S_MiniMap_TapSand'}
+MM.update(grass='S_MiniMap_TapHpgrass1')
 mm = {k: cellof('m' + k, os.path.join(IC, 'minimap', v + '.png')) for k, v in MM.items()}
+# the notice boards as they stand in the world (extract_notice_boards.py), one per island; Harpadia and later have none, they get the first
+mm.update({f'b{i}': cellof(f'b{i}', os.path.join(HERE, 'out', 'places', f'board_{i}.png')) for i in range(5)}, map=cellof('mmap', os.path.join(HERE, 'out', 'places', 'map.png')), merchant=cellof('mmer', os.path.join(IC, 'companions', 'partners', '8416.png')))
 for i in list(GATE) + [325]: mm['g%d' % i] = cellof('g%d' % i, icons.get(str(i)) or art(i, sxs.execute('select RawIcon from TbItemInfo where ClassId=?', (i,)).fetchone()[0]))
 COIN = dict(enumerate((11, 12, 13, 14, 18, 19, 21, 22)))
 coin = [dict(n=sxs.execute('select Name_en from TbItemInfo where ClassId=?', (COIN[i],)).fetchone()[0] or 'coins', c=cellof('c%d' % i, art(COIN[i], 'Money_%d' % COIN[i]))) for i in range(8)]
@@ -171,7 +195,11 @@ gate = {i: dict(n=n, c=mm['g%d' % i], sale=sale.get(i, {})) for i, n in GATE.ite
 # recipes: where each comes from and what it costs. b shop [price, shop level], c commissions, m Traveling Merchant, a Auction House start price, e events; t: what the dish itself trades for [usual, lowest, highest]
 MER = set(json.loads(sxs.execute('select ShopGoodsList from TbShopGoodsGroupInfo where GroupId=4300').fetchone()[0]))
 KSH = {g: lv for fx, lv in sxs.execute('select s.FixedGoodsList, l.Level from TbShopInfo s join TbShopLevelGroupInfo l on l.ShopId=s.Id where s.Id between 111 and 166') for g in json.loads(fx or '[]')}
-COM = {int(r['recipe_id']) for r in cs('recipe_sources.csv') if r['commission_group']}
+# chance in percent that one commission pays this recipe: share of the island's orders that pay one (series 56) x this recipe's share
+SH56 = dict(sxs.execute('select region, 1.0 * sum(case when series=56 then weight else 0 end) / sum(weight) from commission_groups group by region')); COM = {int(r['recipe_id']): float(f"{SH56[int(r['commission_group']) - 5600] * float(r['odds_per_commission_pct']):.1g}") for r in cs('recipe_sources.csv') if r['commission_group']}
+# chance in percent that a visit of the merchant has this recipe, once its island is open: 1 of his 3 shops (weight 10 of 100), one slot, drawn from the dishes and recipes of the open islands
+GATES = [None, 12, 13, 14, 17, 19, 21, 23]; MG = [(it, w, json.loads(cond or '{}').get('MapClassId')) for it, w, cond in (sxs.execute('select ItemId, Weight, Condition from TbShopGoodsInfo where Id=?', (g,)).fetchone() for g in MER)]
+def merchant(k, i): L = {it: w for it, w, m in MG if m in GATES[:i + 1]}; return float(f'{10 * L[k] / sum(L.values()):.1g}')
 for x in DISH:
     m = re.search(r'"ClassId":(\d+)', sxs.execute('select Condition from TbCookingInfo where Id=?', (x['id'],)).fetchone()[0] or '') if x['ing'] else None
     if not m: continue
@@ -179,11 +207,13 @@ for x in DISH:
     for g, cur, p in sxs.execute('select Id, Currency, OriginalPrice from TbShopGoodsInfo where ItemId=?', (k,)):
         if g in MER: r['m'] = p
         elif g in KSH: r['b'] = [p, KSH[g]]; assert COIN[r['i']] == cur
-    if k in COM: r['c'] = 1
+    if k in COM: r['c'] = COM[k]
+    if 'm' in r: r['mp'] = merchant(k, r['i'])
+    r['ic'] = cellof(f'r{k}', art(*sxs.execute('select ClassId, RawIcon from TbItemInfo where ClassId=?', (k,)).fetchone()))
     a = sxs.execute('select Price from TbAuctionGoodsInfo where ClassId=?', (k,)).fetchone(); t = sxs.execute('select StandardPrice, MinPrice, MaxPrice from TbTradingPostItemInfo where ClassId=?', (x['id'],)).fetchone()
     if a: r['a'] = a[0]
     if t: r['t'] = list(t)
-    if len(r) == 1: r['e'] = 1
+    if len(r) == 2: r['e'] = 1
 # what eating one does in a fight: f [[stat, percent], ..], where it works and for how many fights (run: one dungeon run)
 FX = dict(AttackScale='ATK', DefenceScale='DEF', MaxHpScale='HP', SpeedScale='SPD', CritPowerPercent='crit damage', CritRatePercent='crit rate', CureAddPercent='healing', BlockPercent='block', BlockAvoidPercent='Accuracy', CookFinalDmgAddPercent='damage', CookFinalDmgReducePercent='damage taken')
 WHERE = {2: 'Terrain Quest', 3: 'Fantasia Ascent', 4: 'Daily Dungeon', 5: 'Crucible of Hieromon', 6: 'Raid: Chaos Tyrant', 7: 'Split Mirage', 8: 'Bond Odyssey'}
@@ -197,7 +227,7 @@ for x in DISH:
     if r and 'a' in r:
         k = json.loads(re.search(r'"ClassId":(\d+)', sxs.execute('select Condition from TbCookingInfo where Id=?', (x['id'],)).fetchone()[0])[1]); base = json.loads(sxs.execute('select Price from TbItemInfo where ClassId=?', (k,)).fetchone()[0])['2']
         g = sum(WORTH[s] for s in x['v']) / MEAN; w = base * (g if x['q'] == 'Purple' else .5 + .5 * g); u = 10 if w < 300 else 50 if w < 1000 else 100; r['w'] = max(r['a'], round(w / u) * u)
-money = dict(d=cellof('cd', art(2, 'Money_2')), l=cellof('cl', art(15, 'Money_15')))
+money = dict(r=cellof('cr', art(1, 'Money_1')), d=cellof('cd', art(2, 'Money_2')), l=cellof('cl', art(15, 'Money_15')), e=cellof('ce', art(*sxs.execute('select ClassId, RawIcon from TbItemInfo where ClassId=3020').fetchone())))
 # one sheet, 12 across
 N, S = 12, 104; rows = -(-len(order) // N); sh = Image.new('RGBA', (N * S, rows * S))
 for i, p in enumerate(order):

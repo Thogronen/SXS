@@ -17,11 +17,11 @@ SALE = {2: 1, 15: 1, 110: 50, 118: 50, 107: 80, 301: 4, 302: 9, 303: 27, 304: 60
 net = lambda v: int(v * .9 + 1e-6)          # 10% tax, up to 5,000 a sale
 
 
-def room():
+def room(th=''):
     from PIL import Image, ImageOps
     o = os.path.join(ONE.SPRITES, 'ledger_room.webp')
     if not os.path.exists(o): ImageOps.mirror(Image.open(os.path.join(HERE, 'out', 'ledger_room.png')).convert('RGB')).save(o, quality=92)
-    return ONE.url('ledger_room.webp')
+    return C.moon(o, 'ledger_room_night.webp') if th else ONE.url('ledger_room.webp')
 
 
 # every item picture on one sheet: the page holds 300 of them, too many to load (and upload) one by one
@@ -167,12 +167,12 @@ def data():
     return dict(T=B.T, tabs=tabs, sh=[u, COLS, rows], cu=cu, cn={c: B.N[c] for c in (1, 2, 5, 7, 12, 15)})
 
 
-def page():
+def page(th=''):
     I = S.P3.data()['isl']; D = data(); u, c, n = D['sh']; css = S.kit.images() + C.CSS.replace('F1', F1).replace('F2', F2) + open(os.path.join(HERE, 'market.css'), encoding='utf-8').read().replace('F1', F1).replace('F2', F2)
     ic = lambda i: f'<div class="ic{" on" if i == ISL else ""}"><i class="im ki{i}"></i>' + (f'<span>{I[i]["n"]}<small>Level {I[i]["cap"]}</small></span>' if i == ISL else '') + '</div>'
     head = f'<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">{HOME}</a><div class="tbs"></div><div class="en"><input class="fnd" type="search" placeholder="Find an item" aria-label="Find an item"></div></div><div>{"".join(map(ic, range(8)))}<u class="ln"></u><div class="sg lsts"></div></div></div>'
     css += f'.mkt .im.pic{{background-image:url({u});background-size:{c * 100}% {n * 100}%}}'
-    return f'<style>{css}</style><div class="cst sh mkt"><div class="lrm" style="background-image:url({room()})"></div>{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'market.js'), encoding='utf-8').read()
+    return f'<style>{css}</style><div class="cst sh mkt {th}"><div class="lrm" style="background-image:url({room(th)})"></div>{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'market.js'), encoding='utf-8').read()
 
 
-BOARDS = [('Market_L.dc.html', 'Ledger · day', page, 1440, 900)]
+BOARDS = [('Market_L.dc.html', 'Ledger · day', page, 1440, 900), ('Market_D.dc.html', 'Ledger · night', lambda: page('dk'), 1440, 900)]

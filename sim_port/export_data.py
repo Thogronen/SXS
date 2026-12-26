@@ -82,7 +82,7 @@ def main():
 
     # ---------------- grid
     ground = sorted(G.GROUND)
-    ai = {k: G.AI[k] for k in ("PlayerAiPriorityId", "PlayerLastAiPriorityId", "MonsterAiPriorityId", "MonsterNearAiPriorityId")}
+    ai = {k: G.AI[k] for k in ("PlayerAiPriorityId", "PlayerLastAiPriorityId", "MonsterAiPriorityId", "MonsterNearAiPriorityId", "CureSkillAiPriorityId", "CureSkillLastAiPriorityId")}
     prio = {int(k): v for k, v in G.PRIO.items()}
 
     # ---------------- damage inputs
@@ -163,6 +163,8 @@ def main():
                                   skills=[dict(id=s["id"], cd=s["cd"], last=s["last"], near=s["near"]) for s in g.skills]))
             units.append(dict(kind=kidx[key], pos=J(g.pos), face=J(g.face)))
         stages[stname] = dict(id=stid, kinds=kinds, units=units, level=G.MONSTER_LEVEL)
+        status, stages[stname]["type"] = G.bs.q("select Status, Type from TbStageInfo where Id=?", stid)[0]
+        if status: stages[stname]["stage_set"] = status          # the engines apply this stage's rules (rules.stage_sets) on their own
 
     data = dict(
         meta=dict(generated=time.strftime("%Y-%m-%d %H:%M:%S"), source="sim_fast (Python), exported by sim_port/export_data.py"),

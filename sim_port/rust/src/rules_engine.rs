@@ -15,7 +15,7 @@ const GN: usize = 112 * 112;
 const FACES: [(i32, i32); 4] = [(0, 1), (0, -1), (-1, 0), (1, 0)];
 pub const EL_FIRE: usize = 2; pub const EL_WATER: usize = 1; pub const EL_WIND: usize = 0; pub const EL_LIGHT: usize = 3; pub const EL_NONE: usize = 5;
 const ELN: [&str; 5] = ["Wind", "Water", "Fire", "Light", "Dark"];
-const R_MORE_HIT: u8 = 1; const R_SAFER: u8 = 2; const R_MOVE: u8 = 3; const R_TDIST: u8 = 4; const R_LOWHP: u8 = 5; const R_ENEMYPOS: u8 = 6; const R_PRIOR_TARGET: u8 = 7; const R_MORE_HIT_STATUS: u8 = 8; const R_STAY_AWAY: u8 = 9;
+const R_MORE_HIT: u8 = 1; const R_SAFER: u8 = 2; const R_MOVE: u8 = 3; const R_TDIST: u8 = 4; const R_LOWHP: u8 = 5; const R_ENEMYPOS: u8 = 6; const R_PRIOR_TARGET: u8 = 7; const R_MORE_HIT_STATUS: u8 = 8; const R_STAY_AWAY: u8 = 9; const R_CLOSE_MATE: u8 = 10; const R_FRIEND_HP: u8 = 11; const R_BIG: u8 = 12; const R_BIG_COVER: u8 = 13;
 
 #[inline] fn idx(x: i32, y: i32) -> usize { ((x + PAD) as usize) * GH + (y + PAD) as usize }
 fn el_index(s: &str) -> usize { match s { "Wind" => 0, "Water" => 1, "Fire" => 2, "Light" => 3, "Dark" => 4, _ => 5 } }
@@ -62,7 +62,7 @@ pub struct DotDef { id: i32, turns: i32, chance: f64, er: bool, el: usize, fr: f
 pub struct SummonDef { life: i32, atk_mult: f64, factor: f64, el: usize, count: i32, once: bool }
 #[derive(Clone)]
 pub struct GridSummon { turns: i32, atk_mult: f64, factor: f64, el: usize }
-pub struct SkillDef { hits_rand: i32, fall_skip: i32, ball_r: i32, hp_bonus: Option<HpBonus>, hit_f: Vec<f64>, pub id: i32, pub name: String, el: usize, cd: i32, mode: Mode, hits_n: i32, control: f64, falloff: f64, burst_mult: f64, post: Vec<Post>, fr: f64, fx: f64, shape: usize, geo: usize, buffs: Vec<Rc<BuffDef>>, dots: Vec<DotDef>, fall_pow: Vec<f64>, break_v: f64, shields: Vec<ShieldDef>, heal: Option<(f64, f64)>, summon: Option<SummonDef>, control_each: bool, slices: Vec<usize>, zero_cd: bool, precast: bool, counter: Option<CounterState>, units: Option<UCast>, rank: i32, kit: SkillKit, fr2: f64, fx2: f64, single: bool }
+pub struct SkillDef { pvp: f64, hits_rand: i32, fall_skip: i32, ball_r: i32, hp_bonus: Option<HpBonus>, hit_f: Vec<f64>, pub id: i32, pub name: String, el: usize, cd: i32, mode: Mode, hits_n: i32, control: f64, falloff: f64, burst_mult: f64, post: Vec<Post>, fr: f64, fx: f64, shape: usize, geo: usize, buffs: Vec<Rc<BuffDef>>, dots: Vec<DotDef>, fall_pow: Vec<f64>, break_v: f64, shields: Vec<ShieldDef>, heal: Option<(f64, f64)>, summon: Option<SummonDef>, control_each: bool, slices: Vec<usize>, zero_cd: bool, precast: bool, counter: Option<CounterState>, units: Option<UCast>, rank: i32, kit: SkillKit, fr2: f64, fx2: f64, single: bool, ally: Option<party::AllyDef>, move_prio: Option<(i32, i32)>, own_prio: Option<(i32, i32)>, no_keep: bool }
 /// shield status (survival): amount = (int)(Defence x by_def) + (int)fixed, then the shield stat modifiers (BattleFormulaHandler.HandleAndAdditionStatusProps)
 pub struct ShieldDef { id: i32, rounds: i32, by_def: f64, fixed: f64, by_hp: f64 }
 #[derive(Clone)]
@@ -91,6 +91,12 @@ pub struct KOn { ev: String, el: i32, single: bool, crit: bool, need: i32, no: i
 /// more damage for every share of max HP the target has lost (hp_bonus of the row)
 #[derive(Clone, Copy)]
 pub struct HpBonus { unit: f64, per: f64, max: f64 }
+/// a heal's two factors as the game holds them: whole ten-thousandths / whole points, fractions dropped after each step (CalcSkillProps; facts AF017)
+fn heal_raw(h: &Json, k_hp: f64, k_fixed: f64, base: f64) -> (f64, f64) {
+    let raw = |x: f64| (x * 1e4).round();
+    let (by_hp, fixed) = (raw(h.get("by_hp").get("v").f()), raw(h.get("fixed").get("v").f()));
+    ((by_hp * raw(k_hp) / 1e4).trunc() / 1e4, ((base * raw(k_fixed) / 1e4).trunc() * fixed / 1e4).trunc())
+}
 fn hp_bonus_of(r: &Json) -> Option<HpBonus> { if !r.has("hp_bonus") { return None; } let v = r.get("hp_bonus").get("v"); Some(HpBonus { unit: v.get("unit").f(), per: v.get("per").f(), max: v.get("max").f() }) }
 /// conditional bonus on Technique damage, or conditional damage reduction
 #[derive(Clone)]
@@ -124,7 +130,7 @@ pub struct UCast { unit: i32, n: i32, life: i32, at: u8, stealth: bool, wait: bo
 const MAIN4: [&str; 4] = ["MaxHp", "Attack", "Defence", "Speed"];
 pub struct UStat { key: String, s: HashMap<String, f64>, dmg: f64, red: f64 }
 #[derive(Clone)]
-pub struct Own { def: Rc<UDef>, st: Rc<UStat>, life: i32, stealth: bool, sh: Option<(f64, i32, f64)>, vig: bool, fol: i32, immune: bool }
+pub struct Own { owner: usize, def: Rc<UDef>, st: Rc<UStat>, life: i32, stealth: bool, sh: Option<(f64, i32, f64)>, vig: bool, fol: i32, immune: bool }
 impl Kit {
     fn merge(&mut self, o: &Kit) {
         if o.push_immune > 0.0 { self.push_immune = o.push_immune; } if o.anchor.is_some() { self.anchor = o.anchor; }
@@ -298,7 +304,7 @@ fn mk_skill_kit(r: &Json, mk: &Mk) -> (SkillKit, f64) {
 #[derive(Clone)]
 pub struct Status { b: Rc<BuffDef>, left: i32, stacks: i32 }
 #[derive(Clone)]
-pub struct Dot { id: i32, turns: i32, fr: f64, fx: f64, el: usize, pr: f64, uid: u32, ero: bool, late: f64, ev: String }
+pub struct Dot { by: usize, id: i32, turns: i32, fr: f64, fx: f64, el: usize, pr: f64, uid: u32, ero: bool, late: f64, ev: String }
 /// constants of the damage formula, read once from `formula` / `player`
 pub struct FormulaC { lo: Vec<(f64, f64)>, max_lo: f64, min_crit: f64, min_block: f64, plevel: f64, prank: f64 }
 #[derive(Clone)]
@@ -306,11 +312,11 @@ pub enum TOp { ExtraHit { fr: f64, fx: f64, el: usize, hp: Option<HpBonus> }, De
 #[derive(Clone)]
 pub struct Trig { crit: bool, uid: usize, order: i32, chance: f64, filter_el: Option<usize>, counter: i32, ops: Vec<(bool, TOp)> }   // (phase == hit, op)
 #[derive(Clone)]
-pub struct HitMod { any: bool, per: f64, max: f64, burn: bool, control: bool }
+pub struct HitMod { any: bool, flat: f64, per: f64, max: f64, burn: bool, control: bool }
 pub struct StatMod { prop: String, per: f64, max: f64 }
 /// pet assist (what-if extension, off unless the caller asks): after a damaging cast it hits one struck enemy, limited to `times` uses per `window` rounds
 #[derive(Clone)]
-pub struct PetDef { times: i32, window: i32, fr: f64, fx: f64, el: usize }
+pub struct PetDef { times: i32, window: i32, fr: f64, fx: f64, el: usize, radius: i32, large: f64, level: f64 }
 /// heal passive (survival): `on` = when (item text), h = (MaxHp share, fixed) of the heal entity x rank curve
 #[derive(Clone)]
 pub struct HealPass { on: u8, n: i32, every: i32, cap: i32, start: i32, lock: i32, below: f64, mult: f64, h: (f64, f64), purge: bool }
@@ -319,9 +325,23 @@ struct HealState { start: Vec<(f64, f64)>, idle: Vec<(f64, f64)>, lock: Vec<((f6
 struct Ally { mx: f64, hp: f64, vigil: bool, aegis: i32, shared: bool, revived: bool, calm: i32 }
 struct Potion { h: (f64, f64), count: i32, every: i32, cap: i32, below: f64, mult: f64, t: i32 }
 pub struct CharmRow { stat: Option<HashMap<String, f64>>, stat_mods: Vec<StatMod>, hit_trig: Vec<Trig>, cast_trig: Vec<Trig>, hit_mods: Vec<HitMod>, heals: Vec<HealPass>, kit: Kit }
+#[derive(Clone)]
 pub struct KindSkill { id: i32, cd: i32, last0: i32, near: bool, shape: usize, geo: usize }
+#[derive(Clone)]
 pub struct Kind { rinfo: Option<(i32, f64, f64, i32)>, bar0: f64, elm: [f64; 6], stats: HashMap<String, f64>, body: Vec<(i32, i32)>, centre: (f64, f64), interval: f64, resil: bool, mv: i32, prio: (i32, i32), skills: Vec<KindSkill> }
-pub struct Stage { pub name: String, kinds: Vec<Kind>, units: Vec<(usize, i32, i32, usize)>, level: f64, fixed_mon: f64, own_turns: bool }
+#[derive(Clone)]
+pub struct Stage { pub name: String, kinds: Vec<Kind>, units: Vec<(usize, i32, i32, usize)>, level: f64, fixed_mon: f64, own_turns: bool, rules: Option<StageRules>, stype: String }
+/// a carry-in effect (rules.effects): whole-battle statuses on the player, in the stage types it works in
+struct Effect { only: Option<Vec<String>>, not: Vec<String>, buffs: Vec<Rc<BuffDef>>, name: String, kind: String, released: bool }
+impl Effect { fn works(&self, stype: &str) -> bool { !stype.is_empty() && match &self.only { Some(o) => o.iter().any(|t| t == stype), None => !self.not.iter().any(|t| t == stype) } } }
+/// a carry-in effect that works in a stage; `stats` = what it adds (prop, value)
+pub struct BuffChoice { pub id: i32, pub name: String, pub kind: String, pub released: bool, pub stats: Vec<(String, f64)> }
+/// stage rules on the player's side (rules.stage_sets): the status of each class, and the ramp from a given turn
+/// rules.arena (extract_rules.arena_rules)
+pub struct ArenaRules { char_: f64, summon: f64, chance: f64, from: i32, ramp: f64, ramp_summon: f64, ramp_max: i32, cure: f64, shield: f64, fade_max: i32 }
+impl ArenaRules { fn read(a: &Json) -> ArenaRules { ArenaRules { char_: a.get("char").f(), summon: a.get("summon").f(), chance: a.get("chance").f(), from: a.get("from_round").i(), ramp: a.get("ramp").f(), ramp_summon: a.get("ramp_summon").f(), ramp_max: a.get("ramp_max").i(), cure: a.get("cure").f(), shield: a.get("shield").f(), fade_max: a.get("fade_max").i() } } }
+#[derive(Clone)]
+pub struct StageRules { ally: Vec<(String, Rc<BuffDef>)>, class_of: Rc<HashMap<i32, (i32, String)>>, ramp: Option<Rc<BuffDef>>, ramp_add: f64, from: i32, units: Vec<(String, f64)> }
 /// survival: a monster skill that hits the player (rules.monster_skills, variant rules_surv.json). fr / fxk: factor x rank curve 2011; fx = stage.fixed_mon x fxk
 pub struct MSkill { id: i32, el: usize, mode: Mode, hits_n: i32, falloff: f64, fr: f64, fxk: f64, shape: Option<usize>, buffs: Vec<Rc<BuffDef>>, fall_pow: Vec<f64>, slices: Vec<usize>, knock: i32, knock_p: f64, stance: Option<Rc<MSkill>> }
 pub struct Model {
@@ -330,11 +350,18 @@ pub struct Model {
     pub data: Json, ground: Vec<u8>, prio: HashMap<i32, Vec<u8>>, shapes: Vec<Shape>, geos: Vec<[Geo; 4]>,
     pub skills: HashMap<i32, SkillDef>, pub stages: Vec<Stage>, pub stage_ix: HashMap<String, usize>, charms: HashMap<i32, CharmRow>, n_trig: usize,
     player_body: Vec<(i32, i32)>, player_centre: (f64, f64), player_pos: (i32, i32), player_face: usize, player_move: i32,
-    ai_player: (i32, i32), ai_near: i32, pub ids: HashMap<String, i32>, pub names: HashMap<i32, String>,
+    ai_player: (i32, i32), ai_cure: (i32, i32), ai_near: i32, pub ids: HashMap<String, i32>, pub names: HashMap<i32, String>,
     fixed_limit: f64, fc: FormulaC,
     surv: bool, mskills: HashMap<i32, MSkill>, atk_down: Rc<BuffDef>, cure_cap: (f64, f64), pet: Option<PetDef>, udefs: HashMap<(i32, i32), Rc<UDef>>,
     /// arena rules (JS buildModel opts.arena): damage x 0.2, chances on enemies x 0.3334, healing and shields fade from turn 12. Off after build; the caller sets it
     pub arena: bool,
+    arena_rules: ArenaRules,
+    effects: HashMap<i32, Effect>,
+    /// how often a statue gives its strongest, middle and weakest blessing (rules.statue_weights)
+    pub statue_weights: Vec<f64>,
+    pvp: duel::PvpRules,
+    charm_ranks: HashMap<i32, i32>,
+    speed_scale: Vec<(f64, f64)>,
     /// pretend teammate (JS opts.ally): off after build; the caller sets it
     pub ally: bool,
     /// monsters that behave as in the arena engine (royale::Guest), by stage index. Empty unless use_arena_monsters was called
@@ -410,6 +437,12 @@ fn rank_overlay(rules: &mut Json, ids: &Json, sp: &RankSpec) {
 }
 
 impl Model {
+    /// carry-in effects that work in this stage, by id
+    pub fn buffs(&self, stage: usize) -> Vec<BuffChoice> {
+        let stype = self.stages[stage].stype.as_str();
+        let mut v: Vec<BuffChoice> = self.effects.iter().filter(|(_, e)| e.works(stype)).map(|(&id, e)| BuffChoice { id, name: e.name.clone(), kind: e.kind.clone(), released: e.released, stats: e.buffs.iter().flat_map(|b| b.mods.clone()).collect() }).collect();
+        v.sort_by_key(|c| c.id); v
+    }
     /// true when the rules have monster_skills (survival variant): hpLeft / deathTurn / taken are meaningful
     pub fn is_surv(&self) -> bool { self.surv }
     pub fn build(text: &str, rules_text: &str) -> Model { Model::build_ranked(text, rules_text, None) }
@@ -417,6 +450,7 @@ impl Model {
     pub fn build_ranked(text: &str, rules_text: &str, spec: Option<&RankSpec>) -> Model {
         let data = json::parse(text); let mut rules = json::parse(rules_text);
         if let Some(sp) = spec { rank_overlay(&mut rules, data.get("search").get("ids"), sp); }
+        let speed_scale: Vec<(f64, f64)> = rules.get("speed_scale").arr().iter().map(|r| (r.arr()[0].f(), r.arr()[1].f())).collect();
         let mut ground = vec![0u8; GN];
         for g in data.get("ground").arr() { let (x, y) = g.pair(); ground[idx(x, y)] = 1; }
         let mut prio = HashMap::new();
@@ -424,7 +458,7 @@ impl Model {
             let v: Vec<u8> = rules.arr().iter().filter_map(|r| match r.s() {
                 "MoreHitCount" => Some(R_MORE_HIT), "MoreHitStatusCount" => Some(R_MORE_HIT_STATUS), "SaferPos" => Some(R_SAFER), "StayAwayFromEnemies" => Some(R_STAY_AWAY), "ShorterMoveDist" | "LeastMoveNearTarget" => Some(R_MOVE),
                 "ShorterTargetDist" => Some(R_TDIST), "LowerTargetHp" => Some(R_LOWHP), "ShorterEnemyTargetPosDistAndSameDir" => Some(R_ENEMYPOS),
-                "PriorTargetEntityPos" => Some(R_PRIOR_TARGET), _ => None }).collect();
+                "PriorTargetEntityPos" => Some(R_PRIOR_TARGET), "PriorCloserTeammate" => Some(R_CLOSE_MATE), "AttachOperateChildSkillFriendHp" => Some(R_FRIEND_HP), "BiggerBodyRange" => Some(R_BIG), "PriorBiggerBodyHitCoverage" => Some(R_BIG_COVER), _ => None }).collect();
             prio.insert(id.parse::<i32>().unwrap(), v);
         }
         let mk_shape = |s: &Json| Shape { leap: false, range: s.get("range").pairs(), near: s.get("near").b(), anchor: s.get("anchor").i(), waves: s.get("waves").i() as usize,
@@ -443,9 +477,12 @@ impl Model {
         assert!(curves.get("1801").has(&slot), "no skill level {} in the rules", slot);
         // flat part of damage and heals: the curve of the row's group at the character's sub rank (rules.group_curve), at the skill slot level (facts SL003).
         // A curve without the prop gives 0; rows with no group (baseline rules) read curve 1801.
+        // a row may carry its own slot_level (a built fighter's slots differ); otherwise the rules' one
+        let slot_of = |row: &Json| -> String { if row.has("slot_level") && !row.get("slot_level").is_null() { row.get("slot_level").i().to_string() } else { slot.clone() } };
         let bases = |row: &Json| -> (f64, f64) {
             let group = if row.has("level_group") && !row.get("level_group").is_null() { row.get("level_group").i().to_string() } else { String::new() };
             let cid = if rules.has("group_curve") && rules.get("group_curve").has(&group) { rules.get("group_curve").get(&group).i().to_string() } else { "1801".to_string() };
+            let slot = slot_of(row);
             if !curves.has(&cid) || !curves.get(&cid).has(&slot) { return (0.0, 0.0); }
             let at = curves.get(&cid).get(&slot); let v = |p: &str| if at.has(p) { at.get(p).f() } else { 0.0 };
             (v("SkillFixedAttack1"), v("SkillFixedCure"))
@@ -467,7 +504,7 @@ impl Model {
             let (sh, geo) = if shv.is_null() { (0, 0) } else { let sh = shapes.len(); let mut q = mk_shape(shv); if r.has("leap") { q.leap = true; q.anchor = 0; } shapes.push(q); (sh, add_geo(&shapes, &mut geos, sh, id, player_centre)) };
             let mk_hit = |h: &Json| -> KHit { let cvk = h.get("rank_curve").i().to_string(); let f = h.get("factor").get("v").f();
                 KHit { fr: f * rc(&cvk, rank, "SkillAttack1"), fx: fixed_base * rc(&cvk, rank, "SkillFixedAttack1") * h.get("fixed").get("v").f(), el: el_index(h.get("el").get("v").s()), by_def: h.get("by_def").get("v").b() } };
-            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); (h.get("by_hp").get("v").f() * rc(&c, rank, "SkillCureByHp"), h.get("fixed").get("v").f() * rc(&c, rank, "SkillFixedCure") * cure_base) };
+            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); heal_raw(h, rc(&c, rank, "SkillCureByHp"), rc(&c, rank, "SkillFixedCure"), cure_base) };
             let mk = Mk { hit: &mk_hit, heal: &mk_heal, rank, hp_curve: rc("3030", rank, "MaxHp") };
             let buffs: Vec<Rc<BuffDef>> = if r.has("buffs") { r.get("buffs").arr().iter().map(|b| with_lac(mk_buff(b), b, &mk)).collect() } else { vec![] };
             let (kit, second) = mk_skill_kit(r, &mk);
@@ -476,7 +513,7 @@ impl Model {
                 let (a, b2) = (d.get("rounds").get("v").i(), d.get("ticks").get("v").i());
                 DotDef { id: d.get("id").i(), turns: (if a < 0 { 99 } else { a }).min(if b2 < 0 { 99 } else { b2 }), chance: d.get("chance").get("v").f(), er: d.has("effect_rate") && d.get("effect_rate").b(),
                     el: el_index(d.get("el").get("v").s()), fr: f * rc(&cvd, rank, "SkillAttack1"), fx: fixed_base * rc(&cvd, rank, "SkillFixedAttack1") * f } }).collect() } else { vec![] };
-            skills.insert(id, SkillDef { id, name: r.get("name").s().to_string(), el: el_index(r.get("el").get("v").s()), cd: r.get("cd").get("v").i(), mode, hits_n: r.get("hits_db").get("v").i(),
+            skills.insert(id, SkillDef { ally: party::AllyDef::read(r), own_prio: if r.has("own_prio") { let v = r.get("own_prio").get("v").arr(); Some((v[0].i(), v[1].i())) } else { None }, no_keep: r.has("no_keep"), move_prio: if r.has("move_prio") { let v = r.get("move_prio").get("v").arr(); Some((v[0].i(), v[1].i())) } else { None }, pvp: rules.get("pvp").get("scale").obj().iter().find(|(k, _)| k.parse::<i64>().ok() == Some(r.get("entity").i() as i64)).map_or(1.0, |(_, v)| v.f()), id, name: r.get("name").s().to_string(), el: el_index(r.get("el").get("v").s()), cd: r.get("cd").get("v").i(), mode, hits_n: r.get("hits_db").get("v").i(),
                 control, falloff: r.get("falloff").get("v").f(), burst_mult, post, fr, fx, shape: sh, geo, buffs, dots, break_v: r.get("break").get("v").f(),
                 shields: if r.has("shields") { r.get("shields").arr().iter().map(mk_shield).collect() } else { vec![] },
                 control_each: r.get("on_strike").arr().iter().find(|o| o.get("op").s() == "control").map_or(false, |o| !(o.has("first_only") && o.get("first_only").b())),
@@ -486,7 +523,7 @@ impl Model {
                     let nz = |k: &str, d: f64| if c.has(k) && !c.get(k).is_null() { c.get(k).f() } else { d };
                     Some(CounterState { h: KHit { fr: fc * rc(&cvc, rank, "SkillAttack1"), fx: fixed_base * rc(&cvc, rank, "SkillFixedAttack1") * fc, el: el_index(r.get("el").get("v").s()), by_def: c.has("by_def") && c.get("by_def").b() },
                         r: nz("area_r", 0.0) as i32, stun: nz("stun", 0.0), chance: nz("chance", 1.0), charges: nz("charges", 99.0) as i32, turns: nz("turns", 99.0) as i32, live: 1.0, tech: false }) } else { None },
-                heal: if r.has("heal") { Some((r.get("heal").get("by_hp").get("v").f() * rc(&cv, rank, "SkillCureByHp"), r.get("heal").get("fixed").get("v").f() * rc(&cv, rank, "SkillFixedCure") * cure_base)) } else { None },
+                heal: if r.has("heal") { Some(heal_raw(r.get("heal"), rc(&cv, rank, "SkillCureByHp"), rc(&cv, rank, "SkillFixedCure"), cure_base)) } else { None },
                 summon: if r.has("summon") && r.get("summon").has("v") && !r.get("summon").get("v").is_null() {
                     let sv = r.get("summon").get("v");
                     let am = if sv.has("mult") && sv.get("mult").has("Attack") { sv.get("mult").get("Attack").f() } else { 1.0 };
@@ -503,7 +540,7 @@ impl Model {
             let stat = if c.has("stat") { let s = c.get("stat").get("v").get(&rank.to_string()); if s.is_null() { None } else { Some(s.fmap()) } } else { None };
             let mut stat_mods = vec![];
             for sm in c.get("stat_mods").arr() {
-                let prop = sm.get("prop").s().to_string(); let lvl = curves.get("1801").get(&slot); let lv = if lvl.has(&prop) { lvl.get(&prop).f() } else { 225.0 };
+                let prop = sm.get("prop").s().to_string(); let lvl = curves.get("1801").get(&slot_of(c)); let lv = if lvl.has(&prop) { lvl.get(&prop).f() } else { 225.0 };
                 stat_mods.push(StatMod { per: sm.get("per").get("v").f() * rc(&sm.get("rank_curve").i().to_string(), rank, &prop) * lv, max: sm.get("max").get("v").f(), prop });
             }
             let (mut hit_trig, mut cast_trig) = (vec![], vec![]);
@@ -533,7 +570,7 @@ impl Model {
             for m in c.get("modifiers").arr() {
                 assert!(m.get("op").s() == "mult_per_status", "unknown modifier");
                 let sts: Vec<&str> = m.get("statuses").arr().iter().map(|s| s.s()).collect();
-                hit_mods.push(HitMod { any: sts.contains(&"any"), per: m.get("per").get("v").f() * rc(&m.get("rank_curve").i().to_string(), rank, "StatusDmgAddPer"), max: m.get("max").get("v").f(), burn: sts.contains(&"burn"), control: sts.contains(&"control") });
+                hit_mods.push(HitMod { any: sts.contains(&"any"), per: m.get("per").get("v").f() * rc(&m.get("rank_curve").i().to_string(), rank, "StatusDmgAddPer"), flat: if m.has("flat") { m.get("flat").get("v").f() * rc(&m.get("rank_curve").i().to_string(), rank, "FixedStatusDmgAdd") } else { 0.0 }, max: m.get("max").get("v").f(), burn: sts.contains(&"burn"), control: sts.contains(&"control") });
             }
             let mut heals = vec![];
             if rules.has("monster_skills") && c.has("heals") {
@@ -541,13 +578,13 @@ impl Model {
                     let on = match hl.get("on").get("v").s() { "turn_start" => 0u8, "turn_end_idle" => 1, "turn_end_lock" => 2, "light_casts" => 3, "lethal" => 4, "potion" => 5, "potion_mod" => 6, "charge_spent" => 7, x => panic!("unknown heal trigger {}", x) };
                     let gi = |k: &str| if hl.has(k) { hl.get(k).get("v").i() } else { 0 };
                     let h = if hl.has("heal") { let cvh = hl.get("heal").get("rank_curve").get("v").i().to_string();
-                        (hl.get("heal").get("by_hp").get("v").f() * rc(&cvh, rank, "SkillCureByHp"), hl.get("heal").get("fixed").get("v").f() * rc(&cvh, rank, "SkillFixedCure") * cure_base) } else { (0.0, 0.0) };
+                        heal_raw(hl.get("heal"), rc(&cvh, rank, "SkillCureByHp"), rc(&cvh, rank, "SkillFixedCure"), cure_base) } else { (0.0, 0.0) };
                     heals.push(HealPass { purge: hl.has("purge") && hl.get("purge").b(), on, n: gi("n"), every: gi("every"), cap: gi("cap"), start: gi("start"), lock: gi("lock"), below: if hl.has("below") { hl.get("below").get("v").f() } else { 0.0 }, mult: if hl.has("mult") { hl.get("mult").get("v").f() } else { 1.0 }, h });
                 }
             }
             let mk_hit = |h: &Json| -> KHit { let cvk = h.get("rank_curve").i().to_string(); let f = h.get("factor").get("v").f();
                 KHit { fr: f * rc(&cvk, rank, "SkillAttack1"), fx: fixed_base * rc(&cvk, rank, "SkillFixedAttack1") * h.get("fixed").get("v").f(), el: el_index(h.get("el").get("v").s()), by_def: h.get("by_def").get("v").b() } };
-            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); (h.get("by_hp").get("v").f() * rc(&c, rank, "SkillCureByHp"), h.get("fixed").get("v").f() * rc(&c, rank, "SkillFixedCure") * cure_base) };
+            let mk_heal = |h: &Json| -> (f64, f64) { let c = h.get("rank_curve").i().to_string(); heal_raw(h, rc(&c, rank, "SkillCureByHp"), rc(&c, rank, "SkillFixedCure"), cure_base) };
             let kit = if c.has("kit") { mk_kit(c.get("kit"), &Mk { hit: &mk_hit, heal: &mk_heal, rank, hp_curve: 1.0 }) } else { Kit::default() };
             charms.insert(id.parse().unwrap(), CharmRow { stat, stat_mods, hit_trig, cast_trig, hit_mods, heals, kit });
             let _ = order;
@@ -569,7 +606,7 @@ impl Model {
                 let (sh, geo) = if shv.is_null() { (0, 0) } else { let sh = shapes.len(); let mut q = mk_shape(shv); if ob(r, "leap") { q.leap = true; q.anchor = 0; } shapes.push(q); (sh, add_geo(&shapes, &mut geos, sh, id, centre)) };
                 us.push(UTech { id, el: el_index(r.get("el").get("v").s()), cd: r.get("cd").get("v").i(), mode, hits_n: r.get("hits_db").get("v").i(), falloff: r.get("falloff").get("v").f(), slices: slices_of(r), fr: f * rc(&cv, rank, "SkillAttack1"), fx: fixed_base * rc(&cv, rank, "SkillFixedAttack1") * f,
                     control: r.get("on_strike").arr().iter().find(|o| o.get("op").s() == "control").map_or(0.0, |o| o.get("base").get("v").f()), buffs: mk_buffs(r), zero: r.has("zero_cd"), shape: sh, geo,
-                    heal: if r.has("heal") { Some((r.get("heal").get("by_hp").get("v").f() * rc(&cv, rank, "SkillCureByHp"), r.get("heal").get("fixed").get("v").f() * rc(&cv, rank, "SkillFixedCure") * cure_base)) } else { None }, heal_all: ob(r, "heal_all"), heal_r: oi(r, "heal_r", 0) });
+                    heal: if r.has("heal") { Some(heal_raw(r.get("heal"), rc(&cv, rank, "SkillCureByHp"), rc(&cv, rank, "SkillFixedCure"), cure_base)) } else { None }, heal_all: ob(r, "heal_all"), heal_r: oi(r, "heal_r", 0) });
             }
             let q = |k: &str| if u.has(k) && !u.get(k).is_null() { Some(u.get(k)) } else { None };
             udefs.insert((uid, rank), Rc::new(UDef { id: uid, key: format!("{}:{}", uid, rank), far: u.get("far").b(), mv: u.get("move").get("v").i(), body, centre, mul, add,
@@ -582,7 +619,11 @@ impl Model {
         let surv = rules.has("monster_skills");
         let mut mskills: HashMap<i32, MSkill> = HashMap::new();
         let pet = if rules.has("pet") && !rules.get("pet").is_null() { let p = rules.get("pet"); let (fixed_base, _) = bases(p); let cvp = p.get("rank_curve").i().to_string(); let rk = p.get("rank").get("v").i(); let f = p.get("factor").get("v").f(); let lim = p.get("limit").get("v").arr();
-            Some(PetDef { times: lim[0].i(), window: lim[1].i(), fr: f * rc(&cvp, rk, "SkillAttack1"), fx: fixed_base * rc(&cvp, rk, "SkillFixedAttack1") * f, el: el_index(p.get("el").get("v").s()) }) } else { None };
+            let level = if p.has("level") { p.get("level").f() } else { 0.0 };
+            let (ra, rf) = (rc(&cvp, rk, "SkillAttack1"), rc(&cvp, rk, "SkillFixedAttack1"));
+            // the account's Fantomon: scaled raws truncate as in the client
+            let (fr, fx) = if level > 0.0 { (((f * 1e4).round() * ra + 1e-6).trunc() / 1e4, ((fixed_base * rf + 1e-6).trunc() * f + 1e-6).trunc()) } else { (f * ra, fixed_base * rf * f) };
+            Some(PetDef { times: lim[0].i(), window: lim[1].i(), fr, fx, el: el_index(p.get("el").get("v").s()), radius: if level > 0.0 { p.get("radius").get("v").i() } else { 0 }, large: if level > 0.0 && p.has("large") { p.get("large").get("v").f() } else { 0.0 }, level }) } else { None };
         let cure_cap = if surv { (rules.get("cure_softcap").get("threshold").get("v").f(), rules.get("cure_softcap").get("overflow").get("v").f()) } else { (0.0, 0.0) };
         let atk_down = Rc::new(BuffDef { dispel: false, leech: 0.0, id: 24278, self_: false, rounds: 1, max: 1, add: 1, chance: 1.0, er: false, mods: vec![("AttackScale".to_string(), if surv { rules.get("monster_atk_down").get("v").f() } else { 0.0 })], debuff: false, taunt: false, next: false, start: false, red_boost: 0.0, root: false, wet: false, blind: 0.0, lac: None, dodge: 0.0, pos: false, ail: false });
         if surv {
@@ -597,7 +638,7 @@ impl Model {
                 let stance = if r.has("stance") { let st = r.get("stance"); let scv = st.get("rank_curve").get("v").i().to_string(); let sf = st.get("factor").get("v").f();
                     Some(Rc::new(MSkill { id, el: el_index(st.get("el").get("v").s()), mode: Mode::Once, hits_n: 1, falloff: 0.0, fr: sf * rc(&scv, rank, "SkillAttack1"), fxk: rc(&scv, rank, "SkillFixedAttack1") * sf, shape: None, buffs: vec![], fall_pow: vec![], slices: vec![], knock: 0, knock_p: 0.0, stance: None })) } else { None };
                 let (knock, knock_p) = if r.has("knock") { (r.get("knock").get("v").i(), r.get("knock_p").get("v").f()) } else { (0, 0.0) };
-                mskills.insert(id, MSkill { knock, knock_p, stance, id, el: el_index(r.get("el").get("v").s()), mode, hits_n: r.get("hits_db").get("v").i(), falloff: r.get("falloff").get("v").f(), fr: f * rc(&cv, rank, "SkillAttack1"), fxk: rc(&cv, rank, "SkillFixedAttack1") * f, shape, buffs, slices: slices_of(r),
+                mskills.insert(id, MSkill { knock, knock_p, stance, id, el: el_index(r.get("el").get("v").s()), mode, hits_n: r.get("hits_db").get("v").i(), falloff: r.get("falloff").get("v").f(), fr: f * rc(&cv, rank, "SkillAttack1"), fxk: rc(&cv, rank, "SkillFixedAttack1") * if r.has("fixed_factor") { r.get("fixed_factor").get("v").f() } else { f }, shape, buffs, slices: slices_of(r),
                     fall_pow: if rules.has("pow_table_m") && rules.get("pow_table_m").has(&id.to_string()) { rules.get("pow_table_m").get(&id.to_string()).arr().iter().map(|v| v.f()).collect() } else { vec![] } });
             }
         }
@@ -605,40 +646,76 @@ impl Model {
         for (name, st) in data.get("stages").obj() {
             let mut kinds = Vec::new();
             for k in st.get("kinds").arr() {
-                let stats = k.get("stats").fmap(); let body = k.get("body").pairs(); let centre = centre_of(&body);
+                let mut stats = k.get("stats").fmap(); let body = k.get("body").pairs(); let centre = centre_of(&body);
                 let mut ks = Vec::new();
                 for s in k.get("skills").arr() {
                     let id = s.get("id").i(); let sh = shape_of[&id.to_string()];
                     let geo = add_geo(&shapes, &mut geos, sh, id, centre);
                     ks.push(KindSkill { id, cd: s.get("cd").i(), last0: s.get("last").i(), near: s.get("near").b(), shape: sh, geo });
                 }
+                let pg = power_gap(&rules, &data, st, stats.get("RankScale").copied());
+                if pg != 1.0 { stats.insert("PowerGap".into(), pg); }
                 let sp = *stats.get("Speed").unwrap_or(&0.0);
                 let pr = k.get("prio").arr();
                 let mut elm = [1.0f64; 6];            // monster element passives: damage taken per attacking element (rules.monster_elem, absent in the baseline variant)
                 for (ei, en) in ELN.iter().enumerate() { let v = rules.get("monster_elem").get(k.get("name").s()).get(en).get("v"); if let crate::json::Json::Num(x) = v { elm[ei] = *x; } }
                 let ri = rules.get("monster_resil").get(k.get("name").s());
                 let rinfo = if matches!(ri, Json::Obj(_)) { Some((ri.get("reset_round").get("v").i(), ri.get("hp_pct").get("v").f(), ri.get("atk_pct").get("v").f(), if ri.has("self_skill") && !ri.get("self_skill").is_null() { ri.get("self_skill").i() } else { 0 })) } else { None };
-                kinds.push(Kind { rinfo, bar0: stats.get("Resilience").copied().unwrap_or(0.0), elm, resil: stats.get("Resilience").map_or(false, |v| *v != 0.0), mv: k.get("move").i(), prio: (pr[0].i(), pr[1].i()), interval: 100000.0 / sp.max(1.0).sqrt(), stats, body, centre, skills: ks });
+                kinds.push(Kind { rinfo, bar0: stats.get("Resilience").copied().unwrap_or(0.0), elm, resil: stats.get("Resilience").map_or(false, |v| *v != 0.0), mv: k.get("move").i(), prio: (pr[0].i(), pr[1].i()), interval: turn_time(sp, stats.get("RankScale").copied().unwrap_or(player.get("rank_scale").f()), &speed_scale), stats, body, centre, skills: ks });
             }
             let units = st.get("units").arr().iter().map(|u| { let p = u.get("pos").pair(); (u.get("kind").i() as usize, p.0, p.1, face_of(u.get("face").pair())) }).collect();
             stage_ix.insert(name.clone(), stages.len());
-            stages.push(Stage { name: name.clone(), kinds, units, level: st.get("level").f(), fixed_mon: if surv { curves.get("1801").get(&(st.get("level").f() as i64).to_string()).get("SkillFixedAttack1").f() } else { 0.0 }, own_turns: st.get("own_turns").b() });
+            stages.push(Stage { stype: st.get("type").s().to_string(), name: name.clone(), kinds, units, level: st.get("level").f(), fixed_mon: if surv { curves.get("1801").get(&(st.get("level").f() as i64).to_string()).get("SkillFixedAttack1").f() } else { 0.0 }, own_turns: st.get("own_turns").b(), rules: None });
         }
+        // every stage again as "name@set": the monsters' stats changed, the player's side kept for the fight (same in engine_rules.mjs)
+        let mut class_of = HashMap::new();
+        for (prof, c) in rules.get("classes").obj() { for k in ["skills", "fight_used"] { for id in c.get(k).get("v").arr() { class_of.insert(id.i(), (rules.get("class_depth").get(prof).i(), prof.clone())); } } }
+        let class_of = Rc::new(class_of);
+        let buff = |d: &Json, max: i32| Rc::new(BuffDef { dispel: false, leech: 0.0, id: d.get("status").i(), self_: true, rounds: -1, max, add: 1, chance: 1.0, er: false, mods: d.get("props").obj().iter().map(|(k, v)| (k.clone(), v.f())).collect(), debuff: false, taunt: false, next: false, start: false, red_boost: 0.0, root: false, wet: false, blind: 0.0, lac: None, dodge: 0.0, pos: false, ail: false });
+        let base = stages.len();
+        for (set, e) in rules.get("stage_sets").obj() {
+            if e.has("unsupported") { continue; }
+            let ramp = if e.has("round") { Some(buff(e.get("round"), e.get("round").get("max").i())) } else { None };
+            let sr = StageRules { ally: e.get("ally").obj().iter().map(|(p, d)| (p.clone(), buff(d, 1))).collect(), class_of: class_of.clone(), units: e.get("units").obj().iter().map(|(k, v)| (k.clone(), v.f())).collect(), ramp, ramp_add: if e.has("round") { e.get("round").get("props").get("StatusDmgAddPer").f() } else { 0.0 }, from: e.get("from_round").i() };
+            for i in 0..base {
+                let mut s = stages[i].clone(); s.name = format!("{}@{}", s.name, set); s.rules = Some(sr.clone());
+                for k in s.kinds.iter_mut() {
+                    for (p, v) in e.get("monster").obj() {
+                        let v = v.f();
+                        match p.as_str() {
+                            "AttackScale" => { *k.stats.get_mut("Attack").unwrap() *= 1.0 + v; }
+                            "MaxHpScale" => { *k.stats.get_mut("MaxHp").unwrap() *= 1.0 + v; }
+                            "StatusDmgAddPer" => { k.stats.insert("StageAdd".into(), v); }
+                            "StatusDmgReducePer" => { k.stats.insert("StageRed".into(), v); }
+                            "FinalCureScale" | "FinalShieldScale" => {}
+                            _ => { *k.stats.entry(p.clone()).or_insert(0.0) += v; }
+                        }
+                    }
+                }
+                stage_ix.insert(s.name.clone(), stages.len()); stages.push(s);
+            }
+        }
+        for (name, st) in data.get("stages").obj() {          // a stage that names its rule set fights under it
+            if !st.has("stage_set") { continue; }
+            if let Some(&v) = stage_ix.get(&format!("{}@{}", name, st.get("stage_set").i())) { let i = stage_ix[name.as_str()]; let mut s = stages[v].clone(); s.name = name.clone(); stages[i] = s; }
+        }
+        let names_of = |j: &Json| j.arr().iter().map(|x| x.s().to_string()).collect::<Vec<_>>();
+        let effects: HashMap<i32, Effect> = rules.get("effects").obj().iter().map(|(id, e)| (id.parse().unwrap(), Effect { only: if e.has("only") { Some(names_of(e.get("only"))) } else { None }, not: names_of(e.get("not")), buffs: e.get("statuses").arr().iter().map(|d| buff(d, 1)).collect(), name: e.get("name").s().to_string(), kind: e.get("kind").s().to_string(), released: e.has("released") && e.get("released").b() })).collect();
         let ai = data.get("ai");
         let fcj = data.get("formula"); let lo_obj = fcj.get("LEVEL_OFFSET");
-        let fc = FormulaC { lo: lo_obj.obj().iter().map(|(k, v)| (k.parse::<f64>().unwrap(), v.f())).collect(), max_lo: lo_obj.obj().iter().map(|(_, v)| v.f()).fold(0.0, f64::max),
+        let fc = FormulaC { lo: lo_obj.obj().iter().map(|(k, v)| (k.parse::<f64>().unwrap(), v.f())).collect(), max_lo: if rules.has("level_offset_beyond") { rules.get("level_offset_beyond").f() } else { lo_obj.obj().iter().map(|(_, v)| v.f()).fold(0.0, f64::max) },
             min_crit: fcj.get("MIN_CRIT").f(), min_block: fcj.get("MIN_BLOCK").f(), plevel: player.get("level").f(), prank: player.get("rank_scale").f() };
         let top = if rules.has("char_rank") { rules.get("char_rank").i() } else { 99 };
         let locked = ["skills", "charms"].iter().flat_map(|s| rules.get(s).obj().iter()).filter(|(_, r)| r.has("class_rank") && r.get("class_rank").i() > top).map(|(i, _)| i.parse().unwrap()).collect();
         Model { locked, ground, prio, shapes, geos, skills, stages, stage_ix, charms, n_trig, player_body, player_centre, player_pos: player.get("pos").pair(),
-            player_face: face_of(player.get("face").pair()), player_move: player.get("move").i(), ai_player: (ai.get("PlayerAiPriorityId").i(), ai.get("PlayerLastAiPriorityId").i()),
-            ai_near: ai.get("MonsterNearAiPriorityId").i(), ids, names, fixed_limit: data.get("formula").get("FIXED_LIMIT").f(), fc, surv, mskills, atk_down, cure_cap, pet, udefs, arena: false, ally: false, guests: HashMap::new(), data }
+            player_face: face_of(player.get("face").pair()), player_move: player.get("move").i(), ai_cure: (ai.get("CureSkillAiPriorityId").i(), ai.get("CureSkillLastAiPriorityId").i()), ai_player: (ai.get("PlayerAiPriorityId").i(), ai.get("PlayerLastAiPriorityId").i()),
+            ai_near: ai.get("MonsterNearAiPriorityId").i(), ids, names, fixed_limit: data.get("formula").get("FIXED_LIMIT").f(), fc, surv, mskills, atk_down, cure_cap, pet, udefs, arena_rules: ArenaRules::read(rules.get("arena")), effects, speed_scale, pvp: { let p = rules.get("pvp"); duel::PvpRules { balance: p.get("balance").obj().iter().map(|(k, v)| (k.clone(), v.f())).collect(), avg_rank: p.get("avg_rank").arr().iter().map(|r| (r.arr()[0].i(), r.arr()[1].i())).collect(), rank_curve: p.get("rank_curve").arr().iter().map(|x| x.f()).collect(), min_survival: p.get("min_survival").f() } }, charm_ranks: rules.get("charms").obj().iter().map(|(k, v)| (k.parse().unwrap(), v.get("rank").get("v").i())).collect(), statue_weights: rules.get("statue_weights").arr().iter().map(|x| x.f()).collect(), arena: false, ally: false, guests: HashMap::new(), data }
     }
 }
 
 // ---------------------------------------------------------------- player context
 #[derive(Clone)]
-pub struct KindTab { den: f64, mel: [f64; 6], flat: f64, atk: f64, def: f64, foe_def: f64, block: f64, ec_a: f64, ec_d: f64, spd: f64, foe_spd: f64, pc: f64 }
+pub struct KindTab { psr: f64, den: f64, mel: [f64; 6], flat: f64, atk: f64, def: f64, foe_def: f64, block: f64, ec_a: f64, ec_d: f64, spd: f64, foe_spd: f64, pc: f64 }
 impl KindTab { fn ec(&self, base: f64) -> f64 { (base * (1.0 + self.ec_a) / (1.0 + self.ec_d).max(0.1)).min(1.0) } }
 pub struct Ctx { a: HashMap<String, f64>, interval: f64, hit_trig: Vec<Trig>, cast_trig: Vec<Trig>, hit_mods: Vec<HitMod>, knock: Vec<usize>, tabs: Vec<Vec<KindTab>>, kit: Kit }
 
@@ -662,16 +739,19 @@ fn apply_stats(stats: &HashMap<String, f64>, add: &std::collections::BTreeMap<St
 }
 
 /// damage tables of the player stats `a` against a monster kind with stats `d` on a stage of level `st_level` (mirror of kindTables in engine_rules.mjs)
+/// time between turns: a unit of a high rank has its Speed multiplied (rules.speed_scale = [rank damage scale, factor])
+fn turn_time(speed: f64, rank: f64, table: &[(f64, f64)]) -> f64 { 100000.0 / (speed.max(1.0) * table.iter().find(|r| r.0 == rank).map_or(1.0, |r| r.1)).sqrt() }
+
 fn kind_tab(m: &Model, a: &HashMap<String, f64>, d: &HashMap<String, f64>, elm: &[f64; 6], st_level: f64) -> KindTab {
     let fc = &m.fc;
     let crit_p = (0.05 + g(a, "CritRatePercent") + g(a, "CritRatePercentValue") / a["BaseCritRatePercentValue"] - g(d, "CritAvoidPercent") - g(d, "CritAvoidPercentValue") / d["BaseCritAvoidPercentValue"]).max(0.0).min(1.0);
     let block_p = (g(d, "BlockPercent") + g(d, "BlockPercentValue") / d["BaseBlockPercentValue"] - g(a, "BlockAvoidPercent") - g(a, "BlockAvoidPercentValue") / a["BaseBlockAvoidPercentValue"]).max(0.0).min(1.0);
-    let flat = g(a, "DmgAdd") - g(d, "DmgReduce");
-    let diff = fc.plevel - st_level;
+    let flat = g(a, "DmgAdd") + g(a, "FixedStatusDmgAdd") + g(d, "FixedDmgVulnerable") + g(d, "FixedstatusDmgVulnerable") - g(d, "DmgReduce") - g(d, "FixedStatusDmgReduce");      // flat points, BattleFormulaHandler num3
+    let diff = (fc.plevel - st_level).trunc();
     let lk = 1.0 + fc.lo.iter().find(|(kk, _)| *kk == diff.abs()).map_or(fc.max_lo, |(_, v)| *v);
     let gap = fc.prank - d.get("RankScale").copied().unwrap_or(fc.prank);
-    let cm = fc.min_crit.max(1.0 + g(a, "CritPowerPercent") - g(d, "CritAvoidPercent"));
-    let bm = fc.min_block.max(1.0 + g(d, "BlockValuePercent") - g(a, "BlockAvoidPercent"));
+    let cm = fc.min_crit.max(1.0 + g(a, "CritPowerPercent") - g(d, "CritAvoidPercent") - g(d, "CritAvoidPercentValue") / d["BaseCritAvoidPercentValue"]);
+    let bm = fc.min_block.max(1.0 + g(d, "BlockValuePercent") - g(a, "BlockAvoidPercent") - g(a, "BlockAvoidPercentValue") / a["BaseBlockAvoidPercentValue"]);
     let mut mel = [0.0; 6];
     for e in 0..6 {
         let (add_, red, ma, mr);
@@ -686,15 +766,37 @@ fn kind_tab(m: &Model, a: &HashMap<String, f64>, d: &HashMap<String, f64>, elm: 
         }
         let mut n = (1.0 + add_ + ma) / (1.0 + red + mr);
         n /= (1.0 + g(d, "ProSkillDmgReduceScale")).max(1.0);      // monsters' second cut (BattleFormulaHandler, measured SL003)
-        n /= (1.0 + g(d, "PlayerSkillDmgReduceScale")).max(1.0);   // and the one against player skills, on higher-island monsters
         n *= (1.0 + g(a, "DmgAddPercent") + g(a, "MonsterDmgAddScale")) / (1.0 + g(d, "DmgReducePercent") + g(d, "PlayerDmgReduceScale")).max(0.1);
         n = if diff > 0.0 { n * lk } else { n / lk };
         n = if gap > 0.0 { n * (1.0 + gap) } else { n / (1.0 - gap) };
         mel[e] = n * (block_p / bm + (1.0 - block_p) * (1.0 + crit_p * (cm - 1.0))) * elm[e];
     }
+    let cook = g(a, "CookFinalDmgAddPercent"); if cook != 0.0 { for v in mel.iter_mut() { *v *= 1.0 + cook; } }          // Dish DMG Boost: a factor of its own
     let cold = g(d, "CookFinalWaterDmgReducePercent"); if cold != 0.0 { mel[1] /= (1.0 + cold).max(0.1); }          // Cold
     let (cp, pc) = (g(a, "CritPower"), (1.0 - block_p) * crit_p);          // flat crit points, as their expected value
-    KindTab { spd: a["Speed"], foe_spd: d["Speed"], pc, den: a["Attack"] / (a["Attack"] + d["Defence"]), mel, flat: if cp != 0.0 { flat + pc * cm * cp / (block_p / bm + (1.0 - block_p) * (1.0 + crit_p * (cm - 1.0))) } else { flat }, atk: a["Attack"], def: a["Defence"], foe_def: d["Defence"], block: 0.0, ec_a: g(a, "EffectRate") / a["BaseEffectRate"], ec_d: g(d, "EffectDodge") / d["BaseEffectDodge"] }
+    if let Some(r) = d.get("StageRed") { for v in mel.iter_mut() { *v /= (1.0 + r).max(0.1); } }          // stage rule: monsters take less
+    if let Some(&p) = d.get("PowerGap") { for v in mel.iter_mut() { *v *= p; } }
+    // monsters only: the cut against player skills divides the Attack part and the flat part, not fixed damage
+    KindTab { psr: (1.0 + g(d, "PlayerSkillDmgReduceScale")).max(1.0), spd: a["Speed"], foe_spd: d["Speed"], pc, den: a["Attack"] / (a["Attack"] + d["Defence"]), mel, flat: if cp != 0.0 { flat + pc * cm * cp / (block_p / bm + (1.0 - block_p) * (1.0 + crit_p * (cm - 1.0))) } else { flat }, atk: a["Attack"], def: a["Defence"], foe_def: d["Defence"], block: 0.0, ec_a: g(a, "EffectRate") / a["BaseEffectRate"], ec_d: g(d, "EffectDodge") / d["BaseEffectDodge"] }
+}
+
+/// Power gap (mirror of powerGap in engine_rules.mjs): the factor on the player's hits against this monster kind; monsters' hits on the player take the reciprocal.
+fn power_gap(rules: &Json, data: &Json, st: &Json, mon_rank: Option<f64>) -> f64 {
+    let player = data.get("player");
+    if !rules.has("power_gap") || !player.has("power") { return 1.0; }
+    let r = if st.has("recommended_power") { st.get("recommended_power").f() } else if data.has("recommended_power") { data.get("recommended_power").f() } else { return 1.0 };
+    let power = player.get("power").f();
+    let rank = player.get("rank_scale").f();
+    if power == 0.0 || r == 0.0 || rank > mon_rank.unwrap_or(rank) { return 1.0; }
+    let (x, lv, pg) = ((power - r) / r, st.get("level").f().floor(), rules.get("power_gap"));
+    let mut best: Option<(f64, f64, f64)> = None;
+    for row in pg.get("rows").arr() {
+        let v: Vec<f64> = row.arr().iter().map(|n| n.f()).collect();
+        if lv >= v[3] && lv <= v[4] && v[0] <= x && best.map_or(true, |b| v[0] > b.0) { best = Some((v[0], v[1], v[2])); }
+    }
+    let Some((_, a, b)) = best else { return 1.0 };
+    let s = (a * x + b).min(pg.get("cap").f());
+    if s > 0.0 { 1.0 + s } else { 1.0 / (1.0 - s) }
 }
 
 /// survival: damage tables of a MONSTER attacker (stats `a`) against the player (stats `d`): kind_tab with the roles swapped (mirror of inTables in engine_rules.mjs). Not verified against the game.
@@ -702,12 +804,12 @@ fn in_tab(m: &Model, a: &HashMap<String, f64>, d: &HashMap<String, f64>, st_leve
     let fc = &m.fc;
     let crit_p = (0.05 + g(a, "CritRatePercent") + g(a, "CritRatePercentValue") / a["BaseCritRatePercentValue"] - g(d, "CritAvoidPercent") - g(d, "CritAvoidPercentValue") / d["BaseCritAvoidPercentValue"]).max(0.0).min(1.0);
     let block_p = (g(d, "BlockPercent") + g(d, "BlockPercentValue") / d["BaseBlockPercentValue"] - g(a, "BlockAvoidPercent") - g(a, "BlockAvoidPercentValue") / a["BaseBlockAvoidPercentValue"]).max(0.0).min(1.0);
-    let flat = g(a, "DmgAdd") - g(d, "DmgReduce");
-    let diff = st_level - fc.plevel;
+    let flat = g(a, "DmgAdd") + g(a, "FixedStatusDmgAdd") + g(d, "FixedDmgVulnerable") + g(d, "FixedstatusDmgVulnerable") - g(d, "DmgReduce") - g(d, "FixedStatusDmgReduce");      // flat points, BattleFormulaHandler num3
+    let diff = (st_level - fc.plevel).trunc();
     let lk = 1.0 + fc.lo.iter().find(|(kk, _)| *kk == diff.abs()).map_or(fc.max_lo, |(_, v)| *v);
     let gap = a.get("RankScale").copied().unwrap_or(fc.prank) - fc.prank;
-    let cm = fc.min_crit.max(1.0 + g(a, "CritPowerPercent") - g(d, "CritAvoidPercent"));
-    let bm = fc.min_block.max(1.0 + g(d, "BlockValuePercent") - g(a, "BlockAvoidPercent"));
+    let cm = fc.min_crit.max(1.0 + g(a, "CritPowerPercent") - g(d, "CritAvoidPercent") - g(d, "CritAvoidPercentValue") / d["BaseCritAvoidPercentValue"]);
+    let bm = fc.min_block.max(1.0 + g(d, "BlockValuePercent") - g(a, "BlockAvoidPercent") - g(a, "BlockAvoidPercentValue") / a["BaseBlockAvoidPercentValue"]);
     let mut mel = [0.0; 6];
     for e in 0..6 {
         let (add_, red, ma, mr);
@@ -726,8 +828,10 @@ fn in_tab(m: &Model, a: &HashMap<String, f64>, d: &HashMap<String, f64>, st_leve
         n = if gap > 0.0 { n * (1.0 + gap) } else { n / (1.0 - gap) };
         mel[e] = n * (block_p / bm + (1.0 - block_p) * (1.0 + crit_p * (cm - 1.0)));
     }
+    let cook = g(d, "CookFinalDmgReducePercent"); if cook != 0.0 { for v in mel.iter_mut() { *v /= (1.0 + cook).max(0.1); } }          // Dish DMG RES
+    if let Some(&p) = a.get("PowerGap") { for v in mel.iter_mut() { *v /= p; } }
     let bf = g(d, "BlockFlat") + g(d, "BlockValue");          // fixed block points of a status or Charm, as their expected value
-    KindTab { spd: 0.0, foe_spd: 0.0, pc: 0.0, den: a["Attack"] / (a["Attack"] + d["Defence"]), mel, flat: if bf != 0.0 { flat - block_p * bf } else { flat }, atk: a["Attack"], def: 0.0, foe_def: 0.0, block: block_p, ec_a: 0.0, ec_d: 0.0 }
+    KindTab { psr: 1.0, spd: 0.0, foe_spd: 0.0, pc: 0.0, den: a["Attack"] / (a["Attack"] + d["Defence"]), mel, flat: if bf != 0.0 { flat - block_p * bf } else { flat }, atk: a["Attack"], def: 0.0, foe_def: 0.0, block: block_p, ec_a: 0.0, ec_d: 0.0 }
 }
 
 fn make_ctx(m: &Model, charms: &[i32], order: &[i32]) -> Ctx {
@@ -750,7 +854,7 @@ fn make_ctx(m: &Model, charms: &[i32], order: &[i32]) -> Ctx {
     let mut cast_trig: Vec<Trig> = rows.iter().flat_map(|r| r.cast_trig.iter().cloned()).collect(); cast_trig.sort_by_key(|t| t.order);
     let hit_mods: Vec<HitMod> = rows.iter().flat_map(|r| r.hit_mods.iter().cloned()).collect();
     let knock: Vec<usize> = (0..hit_trig.len()).filter(|&i| hit_trig[i].ops.iter().any(|o| matches!(o.1, TOp::Knockback { .. }))).collect();
-    Ctx { interval: 100000.0 / a["Speed"].max(1.0).sqrt(), a, hit_trig, cast_trig, hit_mods, knock, tabs, kit }
+    Ctx { interval: turn_time(a["Speed"], m.fc.prank, &m.speed_scale), a, hit_trig, cast_trig, hit_mods, knock, tabs, kit }
 }
 
 // ---------------------------------------------------------------- scratch + units
@@ -759,14 +863,14 @@ pub struct Scratch { pub standing: usize,
     pub kill: f64,
     /// pretend teammate's HP after the last fight (0 = dead, or switch off)
     pub ally_hp: f64,
-    gen: i32, taken: Vec<i32>, enemy: Vec<i32>, seen: Vec<i32>, mval: Vec<u32>, area_mark: Vec<i32>, agen: i32, touched: Vec<usize>,
+    mates: Vec<usize>, gen: i32, taken: Vec<i32>, enemy: Vec<i32>, seen: Vec<i32>, mval: Vec<u32>, area_mark: Vec<i32>, agen: i32, touched: Vec<usize>,
     rpx: Vec<i32>, rpy: Vec<i32>, rst: Vec<i32>, bx: Vec<i32>, by: Vec<i32>, bs: Vec<i32>,
     cp: Vec<i32>, cc: Vec<i32>, ch: Vec<u32>, cv: Vec<f64>, sm: Vec<f64>, ss: Vec<f64>,
     ctx_cache: HashMap<String, Rc<Ctx>>, pub fights: u64,
 }
 impl Scratch {
     pub fn new() -> Scratch {
-        Scratch { standing: 0, kill: 0.0, ally_hp: 0.0, gen: 0, taken: vec![0; GN], enemy: vec![0; GN], seen: vec![0; GN], mval: vec![0; GN], area_mark: vec![0; GN], agen: 0, touched: Vec::new(),
+        Scratch { standing: 0, kill: 0.0, ally_hp: 0.0, mates: Vec::new(), gen: 0, taken: vec![0; GN], enemy: vec![0; GN], seen: vec![0; GN], mval: vec![0; GN], area_mark: vec![0; GN], agen: 0, touched: Vec::new(),
             rpx: vec![], rpy: vec![], rst: vec![], bx: vec![], by: vec![], bs: vec![], cp: vec![], cc: vec![], ch: vec![], cv: vec![], sm: vec![], ss: vec![], ctx_cache: HashMap::new(), fights: 0 }
     }
 }
@@ -774,12 +878,12 @@ impl Scratch {
 #[derive(Clone)]
 pub struct USkill { id: i32, cd: i32, last: i32, near: bool, shape: usize, geo: usize, def: Option<i32>, ut: usize }
 #[derive(Clone)]
-pub struct Burn { turns: i32, fr: f64, fx: f64, pr: f64 }
+pub struct Burn { by: usize, turns: i32, fr: f64, fx: f64, pr: f64 }
 #[derive(Clone)]
 pub struct Unit {
     side: u8, x: i32, y: i32, face: usize, t: f64, interval: f64, round: i32, hp: f64, ctrl_p: f64, ctrl_acc: f64, burn: Option<Burn>,
     skills: Vec<USkill>, body: Vec<(i32, i32)>, centre: (f64, f64), resil: bool, bar: f64, r_left: i32, mv: i32, prio: (i32, i32), kind: usize,
-    dots: Vec<Dot>, buffs: Vec<Status>, shields: Vec<ShieldState>, bsig: String, vuln: f64, dmg_mult: f64, sigil: f64, red: f64, lifesteal: f64, pvul: f64, mv_add: f64, mv_pct: f64, fin: f64, next_vul: f64, hex: Option<(KHex, i32, f64)>, zeal: Option<(i32, f64, f64)>, hurt_me: f64,
+    dots: Vec<Dot>, buffs: Vec<Status>, shields: Vec<ShieldState>, bsig: String, vuln: f64, dmg_mult: f64, sigil: f64, red: f64, lifesteal: f64, pvul: f64, suck_mul: f64, mv_add: f64, mv_pct: f64, fin: f64, next_vul: f64, hex: Option<(KHex, i32, f64)>, zeal: Option<(i32, f64, f64)>, hurt_me: f64,
     stance: Option<Rc<MSkill>>, own: Option<Own>, hid: bool, gone: bool, taunt_by: Option<usize>, etch: f64, rime: f64, blind_hit: bool, link: Option<usize>, clone_left: i32, kstats: Option<Rc<HashMap<String, f64>>>, mx: f64, gshield: f64, minion: bool,
 }
 
@@ -880,7 +984,7 @@ pub fn choose(m: &Model, sc: &mut Scratch, gi: usize, units: &[Unit], skill: &US
         let mut mark = 0u32; if gu.side == 0 { for (i, &fi) in foes.iter().enumerate() { if units[fi].hex.is_some() || units[fi].link.is_some() { mark |= 1 << i; } } }          // Sinseal: the marked enemy is attacked first; so is a Decoy Clone
         if mark != 0 { let mut w = 0; for i in 0..nc { if sc.ch[i] & mark != 0 { sc.cp[w] = sc.cp[i]; sc.cc[w] = sc.cc[i]; sc.ch[w] = sc.ch[i]; w += 1; } } if w > 0 { nc = w; } }
         let mut cand = nc;
-        let Scratch { rpx, rpy, rst, cp, cc, ch, cv, sm, ss, mval, .. } = sc;
+        let Scratch { rpx, rpy, rst, cp, cc, ch, cv, sm, ss, mval, mates, .. } = sc;
         macro_rules! narrow { ($f:expr) => {{
             let mut mn = f64::INFINITY;
             for i in 0..cand { let v = $f(i); cv[i] = v; if v < mn { mn = v; } }
@@ -919,7 +1023,15 @@ pub fn choose(m: &Model, sc: &mut Scratch, gi: usize, units: &[Unit], skill: &US
                         for b in &gu.body { let v = ((tx - rx - b.0).abs() + (ty - ry - b.1).abs()) as f64; if v < d { d = v; } } d });
                     narrow!(|i: usize| geo.same[cc[i] as usize] as f64);
                 }
+                // enemies with a bigger body first, then the area that covers more of their squares (both read from the rule names; lists 10-13, 16-19)
+                R_BIG => narrow!(|i: usize| { let mut n = 0usize; for (b, &fi) in foes.iter().enumerate() { if (ch[i] >> b) & 1 == 1 { n = n.max(units[fi].body.len()); } } -(n as f64) }),
+                R_BIG_COVER => { let mut big = 0u32; for (b, &fi) in foes.iter().enumerate() { if units[fi].body.len() > 1 { big |= 1 << b; } }
+                    if big != 0 { narrow!(|i: usize| { let (rx, ry) = (rpx[cp[i] as usize], rpy[cp[i] as usize]); let c = cc[i] as usize; let mut n = 0i32;
+                        let (lo, hi) = if np > 0 { (c * np * k, (c + 1) * np * k) } else { (c * k, (c + 1) * k) };
+                        for o in lo..hi { if mval[((rx + PAD + geo.off[2 * o]) as usize) * GH + (ry + PAD + geo.off[2 * o + 1]) as usize] & big != 0 { n += 1; } }
+                        -(n as f64) }) } }
                 R_PRIOR_TARGET => narrow!(|i: usize| { let (tx, ty) = tgt(cp[i], cc[i], rpx, rpy); if mval[idx(tx, ty)] == 0 { 1.0 } else { 0.0 } }),
+                R_CLOSE_MATE => if gi == 0 && !mates.is_empty() { narrow!(|i: usize| mate_gap(gu, rpx[cp[i] as usize], rpy[cp[i] as usize], units, mates)) },
                 _ => {}
             }
         }
@@ -934,14 +1046,19 @@ pub fn choose(m: &Model, sc: &mut Scratch, gi: usize, units: &[Unit], skill: &US
     result
 }
 
+/// PriorCloserTeammate, read as in arena facts AR040: grids from the square cast from to the nearest living teammate (team fights only; empty list: the rule says nothing)
+fn mate_gap(me: &Unit, x: i32, y: i32, units: &[Unit], mates: &[usize]) -> f64 {
+    let mut d = 1_000_000; for &i in mates { let o = &units[i]; for a in &me.body { for b in &o.body { d = d.min((x + a.0 - o.x - b.0).abs() + (y + a.1 - o.y - b.1).abs()); } } } d as f64
+}
+
 // ---------------------------------------------------------------- fight
-pub struct Fight<'a> { guest: Option<GuestLink<'a>>, ally: Option<Ally>, conv: Option<i32>, my_turn: bool, in_stance: bool, anchor: i32, m: &'a Model, ctx: Rc<Ctx>, stage: usize, units: Vec<Unit>, burst: f64, counters: Vec<i32>, was_gap: i32, mines: Vec<(i32, i32, i32, KHit)>, marks: Vec<(f64, i32)>, stored: f64, fcnt: i32, energy: i32, fnext: f64, frosted: bool, surged: i32, again: bool, fire: HashMap<(i32, i32), (i32, f64)>, immo: i32, phoenix_used: bool, pub unsupported: i32, dealt: f64, btabs: HashMap<String, KindTab>, taken: f64, hl: HealState, pet_uses: HashMap<i32, i32>, summons: Vec<GridSummon>, rng: Rng, turn: i32, counter_state: Option<CounterState>, kcnt: Vec<i32>, low: Vec<bool>, burst_on: Vec<bool>, cel: Vec<i32>, heal_charge: Vec<((f64, f64), i32)>, had_shield: bool, charge: i32, spent: i32,
+pub struct Fight<'a> { party: Option<Box<party::Party<'a>>>, heal_to: Option<usize>, revive_used: bool, calm: (i32, f64), duel: Option<*mut Fight<'a>>, taking: bool, outbox: Vec<duel::Thrown>, duel_scale: f64, cast_el: Option<usize>, cast_pvp: f64, ramp_n: i32, round_now: i32, guest: Option<GuestLink<'a>>, ally: Option<Ally>, conv: Option<i32>, my_turn: bool, in_stance: bool, anchor: i32, m: &'a Model, ctx: Rc<Ctx>, stage: usize, units: Vec<Unit>, burst: f64, counters: Vec<i32>, was_gap: i32, mines: Vec<(i32, i32, i32, KHit)>, marks: Vec<(f64, i32)>, stored: f64, fcnt: i32, energy: i32, fnext: f64, frosted: bool, surged: i32, again: bool, fire: HashMap<(i32, i32), (i32, f64)>, immo: i32, phoenix_used: bool, pub unsupported: i32, dealt: f64, btabs: HashMap<String, KindTab>, taken: f64, hl: HealState, pet_uses: HashMap<i32, i32>, summons: Vec<GridSummon>, rng: Rng, turn: i32, counter_state: Option<CounterState>, kcnt: Vec<i32>, low: Vec<bool>, burst_on: Vec<bool>, cel: Vec<i32>, heal_charge: Vec<((f64, f64), i32)>, had_shield: bool, charge: i32, spent: i32,
     hp_bonus: Option<HpBonus>, cast_add: f64, basis: f64, def_diff: Option<(f64, f64, f64)>, diff_spd: bool, cast_dmg: f64, casts: HashMap<i32, i32>, used_once: Vec<i32>, suppression: f64,
     ons: Rc<Vec<KOn>>, mods: Rc<Vec<KMod>>, reds: Rc<Vec<KMod>>, on_st: Vec<OnSt>, orbs: Vec<KHit>, orb_more: i32, crown: i32, single: bool, suck: f64, now: f64,
     n_units: i32, by: bool, strike_vul: f64, dot_tick: bool, dot_uid: u32, first_unit: bool, unit_rank: i32, shadow: bool, shadow_done: bool, deaths: i32, fiend_done: bool, next_cast: Option<(f64, f64, usize)>, totem: Option<usize>, cast_flat: f64, ward: Option<(f64, f64, f64)>, guard: f64, ustats: HashMap<String, Rc<UStat>> }
 
 fn new_unit(side: u8, x: i32, y: i32, face: usize, interval: f64, body: Vec<(i32, i32)>, centre: (f64, f64)) -> Unit {
-    Unit { side, x, y, face, t: interval, interval, round: 0, hp: 0.0, ctrl_p: 0.0, ctrl_acc: 0.0, burn: None, skills: vec![], body, centre, resil: false, bar: 0.0, r_left: 0, mv: 0, prio: (0, 0), kind: 0, dots: vec![], buffs: vec![], shields: vec![], bsig: String::new(), vuln: 1.0, dmg_mult: 1.0, sigil: 0.0, red: 0.0, lifesteal: 0.0, pvul: 0.0, mv_add: 0.0, mv_pct: 0.0, fin: 0.0, next_vul: 0.0, hex: None, zeal: None, hurt_me: 0.0, own: None, hid: false, gone: false, taunt_by: None, etch: 0.0, rime: 0.0, blind_hit: false, link: None, clone_left: 0, kstats: None, mx: 0.0, stance: None, gshield: 0.0, minion: false }
+    Unit { side, x, y, face, t: interval, interval, round: 0, hp: 0.0, ctrl_p: 0.0, ctrl_acc: 0.0, burn: None, skills: vec![], body, centre, resil: false, bar: 0.0, r_left: 0, mv: 0, prio: (0, 0), kind: 0, dots: vec![], buffs: vec![], shields: vec![], bsig: String::new(), vuln: 1.0, dmg_mult: 1.0, suck_mul: 1.0, sigil: 0.0, red: 0.0, lifesteal: 0.0, pvul: 0.0, mv_add: 0.0, mv_pct: 0.0, fin: 0.0, next_vul: 0.0, hex: None, zeal: None, hurt_me: 0.0, own: None, hid: false, gone: false, taunt_by: None, etch: 0.0, rime: 0.0, blind_hit: false, link: None, clone_left: 0, kstats: None, mx: 0.0, stance: None, gshield: 0.0, minion: false }
 }
 
 pub fn get_ctx(m: &Model, sc: &mut Scratch, charms: &[i32], order: &[i32]) -> Rc<Ctx> {
@@ -956,14 +1073,18 @@ pub fn get_ctx(m: &Model, sc: &mut Scratch, charms: &[i32], order: &[i32]) -> Rc
 const COLD: i32 = 24266;
 /// xf: extra flat points of a conditional effect; basis: what the factor multiplies (ATK unless the skill says DEF / shield strength)
 #[allow(clippy::too_many_arguments)]
-fn base_dmg(limit: f64, tab: &KindTab, fr: f64, fx: f64, el: usize, xf: f64, basis: f64, den: f64) -> f64 { let n0 = (basis * fr + fx) * den; (n0 + (-limit * n0).max((tab.flat + xf) * fr)) * tab.mel[el] }
+fn base_dmg(limit: f64, tab: &KindTab, fr: f64, fx: f64, el: usize, xf: f64, basis: f64, den: f64) -> f64 { let n0 = (basis * fr / tab.psr + fx) * den; (n0 + (-limit * n0).max((tab.flat + xf) * fr / tab.psr)) * tab.mel[el] }
 
 fn taunted() -> Rc<BuffDef> { Rc::new(BuffDef { dispel: false, leech: 0.0, id: 24216, self_: false, rounds: 1, max: 1, add: 1, chance: 1.0, er: false, mods: vec![], debuff: true, taunt: true, next: false, start: false, red_boost: 0.0, root: false, wet: false, blind: 0.0, lac: None, dodge: 0.0, pos: false, ail: false }) }
 /// BattleFormulaHandler.Cure (healAmount in engine_rules.mjs)
-fn heal_amount(m: &Model, a: &HashMap<String, f64>, h: (f64, f64)) -> f64 {
+fn cure_bonus(m: &Model, a: &HashMap<String, f64>) -> f64 {      // BattleFormulaHandler.CalcCureAdd, soft-capped
     let mut x = g(a, "CureAddPercent") + g(a, "BeCureAddPercent") + (if g(a, "BaseCureAdd") != 0.0 { g(a, "CureAdd") / g(a, "BaseCureAdd") } else { 0.0 }) + (if g(a, "BaseBeCureAdd") != 0.0 { g(a, "BeCureAdd") / g(a, "BaseBeCureAdd") } else { 0.0 });
     let (t, o) = m.cure_cap;
     if x > t { x = t + (x - t) * o / x; }
+    x
+}
+fn heal_amount(m: &Model, a: &HashMap<String, f64>, h: (f64, f64)) -> f64 {
+    let x = cure_bonus(m, a);
     let mut num = a["MaxHp"] * h.0 + h.1;
     num *= 1.0 + x;
     num += g(a, "FinalCureScale") * num;
@@ -974,7 +1095,7 @@ impl<'a> Fight<'a> {
         let ctx = get_ctx(m, sc, charms, order);
         let st = &m.stages[stage];
         let mut me = new_unit(0, m.player_pos.0, m.player_pos.1, m.player_face, ctx.interval, m.player_body.clone(), m.player_centre);
-        me.hp = if m.surv { ctx.a["MaxHp"] } else { 1e9 }; me.mx = ctx.a["MaxHp"]; me.mv = m.player_move; me.prio = m.ai_player;
+        me.hp = if m.surv { ctx.a["MaxHp"] } else { 1e9 }; me.mx = ctx.a["MaxHp"]; me.suck_mul = if m.surv { 1.0 + cure_bonus(m, &ctx.a) } else { 1.0 }; me.mv = m.player_move; me.prio = m.ai_player;
         me.skills = order.iter().map(|id| { let s = &m.skills[id]; USkill { id: *id, cd: s.cd, last: if s.zero_cd { -s.cd } else { 0 }, near: false, shape: s.shape, geo: s.geo, def: Some(*id), ut: 0 } }).collect();
         let mut units = vec![me];
         for &(k, x, y, f) in &st.units {
@@ -999,23 +1120,23 @@ impl<'a> Fight<'a> {
         for id in order { let k = &m.skills[id].kit; ons.extend(k.on.iter().cloned()); mods.extend(k.mods.iter().cloned()); reds.extend(k.reds.iter().cloned()); }
         let (kcnt, low, charge) = (vec![0; ctx.kit.counters.len()], vec![false; ctx.kit.low_hp.len()], ctx.kit.charge_cap.min(ctx.kit.charge_start));
         let guest = GuestLink::new(m, stage, seed);
-        Fight { guest, ally: None, conv: None, my_turn: false, in_stance: false, anchor: 0, shadow: false, shadow_done: false, deaths: 0, fiend_done: false, next_cast: None, totem: None, cast_flat: 0.0, was_gap: 0, mines: vec![], marks: vec![], stored: 0.0, fcnt: 0, energy: 0, fnext: 0.0, frosted: false, surged: 0, again: false, fire: HashMap::new(), immo: 0, phoenix_used: false, rng: Rng::new(seed), turn: 1, counter_state: None, kcnt, burst_on: low.clone(), cel: vec![0; ctx.kit.charge_el.len()], heal_charge, low, had_shield: false, charge, spent: 0, hp_bonus: None, cast_add: 0.0, basis: -1.0, def_diff: None, diff_spd: false, cast_dmg: 0.0, casts: HashMap::new(), used_once: vec![], suppression: 1.0, on_st: ons.iter().map(|_| OnSt { cnt: 0, used: 0, acc: 0.0 }).collect(), ons: Rc::new(ons), mods: Rc::new(mods), reds: Rc::new(reds), orbs: vec![], orb_more: 0, crown: 1, single: false, suck: 0.0, now: 0.0, m, ctx, stage, units, burst: 0.0, counters: vec![0; m.n_trig], unsupported: 0, dealt: 0.0, btabs: HashMap::new(), taken: 0.0, hl, pet_uses: HashMap::new(), summons: vec![], n_units: 0, by: false, strike_vul: 0.0, dot_tick: false, dot_uid: 0, first_unit: false, unit_rank: 1, ward: None, guard: 0.0, ustats: HashMap::new() }
+        Fight { party: None, heal_to: None, revive_used: false, calm: (0, 0.0), duel: None, taking: false, outbox: vec![], duel_scale: 1.0, cast_el: None, cast_pvp: 1.0, guest, ramp_n: 0, round_now: 1, ally: None, conv: None, my_turn: false, in_stance: false, anchor: 0, shadow: false, shadow_done: false, deaths: 0, fiend_done: false, next_cast: None, totem: None, cast_flat: 0.0, was_gap: 0, mines: vec![], marks: vec![], stored: 0.0, fcnt: 0, energy: 0, fnext: 0.0, frosted: false, surged: 0, again: false, fire: HashMap::new(), immo: 0, phoenix_used: false, rng: Rng::new(seed), turn: 1, counter_state: None, kcnt, burst_on: low.clone(), cel: vec![0; ctx.kit.charge_el.len()], heal_charge, low, had_shield: false, charge, spent: 0, hp_bonus: None, cast_add: 0.0, basis: -1.0, def_diff: None, diff_spd: false, cast_dmg: 0.0, casts: HashMap::new(), used_once: vec![], suppression: 1.0, on_st: ons.iter().map(|_| OnSt { cnt: 0, used: 0, acc: 0.0 }).collect(), ons: Rc::new(ons), mods: Rc::new(mods), reds: Rc::new(reds), orbs: vec![], orb_more: 0, crown: 1, single: false, suck: 0.0, now: 0.0, m, ctx, stage, units, burst: 0.0, counters: vec![0; m.n_trig], unsupported: 0, dealt: 0.0, btabs: HashMap::new(), taken: 0.0, hl, pet_uses: HashMap::new(), summons: vec![], n_units: 0, by: false, strike_vul: 0.0, dot_tick: false, dot_uid: 0, first_unit: false, unit_rank: 1, ward: None, guard: 0.0, ustats: HashMap::new() }
     }
 
     fn hit(&mut self, di: usize, fr: f64, fx: f64, el: usize, tech: bool, mut mult: f64) {
         let ctx = self.ctx.clone();
+        let mut flat = 0.0;
         if tech { let any = if ctx.hit_mods.iter().any(|h| h.any) { self.debuff_n(di) } else { 0.0 }; let d = &self.units[di]; for hm in &ctx.hit_mods {
             let mut n = 0.0;
             if hm.any { n += any; }
             if hm.burn && d.burn.as_ref().map_or(false, |b| b.turns > 0) { n += 1.0; }
             if hm.control && d.ctrl_p > 0.0 { n += 1.0; }
-            mult *= 1.0 + hm.per * hm.max.min(n);
+            mult *= 1.0 + hm.per * hm.max.min(n); flat += hm.flat * hm.max.min(n);
         } }
-        let (mut add, mut xf, mut vul) = (0.0, 0.0, (if el == 5 { self.units[di].pvul } else { 0.0 }) + self.strike_vul);          // conditional bonuses join the additive StatusDmgAddPer / StatusDmgVulnerablePer sums
+        let (mut add, mut xf, mut vul) = (0.0, flat, (if el == 5 { self.units[di].pvul } else { 0.0 }) + self.strike_vul);          // conditional bonuses join the additive StatusDmgAddPer / StatusDmgVulnerablePer sums
         if self.dot_tick { add += ctx.kit.dot_add; xf += ctx.kit.dot_flat; }
         if tech {
             let k = &ctx.kit; add += self.cast_add; xf += self.cast_flat;
-            if let Some(h) = self.hp_bonus { add += self.hp_more(di, &h); }
             if k.debuff_add != 0.0 { let p = self.debuff_p(di); add += k.debuff_add * p; xf += k.debuff_flat * p; }
             if self.units[di].sigil > 0.0 { let sg = self.units[di].sigil; for s in &k.sigil { vul += s.1 * sg; xf += s.2 * sg; } self.units[di].sigil = 0.0; }
             if let Some((unit, per, max)) = self.def_diff { let t = self.tab_for(di); let q = if self.diff_spd { t.spd / t.foe_spd.max(1.0) } else { t.def / t.foe_def.max(1.0) }; add += max.min(((q - 1.0) / unit + 1e-9).floor().max(0.0) * per); }
@@ -1033,16 +1154,17 @@ impl<'a> Fight<'a> {
         let basis = if tech && self.basis >= 0.0 { self.basis } else { tab.atk };
         let mut den = tab.den; let pc = tab.pc;
         if tech { if let Some((frac, fixed, per, max)) = ctx.kit.ign { let x = 1.0 + per * max.min(self.units[0].buffs.iter().filter(|s| s.b.pos).count() as f64); den = tab.atk / (tab.atk + (tab.foe_def - tab.foe_def * frac * x - fixed * x).max(0.0)); } }
-        let dmg = base_dmg(self.m.fixed_limit, tab, fr, fx, el, xf, basis, den) * (mult * (dm + add) * (vuln + vul) * arena);
+        let lost = if tech { self.hp_bonus.map_or(1.0, |h| 1.0 + self.hp_more(di, &h)) } else { 1.0 };      // more damage per share of HP lost: a factor of its own
+        let dmg = base_dmg(self.m.fixed_limit, tab, fr, fx, el, xf, basis, den) * (mult * (dm + add + vuln - 1.0 + vul).max(0.0) * lost * self.suppression * arena);
         self.deal(di, dmg); if tech { self.cast_dmg += dmg; }
         if self.m.surv && self.units[0].hp > 0.0 {
             let mx = self.units[0].mx;
-            if tech && ctx.kit.suck > 0.0 { self.units[0].hp = mx.min(self.units[0].hp + (ctx.kit.suck_cap * mx).min(dmg * ctx.kit.suck + ctx.kit.suck_flat * fr).trunc()); }
-            if tech { let mut ls = vec![]; for s in &self.units[di].buffs { if s.b.leech > 0.0 { ls.push(s.b.leech); } } for l in ls { self.units[0].hp = mx.min(self.units[0].hp + (0.5 * mx).min(dmg * l).trunc()); } }          // Blood Source
-            if self.units[0].lifesteal > 0.0 { let ls = self.units[0].lifesteal; self.units[0].hp = mx.min(self.units[0].hp + (dmg * ls).trunc()); }
+            if tech && ctx.kit.suck > 0.0 { self.units[0].hp = mx.min(self.units[0].hp + (ctx.kit.suck_cap * mx).min((dmg * ctx.kit.suck + ctx.kit.suck_flat * fr) * self.units[0].suck_mul).trunc()); }
+            if tech { let mut ls = vec![]; for s in &self.units[di].buffs { if s.b.leech > 0.0 { ls.push(s.b.leech); } } let sm = self.units[0].suck_mul; for l in ls { self.units[0].hp = mx.min(self.units[0].hp + (0.5 * mx).min(dmg * l * sm).trunc()); } }          // Blood Source
+            if self.units[0].lifesteal > 0.0 { let ls = self.units[0].lifesteal; self.units[0].hp = mx.min(self.units[0].hp + (dmg * ls * self.units[0].suck_mul).trunc()); }
         }
         if !tech { return; }
-        if self.suck > 0.0 && self.m.surv && self.units[0].hp > 0.0 { let mx = self.units[0].mx; self.units[0].hp = mx.min(self.units[0].hp + (0.5 * mx).min(dmg * self.suck).trunc()); }
+        if self.suck > 0.0 && self.m.surv && self.units[0].hp > 0.0 { let mx = self.units[0].mx; self.units[0].hp = mx.min(self.units[0].hp + (0.5 * mx).min(dmg * self.suck * self.units[0].suck_mul).trunc()); }
         for (fe, b) in &ctx.kit.hit_buffs { if fe.map_or(true, |e| e == el) { self.apply_buff_row(di, b); } }
         for t in &ctx.hit_trig {
             if let Some(fe) = t.filter_el { if el != fe { continue; } }
@@ -1066,11 +1188,12 @@ impl<'a> Fight<'a> {
     // ---- kit helpers (mirror of the functions of the same purpose in engine_rules.mjs)
     fn deal(&mut self, di: usize, dmg: f64) { self.deal_t(di, dmg, false); }
     fn deal_t(&mut self, di: usize, dmg: f64, tru: bool) {          // the blow that brings an enemy to 0 counts as a kill
+        if di == 1 && self.duel.is_some() { self.duel_hit(dmg); return; }
         if let Some(l) = self.units[di].link {          // Clone: what it loses, the enemy it is tied to loses too, as True damage
             let lost = dmg.min(self.units[di].hp.max(0.0)); self.units[di].hp -= dmg; if self.units[di].hp <= 0.0 { self.park(di); }
             if lost > 0.0 && self.units[l].hp > 0.0 { self.deal_t(l, lost, true); } return;
         }
-        let was = self.units[di].hp; let soaked = if self.guest.is_some() { self.guest_soak(di, dmg) } else { dmg }; self.units[di].hp -= soaked;
+        let was = self.units[di].hp; let soaked = if self.guest.is_some() { self.guest_soak(di, dmg) } else { dmg }; self.units[di].hp -= soaked; 
         self.dealt += if self.m.surv && self.units[di].side != 0 { soaked.min(was.max(0.0)) + (dmg - soaked) } else { dmg };          // overkill is not counted (facts B024)
         if !tru { if let Some(h) = self.units[di].hex.as_mut() { h.2 += dmg.min(was.max(0.0)); } }
         if was > 0.0 && self.units[di].hp <= 0.0 && self.by { self.emit("unit_kill", di, -1, false, 0.0, 1.0); return; }
@@ -1135,7 +1258,7 @@ impl<'a> Fight<'a> {
     fn foes_sq(&self, c: usize, r: i32) -> Vec<usize> { (1..self.units.len()).filter(|&o| self.units[o].side != 0 && self.units[o].hp > 0.0 && (o == c || self.gap_sq(o, c) <= r)).collect() }
     fn act(&mut self, a: &KAct, di: usize, w: f64, dmg: f64, stacks: i32) {
         match a.k {
-            AK::MyShield => { if self.m.surv && self.units[0].hp > 0.0 { let amt = (a.by_hp * self.units[0].mx + a.fixed).trunc(); self.push_shield(a.id, amt, a.n, false); } }
+            AK::MyShield => { if self.m.surv && self.units[0].hp > 0.0 { let amt = self.shield_cut((a.by_hp * self.units[0].mx + a.fixed).trunc()); self.push_shield(a.id, amt, a.n, false); } }
             AK::Knock => { let tg = if a.r > 0 { self.foes_near(0, a.r) } else if di != NO { vec![di] } else { vec![] }; for o in tg { if self.rng.random() < a.p * w { self.shove(o, a.n); } } }
             AK::Consume => { if di != NO && self.has_st(di, a.id) { self.units[di].buffs.retain(|s| s.b.id != a.id); self.refresh_side(di); for x in &a.acts { self.act(x, di, w, dmg, stacks); } } }
             AK::Warp => { let m = self.m; let (mx, my) = (self.units[0].x, self.units[0].y); let mut l: Vec<(i32, i32)> = vec![];
@@ -1152,7 +1275,11 @@ impl<'a> Fight<'a> {
             AK::FireStacks => { let (mx, my) = (self.units[0].x, self.units[0].y); let n = self.count_fire(mx, my, a.r); self.set_stacks(a.b.as_ref().unwrap(), n.round() as i32); }
             AK::Buff => { let b = a.b.as_ref().unwrap();
                 if a.who == 2 { for o in self.foes_near(0, a.r) { for _ in 0..a.n { self.apply_buff_row(o, b); } } }
-                else { let u = if a.who == 1 { 0 } else { di }; if u != NO { for _ in 0..a.n { self.apply_buff_row(u, b); } } } }
+                else { let u = if a.who == 1 { 0 } else { di }; if u != NO { match self.heal_to.filter(|_| a.who == 1) {          // "for that target"
+                    Some(p) => { let other = p != self.me(); self.on_player(p, |f| { for _ in 0..a.n { f.apply_buff_row(0, b); }
+                        // a self buff's rounds count the turn it is cast in; someone else's turn is not running, so they get one less (Hallowed Aegis: the table's 1)
+                        if other && b.rounds > 1 { if let Some(s) = f.units[0].buffs.iter_mut().find(|s| s.b.id == b.id) { s.left = b.rounds - 1; } } }) }
+                    None => for _ in 0..a.n { self.apply_buff_row(u, b); } } } } }
             AK::Hit => {
                 let mut c = if a.at { 0 } else { di }; if c == NO { return; }
                 if a.pick > 0 { let l: Vec<usize> = self.foes_near(c, a.pick).into_iter().filter(|&o| o != c).collect(); if l.is_empty() { return; } c = l[self.rng.int(l.len())]; }
@@ -1161,7 +1288,7 @@ impl<'a> Fight<'a> {
             }
             AK::Over => if di != NO && dmg > 0.0 { for o in self.foes_near(di, a.r) { self.deal_t(o, dmg * a.frac * w, true); } },
             AK::Orb => { let h = a.h.unwrap(); for _ in 0..a.n { self.add_orb(h); } }
-            AK::Heal => if self.m.surv && self.units[0].hp > 0.0 { self.heal_me(a.heal, w); },
+            AK::Heal => if self.m.surv && self.units[0].hp > 0.0 { match self.heal_to { Some(p) => self.heal_around(p, 1, a.heal, w), None => { self.heal_me(a.heal, w); } } },
             AK::Cd => { let round = self.units[0].round; let l: Vec<usize> = (0..self.units[0].skills.len()).filter(|&i| { let s = &self.units[0].skills[i]; round - s.last <= s.cd }).collect(); if !l.is_empty() { let i = l[self.rng.int(l.len())]; self.units[0].skills[i].last -= a.n; } }
             AK::Unstack => { let s = self.units[0].buffs.iter().find(|s| s.b.id == a.id).map(|s| (s.b.clone(), s.stacks)); if let Some((b, n)) = s { self.set_stacks(&b, n - a.n); } }
             AK::Dispel => for _ in 0..a.n { let l: Vec<usize> = (0..self.units[0].buffs.len()).filter(|&i| self.units[0].buffs[i].b.debuff).collect(); if l.is_empty() { break; } let x = l[self.rng.int(l.len())]; self.units[0].buffs.remove(x); self.refresh_side(0); },
@@ -1173,19 +1300,20 @@ impl<'a> Fight<'a> {
             AK::Dot => if di != NO { self.add_dot(di, a, false); },
             AK::Tick => { let l = if a.r > 0 { self.foes_near(0, a.r) } else if di != NO { vec![di] } else { vec![] };
                 for o in l { let ds: Vec<u32> = self.units[o].dots.iter().filter(|d| d.ero).map(|d| d.uid).collect(); for q in ds { if let Some(dt) = self.units[o].dots.iter().find(|d| d.uid == q && d.turns > 0).cloned() { if self.units[o].hp > 0.0 { self.tick_dot(o, &dt); } } } } }
-            AK::OverShield => if self.m.surv && dmg > 0.0 { let old = self.units[0].shields.iter().find(|s| s.id == a.id).map_or(0.0, |s| s.amount); self.push_shield(a.id, dmg + old, a.n, false); },
-            AK::Spawn => if di != NO && (self.units.iter().filter(|u| !u.gone && u.own.as_ref().map_or(false, |o| o.def.id == a.unit)).count() as i32) < a.n { let d = self.m.udefs[&(a.unit, self.unit_rank)].clone(); let (x, y) = (self.units[di].x, self.units[di].y); self.spawn_unit(&d, -1, x, y, false, false); },
-            AK::AdvUnit => { let l: Vec<usize> = (0..self.units.len()).filter(|&i| self.units[i].own.is_some() && !self.units[i].gone && self.gap(i, 0) <= a.r).collect(); if !l.is_empty() { let u = l[self.rng.int(l.len())]; let now = self.now; let u = &mut self.units[u]; u.t = now.max(u.t - a.frac * u.interval); } }
-            AK::UnitShield => { let l: Vec<usize> = (0..self.units.len()).filter(|&i| !self.units[i].gone && self.units[i].own.as_ref().map_or(false, |o| o.life < 0)).collect(); if !l.is_empty() { let u = l[self.rng.int(l.len())]; let am = a.by_hp * self.units[0].mx + a.fixed; self.units[u].own.as_mut().unwrap().sh = Some((am, a.n, a.red)); } }
+            AK::OverShield => if self.m.surv && dmg > 0.0 { let cut = self.shield_cut(dmg); let p = self.heal_to.unwrap_or(self.me()); let (id, n) = (a.id, a.n);          // on the one who was healed
+                self.on_player(p, |f| { let old = f.units[0].shields.iter().find(|s| s.id == id).map_or(0.0, |s| s.amount); f.push_shield(id, cut + old, n, false); }); },
+            AK::Spawn => if di != NO && (self.units.iter().filter(|u| !u.gone && u.own.as_ref().map_or(false, |o| o.def.id == a.unit && o.owner == self.me())).count() as i32) < a.n { let d = self.m.udefs[&(a.unit, self.unit_rank)].clone(); let (x, y) = (self.units[di].x, self.units[di].y); self.spawn_unit(&d, -1, x, y, false, false); },
+            AK::AdvUnit => { let l: Vec<usize> = (0..self.units.len()).filter(|&i| self.units[i].own.as_ref().map_or(false, |o| o.owner == self.me()) && !self.units[i].gone && self.gap(i, 0) <= a.r).collect(); if !l.is_empty() { let u = l[self.rng.int(l.len())]; let now = self.now; let u = &mut self.units[u]; u.t = now.max(u.t - a.frac * u.interval); } }
+            AK::UnitShield => { let l: Vec<usize> = (0..self.units.len()).filter(|&i| !self.units[i].gone && self.units[i].own.as_ref().map_or(false, |o| o.life < 0 && o.owner == self.me())).collect(); if !l.is_empty() { let u = l[self.rng.int(l.len())]; let am = a.by_hp * self.units[0].mx + a.fixed; self.units[u].own.as_mut().unwrap().sh = Some((am, a.n, a.red)); } }
             AK::Zeal => { let mut t = NO; for o in 1..self.units.len() { let u = &self.units[o]; if u.side != 0 && u.hp > 0.0 && u.hurt_me > 0.0 && (t == NO || u.hurt_me > self.units[t].hurt_me) { t = o; } } if t != NO { self.units[t].zeal = Some((a.n, a.add, a.flat)); } }
         }
     }
     // ---- damage over time (addDot / tickDot in engine_rules.mjs)
     fn add_dot(&mut self, di: usize, a: &KAct, tech: bool) {
-        if self.m.arena && self.rng.random() >= 0.3334 { return; }
-        let h = a.h.unwrap(); let ds = &mut self.units[di].dots;
+        if self.m.arena && self.rng.random() >= self.arena_chance() { return; }
+        let by = self.me(); let h = a.h.unwrap(); let ds = &mut self.units[di].dots;
         let old = if a.stacks { None } else { ds.iter().position(|x| x.id == a.id && x.turns > 0) };
-        if let Some(i) = old { ds[i].turns += a.n; } else { ds.retain(|x| x.turns > 0); self.dot_uid += 1; ds.push(Dot { id: a.id, turns: a.n, fr: h.fr, fx: h.fx, el: h.el, pr: 1.0, uid: self.dot_uid, ero: a.ev.is_empty(), late: a.late, ev: a.ev.clone() }); }
+        if let Some(i) = old { ds[i].turns += a.n; } else { ds.retain(|x| x.turns > 0); self.dot_uid += 1; ds.push(Dot { by, id: a.id, turns: a.n, fr: h.fr, fx: h.fx, el: h.el, pr: 1.0, uid: self.dot_uid, ero: a.ev.is_empty(), late: a.late, ev: a.ev.clone() }); }
         if tech { self.emit("debuffed", di, h.el as i32, false, 0.0, 1.0); }
         if a.ev.is_empty() && !a.quiet { self.emit("eroded", di, h.el as i32, false, 0.0, 1.0); }
     }
@@ -1201,6 +1329,12 @@ impl<'a> Fight<'a> {
     }
     // ---- summoned units (mirror of the functions of the same purpose in engine_rules.mjs)
     fn park(&mut self, ui: usize) { let u = &mut self.units[ui]; u.gone = true; u.hid = true; u.x = 40; u.y = 40; u.hp = 0.0; u.t = 1e18; }
+    fn stage_unit(&self, st: Rc<UStat>) -> Rc<UStat> {          // the stage's status for summoned units, on their own stats
+        let u = match &self.m.stages[self.stage].rules { Some(r) if !r.units.is_empty() => &r.units, _ => return st };
+        let add: std::collections::BTreeMap<String, f64> = u.iter().cloned().collect();
+        let gz = |k: &str| add.get(k).copied().unwrap_or(0.0);
+        Rc::new(UStat { key: format!("{}@stage", st.key), s: apply_stats(&st.s, &add), dmg: st.dmg + gz("StatusDmgAddPer"), red: st.red + gz("StatusDmgReducePer") })
+    }
     fn unit_stats(&mut self, def: &Rc<UDef>, first: bool) -> Rc<UStat> {
         let key = format!("{}{}", def.key, if first { "f" } else { "" }); if let Some(r) = self.ustats.get(&key) { return r.clone(); }
         let a = &self.ctx.a; let mut s0 = a.clone(); let mut add: std::collections::BTreeMap<String, f64> = std::collections::BTreeMap::new();
@@ -1228,12 +1362,12 @@ impl<'a> Fight<'a> {
     }
     #[allow(clippy::too_many_arguments)]
     fn spawn_unit(&mut self, def: &Rc<UDef>, life: i32, x: i32, y: i32, stealth: bool, wait: bool) {
-        let first = life < 0 && !self.first_unit; let st = self.unit_stats(def, first); let iv = 100000.0 / st.s["Speed"].max(1.0).sqrt();
+        let first = life < 0 && !self.first_unit; let st = self.unit_stats(def, first); let st = self.stage_unit(st); let iv = turn_time(st.s["Speed"], self.m.fc.prank, &self.m.speed_scale);
         let p = match self.free_spot(&def.body, x, y) { Some(p) => p, None => return };
         if first { self.first_unit = true; }
         let mut u = new_unit(0, p.0, p.1, self.units[0].face, iv, def.body.clone(), def.centre); u.mv = def.mv; u.mx = st.s["MaxHp"]; u.hp = u.mx; u.t = self.now + if wait { iv } else { 0.0 };
         let more: i32 = self.ctx.kit.sum.iter().map(|q| q.life).sum();
-        u.own = Some(Own { def: def.clone(), st, life: if life > 0 { (life + more).max(1) } else { -1 }, stealth, sh: None, vig: false, fol: def.follow.as_ref().map_or(0, |f| f.2), immune: false });
+        u.own = Some(Own { owner: self.me(), def: def.clone(), st, life: if life > 0 { (life + more).max(1) } else { -1 }, stealth, sh: None, vig: false, fol: def.follow.as_ref().map_or(0, |f| f.2), immune: false });
         u.skills = def.skills.iter().enumerate().map(|(i, q)| USkill { id: q.id, cd: q.cd, last: if q.zero { -q.cd } else { 0 }, near: false, shape: q.shape, geo: q.geo, def: None, ut: i }).collect();
         let ui = self.units.len(); self.units.push(u); self.n_units += 1; self.sync_units();
         if let Some((h, r, taunt, pull)) = &def.enter {
@@ -1246,22 +1380,22 @@ impl<'a> Fight<'a> {
         for r in 1..d0 { for dx in -r..=r { let k = r - dx.abs(); for dy in if k != 0 { vec![-k, k] } else { vec![0] } { if self.body_free(&self.units[o].body, o, x + dx, y + dy) { return Some((x + dx, y + dy)); } } } }
         None
     }
-    fn taunt_foe(&mut self, u: usize, o: usize, p: f64) { if self.rng.random() < p * (if self.m.arena { 0.3334 } else { 1.0 }) { let b = taunted(); self.add_status(o, &b); self.units[o].taunt_by = Some(u); } }
-    fn sync_units(&mut self) { if !self.ctx.kit.with_unit.is_empty() { let n = self.units.iter().any(|u| u.own.is_some() && !u.gone) as i32; let ctx = self.ctx.clone(); for b in &ctx.kit.with_unit { self.set_stacks(b, n); } } }
+    fn taunt_foe(&mut self, u: usize, o: usize, p: f64) { if self.rng.random() < p * self.arena_chance() { let b = taunted(); self.add_status(o, &b); self.units[o].taunt_by = Some(u); } }
+    fn sync_units(&mut self) { if !self.ctx.kit.with_unit.is_empty() { let me = self.me(); let n = self.units.iter().any(|u| u.own.as_ref().map_or(false, |o| o.owner == me) && !u.gone) as i32; let ctx = self.ctx.clone(); for b in &ctx.kit.with_unit { self.set_stacks(b, n); } } }
     fn unit_gone(&mut self, ui: usize) {
         let limited = self.units[ui].own.as_ref().unwrap().life >= 0; self.emit("unit_end", ui, -1, false, 0.0, 1.0); if limited { self.emit("unit_gone", ui, -1, false, 0.0, 1.0); } self.park(ui); self.n_units -= 1; self.sync_units();
         if let Some((n, unit, rank)) = self.ctx.kit.fiend { if !self.fiend_done { self.deaths += 1; if self.deaths >= n && self.units[0].hp > 0.0 {          // Soulweave
             self.fiend_done = true; let def = self.m.udefs[&(unit, rank)].clone(); let f = FACES[self.units[0].face]; let (x, y) = (self.units[0].x + f.0, self.units[0].y + f.1); self.spawn_unit(&def, -1, x, y, false, false); } } }
     }
     fn unit_hit(&mut self, gi: usize, o: usize, h: &KHit, w: f64, sure: Option<(i32, f64, f64)>, tech: bool) {
-        let t = self.unit_tab(gi, o, sure); let am = if self.m.arena { 0.6 * self.arena_turn() } else { 1.0 }; let (dm, def) = { let u = self.units[gi].own.as_ref().unwrap(); (u.st.dmg, u.def.clone()) };
-        let dmg = base_dmg(self.m.fixed_limit, &t, h.fr, h.fx, h.el, 0.0, t.atk, t.den) * (w * (1.0 + dm) * (self.units[o].vuln + if h.el == 5 { self.units[o].pvul } else { 0.0 }) * am);
+        let t = self.unit_tab(gi, o, sure); let am = self.arena_k(); let (dm, def) = { let u = self.units[gi].own.as_ref().unwrap(); (u.st.dmg, u.def.clone()) };
+        let dmg = base_dmg(self.m.fixed_limit, &t, h.fr, h.fx, h.el, 0.0, t.atk, t.den) * (w * (self.units[o].vuln + if h.el == 5 { self.units[o].pvul } else { 0.0 } + dm + self.ramp()).max(0.0) * am);
         self.by = true; self.deal(o, dmg); self.by = false;
         if tech && h.el == 4 { if let Some((ch, r)) = &def.crit { for x in self.foes_near(o, *r) { self.unit_hit(gi, x, ch, w * t.pc, None, false); } } }
     }
     fn follow_up(&mut self, by: usize, struck: &[usize]) {
         if self.n_units == 0 || struck.is_empty() { return; }
-        for u in 1..self.units.len() { if u == by || self.units[u].gone { continue; } let f = match &self.units[u].own { Some(o) if o.fol > 0 && o.def.follow.is_some() => o.def.follow.unwrap(), _ => continue };
+        for u in 1..self.units.len() { if u == by || self.units[u].gone { continue; } let f = match &self.units[u].own { Some(o) if o.owner == self.me() && o.fol > 0 && o.def.follow.is_some() => o.def.follow.unwrap(), _ => continue };
             self.units[u].own.as_mut().unwrap().fol -= 1; let o = struck[self.rng.int(struck.len())]; for x in if self.units[o].hp > 0.0 { self.foes_near(o, f.1) } else { vec![o] } { self.unit_hit(u, x, &f.0, 1.0, None, false); } }
     }
     #[allow(clippy::too_many_arguments)]
@@ -1313,11 +1447,12 @@ impl<'a> Fight<'a> {
         if end { self.unit_gone(gi); }
     }
     fn unit_hurt(&mut self, gi: usize, sk: &MSkill, ui: usize, mult: f64) {          // a monster's Technique hits a summoned unit
+        let mult = mult * self.mon_sum(gi, 0.0);
         if self.units[ui].own.as_ref().unwrap().immune { return; }
         let o = self.units[ui].own.clone().unwrap(); let key = format!("ui|{}|{}|{}", o.st.key, self.units[gi].bsig, self.units[gi].kind);
         let t = match self.btabs.get(&key) { Some(t) => t.clone(), None => { let a = if self.units[gi].bsig.is_empty() { self.kst(gi).clone() } else { apply_stats(self.kst(gi), &fold_mods(&self.units[gi].buffs)) }; let t = in_tab(self.m, &a, &o.st.s, self.m.stages[self.stage].level); self.btabs.insert(key, t.clone()); t } };
         let n0 = (t.atk * sk.fr + self.m.stages[self.stage].fixed_mon * sk.fxk) * t.den; let red = o.st.red + (match o.def.shell { Some(s) if self.units[ui].round <= s.0 => s.1, _ => 0.0 }) + (if o.vig { o.def.vigil } else { 0.0 }) + o.sh.map_or(0.0, |s| s.2);
-        let mut x = (n0 + (-self.m.fixed_limit * n0).max(t.flat * sk.fr)) * t.mel[sk.el] * mult * self.arena_k() / (1.0 + red).max(0.1);
+        let mut x = (n0 + (-self.m.fixed_limit * n0).max(t.flat * sk.fr)) * t.mel[sk.el] * mult * self.arena_s() / (1.0 + red).max(0.1);
         if let Some(s) = self.units[ui].own.as_mut().unwrap().sh.as_mut() { let a = s.0.min(x); s.0 -= a; x -= a; }
         self.units[ui].hp -= x; if self.units[ui].hp <= 0.0 { self.unit_gone(ui); }
     }
@@ -1340,6 +1475,7 @@ impl<'a> Fight<'a> {
     }
     fn pot_sync(&mut self) { let ctx = self.ctx.clone(); if let (Some(b), Some(p)) = (&ctx.kit.pot_buff, &self.hl.potion) { let n = p.count; self.set_stacks(b, n); } }
     fn cast_heal(&mut self, sd: &SkillDef, h: (f64, f64)) {          // a healing Technique; what is over full HP goes to the "tech_heal" rows
+        if let Some(d) = self.team_reach(sd) { return self.team_heal(sd, d, h); }
         let was = self.units[0].hp; let v = self.heal_me(h, if sd.kit.heal_below > 0.0 && was < sd.kit.heal_below * self.units[0].mx { 1.0 + sd.kit.heal_add } else { 1.0 });
         let over = if self.ctx.kit.heal_shield.is_some() { 0.0 } else { (v - (self.units[0].mx - was)).max(0.0) }; self.emit("tech_heal", NO, sd.el as i32, sd.single, over, 1.0);
     }
@@ -1382,7 +1518,7 @@ impl<'a> Fight<'a> {
         for &o in struck {
             self.hit(o, h.fr, h.fx, h.el, false, p);
             let old = self.units[o].burn.as_ref().map_or(0.0, |b| if b.turns > 0 { b.pr } else { 0.0 });
-            self.units[o].burn = Some(Burn { turns: n, fr: h.fr, fx: h.fx, pr: 1.0 - (1.0 - old) * (1.0 - p) });
+            let by = self.me(); self.units[o].burn = Some(Burn { by, turns: n, fr: h.fr, fx: h.fx, pr: 1.0 - (1.0 - old) * (1.0 - p) });
         }
     }
     fn tick_burn(&mut self, gi: usize) {
@@ -1399,7 +1535,7 @@ impl<'a> Fight<'a> {
         if let Some((id, by_hp, fixed, r, turns, _)) = ctx.kit.phoenix { if !self.phoenix_used {          // Phoenix Rise: a shield for every burning grid taken in, then Immolation
             self.phoenix_used = true; self.units[0].hp = 1.0; self.immo = turns;
             let (mx, my) = (self.units[0].x, self.units[0].y); let n = self.count_fire(mx, my, r); self.clear_fire(mx, my, r);
-            if n > 0.0 { let amt = ((by_hp * self.units[0].mx + fixed) * n).trunc(); self.push_shield(id, amt, turns, false); } } }
+            if n > 0.0 { let amt = self.shield_cut(((by_hp * self.units[0].mx + fixed) * n).trunc()); self.push_shield(id, amt, turns, false); } } }
     }
     // Laceration: Wind damage each time the bearer moves (walking, knockback, pull)
     fn lacerate(&mut self, o: usize) {
@@ -1429,12 +1565,21 @@ impl<'a> Fight<'a> {
         for i in 0..n { let side = if i % 2 != 0 { 1 } else { -1 }; self.mines.push((mx + 2 * f.0 + side * f.1, my + 2 * f.1 + side * f.0, turns, h)); }
         self.mine_check();
     }
+    /// A knockback that cannot move its target (mirror of collide in engine_rules.mjs): min(10% of its Max HP, 0.6 x ATK), flat.
+    fn collide(&mut self, o: usize) {
+        let ki = self.units[o].kind;
+        let hp = self.units[o].kstats.as_ref().map_or_else(|| self.m.stages[self.stage].kinds[ki].stats["MaxHp"], |s| s["MaxHp"]);
+        let atk = self.tab_for(o).atk;
+        self.deal(o, (hp * 0.1).trunc().min((atk * 0.6).trunc()));
+    }
     fn shove(&mut self, o: usize, n: i32) {          // knocked back, straight away from the player
         if self.units[o].resil || self.units[o].hp <= 0.0 { return; }
         let m = self.m; let from = (self.units[o].x, self.units[o].y);
+        let mut blocked = false;
         for _ in 0..n { let sd = facing_idx((self.units[o].x - self.units[0].x) as f64, (self.units[o].y - self.units[0].y) as f64, self.units[0].face); let (x, y) = (self.units[o].x + FACES[sd].0, self.units[o].y + FACES[sd].1);
-            if !self.free_at(m, o, x, y) { break; } self.units[o].x = x; self.units[o].y = y; }
+            if !self.free_at(m, o, x, y) { blocked = true; break; } self.units[o].x = x; self.units[o].y = y; }
         if (self.units[o].x, self.units[o].y) != from { self.lacerate(o); self.mine_check(); }
+        if blocked { self.collide(o); }
     }
     fn push_unit(&mut self, gi: usize, o: usize, n: i32, p: f64) {          // a monster's knockback: n grids straight away from it
         if self.units[o].hp <= 0.0 || self.units[o].own.as_ref().map_or(false, |w| w.immune) { return; }
@@ -1463,15 +1608,19 @@ impl<'a> Fight<'a> {
         for t in &d.dots { if t.turns > 0 { q *= 1.0 - t.pr; } }
         1.0 - q
     }
-    fn arena_turn(&self) -> f64 { if self.turn >= 12 { 1.0 + 0.1 * (self.turn - 11) as f64 } else { 1.0 } }
-    fn arena_k(&self) -> f64 { if self.m.arena { 0.2 * self.arena_turn() } else { 1.0 } }
-    fn arena_fade(&self) -> f64 { if self.m.arena && self.turn >= 12 { (1.0 - 0.2 * (self.turn - 11) as f64).max(0.0) } else { 1.0 } }
+    // arena mode: the numbers of the Arena's stage rules, counted in fight-wide rounds; the damage scale goes by the target's type (engine_rules.mjs arenaScale)
+    fn arena_stacks(&self, max: i32) -> f64 { 0.max(max.min(self.round_now - self.m.arena_rules.from + 1)) as f64 }
+    fn arena_k(&self) -> f64 { let a = &self.m.arena_rules; if self.m.arena { (1.0 + a.char_ + a.ramp * self.arena_stacks(a.ramp_max)).max(0.0) } else { 1.0 } }
+    fn arena_s(&self) -> f64 { let a = &self.m.arena_rules; if self.m.arena { (1.0 + a.summon + a.ramp_summon * self.arena_stacks(a.ramp_max)).max(0.0) } else { 1.0 } }
+    fn arena_cure(&self) -> f64 { let a = &self.m.arena_rules; if self.m.arena { (1.0 + a.cure * self.arena_stacks(a.fade_max)).max(0.0) } else { 1.0 } }
+    fn arena_shield(&self) -> f64 { let a = &self.m.arena_rules; if self.m.arena { (1.0 + a.shield * self.arena_stacks(a.fade_max)).max(0.0) } else { 1.0 } }
+    fn arena_chance(&self) -> f64 { if self.m.arena { 1.0 + self.m.arena_rules.chance } else { 1.0 } }
     #[allow(clippy::too_many_arguments)]
     fn kit_hit(&mut self, di: usize, h: &KHit, w: f64, add: f64, xf: f64, basis: f64) {
         if self.units[di].hp <= 0.0 { return; }
         let (mut add, mut xf) = (add, xf); if let Some(x) = &self.units[di].hex { add += x.0.add; xf += x.0.flat; }
         let t = self.tab_for(di); let b = if basis >= 0.0 { basis } else if h.by_def { t.def } else { t.atk };
-        let dmg = base_dmg(self.m.fixed_limit, &t, h.fr, h.fx, h.el, xf, b, t.den) * (w * (self.units[0].dmg_mult + add) * (self.units[di].vuln + if h.el == 5 { self.units[di].pvul } else { 0.0 }) * self.arena_k());
+        let dmg = base_dmg(self.m.fixed_limit, &t, h.fr, h.fx, h.el, xf, b, t.den) * (w * (self.units[0].dmg_mult + add + self.units[di].vuln - 1.0 + if h.el == 5 { self.units[di].pvul } else { 0.0 }).max(0.0) * self.suppression * self.arena_k());
         self.deal(di, dmg);
     }
     fn foes_near(&self, c: usize, r: i32) -> Vec<usize> { (1..self.units.len()).filter(|&o| self.units[o].side != 0 && self.units[o].hp > 0.0 && (o == c || self.gap(o, c) <= r)).collect() }
@@ -1526,7 +1675,7 @@ impl<'a> Fight<'a> {
         let ctx = self.ctx.clone(); let k = &ctx.kit;
         if self.m.surv {
             if k.hp_cost > 0.0 { self.units[0].hp -= (self.units[0].hp * k.hp_cost).trunc(); }
-            for (id, hp, sh, fixed, back) in &k.start_shield { match sh { Some(s) => self.add_shield(s), None if *fixed != 0.0 => { let a = (hp * self.units[0].mx + fixed).trunc(); self.push_shield(*id, a, -1, false); } None => { let a = (self.units[0].hp * hp).trunc(); self.units[0].hp -= a; self.push_shield(*id, a, -1, false); if *back { self.conv = Some(*id); } } } }
+            for (id, hp, sh, fixed, back) in &k.start_shield { match sh { Some(s) => self.add_shield(s), None if *fixed != 0.0 => { let a = self.shield_cut((hp * self.units[0].mx + fixed).trunc()); self.push_shield(*id, a, -1, false); } None => { let a = (self.units[0].hp * hp).trunc(); self.units[0].hp -= a; self.push_shield(*id, a, -1, false); if *back { self.conv = Some(*id); } } } }
             self.hp_sync();
         }
         for (max, b) in &k.per_heal { let n = (*max).min(self.units[0].skills.iter().filter(|s| self.m.skills[&s.def.unwrap()].heal.is_some()).count() as i32); for _ in 0..n { self.add_status(0, b); } }
@@ -1537,7 +1686,7 @@ impl<'a> Fight<'a> {
     fn self_cast(&mut self, id: i32) {
         let sd = &self.m.skills[&id]; self.burst = sd.burst_mult;
         for b in &sd.buffs { if b.self_ { self.apply_buff_row(0, b); } }
-        if self.m.surv { for sh in &sd.shields { self.add_shield(sh); } }
+        if self.m.surv { for sh in &sd.shields { match self.team_reach(sd) { Some(d) => self.team_shield(d, sh), None => self.add_shield(sh) } } }
         if let Some(c) = &sd.counter { let mut c = c.clone(); c.tech = sd.kit.counter_tech; self.counter_state = Some(c); }
         if sd.kit.next_cast.is_some() { self.next_cast = sd.kit.next_cast; }
         for _ in 0..sd.kit.orbs { self.add_orb(sd.kit.orb_h.unwrap()); }
@@ -1556,7 +1705,7 @@ impl<'a> Fight<'a> {
         if let Some((turn, _, unit, rank)) = ctx.kit.guard { if round == turn && self.m.surv { let d = self.m.udefs[&(unit, rank)].clone(); self.guard = self.unit_stats(&d, false).s["MaxHp"];          // Guardian Totem stands in front of the caster; enemies cannot damage it
             let f = FACES[self.units[0].face]; let (x, y) = (self.units[0].x + f.0, self.units[0].y + f.1); let at = self.units.len(); self.spawn_unit(&d, -1, x, y, true, true);
             if self.units.len() > at { self.totem = Some(at); self.units[at].own.as_mut().unwrap().immune = true; } } }
-        if self.n_units > 0 { for i in 1..self.units.len() { if self.units[i].gone { continue; } let a = match &self.units[i].own { Some(o) => o.def.aura.clone(), None => None }; if let Some((b, r)) = a { if self.gap(i, 0) <= r { self.add_status(0, &b); } } } }
+        if self.n_units > 0 { for i in 1..self.units.len() { if self.units[i].gone { continue; } let a = match &self.units[i].own { Some(o) if o.owner == self.me() => o.def.aura.clone(), _ => None }; if let Some((b, r)) = a { if self.gap(i, 0) <= r { self.add_status(0, &b); } } } }
         self.surged = 0;
         if self.frosted { self.frosted = false; if let Some((b, heal)) = &ctx.kit.frost { if self.m.surv && self.units[0].hp > 0.0 { self.heal_me(*heal, 1.0); } self.units[0].buffs.retain(|s| s.b.id != b.id); self.refresh_side(0); } }
         for i in 0..self.marks.len() {          // Fluidshift: the stored damage comes back on the nearest enemy, a third each turn
@@ -1588,6 +1737,9 @@ impl<'a> Fight<'a> {
     fn end_foe(&mut self, gi: usize) {
         self.end_turn(gi); if self.units[gi].blind_hit { self.units[gi].blind_hit = false; self.units[gi].buffs.retain(|s| s.b.blind == 0.0); self.refresh_side(gi); }
         if self.units[gi].hp <= 0.0 || (self.m.surv && self.units[0].hp <= 0.0) { return; }
+        self.foe_auras(gi);
+    }
+    fn foe_auras(&mut self, gi: usize) {
         let ctx = self.ctx.clone();
         for a in &ctx.kit.aura { if self.gap(gi, 0) <= a.r {
             if let Some(h) = &a.h { self.kit_hit(gi, h, 1.0, 0.0, 0.0, -1.0); }
@@ -1613,15 +1765,17 @@ impl<'a> Fight<'a> {
         let sig = add.iter().map(|(k, v)| format!("{}={}", k, v)).collect::<Vec<_>>().join(",");
         let u = &mut self.units[ui];
         u.bsig = sig;
-        u.dmg_mult = 1.0 + add.get("StatusDmgAddPer").copied().unwrap_or(0.0); if ui == 0 { u.dmg_mult *= self.suppression; }
+        u.dmg_mult = 1.0 + add.get("StatusDmgAddPer").copied().unwrap_or(0.0);
         u.pvul = add.get("StatusDmgVulnerablePerPhysical").copied().unwrap_or(0.0);
         let gz = |k: &str| add.get(k).copied().unwrap_or(0.0); u.mv_add = gz("MoveDist"); u.mv_pct = gz("MoveDistPercent"); u.fin = gz("FinalDamageReducePercent");
         u.red = add.get("StatusDmgReducePer").copied().unwrap_or(0.0); u.lifesteal = add.get("SuckHpByDamage").copied().unwrap_or(0.0).max(0.0); u.vuln = 1.0 + add.get("StatusDmgVulnerablePer").copied().unwrap_or(0.0);
+        if ui == 0 && self.m.surv { u.suck_mul = 1.0 + if u.bsig.is_empty() { cure_bonus(self.m, &self.ctx.a) } else { cure_bonus(self.m, &apply_stats(&self.ctx.a, &add)) }; }
         if ui == 0 { let mx = if u.bsig.is_empty() { self.ctx.a["MaxHp"] } else { apply_stats(&self.ctx.a, &add)["MaxHp"] }; if mx != u.mx { if self.m.surv && u.hp > 0.0 { u.hp = mx.min(u.hp + (mx - u.mx).max(0.0)); } u.mx = mx; } }
-        if ui == 0 { u.interval = if u.bsig.is_empty() { self.ctx.interval } else { 100000.0 / apply_stats(&self.ctx.a, &add)["Speed"].max(1.0).sqrt() }; }
-        else { let k = &self.m.stages[self.stage].kinds[u.kind]; u.interval = if u.bsig.is_empty() { k.interval } else { 100000.0 / apply_stats(&k.stats, &add)["Speed"].max(1.0).sqrt() }; }
+        if ui == 0 { u.interval = if u.bsig.is_empty() { self.ctx.interval } else { turn_time(apply_stats(&self.ctx.a, &add)["Speed"], self.m.fc.prank, &self.m.speed_scale) }; }
+        else { let k = &self.m.stages[self.stage].kinds[u.kind]; u.interval = if u.bsig.is_empty() { k.interval } else { turn_time(apply_stats(&k.stats, &add)["Speed"], k.stats.get("RankScale").copied().unwrap_or(self.m.fc.prank), &self.m.speed_scale) }; }
     }
     fn add_status(&mut self, ui: usize, b: &Rc<BuffDef>) {
+        if ui == 1 && self.duel.is_some() { self.duel_status(b); return; }          // the other character: the status goes on the real one
         let u = &mut self.units[ui];
         if let Some(c) = u.buffs.iter_mut().find(|s| s.b.id == b.id) { c.left = b.rounds; c.stacks = (c.stacks + b.add).min(b.max); }
         else { u.buffs.push(Status { b: b.clone(), left: b.rounds, stacks: b.add.min(b.max) }); }
@@ -1635,14 +1789,14 @@ impl<'a> Fight<'a> {
             for a in back { if self.units[ui].hp > 0.0 { self.units[ui].hp = mx.min(self.units[ui].hp + a); } }
             self.units[ui].shields.retain(|s| s.left != 0); if ui == 0 { self.shield_sync(); }
         }
-        if self.units[ui].buffs.is_empty() { return; }
+        if (ui == 1 && self.duel.is_some()) || self.units[ui].buffs.is_empty() { return; }          // a duel stand-in: statuses count down on the real character only
         for s in self.units[ui].buffs.iter_mut() { if s.left > 0 { s.left -= 1; } }
         let n = self.units[ui].buffs.len(); self.units[ui].buffs.retain(|s| s.left != 0);
         if self.units[ui].buffs.len() != n { self.refresh_side(ui); }
     }
     fn apply_buff_row(&mut self, ui: usize, b: &Rc<BuffDef>) -> bool {
         let c = b.chance + if b.root && self.units[ui].buffs.iter().any(|s| s.b.wet) { 0.3 } else { 0.0 };          // Wet: more likely to be Frozen or Rimebound
-        let p = (if b.self_ { c } else if b.er { self.tab_for(ui).ec(c) } else { c }) * (if self.m.arena && ui != 0 { 0.3334 } else { 1.0 });
+        let p = (if b.self_ { c } else if b.er { self.tab_for(ui).ec(c) } else { c }) * (if ui != 0 { self.arena_chance() } else { 1.0 });
         if p >= 1.0 || self.rng.random() < p { self.add_status(ui, b); return true; } false
     }
     fn tab_for(&mut self, di: usize) -> KindTab {
@@ -1679,6 +1833,37 @@ impl<'a> Fight<'a> {
         self.btabs.insert(key, t.clone()); t
     }
     // pretend teammate (Model.ally, off by default): see engine_rules.mjs allyHit
+    fn stage_start(&mut self, order: &[i32], charms: &[i32]) {
+        let r = match &self.m.stages[self.stage].rules { Some(r) => r.clone(), None => return };
+        // the player's class is the furthest one along the class tree among what is equipped (a Sorcerer also carries Mage skills)
+        let mut best: Option<&(i32, String)> = None;
+        for id in order.iter().chain(charms) { if let Some(c) = r.class_of.get(id) { if best.map_or(true, |b| c.0 > b.0) { best = Some(c); } } }
+        let mine = best.and_then(|c| r.ally.iter().find(|a| a.0 == c.1)).or_else(|| r.ally.iter().find(|a| a.0 == "*")).map(|a| a.1.clone());
+        if let Some(b) = mine { self.add_status(0, &b); }
+    }
+    fn effect_start(&mut self, ids: &[i32], stype: &str) {
+        let m = self.m; let was = self.units[0].interval;
+        for id in ids { if let Some(e) = m.effects.get(id) { if e.works(stype) { for b in &e.buffs { self.add_status(0, b); } } } }
+        if self.units[0].t == was { self.units[0].t = self.units[0].interval; }          // a Speed effect counts from your first turn
+    }
+    // the ramp counts the fight-wide round (average turns of the living units, rounded up, never falling: facts RT003-RT006), not your own turns
+    fn stage_turn(&mut self) {
+        let (mut sum, mut live) = (0i64, 0i64);
+        for (i, u) in self.units.iter().enumerate() { if u.own.is_none() && !u.minion && (i == 0 || u.hp > 0.0) { sum += u.round as i64; live += 1; } }
+        self.round_now = self.round_now.max(((sum + 1 + live - 1) / live.max(1)) as i32);          // the fight-wide round: never falls
+        let (b, from) = match &self.m.stages[self.stage].rules { Some(r) => match &r.ramp { Some(b) => (b.clone(), r.from), None => return }, None => return };
+        let n = b.max.min(self.round_now - from + 1);
+        if n <= self.ramp_n { return; }
+        self.ramp_n = n;
+        while self.units[0].buffs.iter().find(|s| s.b.id == b.id).map_or(0, |s| s.stacks) < n { self.add_status(0, &b); }
+    }
+    fn ramp(&self) -> f64 { self.m.stages[self.stage].rules.as_ref().map_or(0.0, |r| self.ramp_n as f64 * r.ramp_add) }
+    /// the stage's FinalShieldScale, for shields that are not built by add_shield
+    fn shield_cut(&self, amount: f64) -> f64 {
+        if self.m.stages[self.stage].rules.is_none() || !(amount > 0.0) { return amount; }
+        let mut fin = self.ctx.a.get("FinalShieldScale").copied().unwrap_or(0.0); for s in &self.units[0].buffs { for m in &s.b.mods { if m.0 == "FinalShieldScale" { fin += m.1 * s.stacks as f64; } } }
+        if fin != 0.0 { (amount * (1.0 + fin)).trunc().max(0.0) } else { amount }
+    }
     fn ally_of(&mut self) -> Ally { if self.ally.is_none() { let mx = self.units[0].mx; self.ally = Some(Ally { mx, hp: mx, ..Default::default() }); } self.ally.unwrap() }
     fn ally_turn(&mut self) { let mut a = self.ally_of(); a.vigil = self.ctx.kit.vigil > 0.0 && a.hp > 0.0; if a.aegis > 0 { a.aegis -= 1; } if a.calm > 0 { a.calm -= 1; } self.ally = Some(a); }
     fn ally_hit(&mut self, dmg: f64) -> f64 {
@@ -1692,12 +1877,166 @@ impl<'a> Fight<'a> {
         if a.hp <= 0.0 { if let Some((heal, _, turns)) = revive { if !a.revived { a.revived = true; a.hp = heal * a.mx; a.calm = turns; } } }
         self.ally = Some(a); extra
     }
+    /// a monster's damage bonuses and the target's vulnerability are one sum (BattleFormulaHandler: StatusDmgAddPer + StatusDmgVulnerablePer)
+    fn mon_sum(&mut self, gi: usize, vul: f64) -> f64 { let stage = self.kst(gi).get("StageAdd").copied().unwrap_or(0.0); (self.units[gi].dmg_mult + vul + self.ramp() + stage).max(0.0) }
+    /// one turn of the character (unit 0): every ready Technique in slot order, then what follows the casts. Returns whether one was used
+    /// Where a healing or shielding Technique is cast from: a heal by the game's lists for heals (TbGameSettings.Battle.Ai CureSkill), a shield for others by its
+    /// own lists (TbSkillInfo); one list for the turn's last cast. A heal only counts squares that reach someone below full health (None: nobody to heal).
+    /// Heals fit one recorded dungeon (facts HM001); the shield walk is from the tables alone. Alone: a list with a safety rule backs away.
+    fn heal_spot(&mut self, sc: &mut Scratch, sd: &SkillDef, budget: i32, last: bool) -> Option<(i32, i32, i32)> {
+        let m = self.m;
+        let here = (self.units[0].x, self.units[0].y, 0);
+        let heals = sd.heal.is_some();
+        let ids = sd.move_prio.unwrap_or(m.ai_cure);
+        let rules: &[u8] = m.prio.get(&if last { ids.1 } else { ids.0 }).map_or(&[], |v| &v[..]);
+        if rules.is_empty() { return if !heals || self.heal_wanted(sd) { Some(here) } else { None }; }          // older data without the lists: cast from here
+        let team = self.team_reach(sd);
+        let mates: Vec<(usize, f64)> = match team { Some(_) => (0..self.players()).map(|p| (self.unit_of(p), self.hp_share(p))).filter(|&(i, _)| self.units[i].hp > 0.0).collect(),
+            None => vec![(0, self.units[0].hp / self.units[0].mx)] };
+        let pn = reachable(m, sc, 0, &self.units, budget);
+        let me = &self.units[0];
+        let foes: Vec<&Unit> = self.units.iter().filter(|o| o.side != me.side && !o.hid && !corpse(m, o)).collect();
+        struct Spot { x: i32, y: i32, steps: i32, count: usize, low: f64, friend: f64, near: f64, sum: f64, mate: f64 }
+        let mut c: Vec<Spot> = vec![];
+        for i in 0..pn {
+            let (x, y) = (sc.rpx[i], sc.rpy[i]);
+            let gap = |o: &Unit| { let mut d = 1_000_000; for a in &me.body { for b in &o.body { d = d.min((x + a.0 - o.x - b.0).abs() + (y + a.1 - o.y - b.1).abs()); } } d };
+            let (mut n, mut low, mut friend) = (0usize, 2.0f64, 2.0f64);
+            for &(u, share) in &mates { if u == 0 || team.map_or(true, |d| gap(&self.units[u]) <= d.r) { n += 1; low = low.min(share); if u != 0 { friend = friend.min(share); } } }
+            if heals && low >= 1.0 { continue; }
+            let (mut near, mut sum) = (1e9f64, 0.0f64);
+            for o in &foes { let g = gap(o) as f64; near = near.min(g); sum += g; }
+            let mate = if sc.mates.is_empty() { 0.0 } else { mate_gap(me, x, y, &self.units, &sc.mates) };
+            c.push(Spot { x, y, steps: sc.rst[i], count: team.map_or(1, |d| d.hits(n)), low, friend, near, sum, mate });
+        }
+        fn narrow(c: &mut Vec<Spot>, f: impl Fn(&Spot) -> f64) { let mn = c.iter().map(&f).fold(f64::INFINITY, f64::min); c.retain(|s| f(s) == mn); }
+        for &rule in rules {
+            match rule {
+                R_MORE_HIT => narrow(&mut c, |s| -(s.count as f64)),
+                R_LOWHP => narrow(&mut c, |s| s.low),
+                R_MOVE => narrow(&mut c, |s| s.steps as f64),
+                R_SAFER | R_STAY_AWAY => { narrow(&mut c, |s| -s.near); narrow(&mut c, |s| -s.sum); }
+                R_CLOSE_MATE => narrow(&mut c, |s| s.mate),
+                R_FRIEND_HP => narrow(&mut c, |s| s.friend),          // read from the name: reach the teammate lowest on health
+                _ => {}
+            }
+        }
+        let best = c.iter().map(|s| (s.steps, s.x, s.y)).min().map(|(n, x, y)| (x, y, n));          // ties: fewest steps, then coordinates (same as engine_rules.mjs)
+        best.or_else(|| if !heals || self.heal_wanted(sd) { Some(here) } else { None })
+    }
+    fn my_turn_play(&mut self, sc: &mut Scratch, mut ready: Vec<usize>, mut budget: i32, round: i32, n: i32, missed: &mut i32, pet: bool) -> bool {
+        let m = self.m;
+        let mut cast_any = false; let mut used_any = false;
+        sc.mates.clear(); for p in 0..self.players() { let i = self.unit_of(p); if i != 0 && self.units[i].hp > 0.0 { sc.mates.push(i); } }
+        self.kit_turn_start(round);
+        if m.surv { for i in 0..self.hl.start.len() { let h = self.hl.start[i]; self.heal_me(h, 1.0); } }
+        if self.immo > 0 { self.immo -= 1; if self.immo == 0 { let heal = self.ctx.kit.phoenix.unwrap().5; let u = &mut self.units[0]; u.hp = u.mx.min(u.hp + (heal * u.mx).trunc()); } else { ready.clear(); } self.hp_sync(); }          // Immolation: no move, no cast
+        self.again = false; let mut next = 0;
+            while next < ready.len() || (self.again && !ready.is_empty()) {
+                if self.again { self.again = false; next -= 1; }
+                let ri = next; next += 1; let k = ready[ri];
+            let s = self.units[0].skills[k].clone();
+            let sd0 = &m.skills[&s.def.unwrap()];
+            if m.surv { if let Some(h) = sd0.heal {
+                if let Some((x, y, steps)) = self.heal_spot(sc, sd0, budget, ri == ready.len() - 1) {
+                    if (x, y) != (self.units[0].x, self.units[0].y) { self.units[0].x = x; self.units[0].y = y; budget -= steps; self.me_moved(); }
+                    self.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0); self.cast_heal(sd0, h); self.units[0].skills[k].last = round; used_any = true; self.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0); }
+                continue; } }
+            if sd0.mode == Mode::SelfBuff {
+                if m.surv && sd0.move_prio.is_some() { if let Some((x, y, steps)) = self.heal_spot(sc, sd0, budget, ri == ready.len() - 1) {          // a shield for others: walk first
+                    if (x, y) != (self.units[0].x, self.units[0].y) { self.units[0].x = x; self.units[0].y = y; budget -= steps; self.me_moved(); } } }
+                self.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0); self.self_cast(sd0.id); self.units[0].skills[k].last = round; used_any = true; self.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0); continue; }
+            if sd0.mode == Mode::Summon {
+                self.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0);
+                if let Some(w) = &sd0.units { if !w.once || !self.used_once.contains(&sd0.id) { self.used_once.push(sd0.id); self.cast_units(sd0.id); } }
+                else if let Some(sm) = sd0.summon { if !sm.once || !self.used_once.contains(&sd0.id) {
+                    for _ in 0..sm.count { self.summons.push(GridSummon { turns: sm.life, atk_mult: sm.atk_mult, factor: sm.factor, el: sm.el }); }
+                    if sm.once { self.used_once.push(sd0.id); } } }
+                else { self.unsupported += 1; }
+                self.units[0].skills[k].last = round; used_any = true; self.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0); continue;
+            }
+            // the skill's own lists if it has them; a skill set not to keep its distance takes the first list even as the last cast (SkillAiCfg.DontKeepDistance)
+            let lists = sd0.own_prio.unwrap_or(self.units[0].prio);
+            let prio = if ri == ready.len() - 1 && !sd0.no_keep { lists.1 } else { lists.0 };
+            let mut best: Option<Chosen> = None;
+            if let Some((need, r)) = sd0.kit.jump { if self.has_st(0, need) {          // Cinder Rend in Stealth: beside the enemy with the lowest DEF
+                let mut t: Option<usize> = None; for o in self.foes_near(0, r) { if t.map_or(true, |t| self.kst(o)["Defence"] < self.kst(t)["Defence"]) { t = Some(o); } }
+                if let Some(t) = t { let mut spots: Vec<(i32, i32)> = vec![];
+                    for bc in self.units[t].body.clone() { for fc in FACES { let p = (self.units[t].x + bc.0 + fc.0, self.units[t].y + bc.1 + fc.1); if self.free_at(m, 0, p.0, p.1) { spots.push(p); } } }
+                    if !spots.is_empty() { let p = spots[self.rng.int(spots.len())]; let c0 = self.units[t].body[0];
+                        best = Some(Chosen { x: p.0, y: p.1, cx: self.units[t].x + c0.0 - p.0, cy: self.units[t].y + c0.1 - p.1, steps: 0, nties: 0 }); self.units[0].x = p.0; self.units[0].y = p.1; self.me_moved(); } } } }
+            if best.is_none() { best = choose(m, sc, 0, &self.units, &s, budget, prio, &mut self.rng, None); }
+            let b = match best { None => { *missed += 1; continue; } Some(b) => b };
+            self.units[0].x = b.x; self.units[0].y = b.y; budget -= b.steps; if b.steps > 0 { self.me_moved(); }
+            self.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0);
+            let struck = self.cast(sc, &s, b.x, b.y, b.cx, b.cy); self.units[0].skills[k].last = round; cast_any = true; used_any = true;
+            if m.surv && sd0.el == 3 { for i in 0..self.hl.light.len() { self.hl.light[i].2 += 1; if self.hl.light[i].2 >= self.hl.light[i].1 { self.hl.light[i].2 = 0; let h = self.hl.light[i].0; self.heal_me(h, 1.0); } } }
+            for i in 0..self.cel.len() { let (e, need, gain) = self.ctx.kit.charge_el[i]; if sd0.el == e { self.cel[i] += 1; if self.cel[i] >= need { self.cel[i] = 0; self.gain_charge(gain); } } }
+            if pet || (self.duel.is_none() && self.m.pet.as_ref().map_or(false, |p| p.level > 0.0)) { self.pet_assist(&struck, round); }
+            if sd0.kit.recast_need > 0 && self.charge >= sd0.kit.recast_need { self.spend_charge(sd0.kit.recast_need); self.cast(sc, &s, b.x, b.y, b.cx, b.cy); }
+            for _ in 0..sd0.kit.recast_n { if struck.is_empty() || self.units[struck[0]].hp <= 0.0 || self.rng.random() >= sd0.kit.recast_p { break; } self.cast(sc, &s, b.x, b.y, b.cx, b.cy); }
+            if let Some((kill, p, times)) = sd0.kit.again {          // cast again with a new target (engine_rules.mjs)
+                let mut last = struck.clone();
+                for _ in 0..times {
+                    if last.is_empty() { break; }
+                    let ok = if kill { self.units[last[0]].hp <= 0.0 } else { last.iter().any(|&o| { let t = self.tab_for(o); t.spd > t.foe_spd }) };
+                    if !ok || !(p >= 1.0 || self.rng.random() < p) { break; }
+                    let at = match choose(m, sc, 0, &self.units, &s, budget, prio, &mut self.rng, None) { Some(a) => a, None => break };
+                    self.units[0].x = at.x; self.units[0].y = at.y; budget -= at.steps; if at.steps > 0 { self.me_moved(); }
+                    last = self.cast(sc, &s, at.x, at.y, at.cx, at.cy);
+                }
+            }
+            self.follow_up(0, &struck);
+            if !struck.is_empty() { self.emit("cast_hit", struck[0], sd0.el as i32, sd0.single, 0.0, 1.0); }
+            self.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0);
+        }
+        // walk closer only when an attack was ready and nothing was in reach: with only heals, buffs or summons the character stays (recorded turns, facts HM006)
+        let attack_ready = ready.iter().any(|&k| { let d = &m.skills[&self.units[0].skills[k].def.unwrap()]; !(m.surv && d.heal.is_some()) && d.mode != Mode::SelfBuff && d.mode != Mode::Summon });
+        if attack_ready && !cast_any { if let Some(p) = approach(m, sc, 0, &self.units, budget) { if p.0 != self.units[0].x || p.1 != self.units[0].y { self.units[0].x = p.0; self.units[0].y = p.1; self.me_moved(); } } }
+        if m.surv {
+            if !used_any { for i in 0..self.hl.idle.len() { let h = self.hl.idle[i]; self.heal_me(h, 1.0); } }
+            for i in 0..self.hl.lock.len() { if n >= self.hl.lock[i].2 { let (h, lk) = (self.hl.lock[i].0, self.hl.lock[i].1); self.heal_me(h, 1.0); self.hl.lock[i].2 = n + lk; } }
+            if let Some(p) = self.hl.potion.as_mut() { p.t += 1; if p.t % p.every == 0 && p.count < p.cap { p.count += 1; self.pot_sync(); } }
+        }
+        if !self.summons.is_empty() {
+            let (px, py) = (self.units[0].x, self.units[0].y);
+            let mut best_di: Option<(usize, i32)> = None;
+            for di in 1..self.units.len() {
+                if self.units[di].hp <= 0.0 || self.units[di].side == 0 { continue; }
+                let dist = (self.units[di].x - px).abs() + (self.units[di].y - py).abs();
+                if best_di.map_or(true, |(_, bd)| dist < bd) { best_di = Some((di, dist)); }
+            }
+            let arena_sum = self.arena_k();
+            if let Some((di, _)) = best_di {
+                let tab = self.tab_for(di);
+                for si in 0..self.summons.len() {
+                    if self.units[di].hp <= 0.0 { break; }
+                    let sm = self.summons[si].clone();
+                    let dmg = (tab.atk / tab.psr * sm.atk_mult * sm.factor * tab.den * tab.mel[sm.el] * arena_sum * (1.0 + self.ramp())).trunc();
+                    if dmg > 0.0 { self.deal(di, dmg); }
+                    self.summons[si].turns -= 1;
+                }
+            } else {
+                for sm in &mut self.summons { sm.turns -= 1; }
+            }
+            self.summons.retain(|sm| sm.turns > 0);
+        }
+        if let Some(c) = self.counter_state.as_mut() { c.turns -= 1; if c.turns <= 0 || c.charges <= 0 { self.counter_state = None; } }
+        self.kit_turn_end();
+        self.end_turn(0);
+        if !used_any { let ctx = self.ctx.clone(); for b in &ctx.kit.idle { self.add_status(0, b); } if let Some((b, _)) = &ctx.kit.frost { self.add_status(0, b); self.frosted = true; } }
+        if self.ctx.kit.charge_gain > 0 { self.charge = self.ctx.kit.charge_cap.min(self.charge + self.ctx.kit.charge_gain); }
+        used_any
+    }
     fn mon_hit(&mut self, gi: usize, sk: &MSkill, mult: f64) {
         if self.shadow { return; }          // Shadow Form: immune
+        let v = self.units[0].vuln - 1.0 + if sk.el == 5 { self.units[0].pvul } else { 0.0 };
+        let mult = mult * self.mon_sum(gi, v);
         let tab = self.in_tab_of(gi); let fx = self.m.stages[self.stage].fixed_mon * sk.fxk;
         let ctx = self.ctx.clone(); let k = &ctx.kit;
         let n0 = (tab.atk * sk.fr + fx) * tab.den;
         let mut red = self.units[0].red; let mut flat = tab.flat;
+        if self.calm.0 > 0 { red += self.calm.1; }          // Revitalization after a teammate revived this player
         if k.taunt_red > 0.0 && self.units[gi].buffs.iter().any(|s| s.b.taunt) { red += k.taunt_red; flat -= k.taunt_flat; }
         if !k.cold.is_empty() { if let Some(c) = self.units[gi].buffs.iter().find(|s| s.b.id == COLD) { let st = c.stacks; for o in &k.cold { red += o.0 * (1.0 + o.2 * st.min(10) as f64); flat -= o.1; } } }
         let reds = self.reds.clone(); for md in reds.iter() { let c = self.cond_k(md, gi, sk.el); if c > 0.0 { red += md.add * c; flat -= md.flat * c; } }
@@ -1708,6 +2047,11 @@ impl<'a> Fight<'a> {
         let calc = |red: f64, flat: f64| (n0 + (-fl * n0).max(flat * sk.fr)) * tab.mel[sk.el] * mult * ak / (1.0 + red).max(0.1) * (1.0 - fin) * dg * bl;
         let mut dmg = calc(red, flat);
         if let Some((above, add, fl2)) = self.ward { if dmg > above * self.units[0].mx { red += add; flat -= fl2; self.ward = None; dmg = calc(red, flat); } }          // Spirit Mark: used up by the first big hit
+        self.take_hit(gi, dmg);
+    }
+    /// damage that has been worked out reaches the character: guard, shields, HP, then what reacts to being hit
+    fn take_hit(&mut self, gi: usize, mut dmg: f64) {
+        let ctx = self.ctx.clone(); let k = &ctx.kit; let tab = self.in_tab_of(gi);
         if self.guard > 0.0 { let a = self.guard.min(dmg * k.guard.unwrap().1); self.guard -= a; dmg -= a; if self.guard <= 0.0 { if let Some(t) = self.totem { if !self.units[t].gone { self.unit_gone(t); } } } }
         if self.m.ally { dmg += self.ally_hit(dmg); }
         let mut rest = dmg; let shielded = !self.units[0].shields.is_empty();          // shields absorb first (oldest first), the rest hurts
@@ -1739,24 +2083,33 @@ impl<'a> Fight<'a> {
     fn heal_me(&mut self, h: (f64, f64), mult: f64) -> f64 {
         if self.shadow { return 0.0; }
         let a = if self.units[0].bsig.is_empty() { self.ctx.a.clone() } else { apply_stats(&self.ctx.a, &fold_mods(&self.units[0].buffs)) };
-        let amt = (heal_amount(self.m, &a, h) * mult * self.arena_fade()).trunc();
+        let amt = (heal_amount(self.m, &a, h) * mult * self.arena_cure()).trunc();
+        self.take_heal(amt, a["MaxHp"])
+    }
+    /// a heal that has been worked out reaches the character (some Charms turn it into a shield)
+    fn take_heal(&mut self, amt: f64, max_hp: f64) -> f64 {
         if let Some((id, rounds)) = self.ctx.kit.heal_shield { if self.units[0].hp > 0.0 { let old = self.units[0].shields.iter().find(|s| s.id == id).map_or(0.0, |s| s.amount); self.push_shield(id, amt + old, rounds, true); return amt; } }
-        self.units[0].hp = (self.units[0].hp + amt).min(a["MaxHp"]); self.hp_sync(); amt
+        self.units[0].hp = (self.units[0].hp + amt).min(max_hp); self.hp_sync(); amt
     }
     fn after_hit(&mut self) {
         if self.units[0].hp <= 0.0 { for i in 0..self.hl.lethal.len() { if !self.hl.lethal[i].1 { self.hl.lethal[i].1 = true; self.units[0].hp = 1.0; let ctx = self.ctx.clone(); for b in &ctx.kit.lethal { self.add_status(0, b); } let (h, _, purge) = self.hl.lethal[i]; self.heal_me(h, 1.0); if purge { self.units[0].buffs.retain(|s| !s.b.dispel); self.refresh_side(0); } break; } } }
         let mx = self.units[0].mx;
         let pt = self.hl.potion.as_ref().map(|p| (p.count, p.below, p.h, p.mult));
         if let Some((cnt, below, h, mult)) = pt { if self.units[0].hp > 0.0 && cnt > 0 && self.units[0].hp < below * mx { self.hl.potion.as_mut().unwrap().count -= 1; self.heal_me(h, mult); self.pot_sync(); } }
+        if self.players() > 1 { self.ally_potion(); }
     }
     fn add_shield(&mut self, sh: &ShieldDef) {
+        let num = self.shield_amount(sh);
+        self.push_shield(sh.id, num, sh.rounds, false);
+    }
+    fn shield_amount(&mut self, sh: &ShieldDef) -> f64 {
         let a = if self.units[0].bsig.is_empty() { self.ctx.a.clone() } else { apply_stats(&self.ctx.a, &fold_mods(&self.units[0].buffs)) };
         let mut num = (a["Defence"] * sh.by_def).trunc() + sh.fixed.trunc() + (sh.by_hp * a["MaxHp"]).trunc();
         num = (num * (1.0 + g(&a, "StatusShieldAddPercent")) + g(&a, "StatusFixedShieldAdd")).max(0.0);
         if num > 0.0 { num = num.trunc(); }
         let fin = g(&a, "FinalShieldScale"); if fin != 0.0 && num != 0.0 { num = (num * (1.0 + fin)).trunc().max(0.0); }
-        if self.m.arena && self.turn >= 12 && num > 0.0 { num = (num * self.arena_fade()).trunc(); }
-        self.push_shield(sh.id, num, sh.rounds, false);
+        if self.m.arena && num > 0.0 { num = (num * self.arena_shield()).trunc(); }
+        num
     }
     #[allow(clippy::too_many_arguments)]
     fn mon_areas(&self, gi: usize, sh: &Shape, sid: i32, px: i32, py: i32, tx: i32, ty: i32, d: usize) -> (Vec<(i32, i32)>, Vec<Vec<(i32, i32)>>) {
@@ -1815,7 +2168,7 @@ impl<'a> Fight<'a> {
     }
     fn control(&mut self, di: usize, base: f64, w: f64) {
         if self.units[di].resil { return; }
-        let p = self.tab_for(di).ec(base) * (if self.m.arena { 0.3334 } else { 1.0 }) * w;
+        let p = self.tab_for(di).ec(base) * self.arena_chance() * w;
         let d = &mut self.units[di]; d.ctrl_p = 1.0 - (1.0 - d.ctrl_p) * (1.0 - p);
     }
 
@@ -1847,7 +2200,18 @@ impl<'a> Fight<'a> {
         if *self.pet_uses.get(&key).unwrap_or(&0) >= pet.times { return; }
         *self.pet_uses.entry(key).or_insert(0) += 1;
         let o = struck[self.rng.int(struck.len())];
-        self.hit(o, pet.fr, pet.fx, pet.el, false, 1.0);
+        if pet.level <= 0.0 { self.hit(o, pet.fr, pet.fx, pet.el, false, 1.0); return; }          // the what-if pet (Kels)
+        let fc = &self.m.fc; let mon = self.m.stages[self.stage].level;
+        let lk = |l: f64| { let d = (l - mon).trunc(); let k = 1.0 + fc.lo.iter().find(|(kk, _)| *kk == d.abs()).map_or(fc.max_lo, |(_, v)| *v); if d > 0.0 { k } else { 1.0 / k } };
+        let lv = lk(pet.level) / lk(fc.plevel);          // its own level difference, not the player's
+        let mut targets = vec![o];
+        if pet.radius > 0 {
+            let (a, side) = (&self.units[o], self.units[o].side);
+            for (i, u) in self.units.iter().enumerate() {
+                if i != o && u.side == side && u.hp > 0.0 && !u.gone && u.body.iter().any(|c| a.body.iter().any(|e| (u.x + c.0 - a.x - e.0).abs() + (u.y + c.1 - a.y - e.1).abs() <= pet.radius)) { targets.push(i); }
+            }
+        }
+        for t in targets { let big = if self.units[t].body.len() > 1 { 1.0 + pet.large } else { 1.0 }; self.hit(t, pet.fr, pet.fx, pet.el, false, lv * big); }
     }
     fn cast(&mut self, sc: &mut Scratch, s: &USkill, px: i32, py: i32, cx: i32, cy: i32) -> Vec<usize> {
         let m = self.m;
@@ -1866,6 +2230,7 @@ impl<'a> Fight<'a> {
                 if sh.anchor == 0 && s.id != 14074 { let r = rotate(c.0, c.1, d, 0.0, 0.0); (tx + r.0, ty + r.1) }
                 else { let r = rotate(c.0, c.1, d, me_centre.0, me_centre.1); (px + r.0, py + r.1) } }).collect()).collect()
         };
+        { let d = &self.m.skills[&s.def.unwrap()]; self.cast_el = Some(d.el); self.cast_pvp = d.pvp; }
         let boost = 1.0 + self.burst; self.burst = 0.0;
         let mut el = sd.el; self.cast_flat = 0.0; let mut next_add = 0.0;
         if sd.fr > 0.0 { if let Some((a, f, e)) = self.next_cast.take() { next_add = a; self.cast_flat = f; el = e; } }          // Frostcast
@@ -1904,6 +2269,7 @@ impl<'a> Fight<'a> {
                     let sdir = facing_idx(v.0 as f64, v.1 as f64, self.units[0].face);
                     let (nx, ny) = (self.units[o].x + FACES[sdir].0, self.units[o].y + FACES[sdir].1);
                     if self.free_at(m, o, nx, ny) { self.units[o].x = nx; self.units[o].y = ny; self.lacerate(o); self.mine_check(); }
+                    else if self.units[o].hp > 0.0 { self.collide(o); }
                 }
             } } }
             }
@@ -1940,7 +2306,8 @@ impl<'a> Fight<'a> {
                 strike!(o);
             }
         } else if sd.mode == Mode::Single {
-            let h: Vec<usize> = foes.iter().copied().filter(|&o| self.in_area(sc, o, &areas[0])).collect();
+            let mut h: Vec<usize> = foes.iter().copied().filter(|&o| self.in_area(sc, o, &areas[0])).collect();
+            if sh.leap { h.sort_by_key(|&o| std::cmp::Reverse(self.units[o].body.len())); }          // Darkness Descends: large targets first
             let times = if sd.hits_rand > 0 { 1 + self.rng.int(sd.hits_rand as usize) as i32 } else { sd.hits_n };          // "hits 1 to 3 times at random"
             for i in 0..times { if !h.is_empty() { part = sd.hit_f.get(i as usize).copied().unwrap_or(1.0); strike!(h[0]); } }
         } else {
@@ -2010,17 +2377,17 @@ impl<'a> Fight<'a> {
         self.cast_add = 0.0; self.hp_bonus = None; self.basis = -1.0; self.def_diff = None; self.suck = 0.0;
         if kt.next_vul > 0.0 { for &o in &struck { self.units[o].next_vul = kt.next_vul; } }
         if kt.spend_shield { self.shield_sync(); }
-        if let Some((id, frac, cap, rounds)) = kt.dmg_shield { if m.surv { let a = (cap * self.units[0].mx).min(self.cast_dmg * frac).trunc(); self.push_shield(id, a, rounds, false); } }
+        if let Some((id, frac, cap, rounds)) = kt.dmg_shield { if m.surv { let a = self.shield_cut((cap * self.units[0].mx).min(self.cast_dmg * frac).trunc()); self.push_shield(id, a, rounds, false); } }
         if !sd.buffs.is_empty() || !sd.dots.is_empty() {          // statuses a damaging skill leaves on the enemies it struck
             let mut uniq: Vec<usize> = vec![]; for &o in &struck { if !uniq.contains(&o) { uniq.push(o); } }
             for b in &sd.buffs { if b.self_ { self.apply_buff_row(0, b); } else { for &o in &uniq { if self.apply_buff_row(o, b) { if b.taunt && self.n_units > 0 { self.units[o].taunt_by = Some(0); } if b.debuff { self.emit(if b.ail { "ailed" } else { "debuffed" }, o, sd.el as i32, false, 0.0, 1.0); } } } } }
-            for dt in &sd.dots { for &o in &uniq {
-                let pr = (if dt.er { self.tab_for(o).ec(dt.chance) } else { dt.chance }) * (if m.arena { 0.3334 } else { 1.0 });
+            let me = self.me(); for dt in &sd.dots { for &o in &uniq {
+                let pr = (if dt.er { self.tab_for(o).ec(dt.chance) } else { dt.chance }) * self.arena_chance();
                 self.dot_uid += 1; let uid = self.dot_uid; let u = &mut self.units[o];
                 if let Some(old) = u.dots.iter_mut().find(|x| x.id == dt.id) { let p0 = if old.turns > 0 { old.pr } else { 0.0 }; let p1 = 1.0 - (1.0 - p0) * (1.0 - pr);          // Erosion: durations add up (engine_rules.mjs)
                     let turns = if dt.el == 4 && p1 > 0.0 { ((p0 * old.turns.max(0) as f64 + pr * dt.turns as f64) / p1).round().min(100.0) as i32 } else { dt.turns };
-                    old.pr = p1; old.turns = turns; old.fr = dt.fr; old.fx = dt.fx; old.el = dt.el; }
-                else { u.dots.push(Dot { id: dt.id, turns: dt.turns, fr: dt.fr, fx: dt.fx, el: dt.el, pr, uid, ero: dt.el == 4, late: 0.0, ev: String::new() }); }
+                    old.pr = p1; old.turns = turns; old.fr = dt.fr; old.fx = dt.fx; old.el = dt.el; old.by = me; }
+                else { u.dots.push(Dot { by: me, id: dt.id, turns: dt.turns, fr: dt.fr, fx: dt.fx, el: dt.el, pr, uid, ero: dt.el == 4, late: 0.0, ev: String::new() }); }
                 if !self.ons.is_empty() { self.emit_w("debuffed", o, dt.el as i32, false, 0.0, 1.0, pr); if dt.el == 4 { self.emit_w("eroded", o, dt.el as i32, false, 0.0, 1.0, pr); } }
             } }
         }
@@ -2046,12 +2413,17 @@ pub fn run_fight_ex(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32], 
 pub fn run_fight_pet(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32], stage: usize, seed: u32, turns: i32, pet: bool) -> (f64, f64, i32, f64, i32, f64) { run_fight_opts(m, sc, order, charms, stage, seed, turns, pet, 1.0) }
 /// + `suppression`: factor on all damage the player deals (JS: runFight opts.suppressionMult)
 #[allow(clippy::too_many_arguments)]
-pub fn run_fight_opts(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32], stage: usize, seed: u32, turns: i32, pet: bool, suppression: f64) -> (f64, f64, i32, f64, i32, f64) {
+pub fn run_fight_opts(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32], stage: usize, seed: u32, turns: i32, pet: bool, suppression: f64) -> (f64, f64, i32, f64, i32, f64) { run_fight_with(m, sc, order, charms, stage, seed, turns, pet, suppression, &[], None) }
+/// + carry-in effects (ids of rules.effects; JS opts.effects) and the stage type they are judged against (default: the stage's own)
+#[allow(clippy::too_many_arguments)]
+pub fn run_fight_with(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32], stage: usize, seed: u32, turns: i32, pet: bool, suppression: f64, effects: &[i32], stage_type: Option<&str>) -> (f64, f64, i32, f64, i32, f64) {
     sc.fights += 1;
     let mut f = Fight::new(m, sc, order, charms, stage, seed);
-    f.suppression = suppression; f.units[0].dmg_mult *= suppression;
+    f.suppression = suppression;
     let (mut n, mut early, mut missed) = (0, 0.0, 0); let mut death_turn = 0;
     f.anchor = f.ctx.kit.anchor.map_or(0, |a| a.0);
+    f.stage_start(order, charms);
+    f.effect_start(effects, stage_type.unwrap_or(m.stages[stage].stype.as_str()));
     f.kit_start();
     // `turns` is the limit, counted the way the stage says (notes/facts.md RT001, RT003-RT006): a stage with a player-turn
     // limit counts your own turns; every other one a round, the average turns of the units still alive (summons left out), rounded up.
@@ -2068,6 +2440,7 @@ pub fn run_fight_opts(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32]
             for (i, u) in f.units.iter().enumerate() { if u.own.is_none() && !u.minion && (i == 0 || u.hp > 0.0) { sum += u.round as i64; live += 1; } }
             if (sum + 1 + live - 1) / live > turns as i64 { break; }
         }
+        f.stage_turn();
         f.now = f.units[gi].t; { let g = &mut f.units[gi]; g.t += g.interval; g.round += 1; }
         if gi != 0 && f.units[gi].r_left > 0 { f.units[gi].r_left -= 1; if f.units[gi].r_left == 0 { let ki = f.units[gi].kind; f.units[gi].resil = true; f.units[gi].bar = f.m.stages[f.stage].kinds[ki].bar0; } }
         let round = f.units[gi].round;
@@ -2122,96 +2495,9 @@ pub fn run_fight_opts(m: &Model, sc: &mut Scratch, order: &[i32], charms: &[i32]
             f.end_foe(gi);
             continue;
         }
-        let mut cast_any = false; let mut used_any = false;
         f.guest_host_turn();
         if f.units[0].hp <= 0.0 { death_turn = n; break; }
-        f.kit_turn_start(round);
-        if m.surv { for i in 0..f.hl.start.len() { let h = f.hl.start[i]; f.heal_me(h, 1.0); } }
-        if f.immo > 0 { f.immo -= 1; if f.immo == 0 { let heal = f.ctx.kit.phoenix.unwrap().5; let u = &mut f.units[0]; u.hp = u.mx.min(u.hp + (heal * u.mx).trunc()); } else { ready.clear(); } f.hp_sync(); }          // Immolation: no move, no cast
-        f.again = false; let mut next = 0;
-            while next < ready.len() || (f.again && !ready.is_empty()) {
-                if f.again { f.again = false; next -= 1; }
-                let ri = next; next += 1; let k = ready[ri];
-            let s = f.units[0].skills[k].clone();
-            let sd0 = &m.skills[&s.def.unwrap()];
-            if m.surv { if let Some(h) = sd0.heal { if f.units[0].hp < f.units[0].mx { f.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0); f.cast_heal(sd0, h); f.units[0].skills[k].last = round; used_any = true; f.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0); } continue; } }
-            if sd0.mode == Mode::SelfBuff { f.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0); f.self_cast(sd0.id); f.units[0].skills[k].last = round; used_any = true; f.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0); continue; }
-            if sd0.mode == Mode::Summon {
-                f.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0);
-                if let Some(w) = &sd0.units { if !w.once || !f.used_once.contains(&sd0.id) { f.used_once.push(sd0.id); f.cast_units(sd0.id); } }
-                else if let Some(sm) = sd0.summon { if !sm.once || !f.used_once.contains(&sd0.id) {
-                    for _ in 0..sm.count { f.summons.push(GridSummon { turns: sm.life, atk_mult: sm.atk_mult, factor: sm.factor, el: sm.el }); }
-                    if sm.once { f.used_once.push(sd0.id); } } }
-                else { f.unsupported += 1; }
-                f.units[0].skills[k].last = round; used_any = true; f.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0); continue;
-            }
-            let prio = if ri == ready.len() - 1 { f.units[0].prio.1 } else { f.units[0].prio.0 };
-            let mut best: Option<Chosen> = None;
-            if let Some((need, r)) = sd0.kit.jump { if f.has_st(0, need) {          // Cinder Rend in Stealth: beside the enemy with the lowest DEF
-                let mut t: Option<usize> = None; for o in f.foes_near(0, r) { if t.map_or(true, |t| f.kst(o)["Defence"] < f.kst(t)["Defence"]) { t = Some(o); } }
-                if let Some(t) = t { let mut spots: Vec<(i32, i32)> = vec![];
-                    for bc in f.units[t].body.clone() { for fc in FACES { let p = (f.units[t].x + bc.0 + fc.0, f.units[t].y + bc.1 + fc.1); if f.free_at(m, 0, p.0, p.1) { spots.push(p); } } }
-                    if !spots.is_empty() { let p = spots[f.rng.int(spots.len())]; let c0 = f.units[t].body[0];
-                        best = Some(Chosen { x: p.0, y: p.1, cx: f.units[t].x + c0.0 - p.0, cy: f.units[t].y + c0.1 - p.1, steps: 0, nties: 0 }); f.units[0].x = p.0; f.units[0].y = p.1; f.me_moved(); } } } }
-            if best.is_none() { best = choose(m, sc, 0, &f.units, &s, budget, prio, &mut f.rng, None); }
-            let b = match best { None => { missed += 1; continue; } Some(b) => b };
-            f.units[0].x = b.x; f.units[0].y = b.y; budget -= b.steps; if b.steps > 0 { f.me_moved(); }
-            f.emit("cast_pre", NO, sd0.el as i32, sd0.single, 0.0, 1.0);
-            let struck = f.cast(sc, &s, b.x, b.y, b.cx, b.cy); f.units[0].skills[k].last = round; cast_any = true; used_any = true;
-            if m.surv && sd0.el == 3 { for i in 0..f.hl.light.len() { f.hl.light[i].2 += 1; if f.hl.light[i].2 >= f.hl.light[i].1 { f.hl.light[i].2 = 0; let h = f.hl.light[i].0; f.heal_me(h, 1.0); } } }
-            for i in 0..f.cel.len() { let (e, need, gain) = f.ctx.kit.charge_el[i]; if sd0.el == e { f.cel[i] += 1; if f.cel[i] >= need { f.cel[i] = 0; f.gain_charge(gain); } } }
-            if pet { f.pet_assist(&struck, round); }
-            if sd0.kit.recast_need > 0 && f.charge >= sd0.kit.recast_need { f.spend_charge(sd0.kit.recast_need); f.cast(sc, &s, b.x, b.y, b.cx, b.cy); }
-            for _ in 0..sd0.kit.recast_n { if struck.is_empty() || f.units[struck[0]].hp <= 0.0 || f.rng.random() >= sd0.kit.recast_p { break; } f.cast(sc, &s, b.x, b.y, b.cx, b.cy); }
-            if let Some((kill, p, times)) = sd0.kit.again {          // cast again with a new target (engine_rules.mjs)
-                let mut last = struck.clone();
-                for _ in 0..times {
-                    if last.is_empty() { break; }
-                    let ok = if kill { f.units[last[0]].hp <= 0.0 } else { last.iter().any(|&o| { let t = f.tab_for(o); t.spd > t.foe_spd }) };
-                    if !ok || !(p >= 1.0 || f.rng.random() < p) { break; }
-                    let at = match choose(m, sc, 0, &f.units, &s, budget, prio, &mut f.rng, None) { Some(a) => a, None => break };
-                    f.units[0].x = at.x; f.units[0].y = at.y; budget -= at.steps; if at.steps > 0 { f.me_moved(); }
-                    last = f.cast(sc, &s, at.x, at.y, at.cx, at.cy);
-                }
-            }
-            f.follow_up(0, &struck);
-            if !struck.is_empty() { f.emit("cast_hit", struck[0], sd0.el as i32, sd0.single, 0.0, 1.0); }
-            f.emit("cast", NO, sd0.el as i32, sd0.single, 0.0, 1.0);
-        }
-        if !ready.is_empty() && !cast_any { if let Some(p) = approach(m, sc, 0, &f.units, budget) { if p.0 != f.units[0].x || p.1 != f.units[0].y { f.units[0].x = p.0; f.units[0].y = p.1; f.me_moved(); } } }
-        if m.surv {
-            if !used_any { for i in 0..f.hl.idle.len() { let h = f.hl.idle[i]; f.heal_me(h, 1.0); } }
-            for i in 0..f.hl.lock.len() { if n >= f.hl.lock[i].2 { let (h, lk) = (f.hl.lock[i].0, f.hl.lock[i].1); f.heal_me(h, 1.0); f.hl.lock[i].2 = n + lk; } }
-            if let Some(p) = f.hl.potion.as_mut() { p.t += 1; if p.t % p.every == 0 && p.count < p.cap { p.count += 1; f.pot_sync(); } }
-        }
-        if !f.summons.is_empty() {
-            let (px, py) = (f.units[0].x, f.units[0].y);
-            let mut best_di: Option<(usize, i32)> = None;
-            for di in 1..f.units.len() {
-                if f.units[di].hp <= 0.0 || f.units[di].side == 0 { continue; }
-                let dist = (f.units[di].x - px).abs() + (f.units[di].y - py).abs();
-                if best_di.map_or(true, |(_, bd)| dist < bd) { best_di = Some((di, dist)); }
-            }
-            let arena_sum = if m.arena { 0.6 * f.arena_turn() } else { 1.0 };
-            if let Some((di, _)) = best_di {
-                let tab = f.tab_for(di);
-                for si in 0..f.summons.len() {
-                    if f.units[di].hp <= 0.0 { break; }
-                    let sm = f.summons[si].clone();
-                    let dmg = (tab.atk * sm.atk_mult * sm.factor * tab.den * tab.mel[sm.el] * arena_sum).trunc();
-                    if dmg > 0.0 { f.deal(di, dmg); }
-                    f.summons[si].turns -= 1;
-                }
-            } else {
-                for sm in &mut f.summons { sm.turns -= 1; }
-            }
-            f.summons.retain(|sm| sm.turns > 0);
-        }
-        if let Some(c) = f.counter_state.as_mut() { c.turns -= 1; if c.turns <= 0 || c.charges <= 0 { f.counter_state = None; } }
-        f.kit_turn_end();
-        f.end_turn(0);
-        if !used_any { let ctx = f.ctx.clone(); for b in &ctx.kit.idle { f.add_status(0, b); } if let Some((b, _)) = &ctx.kit.frost { f.add_status(0, b); f.frosted = true; } }
-        if f.ctx.kit.charge_gain > 0 { f.charge = f.ctx.kit.charge_cap.min(f.charge + f.ctx.kit.charge_gain); }
+        let used_any = f.my_turn_play(sc, ready, budget, round, n, &mut missed, pet);
         n += 1;
         if n == 4 { early = f.dealt; }
         if f.shadow { if f.units.iter().any(|o| o.side != 0 && o.hp > 0.0) { f.units[0].hp = 0.0; death_turn = n; break; } f.shadow = false; }          // Shadow Form is over: not won, so the caster dies
@@ -2251,6 +2537,11 @@ pub fn chooser_case(m: &Model, sc: &mut Scratch, c: &Json) -> Option<Vec<[i32; 4
     let r = choose(m, sc, gi, &units, &skill, c.get("budget").i(), c.get("prio").i(), &mut rng, Some(&mut ties));
     if r.is_some() { Some(ties) } else { None }
 }
+
+mod duel;
+mod party;
+pub use party::{run_party, Member, TeamResult};
+pub use duel::{duel_stage, run_duel, DuelResult, Duelist, DUEL_GAP};
 
 // ---------------------------------------------------------------- WASM C ABI of the rules engine (browser / Node). No crates, memory exchanged through sxr_alloc buffers.
 //   sxr_init(sim,len, rules,len)    sxs_sim.json + rules_*.json (UTF-8) -> 0 ok

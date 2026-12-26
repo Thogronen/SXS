@@ -2,6 +2,7 @@
 use crate::val::{OMap, Val};
 use crate::world::*;
 use crate::obj;
+use crate::arr;
 use std::collections::{BTreeMap, HashMap};
 
 /// The planner's class (the class whose rewards events.rs takes).
@@ -23,6 +24,46 @@ fn add_rule(rows: &[&Val], out: &mut OMap<i64, f64>) {
             *out.entry(item.i(), || 0.0) += row.get("Percent").f().min(1.0) * weight.f() / sum * count.f();
         }
     }
+}
+
+/// What the home's animals and leaf piles pay in an ordinary day, [[item, expected]] (T: TbHomeRandomRewardTypeInfo,
+/// SlotInfo, GroupInfo, TbChestInfo). A: one appears per refresh interval and every one is picked up; it takes any
+/// slot of its kind that needs no furniture.
+pub fn home_rewards(w: &World) -> Val {
+    let mut rules: HashMap<i64, Vec<&Val>> = HashMap::new();
+    let table = w.d.t("TbRewardRuleInfo");
+    for r in &table.rows {
+        rules.entry(r.get("Id").i()).or_default().push(r);
+    }
+    let (groups, chests) = (w.d.t("TbHomeRandomRewardGroupInfo"), w.d.t("TbChestInfo"));
+    let slots: Vec<i64> = w.d.t("TbHomeRandomRewardSlotInfo").rows.iter()
+        .filter(|s| { let f = s.get("FurnitureLimit"); f.is_null() || f.s().is_empty() || f.s() == "None" })
+        .flat_map(|s| s.get("GroupIds").arr().iter().map(|g| g.i()))
+        .collect();
+    let mut out: OMap<i64, f64> = OMap::new();
+    for kind in &w.d.t("TbHomeRandomRewardTypeInfo").rows {
+        let name = kind.get("RandomRewardType").s();
+        let per_day = 86400.0 / ((kind.get("MinRefreshInterval").f() + kind.get("MaxRefreshInterval").f()) / 2.0);
+        let of_kind: Vec<i64> = slots.iter().copied().filter(|g| groups.one("GroupId", *g).get("RandomRewardType").s() == name).collect();
+        for &group in &of_kind {
+            let mut chest: OMap<i64, f64> = OMap::new();
+            if let Some(rows) = rules.get(&groups.one("GroupId", group).get("RuleId").i()) {
+                add_rule(rows, &mut chest);
+            }
+            for (id, n) in chest.keys.iter().zip(&chest.vals) {
+                let mut give: OMap<i64, f64> = OMap::new();
+                for rule in chests.one("ClassId", *id).get("RewardRules").arr() {
+                    if let Some(rows) = rules.get(&rule.i()) {
+                        add_rule(rows, &mut give);
+                    }
+                }
+                for (item, count) in give.keys.iter().zip(&give.vals) {
+                    *out.entry(*item, || 0.0) += count * n * per_day / of_kind.len() as f64;
+                }
+            }
+        }
+    }
+    Val::Arr(out.keys.iter().zip(&out.vals).map(|(k, v)| Val::Arr(vec![Val::Int(*k), Val::Float(*v)])).collect())
 }
 
 /// {chest item id: {give: {item: expected count}, choose: [{item: count}], picks}} for chests that cost only themselves.
@@ -129,4 +170,25 @@ mod tests {
             assert_eq!(got, rows, "shop {shop}");
         }
     }
+}
+
+/// Guild plots: what one seed, chick or sheep brings (T: TbLegionMapHangUpMaterialInfo; the material draws by the
+/// odds of TbRandomRewardInfo). The item planted has the row's id. A: tool levels are not counted and plot time never
+/// binds, only the Guild Token to buy with.
+pub fn crops(w: &World) -> Val {
+    let rolls = w.d.t("TbRandomRewardInfo");
+    let mut out: Vec<(String, Val)> = Vec::new();
+    for r in &w.d.t("TbLegionMapHangUpMaterialInfo").rows {
+        let mut got: BTreeMap<i64, f64> = BTreeMap::new();
+        for (k, v) in r.get("PetFoodReward").obj() { *got.entry(k.parse().unwrap()).or_insert(0.0) += v.f(); }
+        for (k, v) in r.get("InteractionReward").obj() { *got.entry(k.parse().unwrap()).or_insert(0.0) += v.f() * r.get("InteractionCount").f(); }
+        for (k, v) in r.get("PetAbilityFoodReward").obj() {
+            let row = rolls.one("Id", k.parse::<i64>().unwrap());
+            let weights = row.get("WeightOfIdList").arr();
+            let total: f64 = weights.iter().map(|x| x.f()).sum();
+            for (item, weight) in row.get("IdList").arr().iter().zip(weights) { *got.entry(item.i()).or_insert(0.0) += v.f() * weight.f() / total; }
+        }
+        out.push((r.get("Id").i().to_string(), Val::Arr(got.into_iter().map(|(i, v)| arr![i, Val::Float(v)]).collect())));
+    }
+    Val::Obj(out)
 }

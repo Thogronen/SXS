@@ -87,6 +87,16 @@ fn on_offer(s: &State, o: &model::DawnOffer, bought: i64) -> Option<(f64, f64)> 
     }
 }
 
+/// Every offer's Power at the goal per Dawnium as the account stands, at its first price: (offer, price, count, value).
+pub fn offer_values(s: &State) -> Vec<(String, f64, f64, f64)> {
+    let mut out: Vec<_> = model::model().offers.iter().filter_map(|o| {
+        let price = o.ladder.first().map_or(o.price, |x| x.0);
+        (price > 0.0).then(|| (o.label.to_string(), price, o.count, s.worth(o.item).power * o.count / price))
+    }).collect();
+    out.sort_by(|a, b| b.3.total_cmp(&a.3));
+    out
+}
+
 /// Spend the day's Dawnium: the offer adding the most Power at the goal per Dawnium, while what stays covers the reserve
 /// that offer has to respect (decide.rs).
 fn spend_day(mut s: State, _policy: &Policy) -> State {
@@ -120,6 +130,7 @@ fn spend_day(mut s: State, _policy: &Policy) -> State {
             s.dawn_rate = rate * scale;
             let name = item_name(model::model().dishes[dish].id);
             s.explain(format!("dish {dish}"), format!("ingredients for {name} ({price:.0} Dawnium): permanent stats, {rate:.2} Power per Dawnium"));
+            s.dawn_log.push((s.day, format!("dish ingredients: {name}"), price, rate * scale));
             s.buy_dish(dish, price);
             continue;
         }
@@ -135,6 +146,8 @@ fn spend_day(mut s: State, _policy: &Policy) -> State {
         if w.power > 0.0 { s.dawn_rate = score; }
         s.explain(format!("Dawnium {}", o.label), format!("{} {} for {price:.0} Dawnium: +{:.0} Power at the goal", count, o.label, w.power * count));
         s.give(DAWN, -price);
+        s.count_buy(o.item, count, 0);
+        s.dawn_log.push((s.day, o.label.to_string(), price, score));
         s.use_item(o.item, count);
         s.history.push((s.day, o.label));
         bought[k] += 1;

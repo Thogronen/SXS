@@ -214,6 +214,7 @@ pub fn fights(w: &World, text: &SkillText, stat: &[Region]) -> Fights {
             }
         }
     }
+    used.insert(1); // the player's own combat constants, one curve per sub rank
     let mut role: OMap<String, Val> = OMap::new();
     for r in &w.d.t("TbRolePropGroupInfo").rows {
         if used.contains(&r.get("ID").i()) {
@@ -508,22 +509,52 @@ pub fn relics(w: &World) -> Val {
 pub fn class_data(w: &World) -> Val {
     let (costs, profs) = (w.d.t("TbProfessionLevelCostInfo"), w.d.t("TbProfessionBaseInfo"));
     let mut out: Vec<(String, Val)> = Vec::new();
-    for name in ["Fashi", "Shushi"] {
+    let level_costs = |name: &str, top: i64| -> Val {
         let mut rows = costs.by("Profession", &Val::from(name));
         rows.sort_by_key(|r| r.get("Level").i());
-        let cost: Vec<Val> = rows
-            .iter()
-            .filter(|r| r.get("Level").i() <= 130)
-            .map(|r| arr![r.get("Level"), pysum(r.get("UpgradeCost").values())])
-            .collect();
-        let pool = profs.one("Profession", name).get("Skills");
-        let pool = pool.arr().len().max(pool.obj().len());
-        out.push((name.into(), obj! {"cost" => cost, "pool" => pool}));
+        Val::Arr(rows.iter().filter(|r| r.get("Level").i() <= top).map(|r| arr![r.get("Level"), pysum(r.get("UpgradeCost").values())]).collect())
+    };
+    let pool = |name: &str| { let p = profs.one("Profession", name).get("Skills"); p.arr().len().max(p.obj().len()) };
+    let gate = |name: &str| { let g = profs.one("Profession", name).get("PromoteConditon"); arr![g.get("ProfessionLevel"), g.get("TotalProfessionLevel")] };
+    // the Mage-line blocks the Python exporter wrote
+    for name in ["Fashi", "Shushi"] {
+        out.push((name.into(), obj! {"cost" => level_costs(name, 130), "pool" => pool(name)}));
     }
-    for (key, name) in [("gate2", "Shushi"), ("gate3", "Modaoshi")] {
-        let g = profs.one("Profession", name).get("PromoteConditon");
-        out.push((key.into(), arr![g.get("ProfessionLevel"), g.get("TotalProfessionLevel")]));
+    out.push(("gate2".into(), gate("Shushi")));
+    out.push(("gate3".into(), gate("Modaoshi")));
+    if w.parity { return Val::Obj(out); }
+    // every line: the class each one promotes from (T: TbProfessionBaseInfo.PrePro), what it asks and where its tutor is
+    let names: HashMap<String, String> = w.d.csv("data/game_names.csv").iter().filter(|r| r.get("source_key").s().starts_with("profession_name_"))
+        .map(|r| (r.get("file_name").s().to_string(), r.get("game_name").s().to_string())).collect();
+    let after = |name: &str| -> Vec<String> {
+        profs.rows.iter().filter(|r| r.get("PrePro").s() == name && r.get("Profession").s() != "None").map(|r| r.get("Profession").s().to_string()).collect()
+    };
+    let num = |t: &str| t.chars().take_while(|c| c.is_ascii_digit()).collect::<String>().parse::<i64>().ok();
+    // the tutor stands on TbNpcInfo.MapGroupId; the area is in data/story_triggers.csv where the meeting is scripted
+    let tutor = |name: &str| -> Val {
+        let id = profs.one("Profession", name).get("NpcId").i();
+        if id == 0 { return Val::Arr(vec![]); }
+        let map = w.d.t("TbNpcInfo").one("Id", id).get("MapGroupId").i();
+        let npc = format!("entity_{id}_name");
+        let region = w.d.csv("data/story_triggers.csv").iter().filter(|r| r.get("how").s().contains(&npc)).filter_map(|r| {
+            let at = r.get("where");
+            let at = at.s();
+            (at.strip_prefix("map ").and_then(num)? == map).then(|| at.split_once(", region ").and_then(|x| num(x.1))).flatten()
+        }).min();
+        arr![map, region.unwrap_or(0)]
+    };
+    let mut lines: Vec<(String, Val)> = Vec::new();
+    for base in after("None") {
+        for second in after(&base) {
+            let mut chain = vec![base.clone(), second.clone()];
+            while let Some(next) = after(chain.last().unwrap()).into_iter().next() { chain.push(next); }
+            let steps = chain.iter().map(|n| obj! {
+                "id" => n.clone(), "name" => names.get(n).cloned().unwrap_or_else(|| "next".into()),
+                "cost" => level_costs(n, i64::MAX), "pool" => pool(n), "gate" => gate(n), "tutor" => tutor(n)}).collect();
+            lines.push((second, Val::Arr(steps)));
+        }
     }
+    out.push(("lines".into(), Val::Obj(lines)));
     Val::Obj(out)
 }
 

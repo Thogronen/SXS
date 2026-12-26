@@ -9,8 +9,8 @@ const FACES = [[0, 1], [0, -1], [-1, 0], [1, 0]];
 const EL = { Wind: 0, Water: 1, Fire: 2, Light: 3, Dark: 4, None: 5 };
 const ELN = ["Wind", "Water", "Fire", "Light", "Dark"];
 // priority rules
-const R_MORE_HIT = 1, R_SAFER = 2, R_MOVE = 3, R_TDIST = 4, R_LOWHP = 5, R_ENEMYPOS = 6, R_PRIOR_TARGET = 7, R_MORE_HIT_STATUS = 8, R_STAY_AWAY = 9;
-const RULE = { MoreHitCount: R_MORE_HIT, SaferPos: R_SAFER, StayAwayFromEnemies: R_STAY_AWAY, MoreHitStatusCount: R_MORE_HIT_STATUS, ShorterMoveDist: R_MOVE, LeastMoveNearTarget: R_MOVE,
+const R_MORE_HIT = 1, R_SAFER = 2, R_MOVE = 3, R_TDIST = 4, R_LOWHP = 5, R_ENEMYPOS = 6, R_PRIOR_TARGET = 7, R_MORE_HIT_STATUS = 8, R_STAY_AWAY = 9, R_BIG = 12, R_BIG_COVER = 13;
+const RULE = { BiggerBodyRange: R_BIG, PriorBiggerBodyHitCoverage: R_BIG_COVER, MoreHitCount: R_MORE_HIT, SaferPos: R_SAFER, StayAwayFromEnemies: R_STAY_AWAY, MoreHitStatusCount: R_MORE_HIT_STATUS, ShorterMoveDist: R_MOVE, LeastMoveNearTarget: R_MOVE,
   ShorterTargetDist: R_TDIST, LowerTargetHp: R_LOWHP, ShorterEnemyTargetPosDistAndSameDir: R_ENEMYPOS, PriorTargetEntityPos: R_PRIOR_TARGET };
 
 export class Rng {                 // mulberry32 (fast, 32 bit state); fights are compared as distributions, not bit for bit
@@ -79,7 +79,7 @@ const pv = x => x === undefined || x === null ? 0 : typeof x === "object" ? x.v 
 function mkAct(M, a, rank) {
   const mkHit = mkHitAt(M, rank), o = { ids: a.ids || null, k: a.k, w: a.k === "hit" || a.k === "over" || a.k === "heal" || a.k === "adv", who: a.who || "", at: a.at === "me" ? 1 : 0, r: a.r || 0, sq: !!a.sq, pick: a.pick || 0, n: a.n || 1, id: a.id || 0, frac: pv(a.frac), add: pv(a.add), flat: pv(a.flat), p: pv(a.p), need: a.k === "stack" ? a.at : 0, mul: !!a.mul, late: pv(a.late), ev: a.ev || "", stacks: !!a.stacks, quiet: !!a.quiet, unit: a.unit || 0, byHp: pv(a.by_hp), fixed: pv(a.fixed), red: pv(a.red), do: (a.do || []).map(x => mkAct(M, x, rank)) };
   o.b = a.buff ? lacB(mkBuff(a.buff), a.buff, mkHit) : null; o.h = a.hit ? mkHit(a.hit) : null;
-  o.heal = a.heal ? { byHp: a.heal.by_hp.v * M.rc(a.heal.rank_curve, rank, "SkillCureByHp"), fixed: a.heal.fixed.v * M.rc(a.heal.rank_curve, rank, "SkillFixedCure") * M.cureBase } : null;
+  o.heal = a.heal ? healRaw(a.heal, M.rc(a.heal.rank_curve, rank, "SkillCureByHp"), M.rc(a.heal.rank_curve, rank, "SkillFixedCure"), M.cureBase) : null;
   return o;
 }
 const mkOn = (M, o, rank) => { const acts = o.do.map(a => mkAct(M, a, rank)); return { ev: o.ev, el: o.el ? EL[o.el] : -1, single: !!o.single, crit: !!o.crit, need: o.need || 0, no: o.no || 0, p: pv(o.p), er: !!o.er, every: o.every || 0, lim: o.lim || 0, unit: pv(o.unit), reset: !!o.reset, r: o.r || 0, sure: o.sure || 0, sure2: o.sure2 || 0, moving: !!o.moving, acts, w: !o.lim && acts.every(a => a.w) }; };
@@ -218,7 +218,7 @@ function unitDef0(M, id, rank) {
   d.skills = u.skills.map(r => { const cv = r.rank_curve.v, f = r.factor.v, ctl = r.on_strike.find(o => o.op === "control"), sh = r.shape.v;
     const q = { id: r.id, el: EL[r.el.v] ?? EL.None, cd: r.cd.v, mode: r.mode.v, hitsN: r.hits_db.v, falloff: r.falloff.v, slices: r.slices ? r.slices.v : null, fr: f * M.rc(cv, rank, "SkillAttack1"), fx: M.fixedBase * M.rc(cv, rank, "SkillFixedAttack1") * f, control: ctl ? ctl.base.v : 0, buffs: r.buffs.map(mkBuff), zero: !!r.zero_cd, geo: new Map(),
       shape: sh ? { range: sh.range, near: sh.near, anchor: sh.anchor, waves: sh.waves || 0, pick: sh.pick || null, areas: sh.areas, leap: !!r.leap } : null,
-      heal: r.heal ? { byHp: r.heal.by_hp.v * M.rc(cv, rank, "SkillCureByHp"), fixed: r.heal.fixed.v * M.rc(cv, rank, "SkillFixedCure") * M.cureBase } : null, healAll: !!r.heal_all, healR: r.heal_r || 0 };
+      heal: r.heal ? healRaw(r.heal, M.rc(cv, rank, "SkillCureByHp"), M.rc(cv, rank, "SkillFixedCure"), M.cureBase) : null, healAll: !!r.heal_all, healR: r.heal_r || 0 };
     if (q.shape && q.shape.leap) q.shape.anchor = 0; return q; });
   return M.unitDefs[key] = d;
 }
@@ -236,9 +236,11 @@ export function buildModel(data, rules, opts = {}) {
   M.rc = rc;
   // flat part of damage and heals: the curve of the row's group at the character's sub rank (rules.group_curve), at the skill slot level (facts SL003).
   // A curve without the prop gives 0; rows with no group (baseline rules) read curve 1801.
+  // A row may carry its own slot_level (a built fighter's slots differ); otherwise the rules' one.
+  M.slotOf = row => row?.slot_level != null ? String(row.slot_level) : M.slot;
   M.use = row => {
     const cid = (rules.group_curve && row && rules.group_curve[row.level_group]) || 1801;
-    const at = (CV[cid] && CV[cid][M.slot]) || {};
+    const at = (CV[cid] && CV[cid][M.slotOf(row)]) || {};
     M.fixedBase = at.SkillFixedAttack1 || 0; M.cureBase = at.SkillFixedCure || 0;
   };
   M.use(null);
@@ -249,6 +251,7 @@ export function buildModel(data, rules, opts = {}) {
     const ctl = r.on_strike.find(o => o.op === "control");
     M.skills[id] = { id: +id, name: r.name, el: EL[r.el.v], cd: r.cd.v, mode: r.mode.v, hitsN: r.hits_db.v, falloff: r.falloff.v,
       control: ctl ? ctl.base.v : 0, controlEach: !!ctl && !ctl.first_only, slices: r.slices ? r.slices.v : null, zeroCd: !!r.zero_cd, precast: !!r.precast, post: r.post, fr, fx, shape: r.shape.v ? mkShape(r.shape.v) : null, geo: new Map() };
+    M.skills[id].rank = rank; M.skills[id].pvp = rules.pvp?.scale[r.entity] ?? 1;
     M.skills[id].single = !!r.single; M.skills[id].ballR = r.ball_r ? r.ball_r.v : 0; if (r.leap && M.skills[id].shape) { M.skills[id].shape.leap = true; M.skills[id].shape.anchor = 0; } M.skills[id].kit = skillKit(M, r.kit, rank); M.skills[id].fr2 = M.skills[id].kit.second * rc(cv, rank, "SkillAttack1"); M.skills[id].fx2 = M.fixedBase * rc(cv, rank, "SkillFixedAttack1") * M.skills[id].kit.second;
     M.skills[id].breakV = r.break ? r.break.v : 0;
     M.skills[id].hpBonus = r.hp_bonus ? r.hp_bonus.v : null; M.skills[id].hitF = r.hit_factors ? r.hit_factors.v : null;
@@ -266,8 +269,11 @@ export function buildModel(data, rules, opts = {}) {
     M.skills[id].hitsRand = r.hits_rand ? r.hits_rand.v : 0;
     M.skills[id].fallSkip = r.fall_skip ? r.fall_skip.v : 0;
     M.skills[id].buffs = (r.buffs || []).map(b => lacB(mkBuff(b), b, mkHitAt(M, rank)));
-    M.skills[id].heal = r.heal ? { byHp: r.heal.by_hp.v * rc(cv, rank, "SkillCureByHp"), fixed: r.heal.fixed.v * rc(cv, rank, "SkillFixedCure") * M.cureBase } : null;     // direct heal (survival variant only)
+    M.skills[id].heal = r.heal ? healRaw(r.heal, M.rc(cv, rank, "SkillCureByHp"), M.rc(cv, rank, "SkillFixedCure"), M.cureBase) : null;     // direct heal (survival variant only)
     M.skills[id].shields = (r.shields || []).map(mkShield);      // shield statuses (survival variant only matters)
+    if (r.move_prio) M.skills[id].movePrio = r.move_prio.v;
+    if (r.own_prio) M.skills[id].ownPrio = r.own_prio.v;
+    if (r.no_keep) M.skills[id].noKeep = true;
     M.skills[id].dots = (r.dots || []).map(d => {
       const f = d.factor.v, cv = d.rank_curve;
       return { id: d.id, turns: Math.min(d.rounds.v < 0 ? 99 : d.rounds.v, d.ticks.v < 0 ? 99 : d.ticks.v), chance: d.chance.v, er: !!d.effect_rate, el: EL[d.el.v], fr: f * rc(cv, rank, "SkillAttack1"), fx: M.fixedBase * rc(cv, rank, "SkillFixedAttack1") * f };
@@ -293,7 +299,7 @@ export function buildModel(data, rules, opts = {}) {
     });
     for (const m of c.modifiers) {
       if (m.op !== "mult_per_status") throw new Error("unknown modifier " + m.op);
-      row.hitMods.push({ per: m.per.v * rc(m.rank_curve, rank, "StatusDmgAddPer"), max: m.max.v, statuses: m.statuses });
+      row.hitMods.push({ per: m.per.v * rc(m.rank_curve, rank, "StatusDmgAddPer"), flat: m.flat ? m.flat.v * rc(m.rank_curve, rank, "FixedStatusDmgAdd") : 0, max: m.max.v, statuses: m.statuses });
     }
     M.charms[id] = row;
   }
@@ -302,7 +308,7 @@ export function buildModel(data, rules, opts = {}) {
     if (!c.heals) continue;
     M.use(c);
     M.healPass[id] = c.heals.map(hl => ({ purge: !!hl.purge, on: hl.on.v, n: hl.n ? hl.n.v : 0, every: hl.every ? hl.every.v : 0, cap: hl.cap ? hl.cap.v : 0, start: hl.start ? hl.start.v : 0, lock: hl.lock ? hl.lock.v : 0, below: hl.below ? hl.below.v : 0, mult: hl.mult ? hl.mult.v : 1,
-      h: hl.heal ? { byHp: hl.heal.by_hp.v * rc(hl.heal.rank_curve.v, c.rank.v, "SkillCureByHp"), fixed: hl.heal.fixed.v * rc(hl.heal.rank_curve.v, c.rank.v, "SkillFixedCure") * M.cureBase } : null }));
+      h: hl.heal ? healRaw(hl.heal, M.rc(hl.heal.rank_curve.v, c.rank.v, "SkillCureByHp"), M.rc(hl.heal.rank_curve.v, c.rank.v, "SkillFixedCure"), M.cureBase) : null }));
   }
   M.pet = rules.pet; M.use(rules.pet); M.petBase = M.fixedBase; M.use(null);
   // survival (variant rules_surv.json): monster skills hit the player. Absent in every other variant: monsters then only move.
@@ -313,7 +319,7 @@ export function buildModel(data, rules, opts = {}) {
     for (const [id, r] of Object.entries(rules.monster_skills)) {
       if (r.error) continue;
       const rank = r.rank.v, cv = r.rank_curve.v, f = r.factor.v;
-      M.mskills[id] = { id: +id, el: EL[r.el.v] ?? EL.None, mode: r.mode.v, hitsN: r.hits_db.v, falloff: r.falloff.v, slices: r.slices ? r.slices.v : null, fr: f * rc(cv, rank, "SkillAttack1"), fxk: rc(cv, rank, "SkillFixedAttack1") * f,
+      M.mskills[id] = { id: +id, el: EL[r.el.v] ?? EL.None, mode: r.mode.v, hitsN: r.hits_db.v, falloff: r.falloff.v, slices: r.slices ? r.slices.v : null, fr: f * rc(cv, rank, "SkillAttack1"), fxk: rc(cv, rank, "SkillFixedAttack1") * (r.fixed_factor ? r.fixed_factor.v : f),
         shape: r.shape.v ? mkShape(r.shape.v) : null, geo: new Map(),
         buffs: (r.buffs || []).map(mkBuff), knock: r.knock ? r.knock.v : 0, knockP: r.knock ? r.knock_p.v : 0, stance: null };
       const st = r.stance;
@@ -324,7 +330,8 @@ export function buildModel(data, rules, opts = {}) {
   M.monsterElem = rules.monster_elem || {};       // monster name -> {element: {v: damage taken multiplier}} from monster passives (absent in the baseline variant)
   for (const [name, st] of Object.entries(data.stages)) {
     const kinds = st.kinds.map(k => {
-      const o = { name: k.name, stats: k.stats, move: k.move, body: k.body, prio: k.prio, interval: 100000 / Math.sqrt(Math.max(1, k.stats.Speed)),
+      const pg = powerGap(rules, data.player.power, st.recommended_power ?? data.recommended_power, st.level, data.player.rank_scale, k.stats.RankScale);
+      const o = { name: k.name, stats: pg === 1 ? k.stats : { ...k.stats, PowerGap: pg }, move: k.move, body: k.body, prio: k.prio, interval: turnTime(M, k.stats.Speed, k.stats.RankScale),
         centre: [k.body.reduce((a, c) => a + c[0], 0) / k.body.length, k.body.reduce((a, c) => a + c[1], 0) / k.body.length],
         resil: !!k.stats.Resilience, bar0: k.stats.Resilience || 0,
         rinfo: M.monsterResil[k.name] ? { reset: M.monsterResil[k.name].reset_round.v, hpPct: M.monsterResil[k.name].hp_pct.v, atkPct: M.monsterResil[k.name].atk_pct.v, selfSkill: M.monsterResil[k.name].self_skill || 0 } : null,
@@ -332,7 +339,33 @@ export function buildModel(data, rules, opts = {}) {
         skills: k.skills.map(s => ({ id: s.id, cd: s.cd, last0: s.last, near: s.near, shape: M.shapes[s.id], geo: new Map() })) };
       return o;
     });
-    M.stages[name] = { name, kinds, units: st.units, level: st.level, fixedMon: M.surv ? (rules.curves["1801"] && rules.curves["1801"][String(st.level)] ? rules.curves["1801"][String(st.level)].SkillFixedAttack1 : 0) : 0 };
+    M.stages[name] = { name, kinds, units: st.units, level: st.level, fixedMon: M.surv ? (rules.curves["1801"] && rules.curves["1801"][String(Math.trunc(st.level))] ? rules.curves["1801"][String(Math.trunc(st.level))].SkillFixedAttack1 : 0) : 0 };
+  }
+  // stage rules (rules.stage_sets): every stage again as "name@set", with the monsters' stats changed and the player's side kept for the fight
+  const classOf = {};
+  for (const [prof, c] of Object.entries(rules.classes || {})) for (const id of [...(c.skills?.v || []), ...(c.fight_used?.v || [])]) classOf[id] = prof;
+  M.classOf = classOf;
+  for (const [set, e] of Object.entries(rules.stage_sets || {})) {
+    if (e.unsupported) continue;
+    for (const name of Object.keys(data.stages)) {
+      const b = M.stages[name];
+      const kinds = b.kinds.map(k => {
+        const stats = { ...k.stats };
+        for (const [p, v] of Object.entries(e.monster)) {
+          if (p === "AttackScale") stats.Attack *= 1 + v;
+          else if (p === "MaxHpScale") stats.MaxHp *= 1 + v;
+          else if (p === "StatusDmgAddPer") stats.StageAdd = v;
+          else if (p === "StatusDmgReducePer") stats.StageRed = v;
+          else if (p !== "FinalCureScale" && p !== "FinalShieldScale") stats[p] = (stats[p] || 0) + v;
+        }
+        return { ...k, stats };
+      });
+      M.stages[name + "@" + set] = { ...b, name: name + "@" + set, base: name, kinds, stageRules: e };
+    }
+  }
+  for (const [name, st] of Object.entries(data.stages)) {          // a stage that names its rule set fights under it
+    const v = st.stage_set && M.stages[name + "@" + st.stage_set];
+    if (v) M.stages[name] = { ...v, name, base: name };
   }
   M.playerBody = data.player.body;
   M.playerCentre = [data.player.body.reduce((a, c) => a + c[0], 0) / data.player.body.length, data.player.body.reduce((a, c) => a + c[1], 0) / data.player.body.length];
@@ -348,7 +381,7 @@ function playerStats(M, charms, order) {
     if (row.stat) for (const [k, v] of Object.entries(row.stat)) A[k] = (A[k] || 0) + v;
     for (const sm of row.statMods) {                     // per_distinct_element
       const rank = M.rules.charms[c].rank.v;
-      const per = sm.per.v * M.rc(sm.rank_curve, rank, sm.prop) * ((M.rules.curves["1801"][M.slot][sm.prop] !== undefined) ? M.rules.curves["1801"][M.slot][sm.prop] : 225);
+      const per = sm.per.v * M.rc(sm.rank_curve, rank, sm.prop) * (M.rules.curves["1801"][M.slotOf(M.rules.charms[c])][sm.prop] ?? 225);
       const els = new Set(order.map(o => M.skills[o].el).filter(e => e !== EL.None));
       A[sm.prop] = (A[sm.prop] || 0) + per * Math.min(sm.max.v, els.size);
     }
@@ -356,17 +389,34 @@ function playerStats(M, charms, order) {
   return A;
 }
 
+// time between turns: a unit of a high rank has its Speed multiplied (TbFightRankOffsetDamageInfo SpeedScale)
+// Power gap (BattleFormulaHandler: CalcCombatRatingSuppression + Damage; facts AF012): your Power against the region's recommended Power.
+// Returns the factor on YOUR hits; the monsters' hits on you take the reciprocal. 1 when either number is missing or your rank is above the monster's.
+function powerGap(rules, power, ref, level, rank, monRank) {
+  const pg = rules.power_gap;
+  if (!pg || !power || !ref || rank > (monRank ?? rank)) return 1;
+  const x = (power - ref) / ref, lv = Math.floor(level);
+  let best = null;
+  for (const [lo, a, b, from, to] of pg.rows) if (lv >= from && lv <= to && lo <= x && (!best || lo > best[0])) best = [lo, a, b];
+  if (!best) return 1;
+  const s = Math.min(best[1] * x + best[2], pg.cap);
+  return s > 0 ? 1 + s : 1 / (1 - s);
+}
+const turnTime = (M, speed, rank) => 100000 / Math.sqrt(Math.max(1, speed) * ((M.rules.speed_scale || []).find(r => r[0] === (rank ?? M.data.player.rank_scale))?.[1] || 1));
+// flat damage points, attacker minus target (BattleFormulaHandler.Damage, num3)
+const flatPoints = (A, D, g) => g(A, "DmgAdd") + g(A, "FixedStatusDmgAdd") + g(D, "FixedDmgVulnerable") + g(D, "FixedstatusDmgVulnerable") - g(D, "DmgReduce") - g(D, "FixedStatusDmgReduce");
+
 function kindTables(M, A, kind, st) {      // hit_damage for player (attacker) vs this monster kind, split into factors
   const F = M.data.formula, D = kind.stats, g = (o, k) => (o[k] || 0);
   const crit_p = Math.min(1, Math.max(0, .05 + g(A, "CritRatePercent") + g(A, "CritRatePercentValue") / A.BaseCritRatePercentValue - g(D, "CritAvoidPercent") - g(D, "CritAvoidPercentValue") / D.BaseCritAvoidPercentValue));
   const block_p = Math.min(1, Math.max(0, g(D, "BlockPercent") + g(D, "BlockPercentValue") / D.BaseBlockPercentValue - g(A, "BlockAvoidPercent") - g(A, "BlockAvoidPercentValue") / A.BaseBlockAvoidPercentValue));
-  const flat = g(A, "DmgAdd") - g(D, "DmgReduce");
+  const flat = flatPoints(A, D, g);
   const mel = new Float64Array(6);
-  const diff = M.data.player.level - st.level, LO = F.LEVEL_OFFSET, maxLO = Math.max(...Object.values(LO));
-  const lk = 1 + (LO[Math.abs(diff)] !== undefined ? LO[Math.abs(diff)] : maxLO);
+  const diff = Math.trunc(M.data.player.level - st.level), LO = F.LEVEL_OFFSET, maxLO = Math.max(...Object.values(LO));
+  const lk = 1 + (LO[Math.abs(diff)] !== undefined ? LO[Math.abs(diff)] : M.rules.level_offset_beyond ?? maxLO);
   const gap = M.data.player.rank_scale - (D.RankScale !== undefined ? D.RankScale : M.data.player.rank_scale);
-  const cm = Math.max(F.MIN_CRIT, 1 + g(A, "CritPowerPercent") - g(D, "CritAvoidPercent"));
-  const bm = Math.max(F.MIN_BLOCK, 1 + g(D, "BlockValuePercent") - g(A, "BlockAvoidPercent"));
+  const cm = Math.max(F.MIN_CRIT, 1 + g(A, "CritPowerPercent") - g(D, "CritAvoidPercent") - g(D, "CritAvoidPercentValue") / D.BaseCritAvoidPercentValue);
+  const bm = Math.max(F.MIN_BLOCK, 1 + g(D, "BlockValuePercent") - g(A, "BlockAvoidPercent") - g(A, "BlockAvoidPercentValue") / A.BaseBlockAvoidPercentValue);
   for (let e = 0; e < 6; e++) {
     let add_, red, ma, mr;
     if (e === 5) {
@@ -378,7 +428,7 @@ function kindTables(M, A, kind, st) {      // hit_damage for player (attacker) v
       add_ = g(A, n + "DamageAdd") / D.BaseElementReduce; red = g(D, n + "DamageReduce") / A.BaseElementAdd;
       ma = Math.max(0, g(A, "ElementMaster") / D.BaseElementResistance); mr = Math.max(0, g(D, "ElementResistance") / A.BaseElementMaster);
     }
-    let n = (1 + add_ + ma) / (1 + red + mr) / Math.max(1, 1 + g(D, "ProSkillDmgReduceScale")) / Math.max(1, 1 + g(D, "PlayerSkillDmgReduceScale"));   // the second is on monsters only (player attackers)
+    let n = (1 + add_ + ma) / (1 + red + mr) / Math.max(1, 1 + g(D, "ProSkillDmgReduceScale"));   // the second is on monsters only (player attackers)
     n *= (1 + g(A, "DmgAddPercent") + g(A, "MonsterDmgAddScale")) / Math.max(.1, 1 + g(D, "DmgReducePercent") + g(D, "PlayerDmgReduceScale"));
     n = diff > 0 ? n * lk : n / lk;
     n = gap > 0 ? n * (1 + gap) : n / (1 - gap);
@@ -386,8 +436,12 @@ function kindTables(M, A, kind, st) {      // hit_damage for player (attacker) v
   }
   const ec = base => Math.min(1, base * (1 + g(A, "EffectRate") / A.BaseEffectRate) / Math.max(.1, 1 + g(D, "EffectDodge") / D.BaseEffectDodge));
   if (D.CookFinalWaterDmgReducePercent) mel[EL.Water] /= Math.max(.1, 1 + D.CookFinalWaterDmgReducePercent);      // Cold
+  if (A.CookFinalDmgAddPercent) for (let e = 0; e < mel.length; e++) mel[e] *= 1 + A.CookFinalDmgAddPercent;          // Dish DMG Boost: a factor of its own
+  if (D.StageRed) for (let e = 0; e < mel.length; e++) mel[e] /= Math.max(.1, 1 + D.StageRed);      // stage rule: monsters take less
+  if (D.PowerGap) for (let e = 0; e < mel.length; e++) mel[e] *= D.PowerGap;
   const cp = g(A, "CritPower"), pc = (1 - block_p) * crit_p;          // flat crit points, as their expected value (mel holds the average of block, crit and plain hits)
-  return { den: A.Attack / (A.Attack + D.Defence), mel, flat: cp ? flat + pc * cm * cp / (block_p / bm + (1 - block_p) * (1 + crit_p * (cm - 1))) : flat, atk: A.Attack, def: A.Defence, foeDef: D.Defence, spd: A.Speed, foeSpd: D.Speed, pc, ec };
+  const psr = Math.max(1, 1 + g(D, "PlayerSkillDmgReduceScale"));     // monsters only; divides the Attack part and the flat part of a player's hit, not its fixed damage
+  return { psr, den: A.Attack / (A.Attack + D.Defence), mel, flat: cp ? flat + pc * cm * cp / (block_p / bm + (1 - block_p) * (1 + crit_p * (cm - 1))) : flat, atk: A.Attack, def: A.Defence, foeDef: D.Defence, spd: A.Speed, foeSpd: D.Speed, pc, ec };
 }
 
 // damage tables of a MONSTER attacker (stats A) against the player (stats D = player stats with charms / buffs): the same formula as kindTables with the roles swapped.
@@ -396,13 +450,13 @@ function inTables(M, A, D, st) {
   const F = M.data.formula, P = M.data.player, g = (o, k) => (o[k] || 0);
   const crit_p = Math.min(1, Math.max(0, .05 + g(A, "CritRatePercent") + g(A, "CritRatePercentValue") / A.BaseCritRatePercentValue - g(D, "CritAvoidPercent") - g(D, "CritAvoidPercentValue") / D.BaseCritAvoidPercentValue));
   const block_p = Math.min(1, Math.max(0, g(D, "BlockPercent") + g(D, "BlockPercentValue") / D.BaseBlockPercentValue - g(A, "BlockAvoidPercent") - g(A, "BlockAvoidPercentValue") / A.BaseBlockAvoidPercentValue));
-  const flat = g(A, "DmgAdd") - g(D, "DmgReduce");
+  const flat = flatPoints(A, D, g);
   const mel = new Float64Array(6);
-  const diff = st.level - P.level, LO = F.LEVEL_OFFSET, maxLO = Math.max(...Object.values(LO));
-  const lk = 1 + (LO[Math.abs(diff)] !== undefined ? LO[Math.abs(diff)] : maxLO);
+  const diff = Math.trunc(st.level - P.level), LO = F.LEVEL_OFFSET, maxLO = Math.max(...Object.values(LO));
+  const lk = 1 + (LO[Math.abs(diff)] !== undefined ? LO[Math.abs(diff)] : M.rules.level_offset_beyond ?? maxLO);
   const gap = (A.RankScale !== undefined ? A.RankScale : P.rank_scale) - P.rank_scale;
-  const cm = Math.max(F.MIN_CRIT, 1 + g(A, "CritPowerPercent") - g(D, "CritAvoidPercent"));
-  const bm = Math.max(F.MIN_BLOCK, 1 + g(D, "BlockValuePercent") - g(A, "BlockAvoidPercent"));
+  const cm = Math.max(F.MIN_CRIT, 1 + g(A, "CritPowerPercent") - g(D, "CritAvoidPercent") - g(D, "CritAvoidPercentValue") / D.BaseCritAvoidPercentValue);
+  const bm = Math.max(F.MIN_BLOCK, 1 + g(D, "BlockValuePercent") - g(A, "BlockAvoidPercent") - g(A, "BlockAvoidPercentValue") / A.BaseBlockAvoidPercentValue);
   for (let e = 0; e < 6; e++) {
     let add_, red, ma, mr;
     if (e === 5) {
@@ -420,6 +474,8 @@ function inTables(M, A, D, st) {
     n = gap > 0 ? n * (1 + gap) : n / (1 - gap);
     mel[e] = n * (block_p / bm + (1 - block_p) * (1 + crit_p * (cm - 1)));
   }
+  if (D.CookFinalDmgReducePercent) for (let e = 0; e < mel.length; e++) mel[e] /= Math.max(.1, 1 + D.CookFinalDmgReducePercent);          // Dish DMG RES
+  if (A.PowerGap) for (let e = 0; e < mel.length; e++) mel[e] /= A.PowerGap;
   const bv = g(D, "BlockFlat") + g(D, "BlockValue");
   return { den: A.Attack / (A.Attack + D.Defence), mel, flat: bv ? flat - block_p * bv : flat, atk: A.Attack, block: block_p };      // BlockFlat: fixed block points of a status or Charm, as their expected value
 }
@@ -444,7 +500,7 @@ function makeCtx(M, charms, order) {
   const K = emptyKit(); for (const r of rows) { M.use(r); addKit(M, K, r.kit, r.rank); } M.use(null);      // charm kits are built here, each on its own curve
   for (const s of K.stats) A[s.prop] = (A[s.prop] || 0) + s.v;
   const knock = hitTrig.filter(t => t.ops.some(o => o.op === "knockback"));
-  return { A, interval: 100000 / Math.sqrt(Math.max(1, A.Speed)), hitTrig, castTrig, hitMods, K, knock, stage: new Map(), btabs: new Map(), FL: M.data.formula.FIXED_LIMIT, P };
+  return { A, interval: turnTime(M, A.Speed, M.data.player.rank_scale), hitTrig, castTrig, hitMods, K, knock, stage: new Map(), btabs: new Map(), FL: M.data.formula.FIXED_LIMIT, P };
 }
 function getCtx(M, charms, order) {
   const P = M.data.player;
@@ -638,6 +694,11 @@ export function choose(M, g, s, units, budget, prioId, rng, tieOut) {
           narrow(i => { const tx = RPX[CP[i]] + cells[2 * CC[i]], ty = RPY[CP[i]] + cells[2 * CC[i] + 1]; let d = 1e9;
             for (const b of g.kind.body) { const v = Math.abs(tx - RPX[CP[i]] - b[0]) + Math.abs(ty - RPY[CP[i]] - b[1]); if (v < d) d = v; } return d; });
           narrow(i => geo.same[CC[i]]); break;
+        // enemies with a bigger body first, then the area that covers more of their squares (both read from the rule names; lists 10-13, 16-19)
+        case R_BIG: narrow(i => { let n = 0; const m = CH[i]; for (let b = 0; b < foes.length; b++) if ((m >>> b) & 1) n = Math.max(n, foes[b].kind.body.length); return -n; }); break;
+        case R_BIG_COVER: { let big = 0; for (let b = 0; b < foes.length; b++) if (foes[b].kind.body.length > 1) big |= 1 << b;
+          if (big) narrow(i => { const x = RPX[CP[i]] + PAD, y = RPY[CP[i]] + PAD, c = CC[i]; let n = 0; const lo = NP ? c * NP * K : c * K, hi = NP ? (c + 1) * NP * K : (c + 1) * K;
+            for (let o = lo; o < hi; o++) if (Mval[(x + OFF[2 * o]) * GH + y + OFF[2 * o + 1]] & big) n++; return -n; }); break; }
         case R_PRIOR_TARGET: narrow(i => Mval[idx(RPX[CP[i]] + cells[2 * CC[i]], RPY[CP[i]] + cells[2 * CC[i] + 1])] === 0 ? 1 : 0); break;
       }
     }
@@ -675,6 +736,7 @@ export function newFight(M, order, charms, stageName) {
     m.centre = kind.centre; m.tab = tabs[u.kind]; m.prio = kind.prio; m.move = kind.move; m.uk = u.kind;
     units.push(m);
   }
+  me.suckMul = M.surv ? 1 + cureBonus(M, ctx.A) : 1;
   me.move = D.player.move; me.orbs = []; me.orbMore = 0; me.crown = 1; me.mx = ctx.A.MaxHp; me.ward = null; me.guard = 0; me.firstUnit = false;
   const ons = [...ctx.K.on], mods = [...ctx.K.mods], reds = [...ctx.K.reds];
   for (const s of me.skills) { ons.push(...s.sk.kit.on); mods.push(...s.sk.kit.mods); reds.push(...s.sk.kit.reds); }
@@ -697,8 +759,8 @@ export function newFight(M, order, charms, stageName) {
 }
 
 function baseDmg(ctx, tab, fr, fx, el, xf = 0, basis = tab.atk, den = tab.den) {      // xf: extra flat points of a conditional effect; basis: what the factor multiplies (ATK unless the skill says DEF / shield strength)
-  const n0 = (basis * fr + fx) * den;
-  return (n0 + Math.max(-ctx.FL * n0, (tab.flat + xf) * fr)) * tab.mel[el];
+  const psr = tab.psr || 1, n0 = (basis * fr / psr + fx) * den;
+  return (n0 + Math.max(-ctx.FL * n0, (tab.flat + xf) * fr / psr)) * tab.mel[el];
 }
 
 // ---- timed stat buffs / debuffs (new ops). A status = {b (row), left, stacks}. Self statuses change the player's stats, enemy statuses the monster's.
@@ -720,13 +782,14 @@ function applyStats(stats, add, skipDmg) {   // copy of stats with scale props m
 function refreshSide(F, u) {      // recompute signature, damage multiplier and turn interval of a unit after its statuses changed
   const add = foldMods(u.buffs), keys = Object.keys(add).sort();
   u.bsig = keys.map(k => k + "=" + add[k]).join(",");
-  u.dmgMult = 1 + (add.StatusDmgAddPer || 0); if (u === F.me && F.suppression) u.dmgMult *= F.suppression; u.vuln = 1 + (add.StatusDmgVulnerablePer || 0);
+  u.dmgMult = 1 + (add.StatusDmgAddPer || 0); u.vuln = 1 + (add.StatusDmgVulnerablePer || 0);
   u.pvul = add.StatusDmgVulnerablePerPhysical || 0;          // Vulnerability to Physical damage only
   u.red = add.StatusDmgReducePer || 0; u.lifesteal = Math.max(0, add.SuckHpByDamage || 0);
   u.mvAdd = add.MoveDist || 0; u.mvPct = add.MoveDistPercent || 0; u.fin = add.FinalDamageReducePercent || 0;
+  if (u === F.me && F.M.surv) u.suckMul = 1 + cureBonus(F.M, u.bsig ? applyStats(F.ctx.A, add) : F.ctx.A);
   if (u === F.me) { const mx = u.bsig ? applyStats(F.ctx.A, add).MaxHp : F.ctx.A.MaxHp; if (mx !== u.mx) { if (F.M.surv && u.hp > 0) u.hp = Math.min(mx, u.hp + Math.max(0, mx - u.mx)); u.mx = mx; } }          // more max HP also fills HP by as much (assumed)
-  if (u === F.me) u.interval = u.bsig ? 100000 / Math.sqrt(Math.max(1, applyStats(F.ctx.A, add).Speed)) : F.ctx.interval;
-  else u.interval = u.bsig ? 100000 / Math.sqrt(Math.max(1, applyStats(u.kind.stats, add).Speed)) : u.kind.interval;
+  if (u === F.me) u.interval = u.bsig ? turnTime(F.M, applyStats(F.ctx.A, add).Speed, F.M.data.player.rank_scale) : F.ctx.interval;
+  else u.interval = u.bsig ? turnTime(F.M, applyStats(u.kind.stats, add).Speed, u.kind.stats.RankScale) : u.kind.interval;
 }
 function tabOf(F, d) {            // damage tables of player (with its buffs) against unit d (with its debuffs)
   const me = F.me;
@@ -741,10 +804,41 @@ function tabOf(F, d) {            // damage tables of player (with its buffs) ag
   return t;
 }
 function addStatus(F, u, b) {     // apply one buff row to unit u (refresh duration, add stacks up to the cap)
+  if (u.peer) { if (F.taking) { F.outbox.push({ b }); return; } addStatus(u.peer, u.peer.me, b); mirror(F, u); return; }          // the other character: the status goes on the real one
   const cur = u.buffs.find(s => s.b.id === b.id);
   if (cur) { cur.left = b.rounds; cur.stacks = Math.min(b.max, cur.stacks + b.add); }
   else u.buffs.push({ b, left: b.rounds, stacks: Math.min(b.max, b.add) });
   refreshSide(F, u);
+}
+// stage rules on the player's side: a lasting status for the class (healing and shields cut), and the ramp from a given turn (one stack a turn, for everyone)
+const stageBuff = (d, max) => ({ dispel: false, leech: 0, chance: 1, er: false, id: d.status, self: true, rounds: -1, max, add: 1, mods: Object.entries(d.props).map(([prop, v]) => ({ prop, v })), debuff: false, taunt: false, next: false, start: false, pos: false, ail: false, boost: 0, root: false, wet: false, blind: 0, dodge: 0 });
+function stageStart(F, order, charms) {
+  const e = F.st.stageRules; if (!e) return;
+  // the player's class is the furthest one along the class tree among what is equipped (a Sorcerer also carries Mage skills)
+  let prof = null, best = -1;
+  for (const id of [...order, ...charms]) { const p = F.M.classOf[id], d = F.M.rules.class_depth?.[p] ?? -1; if (p && d > best) { best = d; prof = p; } }
+  const mine = e.ally[prof] || e.ally["*"];
+  if (mine) addStatus(F, F.me, stageBuff(mine, 1));
+}
+// carry-in effects (rules.effects: dishes, statue blessings, curses): whole-battle statuses on your own unit, in the stage types each one works in
+export const effectActive = (e, type) => !!type && (e.only ? e.only.includes(type) : e.not ? !e.not.includes(type) : true);
+function effectStart(F, ids, type) {
+  const me = F.me, was = me.interval;
+  for (const id of ids || []) { const e = F.M.rules.effects?.[id]; if (e && effectActive(e, type)) for (const s of e.statuses) addStatus(F, me, stageBuff(s, 1)); }
+  if (me.t === was) me.t = me.interval;          // a Speed effect counts from your first turn
+}
+// the ramp counts the fight-wide round (average turns of the living units, rounded up, never falling: facts RT003-RT006), not your own turns
+const rampAdd = F => (F.rampN || 0) * (F.st.stageRules?.round?.props.StatusDmgAddPer || 0);
+function stageTurn(F) {
+  let sum = 1, live = 0;
+  F.units.forEach((u, i) => { if (!u.own && !u.minion && (i === 0 || u.hp > 0)) { sum += u.round; live++; } });
+  F.round = Math.max(F.round || 1, Math.ceil(sum / live));          // the fight-wide round: never falls
+  const e = F.st.stageRules; if (!e || !e.round) return;
+  const n = Math.min(e.round.max, F.round - e.from_round + 1);
+  if (n <= (F.rampN || 0)) return;
+  F.rampN = n;
+  const d = e.round, b = stageBuff(d, d.max);
+  while ((F.me.buffs.find(s => s.b.id === d.status)?.stacks || 0) < n) addStatus(F, F.me, b);
 }
 const moveOf = u => u.buffs.some(s => s.b.root) ? 0 : Math.max(0, Math.trunc((u.move + u.mvAdd) * (1 + u.mvPct)));
 function endTurn(F, u) {          // statuses count down at the end of the holder's turn (RoundUpdateTiming End); -1 = until the fight ends
@@ -753,7 +847,7 @@ function endTurn(F, u) {          // statuses count down at the end of the holde
     for (const s of u.shields) if (s.left > 0) { s.left--; if (s.left === 0 && s.back && u.hp > 0) u.hp = Math.min(u.mx, u.hp + s.amount); }
     u.shields = u.shields.filter(s => s.left !== 0); if (u === F.me) shieldSync(F);
   }
-  if (!u.buffs.length) return;
+  if (u.peer || !u.buffs.length) return;          // a duel stand-in: statuses count down on the real character only
   let ch = false;
   for (const s of u.buffs) if (s.left > 0) { s.left--; }
   const n = u.buffs.length; u.buffs = u.buffs.filter(s => s.left !== 0); ch = u.buffs.length !== n;
@@ -766,6 +860,7 @@ function dealt(F, d, dmg, tru = false) {       // damage to an enemy; the blow t
     const lost = Math.min(dmg, Math.max(0, d.hp)); d.hp -= dmg; if (d.hp <= 0) park(d);
     if (lost > 0 && d.link.hp > 0) dealt(F, d.link, lost, true); return;
   }
+  if (d.peer) { duelHit(F, d, dmg); return; }
   const was = d.hp; d.hp -= dmg;
   F.me.dealt += F.M.surv && d.side !== 0 ? Math.min(dmg, Math.max(0, was)) : dmg;          // overkill is not counted (facts B024)
   if (d.hex && !tru) d.hex.acc += Math.min(dmg, Math.max(0, was));
@@ -854,11 +949,11 @@ function act(F, a, d, w, dmg, stacks) {
     case "zeal": { let t = null; for (const o of F.units) if (o.side !== me.side && o.hp > 0 && o.hurtMe > 0 && (!t || o.hurtMe > t.hurtMe)) t = o; if (t) t.zeal = { n: a.n, add: a.add, flat: a.flat }; break; }
     case "dot": if (d) addDot(F, d, a); break;
     case "tick": for (const o of a.r > 0 ? foesNear(F, me, a.r) : d ? [d] : []) for (const dt of [...o.dots]) if (dt.ero && dt.turns > 0 && o.hp > 0) tickDot(F, o, dt); break;          // Erosion goes off once more, its turns stay
-    case "over_shield": if (F.M.surv && dmg > 0) { const old = me.shields.find(s => s.id === a.id); pushShield(F, a.id, dmg + (old ? old.amount : 0), a.n); } break;
+    case "over_shield": if (F.M.surv && dmg > 0) { const old = me.shields.find(s => s.id === a.id); pushShield(F, a.id, shieldCut(F, dmg) + (old ? old.amount : 0), a.n); } break;
     case "spawn": if (d && F.units.filter(u => u.own && !u.gone && u.own.def.id === a.unit).length < a.n) spawnUnit(F, unitDef(F.M, a.unit, F.unitRank || 1), -1, d.x, d.y, false, false); break;
     case "adv_unit": { const l = F.units.filter(u => u.own && !u.gone && gap(u, me) <= a.r); if (l.length) { const u = l[F.rng.int(l.length)]; u.t = Math.max(F.now, u.t - a.frac * u.interval); } break; }
     case "unit_shield": { const l = F.units.filter(u => u.own && !u.gone && u.own.life < 0); if (l.length) { const u = l[F.rng.int(l.length)]; u.own.sh = { amount: a.byHp * me.mx + a.fixed, left: a.n, red: a.red }; } break; }
-    case "myshield": if (F.M.surv && me.hp > 0) pushShield(F, a.id, Math.trunc(a.byHp * me.mx + a.fixed), a.n); break;
+    case "myshield": if (F.M.surv && me.hp > 0) pushShield(F, a.id, shieldCut(F, Math.trunc(a.byHp * me.mx + a.fixed)), a.n); break;
     case "knock": for (const o of a.r > 0 ? foesNear(F, me, a.r) : d ? [d] : []) if (F.rng.random() < a.p * w) shove(F, o, a.n); break;
     case "consume": if (d && hasSt(d, a.id)) { d.buffs = d.buffs.filter(s => s.b.id !== a.id); refreshSide(F, d); for (const x of a.do) act(F, x, d, w, dmg, stacks); } break;
     case "warp": {          // to any empty grid within r
@@ -881,7 +976,7 @@ function act(F, a, d, w, dmg, stacks) {
 }
 // damage over time: Erosion (each tick at the start of the enemy's turn; a second one of the same kind adds its turns) and Evernight (stacks; twice the damage in its last turns)
 function addDot(F, d, a, tech = false) {
-  if (F.M.arena && F.rng.random() >= .3334) return;
+  if (F.M.arena && F.rng.random() >= arenaChance(F)) return;
   const old = a.stacks ? null : d.dots.find(x => x.id === a.id && x.turns > 0);
   if (old) old.turns += a.n;
   else { d.dots = d.dots.filter(x => x.turns > 0); d.dots.push({ id: a.id, turns: a.n, fr: a.h.fr, fx: a.h.fx, el: a.h.el, pr: 1, ero: !a.ev, late: a.late, ev: a.ev }); }
@@ -911,8 +1006,12 @@ function freeSpot(F, o, x, y) {   // free cell closest to (x, y)
   for (let r = 0; r <= 8; r++) for (let dx = -r; dx <= r; dx++) for (const dy of r - Math.abs(dx) ? [Math.abs(dx) - r, r - Math.abs(dx)] : [0]) if (freeAt(F.M, o, x + dx, y + dy, F.units)) return [x + dx, y + dy];
   return null;
 }
+function stageUnit(F, st) {          // the stage's status for summoned units, on their own stats
+  const u = F.st.stageRules?.units; if (!u) return st;
+  return { ...st, key: st.key + "@stage", S: applyStats(st.S, u), dmg: st.dmg + (u.StatusDmgAddPer || 0), red: st.red + (u.StatusDmgReducePer || 0) };
+}
 function spawnUnit(F, def, life, x, y, stealth, wait) {
-  const me = F.me, first = life < 0 && !me.firstUnit, st = unitStats(F, def, first), kind = { name: def.name, stats: st.S, move: def.move, body: def.body, centre: def.centre, elm: null }, iv = 100000 / Math.sqrt(Math.max(1, st.S.Speed));
+  const me = F.me, first = life < 0 && !me.firstUnit, st = stageUnit(F, unitStats(F, def, first)), kind = { name: def.name, stats: st.S, move: def.move, body: def.body, centre: def.centre, elm: null }, iv = turnTime(F.M, st.S.Speed, F.M.data.player.rank_scale);
   const u = makeUnit(kind, 0, x, y, me.face, iv), p = freeSpot(F, u, x, y); if (!p) return;
   if (first) me.firstUnit = true;
   u.x = p[0]; u.y = p[1]; u.move = def.move; u.centre = def.centre; u.mx = st.S.MaxHp; u.t = F.now + (wait ? iv : 0); u.uk = "u";
@@ -931,7 +1030,7 @@ function castUnits(F, s, w) {
   F.unitRank = s.sk.unitRank; for (let i = 0; i < w.n; i++) spawnUnit(F, w.def, w.life, x, y, w.stealth, !!w.wait);
 }
 function pullSpot(F, o, x, y) { const d0 = Math.abs(o.x - x) + Math.abs(o.y - y); for (let r = 1; r < d0; r++) for (let dx = -r; dx <= r; dx++) for (const dy of r - Math.abs(dx) ? [Math.abs(dx) - r, r - Math.abs(dx)] : [0]) if (freeAt(F.M, o, x + dx, y + dy, F.units)) return [x + dx, y + dy]; return null; }
-function tauntFoe(F, u, o, p) { if (F.rng.random() < p * (F.M.arena ? .3334 : 1)) { addStatus(F, o, TAUNTED); o.tauntBy = u; } }
+function tauntFoe(F, u, o, p) { if (F.rng.random() < p * arenaChance(F)) { addStatus(F, o, TAUNTED); o.tauntBy = u; } }
 const TAUNTED = { chance: 1, er: false, id: 24216, self: false, rounds: 1, max: 1, add: 1, mods: [], debuff: true, taunt: true, next: false, start: false, pos: false, ail: false };
 function syncUnits(F) { if (F.ctx.K.withUnit.length) { const n = F.units.some(u => u.own && !u.gone) ? 1 : 0; for (const b of F.ctx.K.withUnit) setStacks(F, b, n); } }
 function unitGone(F, u) {         // dies or expires
@@ -940,8 +1039,8 @@ function unitGone(F, u) {         // dies or expires
   if (fi && !me.fiendDone && ++me.deaths >= fi.n && me.hp > 0) { me.fiendDone = true; const f = FACES[me.face]; spawnUnit(F, unitDef(F.M, fi.unit, fi.rank), -1, me.x + f[0], me.y + f[1], false, false); }          // Soulweave
 }
 function unitHit(F, g, o, h, w, sure, tech) {
-  const t = unitTab(F, g, o, sure), am = F.M.arena ? 0.6 * (F.turn >= 12 ? 1 + 0.1 * (F.turn - 11) : 1) : 1;
-  F.by = g; dealt(F, o, baseDmg(F.ctx, t, h.fr, h.fx, h.el) * (w * (1 + g.own.st.dmg) * (o.vuln + (h.el === EL.None ? o.pvul || 0 : 0)) * am)); F.by = null;
+  const t = unitTab(F, g, o, sure), am = arenaK(F);
+  F.by = g; dealt(F, o, baseDmg(F.ctx, t, h.fr, h.fx, h.el) * (w * Math.max(0, o.vuln + (h.el === EL.None ? o.pvul || 0 : 0) + g.own.st.dmg + rampAdd(F)) * am)); F.by = null;
   const c = g.own.def.crit; if (tech && c && h.el === EL.Dark) for (const x of foesNear(F, o, c.r)) unitHit(F, g, x, c.h, w * t.pc, null, false);
 }
 function followUp(F, by, struck) {          // Flora: joins every damaging Technique of its owner and of the other units
@@ -986,12 +1085,15 @@ function unitTurn(F, g) {
   if (O.sh && --O.sh.left <= 0) O.sh = null;
   if (O.life > 0 && --O.life === 0) unitGone(F, g);
 }
+// a monster's damage bonuses and the target's vulnerability are one sum (BattleFormulaHandler: StatusDmgAddPer + StatusDmgVulnerablePer)
+const monSum = (F, g, vul) => Math.max(0, g.dmgMult + vul + rampAdd(F) + (g.kind.stats.StageAdd || 0));
 function unitHurt(F, g, sk, u, mult) {      // a monster's Technique hits a summoned unit
+  mult *= monSum(F, g, 0);
   if (u.own.immune) return;
   const O = u.own, c = F.ctx.uin || (F.ctx.uin = new Map()), key = O.st.key + "|" + g.bsig + "|" + F.st.name + "|" + g.uk; let t = c.get(key);
   if (!t) { t = inTables(F.M, g.bsig ? applyStats(g.kind.stats, foldMods(g.buffs)) : g.kind.stats, O.st.S, F.st); c.set(key, t); }
   const n0 = (t.atk * sk.fr + F.st.fixedMon * sk.fxk) * t.den, red = O.st.red + (O.def.shell && u.round <= O.def.shell.turns ? O.def.shell.red : 0) + (O.vig ? O.def.vigil : 0) + (O.sh ? O.sh.red : 0);
-  let x = (n0 + Math.max(-F.ctx.FL * n0, t.flat * sk.fr)) * t.mel[sk.el] * mult * arenaK(F) / Math.max(.1, 1 + red);
+  let x = (n0 + Math.max(-F.ctx.FL * n0, t.flat * sk.fr)) * t.mel[sk.el] * mult * arenaS(F) / Math.max(.1, 1 + red);
   if (O.sh) { const a = Math.min(O.sh.amount, x); O.sh.amount -= a; x -= a; }
   u.hp -= x; if (u.hp <= 0) unitGone(F, u);
 }
@@ -1056,7 +1158,7 @@ function cheatDeath(F) {          // effects that keep the player at 1 HP
   if (P && !me.phoenix) {          // Phoenix Rise: a shield for every burning grid taken in, then Immolation
     me.phoenix = true; me.hp = 1; me.immo = P.turns;
     const n = countFire(F, me.x, me.y, P.r); for (let dx = -P.r; dx <= P.r; dx++) for (let dy = -P.r; dy <= P.r; dy++) if (Math.abs(dx) + Math.abs(dy) <= P.r) me.fire.delete(fireKey(me.x + dx, me.y + dy));
-    if (n > 0) pushShield(F, P.id, Math.trunc((P.byHp * me.mx + P.fixed) * n), P.turns);
+    if (n > 0) pushShield(F, P.id, shieldCut(F, Math.trunc((P.byHp * me.mx + P.fixed) * n)), P.turns);
   }
 }
 // Laceration: Wind damage each time the bearer moves (walking, knockback, pull)
@@ -1084,11 +1186,15 @@ function placeMines(F, k) {          // two grids ahead of the player, one to ea
   for (let i = 0; i < k.n; i++) { const side = i % 2 ? 1 : -1; me.mines.push({ x: me.x + 2 * f[0] + side * f[1], y: me.y + 2 * f[1] + side * f[0], turns: k.turns, h: k.h }); }
   mineCheck(F);
 }
+// A knockback that cannot move its target hurts it instead (facts AF014): 10% of its Max HP, never more than 0.6 x the knocker's ATK. Flat: no crit, no multipliers.
+function collide(F, o) { dealt(F, o, Math.min(Math.trunc(o.kind.stats.MaxHp * .1), Math.trunc(tabOf(F, o).atk * .6))); }
 function shove(F, o, n) {          // knocked back, straight away from the player
   if (o.resil || o.hp <= 0) return;
   const me = F.me, x0 = o.x, y0 = o.y;
-  for (let i = 0; i < n; i++) { const sd = facingIdx(o.x - me.x, o.y - me.y, me.face), x = o.x + FACES[sd][0], y = o.y + FACES[sd][1]; if (!freeAt(F.M, o, x, y, F.units)) break; o.x = x; o.y = y; }
+  let blocked = false;
+  for (let i = 0; i < n; i++) { const sd = facingIdx(o.x - me.x, o.y - me.y, me.face), x = o.x + FACES[sd][0], y = o.y + FACES[sd][1]; if (!freeAt(F.M, o, x, y, F.units)) { blocked = true; break; } o.x = x; o.y = y; }
   if (o.x !== x0 || o.y !== y0) { lacerate(F, o); mineCheck(F); }
+  if (blocked) collide(F, o);
 }
 function pushUnit(F, g, o, n, p) {          // a monster's knockback: n grids straight away from it, stopped by the first grid that is not free
   if (o.hp <= 0 || (o.own && o.own.immune)) return;
@@ -1110,12 +1216,18 @@ function debuffP(d) {             // probability that enemy d carries a debuff o
   for (const t of d.dots) if (t.turns > 0) q *= 1 - t.pr;
   return 1 - q;
 }
-const arenaK = F => F.M.arena ? 0.2 * (F.turn >= 12 ? 1 + 0.1 * (F.turn - 11) : 1) : 1;
+// arena mode: the numbers of the Arena's stage rules (rules.arena), counted in fight-wide rounds. The damage scale goes by the TARGET's type
+// (BattleFormulaHandler: switch on TargetType), and the ramp adds to the same property, so it is -80% + 10% a stack.
+const arenaStacks = (F, max) => Math.max(0, Math.min(max, (F.round || 1) - F.M.rules.arena.from_round + 1));
+const arenaScale = (F, base, ramp) => { const a = F.M.rules.arena; return F.M.arena ? Math.max(0, 1 + a[base] + a[ramp] * arenaStacks(F, a.ramp_max)) : 1; };
+const arenaK = F => arenaScale(F, "char", "ramp"), arenaS = F => arenaScale(F, "summon", "ramp_summon");
+const arenaFade = (F, k) => F.M.arena ? Math.max(0, 1 + F.M.rules.arena[k] * arenaStacks(F, F.M.rules.arena.fade_max)) : 1;
+const arenaChance = F => F.M.arena ? 1 + F.M.rules.arena.chance : 1;
 function kitHit(F, d, h, w, add = 0, xf = 0, basis = -1) {      // a triggered hit (counterattack, aura, shield break, reflected damage), weight w = its probability. Not a Technique hit: it sets off nothing else.
   if (d.hp <= 0) return;
   const t = tabOf(F, d);
   if (d.hex) { add += d.hex.def.add; xf += d.hex.def.flat; }
-  dealt(F, d, baseDmg(F.ctx, t, h.fr, h.fx, h.el, xf, basis >= 0 ? basis : h.byDef ? t.def : t.atk) * (w * (F.me.dmgMult + add) * (d.vuln + (h.el === EL.None ? d.pvul || 0 : 0)) * arenaK(F)));
+  dealt(F, d, baseDmg(F.ctx, t, h.fr, h.fx, h.el, xf, basis >= 0 ? basis : h.byDef ? t.def : t.atk) * (w * Math.max(0, F.me.dmgMult + add + d.vuln - 1 + (h.el === EL.None ? d.pvul || 0 : 0)) * (F.suppression || 1) * arenaK(F)));
 }
 const foesNear = (F, c, r) => F.units.filter(o => o.side !== F.me.side && o.hp > 0 && (o === c || gap(o, c) <= r));
 function techHit(F, o, h, w) {          // a triggered hit that counts as the caster's Technique (Light Sword Array): on-hit effects apply
@@ -1150,6 +1262,11 @@ function shieldSync(F) {          // effects that watch whether the player is sh
   for (const b of K.shieldBuffs) setStacks(F, b, has ? 1 : 0);
   if (!has) for (const s of K.shieldBreak) for (const o of s.sq ? foesSq(F, me, s.r) : foesNear(F, me, s.r)) { kitHit(F, o, s.h, 1); for (const b of s.buffs) applyBuffRow(F, o, b, F.rng); if (s.knock) shove(F, o, s.knock); }
 }
+const shieldCut = (F, amount) => {          // the stage's FinalShieldScale, for shields that are not built by addShield
+  if (!F.st.stageRules || !(amount > 0)) return amount;
+  let fin = F.ctx.A.FinalShieldScale || 0; for (const s of F.me.buffs) for (const m of s.b.mods) if (m.prop === "FinalShieldScale") fin += m.v * s.stacks;
+  return fin ? Math.max(0, Math.trunc(amount * (1 + fin))) : amount;
+};
 function pushShield(F, id, amount, rounds, back = false) {
   const me = F.me; me.shields = me.shields.filter(s => s.id !== id);
   if (amount > 0) me.shields.push({ id, amount, left: rounds, back });
@@ -1165,7 +1282,7 @@ function kitStart(F) {            // before the battle: HP paid or turned into a
   const me = F.me, K = F.ctx.K;
   if (F.M.surv) {
     if (K.hpCost > 0) me.hp -= Math.trunc(me.hp * K.hpCost);
-    for (const s of K.startShield) { if (s.sh) addShield(F, s.sh); else if (s.fixed) pushShield(F, s.id, Math.trunc(s.hp * me.mx + s.fixed), -1); else { const a = Math.trunc(me.hp * s.hp); me.hp -= a; pushShield(F, s.id, a, -1); if (s.back) me.conv = s.id; } }
+    for (const s of K.startShield) { if (s.sh) addShield(F, s.sh); else if (s.fixed) pushShield(F, s.id, shieldCut(F, Math.trunc(s.hp * me.mx + s.fixed)), -1); else { const a = Math.trunc(me.hp * s.hp); me.hp -= a; pushShield(F, s.id, a, -1); if (s.back) me.conv = s.id; } }
     hpSync(F);
   }
   for (const p of K.perHeal) { const n = Math.min(p.max, me.skills.filter(s => s.sk.heal).length); for (let i = 0; i < n; i++) addStatus(F, me, p.b); }
@@ -1241,16 +1358,16 @@ function endFoe(F, g) {           // end of an enemy's turn, then auras that wai
 // Fight.hit: expected values (rng is None in the reference). Modifiers and procs are rows of the charms in the set.
 function hit(F, d, fr, fx, el, tech, mult) {
   const ctx = F.ctx, me = F.me;
+  let flat = 0;
   if (tech) for (const m of ctx.hitMods) {
     let n = 0;
     for (const st of m.statuses) n += st === "any" ? debuffN(d) : st === "burn" ? ((d.burn && d.burn.turns > 0) ? 1 : 0) : st === "control" ? (d.ctrl_p > 0 ? 1 : 0) : 0;
-    mult *= 1 + m.per * Math.min(m.max, n);
+    mult *= 1 + m.per * Math.min(m.max, n); flat += m.flat * Math.min(m.max, n);
   }
-  const arenaMult = F.M.arena ? 0.2 * (F.turn >= 12 ? 1 + 0.1 * (F.turn - 11) : 1) : 1;
-  let add = 0, xf = 0, vul = (el === EL.None ? d.pvul || 0 : 0) + F.strikeVul; if (F.dotTick) { add += ctx.K.dotAdd; xf += ctx.K.dotFlat; }                   // conditional bonuses join the additive StatusDmgAddPer / StatusDmgVulnerablePer sums
+  const arenaMult = arenaK(F);
+  let add = 0, xf = flat, vul = (el === EL.None ? d.pvul || 0 : 0) + F.strikeVul; if (F.dotTick) { add += ctx.K.dotAdd; xf += ctx.K.dotFlat; }                   // conditional bonuses join the additive StatusDmgAddPer / StatusDmgVulnerablePer sums
   if (tech) {
     const K = ctx.K; add += F.castAdd; xf += F.castFlat;
-    if (F.hpBonus) add += hpBonus(d, F.hpBonus);
     if (K.debuffAdd) { const p = debuffP(d); add += K.debuffAdd * p; xf += K.debuffFlat * p; }
     if (d.sigil > 0) { for (const s of K.sigil) { vul += s.add * d.sigil; xf += s.flat * d.sigil; } d.sigil = 0; }
     if (F.defDiff) { const t = tabOf(F, d); add += Math.min(F.defDiff.max, Math.max(0, Math.floor(((F.defDiff.spd ? t.spd / Math.max(1, t.foeSpd) : t.def / Math.max(1, t.foeDef)) - 1) / F.defDiff.unit + 1e-9)) * F.defDiff.per); }
@@ -1263,13 +1380,13 @@ function hit(F, d, fr, fx, el, tech, mult) {
   if (d.hex) { add += d.hex.def.add; xf += d.hex.def.flat; }
   const tb = tabOf(F, d); let den = tb.den;
   if (tech && ctx.K.ign) { const g = ctx.K.ign, x = 1 + g.per * Math.min(g.max, me.buffs.filter(s => s.b.pos).length); den = tb.atk / (tb.atk + Math.max(0, tb.foeDef - tb.foeDef * g.frac * x - g.fixed * x)); }
-  const dmg = baseDmg(ctx, tb, fr, fx, el, xf, tech && F.basis >= 0 ? F.basis : tb.atk, den) * (mult * (me.dmgMult + add) * (d.vuln + vul) * arenaMult);
+  const dmg = baseDmg(ctx, tb, fr, fx, el, xf, tech && F.basis >= 0 ? F.basis : tb.atk, den) * (mult * Math.max(0, me.dmgMult + add + d.vuln - 1 + vul) * (tech && F.hpBonus ? 1 + hpBonus(d, F.hpBonus) : 1) * (F.suppression || 1) * arenaMult);
   dealt(F, d, dmg); if (tech) F.castDmg += dmg;
-  if (tech && ctx.K.suck > 0 && F.M.surv && me.hp > 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(Math.min(ctx.K.suckCap * me.mx, dmg * ctx.K.suck + ctx.K.suckFlat * fr)));
-  if (tech && F.M.surv && me.hp > 0) for (const s of d.buffs) if (s.b.leech) me.hp = Math.min(me.mx, me.hp + Math.trunc(Math.min(.5 * me.mx, dmg * s.b.leech)));          // Blood Source
-  if (me.lifesteal > 0 && F.M.surv && me.hp > 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(dmg * me.lifesteal));
+  if (tech && ctx.K.suck > 0 && F.M.surv && me.hp > 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(Math.min(ctx.K.suckCap * me.mx, (dmg * ctx.K.suck + ctx.K.suckFlat * fr) * me.suckMul)));
+  if (tech && F.M.surv && me.hp > 0) for (const s of d.buffs) if (s.b.leech) me.hp = Math.min(me.mx, me.hp + Math.trunc(Math.min(.5 * me.mx, dmg * s.b.leech * me.suckMul)));          // Blood Source
+  if (me.lifesteal > 0 && F.M.surv && me.hp > 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(dmg * me.lifesteal * me.suckMul));
   if (!tech) return;
-  if (F.suck > 0 && F.M.surv && me.hp > 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(Math.min(.5 * me.mx, dmg * F.suck)));
+  if (F.suck > 0 && F.M.surv && me.hp > 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(Math.min(.5 * me.mx, dmg * F.suck * me.suckMul)));
   for (const h of ctx.K.hitBuffs) if (h.el < 0 || h.el === el) applyBuffRow(F, d, h.b, F.rng);
   for (const t of ctx.hitTrig) {
     if (t.filterEl !== undefined && el !== t.filterEl) continue;
@@ -1300,7 +1417,7 @@ function breakHit(F, d, v) {       // resilience bar: each strike of a break ski
 }
 function control(F, d, base, w = 1) {
   if (d.resil) return;
-  const p = tabOf(F, d).ec(base) * (F.M.arena ? 0.3334 : 1) * w;
+  const p = tabOf(F, d).ec(base) * arenaChance(F) * w;
   d.ctrl_p = 1 - (1 - d.ctrl_p) * (1 - p);
 }
 
@@ -1337,6 +1454,7 @@ function cast(F, s, px, py, cx, cy, rng) {
       rotate(c[0], c[1], d, me.centre[0], me.centre[1]); return [px + RX, py + RY];
     }));
   }
+  F.castEl = sk.el; F.castPvp = sk.pvp;
   const boost = 1 + me.burst; me.burst = 0;
   let el = sk.el; F.castFlat = 0; let nextAdd = 0;
   if (me.nextCast && sk.fr > 0) { nextAdd = me.nextCast.add; F.castFlat = me.nextCast.flat; el = me.nextCast.el; me.nextCast = null; }          // Frostcast
@@ -1372,6 +1490,7 @@ function cast(F, s, px, py, cx, cy, rng) {
       const v = [o.x - me.x, o.y - me.y];
       const sd = facingIdx(v[0], v[1], me.face), nx = o.x + FACES[sd][0], ny = o.y + FACES[sd][1];
       if (freeAt(M, o, nx, ny, units)) { o.x = nx; o.y = ny; lacerate(F, o); mineCheck(F); }
+      else if (o.hp > 0) collide(F, o);
     }
   };
   const inArea = (o, area) => { const g = ++AGEN; for (const c of area) areaMark[idx(c[0], c[1])] = g; return cellIn(o, areaMark, g); };
@@ -1409,6 +1528,7 @@ function cast(F, s, px, py, cx, cy, rng) {
     }
   } else if (sk.mode === "single") {
     const h = foes.filter(o => inArea(o, areas[0]));
+    if (sh.leap) h.sort((a, b) => b.kind.body.length - a.kind.body.length);          // Darkness Descends: large targets first
     const times = sk.hitsRand ? 1 + F.rng.int(sk.hitsRand) : sk.hitsN;          // "hits 1 to 3 times at random"
     for (let i = 0; i < times; i++) if (h.length) { part = sk.hitF ? sk.hitF[i] : 1; strike(h[0]); }
   } else {
@@ -1464,12 +1584,12 @@ function cast(F, s, px, py, cx, cy, rng) {
   F.castAdd = 0; F.hpBonus = null; F.basis = -1; F.defDiff = null; F.suck = 0;
   if (k.nextVul > 0) for (const o of new Set(struck)) o.nextVul = k.nextVul;
   if (k.spendShield) shieldSync(F);
-  if (k.dmgShield && F.M.surv) pushShield(F, k.dmgShield.id, Math.trunc(Math.min(k.dmgShield.cap * me.mx, F.castDmg * k.dmgShield.frac)), k.dmgShield.rounds);
+  if (k.dmgShield && F.M.surv) pushShield(F, k.dmgShield.id, shieldCut(F, Math.trunc(Math.min(k.dmgShield.cap * me.mx, F.castDmg * k.dmgShield.frac))), k.dmgShield.rounds);
   if (sk.buffs.length || sk.dots.length) {         // statuses a damaging skill leaves on the enemies it struck
     const uniq = [...new Set(struck)];
     for (const b of sk.buffs) for (const o of (b.self ? [me] : uniq)) if (applyBuffRow(F, o, b, rng) && !b.self) { if (b.taunt && F.nUnits) o.tauntBy = me; if (b.debuff) emit(F, b.ail ? "ailed" : "debuffed", o, sk.el, false, 0); }
     for (const dt of sk.dots) for (const o of uniq) {
-      const pr = (dt.er ? tabOf(F, o).ec(dt.chance) : dt.chance) * (F.M.arena ? 0.3334 : 1);
+      const pr = (dt.er ? tabOf(F, o).ec(dt.chance) : dt.chance) * arenaChance(F);
       const old = o.dots.find(x => x.id === dt.id);
       if (old) {          // Erosion (Dark): inflicted again with the same skill, the durations add up (entry 24037); the expected number of ticks is kept
         const p0 = old.turns > 0 ? old.pr : 0, p1 = 1 - (1 - p0) * (1 - pr);
@@ -1485,7 +1605,7 @@ function cast(F, s, px, py, cx, cy, rng) {
 }
 function applyBuffRow(F, u, b, rng) {        // chance (x effect rate on enemies); certain statuses use no random draw
   const c = b.chance + (b.root && u.buffs.some(s => s.b.wet) ? 0.3 : 0);          // Wet: more likely to be Frozen or Rimebound
-  const p = (b.self ? c : (b.er ? tabOf(F, u).ec(c) : c)) * (F.M.arena && u !== F.me ? 0.3334 : 1);
+  const p = (b.self ? c : (b.er ? tabOf(F, u).ec(c) : c)) * (u !== F.me ? arenaChance(F) : 1);
   if (p >= 1 || rng.random() < p) { addStatus(F, u, b); return true; } return false;
 }
 
@@ -1507,6 +1627,8 @@ function allyHit(F, dmg) {
   return extra;
 }
 function monHit(F, g, sk, mult) {
+  mult *= monSum(F, g, F.me.vuln - 1 + (sk.el === EL.None ? F.me.pvul || 0 : 0));
+  
   const me = F.me, K = F.ctx.K, tab = inTabOf(F, g), fx = F.st.fixedMon * sk.fxk;
   if (me.shadow) return;          // Shadow Form: immune
   const n0 = (tab.atk * sk.fr + fx) * tab.den;
@@ -1520,6 +1642,11 @@ function monHit(F, g, sk, mult) {
   const calc = () => (n0 + Math.max(-F.ctx.FL * n0, flat * sk.fr)) * tab.mel[sk.el] * mult * arenaK(F) / Math.max(0.1, 1 + red) * (1 - me.fin) * dg;
   let dmg = calc();
   if (me.ward && dmg > me.ward.above * me.mx) { red += me.ward.add; flat -= me.ward.flat; me.ward = null; dmg = calc(); }          // Spirit Mark: used up by the first big hit
+  takeHit(F, g, dmg, tab);
+}
+// damage that has been worked out reaches the character: guard, shields, HP, then what reacts to being hit
+function takeHit(F, g, dmg, tab = inTabOf(F, g)) {
+  const me = F.me, K = F.ctx.K;
   if (me.guard > 0) { const a = Math.min(me.guard, dmg * K.guard.frac); me.guard -= a; dmg -= a; if (me.guard <= 0 && me.totem && !me.totem.gone) unitGone(F, me.totem); }
   if (F.M.ally) dmg += allyHit(F, dmg);
   let rest = dmg; const shielded = me.shields.length > 0;                                          // shields absorb first (oldest first), the rest hurts
@@ -1551,9 +1678,18 @@ function monHit(F, g, sk, mult) {
   }
 }
 // a shield status: BattleFormulaHandler.HandleAndAdditionStatusProps = (long)(Defence x ShieldByDefence) + (long)SkillFixedShield, x (1 + StatusShieldAddPercent) + StatusFixedShieldAdd, x (1 + FinalShieldScale). Re-cast of the same status replaces it.
-function healAmount(M, A, h) {        // BattleFormulaHandler.Cure: (MaxHp x SkillCureByHp + SkillFixedCure) x (1 + CureAdd), CureAdd soft-capped, then + FinalCureScale x that
+function cureBonus(M, A) {      // BattleFormulaHandler.CalcCureAdd, soft-capped
   let x = (A.CureAddPercent || 0) + (A.BeCureAddPercent || 0) + (A.BaseCureAdd ? (A.CureAdd || 0) / A.BaseCureAdd : 0) + (A.BaseBeCureAdd ? (A.BeCureAdd || 0) / A.BaseBeCureAdd : 0);
-  if (x > M.cureCap.t) x = M.cureCap.t + (x - M.cureCap.t) * M.cureCap.o / x;
+  if (M.cureCap && x > M.cureCap.t) x = M.cureCap.t + (x - M.cureCap.t) * M.cureCap.o / x;
+  return x;
+}
+// a heal's two factors as the game holds them: whole ten-thousandths / whole points, fractions dropped after each step (CalcSkillProps; recorded heals, facts AF017)
+function healRaw(h, kHp, kFixed, base) {
+  const raw = x => Math.round(x * 1e4);
+  return { byHp: Math.trunc(raw(h.by_hp.v) * raw(kHp) / 1e4) / 1e4, fixed: Math.trunc(Math.trunc(base * raw(kFixed) / 1e4) * raw(h.fixed.v) / 1e4) };
+}
+function healAmount(M, A, h) {        // BattleFormulaHandler.Cure: (MaxHp x SkillCureByHp + SkillFixedCure) x (1 + CureAdd), CureAdd soft-capped, then + FinalCureScale x that
+  const x = cureBonus(M, A);
   let num = A.MaxHp * h.byHp + h.fixed;
   num *= 1 + x;
   num += (A.FinalCureScale || 0) * num;
@@ -1562,7 +1698,7 @@ function healAmount(M, A, h) {        // BattleFormulaHandler.Cure: (MaxHp x Ski
 function healMe(F, h, mult = 1) {
   if (F.me.shadow) return 0;
   const me = F.me, A = me.bsig ? applyStats(F.ctx.A, foldMods(me.buffs)) : F.ctx.A;
-  const swiftHeal = F.M.arena && F.turn >= 12 ? Math.max(0, 1 - 0.2 * (F.turn - 11)) : 1;
+  const swiftHeal = arenaFade(F, "cure");
   const v = Math.trunc(healAmount(F.M, A, h) * mult * swiftHeal), hs = F.ctx.K.healShield;
   if (hs && me.hp > 0) { const old = me.shields.find(s => s.id === hs.id); pushShield(F, hs.id, v + (old ? old.amount : 0), hs.rounds, true); return v; }
   me.hp = Math.min(A.MaxHp, me.hp + v); hpSync(F); return v;
@@ -1583,7 +1719,7 @@ function addShield(F, sh) {
   num = Math.max(0, num * (1 + (A.StatusShieldAddPercent || 0)) + (A.StatusFixedShieldAdd || 0));
   if (num > 0) num = Math.trunc(num);
   const fin = A.FinalShieldScale || 0; if (fin !== 0 && num !== 0) num = Math.max(0, Math.trunc(num * (1 + fin)));
-  if (F.M.arena && F.turn >= 12 && num > 0) num = Math.trunc(num * Math.max(0, 1 - 0.2 * (F.turn - 11)));
+  if (F.M.arena && num > 0) num = Math.trunc(num * arenaFade(F, "shield"));
   pushShield(F, sh.id, num, sh.rounds);
 }
 function monAreas(g, sh, sid, px, py, tx, ty, d) {
@@ -1633,6 +1769,10 @@ function monsterSelfCast(F, g, sk) {        // the skill a monster casts on itse
   }
 }
 
+const levelK = (M, level, monLevel) => {          // the level-difference factor of an attacker at `level` (FightLevelOffsetDamageInfo; the client truncates)
+  const LO = M.data.formula.LEVEL_OFFSET, diff = Math.trunc(level - monLevel), k = 1 + (LO[Math.abs(diff)] ?? M.rules.level_offset_beyond ?? Math.max(...Object.values(LO)));
+  return diff > 0 ? k : 1 / k;
+};
 // Pet assist (what-if extension, NOT in the baseline): after a damaging cast, once per window, one struck enemy takes the pet's hit.
 function petAssist(F, struck, rng, round) {
   const M = F.M, pet = M.pet, me = F.me;
@@ -1641,8 +1781,14 @@ function petAssist(F, struck, rng, round) {
   if ((me.petUses[key] || 0) >= times) return;
   me.petUses[key] = (me.petUses[key] || 0) + 1;
   const o = struck[rng.int(struck.length)];
-  const rank = pet.rank.v, f = pet.factor.v, cv = pet.rank_curve;
-  hit(F, o, f * M.rc(cv, rank, "SkillAttack1"), M.petBase * M.rc(cv, rank, "SkillFixedAttack1") * f, EL[pet.el.v], false, 1);
+  const rank = pet.rank.v, f = pet.factor.v, cv = pet.rank_curve, rcA = M.rc(cv, rank, "SkillAttack1"), rcF = M.rc(cv, rank, "SkillFixedAttack1");
+  if (!pet.level) { hit(F, o, f * rcA, M.petBase * rcF * f, EL[pet.el.v], false, 1); return; }          // the what-if pet (Kels)
+  // the account's Fantomon (facts AF013): scaled raws truncate as in the client; the level difference is its own, not the player's
+  const fr = Math.trunc(Math.round(f * 1e4) * rcA + 1e-6) / 1e4, fx = Math.trunc(Math.trunc(M.petBase * rcF + 1e-6) * f + 1e-6);
+  const lv = levelK(M, pet.level, F.st.level) / levelK(M, M.data.player.level, F.st.level), r = pet.radius.v;
+  const near = d => d.kind.body.some(c => o.kind.body.some(e => Math.abs(d.x + c[0] - o.x - e[0]) + Math.abs(d.y + c[1] - o.y - e[1]) <= r));
+  for (const d of [o, ...F.units.filter(u => u !== o && u.side === o.side && u.hp > 0 && !u.gone && r > 0 && near(u))])
+    hit(F, d, fr, fx, EL[pet.el.v], false, lv * (pet.large && d.kind.body.length > 1 ? 1 + pet.large.v : 1));
 }
 
 // Ranking (same in rust/src/rules_engine.rs): score first, then fewer turns to kill. Survival fights count damage only up to the kill, so every
@@ -1659,18 +1805,237 @@ function killTurns(F, n, ownTurns) {
   return Math.max(sum / live, 0.5);
 }
 
+// one turn of the character (F.me): every ready Technique in slot order, then what follows the casts
+// Where a healing Technique is cast from, alone (team fights are Rust only; heal_spot in rules_engine.rs): the game's heal priority lists,
+// so the turn's last cast backs away from the enemies. Without the lists (older data) it is cast from where the player stands.
+function healSpot(M, g, units, budget, last, own) {          // own: a shield's own two walk lists (TbSkillInfo)
+  const ai = M.data.ai, ids = own || [ai.CureSkillAiPriorityId, ai.CureSkillLastAiPriorityId], rules = M.prio[ids[last ? 1 : 0]] || [];
+  if (!rules.length) return { x: g.x, y: g.y, steps: 0 };
+  reachable(M, g, units, budget);
+  const foes = units.filter(o => o.side !== g.side && !o.hid && !corpse(M, o));
+  let c = [];
+  for (let i = 0; i < RN; i++) {
+    const x = RPX[i], y = RPY[i]; let near = 1e9, sum = 0;
+    for (const o of foes) { let d = 1e6; for (const a of g.kind.body) for (const b of o.kind.body) d = Math.min(d, Math.abs(x + a[0] - o.x - b[0]) + Math.abs(y + a[1] - o.y - b[1])); near = Math.min(near, d); sum += d; }
+    c.push({ x, y, steps: RST[i], near, sum });
+  }
+  const narrow = f => { let mn = Infinity; for (const s of c) mn = Math.min(mn, f(s)); c = c.filter(s => f(s) === mn); };
+  for (const r of rules) {
+    if (r === R_MOVE) narrow(s => s.steps);
+    else if (r === R_SAFER || r === R_STAY_AWAY) { narrow(s => -s.near); narrow(s => -s.sum); }
+  }
+  c.sort((a, b) => a.steps - b.steps || a.x - b.x || a.y - b.y);
+  return c[0] || { x: g.x, y: g.y, steps: 0 };
+}
+
+function playerTurn(F, g, ready, budget, n, rng, opts) {
+  const { M, me, units } = F, ai = M.data.ai;
+  let castAny = false, usedAny = false;
+  kitTurnStart(F, g.round);
+  if (M.surv) for (const e of F.hl.start) healMe(F, e.h);
+  if (me.immo > 0) { if (--me.immo === 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(F.ctx.K.phoenix.heal * me.mx)); else ready.length = 0; hpSync(F); }          // Immolation: no move, no cast
+  F.again = false;
+  for (let k = 0; k < ready.length || (F.again && ready.length); k++) {
+    if (F.again) { F.again = false; k--; }
+    const s = ready[k];
+    if (M.surv && s.sk.heal) { const at = me.hp < me.mx ? healSpot(M, g, units, budget, k === ready.length - 1) : null; if (at) { if (at.x !== g.x || at.y !== g.y) { g.x = at.x; g.y = at.y; budget -= at.steps; meMoved(F); } emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0); castHeal(F, s); s.last = g.round; usedAny = true; emit(F, "cast", null, s.sk.el, s.sk.single, 0); } continue; }      // heal skills only cast on a target below full HP (item text)
+    if (s.sk.mode === "self") {
+      if (M.surv && s.sk.movePrio) { const at = healSpot(M, g, units, budget, k === ready.length - 1, s.sk.movePrio); if (at.x !== g.x || at.y !== g.y) { g.x = at.x; g.y = at.y; budget -= at.steps; meMoved(F); } }
+      emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0); selfCast(F, s);
+      s.last = g.round; usedAny = true; emit(F, "cast", null, s.sk.el, s.sk.single, 0); continue;
+    }
+    if (s.sk.mode === "summon") {
+      emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0);
+      if (s.sk.units) { const w = s.sk.units; if (!w.once || !s.usedOnce) { s.usedOnce = true; castUnits(F, s, w); } }
+      else if (s.sk.summon) {
+        const sm = s.sk.summon;
+        if (!sm.once || !s.usedOnce) {
+          const cnt = sm.count || 1;
+          for (let ci = 0; ci < cnt; ci++) {
+            me.summons.push({ turns: sm.life || 5, factor: sm.hit_factor || 0.45, atkMult: (sm.mult && sm.mult.Attack) || 1.0, el: s.sk.el });
+          }
+          if (sm.once) s.usedOnce = true;
+        }
+      } else {
+        me.unsupported++;
+      }
+      s.last = g.round; usedAny = true; emit(F, "cast", null, s.sk.el, s.sk.single, 0); continue;
+    }
+    // the skill's own lists if it has them; a skill set not to keep its distance takes the first list even as the last cast (SkillAiCfg.DontKeepDistance)
+    const lists = s.sk.ownPrio || g.prio, prio = lists[k === ready.length - 1 && !s.sk.noKeep ? 1 : 0];
+    let best = null; const jk = s.sk.kit.jump;
+    if (jk && hasSt(me, jk.need)) {          // Cinder Rend in Stealth: beside the enemy with the lowest DEF
+      let t = null; for (const o of foesNear(F, g, jk.r)) if (!t || o.kind.stats.Defence < t.kind.stats.Defence) t = o;
+      if (t) { const spots = []; for (const b of t.kind.body) for (const f of FACES) { const x = t.x + b[0] + f[0], y = t.y + b[1] + f[1]; if (freeAt(M, me, x, y, units)) spots.push([x, y]); }
+        if (spots.length) { const p = spots[rng.int(spots.length)]; best = { x: p[0], y: p[1], cx: t.x + t.kind.body[0][0] - p[0], cy: t.y + t.kind.body[0][1] - p[1], steps: 0 }; g.x = p[0]; g.y = p[1]; meMoved(F); } }
+    }
+    if (!best) best = choose(M, g, s, units, budget, prio, rng);
+    if (!best) { F.missed++; continue; }
+    g.x = best.x; g.y = best.y; budget -= best.steps; if (best.steps > 0) meMoved(F);
+    emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0);
+    const struck = cast(F, s, best.x, best.y, best.cx, best.cy, rng); s.last = g.round; castAny = true; usedAny = true;
+    if (M.surv && s.sk.el === EL.Light) for (const l of F.hl.light) if (++l.cnt >= l.e.n) { l.cnt = 0; healMe(F, l.e.h); }
+    F.ctx.K.chargeEl.forEach((c, i) => { if (s.sk.el === c.el && ++me.cel[i] >= c.n) { me.cel[i] = 0; gainCharge(F, c.gain); } });
+    if (opts.pet || (F.M.pet && F.M.pet.level && !F.M.noOwnPet)) petAssist(F, struck, rng, g.round);
+    if (s.sk.kit.recastNeed > 0 && me.charge >= s.sk.kit.recastNeed) { spendCharge(F, s.sk.kit.recastNeed); cast(F, s, best.x, best.y, best.cx, best.cy, rng); }
+    for (let i = 0; i < s.sk.kit.recastN && struck.length && struck[0].hp > 0 && rng.random() < s.sk.kit.recastP; i++) cast(F, s, best.x, best.y, best.cx, best.cy, rng);
+    const ag = s.sk.kit.again;          // cast again with a new target: after a kill (Shadow End), or by chance while faster than a target hit (Phantom Blitz)
+    if (ag) { let last = struck; for (let i = 0; i < ag.n && last.length && (ag.kill ? last[0].hp <= 0 : last.some(o => { const t = tabOf(F, o); return t.spd > t.foeSpd; })) && (ag.p >= 1 || rng.random() < ag.p); i++) {
+      const at = choose(M, g, s, units, budget, prio, rng); if (!at) break;
+      g.x = at.x; g.y = at.y; budget -= at.steps; if (at.steps > 0) meMoved(F); last = cast(F, s, at.x, at.y, at.cx, at.cy, rng); } }
+    followUp(F, me, struck);
+    if (struck.length) emit(F, "cast_hit", struck[0], s.sk.el, s.sk.single, 0);
+    emit(F, "cast", null, s.sk.el, s.sk.single, 0);
+  }
+  // walk closer only when an attack was ready and nothing was in reach: with only heals, buffs or summons the character stays (recorded turns, facts HM006)
+  if (!castAny && ready.some(s => !(M.surv && s.sk.heal) && s.sk.mode !== "self" && s.sk.mode !== "summon")) { const p = approach(M, g, units, budget); if (p && (p[0] !== g.x || p[1] !== g.y)) { g.x = p[0]; g.y = p[1]; meMoved(F); } }
+  if (M.surv) {
+    if (!usedAny) for (const e of F.hl.idle) healMe(F, e.h);
+    for (const l of F.hl.lock) if (n >= l.until) { healMe(F, l.e.h); l.until = n + l.e.lock; }
+    const p = F.hl.potion; if (p && (++p.t % p.every === 0) && p.count < p.cap) { p.count++; potSync(F); }
+  }
+  if (me.summons.length) {
+    const liveE = units.filter(u => u.side === 1 && u.hp > 0);
+    if (liveE.length) {
+      liveE.sort((a, b) => (Math.abs(a.x - me.x) + Math.abs(a.y - me.y)) - (Math.abs(b.x - me.x) + Math.abs(b.y - me.y)));
+      const d = liveE[0], tab = tabOf(F, d);
+      const arenaSum = arenaK(F);
+      for (const sm of me.summons) {
+        if (d.hp <= 0) break;
+        const dmg = Math.trunc(tab.atk / (tab.psr || 1) * sm.atkMult * sm.factor * tab.den * tab.mel[sm.el] * arenaSum * (1 + rampAdd(F)));
+        if (dmg > 0) dealt(F, d, dmg);
+        sm.turns--;
+      }
+    } else {
+      for (const sm of me.summons) sm.turns--;
+    }
+    me.summons = me.summons.filter(sm => sm.turns > 0);
+  }
+  if (me.counterState) { me.counterState.turns--; if (me.counterState.turns <= 0 || me.counterState.charges <= 0) me.counterState = null; }
+  kitTurnEnd(F);
+  endTurn(F, me);
+  if (!usedAny) for (const b of F.ctx.K.idle) addStatus(F, me, b);
+  if (!usedAny && F.ctx.K.frost) { addStatus(F, me, F.ctx.K.frost.b); me.frosted = true; }          // Frost Guard
+  if (F.ctx.K.chargeGain > 0) me.charge = Math.min(F.ctx.K.chargeCap, me.charge + F.ctx.K.chargeGain);
+}
+
+// ------------------------------------------------------------------ one against one
+// Two fights on one grid, one for each character, running the same Technique logic. In each, the other character stands as a unit (u.peer = its own fight)
+// that mirrors the real one. Hits on it go to the real one, statuses put on it are put on the real one, and Burn, damage over time and control tick on it
+// before that character's turn. Left out, because only one side sees them: summoned units, clones and ground effects do not block or take hits for their owner.
+const DUEL_GAP = 4;          // ASSUMED: grids between the two at the start (the arena maps' spawn points are not read yet)
+function mirror(F, u) {          // the stand-in takes over the real character's place, statuses and health
+  const o = u.peer.me;
+  u.x = o.x; u.y = o.y; u.face = o.face; u.round = o.round; u.buffs = o.buffs; u.hp = o.hp <= 0 ? 0 : o.hp;
+  refreshSide(F, u);
+}
+// Damage and statuses that a character's reaction throws back while it is being hit are queued, then applied to the attacker.
+function duelHit(F, d, dmg) {          // a hit of F's character on the other one
+  if (F.taking) { F.outbox.push({ dmg }); return; }
+  const O = d.peer;
+  duelDeliver(F, O, dmg);
+  const back = O.outbox.splice(0);
+  for (const x of back) if (x.b) addStatus(F, F.me, x.b); else duelDeliver(O, F, x.dmg);
+  F.outbox.length = 0;          // ASSUMED: what a reaction throws back does not bounce again
+  mirror(F, d);
+}
+function duelDeliver(F, O, dmg) {
+  const me = O.me;
+  if (me.hp <= 0 || me.shadow) return;
+  const g = O.units[1];
+  let red = me.red || 0, dg = 1;
+  for (const m of O.reds) { const c = condK(O, m, g, F.castEl ?? EL.None); if (c > 0) red += m.add * c; }
+  for (const s of me.buffs) if (s.b.dodge) dg *= 1 - s.b.dodge;
+  const x = dmg * F.duelScale * (F.castPvp ?? 1) / Math.max(0.1, 1 + red) * (1 - me.fin) * dg;
+  F.me.dealt += Math.min(x, Math.max(0, me.hp) + me.shields.reduce((a, s) => a + s.amount, 0));
+  O.taking = true; takeHit(O, g, x); O.taking = false;
+}
+function duelScale(M, a, b, opts) {          // the whole-battle scales of player-against-player fights. WHEN the game applies them is inferred (their caller is not in the client)
+  const P = M.rules.pvp, L = M.data.player.level;
+  const bal = [a, b].reduce((t, c) => t + (P.balance[L + "," + (c.rank ?? 0)] ?? 1), 0) / 2;          // no row for this level and rank: 1
+  const days = opts.serverDays ?? 0; let avg = P.avg_rank[0][1]; for (const [d, r] of P.avg_rank) if (d <= days) avg = r;
+  const ranks = [a, b].map(c => { const ids = [...c.order.map(i => c.M.skills[i].rank), ...c.charms.map(i => c.M.rules.charms[i]?.rank?.v)].filter(r => r > 0); return ids.length ? Math.floor(ids.reduce((x, y) => x + y, 0) / ids.length) : 0; });
+  const curve = r => P.rank_curve[Math.max(0, Math.min(P.rank_curve.length - 1, r))], mine = curve(Math.floor((ranks[0] + ranks[1]) / 2));
+  const rankK = mine > 0 ? Math.min(1, curve(avg) / mine) : 1;
+  // the softest of the two must be able to take 1 / min_survival of its own expected hits
+  const g = (o, k) => o[k] || 0, clamp = v => Math.min(1, Math.max(0, v));
+  const share = (v, n) => g(v, n) + g(v, n + "Value") / (v["Base" + n + "Value"] || 1);
+  const props = [a.F.ctx.A, b.F.ctx.A];
+  const minBA = Math.min(...props.map(v => share(v, "BlockAvoidPercent"))), minCA = Math.min(...props.map(v => share(v, "CritAvoidPercent")));
+  const els = (v, k) => ELN.reduce((t, n) => t + g(v, n + k), 0), over = (v, x, y) => g(v, y) > 0 ? g(v, x) / g(v, y) : 0;
+  const worst = Math.min(...props.map(v => {
+    const c = clamp(0.05 + share(v, "CritRatePercent") - minCA), cp = Math.max(g(v, "CritPowerPercent") - minCA, 1.3);
+    const bk = clamp(share(v, "BlockPercent") - minBA), bv = Math.max(g(v, "BlockValuePercent") - minBA, 1.5);
+    let x = v.Attack * v.Attack / (v.Attack + v.Defence) / v.MaxHp * (1 - c + c * cp) / (1 - bk + bk * bv);
+    const up = g(v, "BaseElementAdd") > 0 ? els(v, "DamageAdd") / (5 * v.BaseElementAdd) : 0, down = g(v, "BaseElementReduce") > 0 ? els(v, "DamageReduce") / (5 * v.BaseElementReduce) : 0;
+    x *= (1 + up + (over(v, "KongFuMaster", "BaseKongFuMaster") + over(v, "ElementMaster", "BaseElementMaster")) / 2) / (1 + down + (over(v, "KongFuResistance", "BaseKongFuResistance") + over(v, "ElementResistance", "BaseElementResistance")) / 2);
+    return x * (1 + g(v, "DmgAddPercent") + g(v, "PlayerDmgAddScale")) / (1 + g(v, "DmgReducePercent") + g(v, "PlayerDmgReduceScale"));
+  }));
+  return bal * rankK * (worst > P.min_survival ? P.min_survival / worst : 1);
+}
+// a, b: { M (buildModel of that character's data, arena: true), order, charms, rank (rank number, optional) }
+export function runDuel(a, b, seed, opts = {}) {
+  const rng = new Rng(seed), side = [a, b], pos = a.M.data.player.pos, f = a.M.data.player.face;
+  const start = [{ pos, face: f }, { pos: [pos[0] + f[0] * (opts.gap ?? DUEL_GAP), pos[1] + f[1] * (opts.gap ?? DUEL_GAP)], face: [-f[0], -f[1]] }];
+  side.forEach((c, i) => {
+    const o = side[1 - i], M = c.M, P = o.M.data.player;
+    const A = getCtx(o.M, o.charms, o.order).A;
+    const kind = { name: "Opponent", stats: { ...A, RankScale: M.data.player.rank_scale }, move: P.move, body: o.M.playerBody, centre: o.M.playerCentre, prio: null, interval: 1, elm: null, resil: false, bar0: 0, skills: [] };
+    M.stages.duel = { name: "duel", kinds: [kind], units: [{ kind: 0, pos: start[1 - i].pos, face: start[1 - i].face }], level: M.data.player.level, fixedMon: 0, stageRules: null, type: "PlayerDuel" };
+    M.ctxCache.forEach(x => x.stage.delete("duel"));
+    const F = c.F = newFight(M, c.order, c.charms, "duel");
+    F.me.x = start[i].pos[0]; F.me.y = start[i].pos[1]; F.me.face = faceOf(start[i].face[0], start[i].face[1]);
+    F.rng = rng; F.turn = 1; F.castAdd = 0; F.basis = -1; F.defDiff = null; F.castDmg = 0; F.suck = 0; F.single = false; F.dotTick = false; F.missed = 0; F.n = 0; F.taking = false; F.outbox = []; F.duelScale = 1;
+  });
+  side.forEach((c, i) => { c.F.units[1].peer = side[1 - i].F; });
+  const scale = opts.scale ?? duelScale(a.M, a, b, opts); a.F.duelScale = b.F.duelScale = scale;
+  side.forEach(c => { stageStart(c.F, c.order, c.charms); effectStart(c.F, opts.effects, "PlayerDuel"); kitStart(c.F); c.M.petOff = c.M.noOwnPet = true; });
+  side.forEach((c, i) => mirror(c.F, c.F.units[1]));
+  const limit = opts.rounds || 100;
+  let turns = 0, winner = -1;
+  const alive = c => c.F.me.hp > 0;
+  while (alive(a) && alive(b) && (a.F.me.round + b.F.me.round) / 2 < limit) {
+    const i = a.F.me.t < b.F.me.t ? 0 : b.F.me.t < a.F.me.t ? 1 : rng.int(2), F = side[i].F, O = side[1 - i].F, me = F.me, them = F.units[1], mine = O.units[1];
+    mirror(F, them); mirror(O, mine);
+    F.turn = F.n + 1; stageTurn(F);
+    F.now = me.t; me.t += me.interval; me.round++; F.myTurn = true; O.myTurn = false; turns++;
+    // what the other put on this character ticks now, on its stand-in over there
+    if (mine.burn && mine.burn.turns > 0) { hit(O, mine, mine.burn.fr, mine.burn.fx, EL.Fire, false, mine.burn.pr); if (--mine.burn.turns === 0) emit(O, "burn_end", mine, EL.Fire, false, 0, 1, mine.burn.pr); }
+    for (const dt of [...mine.dots]) if (dt.turns > 0) { tickDot(O, mine, dt); dt.turns--; }
+    mine.ctrl_acc += mine.ctrl_p; mine.ctrl_p = 0;
+    const frozen = mine.ctrl_acc >= 1; if (frozen) mine.ctrl_acc -= 1;
+    if (!alive(side[i])) break;
+    if (frozen) emit(O, "thaw", mine, -1, false, 0);
+    else {
+      const dealtBefore = me.dealt;
+      playerTurn(F, me, me.skills.filter(s => me.round - s.last > s.cd), moveOf(me), F.n, rng, {});
+      F.n++;
+      if (me.dealt > dealtBefore && alive(side[1 - i])) emit(O, "foe_cast", mine, -1, false, 0);
+    }
+    if (frozen) endTurn(F, me);
+    O.me.x = them.x; O.me.y = them.y;          // knocked back or pulled
+    mirror(F, them); mirror(O, mine);
+    if (alive(side[1 - i])) endFoe(O, mine);
+    if (me.shadow) { if (alive(side[1 - i])) me.hp = 0; me.shadow = false; }
+  }
+  if (alive(a) && !alive(b)) winner = 0; else if (alive(b) && !alive(a)) winner = 1;
+  return { winner, turns, scale, dealt: [a.F.me.dealt, b.F.me.dealt], hp: [Math.max(0, a.F.me.hp), Math.max(0, b.F.me.hp)], max: [a.F.me.mx, b.F.me.mx] };
+}
+
 export function runFight(M, order, charms, stageName, seed, turns, opts = {}) {
   const F = newFight(M, order, charms, stageName), { me, units } = F, rng = new Rng(seed);
-  if (opts.suppressionMult) { F.suppression = opts.suppressionMult; me.dmgMult *= opts.suppressionMult; }      // kept when statuses change (it was lost at the first status before)
+  if (opts.suppressionMult) { F.suppression = opts.suppressionMult; }      // a factor of its own on your hits, never part of the bonus sum
   F.rng = rng; F.turn = 1; F.castAdd = 0; F.basis = -1; F.defDiff = null; F.castDmg = 0; F.suck = 0; F.single = false; F.dotTick = false; let deathTurn = 0;
+  stageStart(F, order, charms);
+  effectStart(F, opts.effects, opts.stageType || F.st.type);
   kitStart(F);
   if (!opts.pet) M.petOff = true;
   const ai = M.data.ai;
-  let n = 0, early = 0, missed = 0;
+  let n = 0, early = 0; F.missed = 0;
   // The stage says how its limit counts (facts RT001, RT003-RT006, same as rules_engine.rs): a stage with a player-turn limit (own_turns)
   // counts your own turns; every other one counts a fight-wide round, the average turns of the units still alive (summons left out).
   // `turns` is the limit; opts.rounds, if given, replaces it.
-  const limit = opts.rounds || turns, ownTurns = !!M.data.stages[stageName].own_turns;
+  const limit = opts.rounds || turns, ownTurns = !!M.data.stages[F.st.base || stageName].own_turns;
   for (;;) {
     if (ownTurns && n >= limit) break;
     F.turn = n + 1;
@@ -1682,6 +2047,7 @@ export function runFight(M, order, charms, stageName, seed, turns, opts = {}) {
       for (let i = 0; i < units.length; i++) { const u = units[i]; if (!u.own && (i === 0 || u.hp > 0)) { sum += u.round; live++; } }
       if (sum / live > limit) break;
     }
+    stageTurn(F);
     F.now = g.t; g.t += g.interval; g.round++;
     F.myTurn = g === me; if (g !== me) g.stance = null;          // a counterattack stance ends when its caster's turn comes again
     if (g !== me && g.rLeft > 0 && --g.rLeft === 0) { g.resil = true; g.bar = g.kind.bar0; }      // the bar refills after `reset` of the monster's own turns
@@ -1730,90 +2096,7 @@ export function runFight(M, order, charms, stageName, seed, turns, opts = {}) {
       endFoe(F, g);
       continue;
     }
-    let castAny = false, usedAny = false;
-    kitTurnStart(F, g.round);
-    if (M.surv) for (const e of F.hl.start) healMe(F, e.h);
-    if (me.immo > 0) { if (--me.immo === 0) me.hp = Math.min(me.mx, me.hp + Math.trunc(F.ctx.K.phoenix.heal * me.mx)); else ready.length = 0; hpSync(F); }          // Immolation: no move, no cast
-    F.again = false;
-    for (let k = 0; k < ready.length || (F.again && ready.length); k++) {
-      if (F.again) { F.again = false; k--; }
-      const s = ready[k];
-      if (M.surv && s.sk.heal) { if (me.hp < me.mx) { emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0); castHeal(F, s); s.last = g.round; usedAny = true; emit(F, "cast", null, s.sk.el, s.sk.single, 0); } continue; }      // heal skills only cast on a target below full HP (item text)
-      if (s.sk.mode === "self") {
-        emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0); selfCast(F, s);
-        s.last = g.round; usedAny = true; emit(F, "cast", null, s.sk.el, s.sk.single, 0); continue;
-      }
-      if (s.sk.mode === "summon") {
-        emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0);
-        if (s.sk.units) { const w = s.sk.units; if (!w.once || !s.usedOnce) { s.usedOnce = true; castUnits(F, s, w); } }
-        else if (s.sk.summon) {
-          const sm = s.sk.summon;
-          if (!sm.once || !s.usedOnce) {
-            const cnt = sm.count || 1;
-            for (let ci = 0; ci < cnt; ci++) {
-              me.summons.push({ turns: sm.life || 5, factor: sm.hit_factor || 0.45, atkMult: (sm.mult && sm.mult.Attack) || 1.0, el: s.sk.el });
-            }
-            if (sm.once) s.usedOnce = true;
-          }
-        } else {
-          me.unsupported++;
-        }
-        s.last = g.round; usedAny = true; emit(F, "cast", null, s.sk.el, s.sk.single, 0); continue;
-      }
-      const prio = g.prio[k === ready.length - 1 ? 1 : 0];
-      let best = null; const jk = s.sk.kit.jump;
-      if (jk && hasSt(me, jk.need)) {          // Cinder Rend in Stealth: beside the enemy with the lowest DEF
-        let t = null; for (const o of foesNear(F, g, jk.r)) if (!t || o.kind.stats.Defence < t.kind.stats.Defence) t = o;
-        if (t) { const spots = []; for (const b of t.kind.body) for (const f of FACES) { const x = t.x + b[0] + f[0], y = t.y + b[1] + f[1]; if (freeAt(M, me, x, y, units)) spots.push([x, y]); }
-          if (spots.length) { const p = spots[rng.int(spots.length)]; best = { x: p[0], y: p[1], cx: t.x + t.kind.body[0][0] - p[0], cy: t.y + t.kind.body[0][1] - p[1], steps: 0 }; g.x = p[0]; g.y = p[1]; meMoved(F); } }
-      }
-      if (!best) best = choose(M, g, s, units, budget, prio, rng);
-      if (!best) { missed++; continue; }
-      g.x = best.x; g.y = best.y; budget -= best.steps; if (best.steps > 0) meMoved(F);
-      emit(F, "cast_pre", null, s.sk.el, s.sk.single, 0);
-      const struck = cast(F, s, best.x, best.y, best.cx, best.cy, rng); s.last = g.round; castAny = true; usedAny = true;
-      if (M.surv && s.sk.el === EL.Light) for (const l of F.hl.light) if (++l.cnt >= l.e.n) { l.cnt = 0; healMe(F, l.e.h); }
-      F.ctx.K.chargeEl.forEach((c, i) => { if (s.sk.el === c.el && ++me.cel[i] >= c.n) { me.cel[i] = 0; gainCharge(F, c.gain); } });
-      if (opts.pet) petAssist(F, struck, rng, g.round);
-      if (s.sk.kit.recastNeed > 0 && me.charge >= s.sk.kit.recastNeed) { spendCharge(F, s.sk.kit.recastNeed); cast(F, s, best.x, best.y, best.cx, best.cy, rng); }
-      for (let i = 0; i < s.sk.kit.recastN && struck.length && struck[0].hp > 0 && rng.random() < s.sk.kit.recastP; i++) cast(F, s, best.x, best.y, best.cx, best.cy, rng);
-      const ag = s.sk.kit.again;          // cast again with a new target: after a kill (Shadow End), or by chance while faster than a target hit (Phantom Blitz)
-      if (ag) { let last = struck; for (let i = 0; i < ag.n && last.length && (ag.kill ? last[0].hp <= 0 : last.some(o => { const t = tabOf(F, o); return t.spd > t.foeSpd; })) && (ag.p >= 1 || rng.random() < ag.p); i++) {
-        const at = choose(M, g, s, units, budget, prio, rng); if (!at) break;
-        g.x = at.x; g.y = at.y; budget -= at.steps; if (at.steps > 0) meMoved(F); last = cast(F, s, at.x, at.y, at.cx, at.cy, rng); } }
-      followUp(F, me, struck);
-      if (struck.length) emit(F, "cast_hit", struck[0], s.sk.el, s.sk.single, 0);
-      emit(F, "cast", null, s.sk.el, s.sk.single, 0);
-    }
-    if (ready.length && !castAny) { const p = approach(M, g, units, budget); if (p && (p[0] !== g.x || p[1] !== g.y)) { g.x = p[0]; g.y = p[1]; meMoved(F); } }
-    if (M.surv) {
-      if (!usedAny) for (const e of F.hl.idle) healMe(F, e.h);
-      for (const l of F.hl.lock) if (n >= l.until) { healMe(F, l.e.h); l.until = n + l.e.lock; }
-      const p = F.hl.potion; if (p && (++p.t % p.every === 0) && p.count < p.cap) { p.count++; potSync(F); }
-    }
-    if (me.summons.length) {
-      const liveE = units.filter(u => u.side === 1 && u.hp > 0);
-      if (liveE.length) {
-        liveE.sort((a, b) => (Math.abs(a.x - me.x) + Math.abs(a.y - me.y)) - (Math.abs(b.x - me.x) + Math.abs(b.y - me.y)));
-        const d = liveE[0], tab = tabOf(F, d);
-        const arenaSum = F.M.arena ? 0.6 * (F.turn >= 12 ? 1 + 0.1 * (F.turn - 11) : 1) : 1;
-        for (const sm of me.summons) {
-          if (d.hp <= 0) break;
-          const dmg = Math.trunc(tab.atk * sm.atkMult * sm.factor * tab.den * tab.mel[sm.el] * arenaSum);
-          if (dmg > 0) dealt(F, d, dmg);
-          sm.turns--;
-        }
-      } else {
-        for (const sm of me.summons) sm.turns--;
-      }
-      me.summons = me.summons.filter(sm => sm.turns > 0);
-    }
-    if (me.counterState) { me.counterState.turns--; if (me.counterState.turns <= 0 || me.counterState.charges <= 0) me.counterState = null; }
-    kitTurnEnd(F);
-    endTurn(F, me);
-    if (!usedAny) for (const b of F.ctx.K.idle) addStatus(F, me, b);
-    if (!usedAny && F.ctx.K.frost) { addStatus(F, me, F.ctx.K.frost.b); me.frosted = true; }          // Frost Guard
-    if (F.ctx.K.chargeGain > 0) me.charge = Math.min(F.ctx.K.chargeCap, me.charge + F.ctx.K.chargeGain);
+    playerTurn(F, g, ready, budget, n, rng, opts);
     n++;
     if (n === 4) early = me.dealt;
     if (me.shadow) { if (units.some(o => o.side !== me.side && o.hp > 0)) { me.hp = 0; deathTurn = n; break; } me.shadow = false; }          // Shadow Form is over: the fight was not won, so the caster dies
@@ -1821,8 +2104,8 @@ export function runFight(M, order, charms, stageName, seed, turns, opts = {}) {
   }
   if (M.surv && n < 4 && cleared(F)) early = me.dealt;
   if (M.surv && me.conv && me.hp > 0 && !units.some(o => o.side !== me.side && o.hp > 0)) for (const s of me.shields) if (s.id === me.conv) me.hp = Math.min(me.mx, me.hp + Math.trunc(s.amount));          // Soul Protection: a won fight gives back what is left of the shield made from HP (CalcConvertShieldConvertToHp)
-  const out = M.surv ? [me.dealt, early, missed, Math.max(0, me.hp), deathTurn, F.taken, ...(M.ally ? [Math.max(0, allyOf(F).hp)] : [])]       // + player HP left, turn of death (0 = alive), damage taken
-    : [me.dealt, early, missed];
+  const out = M.surv ? [me.dealt, early, F.missed, Math.max(0, me.hp), deathTurn, F.taken, ...(M.ally ? [Math.max(0, allyOf(F).hp)] : [])]       // + player HP left, turn of death (0 = alive), damage taken
+    : [me.dealt, early, F.missed];
   out.kill = M.surv && cleared(F) ? killTurns(F, n, ownTurns) : 0;
   return out;
 }

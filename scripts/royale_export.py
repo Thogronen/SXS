@@ -182,6 +182,8 @@ def status(sid, owner, depth):
         elif comp == "FightStatusDamageSkillComponent":
             if v.get("SkillId"):
                 out["counter"] = skill(v["SkillId"], None, owner, depth + 1)
+                if v.get("k2"):                 # the table's Block flag
+                    out["on_block"] = True
         else:
             note(owner, "status effect %s (%s)" % (short, sid))
     if len(out) == 3 and out["rounds"] < 0:
@@ -307,6 +309,23 @@ def skill_name(class_id):
     return r[0] if r and r[0] else str(class_id)
 
 
+def allies(out, x, hid, class_id):
+    """A hit meant for the caster's own side. TABLE: amounts; who it is for is read from the skill's text."""
+    d = text("item_%d_func_desc" % class_id) if class_id else ""
+    who = re.search(r"\b(all allies|1 ally)\b", d)
+    if not who:
+        return
+    x["ally"] = 2 if who.group(1) == "1 ally" else 1
+    x["others"] = "excluding the caster" in d
+    x["f"] = 0
+    if d.startswith("Heals") or " heals " in d.lower():
+        x["heal"] = (props(hid).get("SkillCureByHp") or props(out["ec"]).get("SkillCureByHp", 0)) / 10000
+    view = one("select ViewPropEntities from TbSkillInfo where ClassId=?", class_id)
+    for e in json.loads((view and view[0]) or "[]"):
+        if "ShieldByConvertedCurHp" in props(e):
+            x["convert"] = props(e)["ShieldByConvertedCurHp"] / 10000
+
+
 def skill(eid, class_id, owner, depth=0):
     """One skill entity, with its hits."""
     s = dec(eid, "FightSkillComponent")
@@ -355,6 +374,13 @@ def skill(eid, class_id, owner, depth=0):
         if x:
             x["t"] = h.get("Delay") or 0.0      # seconds into the cast
             out["hits"].append(x)
+            if x["kind"] == "area":
+                allies(out, x, h["ClassId"], class_id)
+    if any(x.get("ally") for x in out["hits"]) and all(x.get("ally") or x["f"] <= 0 for x in out["hits"]):
+        out["self"], out["heal"] = True, 0      # cast where the caster stands; the heal is the hit's
+    # aimed at the caster's own square and harming nobody (a heal or a buff): cast with no enemy needed
+    if out["hits"] and out["range"] == [[0, 0]] and all(x["kind"] == "area" and x["f"] <= 0 for x in out["hits"]):
+        out["self"] = True
     for comp in ENT.get(eid, {}):
         if comp.startswith("Fight") and comp not in ("FightSkillComponent", "FightSkillBehAttachOperateComponent",
                                                      "FightSkillBehAutoRemoveComponent"):
@@ -398,7 +424,8 @@ def passive_status(sid, owner):
            "mods": {k: v / 10000 for k, v in props(sid).items() if k != "CD"}}
     dmg = dec(sid, "FightStatusHitDmgAddPerComponent")
     if dmg and dmg.get("k12"):
-        out["only"] = dmg["k12"]                              # the boost is for these techniques
+        # the table lists skill entities; the engine compares technique ids
+        out["only"] = [r[0] for e in dmg["k12"] for r in db.execute("select ClassId from TbSkillInfo where EcEntityId=?", (e,))] or dmg["k12"]
         out["consume"] = 1 if dmg.get("k14", -1) > 0 else 0
     elif "FightStatusDamageSkillComponent" in ENT.get(sid, {}):
         out["shed"] = 1                                       # loses a stack when hit by a technique
@@ -602,12 +629,16 @@ def buffs():
     out = {}
     for i in sorted(ids):
         sid, kind, cfg = one("select FightStatusId, Type, Config from TbBattleRoyaleFightBuffInfo where ClassId=?", i)
-        b, rates = {}, []
+        b, rates, bid = {}, [], sid
         if kind == "Equip":
             sid, props_ = one("select SkillId, Props from TbEquipAttributesPassiveSkillInfo where Id=?", sid)
             at = json.loads(cfg).get("PropIndices") or []
             for n, p in enumerate(json.loads(props_ or "[]")):
                 rates.append(p["Values"][at[n] if n < len(at) else -1])
+        if i in (1102, 1112):   # the chance also takes the tier's factor (PropsFactors); MEASURED for these two only:
+            # 131 of 1104 and 174 of 806 critical hits. Soul Devour's 60% was seen without it.
+            pf, = one("select PropsFactors from TbEquipAttributesPassiveSkillInfo where Id=?", bid)
+            rates = [round(x * json.loads(pf)[0]["Values"][at[0]] / 10000) for x in rates]
         name = skill_name(sid)
         desc = text("item_%d_func_desc" % sid)
         if name == "Gear Affixes":
@@ -663,6 +694,7 @@ def main():
     with open(os.path.join(ROOT, "data", "royale.json"), "w", encoding="utf-8") as fh:
         json.dump({"level": LEVEL, "ground": spots, "groups": groups,
                    "keep_away": AI["HasEnemyRoundDistanceAfterKeepAway"],
+                   "preferred_distance": AI["PreferredDistance"], "too_close_penalty": AI["TooClosePenalty"],
                    "monsters": {str(k): v for k, v in MONSTERS.items()},
                    "prio": {str(k): v for k, v in PRIO.items()}, "buffs": buff_table,
                    "unmodelled": {k: sorted(v) for k, v in UNMODELLED.items()}}, fh)

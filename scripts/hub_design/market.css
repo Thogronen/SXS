@@ -18,3 +18,5 @@
 .till{display:flex;align-items:center;gap:12px;margin-top:12px}.till .im{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2.5px #c98a2c;flex:none}.till p{margin:0;font:600 15px/20px F2;color:#6b5145}.till p b{display:block;font:800 16px/21px F2;color:#43302a}
 .has{display:flex;gap:8px;margin-top:10px}.has div{flex:0 0 55px;height:72px;border-radius:10px;background:#e6d6b5;display:flex;flex-direction:column;align-items:center;justify-content:center}.has .im{width:40px;height:40px}.has b{font:800 13px/18px F1}
 .see{margin-top:14px;display:flex;align-items:center;gap:12px;font:700 15.5px/42px F2;color:#6b5145}.see input{width:116px;height:42px;box-sizing:border-box;border:1.5px solid #cfb891;outline:0;border-radius:11px;background:#fffaf0;text-align:center;font:800 18px/40px F1;color:#43302a}.see input::placeholder{color:#a8937f}.see input:focus{border-color:#513730}.ver{font:900 20px/42px F1;color:#8a6a56}.ver.g{color:#40731f}.ver.o{color:#a8660c}
+
+.cst.dk .pay{background:#1c1822}.cst.dk .pay button.on{background:#443b4e}.cst.dk .dsk .im{filter:brightness(.84) drop-shadow(0 10px 7px rgba(8,6,16,.65))}.cst.dk .pag{filter:brightness(.84) saturate(.9)}

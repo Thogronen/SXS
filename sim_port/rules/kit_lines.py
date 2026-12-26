@@ -131,7 +131,7 @@ CHARM = {
 def overdrive(c):
     """Hellblood Frenzy: Overdrive for turns 1-3 (status 24067), then Exhausted for turns 4-6 (status 24068: 100% more damage taken)"""
     over = c.mark(24067, True, rounds=3); over["mods"] = [dict(prop="StatusDmgAddPer", val=c.f(24067, "StatusDmgAddPer")), dict(prop="DmgAdd", val=c.f(24067, "FixedStatusDmgAdd"))]
-    worn = c.mark(24068, True, rounds=3); worn["mods"] = [dict(prop="StatusDmgReducePer", val=P(-MC.prop_row(24068)["f"]["StatusDmgVulnerablePer"], "db", "TbEntityProp(24068).StatusDmgVulnerablePer as a negative reduction"))]
+    worn = c.mark(24068, True, rounds=3); worn["mods"] = [dict(prop="StatusDmgVulnerablePer", val=c.f(24068, "StatusDmgVulnerablePer"))]
     return [dict(op="turn_buff", first=1, count=1, buff=over), dict(op="turn_buff", first=4, count=1, buff=worn)]
 CHARM[10599] = lambda c: [on("cast", me(rating(c.buff(24386, rounds=2, max_stacks=8))), el="Fire")]
 TECH = {}
@@ -298,6 +298,8 @@ tech(10091)(_lacerating(24376, 11950, .4))
 tech(10180)(_lacerating(24148, 13498, .8))
 CHARM[10650] = lambda c: [dict(op="lac_boost", add=c.t(.45), flat=c.t(.4173), cast=[10006, 10057, 10151])]
 CHARM[10627] = lambda c: [on("kill", dict(k="mine", n=3, p=1, hit=mine_hit(c)), p=c.t(.3))]
+# Scorching Flint: its own kill chance (status 25149, explosion 12590) places the same Blast Spirit as Ember Flare (the spirit being the same one is assumed)
+CHARM[10134] = lambda c: [on("kill", dict(k="mine", n=3, p=1, hit=mine_hit(c)), p=c.t(.3))]
 CHARM[10648] = lambda c: [dict(op="pyre", every=c.t(3), add=c.f(24197, "StatusDmgAddPer"), flat=c.f(24197, "FixedStatusDmgAdd"), max=c.t(2), r=c.t(3))]
 @tech(10094)
 def _(c, row):
