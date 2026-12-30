@@ -33,7 +33,9 @@ def home(th='', open_=False):
     s, c2 = avatar(s, open_); s, c3 = worn(s); s = css + c2 + c3 + s
     import skill_pick as SP
     c4, s = SP.swap(once(s, 'return { gcs, ', "return { gcs, lifeRef: this.life, petRef: this.pet, petN: D.pp[N.pets[0]].n, faceRef: this.face, rackC: 'wrk k' + (+CLSIM(s.isl, s.cls).slice(2)), nog: 'bf fa', turn: () => this.setState({ back: !s.back }), turnT: s.back ? 'See your front' : 'See your back', "))
-    return c4 + doors(s)
+    import quick_swap as QS, goals as GO
+    c5, s = QS.swap(s, th); s = QS.toggles(doors(s)); c6, s = GO.goals(s, th, open_)
+    return c4 + c5 + c6 + s
 
 TURN = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9.500C18.500 7.400 15.500 6 12 6c-5 0-9 2.500-9 5.500S7 17 12 17"/><path d="M9.500 14l3 3-3 3"/><path d="M20.800 12.500c-.6 1.700-2.200 3-4.300 3.800"/></svg>'
 def avatar(s, open_):
@@ -51,22 +53,20 @@ def avatar(s, open_):
     return once(s, "me: false, sex: 0,", f"me: {'true' if open_ else 'false'}, sex: 0, back: false,"), css
 
 def worn(s):
-    """The gear you wear on the Gear page (gear_store.js), shown on your plates; a tap opens that page. Its pieces are for the Archmage on Aqualis; everywhere else, the plates keep the example. Gems show on slots that are open (+100)."""
+    """The gear you wear on the Gear page (gear_store.js), shown on your plates; a tap opens its panel (quick_swap.py). One bag per class, and one of its own for the Archmage on Aqualis. Gems show on slots that are open (+100)."""
     import p_forge as PF, p_armory as G
-    F = PF.data(); ids = {p['id']: G.art(p['id']) for q in F['pool'] for p in q}; ids.update({F['items'][i]['id']: G.art(F['items'][i]['id']) for i in F['worn']})
-    ex = dict(items=[{k: F['items'][i][k] for k in ('id', 'n', 'q')} for i in F['worn']], worn=[0, 1, 2, 3, 4], plus=F['plus'], gems=F['gem0'])      # the example the Gear page opens with
+    F = PF.data(); ids = {p['id']: G.art(p['id']) for q in F['pool'] for p in q}; ids.update({i: G.art(i) for i in {t['id'] for t in F['items']} | set(PF.bag_ids())})
     gm = [[g['n'], [PS.trim(f"items/{g['id'] + t + 1}") for t in range(15)]] for g in F['gems']]
-    s = once(s, 'class Component extends DCLogic {', txt('gear_store.js') + f'const GEAREX = {json.dumps(ex, ensure_ascii=False)}, GEMPIC = {json.dumps(gm)};\n' + 'class Component extends DCLogic {\n  gearOff = GEAR.on(() => this.setState({ gw: Date.now() }));')
-    s = once(s, "    W.forEach((w, j) => {", "    const OWN = s.isl === 2 && I.cls[CLSAT(s.isl, s.cls)] === 'Archmage' ? GEAR.v || GEAREX : null; if (OWN) W.forEach((w, j) => { const t = OWN.items[OWN.worn[j]], g = OWN.plus[j] >= 100 && OWN.gems[j]; Object.assign(w, { ...(g ? { gm: 'background-image:url(' + GEMPIC[g.g][1][g.t - 1] + ')', gmc: 'gmp', gmn: GEMPIC[g.g][0] + ' T' + g.t } : {}), n: t.n, cls: 'y' + t.id, box: 'gq gq' + t.q, lv: '+' + OWN.plus[j], go: () => document.querySelector('a.wrb').click() }); });\n    else W.forEach((w, j) => {")
+    s = once(s, 'class Component extends DCLogic {', txt('gear_store.js') + f'const GEMPIC = {json.dumps(gm)};\n' + 'class Component extends DCLogic {\n  gearOff = GEAR.on((v, from) => { if (from !== this) this.setState({ gw: Date.now() }); });')
+    s = once(s, "    W.forEach((w, j) => {", "    const OWN = GBAG(s); W.forEach((w, j) => { if (w.box === 'no') return; const t = OWN.items[OWN.worn[j]], g = OWN.plus[j] >= 100 && OWN.gems[j]; Object.assign(w, { ...(g ? { gm: 'background-image:url(' + GEMPIC[g.g][1][g.t - 1] + ')', gmc: 'gmp', gmn: GEMPIC[g.g][0] + ' T' + g.t } : {}), n: t.n, cls: 'y' + t.id, box: 'gq gq' + t.q, lv: '+' + OWN.plus[j] }); });\n    W.forEach((w, j) => {")
     css = ''.join(f'.y{i}{{background-image:url({u})}}' for i, u in ids.items()) + ''.join(f'.whl .gsl .gq{q}:before{{background-image:url({url(f"q_ring{q - 1}.webp")})}}' for q in range(1, 6))
     return s, f'<style>{css}</style>'
 
 def doors(s):
-    """Everything on your card opens its page (links.json), all but Power. Works on a built board too: the class name and emblem open the tier list, gear the Gear page, the Pets and Relics headings their pages. Techniques and Charms are changed in place."""
+    """Everything on your card opens its page (links.json), all but Power. Works on a built board too: the class name and emblem open the tier list, the Pets and Relics headings their pages. What you wear is changed in place (skill_pick.py, quick_swap.py), with a way on to the full page."""
     head = lambda n, label: f'<h3><a class="hdl" href="#" aria-label="{label}">{n}</a>'
     s = once(s, '<div class="nme"><h2>{{clsN}}</h2>', '<div class="nme"><a class="clh" href="#" aria-label="Your class: tier list" title="Class tier list"><i class="im {{clsIm}}"></i><h2>{{clsN}}</h2><u></u></a>')
     for pre, n, label in (('<div class="mid">', 'Pets', 'Your pets'), ('</sc-for></div>', 'Relics', 'Your relics')): s = once(s, f'{pre}<h3>{n}</h3>', pre + head(n, label) + '</h3>')
-    s = once(s, 'return { gcs, ', "W.forEach(w => { if (w.box !== 'no') w.go = () => document.querySelector('a.wrb').click(); });\n    return { gcs, ")
     css = ('<style>.whl .nms{margin-top:9px}.whl .wl>.srp{top:93px}.whl .youb{margin-top:4px}'
            '.nme .clh{display:flex;align-items:center;gap:9px;margin:0 0 0 -7px;padding:2px 9px 2px 7px;border-radius:12px;color:inherit;text-decoration:none;transition:background-color .2s}.nme .clh:hover{background:rgba(255,255,255,.13)}.nme .clh .im{width:38px;height:38px}.nme .clh u{width:8px;height:8px;border:solid #c9c9c4;border-width:2.500px 2.500px 0 0;rotate:45deg}'
            '.whl h3 .hdl{display:inline-block;margin:-3px -8px;padding:3px 8px;border-radius:8px;color:inherit;text-decoration:none;transition:background-color .2s}.whl h3 .hdl:hover{background:rgba(255,255,255,.13)}'

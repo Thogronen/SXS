@@ -46,6 +46,8 @@ struct Hit {
     subs: Vec<Hit>, mid: i32, spots: Vec<P>, rounds: i32, after: Vec<usize>,   // after: summon end or trap skills
     chain: i32, pool: Vec<i32>,        // extra jumps of a chain; minions picked at random
     fuse: Vec<usize>,                  // trap: what goes off when its time runs out
+    waits: bool,                       // trap: does not fire as it lands, only later
+    near: Vec<P>,                      // trap: the squares round it from which an enemy sets it off (empty: its own)
     direct: bool,                      // trap: the summon itself also hits who stands there
     rates: Vec<f64>,                   // trap: chance each cell keeps the ground item
     t: f64,                            // seconds into the cast
@@ -106,7 +108,11 @@ fn strings(j: &Json) -> Vec<String> { j.arr().iter().map(|x| x.s().to_string()).
 impl Data {
     pub fn load(path: &str) -> Data {
         let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{path}: {e} (run python scripts/royale_export.py)"));
-        let j = json::parse(&text);
+        Data::of(&json::parse(&text), None)
+    }
+
+    /// `only`: read just these monsters
+    pub fn of(j: &Json, only: Option<&[i32]>) -> Data {
         let mut ground = vec![false; GN];
         for c in j.get("ground").arr() { let p = c.pair(); ground[idx(p.0, p.1)] = true; }
         let groups = j.get("groups").obj().iter().map(|(k, v)| (k.parse().unwrap(),
@@ -123,6 +129,7 @@ impl Data {
         let prefer = (j.get("preferred_distance").f(), j.get("too_close_penalty").f());
         let mut d = Data { buffs, ground, groups, monsters: HashMap::new(), skills: vec![], statuses: vec![], prio, keep_away, prefer, unmodelled };
         for (mid, m) in j.get("monsters").obj() {
+            if only.is_some_and(|o| !o.contains(&mid.parse().unwrap())) { continue; }
             let s = m.get("stats");
             let pc = |k: &str| s.get(k).f() / 10000.0;
             let body = m.get("body").pairs();
@@ -181,14 +188,15 @@ impl Data {
         let after = j.get(key).arr().iter().map(|s| self.skill(s)).collect();
         let fuse = if kind == Kind::Trap { j.get("end").arr().iter().map(|s| self.skill(s)).collect() } else { vec![] };
         let flag = |k: &str| j.has(k) && j.get(k).b();
-        Hit { ally: j.get("ally").i(), others: flag("others"), heal: j.get("heal").f(), convert: j.get("convert").f(), timed: flag("timed"), no_repeat: flag("no_repeat"), need_target: flag("need_target"), kind, enter: !j.has("enter") || j.get("enter").b(), once: j.has("once") && j.get("once").b(), t: if j.has("t") { j.get("t").f() } else { 0.0 }, direct: j.has("direct") && j.get("direct").b(), rates: j.get("rates").arr().iter().map(|x| x.f()).collect(), src: j.get("src").b(), cells: j.get("cells").pairs(), f: j.get("f").f(), leech: j.get("leech").f(), statuses, child,
+        let near = if j.has("near") { j.get("near").pairs() } else { vec![] };
+        Hit { waits: flag("waits"), near, ally: j.get("ally").i(), others: flag("others"), heal: j.get("heal").f(), convert: j.get("convert").f(), timed: flag("timed"), no_repeat: flag("no_repeat"), need_target: flag("need_target"), kind, enter: !j.has("enter") || j.get("enter").b(), once: j.has("once") && j.get("once").b(), t: if j.has("t") { j.get("t").f() } else { 0.0 }, direct: j.has("direct") && j.get("direct").b(), rates: j.get("rates").arr().iter().map(|x| x.f()).collect(), src: j.get("src").b(), cells: j.get("cells").pairs(), f: j.get("f").f(), leech: j.get("leech").f(), statuses, child,
             subs, mid: j.get("mid").i(), spots: j.get("spots").pairs(), rounds: j.get("rounds").i(), after, fuse,
             chain: if j.has("chain") { j.get("chain").i() } else { 0 },
             pool: if j.has("pool") { j.get("pool").arr().iter().map(|x| x.i()).collect() } else { vec![] } }
     }
 
     fn status(&mut self, j: &Json) -> usize {
-        let mut s = StatusDef { id: j.get("id").i(), rounds: j.get("rounds").i(), stacks: j.get("stacks").i().max(1), pct: j.get("pct").f(),
+        let mut s = StatusDef { id: j.get("id").i(), rounds: j.get("rounds").i(), stacks: j.get("stacks").i().max(1), pct: if j.has("pct") { j.get("pct").f() } else { 1.0 },
             to_self: j.get("to_self").b(), mods: j.get("mods").obj().iter().map(|(k, v)| (k.clone(), v.f())).collect(), ..Default::default() };
         let start = j.get("start");
         s.start_times = start.get("times").i();
@@ -275,7 +283,12 @@ struct Unit {
     skills: Vec<usize>, lost: f64, fired: Vec<i32>, phase: u8, casts: i32,
 }
 
-struct Trap { side: usize, cell: P, until: i32, by: usize, skills: Vec<usize>, fuse: Vec<usize>, enter: bool, once: bool, at: Option<f64>, timed: bool }
+struct Trap { side: usize, cell: P, until: i32, by: usize, skills: Vec<usize>, fuse: Vec<usize>, enter: bool, once: bool, at: Option<f64>, timed: bool, near: Vec<P> }
+
+impl Trap {
+    /// Does an enemy on `c` set this item off? Most only on their own square; Seed Trap also from the squares beside it.
+    fn reaches(&self, c: P) -> bool { if self.near.is_empty() { self.cell == c } else { self.near.iter().any(|r| add(self.cell, *r) == c) } }
+}
 
 pub struct Outcome { pub winner: usize, pub rounds: i32, pub left: [usize; 2], pub hp: [f64; 2] }
 
@@ -288,6 +301,7 @@ struct Fight<'a> {
     eyes: i32,                                          // Eye for an Eye stacks of the technique being cast
     el: i32, sid: i32,                                  // element and id of the skill now landing
     pending: Vec<(usize, usize)>,                       // passives due once the hit has landed (unit, passive)
+    affix: bool,                                        // a round buff is dealing the damage now
     tag: String,                                        // what is dealing damage now, for the log
     nbest: usize,
     probe: Option<(P, P)>,                              // test aid: a recorded (stand, aim) to rank
@@ -302,7 +316,7 @@ struct Fight<'a> {
 const EFFECT_DELAY: f64 = 0.15;
 
 /// What a hit sets off.
-enum Later { Hit(usize, usize, bool, bool), Kill(usize, usize, f64) }
+enum Later { Hit(usize, usize, bool, bool), Kill(usize, usize, f64, bool) }
 
 /// TABLE: list 7 (MonsterAiPriorityId), for data files written before each monster carried its list.
 const MONSTER_LIST: [&str; 7] = ["MoreHitStatusCount", "MoreHitCount", "ShorterTargetDist", "ShorterMoveDist", "ShorterEnemyTargetPosDistAndSameDir", "PriorTargetEntityPos", "PriorCloserTeammate"];
@@ -473,6 +487,9 @@ impl<'a> Fight<'a> {
             return 1.0;
         }
         boost += self.status_boost(a) + self.modsum(t, "StatusDmgVulnerablePer") - self.modsum(t, "StatusDmgReducePer");
+        // MEASURED (AR051): a stored boost for one technique counts for the first target only
+        let (d, sid) = (self.d, self.sid);
+        self.units[a].st.retain(|x| { let s = &d.statuses[x.def]; !(s.consume && s.only.contains(&sid)) });
         if src == Src::Skill && !sealed {
             boost += self.eyes as f64 * rules.val(0, "StatusDmgAddPer");
             flat += self.eyes as f64 * rules.val(0, "FixedStatusDmgAdd");
@@ -596,6 +613,7 @@ impl<'a> Fight<'a> {
         let Some(b) = self.rules.get(buff) else { return };
         let side = self.units[by].side;
         let (el, sid) = (self.el, self.sid);
+        let outer = std::mem::replace(&mut self.affix, true);
         let tag = self.retag(&b.name);
         for (cells, f, flat, element) in &b.hits {
             (self.el, self.sid) = (*element, 0);
@@ -603,6 +621,7 @@ impl<'a> Fight<'a> {
         }
         (self.el, self.sid) = (el, sid);
         self.tag = tag;
+        self.affix = outer;
     }
 
     /// Name what is dealing damage (only kept when a log is wanted); returns the previous name.
@@ -669,6 +688,7 @@ impl<'a> Fight<'a> {
         let Some(b) = self.rules.get(1102) else { return };
         let Some(&(_, f, flat, el)) = b.hits.first() else { return };
         let before = self.el;
+        let outer = std::mem::replace(&mut self.affix, true);
         let tag = self.retag(&b.name);
         let side = self.units[first].side;
         let mut done = vec![first];
@@ -686,6 +706,7 @@ impl<'a> Fight<'a> {
         }
         self.el = before;
         self.tag = tag;
+        self.affix = outer;
     }
 
     /// Gear Affixes: jump to a random free cell within 2 grids.
@@ -744,15 +765,16 @@ impl<'a> Fight<'a> {
         self.lift(t);
         self.say(|s| format!("    {} dies", s.label(t)));
         for o in 0..self.units.len() { if self.units[o].owner == Some(t) && self.units[o].alive { self.units[o].alive = false; self.lift(o); } }
-        match self.now { Some(at) => self.later.push((at + EFFECT_DELAY, Later::Kill(a, t, over))), None => self.fallen(a, t, over) }
+        match self.now { Some(at) => self.later.push((at + EFFECT_DELAY, Later::Kill(a, t, over, self.affix))), None => self.fallen(a, t, over, self.affix) }
     }
 
     /// What a kill sets off.
-    fn fallen(&mut self, a: usize, t: usize, over: f64) {
+    fn fallen(&mut self, a: usize, t: usize, over: f64, by_affix: bool) {
         if !self.units[a].alive || self.units[a].side == self.units[t].side { return; }
         let rules = self.rules;
-        // Obsession: the fallen one strikes back at its killer
-        if let Some(b) = rules.get(1126) {
+        // Obsession: the fallen one strikes back at its killer. MEASURED (AR049): never when a round buff dealt the kill
+        let outer = std::mem::replace(&mut self.affix, true);
+        if let Some(b) = rules.get(1126).filter(|_| !by_affix) {
             let tag = self.retag(&b.name);
             for &(_, f, flat, el) in &b.hits { self.el = el; self.hurt(t, a, f, flat, Src::Counter); }
             self.tag = tag;
@@ -779,6 +801,7 @@ impl<'a> Fight<'a> {
             }
         }
         self.tag = tag;
+        self.affix = outer;
     }
 
     /// Passives of t that answer being hit by a.
@@ -853,7 +876,7 @@ impl<'a> Fight<'a> {
         while let Some(i) = (0..self.later.len()).filter(|&i| self.later[i].0 < by - 1e-6).min_by(|&i, &j| self.later[i].0.total_cmp(&self.later[j].0)) {
             match self.later.remove(i).1 {
                 Later::Hit(a, t, crit, blocked) => self.on_hit(a, t, crit, blocked),
-                Later::Kill(a, t, over) => self.fallen(a, t, over),
+                Later::Kill(a, t, over, affix) => self.fallen(a, t, over, affix),
             }
         }
         self.now = was;
@@ -936,6 +959,16 @@ impl<'a> Fight<'a> {
                             self.summon(u, sub, at, d);
                             continue;
                         }
+                        if sub.kind == Kind::Trap {
+                            // Seed Trap: an item on any listed square, which strikes at once if an enemy is in its reach
+                            let open: Vec<P> = spots.iter().copied().filter(|c| !(h.no_repeat && picked.contains(c))).collect();
+                            if open.is_empty() { break; }
+                            let at = open[self.rng.int(open.len())];
+                            picked.push(at);
+                            self.lay(u, sub, side, at);
+                            if !sub.waits { if let Some(i) = self.traps.iter().position(|t| t.cell == at && t.side == side && t.skills == sub.after) { self.spring(i, depth); } }
+                            continue;
+                        }
                         let live: Vec<P> = spots.iter().copied().filter(|c| { let o = self.occ[idx(c.0, c.1)]; o > 0 && self.units[o as usize - 1].side != side }).collect();
                         if live.is_empty() { break; }
                         let at = live[self.rng.int(live.len())];
@@ -954,17 +987,21 @@ impl<'a> Fight<'a> {
                     for (i, cell) in self.spots(u, h, pos, target, d).collect::<Vec<_>>().into_iter().enumerate() {
                         if self.rng.random() >= h.rates.get(i).copied().unwrap_or(1.0) { continue; }
                         if !self.d.ground[idx(cell.0, cell.1)] { continue; }
-                        self.traps.retain(|t| !(t.cell == cell && t.side == side && t.skills == h.after));      // a new one replaces the old
-                        self.traps.push(Trap { side, cell, until: self.round + h.rounds, by: u, skills: h.after.clone(), fuse: h.fuse.clone(), enter: h.enter, once: h.once || !h.fuse.is_empty(), at: None, timed: h.timed });
+                        self.lay(u, h, side, cell);
                         new.push(cell);
                     }
-                    for cell in new { if let Some(i) = self.traps.iter().position(|t| t.cell == cell && t.side == side && t.skills == h.after) { self.spring(i, depth); } }
+                    for cell in new { if h.waits { break; } if let Some(i) = self.traps.iter().position(|t| t.cell == cell && t.side == side && t.skills == h.after) { self.spring(i, depth); } }
                 }
             }
         }
         if outer { self.flush(f64::INFINITY); self.now = None; }
         (self.el, self.sid) = before;
         self.tag = tag;
+    }
+
+    fn lay(&mut self, u: usize, h: &Hit, side: usize, cell: P) {
+        self.traps.retain(|t| !(t.cell == cell && t.side == side && t.skills == h.after));      // a new one replaces the old
+        self.traps.push(Trap { side, cell, until: self.round + h.rounds, by: u, skills: h.after.clone(), fuse: h.fuse.clone(), enter: h.enter, once: h.once || !h.fuse.is_empty(), at: None, timed: h.timed, near: h.near.clone() });
     }
 
     /// Heals, shields and boosts for the caster's side. MEASURED: Ice Shield, Nature's Awakening and the rest reach teammates.
@@ -993,9 +1030,10 @@ impl<'a> Fight<'a> {
     /// turn, every item under the body; repeats on one unit are weaker until that unit's turn ends.
     fn spring(&mut self, i: usize, depth: u8) {
         let (by, side, cell, skills, once) = { let t = &self.traps[i]; (t.by, t.side, t.cell, t.skills.clone(), t.once) };
-        let o = self.occ[idx(cell.0, cell.1)];
         if self.traps[i].timed { return; }       // a time bomb: only its own turn sets it off
-        if o == 0 || self.units[o as usize - 1].side == side { return; }
+        let enemy = |c: P| { let o = self.occ[idx(c.0, c.1)]; o > 0 && self.units[o as usize - 1].side != side };
+        let near = &self.traps[i].near;
+        if !(if near.is_empty() { enemy(cell) } else { near.iter().any(|r| enemy(add(cell, *r))) }) { return; }
         if once { self.traps.remove(i); }
         std::mem::swap(&mut self.falls, &mut self.scorch);
         for k in skills { self.proc(by, k, cell, depth + 1); }
@@ -1034,9 +1072,13 @@ impl<'a> Fight<'a> {
     fn traps_on(&mut self, u: usize, from: Option<P>) {
         let side = self.units[u].side;
         let body = &self.mon(u).body;
-        let found: Vec<P> = self.cells(u)
-            .filter(|&c| from.map_or(true, |f| !body.iter().any(|b| add(f, *b) == c)))
-            .filter(|&c| self.traps.iter().any(|t| t.side != side && t.cell == c && (from.is_none() || t.enter))).collect();
+        let was: Vec<P> = from.map_or(vec![], |f| body.iter().map(|b| add(f, *b)).collect());
+        let mut found: Vec<P> = vec![];
+        for c in self.cells(u) {
+            for t in self.traps.iter().filter(|t| t.side != side && t.reaches(c) && (from.is_none() || (t.enter && !was.iter().any(|&w| t.reaches(w))))) {
+                if !found.contains(&t.cell) { found.push(t.cell); }
+            }
+        }
         for cell in found {
             if !self.units[u].alive { break; }
             if let Some(i) = self.traps.iter().position(|t| t.side != side && t.cell == cell) { self.spring(i, 0); }
@@ -1267,7 +1309,7 @@ impl<'a> Fight<'a> {
         let (mut cast, mut missed, mut hopped) = (false, false, false);
         for i in ready.iter().copied() {
             if !self.units[u].alive || !self.units.iter().any(|o| o.alive && o.side != self.units[u].side) { break; }
-            if self.lays(&self.d.skills[skills[i]]) { budget -= self.retreat(u, budget); }
+            if cast && self.lays(&self.d.skills[skills[i]]) { budget -= self.retreat(u, budget); }
             if !self.units[u].alive { break; }
             if let Some(steps) = self.cast(u, skills[i], budget) {
                 budget -= steps;
@@ -1301,7 +1343,8 @@ impl<'a> Fight<'a> {
         !damaging.is_empty() && damaging.iter().all(|h| h.kind == Kind::Trap) && !sk.prio.is_empty() && !sk.prio.iter().any(|s| s == "MoreHitCount")
     }
 
-    /// Before laying such a bomb the unit backs off. MEASURED on Hot Spring Crabs (13 fights): they walk away first and
+    /// Before laying such a bomb a unit that has already attacked backs off (one that has not lays where it stands: 264
+    /// of 273 recorded Hot Spring Crab turns). MEASURED on Hot Spring Crabs (13 fights): they walk away first and
     /// never end further from the nearest enemy than the table's HasEnemyRoundDistanceAfterKeepAway (6).
     fn retreat(&mut self, u: usize, budget: i32) -> i32 {
         match self.retreat_to(u, budget) { Some((p, n)) => { self.walk(u, p); n } None => 0 }
@@ -1343,7 +1386,9 @@ impl<'a> Fight<'a> {
             let d = foes.iter().map(|f| man(*f, p)).min().unwrap_or(0) as f64;
             ((if d < want { (want - d) * close } else { d - want }) * 1000.0) as i64
         };
-        let best = self.reachable(u, budget).into_iter().min_by_key(|&(p, n)| (off(p), n, p));
+        // MEASURED (1733 recorded walks): among equally good squares it drifts sideways as little as it can, then goes on
+        let (x0, fwd) = (self.units[u].pos.0, if side == 0 { 1 } else { -1 });
+        let best = self.reachable(u, budget).into_iter().min_by_key(|&(p, n)| (off(p), n, (p.0 - x0).abs(), -p.1 * fwd, p));
         if let Some((p, _)) = best {
             let from = self.units[u].pos;
             if p != from && !foes.is_empty() { self.walk(u, p); }
@@ -1366,7 +1411,7 @@ impl<'a> Fight<'a> {
 pub fn fight(d: &Data, rules: &Rules, a: i32, b: i32, seed: u32, log: Option<&mut Vec<String>>) -> Outcome {
     let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN],
         log: log.as_ref().map(|_| vec![]), falls: HashMap::new(), later: vec![], now: None, scorch: HashMap::new(), eyes: 0,
-        el: 0, sid: 0, pending: vec![], tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0, sink: None, events: vec![], mv_over: None };
+        el: 0, sid: 0, pending: vec![], affix: false, tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0, sink: None, events: vec![], mv_over: None };
     for (side, g) in [a, b].into_iter().enumerate() {
         for &(mid, x, y) in &d.groups[&g] {
             let body = &d.monsters[&mid].body;
@@ -1432,7 +1477,7 @@ pub fn fight(d: &Data, rules: &Rules, a: i32, b: i32, seed: u32, log: Option<&mu
 pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) -> Vec<String> {
     let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN],
         log: Some(vec![]), falls: HashMap::new(), later: vec![], now: None, scorch: HashMap::new(), eyes: 0,
-        el: 0, sid: 0, pending: vec![], tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0, sink: None, events: vec![], mv_over: None };
+        el: 0, sid: 0, pending: vec![], affix: false, tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0, sink: None, events: vec![], mv_over: None };
     let mut keys: HashMap<i32, usize> = HashMap::new();
     for line in script.lines() {
         let mut it = line.split_whitespace();
@@ -1468,7 +1513,7 @@ pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) 
                 if p != was { f.traps_on(u, Some(was)); }
                 f.drain();
             }
-            // what would the engine do here? `Q key skill budget standx standy aimx aimy n`
+            // what would the engine do here? `Q key skill budget standx standy aimx aimy n attacked`
             "Q" => {
                 let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
                 if !f.units[u].alive { continue; }
@@ -1480,7 +1525,7 @@ pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) 
                 let reach = f.reachable(u, n[2] as i32).iter().any(|r| r.0 == stand);
                 let from = f.units[u].pos;
                 let mut budget = n[2] as i32;
-                if f.lays(&d.skills[k]) { if let Some((p, steps)) = f.retreat_to(u, budget) { budget -= steps; f.lift(u); f.place(u, p); } }
+                if n.get(8).map_or(true, |&x| x != 0) && f.lays(&d.skills[k]) { if let Some((p, steps)) = f.retreat_to(u, budget) { budget -= steps; f.lift(u); f.place(u, p); } }
                 let got = f.choose(u, &d.skills[k], budget);
                 if f.units[u].pos != from { f.lift(u); f.place(u, from); }
                 let ties: String = f.ties.iter().map(|t| format!("{},{},{},{};", (t.0).0, (t.0).1, (t.1).0, (t.1).1)).collect();

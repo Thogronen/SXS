@@ -14,6 +14,9 @@ STAT = {'BaseSpeedPercent': 'Speed', 'BaseAttackPercent': 'ATK', 'BaseMaxHpPerce
 # what a thing costs in Dawnium when it is on sale; packs are measured with this
 SALE = {2: 1, 15: 1, 110: 50, 118: 50, 107: 80, 301: 4, 302: 9, 303: 27, 304: 60, 41301: .6, 57: 4.8, 115: 30, 100: 8, 101: 8, 102: 8, 103: 8, 120: 400, 325: 50,
         1: 30 / 5025, 41300: 8 * 30 / 5025, 41400: 9.6 * 30 / 5025, 42200: 6.4 * 30 / 5025, 41401: 48 * 30 / 5025, 53000: 18, 53001: 90, 53002: 270}   # materials: 20% off in the Rolla shop, Rolla at 5,025 for 30 Dawnium (Elite)
+# phone shop rows: what the first, second, third one costs (TbShopGoodsInfo.Inventory, TbShopGoodsPriceOffInfo; Shop Lv. 3). Not listed = one, at the price shown
+STEPS = {'Cinder Ridge': {110: [100, 600, 600], 41301: [100, 600, 600], 118: [500, 500], 303: [450, 450], 304: [300, 300]}, 'Guild': {110: [500] * 3, 301: [400] * 3}, 'Arena': {118: [500] * 3, 110: [1000] * 3}}
+CYCLE = {'Vault': 'a day', 'Rolla shop': 'a day', 'Guild': 'a week', 'Arena': 'a week'}
 net = lambda v: int(v * .9 + 1e-6)          # 10% tax, up to 5,000 a sale
 
 
@@ -93,7 +96,7 @@ class Book:
     def junk(s):
         w = [['Dismantled it gives 20 shards', None, D2, ''], ['20 shards sell for', 500, D2, ''], ['Left after tax', 450, D2, 'g'], ['Luminium swaps one for one, so below that you gain', None, D2, '']]
         return s.add(20527, t='Any Mythic piece', k='Gear', cu=LU, v=['Good buy', 'b'], p=['up to', LU, 450], lot=1, bar=None, cap=[['Bid up to', 450, LU]], why=w, till=[ISL + 1, 'Sell the shards before you rank up to Expert', 'After that you can only trade Expert shards'], pin=ISL + 1)
-    def shop(s, i, n, cur, price, v, why, cap=None, t=None, till=None): return s.add(i, t=t, k='', cu=cur, v=v, n=n, p=['', cur, price], lot=1, bar=None, cap=[[cap or ('Buy up to' if v[0] == 'Up to a price' else 'Price'), price, cur]], why=why, till=till, pin=None)
+    def shop(s, i, n, cur, price, v, why, cap=None, t=None, till=None): return s.add(i, id=i, t=t, k='', cu=cur, v=v, n=n, p=['', cur, price], lot=1, bar=None, cap=[[cap or ('Buy up to' if v[0] == 'Up to a price' else 'Price'), price, cur]], why=why, till=till, pin=None)
     # a pack: its contents, what they cost on sale in the game, and what the same money buys as a top-up
     def pack(s, i, t, money, has, note=None, times=None):
         usd = s.usd.get(money, 0); has = [(int(a), b) for a, b in has.items()] if isinstance(has, dict) else has; val = sum(SALE.get(a, 0) * b for a, b in has); rest = [s.N[a] for a, _ in has if a not in SALE]; top = usd * 345 / 4.99; x = val / top if usd else 0
@@ -124,9 +127,13 @@ def shops(B):
             ('Always, from Shop Lv. 3', [B.shop(118, 1, IS, 500, A, w(('Two at this price', 500, IS, 'g'), ('Two more at Shop Lv. 4', 300, IS, 'g'))), B.shop(303, 2, IS, 450, A, w(('Half price', 450, IS, 'g'), ('With Dawnium', 90))), B.shop(304, 1, IS, 300, A, w(('70% off', 300, IS, 'g'), ('With Dawnium', 100)), t=None, till=[None, 'Needs Shop Lv. 4', 'Every coin you spend raises the shop'])]),
             ('Skip', [B.shop(8144, 1, IS, 450, X, w(('On the market it costs', 45), ('Coins buy better things here',))), B.shop(322, 1, IS, 1800, X, w(('Only opens side gates',), ('Buy one when a gate stops you',))), B.shop(1112, 1, IS, 1500, X, w(('Only with coins to spare',), ('A gift for a companion who likes it',)))])]
     guild = [('Always', [B.shop(110, 1, G, 500, A, w(('Three a week, each', 500, G), ('With Dawnium', 100)))]), ('Up to a price', [B.shop(301, 10, G, 400, U, w(('After the Stellatie',), ('With Dawnium', 80)), cap='Price'), B.shop(107, 1, G, 400, U, w(('Half off', 400, G, 'g'), ('Full price', 800, G, 'r')))]), ('Skip', [B.shop(112, 1, G, 1500, X, w(('Costs as much as three Stellatie',), ('Only while a wheel event runs',)))])]
-    arena = [('Always', [B.shop(118, 1, AR, 500, A, w(('Three a week, first one from', 500, AR, 'g'), ('Full price', 1000, AR, 'r'))), B.shop(110, 1, AR, 1000, A, w(('Three a week, each', 1000, AR), ('With Dawnium', 100)))]), ('Skip', [B.shop(301, 10, AR, 800, X, w(('Buy the Covenite and Stellatie first',), ('You get 40 a day for free',))), B.shop(7609, 1, AR, 6000, X, w(('The market sells it for', 600, LU), ('The same tokens buy 6 Stellatie',)))])]
+    arena = [('Always', [B.shop(118, 1, AR, 500, A, w(('Three a week, each', 500, AR, 'g'), ('Full price', 1000, AR, 'r'))), B.shop(110, 1, AR, 1000, A, w(('Three a week, each', 1000, AR), ('With Dawnium', 100)))]), ('Skip', [B.shop(301, 10, AR, 800, X, w(('Buy the Covenite and Stellatie first',), ('You get 40 a day for free',))), B.shop(7609, 1, AR, 6000, X, w(('The market sells it for', 600, LU), ('The same tokens buy 6 Stellatie',)))])]
     mer = [('Always', [B.shop(110, 3, D2, 150, A, w(('Three here', 150, D2, 'g'), ('Three anywhere else', 300, D2, 'r')), till=[None, 'The merchant stays one hour', ''])]), ('Skip', [B.shop(7109, 1, D2, 800, X, w(('At auction you can get it for', 500, LU, 'g'), ('Commissions sometimes give it for free',))), B.shop(7108, 1, D2, 800, X, w(('At auction you can get it for', 500, LU, 'g'), ('Commissions sometimes give it for free',)))])]
-    one = lambda n, c, gs: dict(n=n, s=[dict(n=B.N[c], c=c, g=[dict(h=h, ic=None, i=l) for h, l in gs])])
+    def one(n, c, gs):
+        for h, l in gs:
+            if h == 'Skip': continue
+            for i in l: B.T[i]['seq'] = STEPS.get(n, {}).get(B.T[i]['id']) or [B.T[i]['p'][2]]
+        return dict(n=n, cy=CYCLE.get(n, ''), s=[dict(n=B.N[c], c=c, g=[dict(h=h, ic=None, i=l) for h, l in gs])])
     return [one('Vault', D2, vault), one('Rolla shop', 1, rolla), one('Cinder Ridge', IS, isle), one('Guild', G, guild), one('Arena', AR, arena), one('Merchant', D2, mer)]
 
 
@@ -175,4 +182,16 @@ def page(th=''):
     return f'<style>{css}</style><div class="cst sh mkt {th}"><div class="lrm" style="background-image:url({room(th)})"></div>{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'market.js'), encoding='utf-8').read()
 
 
-BOARDS = [('Market_L.dc.html', 'Ledger · day', page, 1440, 900), ('Market_D.dc.html', 'Ledger · night', lambda: page('dk'), 1440, 900)]
+def phone(th=''):
+    """The Ledger on a phone (30 Dec): the same lists as rows, tap one and its ledger page slides up. In the shops you tick off what you bought, with the row of the event shop."""
+    import p_phonehome as P
+    rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read(); D = data(); u, c, n = D['sh']; D['have'] = HAVE
+    css = S.kit.images() + (C.CSS + rd('market.css') + rd('market_phone.css')).replace('F1', F1).replace('F2', F2) + f'.mkt .im.pic{{background-image:url({u});background-size:{c * 100}% {n * 100}%}}' + P.shell_css(th)
+    js = rd('market.js').replace('class Component extends', 'class Ledger extends') + rd('market_phone.js')
+    find = '<label class="fdl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><input class="fnd" type="search" placeholder="Find an item" aria-label="Find an item" enterkeyhint="search"></label>'
+    return (f'<style>{css}</style><div class="cst sh fh mkt mkp {th}"><div class="pbg" style="background-image:url({room(th)})"></div><div class="tp"><h1>Ledger</h1>{find}</div><div class="tbs"></div><div class="lsts"></div>'
+            f'<div class="in" ref="{{{{root}}}}"></div>{P.rest("", "Ledger_Phone", th)}</div><!--SCRIPT-->{P.FACEJS}const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + js)
+
+
+HAVE = {2: 420, 1: 41260, 12: 1180, 5: 2300, 7: 3400}      # example amounts, the same as on the Storage page
+BOARDS = [('Ledger_Phone_L.dc.html', 'Ledger · phone · day', phone, 390, 844), ('Ledger_Phone_D.dc.html', 'Ledger · phone · night', lambda: phone('dk'), 390, 844), ('Market_L.dc.html', 'Ledger · day', page, 1440, 900), ('Market_D.dc.html', 'Ledger · night', lambda: page('dk'), 1440, 900)]

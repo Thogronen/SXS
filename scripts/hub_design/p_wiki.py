@@ -319,11 +319,13 @@ def data():
 
 def page(theme='', start=None, phone=False):
     D = data(); u, c, n = D['sh']; art = ''.join(f'.wk .isle{k}{{background-image:url({ONE.url("map_isle%d_%s.webp" % (m, "night" if theme else "day"))})}}' for k, m in enumerate(MAPS)); css = art + S.kit.images() + p_shrine_bar() + open(os.path.join(HERE, 'wiki.css'), encoding='utf-8').read(); css = css.replace('F1', F1).replace('F2', F2) + f'.wk .pic{{background-image:url({u});background-size:{c * 100}% {n * 100}%}}'
-    if not phone: import wiki_looks; css += wiki_looks.css(lambda p: art_of(D, p), theme).replace('F1', F1).replace('F2', F2)
+    import wiki_looks; css += wiki_looks.css(lambda p: art_of(D, p), theme).replace('F1', F1).replace('F2', F2)
+    if phone: import p_phonehome as H; css += open(os.path.join(HERE, 'wiki_phone.css'), encoding='utf-8').read().replace('F1', F1).replace('F2', F2) + H.shell_css(theme)
     lens = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg>'
-    surprise = '<button class="any" data-any="1">Surprise me</button>' if not phone else ''
-    head = f'<div class="sbar one"><div><a class="hm" href="#" aria-label="Back to the home">{HOME}</a><button class="tb" data-go="front">Wiki</button><label class="fnd">{lens}<input type="search" placeholder="Search the wiki" aria-label="Search the wiki"></label>{surprise}</div></div>'
-    return f'<style>{css}</style><div class="R {theme} wk{" ph" if phone else ""}">{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))}, START = {json.dumps(start or {})};\n' + open(os.path.join(HERE, 'wiki.js'), encoding='utf-8').read()
+    surprise = '<button class="any" data-any="1">Surprise me</button>' if not phone else '<button class="any" data-any="1" aria-label="Surprise me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.200 4-2.800M13.500 9.800c1-1.600 2.200-2.800 4-2.800H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>'
+    home = '' if phone else f'<a class="hm" href="#" aria-label="Back to the home">{HOME}</a>'; back = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' if phone else ''
+    head = f'<div class="sbar one"><div>{home}<button class="tb" data-go="front">{back}Wiki</button><label class="fnd">{lens}<input type="search" placeholder="Search the wiki" aria-label="Search the wiki"></label>{surprise}</div></div>'
+    return f'<style>{css}</style><div class="R {theme} wk{" ph fh" if phone else ""}">{head}<div class="in" ref="{{{{root}}}}"></div>{H.rest("", "Wiki_Phone", theme) if phone else ""}</div><!--SCRIPT-->{H.FACEJS if phone else ""}const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))}, START = {json.dumps(start or {})};\n' + open(os.path.join(HERE, 'wiki.js'), encoding='utf-8').read()
 
 
 def art_of(D, p):
@@ -342,4 +344,4 @@ B = lambda f, t, th, st, ph=False: (f, t, lambda: page(th, st, ph), *((390, 844)
 BOARDS = [B('Wiki_L.dc.html', 'Wiki · day', '', None), B('Wiki_D.dc.html', 'Wiki · night', 'dk', None),
           B('Wiki_List_L.dc.html', 'Wiki · gems · day', '', GEM), B('Wiki_List_D.dc.html', 'Wiki · monsters · night', 'dk', MON),
           B('Wiki_Entry_L.dc.html', 'Wiki · islands and regions · day', '', ISLE), B('Wiki_Entry_D.dc.html', 'Wiki · skills · night', 'dk', SKL),
-          B('Wiki_Phone_L.dc.html', 'Wiki on a phone', '', None, True), B('Wiki_PhoneList_L.dc.html', 'Wiki on a phone · gems', '', GEM, True), B('Wiki_PhoneEntry_L.dc.html', 'Wiki on a phone · islands', '', ISLE, True)]
+          B('Wiki_Phone_L.dc.html', 'Wiki · phone · day', '', None, True), B('Wiki_Phone_D.dc.html', 'Wiki · phone · night', 'dk', None, True)]

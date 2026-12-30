@@ -9,6 +9,7 @@ mod data;
 mod economy;
 mod event_export;
 mod events;
+mod extras;
 mod fight_rules;
 mod fighter;
 mod partner_rewards;
@@ -87,9 +88,9 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
     let (prof, level_props) = account::prof(w);
     let (kit, kit_rps) = account::kit(w, &text);
 
-    let mut ids: BTreeSet<i64> = [1, 3, 50, 1801, 2010, 2051, 1200, 1210, 1211, 1212, 1213, 1214, 4030, 4031, 4032, 4033,
+    let mut ids: BTreeSet<i64> = [1, 3, 50, 1801, 2010, 2051, 1200, 1210, 1211, 1212, 1213, 1214, 1215, 4030, 4031, 4032, 4033,
         4100, 4101, 4102, 4104, 5080, 5081, 5082].into_iter().collect();
-    ids.extend((1000..1017).chain(1050..1067).chain(1100..1108).chain(1500..1517).chain(1550..1567));
+    ids.extend((1000..1019).chain(1050..1069).chain(1100..1109).chain(1301..1308).chain(1351..1358).chain(1150..1181).chain(1250..1261).chain([1299]).chain(1500..1519).chain(1550..1569));
     ids.extend(level_props);
     ids.extend(fights.role.values().map(|v| v.i()));
     ids.extend(w.comp_curve.values().copied());
@@ -121,7 +122,7 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
         }
         val::omap_obj(&m)
     };
-    let first = |v: Val| Val::Arr(v.arr().iter().take(MAXLV + 1).cloned().collect());
+    let first = |v: Val| Val::Arr(v.arr().iter().take(w.max_lv + 1).cloned().collect());
     let companions = Val::Obj(
         w.map_companions
             .iter()
@@ -163,12 +164,15 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
     put("gear_sources", economy::gear_sources(w));
     put("dawnium_offers", economy::dawnium_offers(w));
     put("events", events::events(w, &seasons));
-    put("hunt", if w.parity { Val::Arr(vec![]) } else { events::hunts(w) });
+    put("hunt", if w.parity { Val::Arr(vec![]) } else { events::hunts(w, &seasons) });
+    if !w.parity { put("bingo", events::bingos(w, &seasons)); }
     put("relic_fight", relic_fight(w));
     put("income_relics", income_relics(w));
     put("monster_special", monster_special(w));
     put("travel", travel(w));
+    put("standard_trees", fighter::standard_trees(w));
     put("gems", gems(w));
+    put("refine", table_rules::refine(w));
     put("arena", economy::arena(w));
     put("prayer", events::prayer(w));
     put("guild", economy::guild_shop(w));
@@ -215,8 +219,11 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
     put("assumed", assumed);
     if !w.parity {
         put("astral_ladder", astral_ladder(w));
+        put("side_statues", regions::side_statues(w));
+        put("side_areas", regions::side_areas(w));
         put("gap", fight_rules::gap(w));
         put("chests", chests::chests(w));
+        put("worth", chests::worth(w, events::prayer(w).get("voucher_shards").i()));
         put("home_rewards", chests::home_rewards(w));
         put("crops", chests::crops(w));
         put("pet_roll", pet_roll::pet_roll(w));
@@ -226,14 +233,103 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
         awards.extend(achievements::growth_funds(w));
         put("level_achievements", Val::Arr(awards));
         put("counter_achievements", achievements::counter_achievements(w));
+        put("box_points", achievements::box_points(w));
         put("demon", economy::demon_battlefield(w));
         put("daily_events", economy::daily_events(w));
         put("home_visitors", economy::home_visitors(w));
         put("weekly_tasks", events::weekly_tasks(w, &seasons));
         put("partner_achievements", achievements::partner_achievements(w, &names));
         put("unlock", Val::Arr(partners.into_iter().map(|p| p.3).collect()));
+        put("trade_tax", trade_tax(w));
+        put("destiny_fruit", destiny_fruit(w));
+        put("destiny_score", destiny_score(w));
+        put("destiny_sources", economy::destiny_sources(w));
+        put("season_config", season_config(w));
+        put("legion_library", extras::legion_library(w));
+        put("guild_map", extras::guild_map(w));
+        put("cabinet", extras::cabinet(w));
+        put("quest_scroll", extras::quest_scroll(w));
+        put("main_quests", extras::main_quests(w));
+        put("drop_bless", extras::drop_bless(w));
+        put("companion_talents", extras::companion_talents(w));
+        put("plot_tools", extras::plot_tools(w));
+        put("guild_boss", extras::guild_boss(w));
+        put("guild_war_results", extras::guild_war_results(w));
+        put("bounties", extras::bounties(w));
+        put("team_challenges", extras::team_challenges(w));
+        put("side_islands", extras::side_islands(w));
+        put("timed_mail", extras::timed_mail(w));
+        put("season_sign", extras::season_sign(w));
+        put("seven_day_scores", extras::seven_day_scores(w));
+        put("demon_king", extras::demon_king(w));
     }
     (Val::Obj(model), rules)
+}
+
+/// Progressive monthly tax brackets (TbTradeTaxRateInfo): [[source, money_id, start, end, normal_pct, priv_pct]].
+fn trade_tax(w: &World) -> Val {
+    Val::Arr(w.d.t("TbTradeTaxRateInfo").rows.iter().map(|r| arr![
+        r.get("TradeSource").clone(), r.get("MoneyId").clone(),
+        r.get("IncomeStart").clone(), r.get("IncomeEnd").clone(),
+        r.get("NormalTaxRate").clone(), r.get("PrivilegeTaxRate").clone()
+    ]).collect())
+}
+
+/// Destiny Fruit (115): Arborisfatum hourly output & cap (TbHangUpInfo/RewardInfo 100), LastMapRefreshOnly groups,
+/// and per-island relic groups (TbMapEntityGroupInfo rows 1100..=1126, MapClassId 11..=25).
+fn destiny_fruit(w: &World) -> Val {
+    let hu_t = w.d.t("TbHangUpInfo");
+    let hu = hu_t.one("Id", 100i64);
+    let hr_t = w.d.t("TbHangUpRewardInfo");
+    let hr = hr_t.one("Id", hu.get("RewardId").i());
+    let hourly = hr.get("HourlyOutput").f();
+    let cap_hours = hu.get("InitialExtraRewardSeconds").f() / 3600.0;
+    let mut last_only: Vec<i64> = Vec::new();
+    let mut relic_pools: val::OMap<i64, Vec<Val>> = val::OMap::new();
+    for r in &w.d.t("TbMapEntityGroupInfo").rows {
+        let id = r.get("Id").i();
+        if r.get("LastMapRefreshOnly").truthy() { last_only.push(id); }
+        let g = r.get("Group").i();
+        if matches!(g, 1100 | 1101 | 1102) {
+            let map = r.get("FilterCondition").get("MapClassId").i();
+            if map > 0 {
+                let item = r.get("ExtraDataInfos").at(0).get("AwardItemIds").at(0).i();
+                relic_pools.entry(map, Vec::new).push(arr![g, item]);
+            }
+        }
+    }
+    last_only.sort();
+    obj! {
+        "hourly" => Val::Float(hourly),
+        "daily" => Val::Float(hourly * 24.0),
+        "cap_hours" => Val::Float(cap_hours),
+        "last_map_only_groups" => last_only,
+        "relic_pools" => Val::Obj(relic_pools.iter().map(|(k, v)| (k.to_string(), Val::Arr(v.clone()))).collect()),
+    }
+}
+
+/// Fixed personal Destiny Score threshold rewards (TbDestinyScoreAwardInfo, Type = Gameplay).
+fn destiny_score(w: &World) -> Val {
+    Val::Arr(w.d.t("TbDestinyScoreAwardInfo").rows.iter()
+        .filter(|r| r.get("Type").s() == "Gameplay")
+        .map(|r| arr![r.get("Season").clone(), r.get("Grade").clone(), r.get("Score").clone(), r.get("AwardItems").clone()])
+        .collect())
+}
+
+/// Season -> Astral Pact conversion & score weights (TbAstrologicalSeasonConfig).
+fn season_config(w: &World) -> Val {
+    Val::Arr(w.d.t("TbAstrologicalSeasonConfig").rows.iter().map(|r| obj! {
+        "season" => r.get("Season").clone(),
+        "rank" => r.get("Rank").clone(),
+        "base_award" => r.get("BaseBlessAwardCount").clone(),
+        "score_per_mat" => r.get("SourceStarRateMatrial").clone(),
+        "w_player" => r.get("BlessPlayerLevelScoreRate").clone(),
+        "w_equip" => r.get("BlessEquipLevelScoreRate").clone(),
+        "w_relic" => r.get("BlessTreasureLevelScoreRate").clone(),
+        "w_skill" => r.get("BlessSkillLevelScoreRate").clone(),
+        "w_pet" => r.get("BlessPetLevelScoreRate").clone(),
+        "gems" => r.get("InlayGemCount").clone(),
+    }).collect())
 }
 
 /// The whole Astral Pact ladder: [[pact level, material cost, {prop: value}]], values as in the table.

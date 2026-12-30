@@ -9,7 +9,7 @@ fn no_companions(mut p: Json) -> Json {
         if let Json::Obj(c) = x { for (k2, y) in c.iter_mut() { if k2 == "party" { *y = Json::Arr(vec![]); } } } } } }
     p
 }
-fn mons(j: &Json) -> Vec<(Stats, Vec<Skill>)> { j.arr().iter().map(|m| (m.get("stats").fmap(), m.get("skills").arr().iter().map(Skill::from_json).collect())).collect() }
+fn mons(j: &Json) -> Vec<(Stats, Vec<Skill>)> { j.arr().iter().map(|m| (m.get("stats").bmap(), m.get("skills").arr().iter().map(Skill::from_json).collect())).collect() }
 fn main() {
     sxs_sim::battle::RECORDED_RULES.store(true, std::sync::atomic::Ordering::Relaxed);
     let a: Vec<String> = std::env::args().collect();
@@ -35,8 +35,8 @@ fn main() {
         }
     }
     for c in rec.get("check").arr() {
-        let ms: Vec<(Stats, Vec<Skill>, f64)> = c.get("mons").arr().iter().map(|m| (m.get("stats").fmap(), m.get("skills").arr().iter().map(Skill::from_json).collect(), m.get("level").f())).collect();
-        let st = c.get("stats").fmap();
+        let ms: Vec<(Stats, Vec<Skill>, f64)> = c.get("mons").arr().iter().map(|m| (m.get("stats").bmap(), m.get("skills").arr().iter().map(Skill::from_json).collect(), m.get("level").f())).collect();
+        let st = c.get("stats").bmap();
         let (w, s, t) = check_fight(&gm, "Fashi", &st, &ms, c.get("rounds").f(), c.get("level").f(), 30);
         let e = c.get("res").arr();
         n += 1; if w == e[0].f() && s == e[1].f() && t == e[2].f() { ok += 1; } else { println!("  check_fight: rust {} {} {} py {} {} {}", w, s, t, e[0].f(), e[1].f(), e[2].f()); }
@@ -47,9 +47,9 @@ fn main() {
     if a.len() > 4 {
         for c in rd(&a[4]).arr() {
             let waves: Vec<Vec<(Stats, Vec<Skill>, f64)>> = c.get("waves").arr().iter().map(|w| w.arr().iter().map(|m|
-                (m.get("stats").fmap(), m.get("skills").arr().iter().map(Skill::from_json).collect(), m.get("level").f())).collect()).collect();
+                (m.get("stats").bmap(), m.get("skills").arr().iter().map(Skill::from_json).collect(), m.get("level").f())).collect()).collect();
             let sk: Vec<Skill> = c.get("loadout").arr().iter().map(Skill::from_json).collect();
-            let (w, s) = entrance_fight(&gm, &c.get("stats").fmap(), &sk, c.get("level").f(), &waves, c.get("rounds").f(), c.get("n").i() as usize, c.get("mult").f(), c.get("mon_one").b());
+            let (w, s) = entrance_fight(&gm, &c.get("stats").bmap(), &sk, c.get("level").f(), &waves, c.get("rounds").f(), c.get("n").i() as usize, c.get("mult").f(), c.get("mon_one").b());
             let e = c.get("res").arr();
             n += 1; if w == e[0].f() && s == e[1].f() { ok += 1; } else { println!("  entrance_fight lv{}: rust {} {} py {} {}", c.get("level").f(), w, s, e[0].f(), e[1].f()); }
         }

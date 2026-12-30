@@ -1,5 +1,5 @@
 // Minimal JSON reader (no external crates: nothing to download).
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 #[derive(Debug, Clone)]
 pub enum Json { Null, Bool(bool), Num(f64), Str(String), Arr(Vec<Json>), Obj(Vec<(String, Json)>) }
@@ -20,6 +20,7 @@ impl Json {
     pub fn pair(&self) -> (i32, i32) { let a = self.arr(); (a[0].i(), a[1].i()) }
     pub fn pairs(&self) -> Vec<(i32, i32)> { self.arr().iter().map(|p| p.pair()).collect() }
     pub fn fmap(&self) -> HashMap<String, f64> { self.obj().iter().map(|(k, v)| (k.clone(), v.f())).collect() }
+    pub fn bmap(&self) -> BTreeMap<String, f64> { self.obj().iter().map(|(k, v)| (k.clone(), v.f())).collect() }
 }
 
 pub fn parse(s: &str) -> Json {

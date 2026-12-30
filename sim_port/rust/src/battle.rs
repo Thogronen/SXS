@@ -3,9 +3,9 @@
 // 5-stage Technique-set model (sim_fast); this is the model of the relic tier list, pets, partners and regions.
 // Parity: src\bin\battle_parity.rs replays engine\test\cases.json (fights recorded from Python), every field bit-identical.
 use crate::json::Json;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
-pub type Stats = HashMap<String, f64>;
+pub type Stats = BTreeMap<String, f64>;
 
 // HP or shield gained in a fight is tracked in `healed` (the pet planner counts it as effective HP, scripts\pet_model.py _count_healing:
 // a property setter that adds every increase). Same rule here: only a write that raises the value counts, by the difference.
@@ -287,7 +287,7 @@ impl Unit {
     /// A unit from a recorded state (battle recordings, engine\test\cases.json)
     pub fn from_state(r: &Rules, j: &Json) -> Unit {
         let skills: Vec<Skill> = j.get("skills").arr().iter().map(Skill::from_json).collect();
-        let mut u = Unit::new(r, j.get("s").fmap(), skills, j.get("level").f(), j.get("side").f() as i64, j.get("player").b(),
+        let mut u = Unit::new(r, j.get("s").bmap(), skills, j.get("level").f(), j.get("side").f() as i64, j.get("player").b(),
             Procs::from_json(j.get("procs")), j.get("heal_scale").f());
         u.hp = j.get("hp").f(); u.max = j.get("max").f(); u.rank_scale = j.get("rank_scale").f(); u.shield = j.get("shield").f();
         u.t = j.get("t").f(); u.interval = j.get("interval").f();

@@ -6,13 +6,40 @@
    ========================================================================== */
 
 :root {
-  /* Surfaces & text */
-  --bg: #f6f4ef;
-  --panel: #ffffff;
-  --surface-alt: #f0ede6;
-  --ink: #22201c;
-  --dim: #6b665c;
-  --line: #ddd8cc;
+  /* New Hub Design System (DS_Foundations Light) */
+  --page: #dfdfdb;
+  --card: #fafaf7;
+  --raised: #ffffff;
+  --bar: #2a2a2a;
+  --barInk: #f2f2f2;
+  --barMuted: #a9a9a4;
+  --muted: #62625f;
+  --lip: #c9c9c4;
+  --chip: #e2e2dc;
+  --sel: #e4e7c4;
+  --selRing: #cdd06c;
+  --lime: #dfe55a;
+  --lime1: #e4e793;
+  --lime2: #cdd06c;
+  --limeLip: #a3a747;
+  --good: #5f6a12;
+  --bad: #a63d2a;
+  --asInk: #7d5200;
+  --asLine: #c98a12;
+  --frame: radial-gradient(circle at 50% 35%, #ffffff, #e7e7e2);
+  --ringOn: #b5ba3c;
+  --ringOff: #d3d3cc;
+  --disc: #2a2a2a;
+  --shadow: 0 6px 18px #00000021;
+  --hair: transparent;
+
+  /* Existing site surface aliases mapped to DS_Foundations */
+  --bg: var(--page);
+  --panel: var(--card);
+  --surface-alt: #ececea;
+  --ink: #2a2a2a;
+  --dim: var(--muted);
+  --line: #d6d6d0;
 
   /* Tier scale */
   --SSS: #7c4dce;
@@ -32,9 +59,9 @@
   --q-rainbow: #2fa7a0;
 
   /* Certainty badge colors (T = Table, M = Model/Measured, A = Assumed) */
-  --sure-T: #3d7a5a;
+  --sure-T: var(--good);
   --sure-M: #3a6ea8;
-  --sure-A: #c98a12;
+  --sure-A: var(--asLine);
 
   /* Layout & radii */
   --max-w: 1048px;
@@ -59,12 +86,40 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17161a;
-    --panel: #211f25;
-    --surface-alt: #29262f;
-    --ink: #eeebe4;
-    --dim: #a29d93;
-    --line: #38353f;
+    /* New Hub Design System (DS_Foundations Dark) */
+    --page: #111312;
+    --card: #222623;
+    --raised: #2c312d;
+    --bar: #2c312d;
+    --barInk: #e4e6df;
+    --barMuted: #9a9e97;
+    --muted: #9a9e97;
+    --lip: transparent;
+    --chip: #2c312d;
+    --sel: #353a26;
+    --selRing: #b3b86a;
+    --lime: #d2d67f;
+    --lime1: #d2d67f;
+    --lime2: #b3b86a;
+    --limeLip: #7d8147;
+    --good: #c6cb80;
+    --bad: #f08a73;
+    --asInk: #e8b04a;
+    --asLine: #e8b04a99;
+    --frame: radial-gradient(circle at 50% 35%, #343a35, #1d201e);
+    --ringOn: #d2d67f;
+    --ringOff: #d2d67f4d;
+    --disc: #0f110f;
+    --shadow: none;
+    --hair: #ffffff14;
+
+    /* Existing site surface aliases mapped to DS_Foundations Dark */
+    --bg: var(--page);
+    --panel: var(--card);
+    --surface-alt: #1a1d1b;
+    --ink: #e4e6df;
+    --dim: var(--muted);
+    --line: #343a35;
 
     --SSS: #b99bff;
     --SS: #f07ab8;
@@ -74,7 +129,7 @@
     --C: #72a8e0;
     --D: #a29d93;
 
-    --sure-T: #6cbd93;
+    --sure-T: var(--good);
     --sure-M: #72a8e0;
     --sure-A: #e8b04a;
   }

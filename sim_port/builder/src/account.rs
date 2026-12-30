@@ -233,7 +233,7 @@ pub fn curves(w: &World, ids: &BTreeSet<i64>) -> Val {
         if props.is_empty() {
             continue;
         }
-        let top = (*levels.keys().last().unwrap()).min(MAXLV as i64);
+        let top = (*levels.keys().last().unwrap()).min(w.max_lv as i64);
         let cols: Vec<(String, Val)> = props
             .iter()
             .map(|p| {
@@ -259,7 +259,8 @@ pub fn equip(w: &World, cid: i64) -> Val {
     let item_type = item_row(w, &Val::Int(cid)).unwrap_or_else(|| panic!("equipment {cid} is not an item")).get("ItemType").clone();
     let pool = w.d.t("TbEquipTypeInfo").one("ItemType", item_type).get("OtherPropTypes").clone();
     obj! {"id" => cid, "main" => e.get("MainPropType"), "mc" => e.get("MainPropId"), "sc" => e.get("SecPropId"),
-        "secs" => e.get("SecPropTypes"), "weights" => e.get("SecPropWeights"), "pool" => pool, "oc" => e.get("OtherPropId")}
+        "secs" => e.get("SecPropTypes"), "weights" => e.get("SecPropWeights"), "pool" => pool, "oc" => e.get("OtherPropId"),
+        "bm" => e.get("BlessMainPropId"), "bs" => e.get("BlessSecPropId"), "bo" => e.get("BlessOtherPropId")}
 }
 
 /// (ClassId, MainPropId, LevelLimit) of every piece of one item type.
@@ -273,10 +274,40 @@ fn pieces_of(w: &World, itype: &str) -> Vec<(i64, i64, i64)> {
         .collect()
 }
 
-/// Wand, Helmet, Clothes, Boot on armour curve `mc`, then the Book on curve mc+500 where one exists.
-fn tier_gear(w: &World, mc: i64) -> Val {
+/// The gear type a class wears in each slot, in the order of `GEAR_SLOTS` (T: TbEquipTypeInfo EquipPos, Professions).
+/// A first class has no Off-Hand of its own: it counts as the one of the class it promotes to first.
+pub fn gear_slots(w: &World, class: &str) -> Vec<String> {
+    let own = || GEAR_SLOTS.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    if w.parity { return own(); }
+    let (types, profs) = (w.d.t("TbEquipTypeInfo"), w.d.t("TbProfessionBaseInfo"));
+    let worn = |class: &str, pos: &str| types.rows.iter()
+        .find(|t| t.get("EquipPos").s() == pos && t.get("Professions").arr().iter().any(|p| p.s() == class)).map(|t| t.get("ItemType").s().to_string());
+    ["Weapon", "Helmet", "Clothes", "Boot", "SecondWeapon"].iter().map(|pos| worn(class, pos)
+        .or_else(|| profs.rows.iter().filter(|r| r.get("PrePro").s() == class).find_map(|r| worn(r.get("Profession").s(), pos)))
+        .unwrap_or_else(|| panic!("no {pos} for {class}"))).collect()
+}
+
+/// The classes a line ends in whose gear differs from `GEAR_SLOTS` in some slot: the second class of every line.
+pub fn other_lines(w: &World) -> Vec<String> {
+    if w.parity { return vec![]; }
+    let profs = w.d.t("TbProfessionBaseInfo");
+    let after = |name: &str| profs.rows.iter().filter(|r| r.get("PrePro").s() == name && r.get("Profession").s() != "None").map(|r| r.get("Profession").s().to_string()).collect::<Vec<_>>();
+    after("None").iter().flat_map(|base| after(base)).filter(|c| gear_slots(w, c) != GEAR_SLOTS).collect()
+}
+
+/// The piece of type `itype` that stands where `cid` does: same curve, level, cap and quality.
+fn twin(w: &World, cid: i64, itype: &str) -> i64 {
+    let t = w.d.t("TbEquipInfo");
+    let of = |id: i64| { let e = t.one("ClassId", id); (e.get("MainPropId").i(), e.get("Level").i(), e.get("LevelLimit").i(), item_row(w, &Val::Int(id)).unwrap().get("Quality").key()) };
+    let want = of(cid);
+    if item_row(w, &Val::Int(cid)).unwrap().get("ItemType").s() == itype { return cid; }
+    pieces_of(w, itype).iter().map(|p| p.0).filter(|&id| of(id) == want).min().unwrap_or_else(|| panic!("no {itype} like {cid}"))
+}
+
+/// Weapon, Helmet, Clothes, Boot on armour curve `mc`, then the Off-Hand on curve mc+500 where one exists.
+fn tier_gear(w: &World, mc: i64, slots: &[String]) -> Val {
     let mut out = Vec::new();
-    for (n, itype) in GEAR_SLOTS.iter().enumerate() {
+    for (n, itype) in slots.iter().enumerate() {
         let curve = if n == 4 { mc + 500 } else { mc };
         match pieces_of(w, itype).iter().filter(|p| p.1 == curve && p.2 > 0).map(|p| p.0).max() {
             Some(c) => out.push(equip(w, c)),
@@ -313,6 +344,7 @@ pub fn gear_piece(w: &World, cid: i64) -> (Val, String) {
     o.push(("level".into(), e.get("Level").clone()));
     o.push(("cap".into(), e.get("LevelLimit").clone()));
     o.push(("quality".into(), i.get("Quality").clone()));
+    o.push(("bless".into(), e.get("BlessLevel").clone()));
     (Val::Obj(o), i.get("ItemType").s().to_string())
 }
 
@@ -327,8 +359,17 @@ pub fn gear(w: &World) -> Val {
             Val::Obj(o)
         })
         .collect();
-    let tiers: Vec<(String, Val)> = (1002..1017).step_by(2).map(|mc| (mc.to_string(), tier_gear(w, mc))).collect();
-    obj! {"starter" => starter, "route" => route, "legacy" => legacy, "tiers" => Val::Obj(tiers)}
+    let tiers: Vec<(String, Val)> = (1002..1019).step_by(2).map(|mc| (mc.to_string(), tier_gear(w, mc, &gear_slots(w, "Shushi")))).collect();
+    // the same for the lines that wear other weapons or Off-Hands
+    let by_line: Vec<(String, Val)> = other_lines(w).into_iter().map(|line| {
+        let slots = gear_slots(w, &line);
+        let like = |ids: &[i64]| Val::Arr(ids.iter().zip(&slots).map(|(&c, t)| equip(w, twin(w, c, t))).collect());
+        let tiers: Vec<(String, Val)> = (1002..1019).step_by(2).map(|mc| (mc.to_string(), tier_gear(w, mc, &slots))).collect();
+        (line, obj! {"starter" => like(&STARTER_GEAR), "route" => like(&ROUTE_GEAR), "tiers" => Val::Obj(tiers)})
+    }).collect();
+    let mut out = obj! {"starter" => starter, "route" => route, "legacy" => legacy, "tiers" => Val::Obj(tiers)};
+    if let (Val::Obj(o), false) = (&mut out, w.parity) { o.push(("lines".into(), Val::Obj(by_line))); }
+    out
 }
 
 // ---------------------------------------------------------------- classes, companions, kit
@@ -501,6 +542,14 @@ pub fn relics(w: &World) -> Val {
         })
         .collect();
 
+    // A relic of one colour bought outright (the Mysterious Merchant): counted as a badge of its own that draws exactly that.
+    // 99902..99904 are not item ids in the game.
+    if !w.parity {
+        for (id, kind, quality) in [("99902", "PurpleRelic", "Purple"), ("99903", "OrangeRelic", "Orange"), ("99904", "GoldRelic", "Gold")] {
+            per_draw.set(id.to_string(), Val::Int(1));
+            odds.entry(kind.to_string(), OMap::new).set(quality.to_string(), Val::Float(1.0));
+        }
+    }
     let odds = Val::Obj(odds.iter().map(|(k, v)| (k.clone(), omap_obj(v))).collect());
     obj! {"badges_per_draw" => omap_obj(&per_draw), "odds" => odds, "pools" => pools, "level_costs" => costs, "prop_share" => share}
 }
@@ -623,7 +672,9 @@ pub fn seasons(w: &World) -> Vec<Season> {
             };
             let exp: Vec<Val> = by_level(&bless).iter().map(|x| x.get("Exp").clone()).collect();
             let skill_cost: Vec<Val> = by_level(&cost_t).iter().map(|x| pysum(x.get("LevelCostItems").values())).collect();
-            let sub = format!("{rank}3");
+            // the last sub-rank: "Angel" -> "Angel3", "Godtouched1" -> "Godtouched1_3" (the older Python list had "Godtouched13")
+            let step = if !w.parity && rank.ends_with(|c: char| c.is_ascii_digit()) { "_" } else { "" };
+            let sub = format!("{rank}{step}3");
             let level_count = exp.len() as i64;
             let mut caps: HashMap<i64, Val> = HashMap::new();
             for x in caps_t.by("SubRank", &Val::from(sub.as_str())) {

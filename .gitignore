@@ -118,3 +118,13 @@ scripts/hub_design/ref/
 scripts/hub_design/stat_data/
 scripts/hub_design/*.json
 !scripts/hub_design/boards.json
+
+# Website build from the hub design (game art)
+scripts/hub_design/out_site*/
+
+# Planner run outputs (large, made again by a run)
+plans/**/*.json
+plans/**/*.log
+plans/**/*.bak
+plans/**/*.csv
+plans/**/sorcerer*.txt

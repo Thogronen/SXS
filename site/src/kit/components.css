@@ -48,16 +48,53 @@
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
-  background: var(--surface-alt);
+  background: var(--chip);
   color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.12s ease, border-color 0.12s ease;
+  transition: opacity 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
 .ds-chip:hover {
-  border-color: var(--dim);
+  border-color: var(--selRing);
 }
+
+/* ---- Phase B: Tactile Hub Buttons & Tables ------------------------------ */
+.kit-btn {
+  font: inherit;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--limeLip);
+  background: var(--lime);
+  color: #1f2114;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--limeLip);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.kit-btn:hover { filter: brightness(0.96); }
+.kit-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--limeLip); }
+
+.kit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.kit-table th {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kit-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.kit-table tbody tr:hover { background: var(--sel); }
 
 .ds-chip[aria-pressed="true"] {
   background: var(--ink);
@@ -142,28 +179,32 @@
   align-items: center;
   gap: 4px;
   font-size: var(--font-xs);
-  line-height: 1.2;
-  padding: 2px 7px;
-  border-radius: var(--radius-sm);
+  line-height: 1.25;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--line);
-  background: var(--surface-alt);
-  color: var(--dim);
+  background: var(--chip);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .ds-pill-tier {
   font-weight: 800;
   color: var(--ink);
+  background: var(--sel);
+  border-color: var(--selRing);
 }
 
 .ds-pill-ok {
-  border-color: var(--sure-T);
-  color: var(--sure-T);
+  border-color: var(--good);
+  color: var(--good);
+  background: var(--card);
 }
 
 .ds-pill-warn {
-  border-color: var(--sure-A);
-  color: var(--sure-A);
+  border-color: var(--asLine);
+  color: var(--asInk);
+  background: var(--card);
 }
 
 /* ---- Lineup / Loadout Grid (4-slot Pets, 4-slot Skills, 4pc Gear) ------- */

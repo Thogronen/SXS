@@ -1,0 +1,10 @@
+/* Website only: the desktop pages sit in the middle of the window, and one page fades into the next. */
+html{background:#1f2a33}
+html.cov{overflow:hidden}
+body{margin:0}
+.sv{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1f2a33;visibility:hidden;opacity:0}
+#sbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:2147483647;pointer-events:none;background:linear-gradient(90deg,transparent,#dfe55a,transparent) 0 0/40% 100% no-repeat;opacity:0;transition:opacity .15s}
+#sbar.on{opacity:1;animation:sbar 1s linear infinite}
+@keyframes sbar{from{background-position:-70% 0}to{background-position:170% 0}}
+@media (prefers-reduced-motion:reduce){#sbar.on{animation:none;background:#dfe55a}}
+.hm.bkh,.vhm.bkh{margin-right:6px!important}

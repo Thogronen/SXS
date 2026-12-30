@@ -1,0 +1,314 @@
+{
+  "source": "TbExploreTokenGroupInfo / TbExploreEntityGroupInfo / TbMapEntityGroupInfo / TbRandomRewardInfo",
+  "base_weight_total": 10000,
+  "event_groups_excluded": [
+    7,
+    21
+  ],
+  "seal_chances_per_throw": {
+    "1100": 0.016,
+    "1101": 0.005,
+    "1102": 0.0015,
+    "1110": 0.0003
+  },
+  "total_seal_chance_per_throw": 0.0228,
+  "maps": {
+    "11": {
+      "map_id": 11,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51600,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            11
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51601,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            11
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51602,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            11
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "12": {
+      "map_id": 12,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51650,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            21
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51651,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            21
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51652,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            21
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "13": {
+      "map_id": 13,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51694,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            31
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51695,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            31
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51696,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            31
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "14": {
+      "map_id": 14,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51714,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            41
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51715,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            41
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51716,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            41
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "17": {
+      "map_id": 17,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51720,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            51
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51721,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            51
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51722,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            51
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "19": {
+      "map_id": 19,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51730,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            61
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51731,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            61
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51732,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            61
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "21": {
+      "map_id": 21,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51734,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            71
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51735,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            71
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51736,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            71
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "23": {
+      "map_id": 23,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51738,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            81
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51739,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            81
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51740,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            81
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    },
+    "25": {
+      "map_id": 25,
+      "total_relic_chance_per_throw": 0.0225,
+      "drops": [
+        {
+          "map_entity_group": 1100,
+          "random_reward_id": 51742,
+          "quality": "Blue",
+          "default_gacha_ids": [
+            91
+          ],
+          "chance_per_throw": 0.016
+        },
+        {
+          "map_entity_group": 1101,
+          "random_reward_id": 51743,
+          "quality": "Purple",
+          "default_gacha_ids": [
+            91
+          ],
+          "chance_per_throw": 0.005
+        },
+        {
+          "map_entity_group": 1102,
+          "random_reward_id": 51744,
+          "quality": "Orange",
+          "default_gacha_ids": [
+            91
+          ],
+          "chance_per_throw": 0.0015
+        }
+      ]
+    }
+  }
+}

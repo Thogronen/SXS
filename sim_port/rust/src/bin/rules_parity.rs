@@ -8,6 +8,7 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     let rd = |p: &str| std::fs::read_to_string(p).unwrap_or_else(|e| panic!("{}: {}", p, e));
     let mut m = Model::build(&rd(&a[1]), &rd(&a[2]));
+    m.displacement = false; // frozen JS rules engine does not implement dash/step_back/tp_adj
     let cases = json::parse(&rd(&a[3]));
     let mut sc = Scratch::new();
     for c in cases.arr() {

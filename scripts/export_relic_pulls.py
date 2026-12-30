@@ -43,7 +43,7 @@ def main():
     # relics from other sources (tasks, Arena) cannot be pulled but fill slots and complete sets, so they are listed too
     for x, lv, st, scale, prop, top, limit in con.execute("select ClassId,LevelPropTypes,StarPropTypes,StarScalePropId,LevelPropId,StarMax,LimitUseCommonMaterial from TbTreasureInfo order by ClassId").fetchall():
         lv, st, ids = J(lv or "[]"), J(st or "[]"), set(J(prop or "{}").values())
-        if not (len(lv) == len(st) == 1 and scale == 4005 and len(ids) == 1 and top == 6 and not limit):
+        if not (len(lv) == len(st) == 1 and scale == 4005 and len(ids) == 1 and top == 6 and not limit and items[x][1] in Q and items[x][2] in E):
             assert x not in relics, x
             skipped.append(x)
             continue

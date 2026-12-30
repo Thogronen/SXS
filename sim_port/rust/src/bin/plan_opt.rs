@@ -175,7 +175,7 @@ fn main() {
         x[0] += 1.0; x[1] += price; x[if *day <= 30 { 2 } else if *day <= 92 { 3 } else { 4 }] += price; x[5] += v;
     }
     let mut by: Vec<_> = by.into_iter().collect();
-    by.sort_by(|a, b| b.1[1].total_cmp(&a.1[1]));
+    by.sort_by(|a, b| b.1[1].total_cmp(&a.1[1]).then_with(|| a.0.cmp(b.0)));
     for (what, x) in by { out += &format!("| {what} | {:.0} | {:.0} | {:.0} | {:.0} | {:.0} | {:.2} |\n", x[0], x[1], x[2], x[3], x[4], x[5] / x[0]); }
     out += &format!("Demon Battlefield layers cleared: {} of {}; daily dungeon days used: {}\n", best.demon_done, sxs_sim::planner::model::model().demon_layers.len(), best.dungeon_days);
     out += "\n### Gear sets worn (two 2-piece sets, picked by Power)\n\n";

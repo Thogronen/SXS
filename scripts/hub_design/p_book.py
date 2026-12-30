@@ -75,4 +75,4 @@ def page(key, isl, cls, late=0):
     return '<style>' + S.images() + tiers.CSS + gdc + st + sheet() + '</style>' + html
 
 
-BOARDS = [('Skills_Book_L.dc.html', 'Skills · spell book · day', lambda: page('1|Shushi', 1, 'Sorcerer'), 1440, 900), ('Skills_BookLate_L.dc.html', 'Skills · spell book in the last region · day', lambda: page('7|Shushi', 7, 'Entropist'), 1440, 900)]
+BOARDS = []

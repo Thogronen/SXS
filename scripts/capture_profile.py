@@ -33,7 +33,7 @@ def login(path):
     out, failed = collections.defaultdict(list), []
     for _, m, body in D.stamped(*D.timed_records(path)["down"]):
         name = mt.get(m, "")
-        if name in ("PLAYER_CONNECT", "PLAYER_CONNECT_ITEMS"):
+        if name in ("PLAYER_CONNECT", "PLAYER_CONNECT_ITEMS", "PLAYER_CONNECT_TRADE_DATAS"):
             try:
                 out[name].append(D.decode_record(body)[1])
             except D.Fail as e:

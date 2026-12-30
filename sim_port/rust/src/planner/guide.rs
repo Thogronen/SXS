@@ -56,6 +56,8 @@ fn real(s: &mut State, r: &Json) {
     if r.get("no_sets").b() { own.sets = Some(vec![]); }
     if r.has("guild_shop_level") { own.shop_level = Some(r.get("guild_shop_level").f().max(0.0) as usize); }
     own.token_bonus = r.get("guild_token_bonus").f();
+    own.monthly_gross = r.get("monthly_gross").f().max(0.0);
+    own.trade_privilege = r.get("trade_privilege").b();
     let held = r.get("team").arr();
     if !held.is_empty() {
         let mut team = Team { slot_lv: [1; 3], ..Default::default() };
@@ -140,6 +142,10 @@ fn apply(s: &mut State, input: &Json) {
     for (id, n) in input.get("inventory").obj() {
         if let Ok(id) = id.parse::<i64>() { s.inv.insert(id, n.f().max(0.0)); }
     }
+    s.monthly_gross = s.real.monthly_gross;
+    if s.have(330) >= 1.0 && !s.real.trade_privilege {
+        std::sync::Arc::make_mut(&mut s.real).trade_privilege = true;
+    }
     s.people_rev = stamp();
     s.relic_stats();
 }
@@ -149,8 +155,9 @@ fn apply(s: &mut State, input: &Json) {
 /// Output: {"model": the standard account this morning, "start": this account this morning, "days": [end of each day]}.
 pub fn guide_json(input: &str) -> String {
     let input = crate::json::parse(input);
-    let day = (input.get("day").f() as u32).clamp(1, 400);
-    let days = (input.get("days").f() as u32).clamp(1, 400);
+    let max_day = model().max_day();
+    let day = (input.get("day").f() as u32).clamp(1, max_day);
+    let days = (input.get("days").f() as u32).clamp(1, max_day);
     let policy = Policy::stored();
     let mut s = State::new_day1();
     s.monthly_pass = input.get("monthly_pass").b();
@@ -163,7 +170,13 @@ pub fn guide_json(input: &str) -> String {
     start += &format!(",\"parts\":{}}}", parts_json(&s));
     let (mut logged, mut bought) = (s.log.len(), s.history.len());
     let mut out = Vec::new();
-    play(s, days, &policy, |s| {
+    // the day each region was first entered, by its place in the model's list (0: already by the start)
+    let mut seen: Vec<bool> = s.entered.to_vec();
+    let mut regions: Vec<String> = seen.iter().enumerate().filter(|x| *x.1).map(|x| format!("[{},0]", x.0)).collect();
+    let end = play(s, days, &policy, |s| {
+        for (i, e) in s.entered.iter().enumerate() {
+            if *e && !seen[i] { seen[i] = true; regions.push(format!("[{i},{}]", s.day)); }
+        }
         let events = list(&s.log[logged..], |(_, _, t)| format!("\"{}\"", text(t)));
         let buys = list(&s.history[bought..], |(_, a)| format!("\"{a}\""));
         (logged, bought) = (s.log.len(), s.history.len());
@@ -176,5 +189,10 @@ pub fn guide_json(input: &str) -> String {
         if out.len() + 1 == days as usize { row += &format!(",\"parts\":{}", parts_json(s)); }
         out.push(format!("{row},\"events\":{events},\"buys\":{buys},\"why\":{why}}}"));
     });
-    format!("{{\"model\":{standard},\"start\":{start},\"days\":[{}]}}", out.join(","))
+    let ledger = end.ledger.iter().map(|((i, file, line, stretch, came), v)| {
+        let name = model().items.get(i).map_or_else(String::new, |n| text(n));
+        format!("[{i},\"{name}\",\"{}\",{line},{stretch},{},{v:.1}]", text(file), u8::from(*came))
+    }).collect::<Vec<_>>().join(",");
+    let flow = end.flow.iter().map(|(i, f)| format!("[{i},{:.1},{:.1}]", f.0, f.1)).collect::<Vec<_>>().join(",");
+    format!("{{\"model\":{standard},\"start\":{start},\"days\":[{}],\"ledger\":[{ledger}],\"flow\":[{flow}],\"regions\":[{}]}}", out.join(","), regions.join(","))
 }

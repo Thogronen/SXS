@@ -2,7 +2,7 @@
 Another class needs data only: its own spread in D['spr'] (spread.mjs -> spread_fit.py) and the class of the player; rolls (sec), sets (sw) and pieces (fam) are there for all four. Your gear is kept by gear_store.js, shared with every page.
 Room = the game's own painted forge (out/forge.png, ImgBg_Synthesis). Logic in forge.js. Character, worn pieces and backpack are examples; the arithmetic is the game's (gear_scaling.md section 0, checked on the user's staff, helmet and armor).
 What counts as best: spread.json, thousands of possible stat sheets fought against the same foes; an estimate. 4 pieces of a set: set_worth.json."""
-import released
+import core, released
 import csv, json, math, os, random, sqlite3
 from PIL import Image, ImageOps
 import p_setup as S, p_shrine as A, p_armory as G
@@ -29,6 +29,7 @@ CLS = [('Shushi', 20500, 24400), ('Xianzhe', 20500, 24900), ('Huwei', 20000, 234
 FAM = {101: ([1, 2], 601, 'Rubyheart Shard', [6, 8]), 103: ([3, 4], 602, 'Sakura Shard', [6, 10]), 104: ([5], 603, 'Thor Shard', None)}
 # the Nightmare dungeon whose shards make the pieces (facts GR005); Thor shards: no dungeon known
 FROM = {101: 'Aquorigin Shrine', 103: 'Hellhold'}
+import four_later
 FOUR = {1: 'Take 18% less damage while you have a shield', 2: 'Start every fight with a shield of 9.5% of your HP', 3: 'Deal 22% more damage to frozen or stunned enemies', 4: 'When you are hit: 15% chance of a Fire Ring around you', 5: 'When an enemy near you moves: 34% chance of a Thunder Strike'}
 GEMS = [('Ruby', 5000), ('Obsidian', 5100), ('Amethyst', 5200), ('Beryl', 5300), ('Sapphire', 5400), ('Moonstone', 5500), ('Citrine', 5600), ('Amber', 5700)]
 POS = {'Weapon': 0, 'SecondWeapon': 1, 'Helmet': 2, 'Clothes': 3, 'Boot': 4}
@@ -42,6 +43,12 @@ def room(th=''):
         sh.paste(ImageOps.mirror(im.crop((0, 0, 120, h))), (0, 0)); sh.paste(ImageOps.mirror(im.crop((1080, 0, 1200, h))), (1320, 0)); sh.crop((0, 78, 1440, 978)).save(o, quality=90, method=6)
     if th: import p_chest; return p_chest.moon(o, 'forge_room_night.webp')
     return url('forge_room.webp')
+
+
+def later(con):
+    """Website only: the sets above equipment level 100, {id: (name, what two pieces give)}. Two of them have no English name yet and go by the skill four pieces give."""
+    if not core.MODE.get('site'): return {}
+    return {i: ({31: 'Water Blast', 32: 'Scarecrow'}.get(i, n), {k: round(v * 1e4) for k, v in json.loads(p).items()}) for i, n, p in con.execute('select suit_id,name,stats2 from decoded_equip_suits where suit_id>6')}
 
 
 def data():
@@ -65,8 +72,8 @@ def data():
     spr = json.load(open(os.path.join(HERE, 'spread.json')))
     # sets: worth in percent of 2 and of 4 pieces per class and fight, the measuring error taken off (set_worth.mjs)
     sw = {c: {f: [[round(lo(SWO[f'2|{k}|{f}'][f'{n}|{s}'])[0], 1) for s in SETS] for n in (2, 4)] for f in ['packs', 'boss'] + [e[0] for e in EVENTS]} for c, (k, *_) in enumerate(CLS)}
-    avg = {k: other[(LV, k)] * 1.02 for k in ('ElementMaster', 'ElementResistance', 'KongFuResistance', 'CritRatePercent', 'CritPowerPercent', 'BlockPercent', 'BlockAvoidPercent')}; con2 = {int(a): json.loads(b) for a, b in con.execute('select UpgradeLevel,Items from TbEquipUpgradeMatInfo where UpgradeLevel between 50 and 101')}
-    res = [[r['equip_level'], r['prop'], r['value']] for r in json.load(open(released.path('sim_port/data/gear_curves.json')))['resonance'] if r['equip_level'] <= 100]
+    avg = {k: other[(LV, k)] * 1.02 for k in ('ElementMaster', 'ElementResistance', 'KongFuResistance', 'CritRatePercent', 'CritPowerPercent', 'BlockPercent', 'BlockAvoidPercent')}; con2 = {int(a): json.loads(b) for a, b in con.execute('select UpgradeLevel,Items from TbEquipUpgradeMatInfo where UpgradeLevel between 50 and 101')}; TOP = 250 if core.MODE.get('site') else 100
+    res = [[r['equip_level'], r['prop'], r['value']] for r in json.load(open(released.path('sim_port/data/gear_curves.json')))['resonance'] if r['equip_level'] <= TOP]
     # gems: which slots a kind fits, what it gives per tier 1-15, and what a certain merge to the next tier takes (facts GSUP008/009)
     gem = lambda i: (lambda pos, p: ([POS[x] for x in json.loads(pos)], json.loads(con.execute('select Props from TbEquipAttributesPropsInfo where Id=?', (p,)).fetchone()[0])[0]))(*con.execute('select InlayEquipPos,SpecialPropId from TbGemPartInfo where ClassId=?', (i,)).fetchone())
     gems = [dict(n=n, id=i, on=gem(i + 1)[0], v=[sorted([[k, v] for k, v in gem(i + r)[1].items()], key=lambda x: x[0] not in BASEP) for r in range(1, 16)]) for n, i in GEMS]
@@ -81,18 +88,45 @@ def data():
     ids = {p['id'] for q in pool for p in q} | {t['id'] for t in items} | {b + f for f in FAM for _, w, o in CLS for b in (w, o, 22000, 22500, 23000)}
     ry = {i: [[int(k), n] for k, n in json.loads(v or '{}').items()] for i, v in con.execute('select ClassId,RecycleReward from TbItemInfo where ClassId in (%s)' % ','.join(map(str, ids)))}
     unit = {i: p / n for i, p, n in con.execute('select ClassId,StandardPrice,TradeFixedCount from TbTradingPostItemInfo')}; shp = {i: unit[y[0][0]] for i, y in ry.items() if len(y) == 1 and y[0][0] in unit and y[0][1] == 20}
-    return dict(ry=ry, shp=shp, k20=k20, av=av, sec=sec, pool=pool, av2={k: other[(LV, k)] * 1.02 for k in ('Attack', 'MaxHp', 'Defence')}, mb=mb, gems=gems, gmg=gmg, inc=inc, fam=fam, four=FOUR, stats=STATS, basep=BASEP, base=base, rest=rest, items=items, worn=WORN, plus=PLUS, gem0=[dict(g=0, t=2), None, None, None, None], up=[0] + [up(p) for p in range(1, 101)], spr={0: spr}, avg=avg, kinds=kinds, minlv=MINLV, cv={c: {p: [round(cur[c, l, p], 2) for l in range(MINLV, 101)] for (c1, l1, p) in cur if c1 == c and l1 == 100 and p in keys} for c in {c for c, _, _ in cur}}, sw=sw, events=[[k, n, t, a, b, r] for k, n, t, _, _, a, b, r in EVENTS], also=ALSO, sets=SETS, slots=[s for s, _ in SLOT], cost={k: [v.get('41300', 0), v.get('41301', 0), v.get('1', 0)] for k, v in con2.items()}, res=res)
+    return dict(ry=ry, shp=shp, k20=k20, av=av, sec=sec, pool=pool, av2={k: other[(LV, k)] * 1.02 for k in ('Attack', 'MaxHp', 'Defence')}, mb=mb, gems=gems, gmg=gmg, inc=inc, fam=fam, four={**FOUR, **(four_later.FOUR if TOP > 100 else {})}, stats=STATS, basep=BASEP, base=base, rest=rest, items=items, worn=WORN, plus=PLUS, gem0=[dict(g=0, t=2), None, None, None, None], up=[0] + [up(p) for p in range(1, TOP + 1)], spr={0: spr}, avg=avg, kinds=kinds, minlv=MINLV, cv={c: {p: [round(cur[c, l, p], 2) for l in range(MINLV, 101)] for (c1, l1, p) in cur if c1 == c and l1 == 100 and p in keys} for c in {c for c, _, _ in cur}}, sw=sw, events=[[k, n, t, a, b, r] for k, n, t, _, _, a, b, r in EVENTS], also=ALSO, sets={**SETS, **later(con)}, slots=[s for s, _ in SLOT], cost={k: [v.get('41300', 0), v.get('41301', 0), v.get('1', 0)] for k, v in con2.items()}, res=res)
+
+
+
+def bags(): return json.load(open(os.path.join(HERE, 'gear_bags.json'), encoding='utf-8'))      # gear_bags.py
+def bag_ids(): return sorted({t['id'] for b in bags()['bags'] for t in b['items']} | {q['id'] for p in bags()['pool'] for s in p for q in s} | (__import__('newstart').gear_ids() if core.MODE.get('site') else set()))
+
+
+def more(D):
+    """The bags of the other classes, and the example bag of the Archmage in the form gear_store.js keeps."""
+    B = bags(); D['cv'] = {**{int(k): v for k, v in B.pop('cv').items()}, **D['cv']}; D['bags'] = B; D['bag0'] = bag0(D)
+    con = sqlite3.connect('file:' + released.path('data/sxs_public.db') + '?mode=ro', uri=True); D['ry'].update({i: [[int(k), n] for k, n in json.loads(v or '{}').items()] for i, v in con.execute('select ClassId,RecycleReward from TbItemInfo where ClassId in (%s)' % ','.join(map(str, bag_ids())))})
+    D['cost'].update({k: [v.get('41300', 0), v.get('41301', 0), v.get('1', 0)] for k, v in ((int(a), json.loads(b)) for a, b in con.execute('select UpgradeLevel,Items from TbEquipUpgradeMatInfo where UpgradeLevel<50'))}); D.pop('items'); return D
+
+
+def bag0(F): return dict(items=[{k: t[k] for k in ('id', 's', 'n', 'q', 'lv', 'set', 'mu', 'mu2', 'mc', 'cc', 'm', 'c', 'l')} for t in F['items']], worn=F['worn'], plus=list(F['plus']), gems=F['gem0'], weeks={}, mine=False)
 
 
 CSS = A.CSS[A.CSS.index('.sh *'):A.CSS.index('/* the stone wall */')] + open(os.path.join(HERE, 'forge.css'), encoding='utf-8').read()
 
 
-def page(th=''):
-    D = data(); D['art'] = {t['id']: G.art(t['id']) for t in D['items']}; D['art'].update({i: G.art(i) for f in D['fam'] for q in f['cid'] for i in q}); D['art'].update({p['id']: G.art(p['id']) for q in D['pool'] for p in q}); D['ga'] = [[S.trim(f"items/{g['id'] + t + 1}") for t in range(15)] for g in D['gems']]; D['sh'] = {f['sh']: S.trim(f"items/{f['sh']}") for f in D['fam']}; D['em'] = {k: S.trim(f'monsters/{m}') for k, _, _, m, *_ in EVENTS}; D['cls'] = S.P3.data()['isl'][ISL]['cls']; D['mat'] = [S.trim(f'items/{i}') for i in (41300, 41301, 1, 2)]; D['yi'] = {k: S.trim(f'items/{k}') for y in D['ry'].values() for k, _ in y}; css = S.images() + CSS.replace('ROOM', room(th)).replace('GFX', url('gear_fx.webp')).replace('BETTER', url('gear_better.png')).replace('SHIRT', url('wd_shirt.png')).replace('CHECK', url('game_check.png')).replace('HOLEON', url('hole_on.png')).replace('HOLEOFF', url('hole_off.png')).replace('F1', F1).replace('F2', F2)
+def page(th='', phone=False):
+    D = data(); more(D); D['art'] = {t['id']: G.art(t['id']) for t in D['bag0']['items']}; D['art'].update({i: G.art(i) for f in D['fam'] for q in f['cid'] for i in q}); D['art'].update({p['id']: G.art(p['id']) for q in D['pool'] for p in q}); D['ga'] = [[S.trim(f"items/{g['id'] + t + 1}") for t in range(15)] for g in D['gems']]; D['sh'] = {f['sh']: S.trim(f"items/{f['sh']}") for f in D['fam']}; D['em'] = {k: S.trim(f'monsters/{m}') for k, _, _, m, *_ in EVENTS}; D['cls'] = S.P3.data()['isl'][ISL]['cls']; D['clsn'] = [x['cls'] for x in S.P3.data()['isl']]; D['art'].update({i: G.art(i) for i in bag_ids()}); D['mat'] = [S.trim(f'items/{i}') for i in (41300, 41301, 1, 2)]; D['yi'] = {k: S.trim(f'items/{k}') for y in D['ry'].values() for k, _ in y}; css = S.images() + CSS.replace('ROOM', room(th)).replace('GFX', url('gear_fx.webp')).replace('BETTER', url('gear_better.png')).replace('SHIRT', url('wd_shirt.png')).replace('CHECK', url('game_check.png')).replace('HOLEON', url('hole_on.png')).replace('HOLEOFF', url('hole_off.png')).replace('F1', F1).replace('F2', F2)
     ic = lambda c, on='', t='': f'<div class="ic{" on" if on else ""}"><i class="im {c}"></i>{on and f"<span>{on}{t}</span>"}</div>'; I = S.P3.data()['isl']
     head = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a>' + '<span class="tb on">My gear</span>' + '<div class="en"><button data-add="1">Add gear</button></div></div><div>'
-            + ''.join(ic(f'ki{i}', I[i]['n'] if i == ISL else '', f'<small>Level {I[i]["cap"]}</small>') for i in range(8)) + '<u class="ln"></u>' + ''.join(f'<button class="ic cl" data-c="{i}" aria-label="{I[ISL]["cls"][i]}"><i class="im kem ke{ISL}{i}"></i><span>{I[ISL]["cls"][i]}</span></button>' for i in range(4)) + '<u class="ln"></u><div class="sg" id="sg"></div></div></div>')
-    return f'<style>{css}</style><div class="frg sh {th}">{head}<div class="stg" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'gear_store.js'), encoding='utf-8').read() + open(os.path.join(HERE, 'forge.js'), encoding='utf-8').read()
+            + ''.join(f'<button class="ic il" data-isl="{i}" title="{I[i]["n"]}" aria-label="{I[i]["n"]}"><i class="im ki{i}"></i><span>{I[i]["n"]}<small>Level {I[i]["cap"]}</small></span></button>' for i in range(8)) + '<u class="ln"></u>' + ''.join(f'<button class="ic cl" data-c="{i}" aria-label="{I[ISL]["cls"][i]}"><i class="im kem ke{ISL}{i}"></i><span>{I[ISL]["cls"][i]}</span></button>' for i in range(4)) + '<u class="ln"></u><div class="sg" id="sg"></div></div></div>')
+    if phone: return phone_page(th, css, D, I)
+    return f'<style>{css}</style><div class="frg sh {th}">{head}<div class="stg" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'gear_store.js'), encoding='utf-8').read() + open(os.path.join(HERE, 'forge.js'), encoding='utf-8').read().replace('//CORE', open(os.path.join(HERE, 'gear_core.js'), encoding='utf-8').read())
 
 
-BOARDS = [('Gear_Forge_L.dc.html', 'Gear · forge · day', page, 1440, 900), ('Gear_Forge_D.dc.html', 'Gear · forge · night', lambda: page('dk'), 1440, 900)]
+def phone_page(th, css, D, I):
+    """The forge on a phone (30 Dec, forge_phone.js and .css): same gear, goals and prices as the desktop page."""
+    import p_phonehome as P
+    rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read(); css += rd('forge_phone.css').replace('F1', F1).replace('F2', F2)
+    top = '<div class="tpp"><button class="wh" data-pk="1" aria-label="Island, class and fight"></button><button class="ad" data-add="1">Add gear</button></div>'
+    pick = ('<button class="vlp pkv" data-vx="1" aria-label="Close" tabindex="-1"></button><section class="pks"><h4>Island</h4><div class="op2">' + ''.join(f'<button class="il" data-isl="{i}" aria-label="{I[i]["n"]}"><i class="im ki{i}"></i><span>{I[i]["n"]}</span></button>' for i in range(8))
+            + '</div><h4>Class</h4><div class="op2">' + ''.join(f'<button class="cl" data-c="{i}" aria-label="{I[ISL]["cls"][i]}"><i class="im kem ke{ISL}{i}"></i><span>{I[ISL]["cls"][i]}</span></button>' for i in range(4)) + '</div><h4>Fight</h4><div class="sg"></div></section>')
+    js = rd('gear_store.js') + rd('forge.js').replace('//CORE', rd('gear_core.js')).replace('class Component extends', 'class Forge extends') + rd('forge_phone.js')
+    return f'<style>{css}{P.shell_css(th)}</style><div class="frg sh fh phf {th}"><div class="stg" ref="{{{{root}}}}"></div>{top}{pick}{P.rest("", "Gear_Phone", th)}</div><!--SCRIPT-->{P.FACEJS}const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + js
+
+
+BOARDS = [('Gear_Phone_L.dc.html', 'Gear · phone · day', lambda: page('', True), 390, 844), ('Gear_Phone_D.dc.html', 'Gear · phone · night', lambda: page('dk', True), 390, 844), ('Gear_Forge_L.dc.html', 'Gear · forge · day', page, 1440, 900), ('Gear_Forge_D.dc.html', 'Gear · forge · night', lambda: page('dk'), 1440, 900)]

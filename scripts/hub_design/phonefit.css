@@ -1,0 +1,29 @@
+
+/* any phone or tablet (phonefit.py): the page is --W by --H, 390 by 844 on the canvas */
+body{zoom:var(--k,1);background:#1f2a33}
+.fh.fh.fh{width:var(--W,390px)!important;height:var(--H,844px)!important;margin:0 auto}
+/* sheets never reach past the top of the screen */
+.fh.phf .up .mid,.fh.phf .pks{max-height:calc(var(--H,844px) - 128px)}.fh.phl .sht{max-height:calc(var(--H,844px) - 124px)}.fh.phl .crd{max-height:calc(var(--H,844px) - 132px)}.fh.phs .sht,.fh.phs .crd{max-height:calc(var(--H,844px) - 154px)}
+.fh.phy .crd.yus{height:min(660px,calc(var(--H,844px) - 132px));max-height:none}
+.fh .ps{max-height:calc(var(--H,844px) - 92px);overflow-y:auto;box-sizing:border-box}
+.fh.mph .mst.up{height:calc(var(--H,844px) - 186px)}.fh.mph .mst.up.ar{height:calc(var(--H,844px) - 244px)}.fh.mph .ydc{max-height:calc(var(--H,844px) - 244px)}
+/* scenes fill what is there */
+.fh.ppy canvas{height:calc(var(--H,844px) - 62px)}.fh.php .kc{width:100%;height:calc(var(--H,844px) - 62px)}
+.fh.phf .pgw{height:calc(var(--H,844px) - 400px)}
+.fh.phr .roof{background-size:100% 122px,auto}
+.fh.mph .ygd{background-size:calc(var(--W,390px)*1.0154) auto;background-position:0 calc(var(--W,390px)*-.718)}
+/* home: each line's picture grows with the line. --sy = its row in the strip sheet */
+.fh .pl{--rw:calc((var(--W,390px) - 16px)/374);background-size:calc(var(--rw)*374) auto!important;background-position:0 calc(var(--rw)*-40*var(--sy,0) - (var(--rw)*40 - 40px)/2)!important}
+/* the same things in the middle, whatever the width */
+.fh.phy .wl>.me2{left:calc(50% - 270px);transform:scale(var(--ys,.8))}.fh.phy .wl .you3{left:calc(50% - 80px)}
+.fh.phs .gd{left:calc(50% - 130px)!important}.fh.phf .rgw{left:calc((var(--W,390px) - 390px)/2)}
+/* short phones: the character makes room, the two round buttons stand side by side */
+.short .fh.phy .wl .trn{left:66px;top:204px}.short .fh.phy .me2 canvas,.wide .fh.phy .me2 canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
+.tiny .fh.phy .gsl{gap:4px;padding-bottom:60px}.tiny .fh.phy .gsl button{width:44px;height:44px}.tiny .fh.phy .gsl .im{width:34px;height:34px}.tiny .fh.phy .wl .wrd{top:200px}.tiny .fh.phy .wl .trn{top:200px}.tiny .fh.phy .gsl{translate:0 -14px}.tiny .fh.phy .gsl:first-child{translate:32px -14px}
+/* tablets: more in a row instead of more air */
+.wide .fh.phy .youb{width:470px;margin:0 auto}
+.wide .fh.phs{background-size:1900px auto!important;background-position:calc(var(--W)/2 - 1510px) -393px!important}
+.wide .fh.phs .four{left:calc(50% - 230px);right:calc(50% - 230px)}.wide .fh.phs .gx{grid-template-columns:repeat(6,1fr)}
+.wide .fh.phf{background-position:calc((var(--W) - 390px)/2 - 330px) -96px}
+.wide .fh.ph .shl{grid-template-columns:repeat(5,1fr)}.wide .fh.php .rsv{grid-template-columns:repeat(3,1fr)}.wide .fh.ppl .g3{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fh.php:before{background-position:calc(66px + (var(--W,390px) - 390px)/2) 0}

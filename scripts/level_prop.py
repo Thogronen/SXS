@@ -16,12 +16,18 @@ def raw():
         with open(p, "rb") as fh:
             if fh.read(4) == MAGIC:
                 return MAGIC + fh.read(), p
-    z = zipfile.ZipFile(os.path.join(ROOT, "apk_pull", "split_UnityDataAssetPack.apk"))
-    for n in z.namelist():
-        if n.startswith("assets/yoo/ConfigRawFile/") and z.getinfo(n).file_size > 10000:
-            with z.open(n) as fh:
-                if fh.read(4) == MAGIC:
-                    return MAGIC + fh.read(), "apk:" + n
+    apks = [
+        p for p in glob.glob(os.path.join(ROOT, "apk_pull", "*", "split_UnityDataAssetPack.apk"))
+        + [os.path.join(ROOT, "apk_pull", "split_UnityDataAssetPack.apk")]
+        if os.path.exists(p)
+    ]
+    for apk in sorted(apks, key=os.path.getmtime, reverse=True):
+        z = zipfile.ZipFile(apk)
+        for n in z.namelist():
+            if n.startswith("assets/yoo/ConfigRawFile/") and z.getinfo(n).file_size > 10000:
+                with z.open(n) as fh:
+                    if fh.read(4) == MAGIC:
+                        return MAGIC + fh.read(), f"{os.path.relpath(apk, ROOT)}:{n}"
     raise FileNotFoundError("no level_prop file found")
 
 
@@ -73,8 +79,23 @@ def load():
 
 
 if __name__ == "__main__":
+    import csv
     new = load()
-    print("from", raw()[1])
+    src = raw()[1]
+    print("from", src)
+    if "--write-csv" in sys.argv:
+        out_path = os.path.join(ROOT, "data", "level_props.csv")
+        rows = 0
+        with open(out_path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["class_id", "level", "prop", "value_raw", "value_scaled_if_float"])
+            for (cid, lv) in sorted(new.keys()):
+                for prop, v in sorted(new[(cid, lv)].items()):
+                    if v:
+                        w.writerow([cid, lv, prop, v, v / 10000.0])
+                        rows += 1
+        print(f"wrote {out_path}: {len({c for c, _ in new})} curves, {len(new)} (curve, level) rows, {rows} csv rows")
+        sys.exit(0)
     old = {}
     with open(os.path.join(ROOT, "data", "level_props.csv"), encoding="utf-8") as fh:
         next(fh)

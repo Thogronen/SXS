@@ -19,11 +19,12 @@ const shutF = (isl, f) => !isl && f === 3;
 class Component extends DCLogic {
   constructor(props) {
     super(props); this.trv = null; this.trk = '';
-    const own = {}; own[id('Terragon')] = 1; own[id('Kels')] = 2; own[id('Armopi')] = 1; own[id('Falko')] = 0; own[id('Boaro')] = 1; own[id('Mandragora')] = 0;
+    const own = {}; own[id('Terragon')] = 1; own[id('Kels')] = 2; own[id('Armopi')] = 1; own[id('Falko')] = 0; own[id('Boaro')] = 1; own[id('Mandragora')] = 0; for (const n of ['Cabbage Dog', 'Herbote', 'Sylvaerie', 'Zeioletus']) own[id(n)] = 1;      // the same ten as on the profile (p_setup.OWN)
     const done = {}; const fill = (n, k) => { const p = P[id(n)]; done[p.id] = {}; D.trees[p.t][1].slice(0, k).forEach(x => { done[p.id][x[0]] = 10; }); };
     fill('Terragon', 6); fill('Kels', 3);
     this.state = { tab: 0, isl: 1, cls: 0, f: 0, ev: 0, pet: null, slot: null, pv: null, up: null, nd: null, pg: null, hist: [], full: false, line: null, lv: [62, 58, 50, 50], own, done, bagOpen: false, got: {}, haul: false, busy: false, view: 1, edit: false, snap: null, mine: false, hop: 0,
       bag: { 1502: 20, 1501: 35, 1500: 120, 1540: 60, 1541: 4, 1542: 0, 1550: 48, 1551: 5, 1552: 0, 1530: 30, 1531: 0, 1532: 0 } };
+    const q = +(/pet=(\d+)/.exec(location.hash) || [])[1]; if (P[q]) this.state.pet = q;      // a link to one pet (from your profile)
   }
   // fight value of a pet: [faster %, longer %, score], at the colour it comes with, or at yours
   // an event has its own monsters, and only damage counts there
@@ -45,7 +46,7 @@ class Component extends DCLogic {
     let left = ids.filter(x => x !== out[0]).sort(byR); const got = new Set([P[out[0]].t]), rest = [];
     left.forEach(x => { if (!got.has(P[x].t)) { got.add(P[x].t); rest.push(x); } });
     left.filter(x => !rest.includes(x)).forEach(x => rest.push(x));
-    return out.concat(rest.slice(0, 3).sort(byR));
+    return out.concat(rest.slice(0, 3));      // the order of the profile, so a pet has the level of the same place on both pages
   }
   lineup() { const s = this.state; return s.line || this.auto(s.isl, s.cls); }
   put(k, pid) { const l = this.lineup().slice(), o = l.indexOf(pid); if (o >= 0) l[o] = l[k]; l[k] = pid; this.setState({ line: l, slot: null }); }
@@ -61,13 +62,14 @@ class Component extends DCLogic {
   componentDidUpdate() { this.aim(); }
   // the table: every prize you can get, grey until you got it
   haulT(got) {
+    const sum = petSum(got);
     const n = Object.values(got).reduce((a, b) => a + b, 0), say = n + (n === 1 ? ' summon' : ' summons');
     return { pulled: n, hasGot: n > 0, pullT: say, haulH: n ? 'Results in ' + say : 'Results',
-      odds: D.odds.map((o, i) => { const c = PRIZE[i][2].reduce((a, k) => a + (got[k] || 0), 0); return { n: o[0], v: o[1], g: n ? String(c) : '', cls: c ? 'hv' : '', items: PRIZE[i][2].map(k => { const q = SUM.fx[k], z = 46 / 120, g = got[k] || 0; return { t: D.pz[k] + (g ? ', ' + g + (g === 1 ? ' time' : ' times') : ''), cls: 'hi' + (g ? ' hv' : ''), g: g ? '\u00d7' + g : '', bg: `background-position:${-(q[0] + 4) * z}px ${-(q[1] + 4) * z}px` }; }) }; }) };
+      odds: D.odds.map((o, i) => { const c = PRIZE[i][2].reduce((a, k) => a + (got[k] || 0), 0); return { n: o[0], v: o[1], g: n ? String(c) : '', cls: c ? 'hv' : '', items: PRIZE[i][2].map(k => { const q = SUM.fx[k], z = 46 / 120, g = got[k] || 0, S = k >= 1600 && k < 1700 ? petAt(k, sum[k] || 0) : null, bg = `background-position:${-(q[0] + 4) * z}px ${-(q[1] + 4) * z}px`; if (S) return { t: D.pz[k] + (S.r < 0 ? '' : ', ' + RANKS[S.r]), cls: 'hi' + (S.r < 0 ? '' : ' hv'), g: sum[k] && S.need ? S.left + '/' + S.need : '', bg, dt: S.r < 0 ? '' : (c0 => { const m = 6 - c0; return `width:${m * 8 + 6}px;background-image:` + Array.from({ length: m }, (_, i) => `radial-gradient(circle at ${7 + i * 8}px 6px,${c0 + i <= S.r ? RKC[c0 + i] : '#6a6d74'} 2.6px,transparent 3.2px)`).join(',') })(P[k].c0) }; return { t: D.pz[k] + (g ? ', ' + g + (g === 1 ? ' time' : ' times') : ''), cls: 'hi' + (g ? ' hv' : ''), g: g ? '\u00d7' + g : '', bg }; }) }; }) };
   }
   componentWillUnmount() { this.stopHold(); if (this.kick) this.kick.stop(); }
   // the summon scene draws itself; it only reports what you got and when the buttons may come back
-  scene = cv => { if (this.kick) { this.kick.stop(); this.kick = null; } if (cv) this.kick = new Kick(cv, @NIGHT, m => { if (m.all) { const g = { ...this.state.got }; m.all.forEach(k => { g[k] = (g[k] || 0) + 1; }); this.state.got = g; this.setState({ got: g, busy: false }); } else if (m.home) this.setState({ hop: this.state.hop === 1 ? 2 : 1 }); else if (m.got) { const g = { ...this.state.got }; g[m.got] = (g[m.got] || 0) + 1; this.state.got = g; this.setState({ got: g }); } else this.setState({ busy: m.busy }); }); }
+  scene = cv => { if (this.kick) { this.kick.stop(); this.kick = null; } if (cv) this.kick = new Kick(cv, @NIGHT, m => { if (m.all) { const g = { ...this.state.got }; m.all.forEach(k => { g[k] = (g[k] || 0) + 1; }); this.state.got = g; this.setState({ got: g, busy: false }); } else if (m.home) this.setState({ hop: this.state.hop === 1 ? 2 : 1 }); else if (m.got) { const g = { ...this.state.got }; g[m.got] = (g[m.got] || 0) + 1; this.state.got = g; this.setState({ got: g }); } else this.setState({ busy: m.busy }); }); if (cv) this.kick.sum = petSum(this.state.got); }
   // aptitude: a point needs every point before it (and every earlier page) to be full. Lowering one empties what comes after it.
   links(t) { if (!this.LK) this.LK = {}; if (!this.LK[t]) { const by = {}, prev = {}; Object.entries(D.trees[t]).forEach(([pg, xs]) => xs.forEach(x => { by[x[0]] = { x, pg: +pg }; x[4].forEach(n => { (prev[n] = prev[n] || []).push(x[0]); }); })); this.LK[t] = { by, prev }; } return this.LK[t]; }
   setNode(pid, n, v) {
@@ -120,7 +122,7 @@ class Component extends DCLogic {
       islands: D.isl.map(x => ({ n: x.n, max: 'max ' + x.cap, im: 'ki' + x.i, cls: x.i === s.isl ? 'on' : '', go: () => this.setState({ isl: x.i, f: shutF(x.i, s.f) ? 0 : s.f, pg: s.tab === 1 ? this.pgNow : null, nd: null }) })), showIsl: s.tab !== 2, views: VIEWS.map((n, v) => ({ n, cls: v === s.view ? 'on' : '', go: set({ view: v, snap: s.edit ? { own: s.own } : null }) })), edit: s.edit, canEdit: s.tab === 0 && !s.edit && s.slot === null && s.pet === null, notEdit: !s.edit, canMine: !s.edit && s.slot === null, mineCls: 'otg' + (s.mine ? ' on' : ''), minePr: String(s.mine), flipMine: set({ mine: !s.mine }), stop: () => this.stopHold(), ed: s.tab === 2 ? 'smn' : s.edit ? 'ed' : '', startEdit: set({ tab: 0, pet: null, slot: null, edit: true, snap: { own: s.own } }), stopEdit: set({ edit: false, snap: null }),
       fights: FIGHT.map((n, f) => ({ n, tip: shutF(s.isl, f) ? 'Opens on Cinder Ridge' : '', cls: shutF(s.isl, f) ? 'shut' : f === s.f ? 'on' : '', go: shutF(s.isl, f) ? () => {} : set({ f, snap: s.edit ? { own: s.own } : null }) })),
       isList: s.tab === 0 && s.pet === null && s.slot === null, isPet: s.tab === 0 && s.pet !== null, isSlot: s.tab === 0 && s.slot !== null, isUp: s.tab === 1, isSummon: s.tab === 2, toList: set(home),
-      scene: this.scene, skip: () => { if (this.kick) this.kick.skip(); }, one: () => { if (this.kick) this.kick.pull(1); }, ten: () => { if (this.kick) this.kick.pull(10); }, hundred: () => { if (this.kick) this.kick.pull(100); }, sumb: 'sumb' + (s.busy ? ' off' : ''), sback: 'sbk' + (s.busy ? ' off' : ''), hbtn: 'hbt' + (s.busy ? ' wait' : '') + (s.hop ? ' hop' + s.hop : ''), haul: s.haul && !s.busy, openHaul: () => { if (!this.state.busy) this.setState({ haul: true }); }, shutHaul: set({ haul: false }), stay: e => { if (e && e.stopPropagation) e.stopPropagation(); }, again: () => { this.state.got = {}; this.setState({ got: this.state.got }); },
+      scene: this.scene, skip: () => { if (this.kick) this.kick.skip(); }, one: () => { if (this.kick) this.kick.pull(1); }, ten: () => { if (this.kick) this.kick.pull(10); }, hundred: () => { if (this.kick) this.kick.pull(100); }, sumb: 'sumb' + (s.busy ? ' off' : ''), sback: 'sbk' + (s.busy ? ' off' : ''), hbtn: 'hbt' + (s.busy ? ' wait' : '') + (s.hop ? ' hop' + s.hop : ''), haul: s.haul && !s.busy, openHaul: () => { if (!this.state.busy) this.setState({ haul: true }); }, shutHaul: set({ haul: false }), stay: e => { if (e && e.stopPropagation) e.stopPropagation(); }, again: () => { if (this.kick) this.kick.sum = {}; this.state.got = {}; this.setState({ got: this.state.got }); },
       ...this.haulT(s.got),
       bands: [], events: [], later: [], hasLater: false, hasEvents: false, none: false, d: {}, sl: {}, ups: [], u: {}
     };

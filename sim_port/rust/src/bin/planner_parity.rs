@@ -29,7 +29,7 @@ fn main() {
         let p = power(&b);
         check(p == c.get("power").f(), format!("case {i} power: rust {p} python {}", c.get("power").f()));
         let (stats, loadout) = account(&b);
-        let want = c.get("stats").fmap();
+        let want = c.get("stats").bmap();
         let mut keys: Vec<&String> = stats.keys().chain(want.keys()).collect();
         keys.sort();
         keys.dedup();
@@ -55,7 +55,7 @@ fn main() {
         let pairs = |k: &str, x: f64| -> Vec<(i64, f64)> { c.get(k).obj().iter().map(|(a, v)| (a.parse().unwrap(), v.f() * x)).collect() };
         let maps: Vec<i64> = c.get("maps").arr().iter().map(|x| x.f() as i64).collect();
         let got = relics(&pairs("badges", 10.0), &maps, &pairs("sand", 1.0));
-        let want = c.get("stats").fmap();
+        let want = c.get("stats").bmap();
         check(close(got.1, c.get("total").f()) && close(got.2, c.get("exp").f()) && want.len() == got.0.len()
             && want.iter().all(|(k, v)| close(got.0.get(k).copied().unwrap_or(0.0), *v)), format!("relic case {i}: rust {} python {}", got.1, c.get("total").f()));
     }

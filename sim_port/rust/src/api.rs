@@ -63,15 +63,15 @@ impl Api {
                 let rel: Vec<Relic> = r.get("relics").arr().iter().map(|x| Relic { id: 0, name: String::new(), q: String::new(), el: String::new(), pools: String::new(),
                     stats: x.get("stats").obj().iter().map(|(k, v)| (k.clone(), v.f())).collect() }).collect();
                 let refs: Vec<&Relic> = rel.iter().collect();
-                stats_json(&self.gm.with_relics(&r.get("stats").fmap(), &r.get("eff").fmap(), &refs))
+                stats_json(&self.gm.with_relics(&r.get("stats").bmap(), &r.get("eff").bmap(), &refs))
             }
             "ttkttd" => {      // {cls, stats, pvp, fight:{boss,level,team}|{opp:{cls,stats}}, skills:[ids]|null}
                 let cls = r.get("cls").s(); let pvp = r.get("pvp").b(); let f = r.get("fight");
-                let spec = if pvp { Spec::Pvp { cls: f.get("cls").s().to_string(), stats: f.get("stats").fmap(),
+                let spec = if pvp { Spec::Pvp { cls: f.get("cls").s().to_string(), stats: f.get("stats").bmap(),
                     skills: if f.get("skills").is_null() { None } else { Some(self.gm.skills_by_ids(&f.get("skills").arr().iter().map(|x| x.f() as i64).collect::<Vec<_>>())) } } }
                     else { self.gm.stage(f.get("boss").f() as i64, if f.get("level").is_null() { None } else { Some(f.get("level").f()) }, f.get("team").b()) };
                 let sk = if r.get("skills").is_null() { None } else { Some(self.gm.skills_by_ids(&r.get("skills").arr().iter().map(|x| x.f() as i64).collect::<Vec<_>>())) };
-                let (k, d) = self.gm.ttk_ttd(cls, &r.get("stats").fmap(), &spec, pvp, sk.as_deref());
+                let (k, d) = self.gm.ttk_ttd(cls, &r.get("stats").bmap(), &spec, pvp, sk.as_deref());
                 format!("[{},{}]", num(k), num(d))
             }
             "petrun" => self.petrun(&r),
@@ -86,11 +86,11 @@ impl Api {
     /// -> [[ttk,ttd] per fight] for "pet", or a list of those for "pets". Planner patches are on during the call.
     fn petrun(&mut self, r: &Json) -> String {
         use crate::pets::PetCfg;
-        let cls = r.get("cls").s().to_string(); let stats = r.get("stats").fmap();
+        let cls = r.get("cls").s().to_string(); let stats = r.get("stats").bmap();
         let stages = self.gm.pve_stages();
         let specs: Vec<Spec> = r.get("fights").arr().iter().map(|f| if f.has("opp") {
                 let oc = f.get("opp").s().to_string();
-                let st = if f.has("stats") { f.get("stats").fmap() } else { self.gm.character(&oc).0 };
+                let st = if f.has("stats") { f.get("stats").bmap() } else { self.gm.character(&oc).0 };
                 Spec::Pvp { cls: oc, stats: st, skills: None }
             } else if f.has("stage") {
                 let n = f.get("stage").s(); let i = stages.iter().position(|s| s.0 == n).unwrap_or_else(|| panic!("stage {}", n));

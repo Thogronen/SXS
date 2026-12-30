@@ -1,6 +1,6 @@
 //! Where resources come from and what they buy: shops, Vault, Trading Post, gear sources, mop-up tools,
 //! daily map nodes, achievements, dishes.
-use crate::account::gear_piece;
+use crate::account::{gear_piece, gear_slots, other_lines};
 use crate::val::{omap_obj, pysum, OMap, Val};
 use crate::world::*;
 use crate::{arr, obj};
@@ -278,7 +278,8 @@ pub fn market(w: &World) -> Val {
     obj! {"items" => items, "tax" => tax}
 }
 
-/// Daily award at rank 51-100 and the weekly Arena shop's fixed lines.
+/// Daily award at rank 51-100, the weekly Arena shop's fixed lines, and its groups that show a few goods of many:
+/// how many a week, and each good with its weight and the island it asks for.
 pub fn arena(w: &World) -> Val {
     let awards = w.d.t("TbArenaDailyAwardInfo");
     let award = awards
@@ -289,8 +290,9 @@ pub fn arena(w: &World) -> Val {
         .get("Award");
     let (group_t, goods_t) = (w.d.t("TbShopGoodsGroupInfo"), w.d.t("TbShopGoodsInfo"));
     let shop_t = w.d.t("TbShopInfo");
-    let mut goods = Vec::new();
-    for g in shop_t.one("Id", 30i64).get("GroupIdList").arr() {
+    let (mut goods, mut drawn) = (Vec::new(), Vec::new());
+    let shop = shop_t.one("Id", 30i64);
+    for (g, shown) in shop.get("GroupIdList").arr().iter().zip(shop.get("GroupRandomCounts").arr()) {
         let lines = group_t.one("GroupId", g).get("ShopGoodsList").arr();
         if lines.len() == 1 {
             for x in goods_t.by("Id", &lines[0]) {
@@ -299,9 +301,20 @@ pub fn arena(w: &World) -> Val {
                     goods.push(arr![x.get("ItemId"), x.get("Count"), x.get("OriginalPrice"), or_999(stock, stock.f() < 0.0)]);
                 }
             }
+        } else {
+            let of: Vec<Val> = lines.iter().flat_map(|l| goods_t.by("Id", l)).filter(|x| x.get("Currency").i() == 7)
+                .map(|x| arr![x.get("ItemId"), x.get("Count"), x.get("OriginalPrice"), x.get("Weight"), x.get("Condition").get("MapClassId").i()])
+                .collect();
+            if !of.is_empty() { drawn.push(obj! {"shown" => shown.clone(), "goods" => of}); }
         }
     }
-    obj! {"daily" => pairs(award), "goods" => goods}
+    if w.parity { return obj! {"daily" => pairs(award), "goods" => goods}; }
+    let set = w.d.t("TbGameSettings").rows[0].get("ArenaSetting").clone();
+    obj! {"daily" => pairs(award), "goods" => goods, "drawn" => drawn,
+        // the ticket a challenge takes (more of them: TbQuickBuyInfo), the free ones a day, what a lost and a won one pay
+        "ticket" => set.get("ChallengeCountId").clone(),
+        "free" => set.get("InitChallengeCount").clone(), "lose" => set.get("AttackLoseCoinReward").clone(), "win" => set.get("AttackWinCoinReward").clone(),
+        "coin" => set.get("CoinId").clone()}
 }
 
 struct Goods {
@@ -321,7 +334,7 @@ fn groups(w: &World) -> HashMap<i64, (Val, Val)> {
         .collect()
 }
 
-/// The general shop: what one stock holds on average at each sub-rank, and the refresh prices.
+/// The general shop: what one stock holds on average at each sub-rank, at the mean of each line's discounts, and the refresh prices.
 pub fn general_shop(w: &World) -> Val {
     let shop_t = w.d.t("TbShopInfo");
     let shop = shop_t.one("Id", crate::table_rules::general_shop_id(w));
@@ -331,7 +344,7 @@ pub fn general_shop(w: &World) -> Val {
             goods.insert(r.get("Id").i(), Goods {
                 item: r.get("ItemId").clone(),
                 n: r.get("Count").clone(),
-                price: r.get("OriginalPrice").clone(),
+                price: if w.parity { r.get("OriginalPrice").clone() } else { Val::from(discounted(w, r.get("Id"), r.get("OriginalPrice"))) },
                 weight: r.get("Weight").f(),
                 cond: r.get("Condition").clone(),
             });
@@ -346,40 +359,51 @@ pub fn general_shop(w: &World) -> Val {
         groups: &'a HashMap<i64, (Val, Val)>,
         index: &'a dyn Fn(&Val) -> usize,
     }
-    fn expect(cx: &Cx, gid: i64, at: usize, share: f64, out: &mut OMap<i64, [f64; 2]>) {
+    fn expect(cx: &Cx, gid: i64, at: usize, share: f64, out: &mut OMap<i64, [f64; 2]>, lots: &mut OMap<i64, f64>) {
         let (weights, list) = &cx.groups[&gid];
         if !weights.obj().is_empty() {
             let total = pysum(weights.values()).f();
             for (sub, w) in weights.obj() {
-                expect(cx, sub.parse().unwrap(), at, share * w.f() / total, out);
+                expect(cx, sub.parse().unwrap(), at, share * w.f() / total, out, lots);
             }
             return;
         }
-        let here: Vec<&Goods> = flat_goods(list)
-            .filter_map(|x| cx.goods.get(&x.i()))
-            .filter(|g| {
+        let here: Vec<(i64, &Goods)> = flat_goods(list)
+            .filter_map(|x| cx.goods.get(&x.i()).map(|g| (x.i(), g)))
+            .filter(|(_, g)| {
                 let (lo, hi) = (g.cond.get("From"), g.cond.get("To"));
                 (lo.is_null() || (cx.index)(lo) <= at) && (hi.is_null() || at <= (cx.index)(hi))
             })
             .collect();
-        let total: f64 = here.iter().map(|g| g.weight).sum();
-        for g in here {
+        let total: f64 = here.iter().map(|(_, g)| g.weight).sum();
+        for (id, g) in here {
+            *lots.entry(id, || 0.0) += share * g.weight / total;
             let o = out.entry(g.item.i(), || [0.0, 0.0]);
             o[0] += share * g.weight / total * g.n.f();
             o[1] += share * g.weight / total * g.price.f();
         }
     }
     let cx = Cx { goods: &goods, groups: &groups, index: &index };
-    let offers: Vec<Val> = (0..order.len())
-        .map(|at| {
-            let mut out = OMap::new();
-            for (gid, n) in shop.get("GroupIdList").arr().iter().zip(shop.get("GroupRandomCounts").arr()) {
-                expect(&cx, gid.i(), at, n.f(), &mut out);
-            }
-            Val::Arr(out.sorted().iter().map(|(i, v)| arr![**i, v[0], v[1]]).collect())
-        })
-        .collect();
-    obj! {"offers" => offers, "refresh" => shop.get("RefreshPriceBase")}
+    // lots: each single lot a shelf can show at a rank, [item, count, price before the discount, how many a shelf shows on average, discounts]
+    let (table, off_t) = (w.d.t("TbShopGoodsInfo"), w.d.t("TbShopGoodsPriceOffInfo"));
+    let mut offers = Vec::new();
+    let mut lots = Vec::new();
+    for at in 0..order.len() {
+        let (mut out, mut shelf) = (OMap::new(), OMap::new());
+        for (gid, n) in shop.get("GroupIdList").arr().iter().zip(shop.get("GroupRandomCounts").arr()) {
+            expect(&cx, gid.i(), at, n.f(), &mut out, &mut shelf);
+        }
+        offers.push(Val::Arr(out.sorted().iter().map(|(i, v)| arr![**i, v[0], v[1]]).collect()));
+        lots.push(Val::Arr(shelf.sorted().iter().map(|(id, chance)| {
+            let g = table.one("Id", **id);
+            let off = off_t.first("Id", g.get("Id")).map(|o| o.get("PriceOffList").clone()).unwrap_or_else(|| Val::Arr(vec![Val::Int(1)]));
+            arr![g.get("ItemId"), g.get("Count"), g.get("OriginalPrice"), **chance, off]
+        }).collect()));
+    }
+    if w.parity {
+        return obj! {"offers" => offers, "refresh" => shop.get("RefreshPriceBase")};
+    }
+    obj! {"offers" => offers, "refresh" => shop.get("RefreshPriceBase"), "lots" => lots}
 }
 
 /// Every Dawnium offer of the daily shop (2), the travelling merchant (51) and quick buy.
@@ -473,8 +497,8 @@ fn home_visit_offers(w: &World, out: &mut Vec<Val>) {
 }
 
 // ---------------------------------------------------------------- gear sources
-/// A random equipment pool: [slot index, piece, share of one drop] for the planner's class.
-fn gear_pool(w: &World, pool: &Val) -> Vec<(usize, Val, f64)> {
+/// A random equipment pool: [slot index, piece, share of one drop] for a class that wears these types (`account::gear_slots`).
+fn gear_pool(w: &World, pool: &Val, slots: &[String]) -> Vec<(usize, Val, f64)> {
     let t = w.d.t("TbRandomRewardInfo");
     let row = t.one("Id", pool);
     let ids = row.get("IdList").arr();
@@ -490,7 +514,7 @@ fn gear_pool(w: &World, pool: &Val) -> Vec<(usize, Val, f64)> {
             continue;
         }
         let (piece, itype) = gear_piece(w, cid.i());
-        if let Some(slot) = GEAR_SLOTS.iter().position(|s| *s == itype) {
+        if let Some(slot) = slots.iter().position(|s| *s == itype) {
             out.push((slot, piece, wt.f() / total));
         }
     }
@@ -567,19 +591,77 @@ fn run_materials(w: &World, room: &Val, seen: &mut HashMap<i64, Vec<(i64, f64)>>
     v
 }
 
+/// What the rooms of one dungeon run pay on average, each branch taken equally often: ore and the melt-down of the piece every
+/// monster room drops; what changes when each of those pieces ascends to the next quality (C: PlayerDailyDungeonSupriseRewardResponse,
+/// the rule a room names and the one that takes its place), and how many of them ascend to a Mythic.
+fn run_rooms(w: &World, room: &Val, difficulty: &str, seen: &mut HashMap<i64, (OMap<String, f64>, OMap<String, f64>, f64)>) -> (OMap<String, f64>, OMap<String, f64>, f64) {
+    if let Some(v) = seen.get(&room.i()) {
+        return v.clone();
+    }
+    let (mut got, mut up, mut mythic): (OMap<String, f64>, OMap<String, f64>, f64) = (OMap::new(), OMap::new(), 0.0);
+    if let Some(row) = w.d.t("TbDailyDungeonRoomInfo").first("RoomId", room) {
+        // every class has a row of its own; they pay pools of the same quality and level
+        let of = |rule: &Val| w.d.t("TbRewardRuleInfo").first("Id", rule).map(|r| (r.get("IdList").at(0).clone(), r.get("CountList").at(0).f()));
+        for rules in row.get("DifficultySurpriseAwardRulesDict").get(difficulty).values() {
+            let rules = rules.arr();
+            let Some((item, n)) = rules.first().and_then(&of) else { continue };
+            let pool = w.d.t("TbRandomRewardInfo").first("Id", &item).is_some();
+            let base = if pool { melt_pool(w, &item) } else { let mut one = OMap::new(); *one.entry(item.key(), || 0.0) += 1.0; one };
+            for (i, x) in base.iter() {
+                *got.entry(i.clone(), || 0.0) += x * n;
+            }
+            let Some((better, k)) = rules.get(1).and_then(&of) else { continue };
+            for (i, x) in base.iter() {
+                *up.entry(i.clone(), || 0.0) -= x * n;
+            }
+            if w.d.t("TbItemInfo").first("ClassId", &better).is_some_and(|x| x.get("Quality").s() == "Gold") {
+                mythic += k;
+            } else {
+                for (i, x) in melt_pool(w, &better).iter() {
+                    *up.entry(i.clone(), || 0.0) += x * k;
+                }
+            }
+        }
+        let next = row.get("NextRoomIdList").arr();
+        for r in next {
+            let (a, b, c) = run_rooms(w, r, difficulty, seen);
+            let share = 1.0 / next.len() as f64;
+            for (i, x) in a.iter() { *got.entry(i.clone(), || 0.0) += x * share; }
+            for (i, x) in b.iter() { *up.entry(i.clone(), || 0.0) += x * share; }
+            mythic += c * share;
+        }
+    }
+    let v = (got, up, mythic);
+    seen.insert(room.i(), v.clone());
+    v
+}
+
 pub fn gear_sources(w: &World) -> Val {
     let hang_t = w.d.t("TbHangUpRewardInfo");
     let hang = hang_t.one("Id", 2i64);
     let (mut afk, mut melt): (OMap<String, Val>, OMap<String, Val>) = (OMap::new(), OMap::new());
     let rule_t = w.d.t("TbRewardRuleInfo");
+    // rank and class a row asks, itself or through condition ids. The client takes the first row in Order that holds
+    // (RewardRuleInfoParser.Get): the rows of a class come first, so the ones without a class are never reached
+    let conds = w.d.t("TbConditionInfo");
     for r in rule_t.by("Id", hang.get("RewardRuleId")) {
         let cond = or_json(r.get("Condition"), "{}");
-        let sub = cond.get("SubRank");
-        if !sub.truthy() {
-            continue;
+        let parts: Vec<Val> = match cond.get("Ids").arr() {
+            [] => vec![cond],
+            ids => ids.iter().map(|i| or_json(conds.one("ClassId", i.clone()).get("Condition"), "{}")).collect(),
+        };
+        let (mut sub, mut class) = (Val::Null, Val::Null);
+        for c in &parts {
+            if c.get("SubRank").truthy() { sub = c.get("SubRank").clone(); }
+            else if c.get("Profession").truthy() { class = c.get("Profession").clone(); }
+            else { panic!("Bed gear: a condition that is neither a rank nor a class: {}", r.get("Condition").key()); }
         }
+        assert!(sub.truthy(), "Bed gear: a row without a rank");
+        if !class.truthy() { continue; }
+        let key = format!("{}|{}", class.key(), sub.key());
         let weights = r.get("WeightList").arr();
         let total = pysum(weights).f();
+        let slots = gear_slots(w, class.s());
         let mut drops: Vec<Val> = Vec::new();
         let mut ore: OMap<String, f64> = OMap::new();
         for (pool, wt) in r.get("IdList").arr().iter().zip(weights) {
@@ -589,10 +671,10 @@ pub fn gear_sources(w: &World) -> Val {
             for (item, &n) in melt_pool(w, pool).iter() {
                 *ore.entry(item.clone(), || 0.0) += n * wt.f() / total;
             }
-            drops.extend(gear_pool(w, pool).into_iter().map(|(s, p, share)| arr![s, p, share * wt.f() / total]));
+            drops.extend(gear_pool(w, pool, &slots).into_iter().map(|(s, p, share)| arr![s, p, share * wt.f() / total]));
         }
-        afk.set(sub.key(), Val::Arr(drops));
-        melt.set(sub.key(), omap_obj(&ore));
+        afk.set(key.clone(), Val::Arr(drops));
+        melt.set(key, omap_obj(&ore));
     }
 
     let settings = w.d.t("TbGameSettings");
@@ -614,13 +696,17 @@ pub fn gear_sources(w: &World) -> Val {
                 continue;
             }
             let Some(need) = merges.first("Id", &ids[1]) else { continue };
-            let mut pieces: Vec<Option<Val>> = vec![None; GEAR_SLOTS.len()];
-            for cid in need.get("EquipIdList").arr() {
-                let (piece, itype) = gear_piece(w, cid.i());
-                if let Some(slot) = GEAR_SLOTS.iter().position(|s| *s == itype) {
-                    pieces[slot] = Some(piece);
+            let set_of = |slots: &[String]| -> Vec<Option<Val>> {
+                let mut pieces: Vec<Option<Val>> = vec![None; slots.len()];
+                for cid in need.get("EquipIdList").arr() {
+                    let (piece, itype) = gear_piece(w, cid.i());
+                    if let Some(slot) = slots.iter().position(|s| *s == itype) {
+                        pieces[slot] = Some(piece);
+                    }
                 }
-            }
+                pieces
+            };
+            let pieces = set_of(&gear_slots(w, "Shushi"));
             let p = weights[0].f() / pysum(weights).f();
             let each = p * counts[0].f() + (1.0 - p) * counts[1].f() / need.get("PieceMergeCount").f();
             if pieces.iter().all(|x| x.is_some()) {
@@ -637,12 +723,55 @@ pub fn gear_sources(w: &World) -> Val {
                 let gate = if gate.truthy() { or_json(w.d.t("TbConditionInfo").one("ClassId", gate.clone()).get("Condition"), "{}") } else { or_json(&Val::Str("{}".into()), "{}") };
                 let rating = if gate.get("CombatRating").truthy() { gate.get("CombatRating").f() } else { 0.0 };
                 let rank = if gate.get("Rank").truthy() { gate.get("Rank").key() } else { String::new() };
-                dungeons.push(obj! {"map" => entry, "pieces" => pieces, "per_day" => runs.f() * each, "ore" => ore, "melt" => melt,
-                    "rating" => rating, "rank" => rank, "runs" => runs.f(), "hold" => settings.rows[0].get("DailyDungeonSetting").get("DailyDungeonMaxLimitCount").f()});
+                // and what shows it: the player level and the days since the season's rank opened (T: unlock condition)
+                let (mut level, mut days) = (Val::Int(0), Val::Int(0));
+                let unlock = b.get("UnlockConditionIdDict").get("Normal");
+                if unlock.truthy() {
+                    let all = or_json(w.d.t("TbConditionInfo").one("ClassId", unlock.clone()).get("Condition"), "{}");
+                    for id in all.get("Ids").arr() {
+                        let c = or_json(w.d.t("TbConditionInfo").one("ClassId", id.clone()).get("Condition"), "{}");
+                        if c.get("Level").truthy() { level = c.get("Level").clone(); }
+                        if c.get("Days").truthy() { days = c.get("Days").clone(); }
+                    }
+                }
+                // the Hard run of the same dungeon: the same set, more of it, behind a Power of its own (a Divine piece counts as a Mythic one)
+                let hard = g.get("DifficultyGradeAndRewardRulesDict").get("Hard").get("S");
+                let hard = if hard.truthy() { rule_t.first("Id", hard.at(0)) } else { None };
+                let hard = hard.map_or(Val::Arr(vec![]), |row| {
+                    let (ids, weights, counts) = (row.get("IdList").arr(), row.get("WeightList").arr(), row.get("CountList").arr());
+                    let total = pysum(weights).f();
+                    let each: f64 = (0..ids.len()).map(|i| {
+                        let n = weights[i].f() / total * counts[i].f();
+                        if merges.first("Id", &ids[i]).is_some() { n / need.get("PieceMergeCount").f() } else { n }
+                    }).sum();
+                    let gate = b.get("EntryConditionIdDict").get("Hard");
+                    if !gate.truthy() { return Val::Arr(vec![]); }
+                    let gate = or_json(w.d.t("TbConditionInfo").one("ClassId", gate.clone()).get("Condition"), "{}");
+                    if gate.get("CombatRating").truthy() { arr![gate.get("CombatRating").f(), runs.f() * each] } else { Val::Arr(vec![]) }
+                });
+                let score = |difficulty: &str| w.d.t("TbDailyDungeonDestinyInfo").rows.iter()
+                    .find(|x| x.get("DungeonBattleId").i() == b.get("DungeonBattleId").i() && x.get("Difficulty").s() == difficulty)
+                    .map_or(0, |x| x.get("DestinyScore").get("S").i());
+                let score = arr![score("Normal"), score("Hard")];
+                // a run's rooms, Normal and Hard: [items, what they change by if every piece ascends, Mythics if every piece ascends]
+                let rooms = Val::Arr(["Normal", "Hard"].iter().map(|difficulty| {
+                    let (got, up, mythic) = run_rooms(w, start, difficulty, &mut HashMap::new());
+                    arr![omap_obj(&got), omap_obj(&up), mythic]
+                }).collect());
+                let lines: Vec<(String, Val)> = other_lines(w).into_iter().map(|line| {
+                    let set: Vec<Val> = set_of(&gear_slots(w, &line)).into_iter().map(|p| p.unwrap_or_else(|| panic!("a dungeon set without a piece for {line}"))).collect();
+                    (line, Val::Arr(set))
+                }).collect();
+                let mut row = obj! {"rooms" => rooms, "score" => score, "hard" => hard, "level" => level, "days" => days, "map" => entry, "pieces" => pieces, "per_day" => runs.f() * each, "ore" => ore, "melt" => melt,
+                    "rating" => rating, "rank" => rank, "runs" => runs.f(), "hold" => settings.rows[0].get("DailyDungeonSetting").get("DailyDungeonMaxLimitCount").f()};
+                if let (Val::Obj(o), false) = (&mut row, w.parity) { o.push(("lines".into(), Val::Obj(lines))); }
+                dungeons.push(row);
             }
         }
     }
-    obj! {"per_hour" => hang.get("HourlyOutput"), "afk" => omap_obj(&afk), "melt" => omap_obj(&melt), "dungeons" => dungeons}
+    obj! {"per_hour" => hang.get("HourlyOutput"), "afk" => omap_obj(&afk), "melt" => omap_obj(&melt), "dungeons" => dungeons,
+        "buy" => settings.rows[0].get("DailyDungeonSetting").get("DailyDungeonBuyCostCountList").clone(),
+        "buy_item" => settings.rows[0].get("DailyDungeonSetting").get("DailyDungeonBuyCostItemId").clone()}
 }
 
 // ---------------------------------------------------------------- Demon Battlefield
@@ -694,7 +823,6 @@ pub fn demon_battlefield(w: &World) -> Val {
 /// track (TbStepAwardInfo), phases in their Index order.
 pub fn daily_events(w: &World) -> Val {
     let limits = w.d.t("TbFunctionLimitInfo");
-    let steps = w.d.t("TbStepAwardInfo");
     let mut out = Vec::new();
     for (function, table) in [("SecretArea", "TbSecretAreaPhaseInfo"), ("JointStrike", "TbJointStrikePhaseInfo")] {
         // the function's own lock is Key0 = 0: either a region, or stage conditions (beat a Hieromon on any island)
@@ -718,11 +846,12 @@ pub fn daily_events(w: &World) -> Val {
         assert!(!open.is_empty(), "no place opens {function}");
         let open = Val::Arr(open.iter().map(|(map, region)| arr![*map, *region]).collect());
         let phases = w.d.t(table);
+        let tiers = reached_tiers(w, table);
         let mut ranks: OMap<String, Vec<(i64, Val)>> = OMap::new();
         for r in &phases.rows {
             let group = r.get("DailyStepAwardId").i();
             let mut got: OMap<i64, f64> = OMap::new();
-            for step in steps.rows.iter().filter(|s| s.get("Index").i() == group) {
+            for step in ladder_of(w, group).into_iter().take(tiers) {
                 for (&item, &n) in rule_expected(w, step.get("RewardId")).iter() {
                     *got.entry(item, || 0.0) += n;
                 }
@@ -738,6 +867,80 @@ pub fn daily_events(w: &World) -> Val {
         out.push(arr![open, Val::Arr(ranks)]);
     }
     Val::Arr(out)
+}
+
+/// A step ladder's tiers, lowest score first.
+fn ladder_of(w: &World, group: i64) -> Vec<Val> {
+    let mut out: Vec<Val> = w.d.t("TbStepAwardInfo").rows.iter().filter(|s| s.get("Index").i() == group).cloned().collect();
+    out.sort_by_key(|s| s.get("Score").i());
+    out
+}
+
+/// How many tiers of an event's daily ladder a free team is taken to reach (A, user 2026-12-28): up to the last one with
+/// Stellatie (110), past which there are only gifts and Rolla. A ladder that pays no Stellatie (Split Mirage) stops
+/// before the tiers that pay Rolla alone.
+pub(crate) fn reached_tiers(w: &World, table: &str) -> usize {
+    let groups: std::collections::BTreeSet<i64> = w.d.t(table).rows.iter().map(|r| r.get("DailyStepAwardId").i()).collect();
+    let last = |want: &dyn Fn(&OMap<i64, f64>) -> bool| groups.iter().filter_map(|&g| {
+        ladder_of(w, g).iter().rposition(|s| want(&rule_expected(w, s.get("RewardId")))).map(|i| i + 1)
+    }).max();
+    last(&|got| got.iter().any(|(&i, _)| i == 110))
+        .or_else(|| last(&|got| got.iter().any(|(&i, _)| i != 1)))
+        .expect("empty ladder")
+}
+
+/// What the Gameplay season score counts (TbAstrologicalSeasonConfig.GamePlayRecordTypes; C: PlayerSeasonRecord*DataWrap.GetScore).
+pub fn destiny_sources(w: &World) -> Val {
+    // Demon Battlefield: a score range for every range of passed layers, per entry
+    let demon: Vec<Val> = w.d.t("TbDemonBattlefieldDestinyInfo").rows.iter()
+        .map(|r| arr![r.get("EntryIndex").clone(), r.get("LayerMin").clone(), r.get("LayerMax").clone(), r.get("DestinyScoreMin").clone(), r.get("DestinyScoreMax").clone()])
+        .collect();
+    // the season's island, fully explored: its top score
+    let mut map: OMap<i64, i64> = OMap::new();
+    for t in ["TbMapProgressDestinyInfo", "TbMapGroupRegionProgressDestinyInfo", "TbMapGroupProgressDestinyInfo"] {
+        for r in &w.d.t(t).rows {
+            let e = map.entry(r.get("Season").i(), || 0);
+            *e = (*e).max(r.get("DestinyScoreMax").i());
+        }
+    }
+    // Arena and Team Challenges rank players against each other: only the lowest ranked score is counted
+    let mut arena: OMap<i64, i64> = OMap::new();
+    for r in &w.d.t("TbArenaDestinyInfo").rows {
+        let (s, v) = (r.get("Season").i(), r.get("DestinyScoreBtm").i());
+        let e = arena.entry(s, || v);
+        *e = (*e).min(v);
+    }
+    let mut team: OMap<i64, i64> = OMap::new();
+    for r in w.d.t("TbTeamChallengeDestinyInfo").rows.iter().filter(|r| r.get("ServerRangeType").s() == "Planes") {
+        let (s, v) = (r.get("Season").i(), r.get("DestinyScore").i());
+        let e = team.entry(s, || v);
+        *e = (*e).min(v);
+    }
+    // Crucible: every phase scores its value times the best share of the boss's health taken off; the share is the
+    // Stellatie tier's (its ladder score is in hundredths of a percent). Per rank: [score a phase, days a phase]
+    let tiers = reached_tiers(w, "TbSecretAreaPhaseInfo");
+    let mut sum: OMap<String, (f64, f64, f64)> = OMap::new();
+    let scores = w.d.t("TbSecretAreaDestinyInfo");
+    for r in &w.d.t("TbSecretAreaPhaseInfo").rows {
+        let rank = r.get("Rank").key();
+        let Some(score) = scores.rows.iter()
+            .find(|x| x.get("Rank").key() == rank && x.get("Index").i() == r.get("Index").i()) else { continue };
+        let ladder = ladder_of(w, r.get("DailyStepAwardId").i());
+        let share = ladder[tiers.min(ladder.len()) - 1].get("Score").f() / 10_000.0;
+        let e = sum.entry(rank, || (0.0, 0.0, 0.0));
+        e.0 += score.get("DestinyScore").f() * share;
+        e.1 += r.get("OpenDays").f();
+        e.2 += 1.0;
+    }
+    let mut crucible: OMap<String, Val> = OMap::new();
+    for (rank, &(score, days, n)) in sum.iter() {
+        crucible.set(rank.clone(), arr![score / n, days / n]);
+    }
+    let int_map = |m: &OMap<i64, i64>| Val::Obj(m.iter().map(|(k, v)| (k.to_string(), Val::Int(*v))).collect());
+    let types: Vec<Val> = w.d.t("TbAstrologicalSeasonConfig").rows.iter()
+        .map(|r| arr![r.get("Season").clone(), r.get("GamePlayRecordTypes").clone()]).collect();
+    obj! {"demon" => demon, "map" => int_map(&map), "arena" => int_map(&arena), "team" => int_map(&team),
+        "crucible" => omap_obj(&crucible), "types" => types}
 }
 
 // ---------------------------------------------------------------- mop-up tools
@@ -1108,5 +1311,74 @@ pub fn home_visitors(w: &World) -> Val {
         "sent" => pays(player.get("SelfAwardRuleIds"), 1.0),
         "received_cap" => setting.get("DailyReceiveCardAwardCountLimit").i(),
         "card" => card_item
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn general_shop_sells_at_its_discounts() {
+        let w = World::load(crate::data::Data::new(std::path::PathBuf::from("../..")));
+        let shop = general_shop(&w);
+        let line = |rank: &str, item: i64| {
+            let at = subranks().iter().position(|s| s == rank).unwrap();
+            let l = shop.get("offers").at(at).arr().iter().find(|x| x.at(0).i() == item).unwrap().clone();
+            (l.at(1).f(), l.at(2).f() / l.at(1).f())
+        };
+        let close = |a: (f64, f64), n: f64, each: f64| assert!((a.0 - n).abs() < 1e-6 && (a.1 - each).abs() < 1e-6, "{a:?}");
+        // Raw Ore: 10 Rolla at a mean 0.8, in bigger lots at every rank; Stellatie at a mean 0.4
+        close(line("Bronze1", 41300), 900.0, 8.0);
+        close(line("Gold3", 41300), 2250.0, 8.0);
+        close(line("Gold3", 42200), 2250.0, 6.4);
+        close(line("Gold3", 110), 0.1, 20_000.0);
+    }
+
+    #[test]
+    fn general_shop_lists_each_lot_with_its_odds_and_discounts() {
+        let w = World::load(crate::data::Data::new(std::path::PathBuf::from("../..")));
+        let shop = general_shop(&w);
+        let at = subranks().iter().position(|s| s == "Gold3").unwrap();
+        let lots = shop.get("lots").at(at).arr();
+        // a shelf holds as many lots as the shop draws
+        let drawn: f64 = w.d.t("TbShopInfo").one("Id", crate::table_rules::general_shop_id(&w)).get("GroupRandomCounts").arr().iter().map(|x| x.f()).sum();
+        assert!((lots.iter().map(|l| l.at(3).f()).sum::<f64>() - drawn).abs() < 1e-6);
+        // the lots add up to the averaged line: Raw Ore count and mean price
+        let line = shop.get("offers").at(at).arr().iter().find(|x| x.at(0).i() == 41300).unwrap();
+        let mean = |l: &Val| l.at(4).arr().iter().map(|x| x.f()).sum::<f64>() / l.at(4).arr().len() as f64;
+        let ore: Vec<&Val> = lots.iter().filter(|l| l.at(0).i() == 41300).collect();
+        assert!((ore.iter().map(|l| l.at(3).f() * l.at(1).f()).sum::<f64>() - line.at(1).f()).abs() < 1e-6);
+        assert!((ore.iter().map(|l| l.at(3).f() * l.at(2).f() * mean(l)).sum::<f64>() - line.at(2).f()).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_team_is_taken_to_reach_the_stellatie_tier() {
+        let w = World::load(crate::data::Data::new(std::path::PathBuf::from("../..")));
+        // Crucible: ten of twenty tiers, which is 18% of the boss at the lower ranks; Split Mirage: all but the Rolla-only one
+        assert_eq!(reached_tiers(&w, "TbSecretAreaPhaseInfo"), 10);
+        assert_eq!(reached_tiers(&w, "TbJointStrikePhaseInfo"), 11);
+        let all = destiny_sources(&w);
+        assert_eq!(all.get("crucible").get("Silver").at(0).f(), 180.0);
+        assert_eq!(all.get("arena").get("1").i(), 1000);
+    }
+
+    #[test]
+    fn hard_dungeons_pay_more_of_the_same_set() {
+        let w = World::load(crate::data::Data::new(std::path::PathBuf::from("../..")));
+        let all = gear_sources(&w);
+        let of = |map: i64| all.get("dungeons").arr().iter().filter(|d| d.get("map").i() == map).cloned().collect::<Vec<_>>();
+        let ratings: Vec<i64> = of(14).iter().map(|d| d.get("hard").at(0).f() as i64).collect();
+        assert_eq!(ratings, [2_350_000, 5_000_000, 7_700_000, 12_500_000, 20_000_000]);
+        // Season 1's second tier: 2.8% a piece, 1.1% a Divine one, else 10 of the 100 shards
+        let d = &of(13)[1];
+        let runs = d.get("runs").f();
+        assert!((d.get("hard").at(1).f() / runs - (0.028 + 0.011 + 0.961 * 0.1)).abs() < 1e-9);
+        assert!((d.get("per_day").f() / runs - (0.02 + 0.98 * 0.08)).abs() < 1e-9);
+        // Its Hard rooms: two bosses drop a Legendary that can ascend to a Mythic, and nothing is lost but its melt-down
+        let hard = d.get("rooms").at(1);
+        assert!((hard.at(2).f() - 2.0).abs() < 1e-9);
+        assert!((hard.at(0).get("41301").f() - 20.0).abs() < 1e-9);
+        assert!((d.get("rooms").at(0).at(2).f() - 1.0).abs() < 1e-9);
     }
 }

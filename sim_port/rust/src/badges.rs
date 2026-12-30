@@ -88,6 +88,21 @@ fn load() -> Tables {
     }
 }
 
+/// Relics bought outright from the Mysterious Merchant, after the badges: (item number of the planner's own, Epic, Legendary, Mythic).
+pub const BOUGHT: [(i64, usize); 3] = [(99902, 1), (99903, 2), (99904, 3)];
+
+/// Where the next bought relic comes from: any relic of its colour of the open islands, each as likely (T: TbRandomRewardInfo
+/// 51201 to 51203, C: RandomItemRangeTreasureGachaSelector), so the island furthest behind its share.
+pub fn bought_spot(badge: usize, pulls: &[(Spot, u32)], open: &[usize]) -> Option<Spot> {
+    let t = tables();
+    let q = BOUGHT[badge - t.badges.len()].1;
+    let size = |p: usize| t.pools[p].by_q[q].len() as f64;
+    let had = |p: Option<usize>| pulls.iter().filter(|x| x.0.badge == badge && p.is_none_or(|p| x.0.pool == p)).map(|x| x.1 as f64).sum::<f64>();
+    let (all, next) = (open.iter().map(|p| size(*p)).sum::<f64>(), had(None) + 1.0);
+    let behind = |p: usize| next * size(p) / all - had(Some(p));
+    open.iter().copied().filter(|p| size(*p) > 0.0).max_by(|a, b| behind(*a).total_cmp(&behind(*b))).map(|pool| Spot { badge, pool, element: None })
+}
+
 impl Tables {
     pub fn badge(&self, item: i64) -> Option<usize> { self.badges.iter().position(|b| b.item == item) }
     pub fn slot_cap(&self, sub: &str) -> Option<u32> { self.caps.iter().find(|c| c.0 == sub).map(|c| c.1) }
@@ -404,7 +419,7 @@ pub struct Plan { pub badge: usize, pub pulls: usize, pub stays: Vec<Stay>, pub 
 
 /// Every place a badge can go.
 pub fn spots(badge: usize, pools: &[usize]) -> Vec<Spot> {
-    pools.iter().flat_map(|p| if tables().badges[badge].element { (0..5).map(|e| Spot { badge, pool: *p, element: Some(e) }).collect::<Vec<_>>() } else { vec![Spot { badge, pool: *p, element: None }] }).collect()
+    pools.iter().flat_map(|p| if tables().badges.get(badge).is_some_and(|b| b.element) { (0..5).map(|e| Spot { badge, pool: *p, element: Some(e) }).collect::<Vec<_>>() } else { vec![Spot { badge, pool: *p, element: None }] }).collect()
 }
 
 pub struct Advisor<'a> { pub world: World<'a>, pub rules: Rules, pub values: Values, pub ask: Ask }
@@ -581,6 +596,21 @@ fn shard_odds(parcels: &[(usize, f64)], top: usize) -> Vec<f64> {
     g
 }
 
+/// How many answers each of the stores below holds, per thread, before it starts anew. A search over a year of days asks
+/// for millions of them: without an end they took 10 GB in a minute.
+const HELD: usize = 6_000;
+
+/// The same for quality `q`, kept: plans that differ in one badge share the rest.
+fn odds_kept(q: usize, parcels: &[(usize, f64)], top: usize) -> std::rc::Rc<Vec<f64>> {
+    use std::{cell::RefCell, collections::HashMap, rc::Rc};
+    thread_local!(static KEPT: RefCell<HashMap<(usize, Vec<(usize, u64)>), Rc<Vec<f64>>>> = RefCell::new(HashMap::new()));
+    let key = (q, parcels.iter().map(|x| (x.0, x.1.to_bits())).collect::<Vec<_>>());
+    if let Some(g) = KEPT.with(|c| c.borrow().get(&key).cloned()) { return g; }
+    let g = Rc::new(shard_odds(parcels, top));
+    KEPT.with(|c| { let mut c = c.borrow_mut(); if c.len() >= HELD { c.clear(); } c.insert(key, g.clone()); });
+    g
+}
+
 /// One pool's chances after these pulls from an empty collection, straight from the game's published odds (they
 /// already hold the guarantees), cached.
 fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std::rc::Rc<Dist> {
@@ -599,7 +629,7 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
         let top = cost[5] as usize;
         // relics of one quality differ only by element (the Elemental Badge aims at one)
         let mut spare = 0.0;
-        let mut kinds: Vec<(usize, Vec<f64>)> = vec![];
+        let mut kinds: Vec<(usize, std::rc::Rc<Vec<f64>>)> = vec![];
         for l in &p.by_q[q] {
             let e = t.relics[p.relics[*l]].e;
             if !kinds.iter().any(|k| k.0 == e) {
@@ -607,12 +637,16 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
                 for (s, n) in &key.1 {
                     if s.element.is_some_and(|x| x != e) { continue; }
                     let among = p.by_q[q].iter().filter(|x| s.element.is_none_or(|e| t.relics[p.relics[**x]].e == e)).count() as f64;
+                    if s.badge >= t.badges.len() {          // bought: one whole relic of its colour
+                        if BOUGHT[s.badge - t.badges.len()].1 == q { parcels.push((cost[0] as usize, *n as f64 / among)); }
+                        continue;
+                    }
                     for (piece, dq, chance) in t.published[s.badge].iter().filter(|x| x.1 == q) {
                         let count = t.badges[s.badge].draws.iter().find(|x| x.piece == *piece && x.q == *dq).map_or(1, |x| x.count);
                         parcels.push(((if *piece { count } else { cost[0] * count }) as usize, *n as f64 * chance / among));
                     }
                 }
-                let g = shard_odds(&parcels, top);
+                let g = odds_kept(q, &parcels, top);
                 let mean: f64 = parcels.iter().map(|(a, r)| *a as f64 * r).sum();
                 let kept: f64 = top as f64 - g.iter().enumerate().map(|(s, x)| (top - s) as f64 * x).sum::<f64>();
                 let same = p.by_q[q].iter().filter(|x| t.relics[p.relics[**x]].e == e).count() as f64;
@@ -639,7 +673,7 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
         for (s, need) in [0, STAR3, 6].into_iter().enumerate() { d.sets[j][s] = local.iter().map(|l| d.star[*l][need..].iter().sum::<f64>()).product(); }
     }
     let d = Rc::new(d);
-    DISTS.with(|c| c.borrow_mut().insert(key, d.clone()));
+    DISTS.with(|c| { let mut c = c.borrow_mut(); if c.len() >= HELD { c.clear(); } c.insert(key, d.clone()); });
     d
 }
 fn plan_rules(level: u32, weight: &[f64]) -> Rules { Rules { slots: [[level.max(1); 4]; 5], sets: true, slotting: true, weight: weight.to_vec() } }
@@ -790,8 +824,8 @@ mod tests {
     #[test]
     fn tables_have_every_pool_and_set() {
         let t = tables();
-        assert_eq!((t.pools.len(), t.badges.len()), (17, 5));
-        assert_eq!(t.pools.iter().map(|p| p.relics.len()).sum::<usize>(), 1330);
+        assert_eq!((t.pools.len(), t.badges.len()), (20, 5));
+        assert_eq!(t.pools.iter().map(|p| p.relics.len()).sum::<usize>(), 1570);
         assert_eq!(t.sets.iter().filter(|s| s.parts.len() == 2).count(), 10); // Mythic sets shared by two regions
         assert_eq!(t.cost[1], vec![30, 60, 120, 210, 330, 480]);
         assert_eq!(t.universal[1].0, 60);
@@ -815,6 +849,23 @@ mod tests {
                 assert!((stars(&sim) - stars(&odds)).abs() < 0.05 * stars(&sim) + 0.6, "stars {} {}", stars(&sim), stars(&odds));
             }
         }
+    }
+
+    #[test]
+    fn bought_relics_follow_the_number_of_relics() {
+        let t = tables();
+        let open: Vec<usize> = (0..6).collect();
+        for b in 5..8 {
+            let mut pulls: Pulls = vec![];
+            for _ in 0..300 { let s = bought_spot(b, &pulls, &open).unwrap(); put(&mut pulls, s, 1); }
+            let q = BOUGHT[b - 5].1;
+            let all: usize = open.iter().map(|p| t.pools[*p].by_q[q].len()).sum();
+            for p in &open {
+                let got: u32 = pulls.iter().filter(|x| x.0.pool == *p).map(|x| x.1).sum();
+                assert!((got as f64 - 300.0 * t.pools[*p].by_q[q].len() as f64 / all as f64).abs() <= 1.0, "badge {b}, pool {p}: {got}");
+            }
+        }
+        assert!(bought_spot(5, &vec![], &[]).is_none());
     }
 
     #[test]

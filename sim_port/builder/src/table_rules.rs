@@ -29,7 +29,7 @@ pub fn table_rules(w: &World) -> Val {
     }
     let by_rank: Vec<i64> = subranks().iter().map(|s| group.get(s).copied().unwrap_or(0)).collect();
     let used: BTreeSet<i64> = by_rank.iter().copied().filter(|&i| i != 0).collect();
-    let nums = Val::Obj(used.iter().map(|&i| (i.to_string(), Val::Arr(w.level_numbers(i).arr().iter().take(MAXLV + 1).cloned().collect()))).collect());
+    let nums = Val::Obj(used.iter().map(|&i| (i.to_string(), Val::Arr(w.level_numbers(i).arr().iter().take(w.max_lv + 1).cloned().collect()))).collect());
     let score_scale = obj! {"props" => props, "by_rank" => by_rank, "nums" => nums};
 
     let settings = d.t("TbGameSettings");
@@ -246,6 +246,30 @@ pub fn quality(w: &World) -> Val {
         let roll = if lines > 0.0 { mean(row.get("RankOtherPropRange")) } else { 0.0 };
         (q.to_string(), arr![tidy(bonus), tidy(lines), tidy(roll)])
     }).collect())
+}
+
+/// Refinement (TbEquipPurifyCostInfo): Divinecraft Stones by number of locked lines, the season it opens in
+/// (TbFunctionLimitInfo EquipPurify) and, for each quality it takes, the two ends of a line's roll.
+pub fn refine(w: &World) -> Val {
+    let limits = w.d.t("TbFunctionLimitInfo");
+    let gate = limits.rows.iter().find(|r| r.get("Type").key() == "EquipPurify").expect("no EquipPurify limit");
+    let gate = crate::or_json(gate.get("Condition"), "{}");
+    let mut costs: Vec<(i64, Val)> = w.d.t("TbEquipPurifyCostInfo").rows.iter()
+        .map(|r| (r.get("Count").i(), r.get("Cost").obj().iter().next().expect("no Refinement cost").1.clone())).collect();
+    costs.sort_by_key(|x| x.0);
+    let item = w.d.t("TbEquipPurifyCostInfo").rows[0].get("Cost").obj().iter().next().map(|x| x.0.to_string()).expect("no Refinement item");
+    let ranks = w.d.t("TbEquipRankInfo");
+    let order = ["Gold", "Red", "Rainbow"];
+    let least = order.iter().position(|q| *q == gate.get("Quality").key()).expect("unknown least quality");
+    let ranges = Val::Obj(order[least..].iter().map(|q| {
+        let row = ranks.rows.iter().find(|r| r.get("Quality").key() == *q && r.get("Index").i() == 0).expect("no TbEquipRankInfo row");
+        let v = row.get("RankOtherPropRange").arr();
+        (q.to_string(), arr![v[0].clone(), v[v.len() - 1].clone()])
+    }).collect());
+    crate::obj! {
+        "item" => item.parse::<i64>().expect("item id"), "first_season" => gate.get("SeasonId").i(),
+        "costs" => Val::Arr(costs.into_iter().map(|x| x.1).collect()), "ranges" => ranges,
+    }
 }
 
 /// Relic chests: each is opened by a relic badge that opens no other chest.

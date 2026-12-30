@@ -19,3 +19,33 @@ pub fn openings() -> Vec<(u32, Vec<(String, usize)>)> {
     for t in &model().market { *out.entry(t.opens).or_default().entry(t.kind.clone()).or_insert(0) += 1; }
     out.into_iter().map(|(d, k)| (d, k.into_iter().collect())).collect()
 }
+
+/// Marginal tax rate (fraction) from TbTradeTaxRateInfo for a Dawnium sale given monthly gross income so far.
+pub fn tax_rate(source: &str, monthly_income: f64, privilege: bool) -> f64 {
+    for (src, money, lo, hi, norm, priv_) in &model().trade_tax {
+        if src == source && *money == 2 && monthly_income >= *lo && (*hi < 0.0 || monthly_income <= *hi) {
+            return if privilege { *priv_ } else { *norm };
+        }
+    }
+    if privilege { 0.05 } else { 0.10 }
+}
+
+/// Net Dawnium received for selling `gross` when `monthly_income` has already been sold this month (piecewise across brackets).
+pub fn net_sale(source: &str, gross: f64, monthly_income: f64, privilege: bool) -> f64 {
+    let mut left = gross.max(0.0);
+    let mut at = monthly_income.max(0.0);
+    let mut net = 0.0;
+    let brackets: Vec<_> = model().trade_tax.iter().filter(|b| b.0 == source && b.1 == 2).collect();
+    if brackets.is_empty() { return gross * (1.0 - if privilege { 0.05 } else { 0.10 }); }
+    for b in brackets {
+        if left <= 0.0 { break; }
+        let hi = if b.3 < 0.0 { f64::INFINITY } else { b.3 + 1.0 };
+        if at >= hi { continue; }
+        let room = (hi - at.max(b.2)).min(left);
+        let rate = if privilege { b.5 } else { b.4 };
+        net += room * (1.0 - rate);
+        at += room;
+        left -= room;
+    }
+    net
+}

@@ -97,6 +97,49 @@ pub fn chests(w: &World) -> Val {
     Val::Obj(out.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
 }
 
+/// Relics and Technique shards that come as something else, in what the planner follows: {item: [what, how much]}.
+/// A relic counts as one of its colour (99902 to 99904, see account.rs), random relic shards as the part of a relic they are
+/// (T: TbRandomTreasureExchangeInfo), Technique shards of one's choice as Skill Shard Vouchers at the shop's rate (item 4).
+/// A: so do shards of a random Technique. Named shards outside a chest with a choice are left out: they may be of no use.
+pub fn worth(w: &World, voucher_shards: i64) -> Val {
+    let relic = |quality: &str| match quality { "Purple" => Some(99902i64), "Orange" => Some(99903), "Gold" => Some(99904), _ => None };
+    let lot = 1.0 / voucher_shards as f64;
+    let mut out: BTreeMap<i64, (i64, f64)> = BTreeMap::new();
+    let mut parts: HashMap<String, f64> = HashMap::new();
+    for r in &w.d.t("TbRandomTreasureExchangeInfo").rows {
+        let id = r.get("ItemId").i();
+        let Some(i) = w.items.get(&id) else { continue };
+        if i.kind.s() == "RandomTreasurePiece" { parts.insert(i.quality.key(), r.get("RequireCount").f()); }
+    }
+    for (id, i) in w.items.iter() {
+        match i.kind.s() {
+            "Treasure" => if let Some(b) = relic(&i.quality.key()) { out.insert(*id, (b, 1.0)); },
+            "RandomTreasurePiece" => if let Some(b) = relic(&i.quality.key()) { out.insert(*id, (b, 1.0 / parts[&i.quality.key()])); },
+            "CommonItemPiece" => { out.insert(*id, (4, lot)); }
+            _ => {}
+        }
+    }
+    for r in &w.d.t("TbRandomRewardInfo").rows {
+        let s = r.get("RandomItemRangeSelector");
+        if !s.has("DefaultGachaIds") { continue; }
+        if let Some(b) = relic(&s.get("Quality").key()) {
+            out.insert(r.get("Id").i(), (b, if s.get("IsPiece").truthy() { 1.0 / parts[&s.get("Quality").key()] } else { 1.0 }));
+        }
+    }
+    for c in &w.d.t("TbChestInfo").rows {
+        let options = c.get("OptionalRewards").obj();
+        let kinds: Vec<(String, String, f64)> = options.iter().filter_map(|(k, v)| w.items.get(&k.parse().unwrap()).map(|i| (i.kind.s().to_string(), i.quality.key(), v.f()))).collect();
+        let (Some(first), picks) = (kinds.first(), c.get("OptionCount").f()) else { continue };
+        if kinds.len() != options.len() || kinds.iter().any(|k| k.2 != first.2) { continue; }
+        if kinds.iter().all(|k| k.0.ends_with("SkillPiece")) {
+            out.insert(c.get("ClassId").i(), (4, picks * first.2 * lot));
+        } else if kinds.iter().all(|k| k.0 == "Treasure" && k.1 == first.1) {
+            if let Some(b) = relic(&first.1) { out.insert(c.get("ClassId").i(), (b, picks * first.2)); }
+        }
+    }
+    Val::Obj(out.into_iter().map(|(k, (what, n))| (k.to_string(), crate::arr![what, n])).collect())
+}
+
 /// shop id -> (map, coin) for every island shop: TbMapNationShopInfo names the level groups, and the map is the number in
 /// the group's background picture (map_NN_...).
 pub fn nation_shops(w: &World) -> BTreeMap<i64, (i64, i64)> {

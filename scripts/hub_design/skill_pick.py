@@ -22,7 +22,8 @@ def data():
 
 
 CSS = """<style>.skp{display:flex;flex-direction:column;height:100%;min-height:0}.swh{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.whl .swh button{height:30px;padding:0 11px;border-radius:9px;font:700 13.5px/30px F2;color:var(--mut)}.whl .swh button.on{background:var(--g2);color:var(--ink)}.whl .swh .swx{margin-left:auto;background:var(--g2);color:var(--ink)}
+.whl .swt2+.lc .bck{display:none!important}
+.swh button{height:30px;padding:0 11px;border-radius:9px;font:700 13.5px/30px F2;color:var(--mut)!important}.whl .swh button.on{background:rgba(128,128,128,.28)!important}.whl .swh .swx{margin-left:auto;color:var(--ink)!important}
 .swt{display:flex;align-items:center;gap:10px}.whl .skp .swt .rgi{width:50px;height:50px;margin:0 0 0 2px}.whl .skp .swt.no .rgi,.whl .skp .swk.no .rgi{filter:grayscale(1);opacity:.45}.swt b{display:block;font:800 17px/22px F1}.swt small{display:block;font:600 13px/17px F2;color:var(--mut)}
 .whl .skl .rgi.emp{border-radius:50%;outline:2px dashed #7d7d76;outline-offset:-8px}
 .skp p{margin:8px 0 0;font:500 14px/18.5px F2}.swn{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font:600 13.5px/18px F2;color:var(--mut)}.swn b{color:var(--ink)}

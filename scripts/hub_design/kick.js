@@ -10,9 +10,13 @@ const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor
 const PRIZE = [[1.96, 'o', [1603, 1604, 1605, 1607, 1608], '', 1], [6.37, 'p', [1600, 1601, 1602], '', 1], [13.27, 'o', [1703, 1704, 1705, 1707, 1708], '\u00d73'], [7.96, 'p', [1700, 1701, 1702], '\u00d73'], [12.04, 'o', [25], ''], [14.16, 'p', [1541, 1551, 1531], ''], [44.24, 'b', [1540, 1550, 1530], '\u00d73']];
 const FALL = .5, REST = 2.2, FLY = .6, any = a => a[Math.floor(Math.random() * a.length)];
 const roll = () => { let r = Math.random() * 100, i = 0; while (i < PRIZE.length - 1 && r >= PRIZE[i][0]) r -= PRIZE[i++][0]; const p = PRIZE[i]; return { row: i, c: p[1], im: String(any(p[2])), txt: p[3], pet: !!p[4] }; };
+// every summon goes straight into the pet (user, 30 Dec; the game wants a press): a repeat counts as the shards that unlock it, then the game's shards per skill colour
+const UNL = [30, 60, 120], RKC = ['#4f91dd', '#9a63d8', '#e08a35', '#d8b23a', '#d0493f', '#ff9ad5'], petOf = im => /^1[67]\d\d$/.test(im) ? 1600 + im % 100 : 0;
+const petAt = (id, n) => { const p = P[id], U = UNL[p.q], S = D.shards[p.q]; if (n < U) return { r: -1, left: n, need: U }; let k = p.c0; while (k < 5 && n - U >= S[k + 1]) k++; return { r: k, left: n - U - S[k], need: k < 5 ? S[k + 1] - S[k] : 0 }; };
+const petSum = got => { const o = {}; for (const [im, c] of Object.entries(got)) { const id = petOf(im); if (id) o[id] = (o[id] || 0) + c * (+im < 1700 ? UNL[P[id].q] : 3); } return o; };
 class Kick {
   constructor(cv, night, tell) {
-    this.cv = cv; this.x = cv.getContext('2d'); this.night = night; this.tell = tell; this.on = true; this.slots = SLOT.map(() => null); this.fly = []; this.fx = []; this.leaf = []; this.turn = 0; this.act = null; this.ten = false; this.zoom = [0, 0, 0]; this.wait = [];
+    this.cv = cv; this.x = cv.getContext('2d'); this.night = night; this.tell = tell; this.on = true; this.slots = SLOT.map(() => null); this.fly = []; this.fx = []; this.leaf = []; this.turn = 0; this.act = null; this.ten = false; this.zoom = [0, 0, 0]; this.wait = []; this.sum = {};
     for (let i = 0; i < 12; i++) this.leaf.push(this.petal(-Math.random() * 6));
     const go = k => new Promise(y => { const m = new Image(); m.onload = () => { this[k] = m; y(); }; m.src = SUM.url[k]; });
     Promise.all(['scene', 'hero', 'fxs'].map(go)).then(() => { this.ready = true; });
@@ -23,6 +27,7 @@ class Kick {
   now() { return performance.now() / 1000; }
   petal(t0, x, y) { return { t: this.now() + t0, x: x == null ? Math.random() * 1016 : x, y: y == null ? 330 + Math.random() * 120 : y, v: 45 + Math.random() * 40, w: 14 + Math.random() * 22, p: Math.random() * 6, s: 11 + Math.random() * 9, once: x != null }; }
   busy() { return this.ten; }
+  roll() { const g = roll(), id = petOf(g.im); if (!id) return g; const a = this.sum[id] || 0, n = g.pet ? UNL[P[id].q] : 3, A = petAt(id, a), Z = petAt(id, this.sum[id] = a + n); g.st = { ...Z, up: Z.r > A.r, fresh: A.r < 0 && Z.r >= 0 }; if (g.pet && A.r >= 0) g.txt = '\u00d7' + n; return g; }
   pull(n) {
     if (this.ten || !this.ready) return; const t = this.now(); if (this.act && t < this.act.t + .15) return;
     let free = this.slots.map((s, i) => s ? -1 : i).filter(i => i >= 0);
@@ -32,10 +37,10 @@ class Kick {
     if (!one) this.zoom = [t, 0, 1];
     this.all = null;
     if (n > 10) { // every prize counts, the 60 rarest are shown, in the order they were drawn
-      const got = Array.from({ length: n }, roll), show = new Set(got.map((g, q) => [q, 'bpo'.indexOf(g.c) * 2 + (g.pet ? 1 : 0)]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, MANY).map(a => a[0])), P = mix(PILE.slice());
+      const got = Array.from({ length: n }, () => this.roll()), show = new Set(got.map((g, q) => [q, 'bpo'.indexOf(g.c) * 2 + (g.pet ? 1 : 0)]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, MANY).map(a => a[0])), P = mix(PILE.slice());
       this.all = got.map(g => g.im); this.slots = [];
       got.filter((_, q) => show.has(q)).forEach((g, j) => { const s = { ...g, x: P[j][0], y: P[j][1], z: SMALL, txt: '', told: true, t: t + .23 + j * 1.8 / MANY }; s.open = s.land = s.t + FALL; this.slots.push(s); this.batch.push(s); });
-    } else for (let j = 0; j < n; j++) { const i = one ? any(free) : j, s = { ...roll(), x: SLOT[i][0], y: SLOT[i][1], z: 1, t: t + (one ? .1 : SLOT[i][2]) }; s.land = s.t + FALL; s.open = one || !s.pet ? s.land : 0; this.slots[i] = s; this.batch.push(s); }
+    } else for (let j = 0; j < n; j++) { const i = one ? any(free) : j, s = { ...this.roll(), x: SLOT[i][0], y: SLOT[i][1], z: 1, t: t + (one ? .1 : SLOT[i][2]) }; s.land = s.t + FALL; s.open = one || !s.pet ? s.land : 0; this.slots[i] = s; this.batch.push(s); }
     this.act.hits.forEach(h => { for (let q = 0; q < (one ? 5 : 9); q++) this.leaf.push(this.petal(h[0] + Math.random() * .25, 330 + Math.random() * 420, 360 + Math.random() * 130)); });
     if (this.calm) this.skip(); this.tell({ busy: this.ten });
   }
@@ -53,7 +58,7 @@ class Kick {
   draw() {
     const cv = this.cv, W = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!W || !this.ready) return;
     if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
-    const t = this.now(), x = this.x, V = this.view(W, H, t), A = this.act, at = A ? t - A.t : 9;
+    const t = this.now(), x = this.x, V = this.view(W, H, t), A = this.act, _tiny = this.tiny = V.s < .8 ? 12 / V.s : 0, at = A ? t - A.t : 9;
     this.step(t);
     let sh = 0; if (A) A.shake.forEach(([p, v]) => { const d = Math.abs(at - p); if (d < .05) sh = v * UK * (.5 + .5 * Math.cos(d / .05 * Math.PI)); });
     x.setTransform(r, 0, 0, r, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.imageSmoothingQuality = 'high';
@@ -88,7 +93,14 @@ class Kick {
     const d = t - s.open, big = s.pet ? 1.06 : 1, p = Math.min(1, d / .2), z = 80 * big * (p < 1 ? .3 + .7 * p + Math.sin(p * Math.PI) * .28 : 1), bob = this.calm ? 0 : Math.sin(d * 2.2) * 3.2 * Math.min(1, d), cy = Y - 3 + bob;
     x.fillStyle = `rgba(10,14,30,${.34 - bob * .02})`; x.beginPath(); x.ellipse(X, Y + 42 * big, (30 + bob) * big * p, 5 * big, 0, 0, 7); x.fill();
     x.globalCompositeOperation = 'lighter'; this.spr(c + 'g', X, cy, 132 * big, .55); if (c !== 'b') this.spr(c + 'q', X, cy, 100 * big, .75, t * 1.5);
-    x.globalCompositeOperation = 'source-over'; this.spr(s.im, X, cy, z);
+    x.globalCompositeOperation = 'source-over'; const S = s.st, flip = S && S.up && d > .6, own = S && S.r >= 0 && (s.pet || !S.fresh || flip); if (flip && d < 1.1) { x.globalCompositeOperation = 'lighter'; this.spr(c + 's', X, cy, 80 + (d - .6) * 220, 1 - (d - .6) / .5); x.globalCompositeOperation = 'source-over'; }
+    this.spr(flip && !s.pet ? String(s.im - 100) : s.im, X, cy, z * (flip && d < .8 ? 1 + .25 * Math.sin((d - .6) / .2 * Math.PI) : 1));
+    const pill = (t, px, py, bg, fg) => { const F = this.tiny ? this.tiny * (t.length > 7 ? .84 : 1) : 9.6; x.font = `800 ${F}px 'M PLUS Rounded 1c',sans-serif`; const w = x.measureText(t).width + F; x.fillStyle = bg; x.beginPath(); x.roundRect(px - w / 2, py, w, F * 1.4, F * .7); x.fill(); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, px, py + F * .75); };
+    // the circle is the pet's own rarity; its skill colour is a row of dots under it (user, 30 Dec)
+    if (own && s.z === 1 && p === 1) { const lo = P[petOf(s.im)].c0, m = 6 - lo, g = this.tiny ? 11.5 : 9.5, R = this.tiny ? 4.1 : 3.4, Y = cy + (this.tiny ? 33 : 37), w = m * g + g * .7; x.fillStyle = 'rgba(20,22,34,.86)'; x.beginPath(); x.roundRect(X - w / 2, Y - g * .75, w, g * 1.5, g * .75); x.fill();
+      for (let i = 0; i < m; i++) { const on = lo + i <= (flip || !S.up || S.fresh ? S.r : S.r - 1), nw = flip && lo + i === S.r && d < 1.1; x.fillStyle = on ? RKC[lo + i] : 'rgba(255,255,255,.2)'; x.beginPath(); x.arc(X + (i - (m - 1) / 2) * g, Y, R * (nw ? 1 + 1.4 * Math.sin((d - .6) / .5 * Math.PI) : 1), 0, 7); x.fill(); } }
+    if (S && s.z === 1 && p === 1) { if (flip && S.fresh) pill('New', X + 32, cy - 44, '#e4e793', '#2a2a2a'); if (S.need && !(this.tiny && own)) pill(S.left + '/' + S.need, X, cy + (this.tiny ? 27 : 46), 'rgba(20,22,34,.82)', '#ffe27a'); }
+    if (own) { } else if (this.tiny && s.txt && p === 1) { if (!S) pill(s.txt, X, cy + 27, '#2a2a2a', '#f4f4f0'); } else
     if (s.txt && p === 1) { const F = 9.6; x.font = '800 ' + F + "px 'M PLUS Rounded 1c',sans-serif"; const w = x.measureText(s.txt).width + 10; x.fillStyle = '#2a2a2a'; x.beginPath(); x.roundRect(X - w / 2, cy + 29, w, 13.5, 6.75); x.fill(); x.fillStyle = '#f4f4f0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s.txt, X, cy + 36.2); }
     if (d < .35) { x.globalCompositeOperation = 'lighter'; this.spr(c + 's', X, cy, (90 + d * 620) * big, 1 - d / .35); this.spr('ring', X, cy, (60 + d * 420) * big, .8 * (1 - d / .35)); this.spr('hit', X, cy, 110 * big, 1 - d / .2); x.globalCompositeOperation = 'source-over'; }
   }

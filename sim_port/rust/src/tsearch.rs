@@ -18,7 +18,7 @@ pub struct Cfg {
 }
 impl Cfg {
     pub fn from_json(c: &Json) -> Cfg {
-        Cfg { me: c.get("me").fmap(), my_power: c.get("myPower").f(), level: c.get("level").f() as i64, tech_level: c.get("techLevel").f() as i64,
+        Cfg { me: c.get("me").bmap(), my_power: c.get("myPower").f(), level: c.get("level").f() as i64, tech_level: c.get("techLevel").f() as i64,
             charm_level: c.get("charmLevel").f() as i64,
             ranks: c.get("ranks").obj().iter().map(|(k, v)| (k.parse().unwrap(), v.f() as i64)).collect(),
             power: if c.get("power").is_null() { None } else { Some(c.get("power").f()) }, harsh: c.get("harsh").b(),
@@ -27,7 +27,7 @@ impl Cfg {
     fn rank(&self, id: i64) -> i64 { self.ranks.get(&id).copied().unwrap_or(6) }
 }
 
-struct PoolItem { id: i64, el: String, hits: usize, area: f64, ctrl: f64, each: bool, kind: String, fac: HashMap<String, f64>, falloff: f64, j: Json }
+struct PoolItem { id: i64, el: String, hits: usize, area: f64, ctrl: f64, each: bool, kind: String, fac: Stats, falloff: f64, j: Json }
 struct CharmModel { kind: String, el: String, chance: f64, only: Option<Vec<String>>, coef: f64, fac: f64 }
 struct Passive { lp: i64, rp: i64, rf: i64, fac: Vec<(String, f64)> }
 pub struct MonDef { pub stats: Stats, pub skills: Vec<Skill> }
@@ -59,7 +59,7 @@ impl SearchModel {
             let id = p.get("id").f() as i64; pool_ids.push(id);
             if !p.has("owned") || p.get("owned").b() { owned.push(id); }
             pool.insert(id, PoolItem { id, el: p.get("el").s().into(), hits: p.get("hits").f() as usize, area: p.get("area").f(), ctrl: p.get("extra").get("ctrl").f(),
-                each: p.get("extra").get("each").b(), kind: p.get("extra").get("kind").s().into(), fac: p.get("fac").fmap(), falloff: p.get("falloff").f(), j: p.clone() });
+                each: p.get("extra").get("each").b(), kind: p.get("extra").get("kind").s().into(), fac: p.get("fac").bmap(), falloff: p.get("falloff").f(), j: p.clone() });
         }
         let mut charm_model = HashMap::new();
         for (k, m) in bundle.get("charm_model").obj() {
@@ -71,16 +71,16 @@ impl SearchModel {
             passives.insert(k.parse().unwrap(), Passive { lp: p.get("lp").f() as i64, rp: p.get("rp").f() as i64, rf: p.get("rf").f() as i64,
                 fac: p.get("fac").obj().iter().map(|(a, b)| (a.clone(), b.f())).collect() });
         }
-        let monsters = bundle.get("monsters").arr().iter().map(|m| MonDef { stats: m.get("stats").fmap(), skills: m.get("skills").arr().iter().map(Skill::from_json).collect() }).collect();
+        let monsters = bundle.get("monsters").arr().iter().map(|m| MonDef { stats: m.get("stats").bmap(), skills: m.get("skills").arr().iter().map(Skill::from_json).collect() }).collect();
         let regions = bundle.get("regions").arr().iter().map(|r| Region { region: r.get("region").f() as i64, name: r.get("name").s().into(), level: r.get("level").f(), rcmd: r.get("rcmd").f(),
             bands: r.get("bands").arr().iter().map(|b| (b.arr()[0].f(), b.arr()[1].f(), b.arr()[2].f())).collect(),
             encounters: r.get("encounters").arr().iter().map(|e| Enc { kind: e.get("kind").s().into(), rounds: e.get("rounds").f(), label: e.get("label").s().into(),
                 mons: e.get("mons").arr().iter().map(|x| x.f() as usize).collect() }).collect() }).collect();
         let modelled_charms = bundle.get("charms").arr().iter().filter(|c| c.get("modelled").b()).map(|c| c.get("id").f() as i64).collect();
         let mut curve_rows = HashMap::new();
-        for (cid, lvls) in bundle.get("curves").obj() { for (lv, row) in lvls.obj() { curve_rows.insert((cid.parse().unwrap(), lv.parse().unwrap()), row.fmap()); } }
+        for (cid, lvls) in bundle.get("curves").obj() { for (lv, row) in lvls.obj() { curve_rows.insert((cid.parse().unwrap(), lv.parse().unwrap()), row.bmap()); } }
         SearchModel { r: Rules::from_json(rules), float: bundle.get("float_props").arr().iter().map(|x| x.s().to_string()).collect(), pool, pool_ids, owned,
-            charm_model, passives, monsters, regions, modelled_charms, curve_rows, base_sheet: bundle.get("base_sheet").fmap(), seeds: RefCell::new(HashMap::new()), b: bundle }
+            charm_model, passives, monsters, regions, modelled_charms, curve_rows, base_sheet: bundle.get("base_sheet").bmap(), seeds: RefCell::new(HashMap::new()), b: bundle }
     }
     fn scaled(&self, prop: &str, raw: f64) -> f64 { if self.float.contains(prop) { raw / 10000.0 } else { raw } }
     fn row(&self, cid: i64, level: i64) -> Stats { self.curve_rows.get(&(cid, level)).cloned().unwrap_or_default() }
@@ -136,7 +136,7 @@ impl SearchModel {
                                g(&lv, "SkillFixedCure") * g(&rk, "SkillFixedCure") / 10000.0 * g(c, "SkillFixedCure") / 10000.0));
             }
             "bless" => {
-                let c = p.j.get("bless").fmap(); let r3 = self.row(3000, rank);
+                let c = p.j.get("bless").bmap(); let r3 = self.row(3000, rank);
                 s.bless = Some((g(&c, "StatusAdd1") / 10000.0 * g(&r3, "StatusAdd1") / 10000.0,
                                 g(&lv, "StatusFixedAdd2") * g(&r3, "StatusFixedAdd2") / 10000.0 * g(&c, "StatusFixedAdd2") / 10000.0, self.b.get("bless_turns").f()));
             }

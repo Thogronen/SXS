@@ -162,11 +162,11 @@ impl Game {
         let (fresh, eff) = self.class_part(cls);
         let pid = self.role_prop.get(&format!("1|{}", p.get("subrank").s())).copied().unwrap_or(3);    // the rank's level constants (3 = Bronze)
         let mut s = self.curve(pid, p.get("level").f() as i64);
-        add(&mut s, &p.get("sheet").fmap(), 1.0);
-        add(&mut s, &p.get("assumed").fmap(), 1.0);
+        add(&mut s, &p.get("sheet").bmap(), 1.0);
+        add(&mut s, &p.get("assumed").bmap(), 1.0);
         add(&mut s, &mage, -1.0);
         add(&mut s, &fresh, 1.0);
-        if cls == "Fashi" { add(&mut s, &p.get("mage_charms").fmap(), 1.0); }
+        if cls == "Fashi" { add(&mut s, &p.get("mage_charms").bmap(), 1.0); }
         (s, eff)
     }
 
@@ -565,7 +565,7 @@ impl Game {
         let c = self.d.get("npc_prof").get(&(row.get("detail").f() as i64).to_string());
         let ranks = |a: &str, b: &str| -> Vec<(i64, i64)> { c.get(a).arr().iter().zip(c.get(b).arr()).map(|(s, r)| (s.f() as i64, r.f() as i64)).collect() };
         PartnerDetail { group: row.get("prop_group").f() as i64, active: ranks("active", "active_ranks"), passive: ranks("passive", "passive_ranks"), level,
-            skill_level: level + c.get("skill_level_offset").f() as i64, factors: c.get("factors").fmap() }
+            skill_level: level + c.get("skill_level_offset").f() as i64, factors: c.get("factors").bmap() }
     }
     pub fn partner_base(&self, name: &str, level: Option<i64>) -> (Stats, PartnerDetail) {
         let d = self.partner_detail(name, level.unwrap_or(self.cfg().get("partner_level").f() as i64));

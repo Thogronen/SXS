@@ -4,8 +4,8 @@
 use super::*;
 
 pub(super) struct Party<'a> {
-    spare: Vec<Fight<'a>>,          // spare[p]: player p's state while p is not active (spare[active] holds nothing of use)
-    slot: Vec<usize>,          // unit index of each player
+    pub(super) spare: Vec<Fight<'a>>,          // spare[p]: player p's state while p is not active (spare[active] holds nothing of use)
+    pub(super) slot: Vec<usize>,          // unit index of each player
     pub(super) active: usize,
 }
 
@@ -35,7 +35,7 @@ macro_rules! swap_player { ($a:expr, $b:expr, $($f:ident),*) => { $(std::mem::sw
 fn swap_state<'a>(a: &mut Fight<'a>, b: &mut Fight<'a>) {
     swap_player!(a, b, ramp_n, ally, conv, in_stance, anchor, ctx, burst, counters, was_gap, mines, marks, stored, fcnt, energy, fnext, frosted, surged, again, fire,
         immo, phoenix_used, dealt, btabs, taken, hl, pet_uses, summons, turn, counter_state, kcnt, low, burst_on, cel, heal_charge, had_shield, charge, spent,
-        hp_bonus, cast_add, basis, def_diff, diff_spd, cast_dmg, casts, used_once, suppression, ons, mods, reds, on_st, orbs, orb_more, crown, single, suck,
+        hp_bonus, cast_add, basis, def_diff, diff_spd, cast_dmg, casts, used_once, suppression, mon_suppression, fantasia_mult, ons, mods, reds, on_st, orbs, orb_more, crown, single, suck,
         n_units, by, strike_vul, dot_tick, first_unit, unit_rank, shadow, shadow_done, deaths, fiend_done, next_cast, totem, cast_flat, ward, guard, ustats,
         revive_used, calm);
 }
@@ -151,6 +151,11 @@ impl<'a> Fight<'a> {
     pub(super) fn team_shield(&mut self, d: AllyDef, sh: &ShieldDef) {
         let amt = self.shield_amount(sh);
         for p in self.picks(d) { self.on_player(p, |f| f.push_shield(sh.id, amt, sh.rounds, false)); }
+    }
+
+    /// Apply a self/ally buff (e.g., Void Blessing, Gale Dance) to all teammates reached by `d`.
+    pub(super) fn team_buff(&mut self, d: AllyDef, b: &Rc<BuffDef>) {
+        for p in self.picks(d) { self.on_player(p, |f| { f.apply_buff_row(0, b); }); }
     }
 
     /// Rejuvenating Elixir: a teammate's potion for the player at unit 0 (their own have had their chance)

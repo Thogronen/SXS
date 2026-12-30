@@ -194,6 +194,4 @@ def phone(theme):
     return CSS_S + body
 
 
-ROWS = [('Home on a phone', [
-    ('Home_Phone_L.dc.html', 'Home · phone · day', lambda: phone(L), 390, 844),
-    ('Home_Phone_D.dc.html', 'Home · phone · night', lambda: phone(D), 390, 844)])]
+ROWS = [('Home on a phone', [])]

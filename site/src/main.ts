@@ -5,23 +5,34 @@ import "./kit/tokens.css";
 import "../../web/style.css";
 import "./kit/components.css";
 import "./shell.css";
+import "./kit/artboard.css";
+import "./kit/home.css";
 import { loadPetsData, loadProfileData, loadRelicData } from "./data.ts";
 import { subViewTabs } from "./kit/index.ts";
 import { accountPage } from "./pages/account.ts";
 import { buildPage } from "./pages/build.ts";
+import { homePage } from "./pages/home.ts";
 import { inventoryPage } from "./pages/inventory.ts";
 import { petsPage } from "./pages/pets.ts";
 import { plannerPage } from "./pages/planner.ts";
+import { calendarView, guildView, packsView, strategyView } from "./pages/hubViews.ts";
 import { relicPage } from "./pages/relics.ts";
 import { skillsPage } from "./pages/skills.ts";
 import { ProfileStore } from "./profile/store.ts";
 
-const PAGES = ["relics", "pets", "skills", "planner", "account"] as const;
+const PAGES = ["home", "relics", "pets", "skills", "planner", "account"] as const;
 type Page = (typeof PAGES)[number];
 
 /** Pages made of sub-views: the first one is shown when the address names none. */
 const SUBVIEWS: Partial<Record<Page, readonly { value: string; label: string }[]>> = {
   skills: [{ value: "owned", label: "My skills" }, { value: "techniques", label: "Technique sets" }],
+  planner: [
+    { value: "overview", label: "Overview" },
+    { value: "strategy", label: "Strategy & Graph" },
+    { value: "packs", label: "Paid Packs" },
+    { value: "calendar", label: "Calendar & Map Drops" },
+    { value: "guild", label: "Guild & Spend Order" },
+  ],
   account: [{ value: "profile", label: "Profile" }, { value: "inventory", label: "Inventory" }],
 };
 
@@ -41,7 +52,7 @@ function route(): { page: Page; sub: string | null; moved: string | null } {
   const moved = MOVED[head] ? MOVED[head] + path.slice(head.length) : null;
   if (moved) path = moved;
   const [name, sub] = path.split("/");
-  const page = PAGES.find(p => p === name) ?? "relics";
+  const page = PAGES.find(p => p === name) ?? "home";
   const subs = SUBVIEWS[page];
   return { page, sub: subs ? (subs.find(s => s.value === sub) ?? subs[0]).value : null, moved };
 }
@@ -66,14 +77,19 @@ async function start() {
     loadProfileData(),
     loadPetsData().catch(() => null),
   ]);
-  const hosts = { skills: subHosts("skills"), account: subHosts("account") };
+  const hosts = { skills: subHosts("skills"), planner: subHosts("planner"), account: subHosts("account") };
   accountPage(hosts.account.profile, data, profileData, profile);
   // each page is made once, the first time it is shown; it redraws itself when the profile changes
   const made = new Set<string>();
   const makeOnce = (key: string, make: () => void) => { if (!made.has(key)) { made.add(key); make(); } };
   let build: { show(): void } | null = null;
+  let home: { show(): void } | null = null;
   let pets: { show(): void } | null = null;
   let planner: { show(): void } | null = null;
+  let stratV: { show(): void } | null = null;
+  let packsV: { show(): void } | null = null;
+  let calV: { show(): void } | null = null;
+  let guildV: { show(): void } | null = null;
   /** The sub-view last shown on each page, so a bare #/skills returns to it. */
   const lastSub: Record<string, string> = {};
 
@@ -113,13 +129,22 @@ async function start() {
       for (const [k, h] of Object.entries(hosts[page])) h.hidden = k !== sub;
     }
 
+    if (current === "home") {
+      home ??= homePage(byId("page-home"), profile);
+      home.show();
+      return;
+    }
     if (current === "pets") {
       if (petsData) { pets ??= petsPage(byId("page-pets"), petsData, profile); pets.show(); }
       else byId("page-pets").textContent = "Pet data bundle missing (run scripts/site_pet_data.py).";
       return;
     }
     if (current === "planner") {
-      planner ??= plannerPage(byId("page-planner"), profile);
+      if (sub === "strategy") { stratV ??= strategyView(hosts.planner.strategy); stratV.show(); return; }
+      if (sub === "packs") { packsV ??= packsView(hosts.planner.packs); packsV.show(); return; }
+      if (sub === "calendar") { calV ??= calendarView(hosts.planner.calendar); calV.show(); return; }
+      if (sub === "guild") { guildV ??= guildView(hosts.planner.guild); guildV.show(); return; }
+      planner ??= plannerPage(hosts.planner.overview, profile);
       planner.show();
       return;
     }

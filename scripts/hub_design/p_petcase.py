@@ -1,6 +1,6 @@
 """Pets as a small nature reserve: every pet in its own piece of the hillside, no stands, and under it what the first Pets page told you at a glance: rank, food, what the skill does, four class ratings, where it comes from. Best first. Deep green, not wood (each page has its own material). Pets you don't own hide in tall grass. The tree and your four pets are on the right; a pet's card opens over them and closes to edit them. Everything else is p_pets3; the card and its logic are p_meadow."""
 import os
-import hill, tiers, p_meadow as M
+import hill, own, tiers, p_meadow as M
 from core import SPRITES
 from p_one import url
 from p_pets3 import pets3, F1, F2
@@ -11,16 +11,21 @@ NICHE = each('nic', 'p', '<div class="{{p.cls}}"><button class="pcb" onClick="{{
              + when('p.rated', '<div class="pcr">' + each('p.rates', 'r', '<span class="{{r.cls}}"><i class="im {{r.im}}"></i>{{r.t}}</span>') + '</div>') + when('p.late', '<div class="pcr"><span>{{p.arr}}</span></div>')
              + '<div class="pcw">' + each('p.where', 'w', '<span><i class="im {{w.im}}"></i>{{w.t}}</span>') + '</div></button>'
              + when('p.edit', '<div class="mdt">' + each('p.steps', 'x', '<button class="{{x.cls}}" onClick="{{x.go}}" title="{{x.tip}}" aria-label="{{x.tip}}"><i></i></button>') + '</div>') + '</div>')
-BODY = when('mea', '<section class="pca" onClick="{{offHill}}"><div class="pcs">' + NICHE + '</div></section>' + M.CARD)
+CARD = M.CARD
+for a_, b_ in (('{{d.kind}}</p></div>', '{{d.kind}}</p>' + own.CTL('d.o') + '</div>'),
+               (when('d.canSet', '<button class="pbt" onClick="{{d.setMine}}">{{d.setText}}</button>') + when('d.canDrop', '<button class="mrm" onClick="{{d.dropMine}}">Remove</button>'), '')):
+    assert CARD.count(a_) == 1, a_; CARD = CARD.replace(a_, b_)
+BODY = when('mea', '<section class="pca" onClick="{{offHill}}"><div class="pcs">' + NICHE + '</div></section>' + CARD)
 
 A, B = M.JS.index('    const L = []' if '    const L = []' in M.JS else '    const pk = s.slot'), M.JS.index('    return V;\n  }\n}\n')
-JS = M.JS[:A].replace("e.target.closest('.mp')", "e.target.closest('.pcb,.mdt')") + """    const pk = s.slot, LU = this.lineup(), la = D.pets.filter(p => p.late > s.isl && see(p)), list = all.filter(see).concat(la), SZ = Object.values(D.size), z = Math.min(1, 73 / Math.max(...SZ.map(a => a[1])), 124 / Math.max(...SZ.map(a => a[0])));
+JS = M.JS[:A].replace("e.target.closest('.mp')", "e.target.closest('.pcb,.mdt')") + """    if (V.pcd) { const id = s.pet, c = s.own[id], m = c == null ? null : s.mk && s.mk[id] && RKOF(s.mk[id])[0] === c ? s.mk[id] : RKS[c]; V.d.o = OWNER(m, RKS[P[id].c0], v => { this.own(id, v == null ? null : RKOF(v)[0]); this.setState(z => ({ pv: null, mk: { ...z.mk, [id]: v } })); }); }
+    const pk = s.slot, LU = this.lineup(), la = D.pets.filter(p => p.late > s.isl && see(p)), list = all.filter(see).concat(la), SZ = Object.values(D.size), z = Math.min(1, 73 / Math.max(...SZ.map(a => a[1])), 124 / Math.max(...SZ.map(a => a[0])));
     V.nic = list.map((p, ix) => { const own = s.own[p.id], no = own == null, late = p.late > s.isl, t = late ? '–' : T(p), wide = D.size[p.id], K = this.card(p.id, {}), me = pk !== null ? LU[pk] === p.id : p.id === s.pet;
       return { n: p.n, rk: no ? 'Not owned' : RANKS[own], food: K.food, l1: K.l1, l2: K.l2, where: late ? [] : K.where || [], bx: -(330 + (ix * 397) % 1080) + 'px', word: no ? 'Not owned' : RANKS[own], im: 'p' + p.id, w: Math.round(wide[0] * z) + 'px', ht: Math.round(wide[1] * z) + 'px', dl: -((p.id * 7) % 36) / 10 + 's', ev: p.ev, t, tc: 'pct tv' + t + (late ? ' off' : ''), late, arr: late ? D.isl[p.late].n + ' (assumed)' : '', edit: s.edit, rated: !late,
         cls: 'pcc' + (no ? ' un' : ' c' + own) + (me ? ' sel' : '') + (pk !== null && no ? ' pno' : ''), rates: late ? [] : K.rates.map(r => ({ ...r, cls: 'lt' + r.t + (r.cls.includes(' on') ? ' on' : '') })),
         go: s.edit ? () => this.own(p.id, no ? p.c0 : null) : pk !== null ? no ? () => {} : me ? set({ slot: null }) : () => this.put(pk, p.id) : set({ pet: p.id === s.pet ? null : p.id, pv: null, more: false }),
         steps: s.edit ? [...Array(6 - p.c0)].map((_, q) => ({ cls: 'c' + (q + p.c0) + (own === q + p.c0 ? ' mi' : ''), tip: RANKS[q + p.c0], go: () => this.own(p.id, q + p.c0) })) : [] }; });
-""" + M.JS[B:]
+""" + M.JS[B:] + own.JS
 
 CSS = """
 .pn.off,.pco .me2,.pco .bst{display:none!important}.R .bd.sky{display:none}.tr1.R{background:var(--sky2)!important;isolation:isolate}.tr1.R:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--skb) 0 0/auto 100% repeat-x;transform:scaleX(-1)}
@@ -61,7 +66,7 @@ def board(th=''):
     h = pets3(th)
     def sub(x, y, n=1):
         nonlocal h; assert h.count(x) == n, (x[:70], h.count(x)); h = h.replace(x, y)
-    css = CSS + tiers.CSS + M.CSS[M.CSS.index('.mcd{'):].replace('.mpb .im{animation', '.pcb .im{animation').replace('background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.32);', '')
+    css = CSS + tiers.CSS + (own.CSS + own.STARS(url) + '.mh1 .own1,.mh1 .own2{margin-top:6px}').replace('F1', F1).replace('F2', F2) + M.CSS[M.CSS.index('.mcd{'):].replace('.mpb .im{animation', '.pcb .im{animation').replace('background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.32);', '')
     for k, v in {'WBORD': 'background:PANEL!important;box-shadow:0 14px 34px rgba(10,30,22,.36)!important', 'PANEL': '#1f2b2a' if th else '#2b3d33', 'TILE2': '#364846' if th else '#466051', 'TILE': '#2c3c3a' if th else '#3a5144', 'RKN': '#263432' if th else '#324639', 'SCR': '#5c716c' if th else '#6d8a77', 'STRIP': '#1f2b2a' if th else '#2b3d33', 'GRASS': f'url({hill.piece("Mid_Gras01")})', 'GRF': 'brightness(.62) saturate(.8) hue-rotate(6deg)' if th else 'hue-rotate(-18deg) saturate(.85) brightness(1.06)', 'F1': F1, 'F2': F2}.items(): css = css.replace(k, v)
     css += f'.R{{--skb:url({night() if th else hill.field()});--sky2:{"#2a2350" if th else "#a9cfe0"}}}'
     i = h.index('</style><div class="R '); h = h[:i] + css + h[i:]
@@ -70,4 +75,41 @@ def board(th=''):
     return h + JS
 
 
-BOARDS = [(f'Pets_Case_{s}.dc.html', f'Pets · reserve · {t}', (lambda th=th: board(th)), 1440, 900) for th, s, t in (('', 'L', 'day'), ('dk', 'D', 'night'))]
+def phone(th=''):
+    """The same page on a phone (30 Dec): pet_phone.js and .css, shared parts in phonelist.py."""
+    import re, phonelist as L, p_phonehome as P, p_pets3 as Z, kit
+    js = board(th).split('<!--SCRIPT-->')[1]
+    def sub(a, b): nonlocal js; assert js.count(a) == 1, (a, js.count(a)); js = js.replace(a, b)
+    sub('class Component extends Pets', 'class Page extends Pets')
+    # the summon scene on a narrow screen: no moving in for ten, and the hundred stay inside the picture you can see
+    sub('Math.min(.22, (H - 24) / (s * 536) - 1)', 'Math.min(0, 1)'); sub('[-412, -231.3]].map(a => [ux(a[0]),', '[-412, -231.3]].map(a => [ux(Math.max(-440, Math.min(440, a[0]))),'); sub('(W - 78 - V.x)', '(W - 58 - V.x)'); sub('(46 - V.y)', '(34 - V.y)')
+    keep = lambda t, *n: ''.join(m for m in re.findall(r'[^{}\n]+\{[^{}]*\}', t) if m.split('{')[0].strip() in n)
+    KC, HOLD = kit.CSS, 'onPointerUp="{{stop}}" onPointerLeave="{{stop}}"'
+    sty = L.css('pet_phone.css', th, **{'@PANEL': '#1f2b2a' if th else '#2b3d33', '@TILE': '#2c3c3a' if th else '#3a5144', '@RKN': '#263432' if th else '#324639', '@GRND': '#2c4a52' if th else '#6db57a', 'GRASS': f'url({hill.piece("Mid_Gras01")})', 'GRF': 'brightness(.62) saturate(.8) hue-rotate(6deg)' if th else 'hue-rotate(-18deg) saturate(.85) brightness(1.06)', 'FXS': url('summon_fx.webp'), 'SHT': f'{1024 * 46 / 120:.2f}'})
+    IMG = Z.images() + Z.ev_images() + re.search(r'\.c0\{--s.*?\.c5\{[^}]*\}', KC)[0] + re.search(r'\.cv\{.*?\.cv\.no\{[^}]*\}', KC)[0] + keep(Z.NEW, '.cal', '.lck') + f'.phl{{--skb:url({night() if th else hill.field()})}}'
+    st = lambda dn, up, k1, k2, c='': (f'<button class="{c}" onPointerDown="{{{{{dn}}}}}" {HOLD} onClick="{{{{{k1}}}}}" aria-label="Lower">{L.MIN}</button>', f'<button class="{c}" onPointerDown="{{{{{up}}}}}" {HOLD} onClick="{{{{{k2}}}}}" aria-label="Higher">{L.PLUS}</button>')
+    a, b = st('s.dn', 's.up', 's.k1', 's.k2'); num = lambda v, f, n: f'<input inputmode="numeric" value="{{{{{v}}}}}" onChange="{{{{{f}}}}}" aria-label="{n}">'
+    team = '<div class="tm4">' + each('team', 's', '<div class="{{s.cls}}"><button onClick="{{s.pick}}" aria-label="Change {{s.n}}"><i class="im {{s.im}}" style="width:{{s.w}};height:{{s.h}}"></i><span class="pl"></span><span class="plt"><b>{{s.n}}</b><em>{{s.lvT}}</em></span></button></div>') + '</div>'
+    lvs = when('edit', '<div class="lvs">' + each('team', 's', '<div><b>{{s.n}}</b><div class="stp3">' + a + num('s.lv', 's.setLv', 'Level') + b + '</div></div>') + '</div>')
+    ed = NICHE.index('<sc-if value="{{p.edit}}">'); NIC = NICHE[:ed] + when('p.stp', '<div class="mdt"><button onClick="{{p.rdn}}" aria-label="Lower rank">' + L.MIN + '</button><b>{{p.rk}}</b><button class="{{p.rmx}}" onClick="{{p.rup}}" aria-label="Higher rank">' + L.PLUS + '</button></div>') + NICHE[NICHE.index('</sc-if>', NICHE.index('</sc-for>', ed)) + 8:]
+    lst = when('wT', team + '<section class="lst">' + when('best', '<button class="bst" onClick="{{useBest}}">{{bestText}}</button>') + lvs + '<div class="{{grid}}">' + NIC + '</div>' + when('noP', '<p class="dim" style="padding:24px 8px;text-align:center">You haven’t added any pets yet. Tap Edit to add yours.</p>') + '</section>')
+    hv = lambda l: '<div class="uhv">You have' + each(l, 'b', '<label><i class="im {{b.im}}"></i>' + num('b.v', 'b.set', '{{b.n}}') + '</label>') + '</div>'; ct = lambda l: '<span class="ct">' + each(l, 'c', '<i class="im {{c.im}}"></i><span class="{{c.cls}}">{{c.v}}</span>') + '</span>'
+    a, b = st('u.dn', 'u.up', 'u.k1', 'u.k2', 'stp'); c, d = st('u.pdn', 'u.pup', 'u.pk1', 'u.pk2', 'stp')
+    ups = when('isUp', '<section class="lst full"><div class="pst">' + each('ups', 'u', '<button class="{{u.cls}}" onClick="{{u.go}}" aria-label="{{u.n}}"><i class="im {{u.im}}"></i></button>') + '</div><div class="uh"><h2>{{u.n}}</h2><i class="im {{u.food}}"></i><button class="lnk" onClick="{{u.toPet}}">About this pet ›</button></div>'
+               '<div class="blk"><h3>Feeding</h3>' + hv('u.hav0') + when('u.slotted', '<div class="lv"><span>Level</span>' + a + num('u.lv', 'u.setLv', 'Level now') + b + '<div><b>{{u.cap}}</b>{{u.capText}}</div></div>') + '<p>{{u.need}}</p>' + when('u.more', '<div class="orr">' + each('u.treats', 't', '<i class="im {{t.im}}"></i><b>{{t.v}}</b><span>{{t.or}}</span>') + '</div>') + '</div>'
+               '<div class="blk"><h3>{{u.ptT}}</h3>' + hv('u.hav1') + when('u.hasPt', '<div class="pt1"><span class="nd"><i class="im {{u.pbg}}"></i><i class="im {{u.pgl}}"></i></span><div><b>{{u.pn}}</b><p>{{u.pgain}}</p></div></div><div class="pts">' + c + num('u.plv', 'u.pset', 'Level of this point') + '<span>of 10</span>' + d + '</div>' + when('u.pcan', '<div class="cst"><span>To fill it</span>' + ct('u.pcost') + '</div>')) + '<div class="cst"><span>{{u.restText}}</span>' + ct('u.rest') + '</div></div>'
+               '<div class="hd" style="margin:14px 2px 0"><h3>Aptitude</h3><span>' + when('u.canUndo', '<button class="lnk" style="padding:0 10px" onClick="{{u.undo}}">Undo</button>') + when('u.any', '<button class="lnk" onClick="{{u.clear}}">Clear page</button>') + '</span></div><p class="dim" style="margin:0 2px">{{u.hint}} {{u.gateT}}.</p>'
+               '<div class="trb"><div class="pgv">' + each('u.up10', 'p', '<button class="{{p.cls}}" onClick="{{p.go}}" aria-label="{{p.tip}}">{{p.n}}<i class="im lck"></i></button>') + '</div>' + when('u.locked', '<div class="lkd"><i class="im lck"></i><b>{{u.lockT}}</b><button class="kwr" onClick="{{u.lockGo}}">{{u.lockB}}</button></div>')
+               + '<div class="{{u.trc}}" style="height:{{u.trh}}">' + each('u.lines', 'l', '<i class="{{l.cls}}" style="left:{{l.x}};top:{{l.y}};width:{{l.w}};height:{{l.h}}"></i>') + each('u.nodes', 'n', '<button class="{{n.cls}}" style="left:{{n.x}};top:{{n.y}}" onPointerDown="{{n.down}}" onPointerUp="{{n.up}}" onPointerLeave="{{stop}}" onClick="{{n.key}}" aria-label="{{n.tip}}"><i class="im {{n.bg}}"></i><i class="im {{n.gl}}"></i><i class="rg" style="--a:{{n.a}}"></i></button>') + '</div></div>'
+               '<div class="blk"><div class="hd"><h3>What it gives you</h3><div class="sgm">' + each('u.whens', 'r', '<button class="{{r.cls}}" onClick="{{r.go}}">{{r.n}}</button>') + '</div></div><div class="sg" style="margin-top:6px"><span class="h"></span>' + each('u.roles', 'r', '<span class="{{r.cls}}">{{r.n}}</span>') + '</div>' + each('u.stats', 'x', '<div class="sg"><span>{{x.n}}</span>' + each('x.v', 'y', '<b class="{{y.cls}}">{{y.t}}</b>') + '</div>') + '<p class="dim" style="margin-top:7px">{{u.whenT}}</p></div></section>')
+    smn = when('isSummon', '<canvas class="kc" ref="{{scene}}" onClick="{{skip}}" aria-label="You at the tree"></canvas><button class="{{sback}}" onClick="{{go0}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Pets</button><button class="{{hbtn}}" onClick="{{openHaul}}">Results</button><div class="{{sumb}}"><button class="s1" onClick="{{one}}">Summon 1</button><button onClick="{{ten}}">Summon 10</button><button onClick="{{hundred}}">Summon 100</button></div>')
+    haul = when('haul', '<section class="sht hwl"><div class="hh"><h2>{{haulH}}</h2><button onClick="{{shutHaul}}" aria-label="Close">×</button></div>' + each('odds', 'o', '<div class="hrw"><div><b>{{o.n}}</b><span>{{o.v}}</span><strong>{{o.g}}</strong></div><div class="hs">' + each('o.items', 't', '<span class="{{t.cls}}"><i style="{{t.bg}}"></i><em>{{t.g}}</em><u style="{{t.dt}}"></u></span>') + '</div></div>') + f'<div class="hf"><p>50 summons give you a {(1 - (1 - .0196) ** 50) * 100:.0f}% chance of a Legendary pet.</p>' + when('hasGot', '<button onClick="{{again}}">Start over</button>') + '</div></section>')
+    card = when('pcd', '<aside class="crd"><button class="x" onClick="{{pkX}}" aria-label="Close">×</button><div class="khd"><div class="{{d.pcx}}"><i class="im {{d.c.im}}"></i></div><div class="kid"><div><h2>{{d.n}}</h2>' + when('d.c.rated', '<b class="{{klt}}">{{d.c.tab}}</b>') + '</div><p><i class="im {{d.food}}"></i>{{d.kind}}</p></div><div class="kow">' + own.CTL('d.o') + when('d.isM', '<span class="kwr on">Your main</span>') + when('d.canMain', '<button class="kwr" onClick="{{d.makeMain}}">Make main</button>') + '</div></div>'
+                '<div class="kbd"><p class="dim">{{d.st1}} {{d.st2}}</p><div class="sec"><h3>{{d.skill}}</h3><p>{{d.text}}</p></div>' + when('d.cmp', '<div class="sec cvs"><h3>{{d.mT}}</h3>' + each('d.mx', 'x', '<span><i class="im cv {{x.a}}"></i>{{x.t}}</span>') + '</div>')
+                + '<div class="sec"><h3>Where to get it</h3>' + each('d.where', 'w', '<div class="wh2"><i class="im {{w.im}}"></i><div><b>{{w.t}}</b><p>{{w.d}}</p></div></div>') + '</div><div class="sec evt"><h3>Every fight and island</h3><div class="ev8">' + each('d.heads', 'h', '<i class="im {{h.im}}" title="{{h.n}}"></i>') + '</div>' + each('d.rows', 'r', '<h4>{{r.n}}</h4><div class="ev8">' + each('r.cells', 'x', '<button class="{{x.cls}}" onClick="{{x.go}}">{{x.t}}</button>') + '</div>') + '</div></div></aside>')
+    from p_one import css
+    return (css() + f'<style>{IMG}{tiers.CSS}{(own.CSS + own.STARS(url)).replace("F1", F1).replace("F2", F2)}{sty}</style><div class="phl php fh {{{{root}}}}{" dk" if th else ""}">' + when('notS', L.TOP + L.TABS + '<div class="scp" ref="{{roll}}">' + lst + ups + '</div>') + smn
+            + f'{L.HINT}{L.VEIL}{L.PICK}{card}{haul}{P.rest("", "Pets_Phone", th)}</div><!--SCRIPT-->' + P.FACEJS + js + L.JS + open(os.path.join(L.HERE, 'pet_phone.js'), encoding='utf-8').read())
+
+
+BOARDS = [(f'Pets_Phone_{s}.dc.html', f'Pets · phone · {t}', (lambda th=th: phone(th)), 390, 844) for th, s, t in (('', 'L', 'day'), ('dk', 'D', 'night'))] + [(f'Pets_Case_{s}.dc.html', f'Pets · reserve · {t}', (lambda th=th: board(th)), 1440, 900) for th, s, t in (('', 'L', 'day'), ('dk', 'D', 'night'))]

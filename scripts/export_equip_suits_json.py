@@ -1,8 +1,8 @@
-"""Export all 64 Equipment Suits (2pc numeric stats & 4pc effects) to sim_port/data/equip_suits.json and data/sxs.db.
+"""Export all Equipment Suits directly from data/sxs.db to sim_port/data/equip_suits.json and decoded_equip_suits.
 
 Reads:
-  - data/equip_suits.csv
-  - data/sxs.db (TbEquipAttributesPropsInfo, TbEquipAttributesPassiveSkillInfo)
+  - data/sxs.db (TbEquipSuitInfo, TbEquipAttributeInfo, TbEquipAttributesPropsInfo,
+    TbEquipAttributesPassiveSkillInfo, TbEquipInfo, TbItemInfo)
 Writes:
   - sim_port/data/equip_suits.json
   - decoded_equip_suits in data/sxs.db
@@ -10,19 +10,56 @@ Writes:
 
 from __future__ import annotations
 
-import csv
 import json
 import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "sxs.db"
-SUITS_CSV = ROOT / "data" / "equip_suits.csv"
 OUT_JSON = ROOT / "sim_port" / "data" / "equip_suits.json"
+
+PROP_NAMES = {
+    "BaseAttackPercent": "Base ATK%",
+    "BaseDefencePercent": "Base DEF%",
+    "BaseMaxHpPercent": "Base HP%",
+    "BaseSpeedPercent": "Base SPD%",
+    "CritRatePercent": "Crit Rate%",
+    "CritPowerPercent": "Crit DMG%",
+    "BlockPercent": "Block%",
+    "BlockAvoidPercent": "Block Pen%",
+    "CritAvoidPercent": "Crit Resist%",
+    "DmgAddPercent": "DMG+",
+    "DmgReducePercent": "DMG-",
+    "EffectHitPercent": "Effect Hit%",
+    "EffectDodgePercent": "Effect Resist%",
+    "FinalCharacterDamageScale": "Char DMG Scale",
+    "FinalSummonDamageScale": "Summon DMG Scale",
+    "FinalCureScale": "Heal Scale",
+    "FinalShieldScale": "Shield Scale",
+    "StatusDmgAddPer": "Status DMG+",
+    "StatusDmgReducePer": "Status DMG-",
+}
+
+
+def fmt_bp(val: float) -> str:
+    pct = val / 100.0
+    s = f"{pct:.2f}".rstrip("0").rstrip(".")
+    return f"+{s}%" if val >= 0 else f"{s}%"
+
+
+def fmt_props(props_list: list[dict]) -> str:
+    parts = []
+    for d in props_list:
+        if isinstance(d, dict):
+            for k, v in d.items():
+                if isinstance(v, (int, float)):
+                    parts.append(f"{PROP_NAMES.get(k, k)} {fmt_bp(v)}")
+    return ", ".join(parts)
 
 
 def main() -> None:
     with sqlite3.connect(DB_PATH) as conn:
+        attr_types = dict(conn.execute("SELECT Id, Type FROM TbEquipAttributeInfo").fetchall())
         props_map = {
             rid: json.loads(p or "[]")
             for rid, p in conn.execute("SELECT Id, Props FROM TbEquipAttributesPropsInfo").fetchall()
@@ -30,38 +67,68 @@ def main() -> None:
         pass_map = dict(
             conn.execute("SELECT Id, SkillId FROM TbEquipAttributesPassiveSkillInfo").fetchall()
         )
+        items = {
+            cid: name_en or ""
+            for cid, name_en in conn.execute("SELECT ClassId, Name_en FROM TbItemInfo").fetchall()
+        }
+
+        suit_ranks: dict[int, set[str]] = {}
+        for suit_json, limit_rank in conn.execute(
+            "SELECT e.SuitId, i.LimitRank FROM TbEquipInfo e "
+            "JOIN TbItemInfo i ON i.ClassId = e.ClassId "
+            "WHERE e.SuitId IS NOT NULL AND e.SuitId != '' AND e.SuitId != '{}'"
+        ):
+            try:
+                sd = json.loads(suit_json)
+            except Exception:
+                continue
+            if isinstance(sd, dict):
+                for sid_str in sd:
+                    suit_ranks.setdefault(int(sid_str), set()).add(limit_rank or "None")
+
+        def scaled(aid: int) -> dict[str, float]:
+            out: dict[str, float] = {}
+            for d in props_map.get(aid, []):
+                if isinstance(d, dict):
+                    for k, v in d.items():
+                        out[k] = out.get(k, 0.0) + v / 10000.0
+            return out
+
+        def desc(aid: int) -> str:
+            if not aid:
+                return ""
+            if aid in props_map and props_map[aid]:
+                return fmt_props(props_map[aid])
+            sid = pass_map.get(aid, 0)
+            if sid:
+                sname = items.get(sid, "")
+                return f"{sname} ({sid})" if sname else f"Skill {sid}"
+            return ""
 
         suits = []
-        with SUITS_CSV.open(encoding="utf-8-sig") as f:
-            for r in csv.DictReader(f):
-                a2 = int(r["Attr2_Id"])
-                a4 = int(r["Attr4_Id"])
-                p2_list = props_map.get(a2, [])
-                p2_scaled = {}
-                for d in p2_list:
-                    for k, v in d.items():
-                        p2_scaled[k] = p2_scaled.get(k, 0.0) + v / 10000.0
-                p4_list = props_map.get(a4, [])
-                p4_scaled = {}
-                for d in p4_list:
-                    for k, v in d.items():
-                        p4_scaled[k] = p4_scaled.get(k, 0.0) + v / 10000.0
-                suits.append(
-                    {
-                        "suit_id": int(r["SuitId"]),
-                        "name": r["SuitName_en"],
-                        "ranks": r["Ranks"],
-                        "attr2_id": a2,
-                        "type2": r["Type2"],
-                        "bonus2_desc": r["Bonus2"],
-                        "stats2": p2_scaled,
-                        "attr4_id": a4,
-                        "type4": r["Type4"],
-                        "bonus4_desc": r["Bonus4"],
-                        "stats4": p4_scaled,
-                        "passive4_skill_id": pass_map.get(a4, 0),
-                    }
-                )
+        for suit_id, name_zh, name_en, suit_attrs_json in conn.execute(
+            "SELECT SuitId, SuitName, SuitName_en, SuitAttributes FROM TbEquipSuitInfo ORDER BY SuitId"
+        ):
+            sa = json.loads(suit_attrs_json) if suit_attrs_json else {}
+            a2 = int(sa.get("2") or 0)
+            a4 = int(sa.get("4") or 0)
+            ranks = ", ".join(sorted(suit_ranks.get(int(suit_id), set()))) or "—"
+            suits.append(
+                {
+                    "suit_id": int(suit_id),
+                    "name": name_en or name_zh or f"Suit {suit_id}",
+                    "ranks": ranks,
+                    "attr2_id": a2,
+                    "type2": attr_types.get(a2, ""),
+                    "bonus2_desc": desc(a2),
+                    "stats2": scaled(a2),
+                    "attr4_id": a4,
+                    "type4": attr_types.get(a4, ""),
+                    "bonus4_desc": desc(a4),
+                    "stats4": scaled(a4),
+                    "passive4_skill_id": pass_map.get(a4, 0),
+                }
+            )
 
         OUT_JSON.write_text(json.dumps(suits, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

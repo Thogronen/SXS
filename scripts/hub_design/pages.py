@@ -1,5 +1,5 @@
 from core import *
-import p_classes, p_relics, p_pets, p_gear, p_skills, p_wish, p_profile
+import p_mapphone, p_threephone, p_calphone, p_eventphone, p_gachaphone, p_classes, p_relics, p_pets, p_gear, p_skills, p_wish, p_profile
 
 L, D = '', 'dk'
 
@@ -53,5 +53,5 @@ def shell_mobile(theme):
             f'<div class="tabs"><button class="on">Tiers</button><button>Sets</button></div></div>{rows}'
             f'<div class="xs">Under 640 px: nav scrolls sideways, selectors become three chips that open bottom sheets.</div></div>{sheet}</div>')
 
-import p_class, p_pray, p_people, p_relics3, p_cabinet, p_cards, p_shelf, p_case, p_vault, p_onebar, p_pets3, p_meadow, p_petcase, p_map, p_wardrobe, p_life, p_growth, p_home, p_phone, p_one, p_airship, p_setup, p_event, p_shrine, p_book, p_forge, p_chest, p_market, p_wiki
-ROWS = [("Storage chest", p_chest.BOARDS), ("Market", p_market.BOARDS), ("Wiki", p_wiki.BOARDS)] + p_setup.ROWS + p_event.ROWS + p_airship.ROWS + p_phone.ROWS + p_classes.ROWS + [('Relics', p_onebar.BOARDS + p_relics3.ROWS[0][1][2:])] + p_relics.ROWS + p_pets3.ROWS + [('Pets meadow', p_meadow.BOARDS), ('Pets case', p_petcase.BOARDS), ('Map', p_map.BOARDS), ("Wardrobe", p_wardrobe.BOARDS), ("You", p_life.BOARDS), ("Growth", p_growth.BOARDS), ("Skills shrine", p_shrine.BOARDS + p_book.BOARDS), ("Classes page", p_class.BOARDS + p_pray.BOARDS), ("Companions", p_people.BOARDS), ("Armory", p_forge.BOARDS)] + p_gear.ROWS + p_skills.ROWS + p_wish.ROWS + p_profile.ROWS
+import p_today, p_phonehome, p_class, p_spell, p_tierlist, p_pray, p_people, p_relics3, p_cabinet, p_cards, p_shelf, p_case, p_vault, p_onebar, p_pets3, p_meadow, p_petcase, p_map, p_wardrobe, p_life, p_growth, p_home, p_phone, p_one, p_airship, p_setup, p_event, p_shrine, p_book, p_forge, p_chest, p_market, p_wiki
+ROWS = p_phonehome.BOARDS + p_today.BOARDS + [("Map on the phone", p_mapphone.BOARDS), ("You, Companions and Prayer on the phone", p_threephone.BOARDS), ("Calendar on the phone", p_calphone.BOARDS), ("Event page on the phone", p_eventphone.BOARDS), ("Relic gacha on the phone", p_gachaphone.BOARDS), ("Storage chest", p_chest.BOARDS), ("Market", p_market.BOARDS), ("Wiki", p_wiki.BOARDS)] + p_setup.ROWS + p_event.ROWS + p_airship.ROWS + p_phone.ROWS + p_classes.ROWS + [('Relics', p_onebar.BOARDS)] + p_relics.ROWS + p_pets3.ROWS + [('Pets meadow', p_meadow.BOARDS), ('Pets case', p_petcase.BOARDS), ('Map', p_map.BOARDS), ("Wardrobe", p_wardrobe.BOARDS), ("You", p_life.BOARDS), ("Growth", p_growth.BOARDS), ("Skills shrine", p_shrine.BOARDS + p_book.BOARDS), ("Classes page", p_class.BOARDS + p_pray.BOARDS + p_spell.BOARDS + p_tierlist.BOARDS), ("Companions", p_people.BOARDS), ("Armory", p_forge.BOARDS)] + p_gear.ROWS + p_skills.ROWS + p_wish.ROWS + p_profile.ROWS

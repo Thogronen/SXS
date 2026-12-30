@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Responsive Espresso / Parchment / Brass / Lime Artboard Theme
+   Ported cleanly from scripts/hub_design/chest.css & market.css (fluid layout,
+   zero fixed 1440x900 canvas coordinates, zero private code).
+   ========================================================================== */
+
+body {
+  background: #3a3234;
+  background-image:
+    radial-gradient(ellipse at 18% 0%, rgba(185, 143, 85, 0.14), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(51, 40, 39, 0.9), transparent 60%);
+  color: #f6efe8;
+  min-height: 100vh;
+}
+
+/* Override neutral tokens to match Chest / Market artboards */
+:root {
+  --bg: #3a3234;
+  --page: #3a3234;
+  --panel: rgba(51, 40, 39, 0.96);
+  --card: rgba(51, 40, 39, 0.96);
+  --surface-alt: #493a37;
+  --raised: #574642;
+  --ink: #f6efe8;
+  --dim: #cdb9ae;
+  --muted: #cdb9ae;
+  --line: #5e4a45;
+  --lip: #261d1b;
+  --chip: #493a37;
+  --sel: #574642;
+  --selRing: #e4e793;
+  --lime: #dfe55a;
+  --lime1: #e4e793;
+  --lime2: #cdd06c;
+  --limeLip: #a3a747;
+  --brass: #b98f55;
+  --walnut: #513730;
+  --parchment: #f5ead4;
+  --parchment-ink: #43302a;
+  --parchment-muted: #7a5f50;
+  --amber: #ffc36e;
+  --buy-bar: #8fb35c;
+  --sell-bar: #e0a040;
+  --good: #a9e08f;
+  --bad: #ff9a8b;
+}
+
+/* Floating walnut top navigation bar */
+nav {
+  background: rgba(42, 32, 31, 0.96) !important;
+  border: 1px solid #5e4a45;
+  border-bottom: 3px solid var(--brass);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(14, 6, 6, 0.45);
+}
+nav strong { color: var(--lime1); font-size: 16px; }
+nav a { color: #cdb9ae; border-radius: 999px; }
+nav a:hover { color: #fff; background: #4b3b38; }
+nav a[aria-current="page"] {
+  background: var(--lime) !important;
+  color: #26270f !important;
+  box-shadow: 0 2px 0 var(--limeLip);
+}
+
+/* Sub-view bar tabs */
+.subview-bar {
+  max-width: var(--max-w);
+  margin: 8px auto 12px;
+  padding: 0 12px;
+}
+
+/* Espresso storeroom cards (from chest.css .shl / .crd) */
+.ds-section {
+  background: rgba(51, 40, 39, 0.96);
+  border: 1px solid #5e4a45;
+  border-bottom: 3px solid #2d2322;
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(20, 10, 10, 0.38);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+.ds-section-head {
+  border-bottom: 2px solid #54433f;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.ds-section-head h2 {
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+.ds-section-sub {
+  color: #cdb9ae;
+}
+
+/* Tactile parchment ledger card (from market.css .pag) */
+.art-ledger {
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(30, 14, 8, 0.45), inset 0 0 40px rgba(150, 104, 52, 0.16);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.art-ledger-head {
+  background: var(--walnut);
+  border-bottom: 3px solid var(--brass);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.art-ledger-head h2 { margin: 0; font-size: 18px; }
+.art-ledger-head span { color: #d8c4b8; font-size: 13px; }
+.art-ledger-body { padding: 14px 20px 18px; }
+
+/* Crisp artboard tiles & tables */
+.ds-table th, .kit-table th {
+  color: var(--amber);
+  border-bottom: 2px solid #54433f;
+}
+.ds-table td, .kit-table td {
+  border-bottom: 1px solid #4b3b38;
+  color: #f6efe8;
+}
+.ds-table tbody tr:hover, .kit-table tbody tr:hover {
+  background: #574642;
+}
+
+.art-ledger .ds-table th, .art-ledger .kit-table th {
+  color: var(--parchment-muted);
+  border-bottom: 2px solid #cfb891;
+}
+.art-ledger .ds-table td, .art-ledger .kit-table td {
+  color: var(--parchment-ink);
+  border-bottom: 1.5px solid #dfcdaa;
+}
+.art-ledger .ds-table tbody tr:hover, .art-ledger .kit-table tbody tr:hover {
+  background: #ede0c4;
+}
+
+/* Info pills on espresso background */
+.ds-pill {
+  background: #493a37;
+  border-color: #6b564f;
+  color: #f0e2d8;
+}
+.ds-pill-tier {
+  background: #574642;
+  border-color: #e4e793;
+  color: #e4e793;
+}
+.ds-pill-ok {
+  background: #2d3826;
+  border-color: #8fb35c;
+  color: #a9e08f;
+}
+.ds-pill-warn {
+  background: #4a3520;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* Inputs & selects inside espresso theme */
+input[type="number"], input[type="search"], select, textarea {
+  background: #4b3b38;
+  color: #fff;
+  border: 1.5px solid #6b564f;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #e4e793;
+}
+
+.ds-footer {
+  max-width: var(--max-w);
+  margin: 24px auto;
+  padding: 12px 16px;
+  color: #cdb9ae;
+  border-top: 1px solid #54433f;
+}

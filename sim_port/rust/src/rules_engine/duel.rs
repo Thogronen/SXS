@@ -31,10 +31,10 @@ pub fn duel_stage(me: &mut Model, other: &Model, order: &[i32], charms: &[i32], 
     me.arena = true;          // player against player uses the Arena damage rules
     let mut sc = Scratch::new();
     let mut stats = get_ctx(other, &mut sc, charms, order).a.clone();
-    stats.insert("RankScale".to_string(), me.fc.prank);
+    stats.insert("RankScale".to_string(), other.fc.prank);
     let at = starts(if first { me } else { other }, gap)[if first { 1 } else { 0 }];
     let kind = Kind { rinfo: None, bar0: 0.0, elm: [1.0; 6], resil: false, mv: other.player_move, prio: (0, 0), interval: 1.0, stats, body: other.player_body.clone(), centre: other.player_centre, skills: vec![] };
-    let stage = Stage { name: "duel".to_string(), kinds: vec![kind], units: vec![(0, at.0, at.1, at.2)], level: me.fc.plevel, fixed_mon: 0.0, own_turns: false, rules: None, stype: "PlayerDuel".to_string() };
+    let stage = Stage { name: "duel".to_string(), kinds: vec![kind], units: vec![(0, at.0, at.1, at.2)], waves: vec![], level: me.fc.plevel, fixed_mon: 0.0, own_turns: false, rules: None, stype: "PlayerDuel".to_string() };
     match me.stage_ix.get("duel") { Some(&i) => me.stages[i] = stage, None => { me.stage_ix.insert("duel".to_string(), me.stages.len()); me.stages.push(stage); } }
 }
 

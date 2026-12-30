@@ -198,11 +198,15 @@ def board(title, body, w=1440, h=900):
     extra = head = ''
     if '<!--DATA:' in body: a, b = body.split('<!--DATA:', 1); src, b = b.split('-->', 1); body = a + b; head = f'<script src="{src}"></script>\n'      # big tables live in one shared file, not in every board
     body, _, logic = body.partition('<!--SCRIPT-->')
+    import phonefit      # phone pages fit every phone and tablet
+    phone = phonefit.on(body, w)
+    if phone: head = phonefit.JS + head
     logic = logic or 'class Component extends DCLogic {\nrenderVals() {\nreturn {};\n}\n}'
     body = body.lstrip()
     while body.startswith('<style>'):
         end = body.index('</style>') + 8
         extra += body[7:end - 8]; body = body[end:].lstrip()
+    if phone: extra += phonefit.css()
     return f'''<!doctype html>
 <html lang="en">
 <head>

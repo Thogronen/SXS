@@ -2,6 +2,7 @@
 profile card (picture, class, gear, techniques | charms) + a path of targets on the graphite bar, each with its steps in order.
 The objects are the buttons: no labels, no outlines. Airship, tree and owl move a little all the time; Bed bubbles and Cart sparkles show when they are full; hover only lights things up.
 Everything outside the panels is moved by CSS, so the scene behind is exported without the objects (extract_home_scene.py --bare)."""
+import functools, hashlib
 import released
 import json, math, re, sqlite3
 from core import *
@@ -43,10 +44,17 @@ def ready_art():
 def url(flat):
     NEEDED.add(flat)
     if MODE['canvas']:
-        blobs = json.load(open(BLOBS_FILE))
-        if flat not in blobs: raise KeyError('not uploaded: ' + flat)
+        blobs = _blobs()
+        if flat not in blobs:
+            if not MODE.get('site'): raise KeyError('not uploaded: ' + flat)
+            blobs[flat] = '/_blob/' + hashlib.md5(flat.encode()).hexdigest()      # the website takes the local file; build_site.py finds it by this name
         return blobs[flat]
     return '../../sprites/' + flat
+
+
+@functools.lru_cache(None)
+def _blobs():
+    return json.load(open(BLOBS_FILE))
 
 
 def scene(night):
@@ -68,7 +76,7 @@ def scene(night):
 # piece -> in-game name, what it opens, one line. Drawn back to front.
 STATIONS = [
     ('FruitTree', 'Arborisfatum', 'Pets', 'Wishes, your list, tiers and lineup'),
-    ('AstrologicalDestiny', 'Astral Destiny', 'Season', 'Event calendar, score and titles'),
+    ('AstrologicalDestiny', 'Astral Destiny', 'Calendar', 'Events, islands and levels to come'),
     ('Owl', 'Owl', 'Wiki', 'Look anything up'),
     ('BedFull', 'Bed', 'Level', 'Level, XP and stats'),
     ('Desk', 'Workbench', 'Relics', 'Relic tiers and sets'),
@@ -89,7 +97,7 @@ def sbox(p):
 
 CALM = [('Bed',), ('Cart',)]            # the same two while they are still filling up
 # short name under or over each object: (text, centre x, top y) in screen px
-NAMES = {'FruitTree': ('Pets', 640, 350), 'AstrologicalDestiny': ('Season', 1131, 208), 'Owl': ('Wiki', 1051, 325), 'BedFull': ('Level', 1156, 403),
+NAMES = {'FruitTree': ('Pets', 640, 350), 'AstrologicalDestiny': ('Calendar', 1131, 208), 'Owl': ('Wiki', 1051, 325), 'BedFull': ('Level', 1156, 403),
          'Desk': ('Relics', 1279, 332), 'Danlu': ('Dishes', 1313, 392), 'DiningTable': ('Companions', 1251, 505), 'StorageBox': ('Inventory', 1152, 441),
          'CartFull': ('Resources', 569, 503), 'StatueOfGod': ('Skills and classes', 770, 393), 'GachaChest': ('Relic gacha', 846, 510), 'VendingMachine': ('Ledger', 915, 394),
          'Airship': ('News and map', 200, 500)}

@@ -1,0 +1,110 @@
+/* Website only: one frame for every page. site.js measures the window and sets
+   --W --H  the page, always the whole window      --mx  the side margin (grows once the content would be wider than 1760)
+   --by --cy --cb  bar top, content top, space under the content      --side  the panel on the right      --nar  the narrow one, beside a painted scene
+   The boards keep their own fixed size; everything that has to stretch or line up is said here, once. */
+html{overflow:hidden auto}
+#dc-root :is(.R,.sh,.frg,.clp.sh,.cst.sh,.gal.sh){width:var(--W)!important;height:var(--H)!important;min-width:0!important;min-height:0!important}
+#dc-root{margin:0}
+/* the bar */
+.sbar,.ptb,.wbx,.wx>.hd{left:var(--mx)!important;right:var(--mx)!important;top:var(--by)!important}
+.wx>.hd{height:58px;border-radius:18px;padding:0 22px 0 18px}
+.sbar.one,.wx>.hd{box-shadow:0 4px 16px rgba(12,16,22,.34)}
+
+/* relics */
+.p-relics .kr .kin,.p-relics .kin{width:calc(var(--W) - 2*var(--mx))!important;padding-top:var(--by)!important}
+.p-relics .shw{grid-template-columns:minmax(0,1fr) var(--side)!important;gap:0 20px!important;margin-top:18px!important}
+.p-relics .shw :is(.tc,.vkc){height:calc(var(--H) - var(--cy) - var(--cb))!important}
+.p-relics .shw :is(.vkc,.cdk){width:var(--side)!important}
+.p-relics .own2 button{width:30px!important}.p-relics .own2>span{min-width:0!important;width:auto!important;padding:0 6px!important}.p-relics .vkc .khd{gap:10px}.p-relics .vkc .kname{font-size:18px}
+html.p-relics .kr .tc{background-size:100% 26px,auto!important}html.p-relics .shw .vkc{background-size:auto,100% 26px,auto!important}
+.p-relics .vse{grid-template-columns:minmax(0,1fr) max-content!important;gap:0 12px!important}.p-relics .kset{grid-template-columns:repeat(4,56px)!important;width:auto!important}.p-relics .kset .rs{width:50px!important;height:50px!important}.p-relics .vst{grid-template-columns:62px max-content!important}
+.p-relics .vob{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 12px!important}.p-relics .kob{grid-template-columns:40px minmax(0,1fr) auto!important;gap:0 7px!important}.p-relics .bdg .im{width:20px!important;height:20px!important}.p-relics .vob .kob b{white-space:nowrap!important}.p-relics .vob .kob>*{grid-row:1}.p-relics .vob .bdg{grid-column:2/4;grid-row:1;align-self:end;justify-self:end}
+/* pets */
+.p-pets .pca{left:var(--mx);right:calc(var(--mx) + var(--side) + 20px);top:var(--cy);bottom:var(--cb);max-height:none}
+/* map and recipes */
+.p-map :is(.wpn),.p-recipes :is(.wpn){right:var(--mx);top:var(--cy);bottom:var(--cb);width:var(--nar)}
+.p-map .wzm,.p-recipes .wzm{right:calc(var(--mx) + var(--nar) + 20px)}
+/* gear */
+.p-gear .frg{background-size:cover;background-position:50% 100%}
+.p-gear .frg .lp{left:var(--mx);top:var(--cy);height:calc(var(--H) - var(--cy) - var(--cb))}
+.p-gear .frg .stp0{left:auto;right:var(--mx);top:var(--cy);width:var(--nar)}
+.p-gear .frg .sp{left:calc(var(--mx) + 316px)}
+.p-gear .frg .st0{left:auto;right:var(--mx);top:calc(var(--cy) + 416px);width:var(--nar);height:calc(var(--H) - var(--cy) - var(--cb) - 416px)}
+.p-gear .rgw{translate:var(--gx) var(--gy)}
+.p-gear .frg .mid{translate:var(--gx) var(--gb)}
+/* spell book, tier list: the statue stays on its altar */
+.p-skills .sh,.p-tier-list .sh{background-size:var(--aw) auto!important;background-position:var(--ax) var(--ay)!important}
+.p-skills .bok{left:var(--mx);top:var(--cy);width:var(--bw);height:calc(var(--H) - var(--cy) - var(--cb))}
+.p-skills .pg{width:calc(50% - 22px)}
+.p-skills .sh .gd,.p-tier-list .sh .gd{left:calc(var(--sx) - 142px)!important;top:calc(var(--sy) - 360px)!important}
+.p-skills .crb{left:calc(var(--mx) + var(--bw) - 12px)}
+.p-skills .zne{left:calc(var(--sx) - 183px);top:calc(var(--sy) - 330px)}
+.p-skills .eq{left:calc(var(--mx) + var(--bw) + 24px);right:var(--mx);top:var(--cy)}
+.p-tier-list .stn{left:var(--mx);top:var(--cy);width:var(--bw)}
+.p-tier-list .sh .crd{left:auto;right:var(--mx);top:var(--cy);width:var(--side)}
+/* storage */
+.p-storage .rm{left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh)}
+.p-storage .bowl{left:calc(var(--sx) - 200px);top:calc(var(--sy) - 480px)}
+.p-storage .shl{left:var(--mx);top:98px;width:auto;right:calc(var(--mx) + var(--side) + 20px);height:calc(var(--H) - 98px - var(--cb))}
+.p-storage .crd{left:auto;right:var(--mx);width:var(--side);bottom:var(--cb)}
+/* ledger */
+.p-ledger .lrm{width:var(--rw);height:var(--rh);top:var(--ry)}
+.p-ledger .mkt .shl{left:var(--mx);top:var(--cy);width:auto;right:calc(var(--mx) + var(--side) + 20px);height:calc(var(--H) - var(--cy) - var(--cb))}
+.p-ledger .lst2{height:calc(var(--H) - var(--cy) - var(--cb) - 78px)}
+.p-ledger .dsk{left:auto;right:var(--mx);width:var(--side);top:var(--cy)}
+.p-ledger .pag{left:auto;right:var(--mx);width:var(--side);top:calc(var(--cy) + 200px);max-height:calc(var(--H) - var(--cy) - var(--cb) - 200px)}
+/* companions */
+.p-companions .wl{left:calc(var(--mx) - 16px);top:calc(var(--cy) - 6px);width:auto;right:calc(var(--mx) + var(--side) + 8px);height:auto;bottom:0}
+.p-companions .rw{width:auto;margin-right:16px}
+.p-companions .gal>.crd{left:auto;right:var(--mx);top:var(--cy);width:var(--side);height:calc(var(--H) - var(--cy) - var(--cb))}
+.p-companions .op{left:var(--mx);top:var(--cy);width:auto;right:calc(var(--mx) + var(--side) + 20px);height:calc(var(--H) - var(--cy) - var(--cb))}
+.p-companions :is(.gp,.cp){left:auto;right:var(--mx);width:var(--side)}
+.p-companions .gp{top:var(--cy)}.p-companions .cp{top:calc(var(--cy) + 368px);height:calc(var(--H) - var(--cy) - var(--cb) - 368px)}
+/* wiki */
+.p-wiki .wk.front .fr{left:var(--mx);right:var(--mx)}
+/* wardrobe */
+.p-wardrobe .A .stg,.p-wardrobe .stg{left:var(--mx);top:98px;width:var(--ww);height:calc(var(--H) - 98px - var(--cb))}
+.p-wardrobe .pnl{left:calc(var(--mx) + var(--ww) + 20px)!important;right:var(--mx)!important;top:98px!important;height:calc(var(--H) - 98px - var(--cb))!important}
+/* event: its tabs become the bar every page has */
+.p-event .pn{left:auto!important;right:var(--mx)!important;top:98px!important;bottom:var(--cb);height:auto!important;width:var(--ew)!important;overflow:visible!important}
+.p-event .pn>.tb3{position:absolute;right:0;top:calc(22px - 98px);width:calc(var(--W) - 2*var(--mx));height:58px;padding:0 28px 0 142px;border-radius:18px!important;box-shadow:0 4px 16px rgba(12,16,22,.34)}
+.p-event .pn>.evq{border-radius:16px}
+.p-event .evn{left:calc(var(--mx) + 4px);top:auto;bottom:calc(var(--cb) + 400px)}.p-event .lc{left:var(--mx);width:calc(var(--W) - 2*var(--mx) - var(--ew) - 24px)}
+/* event: the way back sits in that bar, as everywhere else */
+.p-event .tools{left:calc(var(--mx) + 18px)!important;top:30px!important;z-index:9;gap:6px}
+.p-event .tools .find{width:42px;height:42px;background:#434341;color:#f3f3ee;box-shadow:none}.p-event .tools em{display:none}
+
+/* home: the scene grows with the window, taller windows get more sky */
+.p-home .R{background:#4b84ba}.p-home .R.dk:not(:has(#nt:checked)),.p-home .R.lt:has(#nt:checked){background:#121b38}
+.p-home .hw{position:absolute;left:0;top:var(--hy);width:1440px;height:900px;transform:scale(var(--hs));transform-origin:0 0}
+.p-home .sw1{left:calc(50% - 70px)}
+.p-home nav.tools{left:var(--mx);top:var(--by)}.p-home div.tools{right:var(--mx)!important;top:var(--by)}
+.p-home .evb{right:calc(var(--mx) + 58px);top:var(--by)}
+.p-home .cal{left:calc(50% - 650px);top:calc(50% - 408px)}
+.p-home .ctp{left:auto;right:calc(var(--mx) + 58px)}
+.p-home .bdp{right:calc(var(--W) - 1088px*var(--hs))}
+/* profile: the same bar, margins and panel on the right as every page */
+.p-home .R:has(.whl) :is(.tools,.evb){display:none}
+.p-home .R:has(.whl) .shade{height:auto;top:0;background:rgba(24,31,40,.66)}
+.p-home .R:has(.whl) .und2{inset:0;display:block}
+.p-home .whl{position:absolute;left:var(--mx);right:var(--mx);top:var(--by);bottom:var(--cb);width:auto;height:auto;margin:0;grid-template:126px minmax(0,1fr)/var(--pw) minmax(0,1fr) var(--side);row-gap:18px;background:none;box-shadow:none}
+.p-home .whl header{border-radius:18px;flex-wrap:wrap;align-content:flex-start;gap:0 7px;padding:0 22px 0 18px;box-shadow:0 4px 16px rgba(12,16,22,.34)}
+.p-home .whl header:before{content:"";order:4;flex:0 0 100%;height:1px;margin:0;background:rgba(255,255,255,.12)}
+.p-home .whl header>*{order:5}
+.p-home .whl header>:is(.phm,.prt,.sh1){order:1}.p-home .whl header>.prt~.wx:not(.sh1){display:none}
+.p-home .whl header>div:not(.pop){height:67px;align-items:center}
+.phm{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:8px 0;border-radius:50%;background:#434341;color:#f3f3ee;transition:background-color .2s}.phm:hover{background:#5a5a57}.phm svg{width:22px;height:22px}
+.prt{margin:0 auto 0 14px;height:58px;padding:0 6px;border-bottom:3px solid #e4e793;color:#e4e793;font:800 17px/57px 'M PLUS Rounded 1c'}
+.p-home .whl .wl{border-radius:18px 0 0 18px;padding-bottom:12px}
+.p-home .whl .mid{border-radius:0 18px 18px 0;background:var(--mid)}
+.p-home .whl .sid{margin-left:20px;border-radius:18px;height:100%}.p-home .whl .sid .lc{border-radius:18px}
+.p-home .whl .me2 canvas{width:max(540px,var(--pw));height:auto;left:calc(50% - max(270px,var(--pw)/2));top:var(--py)}.p-home .whl .me2 .sha{left:calc(50% - 90px);top:calc(459px + var(--py))}.p-home .whl .wl .you3{left:calc(50% - 100px);top:calc(76px + var(--py))}
+/* save and load, on the home: a fourth round button beside search, wiki and map */
+#svbtn{position:fixed;left:202px;top:22px;z-index:20;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fafaf7;color:#3a3a37;box-shadow:0 2px 0 #c9c9c4,0 4px 10px rgba(0,0,0,.22);cursor:pointer}
+#svcard{position:fixed;left:40px;top:80px;z-index:21;width:330px;box-sizing:border-box;padding:16px 18px 18px;border-radius:16px;background:#fafaf7;color:#2a2a2a;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 14px/19px system-ui,sans-serif}
+#svcard[hidden]{display:none}#svcard h2{margin:0 0 6px;font-size:17px}#svcard p{margin:0 0 12px}#svcard .svrow{display:flex;gap:8px}#svcard button{flex:1;border:0;border-radius:10px;padding:9px 6px;background:#e6e6e0;color:#2a2a2a;font:700 14px system-ui,sans-serif;cursor:pointer}#svcard button.go{background:#dfe37f}
+#svbtn i{width:26px;height:26px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+body:has(.R.dk):not(:has(#nt:checked)) :is(#svbtn,#svcard),body:has(.R.lt):has(#nt:checked) :is(#svbtn,#svcard){background:#1c211f;color:#f0f0ea;box-shadow:0 2px 0 #101412,0 6px 16px rgba(0,0,0,.35)}
+body:has(.R.dk):not(:has(#nt:checked)) #svcard button:not(.go),body:has(.R.lt):has(#nt:checked) #svcard button:not(.go){background:#39403d;color:#f0f0ea}
+/* recipes: the table lines up with the bar */
+.p-recipes .wmn{left:var(--mx)!important;right:var(--mx)!important}

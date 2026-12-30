@@ -222,7 +222,7 @@ impl State {
         }
         if let Some(harvest) = m.crops.get(&item) { return harvest.iter().map(|(i, v)| self.goal_value(*i, goal, depth + 1) * v).sum(); }
         // an ability-tree material: what a pile of it buys on the held Fantomons' trees, along the way
-        if [153, 154, 155].contains(&(item / 10)) && item % 10 < 3 && !at.real.trees.is_empty() {
+        if [153, 154, 155].contains(&(item / 10)) && item % 10 < 3 && (at.real.team.is_none() || !at.real.trees.is_empty()) {
             return self.over_run(item, full, |a, p| more(a, p, &|t| { t.give(item, 60.0); t.feed_trees(); }) / 60.0);
         }
         if let Some(&(_, xp)) = treats().iter().find(|x| x.0 == item) {
@@ -574,8 +574,10 @@ impl State {
     }
 
     /// Whether `item` is stamina (granted stamina is banked, not spent on the spot).
+    #[track_caller]
     pub(crate) fn grant(&mut self, item: i64, n: f64) -> bool {
         if item != STAMINA { return false; }
+        self.book(item, n);
         self.stamina = (self.stamina + n).min(STAMINA_HOLD);
         true
     }

@@ -81,6 +81,61 @@ def build(msgs):
     extra = [clean(v) for _, v in lists.get("k8") or []]
     for e in extra:
         e["PropType"] = PROP[e["PropType"]]
+    # Optional trade state from PLAYER_CONNECT_TRADE_DATAS (11237)
+    monthly_gross = 0
+    for td in msgs.get("PLAYER_CONNECT_TRADE_DATAS") or []:
+        for src, per_money in (td.get("PlayerIncomeDataDict") or []):
+            if str(src) in ("TradingPost", "0"):
+                for mid, info in (per_money or []):
+                    if mid == 2 and isinstance(info, dict):
+                        monthly_gross = max(monthly_gross, int(info.get("MontylyIncomeCount") or info.get("MonthlyIncomeCount") or 0))
+    trade_privilege = any(it.get("Id") == 330 for it in items.values())
+    # Daily / weekly completion snapshot (no account ids or names)
+    dd = me.get("DailyDungeonData") or {}
+    dr = me.get("DailyRewardData") or {}
+    tr = me.get("TaskRecord") or {}
+    fc = me.get("FriendCoinData") or {}
+    na = me.get("NpcAdventureData") or {}
+    vf = me.get("VoidFissureData") or {}
+    qb_daily = {}
+    for kind, payload in ((me.get("QuickBuyData") or {}).get("BuyDatas") or []):
+        if kind == 1 and isinstance(payload, (list, tuple)) and len(payload) == 2 and isinstance(payload[1], dict):
+            for iid, cnt in (payload[1].get("k1") or []):
+                qb_daily[str(iid)] = int(cnt)
+    fast_hangup_today = 0
+    for _hid, fh in ((me.get("FastHangUpData") or {}).get("FastHangUpDataDic") or []):
+        if isinstance(fh, dict):
+            fast_hangup_today = max(fast_hangup_today, int(fh.get("TodayFastHangUpCount", 0)))
+    arena_data = me.get("ArenaData") or {}
+    guild_war_battles = sum(int(v) for _k, v in ((me.get("LegionFightData") or {}).get("BattleCountDict") or []))
+    hunt_spent = {str(k): int(v) for k, v in (me.get("ShopLevelGroupExperience") or [])}
+    dungeons_left = int(dd.get("DailyRemainCount", -1))
+    commissions_done = int(tr.get("DelegateTaskDailyCount", 0))
+    assists_today = len(fc.get("TodayAssistRecord") or [])
+    vista_today = int(na.get("DailyBattleCount", 0))
+    daily_status = {
+        "dungeons_left": dungeons_left,
+        "dungeons_buy_left": int(dd.get("DailyRemainBuyCount", 0)),
+        "sign_in_count": int(dr.get("SignInCount", 0)),
+        "commissions_done": commissions_done,
+        "assists_today": assists_today,
+        "vista_battles_today": vista_today,
+        "fast_hangup_today": fast_hangup_today,
+        "arena_buy_today": int(arena_data.get("DailyBuyChallengeItemCount", 0)),
+        "guild_war_battles": guild_war_battles,
+        "void_fissure_award_times": int(vf.get("AwardTimes", 0)),
+        "fruit_tree_count": int(me.get("GetFruitTreeRewardCount", 0)),
+        "quick_buy_daily": qb_daily,
+        "hunt_energy_spent": hunt_spent,
+        "done": {
+            "dungeons": dungeons_left == 0,
+            "commissions": commissions_done >= 4,
+            "assist": assists_today >= 3,
+            "vista": vista_today > 0,
+            "bed": fast_hangup_today >= 1,
+            "guild_war": guild_war_battles > 0,
+        },
+    }
     return {
         "format": "sxs-account", "version": 1,
         "level": me["Level"], "sub_rank": SUB[me["SubRank"]], "home_level": me["HomeLevel"],
@@ -99,6 +154,9 @@ def build(msgs):
         "visage_level": me["AppearanceData"]["AppearanceLevel"], "astral_cost": me["AstrologicalCost"],
         "armory": clean(me["EquipCabinetData"]),
         "extra_stats": extra,
+        "monthly_gross": monthly_gross,
+        "trade_privilege": trade_privilege,
+        "daily_status": daily_status,
     }
 
 

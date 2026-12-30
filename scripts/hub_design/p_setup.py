@@ -4,7 +4,8 @@ Also here: the event button top right with its panel. Names, bosses, rewards and
 import released
 import csv, glob, json, math, os, re
 from p_one import *
-import p_pets3 as P3, kit
+from core import MODE
+import p_calendar, p_house, p_pets3 as P3, kit
 
 HERE_ = os.path.dirname(os.path.abspath(__file__))
 OWN = {'Terragon': 1, 'Kels': 2, 'Armopi': 1, 'Falko': 0, 'Boaro': 1, 'Mandragora': 0, 'Cabbage Dog': 1, 'Herbote': 1, 'Sylvaerie': 1, 'Zeioletus': 1}      # an example collection, large enough that the classes really want different pets
@@ -59,7 +60,7 @@ def foes():
 def tech_elements():
     """The elements a Technique deals, from its own text. Two or more: each is listed. Physical is not in a weakness, so it stays out."""
     tx = json.load(open(released.path('data/text/resolved_keys.json'), encoding='utf-8'))['keys']
-    say = {t: re.sub('<[^>]+>', '', tx[f'item_{t}_func_desc']['5eaa2fd3']) for t in TECHS}
+    say = {t: re.sub('<[^>]+>', '', tx[f'item_{t}_func_desc']['5eaa2fd3'] or '') for t in TECHS}
     return {t: sorted({ELEM.index(e) for e in re.findall(r'(Wind|Water|Fire|Light|Dark)(?= (?:Doom )?DMG|,? (?:and|or) \w+ DMG)', v)}) for t, v in say.items()}
 def crucible():
     """Per server rank: how many days the server keeps it (TbRankKeepTimeInfo, OpenTest) and which boss stands in the Crucible for how long (TbSecretAreaPhaseInfo). The client counts days within the rank (SelectSecretAreaInfo)."""
@@ -103,14 +104,15 @@ def picks():
             pets[-1].append([]); rel[-1].append([])
             if f == 3 and not i: continue      # the Arena opens on Cinder Ridge
             for c, _ in P3.CL:
-                R = (d['res'][f] or d['res'][0])[str(i)][c]
-                def sc(x): r = R[str(x)]; r = r[OWN[byid[x]['n']]] or r[byid[x]['c0']]; return r[0] if f == 2 else r[2]
-                first = max(ids, key=sc); left = sorted((x for x in ids if x != first), key=lambda x: (-byid[x]['q'], -sc(x)))
-                got, rest = {byid[first]['t']}, []
-                for x in left:
-                    if byid[x]['t'] not in got: got.add(byid[x]['t']); rest.append(x)
-                rest += [x for x in left if x not in rest]
-                pets[-1][-1].append([first] + rest[:3])
+                def team(R):
+                    def sc(x): r = R[str(x)]; r = r[OWN[byid[x]['n']]] or r[byid[x]['c0']]; return r[0] if f == 2 else r[2]
+                    first = max(ids, key=sc); left = sorted((x for x in ids if x != first), key=lambda x: (-byid[x]['q'], -sc(x)))
+                    got, rest = {byid[first]['t']}, []
+                    for x in left:
+                        if byid[x]['t'] not in got: got.add(byid[x]['t']); rest.append(x)
+                    rest += [x for x in left if x not in rest]
+                    return [first] + rest[:3]
+                pets[-1][-1].append([team(t[str(i)][c]) for t in d['evr']] if f == 2 else team((d['res'][f] or d['res'][0])[str(i)][c]))      # events: one line-up each, as on the Pets page
                 k = c if i else 'Fashi' if c in ('Shushi', 'Xianzhe') else 'Zhanshi'
                 rel[-1][-1].append([best(M[str(i)][m][k]['r']) for m in MODES] if f == 2 else best(M[str(i)]['packs'][k]['r'] if f == 1 else V[str(i)]['PvP' if f == 3 else 'PvE'][k]))
     return pets, rel
@@ -134,7 +136,7 @@ def facts():
     nm.update({g: item_name(g) for g in {*GEARS['main'].values(), *GEARS['off'].values(), *GEARS['worn']}}); nm.update({s: item_name(s) for s in TECHS}); nm.update({P3.PETS[n]['id']: n for n in OWN})
     dt_ = json.load(open(os.path.join(HERE_, 'setup_details.json'), encoding='utf-8')); gone = [x for k, l in (('tech', TECHS), ('charm', CHARMS), ('rel', RELICS)) for x in l if str(x) not in dt_[k]]; assert not gone, f'the sets are newer than setup_details.json: run setup_details.py ({gone[:5]})'
     tx = json.load(open(released.path('data/text/resolved_keys.json'), encoding='utf-8'))['keys']
-    say = {x: re.sub('<[^>]+>', '', tx[f'item_{x}_func_desc']['5eaa2fd3']) for x in [*CHARMS, *TECHS]}
+    say = {x: re.sub('<[^>]+>', '', tx[f'item_{x}_func_desc']['5eaa2fd3'] or '') for x in [*CHARMS, *TECHS]}
     st = {r[0]: r[1] for r in ((a, b) for a, b in ((x[1], x[2]) for x in csv.reader(open(released.path('data/game_names.csv'), encoding='utf-8-sig')) if x[0] == 'stat'))}
     gives = {}
     for r in RELICS:
@@ -182,7 +184,7 @@ def images():
     o = {f'x{r}': trim(f'relics/{r}') for r in RELICS}
     o.update({f'x{P3.PETS[n]["id"]}': P3.pic(n) for n in OWN})
     o.update({f'm{e[0]}': trim(f'monsters/{e[0]}') for e in [*EVENTS, (3608,)] if e[0] not in (3703, 3704)})
-    o.update({'ev': trim('items/3006'), 'i23': trim('items/23'), 'i3006': trim('items/3006'), 'i3007': trim('items/3007'), 'i2': trim('items/2'), 'i58': trim('items/58'), 'i17': trim('items/17'), 'i261': trim('items/261')})
+    o.update({'ev': trim('items/3006'), 'i23': trim('items/23'), 'i3006': trim('items/3006'), 'i3007': trim('items/3007'), 'i2': trim('items/2'), 'i58': trim('items/58'), 'i17': trim('items/17'), 'i261': trim('items/261'), **{f'i{i}': trim(f'items/{i}') for i in (262, 3000, 3002, 74003)}, **({f'i{i}': trim(f'items/{i}') for i in (1, 50, 57, 1500, 41300, 41400, 42000, 42001, 42200)} | {f'i{r}': trim(f'relics/{r}') for r, _ in p_house.REL.values()} if p_house.ON else {})})
     o.update({f'z{e}': trim(f'elements/{e}', 96) for e in ELEM})
     o.update({f'x{g}': trim(f'equipment/{g}') for g in {*GEARS['main'].values(), *GEARS['off'].values(), *GEARS['worn']}})
     o.update({f'k{P3.PETS[n]["id"]}': trim(f'items/{P3.PETS[n]["id"] - 1600 + 16000}') for n in OWN})
@@ -215,7 +217,7 @@ STYLE = """
 /* C: one strip over both cards */
 .und2{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:12px}.und2 .under{position:static}
 .stp2{position:relative;width:1306px;display:flex;align-items:center;justify-content:space-between;gap:2px;height:54px;padding:0 8px;border-radius:14px;background:#2a2a2a;color:#f2f2ea;box-shadow:0 8px 24px rgba(0,0,0,.3)}.R.dk:not(:has(#nt:checked)) .stp2,.R.lt:has(#nt:checked) .stp2{background:#2c312d}
-.stp2>div{display:flex;gap:2px}.stp2>div+div{border-left:1px solid #4a4a48;padding-left:9px}.stp2 button{display:flex;align-items:center;gap:5px;height:38px;padding:0 6px 0 4px;border-radius:9px;font:600 13.5px/38px F2;color:#cfcfca;white-space:nowrap;transition:background-color .2s}.stp2 button:hover{background:#3d3d3b}.stp2 .im{width:23px;height:23px}.stp2 .on,.stp2 .on:hover{background:#e4e793;color:#2a2a2a}.stp2 .t button{padding:0 8px}.stp2 .shut,.stp2 .shut:hover{opacity:.42;background:none;cursor:default}
+.stp2>div{display:flex;gap:2px}.stp2>div+div{border-left:1px solid #4a4a48;padding-left:9px}.stp2 button{display:flex;align-items:center;gap:5px;height:38px;padding:0 6px 0 4px;border-radius:9px;font:600 13.5px/38px F2;color:#cfcfca;white-space:nowrap;transition:background-color .2s}.stp2 button:hover{background:#3d3d3b}.stp2 .im{width:23px;height:23px}.stp2 .on,.stp2 .on:hover{background:#e4e793;color:#2a2a2a}.stp2 .fts button{padding:0 8px}.stp2 .shut,.stp2 .shut:hover{opacity:.42;background:none;cursor:default}
 .stp2 .pop{display:block;left:auto;right:0;border:0;padding:12px 10px 10px}.stp2 .pop h5{padding-left:8px}.stp2 .pop .li{display:flex;gap:2px}.stp2 .pop .li button{height:42px;padding:0 16px 0 8px;gap:10px;font-size:15.5px;color:var(--ink)}.stp2 .pop .li button:hover{background:var(--seg)}.stp2 .pop .li .im{width:30px;height:30px}.stp2 .pop .li .on,.stp2 .pop .li .on:hover{background:var(--sel2);color:var(--seli)}.li .on small,.li .on span{color:inherit!important}
 /* what is running: a button with a picture per event, and its panel */
 .evb{position:absolute;right:78px;top:20px;z-index:7;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 7px;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--lip),0 6px 16px rgba(0,0,0,.22);font:800 14.5px/44px F1;transition:filter .2s}.evb:hover{filter:brightness(1.08)}.evb u{display:flex;gap:4px;text-decoration:none}.evb .im{width:31px;height:31px}.evb span{font:600 14px/44px F2;color:var(--muted)}
@@ -233,6 +235,7 @@ STYLE = """
 .tdl{height:296px;overflow-y:auto;padding:6px 12px 8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.tdl h5{display:flex;justify-content:space-between;margin:12px 8px 4px;font:600 14px/20px F2;color:var(--muted)}.tdl h5 b{font:800 15px/20px F1;color:var(--ink)}
 .td{display:flex;align-items:center;gap:7px;width:100%;height:37px;padding:0 8px;border-radius:9px;text-align:left;color:var(--ink);transition:background-color .2s}.td:hover{background:var(--seg)}.td b{font:600 15px/20px F2;white-space:nowrap}.td small{margin-left:auto;font:600 13px/18px F2;color:var(--muted);white-space:nowrap}.td .im{width:22px;height:22px;flex:none}.td .bx{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--nob);flex:none;margin-right:4px}.td.yes b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}.td.yes .im{opacity:.4}.td.yes .bx{background:#2a2a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e4e793' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.5 4.5 9-10'/%3E%3C/svg%3E") 50% 50%/16px no-repeat;box-shadow:none}.R.dk:not(:has(#nt:checked)) .td.yes .bx,.R.lt:has(#nt:checked) .td.yes .bx{background-color:#46504a}.td.wt,.td.wt:hover{background:none;cursor:default;color:var(--muted)}.td.wt .bx{box-shadow:none;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V8a4.5 4.5 0 0 1 9 0v3' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Crect x='4.5' y='10.500' width='15' height='11' rx='2.500'/%3E%3C/svg%3E") 50% 50%/17px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V8a4.5 4.5 0 0 1 9 0v3' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Crect x='4.5' y='10.500' width='15' height='11' rx='2.500'/%3E%3C/svg%3E") 50% 50%/17px no-repeat}.td.wt .im{opacity:.5}
 .evp .bs{display:flex;gap:10px;padding:12px 20px 18px;border-top:1px solid var(--line)}.evp .bs button,.evp .bs .q{flex:1;text-align:center;height:40px;border-radius:10px;background:#2a2a2a;color:#e4e793;font:800 14.5px/40px F1;transition:background-color .2s}.evp .bs button:hover{background:#434343}.evp .bs a.q{background:var(--seg);color:var(--ink)}.evp .bs a.q:hover{background:var(--line)}.R.dk:not(:has(#nt:checked)) .evp .bs button:not(.q),.R.lt:has(#nt:checked) .evp .bs button:not(.q){background:#3b423c}
+/*CAL*/
 /* the full setup */
 .whl{position:relative;width:1400px;height:772px;margin-bottom:9px;display:grid;grid-template:58px 714px/540px 1fr 424px;background:var(--mid);color:var(--ink);border-radius:16px;box-shadow:0 14px 44px rgba(10,14,26,.45);animation:up .22s both}.whl b span,.whl h2 span,.whl h3 span,.whl em span{font:inherit!important;color:inherit!important}.whl h2,.whl h3{margin:0}.whl h3{font:800 16px/22px F1}
 .R{--mid:#e6e6e2;--sid:#d8d8d3}.R.lt:has(#nt:checked),.R.dk:not(:has(#nt:checked)){--mid:#1d211e;--sid:#151816}
@@ -255,7 +258,7 @@ STYLE = """
 .bck{display:flex;align-items:center;gap:5px;height:34px;margin:-6px 0 0 -10px;padding:0 13px 0 8px;border-radius:9px;color:var(--ink);font:800 15.5px/34px F1;transition:background-color .2s}.bck:hover{background:var(--mid)}.dpc{display:flex;justify-content:center;margin:16px 0 12px}.dpc .im{width:132px;height:132px}.dpc .rgi{width:124px;height:124px}.sid h2{text-align:center;font:900 21px/27px F1}.sid p{margin:16px 0 0;font:500 15px/21px F2}.sid .dsu{margin:2px 0 18px;text-align:center;font:600 15px/20px F2;color:var(--muted)}.sid .dpc~.lns{height:36px;font-size:15px}.dsk{display:flex;align-items:center;gap:13px;border-top:1px solid var(--lin2);padding:14px 0 0}.dsk .rgi{width:58px;height:58px}.dsk b{display:block;font:800 15.5px/20px F1}.dsk small{font:600 14px/19px F2;color:var(--muted)}
 .rst .qno{filter:grayscale(1) brightness(1.25);opacity:.34}.R.lt:has(#nt:checked) .rst .qsx,.R.dk:not(:has(#nt:checked)) .rst .qsx{filter:brightness(2.6)}
 .sid{overflow-y:auto;scrollbar-width:none}.dgr{margin:14px 0 4px;font:800 15px/20px F1}.lns.big3{height:32px!important;font-size:15px}.lns.big3 b{font:900 18px/24px F1}.lns.sbh{border-top:0;height:28px!important;margin-top:8px;color:var(--muted)}.sid .dpc{margin:4px 0 8px!important}.sid .dpc .im{width:76px;height:76px}.sid .dpc .rgi{width:96px;height:96px}.sid .dsk{padding:9px 0 0}.sid .dpc~.lns{height:29px;font-size:14.5px}.sid p{margin-top:10px}.sid .dsu{margin:0 0 10px}
-.evx{width:112px;padding:0 6px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;flex:none}.evx:after{content:'';width:11px;height:11px;flex:none;background:currentColor;-webkit-mask:CHV 50% 50%/contain no-repeat;mask:CHV 50% 50%/contain no-repeat}.stp2 .t .evx{width:100px;padding:0 4px!important;gap:4px}.stp2 .t .evx:after{width:9px;height:9px}.stp2>div:not(.t):not(.pop) button{padding:0 5px 0 3px;gap:4px}.stp2>div:not(.t):not(.pop) .im{width:22px;height:22px}.stp2>div:not(.pop){gap:1px}
+.evx{width:112px;padding:0 6px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;flex:none}.evx:after{content:'';width:11px;height:11px;flex:none;background:currentColor;-webkit-mask:CHV 50% 50%/contain no-repeat;mask:CHV 50% 50%/contain no-repeat}.stp2 .fts .evx{width:100px;padding:0 4px!important;gap:4px}.stp2 .fts .evx:after{width:9px;height:9px}.stp2>div:not(.fts):not(.pop) button{padding:0 5px 0 3px;gap:4px}.stp2>div:not(.fts):not(.pop) .im{width:22px;height:22px}.stp2>div:not(.pop){gap:1px}
 /* everything on one picture, to share */
 .shw{grid-column:2/4;padding:14px 26px 10px;display:flex;flex-direction:column}.shw .mns{grid-template-columns:repeat(4,1fr);margin:0 0 8px}.ots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 14px;padding:9px 0 10px;border-top:1px solid var(--lin2);font:800 14.5px/18px F1}.ots small{font-size:13.5px;line-height:17px}.rwq{flex:1;display:grid;grid-template-columns:112px repeat(4,1fr);gap:0 8px;align-items:center;border-top:1px solid var(--lin2)}.nmr{display:grid;grid-template-columns:54px 1fr;gap:9px;align-items:center;min-width:0}.nmr>.im{width:54px;height:54px}.nmr b{display:block;font:700 14px/16px F2}.nmr small{display:block;font:600 13.5px/17px F2;color:var(--muted)}.nmr .rst{margin-top:1px}.nmr .rst i{width:14px;height:14px}.nmh{display:flex;align-items:center;gap:9px}.nmh .im{width:28px;height:28px}.nmh small{display:block;font:600 13.5px/18px F2;color:var(--muted);white-space:nowrap}
 .pf2 .fpc{display:block;width:122px;height:184px;border-radius:14px 0 0 14px;background-size:cover;background-color:var(--tn);background-blend-mode:normal}
@@ -290,7 +293,7 @@ def card():
     body = ('<div class="rowk"><div>' + group('Gear', 'worn', im + '<u class="{{q.gmc}}" style="{{q.gm}}"></u>' + lv) + group('Relics', 'tops', im + '<span class="hrs">' + lv + '<i class="{{q.one}}"></i><b>{{q.num}}</b></span>') + '</div><div class="sma">' + group('Techniques', 'techs2', r, '<sc-for list="{{tiny}}" as="e"><span class="{{e.c}}" title="{{e.t}}"><i class="{{e.im}}"></i></span></sc-for>')
             + group('Charms', 'charms2', r) + group('Pets', 'pets2', im + lv) + '</div></div>')
     return (f'<button class="bk pf2" onClick="{{{{openMe}}}}" aria-label="Open your full setup"><span class="{{{{facec}}}}"></span>'
-            f'<span class="pfr"><span class="bar2"><i class="im {{{{clsIm}}}}"></i><b>{{{{clsN}}}}</b><span>Level 70, server day {{{{srvD}}}}</span><em>{{{{power}}}}</em></span>{body}</span></button>')
+            f'<span class="pfr"><span class="bar2"><i class="im {{{{clsIm}}}}"></i><b>{{{{clsN}}}}</b><span>Level 70, server day {{{{srvD}}}}</span><sc-if value="{{{{foO}}}}"><span class="ffo"><i class="{{{{foI}}}}"></i>{{{{foN}}}}</span></sc-if><em>{{{{power}}}}</em></span>{body}</span></button>')
 
 
 SHARE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7L12 2.8 16.5 7M5 12v8h14v-8"/></svg>'
@@ -338,11 +341,7 @@ def whole():
 def event():
     """The to-do list. One list for the dailies, the pass and the event; the event dresses the button and the top while it runs."""
     return ('<button class="evb" onClick="{{oev}}" aria-label="Your to-do list"><u><sc-for list="{{running}}" as="r"><i class="{{r.im}}" title="{{r.n}}"></i></sc-for></u>Today<span>{{done}}</span></button>'
-            '<sc-if value="{{pev}}"><section class="evp" aria-label="To do"><div class="evt"><h2>Today</h2><p>Server day {{srvD}}</p></div>'
-            '<div class="evs3" aria-label="Running events"><sc-for list="{{running}}" as="r"><button class="{{r.cls}}" onClick="{{r.go}}" aria-pressed="{{r.on}}"><i class="{{r.im}}"></i><em>{{r.k}}</em><b>{{r.n}}</b><small>{{r.w}}</small></button></sc-for></div>'
-            '<nav class="tdt"><sc-for list="{{tabs}}" as="q"><button class="{{q.cls}}" onClick="{{q.go}}">{{q.n}}<em>{{q.k}}</em></button></sc-for></nav>'
-            '<div class="tdl"><sc-if value="{{evOn}}"><div class="evw"><span>{{evSay}}</span><sc-if value="{{evPage}}"><a href="#" aria-label="Event page">Event page</a></sc-if></div></sc-if><sc-for list="{{groups}}" as="g"><sc-if value="{{g.head}}"><h5><b>{{g.n}}</b>{{g.w}}</h5></sc-if><sc-for list="{{g.rows}}" as="t"><button class="{{t.cls}}" onClick="{{t.go}}"><i class="bx"></i><b>{{t.n}}</b><small>{{t.w}}</small><sc-for list="{{t.pays}}" as="p"><i class="im {{p}}"></i></sc-for></button></sc-for></sc-for></div>'
-            '<div class="bos"><h5>Set up for a boss</h5><div><sc-for list="{{bosses}}" as="b"><button class="{{b.cls}}" onClick="{{b.go}}"><i class="{{b.im}}"></i><b>{{b.n}}</b><small>{{b.w}}</small></button></sc-for></div></div></section></sc-if>')
+            + p_calendar.panel().replace('<!--STAM-->', p_house.stamina() if p_house.ON else ''))
 
 
 # the event's own calendar. Outside those dates the boards show 22 December
@@ -363,19 +362,20 @@ const PARTS = (s, N) => { const o = { pw: 0 }, add = (n, t, k, pet) => { let v =
   N.charms.forEach(c => D.dt.charm[c].now.forEach(x => { if (/^[+]/.test(x[1])) add(x[0], x[1], 1); })); D.own.forEach(p => { const i = N.pets.indexOf(p), k = i ? i > 0 ? .5 : .2 : 1; D.dt.pet[p].now.forEach(x => add(x[0], x[1], k, true)); }); N.rels.forEach(r => D.dt.rel[r].now.forEach(x => add(x[0], x[1], 1 / 6))); return o; };
 // The day your server opened decides its rank, and with it which boss stands in the Crucible. One entry per boss: number of the boss, first and last day.
 const DAYMS = 864e5, TODAY_ = Math.floor(Date.now() / DAYMS), DSAY = (d, y) => new Date(d * DAYMS).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' }), SDAY = v => Date.parse(v + 'T00:00:00Z') / DAYMS;
+@CAL
 const CRUC = v => { let d = SDAY(v), o = []; for (const [keep, P] of D.cru.rk) { const end = d + keep; let a = d; for (const [b, n] of P) { if (a >= end) break; const z = Math.min(a + n, end) - 1, l = o[o.length - 1]; if (l && l[0] === b) l[2] = z; else o.push([b, a, z]); a = z + 1; } d = end; } return o.filter(x => x[2] >= TODAY_); };
 const NOW_ = { c: 'ftx', t: '', x: 'No weakness' }, FPC = v => v === 0 ? 'immune' : (v > 1 ? '+' : '−') + Math.round(Math.abs(v - 1) * 100) + '%';
 const SKEY = 'sxs.server.start', SGET = () => { try { const v = localStorage.getItem(SKEY); return /^\\d{4}-\\d\\d-\\d\\d$/.test(v || '') && SDAY(v) <= TODAY_ ? v : D.srv; } catch { return D.srv; } };
 const GCFG = { caps: D.gr.caps, rar: D.rar, rank: 'Bronze3', isl: @ISLR, star: @STAR, rstar: @RST, nost: @NST };
 @GROW
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { sl: {}, sk: {}, vw: {}, ptab: 0, rk: GROW.CI, main: -1, was: null, isl: 1, cls: 0, f: 0, ev: 0, open: '', me: false, sex: 0, sel: '', sh: false, srv: SGET(), so: false, tab: 0, evf: '', got: { '0.0': 1, '0.4': 1, '0.7': 1, '1.4': 1 }, old: null, n: 0 }; }
+  constructor(p) { super(p); this.state = { sl: {}, sk: SKGET(), vw: {}, ptab: 0, rk: GROW.CI, main: -1, was: null, isl: 1, cls: 0, f: 0, ev: 0, open: '', ct: {}, @STU me: false, sex: 0, sel: '', sh: false, srv: SGET(), so: false, tab: 0, evf: '', got: { '0.0': 1, '0.4': 1, '0.7': 1, '1.4': 1 }, old: null, n: 0 }; const N0 = this.pick(this.state); [['t', N0.techs], ['c', N0.charms], ['r', N0.rels], ['p', N0.pets]].forEach(([k, l]) => l.forEach((id, j) => { SL0[k + j] = EXAT(k, id)[0]; })); }
   // the events, with the Crucible's boss of today and the one after it
   evs(s) { if (this.evK !== s.srv) { this.evK = s.srv; const C = CRUC(s.srv); this.evL = D.ev.map((e, i) => { const c = i === 1 ? C[0] : i === 2 ? C[1] : 0; return c ? [D.cru.im[c[0]], 'Crucible: ' + D.cru.n[c[0]], i === 1 ? 'Every day until ' + DSAY(c[2]) : DSAY(c[1]) + ' to ' + DSAY(c[2]), 1, c[0], 'Crucible'] : e; }); } return this.evL; }
   srvIn = e => { if (!e || e.srv_) return; e.srv_ = 1; e.addEventListener('change', () => { if (!/^\\d{4}-\\d\\d-\\d\\d$/.test(e.value) || SDAY(e.value) > TODAY_) { e.value = this.state.srv; return; } try { localStorage.setItem(SKEY, e.value); } catch {} this.setState({ srv: e.value }); }); };
   // what to run: from the player's own collection, for the chosen island, class and fight
   now(s) { const n = this.pick(s); if (s.main > 0) n.pets = [n.pets[s.main], ...n.pets.filter((_, i) => i !== s.main)]; return n; }
-  pick(s) { return { pets: D.pets[s.isl][s.f][s.cls], rels: (s.f === 2 ? D.rel[this.evs(s)[s.ev][4] < 0 ? s.isl : this.evs(s)[s.ev][4]][2][s.cls][this.evs(s)[s.ev][3]] : D.rel[s.isl][s.f][s.cls]).flat(), techs: this.set(s)[0], charms: this.set(s)[1] }; }
+  pick(s) { return { pets: s.f === 2 ? D.pets[s.isl][2][s.cls][this.evs(s)[s.ev][3]] : D.pets[s.isl][s.f][s.cls], rels: (s.f === 2 ? D.rel[this.evs(s)[s.ev][4] < 0 ? s.isl : this.evs(s)[s.ev][4]][2][s.cls][this.evs(s)[s.ev][3]] : D.rel[s.isl][s.f][s.cls]).flat(), techs: this.set(s)[0], charms: this.set(s)[1] }; }
   // the Crucible boss you fight, or null
   foe(s) { const e = s.f === 2 && this.evs(s)[s.ev]; return e && e[4] >= 0 ? D.foe.c[e[4]] : null; }
   set(s) { const c = s.isl ? s.cls : s.cls < 2 ? 0 : 1, e = s.f === 2 && this.evs(s)[s.ev]; return e && e[4] >= 0 ? D.csets[s.isl][c][e[4]] : D.sets[s.isl][c][s.f]; }
@@ -394,18 +394,29 @@ class Component extends DCLogic {
     const show = k => N[k].map((id, j) => ({ n: D.names[id], cls: 'x' + id + (old && old[k][j] !== id ? (s.n % 2 ? ' na' : ' nb') : '') }));
     const row = (a, k, extra) => a.map((x, i) => ({ ...x, s: x.s || '', t: x.n, im: x.im || '', cls: s[k] === i ? 'on' : '', go: () => this.put({ [k]: i, ...(extra ? extra(i) : {}) }) }));
     // to do: a row counts as left when it is open and not ticked
-    const mk = (L, g) => L.map((q, i) => { const k = g + '.' + i, wait = EDAY < q[2], y = !!s.got[k]; return { n: q[0], pays: q[1], w: wait ? 'Opens ' + inDays(q[2] - EDAY) : '', left: !wait && !y, y, cls: 'td' + (wait ? ' wt' : y ? ' yes' : ''), go: wait ? () => {} : () => this.setState({ got: { ...s.got, [k]: !y } }) }; });
+    // the home card beside the panel shows it at once; a second tap goes back to your everyday setup
+    const ONB = i => s.f === 2 && s.ev === i, SETB = i => () => this.put(ONB(i) ? { f: 0 } : { f: 2, ev: i });
+    const mk = (L, g) => L.map((q, i) => { const k = g + '.' + i, wait = EDAY < q[2], y = !!s.got[k], c_ = wait ? ' wt' : y ? ' yes' : ''; return { n: q[0], pays: q[1], w: wait ? 'Opens ' + inDays(q[2] - EDAY) : q[3] || '', left: !wait && !y, y, cls: 'td' + c_, tw: 'tw' + c_, go: wait ? () => {} : () => this.setState({ got: { ...s.got, [k]: !y } }) }; });
     // what is running on your server today. The hunt comes back every seventh day from day 8 (33 of them), the season runs from day 12 to day 46
     const HL = SD >= 8 && SD < 8 + 33 * 7 ? 7 - (SD - 1) % 7 : 0, dl = n => n === 1 ? 'last day' : n + ' days left', HT = (L, m) => !HL ? L : L.map((q, i) => i in m ? [m[i] || q[0], [...q[1], 'i17'], q[2]] : q);
     // the season: a login reward on each of its first days, then goals that everyday play fills
     const SX = SD - 11, SON = SX >= 1 && SX <= 35, SGO = SON && SX >= 15, ST_ = (L, on) => !on ? L : L.map((q, i) => D.season.day.includes(i) ? [q[0], [...q[1], 'i261'], q[2]] : q), SR = SON && SX <= 14 ? [[...D.season.sign, 0]] : [];
     // every event that is on: what it is, how long, and a line for when it is picked. Any number fits: the tiles share the row
-    const RUN = [{ n: 'Starfrost Fete', im: 'i3006', w: LEFTS, say: 'Ends 8 January', page: true }, ...(HL ? [{ n: 'Grand Treasure Hunt', im: 'i17', w: dl(HL), say: '240 energy a day' }] : []), ...(SON ? [{ n: 'Witching Hours', im: 'i261', w: dl(36 - SX), say: SGO ? 'Season goals, until the season ends' : 'Season goals open ' + inDays(15 - SX) }] : [])], PK = RUN.find(r => r.im === s.evf), only = r => !PK || r.pays.includes(PK.im), pk = L => L.filter(only);
-    const day = [...mk(ST_(HT(D.today, D.hunt.today), SGO), 0), ...mk(SR, 3.5)], T0 = day, dead = [{ n: 'Pilgrimage Pass', w: '2 days left', rows: pk(mk(D.passes, 2)) }, { n: 'Starfrost Fete', w: LEFTS, rows: pk(mk(D.evt, 3)) }, ...(SGO ? [{ n: 'Witching Hours', w: dl(36 - SX), rows: pk(mk(D.season.goals.map(q => [...q, 0]), 4)) }] : [])].filter(g => g.rows.length).map(g => ({ head: true, ...g }));
-    const G = [[{ rows: pk(day) }], [{ rows: pk(mk(HT(D.week, D.hunt.week), 1)) }], dead], cnt = g => g.flatMap(x => x.rows).filter(r => r.left).length, R = show('rels');
-    const running = RUN.map(r => ({ ...r, im: 'im ' + r.im, k: (k => k ? k + ' to do' : 'Done')(day.filter(q => q.left && q.pays.includes(r.im)).length), cls: 'ec' + (r === PK ? ' on' : ''), on: r === PK ? 'true' : 'false', go: () => this.setState({ evf: r === PK ? '' : r.im }) }));
-    // every boss you can fight has its own button: the ones that are up first, then the next to come. It opens your setup on that boss
-    const BUP = (i, d) => ({ i, d }), bosses = [BUP(0, 7 - EDAY), BUP(1, 0), BUP(2, CR[1] ? CR[1][1] - TODAY_ : 99), BUP(3, 0), BUP(4, CHAOS - EDAY), BUP(5, CHAOS - EDAY)].sort((a, b) => Math.max(0, a.d) - Math.max(0, b.d)).map(({ i, d }) => { const e = EV[i], up = d <= 0; return { n: i === 0 ? 'Gold Mimic' : e[1].replace('Crucible: ', ''), im: 'im m' + e[0], w: !up ? d === 1 ? 'Tomorrow' : 'In ' + d + ' days' : i === 1 && CR[0] ? 'Until ' + DSAY(CR[0][2]) : i === 0 ? LEFTS : i === 3 ? 'Every day' : 'Today', cls: 'bc' + (up ? '' : ' wt'), go: () => this.put({ f: 2, ev: i, open: '', me: true }) }; });
+    const RUN = [{ n: 'Starfrost Fete', im: 'i3006', w: LEFTS, say: 'Ends 8 January', page: true }, ...(HL ? [{ n: 'Grand Treasure Hunt', im: 'i17', w: dl(HL), say: '240 energy a day' }] : []), ...(SON ? [{ n: 'Witching Hours', im: 'i261', w: dl(36 - SX), say: SGO ? 'Season goals, until the season ends' : 'Season goals open ' + inDays(15 - SX) }] : [])], PK = RUN.find(r => r.im === s.evf);
+    const day = [...(CHAOS === EDAY ? mk([['Fight the Chaos Tyrant', [], 0, 'Today only'], ['Join the Chaos Invasion', [], 0, 'Today only']], 7) : []), ...mk(ST_(HT(D.today, D.hunt.today), SGO), 0), ...mk(SR, 3.5)], T0 = day;
+    // what is running, first to end on top. A row opens its own goals; the everyday list stands below
+    const CX = this.cx && this.cxs === s.srv + s.cls ? this.cx : (this.cxs = s.srv + s.cls, this.cx = CALX(s.srv, s.cls)), GOALS = { i58: mk(D.passes, 2), i3006: mk(D.evt, 3), i261: SGO ? mk(D.season.goals.map(q => [...q, 0]), 4) : [] }, R = show('rels'), week = [...(CX.ev.some(e => e.im === 'im i3000' && e.a <= TODAY_ && e.b >= TODAY_) ? mk([['Use 80 Destiny Fruit in Lucky Bingo', ['i3000'], 0]], 8) : []), ...mk(HT(D.week, D.hunt.week), 1)];
+    const running = CX.ev.filter(e => e.a <= TODAY_ && e.b >= TODAY_).sort((a, b) => a.b - b.b).map(e => { const im = e.im.slice(3), on = s.evf === im, r = RUN.find(q => q.im === im), rows = GOALS[im] || []; return { n: e.n, im: e.im, d: LEFTD(e.b - TODAY_ + 1), w: RNG(e), s: e.tip.replace(/^Save/, 'Use'), ti: e.ti || 'nil', rows: [...rows].sort((a, b) => a.y - b.y), page: !!(r && r.page), sel: on, cls: 'rt' + (on ? ' on' : ''), on: on ? 'true' : 'false', go: () => this.setState({ evf: on ? '' : im }) }; }),
+      // the everyday tasks pay Dawnium and never end: last in the list, so every icon in the to-do list is named here. Not in the pill, that one is for events
+      dOn = s.evf === 'i2', tiles = [...running, { n: 'Daily Quests', im: 'im i2', d: 'Every day', w: 'Every day', s: '170 Dawnium a day', ti: 'nil', rows: [], page: false, sel: dOn, cls: 'rt' + (dOn ? ' on' : ''), on: dOn ? 'true' : 'false', go: () => this.setState({ evf: dOn ? '' : 'i2' }) }], evo = tiles.filter(r => r.sel).map(r => r.im === 'im i2' ? { ...r, w: '' } : r);
+    const cntL = L => L.filter(r => r.y).length + ' of ' + L.filter(r => r.y || r.left).length, DONE_ = L => [...L].sort((a, b) => (a.y ? 2 : a.left ? 0 : 1) - (b.y ? 2 : b.left ? 0 : 1)), groups = [{ n: 'Today', w: cntL(day), rows: DONE_(day) }, { n: 'This week', w: cntL(week), rows: DONE_(week) }],
+      bosses = [...(CHAOS === EDAY ? [[4, 'Chaos Tyrant'], [5, 'Chaos Invasion']] : []), [3, 'Conquest'], [1, 'Crucible'], [0, 'Gold Mimic']].map(([i, n]) => ({ n, t: 'Your setup for ' + n, im: 'im m' + EV[i][0], cls: ONB(i) ? 'on' : '', go: SETB(i) }));
+    const seen = {}, soon = [...CX.big, ...CX.ev.map(e => ({ ...e, s: e.tip }))].filter(e => e.a > TODAY_).sort((a, b) => a.a - b.a).filter(e => !seen[e.n] && (seen[e.n] = 1));
+    const row_ = e => ({ ...e, t: '', ti: e.ti || 'nil', d: (e.b ? RNG(e) : SHD(e.a)) + (e.a - TODAY_ > 370 ? ' ' + new Date(e.a * DAYMS).getUTCFullYear() : ''), w: INN(e.a - TODAY_), c: '', cls: 'er' + (e.s ? '' : ' o1') }), // the next Crucible boss and the next Chaos day are in Upcoming only: they change too often for the calendar
+      ups = [...soon, ...(CR[1] ? [{ n: EV[2][1].replace('Crucible: ', ''), im: 'im m' + EV[2][0], a: CR[1][1], b: CR[1][2], s: 'Crucible of Hieromon' }] : []), { n: 'Chaos Tyrant', im: 'im m' + EV[4][0], a: TODAY_ + (CHAOS > EDAY ? CHAOS - EDAY : 14), b: TODAY_ + (CHAOS > EDAY ? CHAOS - EDAY : 14), s: 'With the Chaos Invasion' }].sort((a, b) => a.a - b.a), mons = [...new Set(ups.map(e => MON(e.a, new Date(e.a * DAYMS).getUTCFullYear() > new Date((TODAY_ + 31) * DAYMS).getUTCFullYear())))];
+    const coming = [...mons.map(m => ({ n: m, rows: ups.filter(e => m.startsWith(MON(e.a)) && (m === MON(e.a) || m === MON(e.a, true))).map(row_).map(e => ({ ...e, ti: 'nil' })) }))]; // words only here, the calendar keeps the icons 
+    const goW = d => () => { const el = document.querySelector('.wk[data-w="' + (d - (d + 3) % 7) + '"]'); if (el) el.parentNode.parentNode.scrollTo({ top: el.offsetTop - 156, behavior: 'smooth' }); }, path = soon.map(e => ({ ...row_(e), xs: e.xs || [], hx: !!e.xs, go: goW(e.a) }));
+    const calOn = s.open === 'cal', months = calOn ? WEEKS(CX) : [];
     // the class decides the picture, the weapon and the off-hand
     const K = +CLSIM(s.isl, s.cls).slice(2), X = 'mf'[s.sex], W = D.gear[K].map((id, j) => id ? { gm: '', gmc: 'nil', gmn: '', n: D.names[id], slot: D.slots[j], cls: 'x' + id, box: '', lv: '+' + SLV(s, 'g', j, id) } : { gm: '', gmc: 'nil', gmn: '', n: 'Opens when you choose a class', slot: D.slots[j], cls: '', box: 'no', lv: 'Cinder Ridge' });
     // clicking anything shows it in place of the stats
@@ -417,7 +428,7 @@ class Component extends DCLogic {
     W.forEach((w, j) => { if (!w.box) { w.box = on('g' + j, ''); w.go = pick('g' + j); } else w.go = () => {}; });
     // the card of what you clicked. What you set in it is yours everywhere on the page
     const gcs = []; if (s.sel && !s.sh) { const k = s.sel[0], j = +s.sel.slice(1), id = +{ t: N.techs, c: N.charms, r: N.rels, p: N.pets, g: D.gear[K] }[k][j], sk = k === 'p' && s.ptab, kk = sk ? 's' : k, q = { t: T2, c: C2, r: R2, p: P2, g: W }[k][j]; Object.assign(NOWST, ST);
-      const mine = z => ({ mx: SLV(z, k, j, id), mk: SMK(z, kk, id), d: 0, pick: null, lk: 0, ...z.vw, ci: Math.max(z.rk, GROW.ISL[z.isl][1]), at: GROW.ISL[z.isl][1] >= z.rk ? I.n : '' }), put = f => () => this.setState(z => { const m = mine(z), n = { ...m, ...f(m) }; return { vw: { d: n.d, pick: n.pick, lk: n.lk }, rk: Math.max(z.rk, GROW.rankOf(KFOR(kk, id, j), n)), ...(n.mx !== m.mx ? { sl: { ...z.sl, [k + j]: n.mx } } : {}), ...(n.mk !== m.mk ? { sk: { ...z.sk, [kk + id]: n.mk } } : {}) }; });
+      const mine = z => ({ mx: SLV(z, k, j, id), mk: SMK(z, kk, id), d: 0, pick: null, lk: 0, ...z.vw, ci: Math.max(z.rk, GROW.ISL[z.isl][1]), at: GROW.ISL[z.isl][1] >= z.rk ? I.n : '' }), put = f => () => this.setState(z => { const m = mine(z), n = { ...m, ...f(m) }; return { vw: { d: n.d, pick: n.pick, lk: n.lk }, rk: Math.max(z.rk, GROW.rankOf(KFOR(kk, id, j), n)), ...(n.mx !== m.mx ? { sl: { ...z.sl, [k + j]: n.mx } } : {}), ...(n.mk !== m.mk ? { sk: SKPUT(z.sk, kk, id, n.mk) } : {}) }; });
       const dt = k === 't' ? D.dt.tech[id] : k === 'c' ? D.dt.charm[id] : sk ? D.dt.pet[id].sk : null, cd = dt && (dt.now.find(x => x[0] === 'Cooldown') || [])[1], sub = sk ? 'Skill of ' + q.n : k === 't' ? 'Technique' : k === 'c' ? 'Charm' : k === 'r' ? D.el[j >> 2] + ' relic, ' + D.rar[D.gives[id][2]] : k === 'g' ? (j ? q.slot : 'Weapon') + ', Mythic' : q.p.t;
       const xl = (k === 't' ? hit(id).filter(x => x[1] !== 1).map(x => ({ a: D.el[x[0]] + ' on ' + FO[1], b: FPC(x[1]) })) : k === 'g' ? D.dt.gear[id].subs.map(x => ({ a: x[0], b: '+' + x[1] })) : []), say = sk ? q.p.tx : k === 't' || k === 'c' ? D.say[id] : '', canLead = k === 'p' && !sk && j > 0, bare = !KFOR(kk, id, j).stats.length;
       gcs.push({ ...GROW.card({ ...KFOR(kk, id, j), n: sk ? q.p.sk : q.n, sub: sub + (cd ? ', cooldown ' + cd : '') }, mine(s), put), h: q, isR: k === 't' || k === 'c' || !!sk, isP: k !== 't' && k !== 'c' && !sk, img: 'im x' + id, shut: () => this.setState({ sel: '' }), isPet: k === 'p', tabs: ['Pet', 'Skill'].map((n, i) => ({ n, cls: s.ptab === i ? 'on' : '', go: () => this.setState({ ptab: i, vw: {} }) })), xl, say: say + (KFOR(kk, id, j).note ? ' ' + KFOR(kk, id, j).note : '') + (bare ? (say ? ' ' : '') + 'We have no figures for this one yet.' : ''), canLead, xtra: !!(xl.length || say), role: k !== 'p' ? '' : j ? 'Sub' : 'Main', rolc: 'rlt' + (j ? '' : ' mn'),
@@ -425,19 +436,27 @@ class Component extends DCLogic {
     const LN = n => { const x = D.more.find(y => y[0] === n), p = PC(x[1]); return { n, v: p ? ST[n].toFixed(1) + '%' : TH(ST[n]), ...DIF(n, p) }; };
     return { gcs, groupsS: [['Attack', ['Crit Rate', 'Crit DMG', 'Accuracy', 'DMG Boost', 'Elemental Mastery', 'Physical Mastery']], ['Defense', ['Crit RES', 'Block Rate', 'Block Efficiency', 'DMG RES', 'Elemental RES', 'Physical RES', 'Healing Boost']], ['Effects', ['Effect Hit Rate', 'Effect RES']]].map(([n, l]) => ({ n, l: l.map(LN) })), power: KSH(ST.pw), mains: D.mains.map(([n]) => ({ n, v: TH(ST[n]), ...DIF(n) })), more: D.more.map(([n, t]) => ({ n, v: PC(t) ? ST[n].toFixed(1) + '%' : TH(ST[n]), ...DIF(n, PC(t)) })), elst: D.el.map(e => ({ im: 'im z' + e, t: e, a: TH(ST[e + ' Affinity']), b: TH(ST[e + ' Aegis']), ac: DIF(e + ' Affinity').dc, bc: DIF(e + ' Aegis').dc })), nextBoss: CR[1] ? 'From ' + DSAY(CR[1][1]) : 'Every day', bossA: CR[0] ? D.cru.n[CR[0][0]] : '', bossB: CR[1] ? D.cru.n[CR[1][0]] : '', srvD: SD, srvV: s.srv, srvT: TODAY_ > 0 ? new Date(TODAY_ * DAYMS).toISOString().slice(0, 10) : '', srvO: s.so, srvC: 'srv' + (s.so ? ' op' : ''), srvGo: () => this.setState({ so: !s.so }), srvIn: this.srvIn, crus: CR.slice(0, 3).map((c, i) => ({ im: 'im m' + D.cru.im[c[0]], n: D.cru.n[c[0]], w: i ? DSAY(c[1]) + ' to ' + DSAY(c[2]) : 'now, until ' + DSAY(c[2]) })), foeOn: s.f === 2, foes: !FL.length ? [NOW_] : FL.flatMap(q => [{ c: 'im bim m' + q[0], t: q[1], x: '' }, ...(q[2].length ? [] : [NOW_]), ...[1, 0].flatMap(w => { const L = q[2].filter(x => x[1] > 1 === !!w); return L.length && (w || FO) ? [{ c: 'ftx', t: '', x: w ? 'Weak to' : 'Resists' }, ...L.map(x => ({ c: 'im z' + D.el[x[0]], t: D.el[x[0]], x: '' }))] : []; })]), tiny: FO ? FO[2].map(x => ({ c: x[1] > 1 ? 'up' : 'dn', im: 'im z' + D.el[x[0]], t: (x[1] > 1 ? 'Weak to ' : 'Resists ') + D.el[x[0]] })) : [], noSel: !s.sel, hasSel: !!s.sel, unsel: () => this.setState({ sel: '' }), isSh: s.sh, noSh: !s.sh, share: () => this.setState({ sh: !s.sh, sel: '' }), shareN: s.sh ? 'Back' : 'Share', techs2: T2, charms2: C2, pets2: P2,
       isM: !s.sex, isF: !!s.sex, sexT: s.sex ? 'Switch to male' : 'Switch to female', sexGo: () => this.setState({ sex: 1 - s.sex }), whlc: 'whl tn' + K, facec: 'fpc tn' + K + ' fa' + K + X, rolec: 'im ro' + K + X + ((K + s.sex) % 2 ? ' rib' : ' ria'), worn: W.filter(w => w.box !== 'no'), hands: W.slice(0, 2), armor: W.slice(2), me: s.me, notMe: !s.me, openMe: () => this.setState({ me: true, open: '', old: null, sel: '', sh: false }), shutMe: () => this.setState({ me: false, open: '' }), stpc: 'stp2' + (s.me ? ' low' : ''), whatFor: (s.f === 2 ? EV[s.ev][2] : F[s.f]) + (s.f === 2 ? ' in ' + EV[s.ev][1] : ' on ' + I.n), relics: D.el.map((e, i) => ({ n: e, im: 'z' + e, a: TH(ST[e + ' Affinity']), b: TH(ST[e + ' Aegis']), list: R2.slice(i * 4, i * 4 + 4) })), charms: show('charms'), tops: [0, 4, 8, 12, 16].map(i => R2[i]), gearIm: 'im ' + W[0].cls, skillIm: 'im ' + show('techs')[0].cls,
-      done: T0.filter(r => r.y).length + ' of ' + T0.filter(r => r.y || r.left).length + ' done', groups: G[s.tab], tabs: ['Today', 'This week', 'Deadlines'].map((n, i) => ({ n, k: cnt(G[i]), cls: s.tab === i ? 'on' : '', go: () => this.setState({ tab: i }) })),
+      done: T0.filter(r => r.y).length + ' of ' + T0.filter(r => r.y || r.left).length + ' done', groups, tabs: ['Running', 'Upcoming'].map((n, i) => ({ n, cls: 'tb' + (s.tab === i ? ' on' : ''), go: () => this.setState({ tab: i }) })), tabR: !s.tab, tabU: s.tab === 1, coming, calOn, months, path, calGo: e => { e && e.preventDefault && e.preventDefault(); this.setState({ open: 'cal' }); },@HOUSE
       pets: show('pets'), techs: show('techs'), clsN: I.cls[s.cls], islN: I.n, clsIm: CLSEM(s.isl, s.cls),
       isls: row(D.isl.map((x, i) => ({ n: x.n, im: 'ki' + i })), 'isl', i => i === 0 && s.f === 3 ? { f: 0 } : {}), clss: CLSON(s.isl).map(c => ({ n: I.cls[c], s: '', im: CLSEM(s.isl, c), cls: c === CLSAT(s.isl, s.cls) ? 'on' : '', go: () => this.put({ cls: c }) })),
       fights: F.map((n, i) => ({ n: i === 2 && s.f === 2 ? EV[s.ev][5] : n, im: '', s: '', t: i === 3 && !s.isl ? 'Opens on Cinder Ridge' : n, cls: (i === 2 ? 'evx ' : '') + (i === 3 && !s.isl ? 'shut' : s.f === i ? 'on' : ''), go: i === 3 && !s.isl ? () => {} : () => this.put({ f: i, open: i === 2 && s.open !== 'fig' ? 'fig' : '' }) })), events: row(EV.map((e, i) => ({ n: e[1], im: 'm' + e[0], s: WHEN(e[2]) })), 'ev', () => s.open === 'fig' ? { open: '' } : {}),
-      running, any: !!s.open, shut: () => this.setState({ open: '' }), oev: t('ev'), pev: s.open === 'ev', evs: s.open === 'fig' && s.f === 2, left: LEFTS, bosses, evOn: !!PK, evSay: PK ? PK.say : '', evPage: !!(PK && PK.page) };
+      running, tiles, bosses, foN: s.f !== 2 ? '' : s.ev ? EV[s.ev][5] : 'Gold Mimic', foI: s.f === 2 ? 'im m' + EV[s.ev][0] : 'nil', foO: s.f === 2, any: !!s.open, shut: () => this.setState({ open: '' }), oev: t('ev'), pev: s.open === 'ev', evs: s.open === 'fig' && s.f === 2, left: LEFTS, evo };
   }
 }
 """
 
 
+HOUSE = " pbd: s.open === 'bed', pct_: s.open === 'cart', bedGo: e => { e && e.preventDefault && e.preventDefault(); this.setState({ open: s.open === 'bed' ? '' : 'bed' }); }, cartGo: e => { e && e.preventDefault && e.preventDefault(); this.setState({ open: s.open === 'cart' ? '' : 'cart' }); }, ...CRATES(s, this),"
+
+
 def world2():
     """The home with the running event and the next Crucible boss on the airship."""
-    return world([air.c_push(12), air.FETE, air.msg('red', 'boss', 'New boss in', 'the Crucible', '{{nextBoss}}')])
+    w = world([air.c_push(12), air.FETE, air.msg('red', 'boss', 'New boss in', 'the Crucible', '{{nextBoss}}')])
+    # these open a panel here instead of a page: the telescope the calendar, the Bed and the Cart their own
+    for a, go in (('Astral Destiny: Calendar', 'calGo'), *((('Bed: Level', 'bedGo'), ('Cart: Resources', 'cartGo')) if p_house.ON else ())):
+        assert w.count(f'aria-label="{a}"') == 1, a; w = w.replace(f'aria-label="{a}"', f'role="button" onClick="{{{{{go}}}}}" aria-label="{a}"')
+    if p_house.ON: w, n = re.subn(r'(<label class="tmr .*?</label>)+', lambda m: p_house.tags(), w); assert n == 1, n
+    return w
 
 
 def plan():
@@ -453,12 +472,12 @@ bgi = lambda f: f'background-image:url({url(f)})'
 
 def home2(theme=''):
     import p_growth as PG
-    strip = (f'<div class="{{{{stpc}}}}"><div>{loop("isls", IM + NAME)}</div><div>{loop("clss", IM + NAME)}</div><div class="t">{loop("fights", NAME)}</div>'
+    strip = (f'<div class="{{{{stpc}}}}"><div>{loop("isls", IM + NAME)}</div><div>{loop("clss", IM + NAME)}</div><div class="fts">{loop("fights", NAME)}</div>'
              f'<sc-if value="{{{{evs}}}}"><div class="pop"><h5>Which event</h5>{EVLIST}</div></sc-if></div>')
-    return css() + f'<style>{kit.CSS}{PG.CARD}{STYLE.replace("EVH", url("event_209_head.jpg"))}{images()}</style>' + (
+    return css() + f'<style>{kit.CSS}{PG.CARD}{STYLE.replace('/*CAL*/', (p_calendar.CSS + (p_house.CSS if p_house.ON else '')).replace('MA0', f'url({url("poster_fete.jpg")})').replace('MA1', f'url({url("poster_isle14.jpg")})').replace('MA2', f'url({url("poster_rank.jpg")})').replace('WHALE', f'url({url("isle_whaleback.png")})').replace('SHEET', f'url({url("calendar_sheet.webp")})')).replace("EVH", url("event_209_head.jpg"))}{images()}</style>' + (
         f'<div class="R {theme or "lt"}{" full" if theme else ""}" style="width:1440px;height:900px">{SWITCHES}<div class="hw">{world2()}</div>{sun()}{tools()}<div class="shade"></div>'
-        f'<sc-if value="{{{{any}}}}"><div class="veil" onClick="{{{{shut}}}}"></div></sc-if><div class="und2"><sc-if value="{{{{me}}}}">{whole()}</sc-if><sc-if value="{{{{notMe}}}}">{strip}<div class="under">{card()}{plan()}</div></sc-if></div>{event()}</div>'
-    ) + '<!--SCRIPT-->' + (LOGIC.replace('@KIT', kit.JS()).replace('@DAYS', DAYS)).replace('@GROW', ''.join(open(os.path.join(HERE_, f), encoding='utf-8').read() + '\n' for f in ('growth_card.js', 'growth_me.js'))).replace('@ISLR', json.dumps(island_ranks())).replace('@STAR', json.dumps([bgi('q_rstar.webp'), bgi('q_rstar6.webp')])).replace('@RST', json.dumps([bgi(f'q_star{i}.webp') for i in range(6)])).replace('@NST', json.dumps(bgi('q_starx.webp'))).replace('@DATA', json.dumps(facts(), ensure_ascii=False, separators=(',', ':')))
+        f'<sc-if value="{{{{any}}}}"><div class="veil" onClick="{{{{shut}}}}"></div></sc-if><div class="und2"><sc-if value="{{{{me}}}}">{whole()}</sc-if><sc-if value="{{{{notMe}}}}">{strip}<div class="under">{card()}{plan()}</div></sc-if></div>{event()}{p_house.panels() if p_house.ON else ""}</div>'
+    ) + '<!--SCRIPT-->' + (LOGIC.replace('@KIT', kit.JS()).replace('@DAYS', DAYS).replace('@CAL', p_calendar.JS + (p_house.js().replace("'@RPAGE'", f"'Relics_Page_{'D' if theme else 'L'}.dc.html'" + ('' if MODE['canvas'] and not MODE.get('site') else " + '#relic=' + id")) if p_house.ON else '')).replace('@HOUSE', HOUSE if p_house.ON else '').replace('@STU', f'stu: STGET(), rst: RSTARS(), col: COL0({str(bool(theme)).lower()}),' if p_house.ON else '')).replace('@GROW', ''.join(open(os.path.join(HERE_, f), encoding='utf-8').read() + '\n' for f in ('growth_card.js', 'growth_me.js'))).replace('@ISLR', json.dumps(island_ranks())).replace('@STAR', json.dumps([bgi('q_rstar.webp'), bgi('q_rstar6.webp')])).replace('@RST', json.dumps([bgi(f'q_star{i}.webp') for i in range(6)])).replace('@NST', json.dumps(bgi('q_starx.webp'))).replace('@DATA', json.dumps(facts(), ensure_ascii=False, separators=(',', ':')))
 
 
 def island_ranks():

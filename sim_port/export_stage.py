@@ -128,15 +128,17 @@ def summon_stats(mid, owner, level, subrank, skill_rank):
     return out
 
 
-def stage(sid, at_level=None):
+def stage(sid, at_level=None, at_rank=None):
+    """at_rank replaces the table's sub rank, for map fights: they take their area's level and rank."""
     if at_level is not None and at_level != int(at_level):          # a server level between two: the monsters' stats lie on the line (facts AF011)
-        (a, ground, start), (b, _, _) = stage(sid, int(at_level)), stage(sid, int(at_level) + 1)
+        (a, ground, start), (b, _, _) = stage(sid, int(at_level), at_rank), stage(sid, int(at_level) + 1, at_rank)
         w = at_level - int(at_level)
         for x, y in zip(a["kinds"], b["kinds"]):
             x["stats"] = {k: v + (y["stats"][k] - v) * w for k, v in x["stats"].items()}
         a["level"] = at_level
         return a, ground, start
     level, subrank, group, waves = S.stage(sid, ARRAYS, at_level)
+    subrank = at_rank or subrank
     game, layout, own, own_limit, rounds = db.execute("select GameId, WaveArrayIds, IsPlayerRoundLimit, PlayerRoundLimit, MaxRound "
                                                       "from TbStageInfo where Id=?", (sid,)).fetchone()
     ground, start = floor(game)
@@ -158,8 +160,7 @@ def stage(sid, at_level=None):
     for mid in summoned(group, [s[0] for s in spots]):
         if table("select 1 from TbSummonMonsterFix where EntityId=?", mid):
             owner, skill_rank = summon_rank(group, [s[0] for s in spots], mid)          # the first placed monster that calls it (assumed)
-            sub = db.execute("select SubRank from TbStageInfo where Id=?", (sid,)).fetchone()[0]
-            stats = summon_stats(mid, kinds[next(u["kind"] for u, s in zip(units, spots) if s[0] == owner)]["stats"], int(level), sub, skill_rank)
+            stats = summon_stats(mid, kinds[next(u["kind"] for u, s in zip(units, spots) if s[0] == owner)]["stats"], int(level), subrank, skill_rank)
         else:
             stats = S.stats(mid, group if (mid, group) in S.MONSTERS else 0, subrank, int(level))          # caller's level
         if stats.get("MaxHp", 0) <= 0:          # its stats are not in the monster tables: the engine counts it and leaves it out
@@ -170,6 +171,9 @@ def stage(sid, at_level=None):
     out = {"id": sid, "kinds": kinds, "units": units, "level": int(level), "waves": len(waves), "group": group, "spots": spots}
     out["limit"] = own_limit if own else rounds          # -1: the stage has none
     status, out["type"] = db.execute("select Status, Type from TbStageInfo where Id=?", (sid,)).fetchone()
+    if len(waves) > 1:
+        out["per_wave"] = [len(w) for w in waves]          # `units` in order: so many in the first wave, so many in the next
+        out["wave_starts"] = [WAVES[str(game)][w] for w in range(len(waves))]          # where the player stands when each begins
     if status:
         out["stage_set"] = status          # the engines apply this stage's rules (rules.stage_sets) on their own
     if own:

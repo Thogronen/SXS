@@ -42,7 +42,7 @@ fn pet_slots() -> f64 { model().tr.pet_slots.len().max(1) as f64 }
 /// affinity from a gift the partner likes, against any other (T: TbNpcInfo.PreferenceGiftType; factor as scripts/affinity.py)
 const GIFT_LIKED: f64 = 1.25;
 const ASTRAL_STATS: [&str; 4] = ["BaseAttackPercent", "BaseDefencePercent", "BaseSpeedPercent", "BaseMaxHpPercent"];
-const BADGES_PER_PULL: f64 = 1.78; // T: 8.91 shards a prayer, 0.2 badges a shard (notes/goddess_prayer.md)
+pub(super) const BADGES_PER_PULL: f64 = 1.78; // T: 8.91 shards a prayer, 0.2 badges a shard (notes/goddess_prayer.md)
 fn consts() -> &'static super::model::Consts { &model().tr.consts }
 pub(crate) fn skill_slots() -> f64 { consts().skill_slots }
 pub(crate) fn stamina_cap() -> f64 { consts().stamina_cap }
@@ -60,6 +60,7 @@ pub const ASSUMPTIONS: &[&str] = &[
     "Fight win = at least half of 6 seeded fights in the fight model (uncalibrated)",
     "Pet team make-up by rank follows planner.py's schedule; companion affinity is split evenly over the day-1 partners",
     "Modelled gear quality is the Blue/Purple average, item level = player level up to the tier cap",
+    "An account without its own Fantomon keeps one basic Fantomon per tree material, essence in the first place",
     "Stamina starts at 150; tap yields 1,200 Rolla, 120 Raw Ore, 150 Battle Essence per 5 stamina x rank multiplier",
     "Daily tasks: all done each day once their level or region is met; a mop-up tool is bought by what it pays at the next rank; held tools are used to reach the next region's Power, or when this season ends before the next rank, and otherwise kept for it",
     "Mop-up: one tool pays the measured hit at Elite I times the rank multiplier; side resources are the table's one swing; break rewards and free chests are left out",
@@ -180,6 +181,8 @@ impl<T: Clone> From<T> for Shared<T> { fn from(x: T) -> Self { Shared(std::sync:
 
 #[derive(Clone, Debug)]
 pub struct State {
+    /// what came in and went out: (item, source file, source line, stretch of the calendar, came in) -> amount
+    pub ledger: Shared<BTreeMap<(i64, &'static str, u32, u32, bool), f64>>,
     /// whose relics are being collected
     pub class: Class,
     pub day: u32,
@@ -226,6 +229,8 @@ pub struct State {
     pub covenite: f64,
     /// Dawnium earned by selling on the Trading Post
     pub sold: f64,
+    /// Gross Dawnium sold on the Trading Post in the current 30-day cycle (TbTradeTaxRateInfo progressive brackets)
+    pub monthly_gross: f64,
     /// companion affinity points (commissions and gifts), all partners together
     pub affinity_fp: f64,
     /// how much of it came as gifts of each kind: a partner takes a quarter more from the kind it likes
@@ -313,6 +318,12 @@ pub struct State {
     /// why today's purchases were made and reserves held, and when each was last written to the log
     pub why: Vec<(u32, String)>,
     pub(crate) noted: HashMap<String, u32>,
+    /// today's choice from the policy being played (search.rs)
+    pub choice: super::Choice,
+    /// spent on what the year solver may move, [Rolla, ore, rare ore, Battle Essence, sand, -], and what stamina farmed:
+    /// taps, then [Rolla, ore, essence] got by them (export.rs)
+    pub spent: [f64; 6],
+    pub taps: [f64; 4],
     /// Dawnium received in total at the end of recent days
     pub(crate) dawn_in: Shared<Vec<f64>>,
     pub log: Vec<(u32, u32, String)>,
@@ -337,6 +348,10 @@ pub struct Real {
     /// Shop building level of the account's guild, and its glyph bonus on Guild Tokens
     pub shop_level: Option<usize>,
     pub token_bonus: f64,
+    /// Monthly gross Dawnium sold on Trading Post so far (from PLAYER_CONNECT_TRADE_DATAS)
+    pub monthly_gross: f64,
+    /// Membership Badge (330) trade tax privilege active
+    pub trade_privilege: bool,
     /// per held Fantomon, the node levels of its ability tree still to buy, in order
     pub trees: std::sync::Arc<Vec<Vec<TreeStep>>>,
 }
@@ -349,10 +364,22 @@ pub struct TreeStep {
     pub add: crate::battle::Stats,
 }
 
+impl TreeStep {
+    /// From [rank it needs, [item, n, ...], {stat: added}]; `rank_at` gives a rank's place in the list.
+    pub(crate) fn parse(need: &crate::json::Json, cost: &crate::json::Json, add: &crate::json::Json, rank_at: impl Fn(&str) -> Option<usize>) -> TreeStep {
+        let need = need.s();
+        TreeStep {
+            rank: if need.is_empty() { 0 } else { rank_at(&need).unwrap_or(usize::MAX) },
+            cost: cost.arr().chunks(2).map(|c| (c[0].f() as i64, c[1].f())).collect(),
+            add: add.obj().iter().map(|(k, v)| (k.clone(), v.f())).collect(),
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct DayRecord { pub day: u32, pub level: u32, pub cap: u32, pub rank: String, pub power: f64, pub up: u32, pub slot: u32, pub cleared: usize, pub goddess: u32, pub rolla: f64, pub ore: f64, pub refined: f64, pub dawnium: f64 }
 
-thread_local!(static FIGHTS: RefCell<HashMap<((i64, i64, usize), u32, usize, u32, u32, i64, i64, u32, u32, u32, usize, i64), f64>> = RefCell::new(HashMap::new()));
+thread_local!(static FIGHTS: RefCell<HashMap<((i64, i64, usize), u32, usize, u32, u32, i64, i64, u32, u32, u32, usize, (i64, i64)), f64>> = RefCell::new(HashMap::new()));
 /// Long-run drop chance of each chest row per pull, its guarantees included (T: rules; a fixed seeded run). The
 /// tenth pull's own guarantees count only tenth pulls, so they never bind: with that the rates are the chest's own
 /// preview (PT008), Legendary Fantomon 1.7% against 1.96% shown.
@@ -420,15 +447,24 @@ impl State {
             class: Class::Sorcerer, day: 0, hour: 0, xp: 0.0, idx: 1, inv: Default::default(), flow: Default::default(), stamina: 150.0, up: 0, slot: 1,
             entered: vec![false; n].into(), cleared: vec![false; n], done_obj: vec![0; n], done_fight: HashMap::new(), statue_done: vec![false; n],
             goddess: 0, lost_statues: 0, cart_bonus: [0.0; 7], bed_store: 0.0, bed_on: false, claimed: 0, vault_day: 0, hunt_on: 0, hunt_spent: 0.0, hunt_bought: 0, pulled: 0, gear_rev: stamp(), people_rev: stamp(), gear_drops: Default::default(), mythics: vec![0.0; model().gear_dungeons.len()].into(),
-            class_lv: [1; CLASS_RANKS], class_badges: [0.0; CLASS_RANKS], class_at: 0, covenite: 0.0, sold: 0.0,
-            affinity_fp: 0.0, gift_fp: [0.0; 4], pet_xp: 0.0, slot_xp: [0.0; 3], pet_trees: Vec::new(), pet_rolls: 0.0, partner_paid: Default::default(), prices: Default::default(), goal: Default::default(), line: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: Default::default(), merch_rolls: 0.0, statue_paid: 0.0, cooked: vec![0; model().dishes.len()].into(), dawn_rate: 0.0, appearance_exp: 0.0,
+            class_lv: [1; CLASS_RANKS], class_badges: [0.0; CLASS_RANKS], class_at: 0, covenite: 0.0, sold: 0.0, monthly_gross: 0.0,
+            affinity_fp: 0.0, gift_fp: [0.0; 4], pet_xp: 0.0, slot_xp: [0.0; 3], pet_trees: vec![Default::default(); model().standard_trees.len()], pet_rolls: 0.0, partner_paid: Default::default(), prices: Default::default(), goal: Default::default(), line: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: Default::default(), merch_rolls: 0.0, statue_paid: 0.0, cooked: vec![0; model().dishes.len()].into(), dawn_rate: 0.0, appearance_exp: 0.0,
             island_bought: Default::default(), cart_lv: [1; 7], sand_claimed: 0, power_claimed: 0, tool_buys: Default::default(), gear_part: 0, slot_part: 0, relic_part: 0, counter_claimed: Default::default(), dungeon_days: 0.0, dawn_log: vec![], dungeon_runs: 0.0, demon_done: 0, trips: 0.0, relic_lv: 1, sand_used: 0.0, relic_pulls: Default::default(), chosen: Default::default(), relics: Default::default(), monthly_pass: false, real: Default::default(), xp_lost: 0.0, season_xp: 0.0, skill_season: 0, season_skills: true, gear_season: 0, relic_season: 0, pet_season_xp: 0.0, stars: 0.0, astral: Default::default(), past_seasons: vec![], xp_objects: 0.0, xp_fights: 0.0, xp_bed: 0.0,
-            history: vec![], arrived: BTreeMap::new(), log: vec![], last_blocked: None, why: vec![], noted: HashMap::new(), dawn_in: Default::default(),
+            history: vec![], arrived: BTreeMap::new(), log: vec![], last_blocked: None, why: vec![], noted: HashMap::new(), choice: Default::default(), spent: [0.0; 6], taps: [0.0; 4], dawn_in: Default::default(), ledger: Default::default(),
         }
     }
 
     // ---------------------------------------------------------------- small helpers
     pub fn have(&self, i: i64) -> f64 { self.inv.get(&i).copied().unwrap_or(0.0) }
+    /// Where an amount came from or went to: the line that asked for it.
+    #[track_caller]
+    pub(crate) fn book(&mut self, i: i64, v: f64) {
+        if v == 0.0 { return; }
+        let at = std::panic::Location::caller();
+        let stretch = [12, 47, 114, 215, 316].iter().take_while(|d| self.day >= **d).count() as u32;
+        *self.ledger.entry((i, at.file(), at.line(), stretch, v > 0.0)).or_insert(0.0) += v.abs();
+    }
+    #[track_caller]
     pub fn give(&mut self, i: i64, v: f64) {
         // a seed, chick or sheep is planted as soon as it is held: its expected harvest comes in instead
         if v > 0.0 {
@@ -437,6 +473,7 @@ impl State {
                 return;
             }
         }
+        self.book(i, v);
         // a gift that comes in goes to a partner, whatever it came from
         if v > 0.0 && model().gifts.contains_key(&i) { self.gift(i, v); } else { *self.inv.entry(i).or_insert(0.0) += v; }
         // a relic by name: it is held, each copy a relic's worth of shards, and every price is worked out anew
@@ -653,7 +690,7 @@ impl State {
         let worth: Vec<std::rc::Rc<Vec<f64>>> = open.iter().map(|u| {
             thread_local!(static W: RefCell<HashMap<(String, usize, u32, usize), std::rc::Rc<Vec<f64>>>> = RefCell::new(HashMap::new()));
             let k = (u.name.clone(), self.idx, self.level() / 5, top);
-            W.with(|c| c.borrow_mut().entry(k).or_insert_with(|| std::rc::Rc::new(combat::partner_worths(self.idx, self.level() / 5 * 5, &u.name, top as u32))).clone())
+            W.with(|c| c.borrow_mut().entry(k).or_insert_with(|| std::rc::Rc::new(combat::partner_worths(self.idx, self.level() / 5 * 5, &u.name, top as u32, ""))).clone())
         }).collect();
         let mut lv: Vec<usize> = own.iter().map(|o| (1..=top).filter(|l| exp(*l) <= *o).max().unwrap_or(1)).collect();
         let mut spent: Vec<f64> = own.clone();
@@ -831,8 +868,8 @@ impl State {
                         kept = kept.max((combat::power(&b) - now) / cost);
                     }
                 }
-                let tax = m.tax.iter().rev().find(|x| gross + t.std >= x.0).map(|x| x.2).unwrap_or(10.0);
-                if t.std * (1.0 - tax / 100.0) * self.dawn_rate <= kept * price { break; }
+                let rate = super::market::tax_rate("TradingPost", self.monthly_gross + gross, self.real.trade_privilege);
+                if t.std * (1.0 - rate) * self.dawn_rate <= kept * price { break; }
                 // taken from the smallest gems up
                 let mut need = price;
                 for (x, c) in m.gems.lines[line].tiers.iter().take(tier + 1).zip(&m.gems.cost) {
@@ -844,8 +881,8 @@ impl State {
                 if sold >= 200 { break; }
             }
             if sold == 0 { continue; }
-            let tax = m.tax.iter().rev().find(|x| gross >= x.0).map(|x| x.2).unwrap_or(10.0);
-            let net = gross * (1.0 - tax / 100.0);
+            let net = super::market::net_sale("TradingPost", gross, self.monthly_gross, self.real.trade_privilege);
+            self.monthly_gross += gross;
             self.give(DAWN, net);
             self.sold += net;
         }
@@ -886,10 +923,7 @@ impl State {
         let line = self.class.line();
         let at = self.class_at;
         let lower: f64 = line[..at].iter().map(|c| c.pool).sum();
-        let share = if at > 0 {
-            let own = line[at].pool / (lower + line[at].pool);
-            1.0 - (1.0 - own) * 8.0 / 9.0 // T: every 8th lower-class drop guarantees one of the highest class (trigger assumed)
-        } else { 1.0 };
+        let share = super::classes::highest_share(line, at);
         // the lower classes' drops still level them
         for c in 0..at { self.class_badges[c] += BADGES_PER_PULL * n as f64 * (1.0 - share) * line[c].pool / lower; }
         self.class_badges[at] += BADGES_PER_PULL * n as f64 * share;
@@ -977,7 +1011,7 @@ impl State {
         let m = model();
         let Some(t) = m.market.iter().find(|x| x.item == item && self.day >= x.opens) else { return 0.0 };
         let gross = n * t.std;
-        gross * (1.0 - m.tax.iter().rev().find(|x| gross >= x.0).map(|x| x.2).unwrap_or(10.0) / 100.0)
+        super::market::net_sale("TradingPost", gross, self.monthly_gross, self.real.trade_privilege)
     }
 
     /// Whether everything `d` is short of can be fetched on a map entered (time spent is not limited).
@@ -1092,7 +1126,7 @@ impl State {
                 let rolla_cost = if self.dawn_rate > 0.0 { rolla * self.gear_step_gain() / self.dawn_rate } else { 0.0 };
                 let listed = m.market.iter().any(|x| x.item == d.id && (x.opens as f64) < self.day as f64 + left);
                 let std = m.market.iter().find(|x| x.item == d.id).map_or(0.0, |x| x.std);
-                let net = std * (1.0 - m.tax.iter().rev().find(|x| std >= x.0).map(|x| x.2).unwrap_or(10.0) / 100.0);
+                let net = super::market::net_sale("TradingPost", std, self.monthly_gross, self.real.trade_privilege);
                 let sale = if listed { net - raw - rolla_cost } else { 0.0 };
                 let (mut t, mut last) = (self.clone_light(), self.power());
                 let (mut back, mut sold, mut eaten) = (0.0, 0, 0);
@@ -1185,8 +1219,8 @@ impl State {
             let n = (self.have(t.item) - keep).floor();
             if n < 1.0 { continue; }
             let gross = n * t.std;
-            let rate = m.tax.iter().rev().find(|x| gross >= x.0).map(|x| x.2).unwrap_or(10.0);
-            let net = gross * (1.0 - rate / 100.0);
+            let net = super::market::net_sale("TradingPost", gross, self.monthly_gross, self.real.trade_privilege);
+            self.monthly_gross += gross;
             self.give(t.item, -n);
             self.give(DAWN, net);
             self.sold += net;
@@ -1365,8 +1399,9 @@ impl State {
             if gear_ready && self.relic_gain() / (rolla * RELIC_COUNT) < self.gear_gain() { return; }
             for (j, id) in SANDS.iter().enumerate() {
                 let used = self.have(*id) - held[j];
-                if used > 0.0 { self.give(*id, -used); self.sand_used += used * 5f64.powi(j as i32); }
+                if used > 0.0 { self.give(*id, -used); self.sand_used += used * 5f64.powi(j as i32); if self.relic_lv < self.relic_cap() { self.spent[4] += used * 5f64.powi(j as i32); } }
             }
+            if self.relic_lv < self.relic_cap() { self.count_spent(ROLLA, rolla); }
             self.give(ROLLA, -rolla);
             self.add_relic();
         }
@@ -1376,7 +1411,7 @@ impl State {
     fn gear_day(&mut self) {
         let m = model();
         if self.level() < 10 { return; } // A: the idle rewards and dungeon open at level 10
-        if let Some(rows) = m.gear_afk.get(&m.ranks[self.idx].sub) {
+        if let Some(rows) = m.bed_gear("Shushi", &m.ranks[self.idx].sub) {
             let rolls = 24.0 * m.gear_per_hour * (1.0 + self.income_bonus("HangUpEquipAddPercent"));
             for (slot, d, chance) in rows {
                 self.gear_rev = stamp();
@@ -1385,7 +1420,7 @@ impl State {
             }
         }
         // every roll beyond the one worn is melted
-        if let Some(rows) = m.gear_melt.get(&m.ranks[self.idx].sub) {
+        if let Some(rows) = m.gear_melt.get(&format!("Shushi|{}", m.ranks[self.idx].sub)) {
             for &(item, n) in rows { self.give(item, n * 24.0 * m.gear_per_hour); }
         }
     }
@@ -1399,7 +1434,8 @@ impl State {
 
     fn meets(&self, d: &Dungeon, idx: usize) -> bool {
         let m = model();
-        (d.rank.is_empty() || m.ranks.iter().position(|r| r.sub.starts_with(&d.rank)).is_some_and(|x| idx >= x)) && self.power() >= d.rating
+        (d.rank.is_empty() || m.ranks.iter().position(|r| r.sub.starts_with(&d.rank)).is_some_and(|x| idx >= x)) && self.level() >= d.level
+            && (d.days == 0 || m.era_start.get(&d.rank).is_some_and(|open| self.day >= open + d.days)) && self.power() >= d.rating
     }
 
     /// Whether the rank opening tomorrow, with its cost already held, brings a higher dungeon within reach.
@@ -1486,12 +1522,24 @@ impl State {
         }
     }
 
-    /// The worn gear as one number, for the caches of Power and fights.
+    /// The worn gear as one deterministic hash, for the caches of Power and fights.
     fn worn_key(&self) -> i64 {
         thread_local!(static SEEN: RefCell<HashMap<(u64, u32), i64>> = RefCell::new(HashMap::new()));
         let now = (self.gear_rev, self.level());
         if let Some(v) = SEEN.with(|c| c.borrow().get(&now).copied()) { return v; }
-        let v = self.worn().iter().flatten().map(|x| (x.w * x.ilv as f64 * x.e.mc as f64 * 0.01) as i64 + x.quality.len() as i64).sum::<i64>();
+        let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+        let mix = |h: &mut u64, x: u64| { *h ^= x; *h = h.wrapping_mul(0x0100_0000_01b3); };
+        for (slot, items) in self.worn().iter().enumerate() {
+            mix(&mut h, slot as u64);
+            for x in items {
+                mix(&mut h, x.e.mc as u64);
+                mix(&mut h, x.e.sc as u64);
+                mix(&mut h, x.ilv as u64);
+                mix(&mut h, (x.w * 10_000.0).round() as u64);
+                for &b in x.quality.as_bytes() { mix(&mut h, b as u64); }
+            }
+        }
+        let v = h as i64;
         SEEN.with(|c| { let mut c = c.borrow_mut(); if c.len() > 20_000 { c.clear(); } c.insert(now, v); });
         v
     }
@@ -1522,11 +1570,11 @@ impl State {
             let mut out = Vec::new();
             for (d, p) in found {
                 let w = left * p;
-                if w > 0.001 { out.push(Worn { e: d.e.clone(), quality: d.quality.clone(), ilv: ilv(d), w }); left -= w; }
+                if w > 0.001 { out.push(Worn { e: d.e.clone(), quality: d.quality.clone(), ilv: ilv(d), w, bless: 0 }); left -= w; }
             }
             // whatever is left is the story's first gear
             if left > 0.001 {
-                if let Some(e) = m.starter.get(slot) { out.push(Worn { e: e.clone(), quality: "White".into(), ilv: 3, w: left }); }
+                if let Some(e) = m.starter.get(slot) { out.push(Worn { e: e.clone(), quality: "White".into(), ilv: 3, w: left, bless: 0 }); }
             }
             out
         }).collect()
@@ -1539,6 +1587,7 @@ impl State {
             level: self.stat_level(), idx: self.idx, up: self.up + self.gear_season, slot: self.slot + self.skill_season, up_extra: self.gear_part, slot_extra: self.slot_part, pulled: self.pulled,
             aff_lv: 1, aff: self.partners().iter().map(|x| x.1).collect(), pet_lv: self.pet_lv() + self.pet_season_level(), pets: Some(self.pets_owned()), relics: self.relics.0.clone(), bonus: (*self.bonus()).clone(),
             companions: self.companions(), sets: self.real.sets.clone(), team: self.team_now(),
+            trees: if self.real.team.is_some() { vec![] } else { self.pet_trees.iter().map(|x| x.1.clone()).collect() },
             classes: self.class.line().iter().zip(self.class_lv).take(1 + self.class_at).map(|c| (c.0.id.clone(), c.1 as i64)).collect(),
             ..Default::default()
         }
@@ -1579,6 +1628,7 @@ impl State {
     }
     fn object_xp(&self) -> f64 { model().tr.object_xp * model().ranks[self.idx].xpf }
 
+    #[track_caller]
     fn gain(&mut self, loot: &[Loot], scale: f64) {
         let mult = self.mult();
         for l in loot {
@@ -1630,7 +1680,7 @@ impl State {
         let sum: f64 = r.0.values().sum();
         let bonus: f64 = self.bonus().values().sum();
         let subkey = model().ranks.iter().position(|x| x.sub == d.sub).unwrap_or(0);
-        let key = ((sid, d.level as i64, subkey), self.stat_level(), self.idx, self.up_key(), self.slot_key(), sum as i64, bonus as i64, self.pulled / 10, self.affinity_level(), self.pet_lv() + self.pet_season_level() + 1000 * self.pet_rolls as u32 + self.team_key(), self.companions().len().wrapping_add((self.real.id as usize).wrapping_mul(1 << 48)).wrapping_add(16usize.wrapping_mul(self.class_lv.iter().fold(0usize, |a, x| a.wrapping_mul(1_000_003).wrapping_add(*x as usize)))), d.rcmd as i64);
+        let key = ((sid, d.level as i64, subkey), self.stat_level(), self.idx, self.up_key(), self.slot_key(), sum as i64, bonus as i64, self.pulled / 10, self.affinity_level(), self.pet_lv() + self.pet_season_level() + 1000 * self.pet_rolls as u32 + self.team_key(), self.companions().len().wrapping_add((self.real.id as usize).wrapping_mul(1 << 48)).wrapping_add(16usize.wrapping_mul(self.class_lv.iter().fold(0usize, |a, x| a.wrapping_mul(1_000_003).wrapping_add(*x as usize)))), (d.rcmd as i64, self.worn_key()));
         if let Some(v) = FIGHTS.with(|c| c.borrow().get(&key).copied()) { return v; }
         let b = self.build();
         // a stage the tables cannot build (no monster stats) counts as lost
@@ -1790,7 +1840,7 @@ impl State {
     fn try_promote(&mut self) -> bool {
         let Some((cost, need_level, first_day)) = self.promo_cost() else { return false };
         if self.level() < need_level || self.day < first_day || !cost.iter().all(|(i, v)| self.have(*i) >= *v) { return false; }
-        for (i, v) in cost { self.give(*i, -v); }
+        for (i, v) in cost { self.count_spent(*i, *v); self.give(*i, -v); }
         self.idx += 1;
         let t = format!("promoted to {}", self.rank_name());
         self.note(t);
@@ -1804,7 +1854,8 @@ impl State {
         let Some((cost, _, day)) = self.promo_cost() else { return 0.0 };
         let need: f64 = cost.iter().filter(|x| x.0 == item).map(|x| x.1).sum();
         if need <= 0.0 { return 0.0; }
-        if day == u32::MAX { return 0.0; }
+        if day == u32::MAX || self.choice.keep == 2 { return 0.0; }
+        if self.choice.keep == 1 { return need; }
         // the promotion can be paid only once the era is open and the level is reached; experience so far a day
         let level = self.promo_cost().map_or(0, |p| p.1) as usize;
         let xp = model().level_exp.get(level).copied().unwrap_or(0.0);
@@ -1844,7 +1895,7 @@ impl State {
             let mut bought = false;
             if let Some(cost) = self.slot_cost() {
                 if cost.iter().all(|(i, v)| self.have(*i) - self.hold(*i) >= *v) {
-                    for (i, v) in cost { self.give(i, -v); }
+                    for (i, v) in cost { if self.slot < self.level() { self.count_spent(i, v); } self.give(i, -v); }
                     self.add_slot();
                     bought = true;
                 }
@@ -1854,7 +1905,7 @@ impl State {
                     let rolla: f64 = cost.iter().filter(|x| x.0 == ROLLA).map(|x| x.1).sum();
                     let relic_first = self.relic_target().is_some_and(|(ratio, need, missing)| missing <= 0.0 && self.have(ROLLA) - self.hold(ROLLA) - rolla < need && ratio > self.gear_gain());
                     if !relic_first {
-                        for (i, v) in cost { self.give(i, -v); }
+                        for (i, v) in cost { if self.up < self.equip_cap() { self.count_spent(i, v); } self.give(i, -v); }
                         self.add_gear();
                         bought = true;
                     }
@@ -1862,6 +1913,10 @@ impl State {
             }
             if !bought { break; }
         }
+    }
+
+    fn count_spent(&mut self, item: i64, v: f64) {
+        if let Some(k) = [ROLLA, ORE, 41301, BE].iter().position(|x| *x == item) { self.spent[k] += v; }
     }
 
     fn add_slot(&mut self) {
@@ -1873,7 +1928,7 @@ impl State {
 
     /// A copy without the logs, for what-if Power.
     pub(crate) fn clone_light(&self) -> State {
-        State { history: vec![], dawn_log: vec![], why: vec![], noted: HashMap::new(), dawn_in: self.dawn_in.clone(), arrived: BTreeMap::new(), log: vec![], inv: self.inv.clone(), flow: self.flow.clone(), entered: self.entered.clone(), cleared: vec![], done_obj: vec![], done_fight: HashMap::new(), statue_done: vec![], island_bought: self.island_bought.clone(), partner_paid: self.partner_paid.clone(), prices: Default::default(), goal: Default::default(), line: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: self.awards_taken.clone(), last_blocked: None, relic_pulls: self.relic_pulls.clone(), chosen: self.chosen.clone(), relics: self.relics.clone(), astral: self.astral.clone(), past_seasons: vec![], cooked: self.cooked.clone(), gear_drops: self.gear_drops.clone(), mythics: self.mythics.clone(), counter_claimed: self.counter_claimed.clone(), real: self.real.clone(), pet_trees: self.pet_trees.clone(), ..*self }
+        State { ledger: Default::default(), history: vec![], dawn_log: vec![], why: vec![], noted: HashMap::new(), dawn_in: self.dawn_in.clone(), arrived: BTreeMap::new(), log: vec![], inv: self.inv.clone(), flow: self.flow.clone(), entered: self.entered.clone(), cleared: vec![], done_obj: vec![], done_fight: HashMap::new(), statue_done: vec![], island_bought: self.island_bought.clone(), partner_paid: self.partner_paid.clone(), prices: Default::default(), goal: Default::default(), line: Default::default(), beaten: HashSet::new(), lost_at: HashMap::new(), awards_taken: self.awards_taken.clone(), last_blocked: None, relic_pulls: self.relic_pulls.clone(), chosen: self.chosen.clone(), relics: self.relics.clone(), astral: self.astral.clone(), past_seasons: vec![], cooked: self.cooked.clone(), gear_drops: self.gear_drops.clone(), mythics: self.mythics.clone(), counter_claimed: self.counter_claimed.clone(), real: self.real.clone(), pet_trees: self.pet_trees.clone(), ..*self }
     }
 
     // ---------------------------------------------------------------- stamina
@@ -1930,6 +1985,7 @@ impl State {
             if !rank_items.is_empty() {
                 for i in rank_items { self.give(i, model().tr.promo_drop[&i]); } // T: drop chance per kill (A: on the right map)
                 self.give(BE, consts().tap[&BE] * mult);
+                self.taps[3] += consts().tap[&BE] * mult;
             } else {
                 // farm whatever is the most days short of the upgrades open today
                 let need = self.next_costs();
@@ -1938,14 +1994,18 @@ impl State {
                 let mut pick = short[0];
                 for s in short { if s.1 > pick.1 { pick = s; } }
                 let mut item = pick.0;
-                if pick.1 <= 0.0 {
+                if self.choice.farm > 0 {
+                    item = [ROLLA, ORE, BE][self.choice.farm as usize - 1];
+                } else if pick.1 <= 0.0 {
                     if self.stamina <= keep && !all { break; }
                     item = ROLLA;
                 }
                 let y = consts().tap[&item];
                 self.give(item, y * mult);
+                if let Some(k) = [ROLLA, ORE, BE].iter().position(|x| *x == item) { self.taps[k + 1] += y * mult; }
             }
             self.stamina -= stamina_cost();
+            self.taps[0] += 1.0;
         }
     }
 
@@ -1966,7 +2026,7 @@ impl State {
                     let mut scored: Vec<(f64, usize)> = c.choose.iter().enumerate().map(|(k, line)| (line.iter().map(|&(i, v)|
                         m.gifts.get(&i).map_or_else(|| self.worth(i).power * v, |_| self.worth(i).power * v)).sum::<f64>(), k)).collect();
                     scored.sort_by(|a, b| b.0.total_cmp(&a.0));
-                    if scored[0].0 <= 0.0 { continue; }
+                    if scored[0].0 <= 1e-6 { continue; }
                     // which relic is picked goes by fights, not Power (user's ruling, facts GH009)
                     let fights: Vec<Option<f64>> = scored.iter().map(|x| self.relic_fight(&c.choose[x.1])).collect();
                     // a relic without fight values: by the stat it raises
@@ -2056,7 +2116,7 @@ impl State {
             }
             "HangUpEquipAddPercent" => {
                 let mut t = self.clone_light();
-                for (slot, d, chance) in m.gear_afk.get(&m.ranks[self.idx].sub).into_iter().flatten() {
+                for (slot, d, chance) in m.bed_gear("Shushi", &m.ranks[self.idx].sub).into_iter().flatten() {
                     let e = t.gear_drops.entry((*slot, d.e.mc, d.quality.clone())).or_insert((0.0, d.clone()));
                     e.0 += 24.0 * m.gear_per_hour * chance * delta * days;
                 }
@@ -2137,6 +2197,7 @@ impl State {
     }
 
     /// Put `n` of an item to use the way the walk does, so its worth shows up as Power.
+    #[track_caller]
     pub(crate) fn use_item(&mut self, item: i64, n: f64) {
         let m = model();
         let banked: Vec<(i64, f64)> = m.mop_up.iter().map(|x| (x.0, self.have(x.0))).collect();
@@ -2241,6 +2302,7 @@ impl State {
     /// only as many as reach a target today (T: the next region's recommended Power), and none when none would.
     fn tool_share(&self) -> f64 {
         let m = model();
+        if self.choice.tools > 0 { return if self.choice.tools == 1 { 1.0 } else { 0.0 }; }
         if !m.mop_up.iter().any(|t| self.have(t.0) >= 1.0) { return 0.0; }
         let Some(next) = m.ranks.get(self.idx + 1) else { return 1.0 };
         let Some(open) = self.era_day(next.era) else { return 1.0 };
@@ -2717,15 +2779,21 @@ impl State {
     }
 
     fn team_key(&self) -> u32 {
-        if self.real.team.is_none() { return 0; }
+        if self.real.team.is_none() { return self.pet_trees.iter().fold(0u32, |a, x| a.wrapping_mul(4099).wrapping_add(x.0 as u32)).wrapping_mul(1009); }
         let slots = [1, 2, 3].iter().fold(0u32, |a, &s| a.wrapping_mul(311).wrapping_add(self.slot_level(s)));
         self.pet_trees.iter().fold(slots, |a, x| a.wrapping_mul(4099).wrapping_add(x.0 as u32)).wrapping_mul(1009)
     }
 
+    /// How much of the standard account's Fantomon in a place is there yet, from the Fantomons expected to be owned.
+    fn standard_held(&self, place: usize) -> f64 { (self.pets_owned().iter().sum::<f64>() - place as f64).clamp(0.0, 1.0) }
+
     /// What one Fantomon gives where it stands, weighed as Power weighs flat stats.
     fn held_worth(&self, pet: usize, lv: u32, tree: &crate::battle::Stats) -> f64 {
         let m = model();
-        let Some(h) = self.real.team.as_ref().map(|t| &t.pets[pet]) else { return 0.0 };
+        let Some(h) = self.real.team.as_ref().map(|t| &t.pets[pet]) else {
+            let share = m.tr.pet_slots.get(pet).copied().unwrap_or(m.tr.pet_idle) * self.standard_held(pet);
+            return combat::flat_worth(m, &combat::held_stats(m, 0, lv, tree)) * share;
+        };
         let share = if h.slot >= 0 { m.tr.pet_slots.get(h.slot as usize).copied().unwrap_or(m.tr.pet_idle) } else { m.tr.pet_idle };
         combat::flat_worth(m, &combat::held_stats(m, h.quality, lv, tree)) * (share + h.potential)
     }
@@ -2762,7 +2830,9 @@ impl State {
     /// Ability nodes: per material family (essence, wool, egg), the held Fantomon whose next steps give the most per
     /// material gets its next node level; while that one cannot be paid yet, the material waits.
     pub(crate) fn feed_trees(&mut self) {
-        let trees = self.real.trees.clone();
+        let own = self.real.team.is_some();
+        let held = self.real.trees.clone();
+        let trees: &[Vec<TreeStep>] = if own { &held } else { &model().standard_trees };
         if trees.is_empty() { return; }
         for family in [1530i64, 1540, 1550] {
             loop {
@@ -2773,7 +2843,8 @@ impl State {
                     let (at, tree) = &self.pet_trees[i];
                     let Some(first) = steps.get(*at) else { continue };
                     if first.rank > self.idx || first.cost.first().is_none_or(|c| c.0 / 10 != family / 10) { continue; }
-                    let lv = match self.real.team.as_ref().map_or(-1, |t| t.pets[i].slot) { s @ 0..=3 => self.slot_level(s as usize), _ => (0..4).map(|s| self.slot_level(s)).min().unwrap_or(1) };
+                    if !own && self.standard_held(i) <= 0.0 { continue; }
+                    let lv = match self.real.team.as_ref().map_or(i as i64, |t| t.pets[i].slot) { s @ 0..=3 => self.slot_level(s as usize), _ => (0..4).map(|s| self.slot_level(s)).min().unwrap_or(1) };
                     let was = self.held_worth(i, lv, tree);
                     // the next steps together: a weak node is worth what it opens
                     let (mut after, mut units) = (tree.clone(), 0.0);
@@ -2817,8 +2888,9 @@ impl State {
         let keep = self.hold(ROLLA).max(self.rolla_reserve());
         if self.level() < 10 { return; }
         let Some(offers) = m.shop_offers.get(self.idx) else { return };
-        let id = |name: &str| m.items.iter().filter(|(_, n)| n.as_str() == name).map(|(i, _)| *i).min().unwrap_or(0);
-        let (wood, stone) = (id("Wood"), id("Stone"));
+        const STONE: i64 = 42000;
+        const WOOD: i64 = 42001;
+        let (wood, stone) = (WOOD, STONE);
         let need = self.next_costs();
         // the walk says how much to buy by the end of the next season: today's share of it, in the shop's lots
         let (days, day) = (self.horizon().0.max(1.0), self.day as f64);
@@ -2908,11 +2980,16 @@ impl State {
         let ending = model().seasons.iter().any(|s| s.end == self.day + 1);
         self.end_season();
         self.day += 1;
+        if self.day % 30 == 1 { self.monthly_gross = 0.0; }
         self.why.clear();
         self.track_income();
         self.give(GUILD_TOKEN, m_guild_tokens() + (model().guild_work * (1.0 + self.real.token_bonus)).floor());
+        if self.level() >= 15 { for &(i, v) in &model().guild_boss_daily { self.give(i, v); } } // T: TbGameSettings LegionBossDailyChallengeTimes
+        let sigils = (self.have(31) / 100.0).floor();
+        if sigils >= 1.0 { self.give(31, -sigils * 100.0); self.give(STELL, sigils); } // T: TbShopGoodsInfo 7013 (100 Fatum Sigil -> 1 Stellatie)
+        // timed_mail (TbMailSendTimerInfo) is kept exported in planner_model.json; its only positive-day row (Id=2, day 5) is CN pioneer beta mail (MailClassId=1111) so it is not auto-paid here.
         if self.day % 7 == 0 { for &(i, v) in &model().guild_war { self.give(i, v); } }
-        self.give(TOOL_FRUIT, 4.0); // A
+        if self.level() >= 31 { self.give(TOOL_FRUIT, model().travel.fruit_daily); } // T: TbHangUpInfo/RewardInfo 100 (Arborisfatum)
         // the fruit relic: more of the tree's own fruit, each taken as one Destiny Fruit throw (assumed)
         let grown = model().travel.fruit_hour * 24.0 * self.income_bonus("HangUpFateFruitAddPercent");
         if grown > 0.0 { self.give(TOOL_FRUIT, grown); }

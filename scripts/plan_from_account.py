@@ -51,6 +51,9 @@ def real_holdings(account, account_path):
         "companions": {names[c["NpcClassId"]]: c["FriendShip"] for c in account["companions"]},
         "dishes": {str(d["Id"]): d["UseTimes"] for d in account["dishes"]},
         "fixed": dict(fixed), "team": sources["Fantomons"]["each"], "relic_level": min(levels),
+        "gear_levels": [int(g["UpgradeLevel"]) for g in account["gear"]],
+        "slot_levels": [int(lv) for _, group in account["skill_slots"]["SkillSlotLevelData"] for _, lv in group],
+        "relic_levels": [int(lv) for lv in levels],
         "no_sets": not any(g["params"].get("EquipSuitId") for g in account["gear"]),
     }
 

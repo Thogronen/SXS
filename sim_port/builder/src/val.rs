@@ -170,6 +170,7 @@ fn finish(a: (f64, f64)) -> f64 {
 }
 
 /// Insertion-ordered map (a Python dict).
+#[derive(Clone)]
 pub struct OMap<K, V> {
     pub keys: Vec<K>,
     pub vals: Vec<V>,

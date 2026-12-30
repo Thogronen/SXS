@@ -104,6 +104,19 @@ impl Rating<'_> {
     }
 }
 
+/// Ability trees for an account that holds no Fantomon of its own yet (the plan from day 1).
+/// A: it keeps one basic Fantomon per material (Fresh Essence, Magic Wool, Brown Egg); the order within a tree is
+/// taken at level 100 without the percent stats' reference values.
+pub fn standard_trees(w: &World) -> Val {
+    let t = Tables { w };
+    let rating = Rating::new(w, 100, "Silver3".to_string());
+    let r = Ref { pure: Props::new(), raised: Props::new(), non_base: Props::new() };
+    Val::Arr([1602i64, 1600, 1601].iter().map(|class| {
+        let pet = crate::val::parse(&format!("{{\"ClassId\":{class},\"Level\":100,\"PotentialLevel\":0,\"Ability\":[]}}"));
+        crate::val::parse(&format!("{{{}}}", t.pet_tree(&pet, "0", &rating, &r))).get("steps").clone()
+    }).collect())
+}
+
 struct Tables<'a> {
     w: &'a World,
 }

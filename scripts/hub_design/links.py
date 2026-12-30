@@ -12,5 +12,6 @@ def connect(file, html):
         page = D['doors'].get(m[2])
         if not page: return m[0]
         p = D['pages'][page]
+        if 'Phone' in file and p.get('phone'): return f'href="{p["phone"]}_{side}.dc.html"{m[1]}'      # a phone page opens the phone page
         return f'href="{p["board"]}_{p.get("only", side)}.dc.html"{m[1]}' if p['board'] else m[0]
     return DOOR.sub(one, html)

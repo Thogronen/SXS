@@ -16,7 +16,7 @@ fn main() {
     let (mut ok, mut n) = (0, 0);
     for (cls, exp) in want.get("characters").obj() {
         let (s, eff) = gm.character(cls);
-        let e0 = exp.arr()[0].fmap(); let e1 = exp.arr()[1].fmap();
+        let e0 = exp.arr()[0].bmap(); let e1 = exp.arr()[1].bmap();
         n += 1;
         if s == e0 && eff == e1 { ok += 1; } else { for (k, v) in &e0 { if s.get(k) != Some(v) { println!("  {} {}: rust {:?} py {}", cls, k, s.get(k), v); break; } } }
     }
@@ -26,7 +26,7 @@ fn main() {
     let (mut ok, mut n) = (0, 0);
     for x in want.get("with_relics").arr() {
         let ids: Vec<i64> = x.arr()[1].arr().iter().map(|i| i.f() as i64).collect();
-        n += 1; if worn(x.arr()[0].s(), &ids) == x.arr()[2].fmap() { ok += 1; }
+        n += 1; if worn(x.arr()[0].s(), &ids) == x.arr()[2].bmap() { ok += 1; }
     }
     println!("with relics: {}/{}", ok, n);
     let stages = gm.pve_stages();

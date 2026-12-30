@@ -89,6 +89,21 @@ pub fn partner_achievements(w: &World, partners: &[(i64, String)]) -> Val {
     Val::Arr(out)
 }
 
+/// {badge: points}: what one pull of each relic box adds to the box points (TbGachaInfo.RewardScoreId, TbChestInfo.Rewards).
+pub fn box_points(w: &World) -> Val {
+    let chests = w.d.t("TbChestInfo");
+    let mut out = Vec::new();
+    for g in &w.d.t("TbGachaInfo").rows {
+        if g.get("ScoreAchievementType").s() != "PreciousChestScoreCount" {
+            continue;
+        }
+        let points = chests.one("ClassId", g.get("ChestId").i()).get("Rewards").get(&g.get("RewardScoreId").key()).clone();
+        out.push((g.get("CostItemId").key(), points));
+    }
+    assert!(!out.is_empty(), "no relic box pays points");
+    Val::Obj(out.into_iter().collect())
+}
+
 /// The number after `name:` in a params string such as `{ItemId:115,SourceOperate:'x'}`; None when absent.
 fn field(row: &Val, column: &str, name: &str) -> Option<i64> {
     let s = row.get(column).s();
@@ -100,7 +115,7 @@ fn field(row: &Val, column: &str, name: &str) -> Option<i64> {
 /// planner counts. Repeating rows follow the level awards' claim rule. A: a daily dungeon is taken to reach grade S
 /// on Normal once its island is entered (as the gear source assumes); the higher difficulties are not claimed.
 pub fn counter_achievements(w: &World) -> Val {
-    const KINDS: [(&str, &str, &str); 10] = [
+    const KINDS: [(&str, &str, &str); 17] = [
         ("SkillGacha", "prayers", "Count"),
         ("SkillGachaScoreCount", "prayers", "Count"),
         ("TotalProfessionLevel", "class_levels", "Level"),
@@ -111,6 +126,14 @@ pub fn counter_achievements(w: &World) -> Val {
         ("PetGacha", "pet_rolls", "Count"),
         ("PetMaxExpCost", "pet_xp", "Count"),
         ("NpcAdventureTravelFinishedCount", "trips", "Count"),
+        // Premium Prayers, the points and the pulls of the relic boxes, Elemental boxes, the season's Astral Pact score
+        ("SkillSeniorGacha", "premium", "Count"),
+        ("SkillSeniorGachaScoreCount", "premium", "Count"),
+        ("PreciousChestScoreCount", "box_points", "Count"),
+        ("PreciousChestGacha", "box_pulls", "Count"),
+        ("OpenElementChestCount", "element_pulls", "Count"),
+        ("PetGachaScoreCount", "pet_points", "Count"),
+        ("AstrologicalScoreCount", "season_score", "Score"),
     ];
     let table = w.d.t("TbAchievementRawInfo");
     let mut out = Vec::new();
@@ -124,6 +147,7 @@ pub fn counter_achievements(w: &World) -> Val {
             let counter = match counter {
                 "spent" => format!("spent:{}", field(r, "GroupParams", "ItemId").expect("CostItem without an item")),
                 "map" => format!("map:{}", field(r, "GroupParams", "MapGroupId").expect("map achievement without a map")),
+                "season_score" => format!("season_score:{}", field(r, "GroupParams", "SeasonId").expect("season score without a season")),
                 "demon" => format!("demon:{}", field(r, "GroupParams", "EntryIndex").expect("layer achievement without a track")),
                 c => c.to_string(),
             };

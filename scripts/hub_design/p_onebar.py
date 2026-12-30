@@ -3,11 +3,20 @@ Both are always dark, keep Owned only and Edit relics at the right end, and give
 import p_vault as V
 from p_relics3 import HOME, each, when
 from p_cabinet import DOWN, F1, F2
+import own
 from bar import SHUT, TABS, CHIP, LINE, RATED, bar
 
 JS = """
+const RKEEP = () => { try { return JSON.parse(localStorage.getItem('sxs.income')) || {}; } catch { return {}; } };
 class Component extends Vault {
-  constructor(p) { super(p); this.state = { ...this.state, menu: '', edit: false, @START }; this.was = {}; }
+  constructor(p) { super(p); this.state = { ...this.state, menu: '', edit: false, @START }; this.was = {};
+    // stars of the income relics are shared with the Cart, the Bed and Today; coming from there, that relic is already open
+    const kept = RKEEP(), own = { ...this.state.own }; Object.keys(kept).forEach(x => { if (kept[x] == null) delete own[x]; else own[x] = kept[x]; }); this.state.own = own;
+    const q = +(/relic=(\\d+)/.exec(location.hash) || [])[1]; if (P[q]) Object.assign(this.state, { at: q, rel: q, el: P[q].e, mine: own[q] != null, pg: 0 }); }
+  setOwn(x, v) { super.setOwn(x, v); if (P[x].ob) try { localStorage.setItem('sxs.income', JSON.stringify({ ...RKEEP(), [x]: v })); } catch {} }
+  // it stays at its own place in the order; the case scrolls to it once
+  best(l) { const o = super.best(l), i = this.jump ? o.indexOf(this.state.at) : -1; if (i >= 0) this.cap = Math.max(this.cap, i + 25); return o; }
+  componentDidMount() { if (super.componentDidMount) super.componentDidMount(); if (this.state.at) { this.jump = 1; this.forceUpdate(); setTimeout(() => { const b = this.box, e = b && b.querySelector('.lit'); if (e) b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - (b.clientHeight - e.offsetHeight) / 2; this.jump = 0; }, 60); } }
   tap(q, e) { const s = this.state, b = e.currentTarget, r = b.getBoundingClientRect(), y = (e.clientY - r.top) / r.height, k = Math.ceil(((e.clientX - r.left) / r.width * b.offsetWidth - b.offsetWidth / 2) / 19 + 3), o = s.own[q];
     if (o != null && y > .7 && k > 0 && k < 7) return this.setOwn(q, k === o ? k - 1 : k); if (o == null) this.setOwn(q, this.was[q] || 0); else { this.was[q] = o; this.setOwn(q, null); } }
   renderVals() {
@@ -35,6 +44,8 @@ A = ('<div class="dk vdk">' + SHUT + '<header class="vhd vA"><nav class="bar2 tb
 B = bar(MINE, LINE + when('casep', '<div class="vtk"><button class="{{f0}}" onClick="{{goF0}}">Bosses</button><button class="{{f1}}" onClick="{{goF1}}">Map</button><button class="{{f3}}" onClick="{{goF3}}" title="{{f3t}}">Arena</button><div class="vwr"><button class="{{f2}}" onClick="{{goF}}"><b>{{evN}}</b>' + DOWN + '</button>' + when('mF', '<div class="vmn vmf">' + EVL + '</div>') + '</div></div>' + RATED) + when('p2', BAGS))
 
 CSS = """
+.chi2{width:44px;height:44px}
+.vkc .own1,.vkc .own2{align-self:flex-start;margin-top:3px}
 .vdk .vhd{background:#2a2a2a;color:#f3f3ee;border-radius:16px}.R.dk .vdk .vhd{background:#262c2a}.vdk{--panel:#333331;--seg:#3b3b38;--sel2:#e4e793;--seli:#2a2a2a;--lk:#d6d6d0;--ink:#f3f3ee;--muted:#b5b5ae;--line:rgba(255,255,255,.17);--kcard:#4a4a46;position:relative;z-index:8}
 .vdk .vtabs{background:none!important;border:0!important}.vsh9{position:fixed;inset:0;z-index:5}.vdk .vtabs .vln,.vdk .vrw .vln{flex:none;margin:0 14px}.vdk .vrw .vln{margin:0 20px}.vrw .vwr:has(.vmr),.vrw .vwr:last-child{margin-left:auto}.vtk .vwr{margin:0!important}
 .vend{margin-left:auto;display:flex;align-items:center;gap:14px}.kr .vend .otg{margin:0!important}.kr .vtabs .vend button{height:36px;font:700 14.5px/36px F2!important}.kr .vtabs .vend .otg{padding:0!important;font:600 15px/36px F2!important}.vno2{opacity:.4;cursor:default!important}.kr .vtabs .vend .ved{padding:0 15px;border-radius:10px;background:#43433f!important;color:#f3f3ee!important;font:700 14px/36px F1!important;transition:background-color .2s}.kr .vtabs .vend .ved:hover{background:#53534e!important}.kr .vtabs .vend .ved.on{background:#e4e793!important;color:#2a2a2a!important}
@@ -59,7 +70,7 @@ def size(row, top, gap):
 
 def board(kind, th='', start=''):
     h = V.board(th); assert V.TOP in h; h = h.replace(V.TOP, dict(A=A, B=B)[kind])
-    a = '</style><div class="R '; assert h.count(a) == 1; h = h.replace(a, CSS.replace('F1', F1).replace('F2', F2) + (size(165, 28, 26) if kind == 'A' else size(154, 22, 22)) + a)
+    a = '</style><div class="R '; assert h.count(a) == 1; h = h.replace(a, (own.CSS + CSS).replace('F1', F1).replace('F2', F2) + (size(165, 28, 26) if kind == 'A' else size(154, 22, 22)) + a)
     a = '</article>' ; b = '<div class="te h"><i></i><span>Affinity</span>'; assert h.count(b) == 1; i = h.index(a, h.index(b)); h = h[:i] + when('edit', '<p class="vmo">Click a relic to add or remove it. Click its stars to set them.</p>') + h[i:]
     for x, y in (('class Component extends Shelf', 'class Vault extends Shelf'), ("best(l) { const s = this.state, v = {}; l.forEach(x => { v[x] = this.val(x, s.isl, s.f, s.cls, this.seen(x)); });", "best(l) { const s = this.state, v = {}; l.forEach(x => { v[x] = this.val(x, s.isl, s.f, s.cls, s.edit ? 0 : this.seen(x)); });"),
                  ("else { const l = EL.map((_, e) => this.best(all(e)).slice(0, 4)); V.niches = [0, 1, 2, 3].flatMap(i => EL.map((_, e) => l[e][i] == null ? none(e) : it(l[e][i]))); }", "else { const l = EL.map((_, e) => this.best(all(e))), n = Math.max(4, ...l.map(x => x.length)), R = s.edit ? Math.min(n, Math.ceil(this.cap / 5)) : 4; if (s.edit) this.len = n * 5; V.niches = [...Array(R).keys()].flatMap(i => EL.map((_, e) => l[e][i] == null ? (s.edit ? gone : none(e)) : it(l[e][i]))); }")):
@@ -67,4 +78,31 @@ def board(kind, th='', start=''):
     return h + JS.replace('\\\\', '\\').replace('@START', start)
 
 
-BOARDS = [(f'Relics_{f}_{s}.dc.html', f'Relics · {n}{t}', (lambda th=th, st=st: board('B', th, st)), 1440, 900) for f, n, st in (('Page', '', ''), ('Case_Sets', 'sets · ', 'pg: 1, rel: null'), ('Case_Tickets', 'tickets · ', 'pg: 2, isl: 3, rel: null')) for th, s, t in (('', 'L', 'day'), ('dk', 'D', 'night'))]
+def phone(th=''):
+    """The same page on a phone (30 Dec): relic_phone.js and .css, shared parts in phonelist.py."""
+    import os, kit, tiers, wood, phonelist as L, p_phonehome as P
+    from p_one import url, css
+    from p_vault import SI, ISL
+    c = wood.NIGHT if th else wood.DAY; face, back, plq, mt = ('#5d4450', '#251b26', '#4c3341', '#c5b3bd') if th else ('#94594b', '#3b2424', '#6d3f38', '#d9beb2')
+    html = board('B', th); data = html[:html.index('-->') + 3]; js = html.split('<!--SCRIPT-->')[1].replace('class Component extends Vault', 'class Page extends Vault') + L.JS + open(os.path.join(L.HERE, 'relic_phone.js'), encoding='utf-8').read()
+    sty = L.css('relic_phone.css', th, **{'@PLANK': wood.uri(wood.plank(390, 122, c, cap=False, seed=5, edge=9)).replace('viewBox', "preserveAspectRatio='none' viewBox", 1), '@PLAQ': plq, '@FACE': face, '@BACK': back, '@HI': c['hi'], '@F1C': c['f1'], '@F2C': c['f2'], '@LO': c['lo'], '@OUT': c['o'], '@MT': mt})
+    IMG = V.pics(V.relics()) + ''.join(f'.kq{i}{{background:linear-gradient(170deg,{a},{b})}}' for i, (a, b) in enumerate((('#24406f', '#3f72bd'), ('#3a2560', '#7048a8'), ('#55290d', '#b0661f'), ('#54430c', '#b3922a')))) + ''.join(f'.pl{i}{{background-image:url({url(f"relic_place{i}.jpg")})}}' for i in range(8))
+    st = lambda l: each(l, 'y', '<div class="{{y.cls}}"><span>{{y.t}} {{y.a}}<i class="{{y.im}}"></i></span><b>{{y.b}}</b></div>')
+    grid = lambda l, k='': f'<div class="tgr{k}">' + each(l, 'x', V.NICHE) + '</div>'
+    els = when('wT', '<div class="els">' + each('bays', 'b', '<button class="{{b.cls}}" onClick="{{b.go}}"><i class="{{b.im}}"></i>{{b.n}}</button>') + '</div>')
+    tot = when('sum', '<section class="tot"><h3>{{t.title}}</h3><div class="t2">' + ''.join('<div>' + each(f't.{n}', 'y', '<div class="tr"><span>{{y.n}}</span><b>{{y.v}}</b></div>') + '</div>' for n in ('ca', 'cb')) + '</div><div class="te h"><i></i><span>Affinity</span><span>Aegis</span></div>' + each('t.els', 'y', '<div class="te"><i class="{{y.im}}"></i><b>{{y.a}}</b><b>{{y.b}}</b></div>') + '</section>')
+    sets = when('p1', each('sets7', 'r', '<section class="st7"><div class="plq"><div>{{r.n}}<b class="{{r.tc}}">{{r.t}}</b><em>{{r.h}}</em></div><div class="s3">' + st('r.steps') + '</div></div>' + grid('r.items', ' g4') + '</section>'))
+    pull = when('p2', '<div class="bgs">' + each('bags', 'x', '<div class="{{x.cls}}"><button class="vbb" onClick="{{x.go}}" aria-label="{{x.n}}"><i class="{{x.im}}"></i></button><input inputmode="numeric" value="{{x.v}}" onChange="{{x.set}}" onFocus="{{x.go}}" aria-label="{{x.n}}"></div>') + '</div>'
+                '<div class="{{g.pic}}"><div class="vsy"><span class="vs1">{{g.say}}</span><b>{{g.i}}</b><span class="vs2">{{g.n}}</span>' + when('g.hasEl', '<span class="vs3"><i class="{{g.el}}"></i>{{g.elN}}</span>') + '</div><div class="vs4"><strong>{{g.w}}</strong>for every 10 pulls</div><div class="vs5"><i class="{{g.bim}}"></i>{{g.pulls}}</div></div>'
+                '<div class="hdr">Best relics you’re missing there</div>' + grid('niches') + '<div class="hdr">{{g.h}}<span class="sgm"><button class="{{g.c0}}" onClick="{{g.g0}}">Power</button><button class="{{g.c1}}" onClick="{{g.g1}}">Chances</button></span></div>'
+                + when('g.t0', each('g.rows', 'y', '<button class="{{y.cls}}" onClick="{{y.go}}"><i class="{{y.im}}"></i><span class="vrn"><b>{{y.n}}</b><em>{{y.c}}</em></span><i class="{{y.el}} vre"></i><span class="vbar"><u style="width:{{y.bar}}"></u></span><strong>{{y.w}}</strong></button>') + when('g.more', '<p class="vmo">{{g.more}}</p>'))
+                + when('g.t1', '<div class="vtl vth"><span>{{g.bn}}</span><b>Relic</b><b>Shards</b></div>' + each('g.odds', 'y', '<div class="vtl"><span><i class="{{y.im}}"></i>{{y.n}}</span><b>{{y.a}}</b><b>{{y.c}}</b></div>') + '<div class="hdr">Guaranteed</div>' + each('g.sure', 'y', '<div class="vtl vt2"><span>{{y.n}}</span><b>{{y.v}}</b></div>') + '<p class="vmo">{{g.sh}}</p>'))
+    card = when('open', '<aside class="crd"><button class="x" onClick="{{pkX}}" aria-label="Close">×</button><div class="khd"><div class="kpic {{k.qc}}"><i class="{{d.im}}"></i></div><div class="kid"><div><h2>{{d.n}}</h2><b class="{{k.tc}}">{{k.t}}</b></div><span class="ksub"><i class="{{d.el}}"></i>{{d.sub}}</span></div><div class="kow">' + own.CTL('k') + when('wear', '<button class="{{k.wc}}" onClick="{{k.wear}}">{{k.wt}}</button>') + '</div></div>'
+                '<div class="kbd"><div class="klh"><span></span><span>{{k.s1}}</span><span>{{k.s2}}</span><span>Shards</span></div>' + each('k.lad', 'y', '<button class="{{y.cls}}" onClick="{{y.go}}"><span class="ksr">{{y.z}}' + each('y.im', 'w', '<i class="{{w.cls}}"></i>') + '</span><b>{{y.a}}</b><b>{{y.b}}</b><b>{{y.c}}</b></button>')
+                + when('d.hasSet', '<div class="sec"><h3>{{d.sn}}<em>{{d.sh}}</em></h3><div class="kset">' + SI + '</div><div class="s3">' + st('k.sb') + '</div></div>') + '<div class="sec"><h3>{{k.fight}}</h3>' + ISL + '</div><div class="sec"><h3>How to obtain</h3>'
+                + when('k.gac', '<div class="kob"><i class="gac"></i><div><b>Aeonic Gacha</b><span>{{k.isn}}</span></div><div class="bdg">' + each('k.bdg', 'b', '<i class="{{b.im}}"></i>') + '</div></div>') + '<div class="kob"><i class="{{d.chIm}}"></i><div><b>{{k.chn}}</b><span>{{k.isn}}</span></div></div></div></div></aside>')
+    return (data + css() + f'<style>{IMG}{kit.images()}{tiers.CSS}{own.CSS.replace("F1", F1).replace("F2", F2)}{sty}</style><div class="phl phr fh {{{{root}}}}{" dk" if th else ""}"><div class="roof"></div>{L.TOP}{L.TABS}{els}<div class="{{{{tkc}}}}" ref="{{{{box}}}}" onScroll="{{{{more}}}}">' + when('empty', '<p class="vno">{{empty}}</p>') + when('p0', grid('niches')) + tot + sets + pull
+            + f'</div>{L.HINT}{L.VEIL}{L.PICK}{card}{P.rest("", "Relics_CasePhone", th)}</div><!--SCRIPT-->' + P.FACEJS + js)
+
+
+BOARDS = [(f'Relics_CasePhone_{s}.dc.html', f'Relics · phone · {t}', (lambda th=th: phone(th)), 390, 844) for th, s, t in (('', 'L', 'day'), ('dk', 'D', 'night'))] + [(f'Relics_{f}_{s}.dc.html', f'Relics · {n}{t}', (lambda th=th, st=st: board('B', th, st)), 1440, 900) for f, n, st in (('Page', '', ''), ('Case_Sets', 'sets · ', 'pg: 1, rel: null'), ('Case_Tickets', 'tickets · ', 'pg: 2, isl: 3, rel: null')) for th, s, t in (('', 'L', 'day'), ('dk', 'D', 'night'))]

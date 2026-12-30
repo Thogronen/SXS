@@ -4,7 +4,6 @@ use crate::val::{parse, OMap, Val};
 use std::collections::{HashMap, HashSet};
 
 // ---------------------------------------------------------------- copied from the Python chain
-pub const MAXLV: usize = 250;
 pub const STARTER_GEAR: [i64; 4] = [20500, 22000, 22500, 23000]; // entrance_sim
 pub const ROUTE_GEAR: [i64; 4] = [20504, 22004, 22504, 23004];
 pub const GEAR_SLOTS: [&str; 5] = ["Wand", "Helmet", "Clothes", "Boot", "Book"];
@@ -67,10 +66,13 @@ pub fn rank_of_sub(i: usize) -> usize {
 pub struct Item {
     pub name: Val,
     pub quality: Val,
+    pub kind: Val,
 }
 
 pub struct World {
     pub d: Data,
+    /// Furthest player level with data in TbLevelExp[1] (length - 2, since indices 0 and 1 are 0).
+    pub max_lv: usize,
     /// the start island and every island with a relic pool (TbTreasureGachaInfo.MapClassId)
     pub maps: Vec<i64>,
     pub curves: Curves,
@@ -118,7 +120,7 @@ impl World {
                 en = item_en.get(&id).or_else(|| zh2en.get(zh.s())).cloned();
             }
             let name = en.map(Val::Str).unwrap_or_else(|| zh.clone());
-            items.set(id, Item { name, quality: r.get("Quality").clone() });
+            items.set(id, Item { name, quality: r.get("Quality").clone(), kind: r.get("ItemType").clone() });
         }
 
         let game_names = d
@@ -174,7 +176,8 @@ impl World {
             });
         }
 
-        World { maps, parity: false, d, curves, floats, items, game_names, era_start, map_companions, comp_curve, reward_rules }
+        let max_lv = d.t("TbLevelExp").one("Id", 1i64).get("Exp").arr().len().saturating_sub(2);
+        World { maps, parity: false, max_lv, d, curves, floats, items, game_names, era_start, map_companions, comp_curve, reward_rules }
     }
 
     pub fn game_name(&self, group: &str, name: &str) -> Option<&String> {

@@ -129,14 +129,26 @@ def full(i):
     c = [x[6] for x in PIE.get(i, []) if x[3] is None or x[6]]; return (sum(c), '') if c and all(c) else FULL.get(i)
 
 
+def shelves():
+    """On the website everything a rank ever asks for has its own shelf at the end; the example's two stand among the upgrades."""
+    import core, map_hunt
+    if not core.MODE.get('site'): return SHELVES
+    H = json.load(open(os.path.join(HERE, 'map_hunt.json'), encoding='utf-8')); need = {}
+    for r in H['ranks']:
+        for i, q in r['it']: need.setdefault(i, (q, 'Ranking up to ' + r['n']))
+    FULL.update(need); L = [(n, [x for x in l if x[0] not in need]) for n, l in SHELVES]
+    return L + [('Ranking up', [(i, 0, 'Ranking up', map_hunt.source(i), 'Map', ['', q]) for i, (q, _) in need.items()])]
+
+
 def data():
     con = sqlite3.connect('file:' + released.path('data/sxs_public.db') + '?mode=ro', uri=True); T = []
-    for _, l in SHELVES:
+    from newstart import ZH; SH = shelves()
+    for _, l in SH:
         for i, n, use, src, page, goal in l:
-            name, q = con.execute('select name,quality from items where id=?', (i,)).fetchone(); p = con.execute('select StandardPrice,MinPrice,MaxPrice,TradeFixedCount from TbTradingPostItemInfo where ClassId=? and IsObsolete=0', (i,)).fetchone()
+            name, q = con.execute('select name,quality from items where id=?', (i,)).fetchone(); name = ZH.get(i, name); p = con.execute('select StandardPrice,MinPrice,MaxPrice,TradeFixedCount from TbTradingPostItemInfo where ClassId=? and IsObsolete=0', (i,)).fetchone()
             T.append(dict(id=i, n=n, t=name, q=QN[q], u=use, f=src, p=page, g=goal, c=p, s=SPARE.get(i, 0), a=S.trim(f'items/{i}'), m=full(i), l=LAST.get(i), w=NEW.get(i, 0), v=inside(con, i), z=body(i), o=SHOP.get(i), b=pie(con, i)))
     k = 0; sh = []
-    for n, l in SHELVES: sh.append([n, list(range(k, k + len(l)))]); k += len(l)
+    for n, l in SH: sh.append([n, list(range(k, k + len(l)))]); k += len(l)
     return dict(T=T, sh=sh, dw=S.trim('items/2'))
 
 
@@ -167,5 +179,17 @@ def page(th='', live=False):
     return f'<style>{css}</style><div class="cst sh {th}"><div class="rm" style="background-image:url({room(th)})"></div><div class="shd"></div>{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(dict(data(), live=live), ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'chest.js'), encoding='utf-8').read()
 
 
-BOARDS = [('Chest_L.dc.html', 'Storage chest · day', page, 1440, 900), ('Chest_D.dc.html', 'Storage chest · night', lambda: page('dk'), 1440, 900),
-          ('Chest_Scan_L.dc.html', 'Storage chest · with game data', lambda: page('', True), 1440, 900)]
+def phone(th=''):
+    """The same storage on a phone (29 Dec): groups as pictures on top, three tiles in a row, tap one and it slides up with the bowl. Same data and logic; the bar and More come from p_phonehome."""
+    import p_phonehome as P
+    rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read(); d = data(); st = room(th)
+    d['ic'] = [S.trim(f'items/{i}') for i in (1, 41300, 110, 1500, 721, 103)]
+    css = (CSS + rd('chest_phone.css')).replace('F1', F1).replace('F2', F2)
+    js = rd('chest.js').replace('class Component extends', 'class Chest extends') + rd('chest_phone.js')
+    return (f'<style>{css}{P.shell_css(th)}</style><div class="cst sh fh ph {th}"><div class="pbg" style="background-image:url({st})"></div><div class="tp"><h1>Storage</h1><div class="en"></div></div><div class="gps"></div>'
+            f'<div class="in" ref="{{{{root}}}}" data-room="{st}"></div>{P.rest("storage", "Chest_Phone", th)}</div>'
+            f'<!--SCRIPT-->{P.FACEJS}const D = {json.dumps(dict(d, live=False), ensure_ascii=False, separators=(",", ":"))};\n' + js)
+
+
+BOARDS = [('Chest_Phone_L.dc.html', 'Storage · phone · day', phone, 390, 844), ('Chest_Phone_D.dc.html', 'Storage · phone · night', lambda: phone('dk'), 390, 844),
+          ('Chest_L.dc.html', 'Storage chest · day', page, 1440, 900), ('Chest_D.dc.html', 'Storage chest · night', lambda: page('dk'), 1440, 900)]

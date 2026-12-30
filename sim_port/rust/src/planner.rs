@@ -8,11 +8,17 @@
 
 pub mod combat;
 pub mod decide;
+pub mod grid_gate;
 pub mod guide;
+pub mod classes;
+pub mod guild;
 pub mod hunt;
 pub mod market;
 pub mod model;
+pub mod refine;
+pub mod strength;
 pub mod walk;
+pub mod yplay;
 
 pub use walk::{DayRecord, State, ASSUMPTIONS};
 use decide::{item_name, Worth};
@@ -25,14 +31,39 @@ pub const MAX_BEAM: usize = 16;
 /// Days a spending policy is judged over.
 pub const HORIZON: u32 = 100;
 
-/// There is no spending rule left to search: every shop is bought from by how much Power a purchase adds and for how
-/// long (decide.rs).
-#[derive(Clone, Debug, PartialEq)]
-pub struct Policy;
+/// What can be done differently over a stretch of days. 0 is always the planner's own choice (decide.rs, walk.rs);
+/// the others are only there for search.rs to try.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Choice {
+    /// stamina left over from the rank's own materials: 1 Rolla, 2 Raw Ore, 3 Battle Essence
+    pub farm: u8,
+    /// for the next rank: 1 hold its whole cost, 2 hold nothing
+    pub keep: u8,
+    /// mop-up tools: 1 use all, 2 use none
+    pub tools: u8,
+}
+
+impl Choice {
+    pub fn name(&self) -> String {
+        let farm = ["", "farm Rolla", "farm Raw Ore", "farm Battle Essence"][self.farm as usize];
+        let keep = ["", "hold the rank's whole cost", "hold nothing"][self.keep as usize];
+        let tools = ["", "use all tools", "keep tools"][self.tools as usize];
+        let all: Vec<&str> = [farm, keep, tools].into_iter().filter(|x| !x.is_empty()).collect();
+        if all.is_empty() { "as planned".into() } else { all.join(", ") }
+    }
+}
+
+/// Every shop is bought from by how much Power a purchase adds and for how long (decide.rs). What can be chosen over
+/// time is listed by stretch: (first day, choice).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Policy {
+    pub stretches: Vec<(u32, Choice)>,
+}
 
 impl Policy {
     pub fn names(&self) -> Vec<&'static str> { vec!["every purchase by the Power it adds at the goal"] }
-    pub fn stored() -> Policy { Policy }
+    pub fn stored() -> Policy { Policy::default() }
+    pub fn at(&self, day: u32) -> Choice { self.stretches.iter().rev().find(|x| x.0 <= day).map_or_else(Choice::default, |x| x.1) }
     pub fn to_json(&self) -> String { "{}\n".into() }
 }
 
@@ -158,6 +189,7 @@ fn spend_day(mut s: State, _policy: &Policy) -> State {
 /// Play `days` days from `start` under one spending policy. `each` sees the account at the end of every day.
 pub fn play(mut s: State, days: u32, policy: &Policy, mut each: impl FnMut(&State)) -> State {
     for _ in 0..days {
+        s.choice = policy.at(s.day + 1);
         s.advance_day();
         s = spend_day(s, policy);
         each(&s);
@@ -178,9 +210,10 @@ pub fn evaluate(start: &State, days: u32, policy: &Policy) -> Score {
 /// One rule only: score it.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn search(start: &State, days: u32, mut log: impl FnMut(&str)) -> (Policy, Score) {
-    let score = evaluate(start, days, &Policy);
-    log(&format!("{:?}: {score:?}", Policy.names()));
-    (Policy, score)
+    let policy = Policy::stored();
+    let score = evaluate(start, days, &policy);
+    log(&format!("{:?}: {score:?}", policy.names()));
+    (policy, score)
 }
 
 /// Play `days` days under the stored policy (the beam width of the old day-by-day search is no longer used).

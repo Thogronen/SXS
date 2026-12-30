@@ -79,6 +79,14 @@ def rows():
 LIM = {'Paid outfit pack': 'Outfit pack, sold for about two weeks at a time', 'Event draw': 'Event draw, only while the event runs', 'Event sign-in': 'Event sign-in, only while the event runs', 'Event': 'Only while its event runs', 'Collaboration event': 'Collaboration event, only while it runs'}
 OPEN = {'Shop': 'From a shop', 'Chest': 'From chests', 'Quest': 'From a quest', 'Companion bond': 'From a companion’s bond', 'Mailed gift': 'Sent by mail', 'Given by the game': 'Given by the game', 'Total spending reward (paid)': 'Reward for total spending', 'Character creator': 'Free for everyone', 'Team challenge': 'From the team challenge', 'Season rank reward': 'Season rank reward'}
 
+def pack_names(c, have, items):
+    """which outfit pack each piece is sold in, so the page can say it"""
+    for n, aw in c.execute('select GiftName_en, AwardDict from TbActivityAppearanceGiftInfo order by GiftId desc'):
+        n = re.sub(r' \((Outfit|Weapon)\)$|^Outfit - ', '', n or '')
+        if not n or n.startswith('DNT'): continue
+        for k in json.loads(aw):
+            if k in have and have[k]['w'].startswith('Outfit pack'): have[k]['pk'] = n
+
 def main():
     for g in 'mf': BANDS[g] = bands(g)
     P = rows(); jobs = [(g, s) for g in 'mf' for s in dict.fromkeys(x['sk'] for x in P[g])]
@@ -136,6 +144,7 @@ def main():
             body = next(have[p] for p in ps if have[p]['s'] == 'body')
             n = re.sub(r' \(Outfit\)$|^Outfit - ', '', n or ''); n = body['n'] if not n or re.match('DNT', n) else n
             st[g].setdefault(tuple(sorted(ps)), dict(n=n, p=ps))
-        J[g + 'sets'] = list(st[g].values()); print(g, len(J[g]), 'pieces', len(J[g + 'sets']), 'sets', collections.Counter(x['s'] for x in J[g]), 'limited', sum(x['lim'] for x in J[g]))
+        J[g + 'sets'] = list(st[g].values())
+        pack_names(c, have, J[g]); print(g, len(J[g]), 'pieces', len(J[g + 'sets']), 'sets', collections.Counter(x['s'] for x in J[g]), 'limited', sum(x['lim'] for x in J[g]))
     json.dump(J, open('wardrobe.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(os.path.getsize('wardrobe.json') // 1024, 'KB')
 if __name__ == '__main__': main()

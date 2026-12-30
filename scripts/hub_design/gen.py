@@ -14,7 +14,7 @@ os.makedirs(OUT, exist_ok=True)
 import ds, pages, links
 
 # dropped designs: no longer built; their old boards are in old_2026-12-24
-RETIRED = set('''Home_Airship Home_AirshipCards Home_Headers Home_Landing Home_One Home_Path Home_Scene Home_Screen Home_ScreenHouse Home_SideBySide Pets_Hill Pets_Meadow_A Pets_Meadow_B Pets_Tiers Profile_Overview Relics_Cards Relics_CaseA Relics_CaseB Relics_Case_Sets Relics_Case_Tickets Relics_Phone Relics_Sets Relics_Shelf Relics_Tiers Shell Shell_M Skills_Shrine Wardrobe_B Wardrobe_C Wardrobe_Profile'''.split())
+RETIRED = set('''Home_Airship Home_AirshipCards Home_Headers Home_Landing Home_One Home_Path Home_Scene Home_Screen Home_ScreenHouse Home_SideBySide Pets_Hill Pets_Meadow_A Pets_Meadow_B Pets_Tiers Profile_Overview Relics_Cards Relics_CaseA Relics_CaseB Relics_Case_Sets Relics_Case_Tickets Relics_Sets Relics_Shelf Relics_Tiers Shell Shell_M Skills_Shrine Wardrobe_B Wardrobe_C Wardrobe_Profile'''.split())
 L, D = '', 'dk'
 # rows: (row title, [(file, board title, fn, theme, w, h)])
 def rows():

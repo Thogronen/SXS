@@ -2,6 +2,8 @@ const QC = ['#b9b0ae', '#5b9bea', '#b47be8', '#f0993a', '#f2cc42', '#f06464'], T
 const TAX = .1, net = v => Math.floor(v * (1 - TAX)), lots = (t, n) => Math.floor(n / t.c[3]), dw = n => `<b>${im(D.dw)}${th(n)}</b>`;
 const rnd = k => { const v = Math.sin(k * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const LIME = ['#e4e793', '#b7d774', '#8ecb8f'];
+// a slice has the colour of what it is spent on, the same on every ring
+const HUE = { 'Rank up to Expert I': '#b79cf2', 'Rare Chrono Sand': '#f0cf6a', Stellatie: '#7cc4f5', 'Worn Knuckles': '#a3a4f5', 'Golden Ingot': '#f0cf6a', 'Sand Shovel': '#7fd6b0', 'Epic Auroral Badge': '#c48cf0', 'Rare Auroral Badge': '#62d0c8', 'Refined Ore': '#e6b98a', Covenite: '#8f9df5', 'Affection Chest': '#f59ac4', 'Legendary Fantomon': '#f0cf6a', 'Lucky Bingo': '#f0cf6a' };
 class Component extends DCLogic {
   s = { g: 0, i: 1, h: null, sell: false, off: new Set() };
   renderVals() { return { root: e => { if (e && e !== this.el) { this.el = e; this.build(); } } }; }
@@ -21,7 +23,7 @@ class Component extends DCLogic {
   // the ring as a background: every slice filled as far as it is paid for, a small gap between two
   ring(t) { const R = this.over(t); if (!t.b) return t.m ? `conic-gradient(${R >= 2 ? '#ffb052' : LIME[0]} ${Math.min(1, R) * 360}deg,#67544e 0)` : 'none'; const l = this.slices(t), g = l.length > 1 ? 3.5 : 0;
     return `conic-gradient(${l.map((x, k) => { const a = x.from * 360 + g, z = x.to * 360 - g, m = a + (z - a) * x.part; return `transparent 0 ${a}deg,${this.hue(t, l, k)} 0 ${m}deg,#67544e 0 ${z}deg,transparent 0 ${x.to * 360}deg`; }).join(',')})`; }
-  hue(t, l, k) { return l[k].save ? '#ff8674' : this.over(t) >= 2 ? '#ffb052' : LIME[l.slice(0, k).filter(x => !x.save).length % 3]; }
+  hue(t, l, k) { return HUE[l[k].b[1]] || LIME[k % 3]; }
   // each slice's picture stands outside the ring, a short pointer leads to its slice
   marks(t) { if (!t.b) return ''; const l = this.slices(t); return l.map((x, k) => { const a = l.length > 1 ? (x.from + x.to) * Math.PI : 2.2, s = Math.sin(a), c = -Math.cos(a); return `<s style="left:${50 + s * 54.5}px;top:${50 + c * 54.5}px;transform:rotate(${a}rad);background:${x.part ? this.hue(t, l, k) : '#8a746c'}"></s><u class="mk${x.part < 1 ? ' lo' : ''}" style="left:${50 + s * 73}px;top:${50 + c * 73}px">${im(x.b[0])}</u>`; }).join(''); }
   spare() { return T.map((t, i) => i).filter(i => T[i].c && Math.min(T[i].s, T[i].n) >= T[i].c[3]); }

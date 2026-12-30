@@ -92,10 +92,7 @@ class Component extends DCLogic {
   frontIsles() { return `<div class="wisl">${N.map((n, i) => `<button data-v="isles" data-isl="${i}"><i class="im rnd ki${i}"></i><span>${n}</span></button>`).join('')}</div>`; }
   // the front on a wide screen: one piece per page, the islands along the bottom (the hidden .pic loads the icon sheet ahead)
   wide() { return `<div class="fr"><i class="pic" style="position:absolute;width:1px;height:1px;opacity:.01"></i><div class="f2">${TOPICS.slice(1).map(t => `<button data-v="${t[0]}" class="t-${t[0]}"><i class="wpc wpc-${t[0]}"></i><b>${t[1]}</b></button>`).join('')}</div>${this.frontIsles()}</div>`; }
-  front() { if (!this.ph) return this.wide(); return `<div class="fr"><div class="fs"><label class="fnd wbig"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg><input type="search" placeholder="Search" aria-label="Search the wiki"></label><button class="any" data-any="1">Surprise me</button></div>
-    <div class="isles">${N.map((n, i) => `<button data-v="isles" data-isl="${i}"><i class="im rnd ki${i}"></i><span>${n}</span></button>`).join('')}</div>
-    <div class="ks">${TOPICS.slice(1).map(t => `<button data-v="${t[0]}" class="t-${t[0]}"><div class="fc">${face(t[0], 3)}</div><b>${t[1]}</b></button>`).join('')}</div>
-    <p>Game data from ${D.day}</p></div>`; }
+  front() { return this.wide(); }
   head(title, line = '', rows = '', isle) { return `<header class="whd"><div class="wt">${!this.ph ? '' : isle != null ? `<i class="im rnd wbg ki${isle}"></i>` : `<div class="fc">${face(this.s.v, 3)}</div>`}<div><h1>${title}</h1>${line ? `<p>${line}</p>` : ''}</div></div>${rows}</header>`; }
   isleRow(extra = [], lead = []) { const b = ([v, n]) => `<button data-isl="${v}" class="${this.s.isl === v ? 'on' : ''}">${v >= 0 && v < 8 ? `<i class="im rnd ki${v}"></i>` : ''}${n}</button>`; return `<div class="wr wi">${[...lead, ...N.map((n, i) => [i, n]), ...extra].map(b).join('')}</div>`; }
   chips(key, list, cur) { return `<div class="wr">${list.map(([v, n]) => `<button data-${key}="${v}" class="${cur === v ? 'on' : ''}">${n}</button>`).join('')}</div>`; }

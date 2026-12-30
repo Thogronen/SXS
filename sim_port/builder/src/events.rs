@@ -85,9 +85,10 @@ pub fn commissions(w: &World) -> Val {
     let mut groups: BTreeMap<i64, Vec<(Val, Val)>> = BTreeMap::new();
     for r in &w.d.t("TbTaskInfo").rows {
         if r.get("TaskType").s() == "Delegate" {
-            groups.entry(r.get("GroupId").i()).or_default().push((r.get("RewardRuleId").clone(), r.get("NpcFriendshipReward").clone()));
+            groups.entry(r.get("GroupId").i()).or_default().push((r.get("RewardRuleId").clone(), or_json(r.get("NpcFriendshipReward"), "{}")));
         }
     }
+    let names: HashMap<i64, String> = w.d.csv("data/affinity_partners.csv").iter().map(|r| (r.get("id").i(), r.get("name").s().to_string())).collect();
     let commission_maps = &w.maps[1..]; // group n of a hundred belongs to the n-th island after the start
     let mut out = Vec::new();
     for (gid, rows) in groups {
@@ -98,8 +99,14 @@ pub fn commissions(w: &World) -> Val {
         let n = rows.len() as f64;
         let mut items: BTreeMap<i64, f64> = BTreeMap::new();
         let mut affinity = 0.0;
+        // the affection goes to the Companion the commission is for: {Companion: points of an average commission}
+        let mut to: BTreeMap<String, f64> = BTreeMap::new();
         for (rr, fr) in &rows {
             affinity += pysum(fr.values()).f() / n;
+            for (id, v) in fr.obj() {
+                let id: i64 = id.parse().unwrap();
+                *to.entry(names.get(&id).unwrap_or_else(|| panic!("a commission is for Companion {id}, who is not in data/affinity_partners.csv")).clone()).or_insert(0.0) += v.f() / n;
+            }
             for rid in rr.arr() {
                 for (iid, got) in rule_items(w, rid) {
                     *items.entry(iid).or_insert(0.0) += got / n;
@@ -107,8 +114,13 @@ pub fn commissions(w: &World) -> Val {
             }
         }
         let items: Vec<Val> = items.iter().map(|(k, v)| arr![*k, *v]).collect();
-        out.push(obj! {"group" => gid, "map" => commission_maps[at], "weight" => weight.get(&gid).cloned().unwrap_or(Val::Int(0)),
-            "affinity" => affinity, "items" => items});
+        let mut row = obj! {"group" => gid, "map" => commission_maps[at], "weight" => weight.get(&gid).cloned().unwrap_or(Val::Int(0)),
+            "affinity" => affinity, "items" => items};
+        if !w.parity {
+            let Val::Obj(o) = &mut row else { unreachable!() };
+            o.push(("partners".into(), Val::Arr(to.into_iter().map(|(k, v)| arr![Val::Str(k), v]).collect())));
+        }
+        out.push(row);
     }
     Val::Arr(out)
 }
@@ -161,11 +173,38 @@ pub(crate) fn server_day(w: &World, group: i64) -> Option<i64> {
     Some(civil(n[0], n[1], n[2]) - civil(SERVER_DAY_1.0, SERVER_DAY_1.1, SERVER_DAY_1.2) + 1)
 }
 
+/// Is a condition (T: TbConditionInfo) that names servers or releases met on this server? Conditions made of others (`Ids`):
+/// data/entities/composite_types.json says which ask for one of them; the others ask for all.
+/// 999999999 is the tables' "never".
+pub(crate) fn open_here(w: &World, id: i64) -> bool {
+    if id <= 0 || w.parity { return true; }
+    met_here(w, id).unwrap_or_else(|| panic!("condition {id} of an activity depends on something the planner does not know"))
+}
+
+/// None: not known here (the server's number). A: the server is an ordinary one (`DomainType` Normal), not a themed one.
+fn met_here(w: &World, id: i64) -> Option<bool> {
+    if id == 999_999_999 { return Some(false); }
+    let c = or_json(w.d.t("TbConditionInfo").one("ClassId", id).get("Condition"), "{}");
+    let has = |k: &str, x: &str| c.get(k).arr().iter().any(|v| v.s() == x);
+    let yes = if c.has("RegionCodes") { Some(has("RegionCodes", SERVER_REGION)) }
+        else if c.has("ReleaseTypes") { Some(has("ReleaseTypes", "OpenTest")) }
+        else if c.has("DomainType") { Some(c.get("DomainType").s() == "Normal") }
+        else if c.has("PlanesId") { None }
+        else if c.has("Ids") {
+            let any = w.d.json("data/entities/composite_types.json").get(&id.to_string()).s() == "Or";
+            let parts: Vec<Option<bool>> = c.get("Ids").arr().iter().map(|x| met_here(w, x.i())).collect();
+            // one part can settle it: a met one of "any", an unmet one of "all"
+            if parts.contains(&Some(any)) { Some(any) } else if parts.contains(&None) { None } else { Some(!any) }
+        } else { panic!("condition {id} of an activity has a kind the planner does not read") };
+    yes.map(|y| y != c.get("Not").truthy())
+}
+
 /// Every dated event that opens on this server, with its parts (T: TbActivityInfo). A new event in a patch is picked
 /// up by itself. Events whose date is before the server opened never run here.
 pub(crate) fn dated_events(w: &World) -> Vec<(Part, Vec<Part>)> {
     let activity = w.d.t("TbActivityInfo");
     let part = |r: &Val| {
+        if !open_here(w, r.get("OpenConditionId").i()) { return None; }
         let group = r.get("FixedStartDateGroupId").i();
         let day0 = if group > 0 { server_day(w, group)? } else { return None };
         Some(Part { id: r.get("Id").i(), kind: r.get("ActivityType").s().to_string(), day0, days: (r.get("Duration").i() + 23) / 24 })
@@ -396,18 +435,75 @@ fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
     }
 }
 
-/// The weekly Grand Treasure Hunts: days, energy from their tasks, tiers and goods (T: TbActivityInfo "ActivePay",
+/// The first server day of each season.
+fn season_first(w: &World, seasons: &[Season]) -> BTreeMap<i64, i64> {
+    let mut first: BTreeMap<i64, i64> = BTreeMap::new();
+    for s in seasons {
+        if let Some(&day) = w.era_start.get(&s.rank) {
+            let e = first.entry(s.season).or_insert(day);
+            *e = day.min(*e);
+        }
+    }
+    first
+}
+
+/// The standing events of every season, by kind: (first server day, days open, id) (T: TbSeasonLoopActivityInfo; C:
+/// SeasonLoopActivityInfoParser.TryGetActivityInfo gives the group of a season day). The next one opens when the last
+/// one's `KeepDays` are over, as the group its season lists for that day (recorded 2026-12-23 and 12-26: pass and hunt
+/// 2, listed for the season's first day, opened when number 1 closed). TbActivityInfo lists the same events by server
+/// day, but ends in season 4. The parity build keeps that older list.
+pub fn standing(w: &World, seasons: &[Season]) -> BTreeMap<String, Vec<(i64, i64, i64)>> {
+    let mut out: BTreeMap<String, Vec<(i64, i64, i64)>> = BTreeMap::new();
+    if w.parity {
+        for r in &w.d.t("TbActivityInfo").rows {
+            let day = r.get("DaysSinceServerStart");
+            if !day.is_null() && day.i() >= 0 {
+                out.entry(r.get("ActivityType").key()).or_default().push((day.i() + 1, (r.get("Duration").i() + 23) / 24, r.get("Id").i()));
+            }
+        }
+        return out;
+    }
+    let first = season_first(w, seasons);
+    let end = first.values().max().unwrap() + crate::table_rules::season_days(w).i();
+    let table = w.d.t("TbSeasonLoopActivityInfo");
+    let mut kinds: BTreeMap<String, Vec<&Val>> = BTreeMap::new();
+    for r in &table.rows {
+        kinds.entry(r.get("ActivityType").key()).or_default().push(r);
+    }
+    for (kind, rows) in kinds {
+        // the very first one opens on its own server day
+        let start = rows.iter().min_by_key(|r| (r.get("SeasonId").i(), r.get("StartDay").i())).unwrap();
+        let mut day = start.get("FirstServerDays").i() + 1;
+        let mut row = Some(*start);
+        let list = out.entry(kind).or_default();
+        while day < end {
+            if let Some(r) = row {
+                list.push((day, (r.get("Duration").i() + 23) / 24, r.get("ActivityTemplateId").i()));
+                day += r.get("KeepDays").i().max(1);
+            } else {
+                day += 1;
+            }
+            let (season, from) = first.iter().filter(|x| *x.1 <= day).last().map(|x| (*x.0, *x.1)).unwrap_or((0, 1));
+            row = rows.iter().filter(|r| r.get("SeasonId").i() == season && r.get("StartDay").i() <= day - from).max_by_key(|r| r.get("StartDay").i()).copied();
+        }
+    }
+    out
+}
+
+/// The Lucky Bingos, for the planner that plays them task by task: [id, first day, days].
+pub fn bingos(w: &World, seasons: &[Season]) -> Val {
+    Val::Arr(standing(w, seasons).get("BingoActivity").into_iter().flatten().map(|&(day, days, id)| arr![id, day, days]).collect())
+}
+
+/// The weekly Grand Treasure Hunts: days, energy from their tasks, tiers and goods (T: `standing` "ActivePay",
 /// TbActivePayInfo, TbTaskInfo, TbShopLevelGroupInfo, TbShopInfo, TbShopGoodsInfo).
-pub fn hunts(w: &World) -> Val {
+pub fn hunts(w: &World, seasons: &[Season]) -> Val {
     let (info, tasks, levels) = (w.d.t("TbActivePayInfo"), w.d.t("TbTaskInfo"), w.d.t("TbShopLevelGroupInfo"));
     let (shops, goods) = (w.d.t("TbShopInfo"), w.d.t("TbShopGoodsInfo"));
     let mut out = Vec::new();
-    for a in &w.d.t("TbActivityInfo").rows {
-        let day = a.get("DaysSinceServerStart");
-        if a.get("ActivityType").s() != "ActivePay" || day.is_null() || day.i() < 0 {
-            continue;
-        }
-        let Some(r) = info.first("ActivityId", a.get("Id")) else { continue };
+    for (day, days, id) in standing(w, seasons).remove("ActivePay").unwrap_or_default() {
+        let key = Val::Int(id);
+        let Some(r) = info.first("ActivityId", &key) else { continue };
         let energy = r.get("ItemId").i();
         let (mut daily, mut once) = (0.0, 0.0);
         for t in r.get("TaskIdList").arr() {
@@ -426,9 +522,9 @@ pub fn hunts(w: &World) -> Val {
                 }
             }
         }
-        assert!(sold.len() <= 64, "hunt {} sells more goods than the planner can track", a.get("Id").i());
+        assert!(sold.len() <= 64, "hunt {id} sells more goods than the planner can track");
         let bounds: Vec<Val> = tiers.iter().map(|l| l.get("ExpBoundary").clone()).collect();
-        out.push(obj! {"day" => day.i() + 1, "days" => (a.get("Duration").i() + 23) / 24, "item" => energy,
+        out.push(obj! {"day" => day, "days" => days, "item" => energy,
             "daily" => daily, "once" => once, "tiers" => bounds, "goods" => sold});
     }
     out.sort_by_key(|h| h.get("day").i());
@@ -462,19 +558,22 @@ pub fn events(w: &World, seasons: &[Season]) -> Val {
         "ActivityGrowthAcceleration", "ActivityHomeVisit", "ActivityOutputAddition", "ActivityPayGift", "ActivityPayRebate",
         "ActivitySeasonBadge", "AdvertActivity", "AppearanceGift", "LinkageActivity", "PrePay", "PreviewActivity", "TopUpRebate",
         "ThirdPartyPayPopup"];
-    for kind in opens.keys() {
+    let looped = w.d.t("TbSeasonLoopActivityInfo").rows.iter().map(|r| r.get("ActivityType").key()).collect::<Vec<_>>();
+    for kind in opens.keys().chain(&looped) {
         assert!(COUNTED.contains(&kind.as_str()) || NOT_COUNTED.contains(&kind.as_str()),
             "a kind of activity the planner has never seen: {kind}. Count its free rewards in events(), or add it to NOT_COUNTED");
     }
-    let of = |t: &str| opens.get(t).cloned().unwrap_or_default();
-
-    let mut first: BTreeMap<i64, i64> = BTreeMap::new();
-    for s in seasons {
-        if let Some(&day) = w.era_start.get(&s.rank) {
-            let e = first.entry(s.season).or_insert(day);
-            *e = day.min(*e);
+    let standing = standing(w, seasons);
+    if !w.parity {      // these kinds go by the season list; the season's own pass (season above 0) stays
+        for (kind, list) in &standing {
+            let e = opens.entry(kind.clone()).or_default();
+            e.retain(|x| x.0 != 0);
+            e.extend(list.iter().map(|&(day, _, id)| (0, day, id)));
         }
     }
+    let of = |t: &str| opens.get(t).cloned().unwrap_or_default();
+
+    let first = season_first(w, seasons);
     // the last era, with no next date, lasts season_days
     let keep = crate::table_rules::season_days(w).i();
     let length: HashMap<i64, i64> = first.iter().map(|(&n, &v)| (n, first.get(&(n + 1)).copied().unwrap_or(v + keep) - v)).collect();
@@ -542,15 +641,7 @@ pub fn events(w: &World, seasons: &[Season]) -> Val {
     }
 
     // battle pass, free track
-    let mut pass: Vec<(i64, i64, i64)> = activity
-        .rows
-        .iter()
-        .filter(|r| {
-            let day = r.get("DaysSinceServerStart");
-            r.get("ActivityType").s() == "BattlePass" && !day.is_null() && day.i() >= 0 && r.get("Id").i() < 100
-        })
-        .map(|r| (0, r.get("DaysSinceServerStart").i() + 1, r.get("Id").i()))
-        .collect();
+    let mut pass: Vec<(i64, i64, i64)> = standing.get("BattlePass").into_iter().flatten().filter(|x| !w.parity || x.2 < 100).map(|x| (0, x.0, x.2)).collect();
     pass.extend(of("BattlePass").into_iter().filter(|x| x.0 != 0));
     for (season, day0, i) in pass {
         let days = if season != 0 { length.get(&season).copied().unwrap_or(42) } else { 14 };
@@ -562,6 +653,10 @@ pub fn events(w: &World, seasons: &[Season]) -> Val {
     for (season, _, i) in of("ActivityGrowthFund") {
         if season == 0 {
             continue;
+        }
+        let closed = |r: &&Val| r.get("ActivityType").key() == "ActivityGrowthFund" && r.get("Id").i() == i && !open_here(w, r.get("OpenConditionId").i());
+        if !w.parity && activity.rows.iter().find(closed).is_some() {
+            continue;       // season 1 has two: the first is switched off, the second took its place
         }
         for r in &fund_rewards.rows {
             for f in funds.by("FundId", r.get("FundId")) {
@@ -718,5 +813,9 @@ pub fn prayer(w: &World) -> Val {
         *e = r.get("Rank").i().min(*e);
     }
     let kinds: Vec<Val> = ["Blue", "Purple", "Orange"].iter().map(|q| arr![rate[*q], pool[*q], first[*q]]).collect();
-    obj! {"pieces" => pieces, "shard_drop" => 3i64, "kinds" => kinds}
+    // the skill shard shop: goods priced in Skill Shard Vouchers (item 4), no limit; the smallest lot of one voucher
+    let voucher_shards = w.d.t("TbShopGoodsInfo").rows.iter()
+        .filter(|r| r.get("Currency").i() == 4 && r.get("OriginalPrice").i() == 1)
+        .map(|r| r.get("Count").i()).min().unwrap_or(0);
+    obj! {"pieces" => pieces, "shard_drop" => 3i64, "kinds" => kinds, "voucher_shards" => voucher_shards}
 }

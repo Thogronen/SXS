@@ -4,9 +4,9 @@ use crate::val::Val;
 use crate::world::World;
 use std::collections::HashMap;
 
-/// Normal partners: islands 11-14 (84xx) and 17-23 (105xx-108xx). Costume variants (101xx-104xx) are left out, and so are
-/// the StarGod partners (three-item meeting) and island 25 (not modelled).
-const PARTNER_IDS: [std::ops::RangeInclusive<i64>; 2] = [8401..=8455, 10501..=10899];
+/// Normal partners: islands 11-14 (84xx) and 17-25 (105xx-109xx). Costume variants (101xx-104xx) are left out, and so are
+/// the StarGod partners (three-item meeting).
+const PARTNER_IDS: [std::ops::RangeInclusive<i64>; 2] = [8401..=8455, 10501..=10999];
 
 /// [[name, stat curve, map, player level needed, journal item, journal count]] by partner id. The level is 0 for a journal
 /// meeting, the item and count 0 for a level (or automatic) one; map 0 where the waiting condition names no map.

@@ -221,7 +221,10 @@ def hit(hid, src, ent_factor, owner, depth, leech=0):
             info = cfg[1] if isinstance(cfg, (list, tuple)) else cfg or {}
             info = info if isinstance(info, dict) else {}
             mid = info.get("k0")
-            spots = [cell((s.get("Base") or {}).get("Pos")) for s in v.get("SummonScope") or []]
+            # TABLE + MEASURED: a cell's SummonOffset shifts what lands there (Deep Water Bomb: one square back, so it is left
+            # under the crab; 599 of 642 recorded explosions)
+            spots = [[a + b for a, b in zip(cell((s.get("Base") or {}).get("Pos")), cell(s.get("SummonOffset")))]
+                     for s in v.get("SummonScope") or []]
             stats = [s for s in info.get("k1") or [] if s != 24001]
             kind = cfg[0] if isinstance(cfg, (list, tuple)) else ""
             pool = (info.get("SummonPoolSetting") or {}).get("SummonPools") or []
@@ -254,6 +257,14 @@ def hit(hid, src, ent_factor, owner, depth, leech=0):
                 # a summon hit with its own damage also strikes whoever stands on the cells when it lands
                 # fires when walked onto, and how often; all of them also fire on landing and at the turn start
                 out.update(enter=bool(trig.get("TryAtEnterRange", True)), once=trig.get("MaxCount") == 1)
+                # MEASURED (Giant Raccoon's Seed Trap, 79 recorded hits): a one-shot mine goes off as soon as an enemy is
+                # within its trigger squares, not only on it; lasting patches are left to their own square (not measured)
+                near = cells(trig.get("Range")) if key == "Skills" and trig.get("MaxCount") == 1 else []
+                # TABLE: some items do not fire as they land (Hunter's Trap: none of 68 laid under an enemy did)
+                if key == "Skills" and not trig.get("TryAtStart", True):
+                    out["waits"] = True
+                if near and near != [[0, 0]]:
+                    out["near"] = near
                 out.update(kind="trap", direct=bool(v.get("DamageId") or v.get("k0")), spots=spots,
                            # chance that each cell is left with the ground item
                            rates=[s.get("Rate") or 0.0 for s in v.get("SummonScope") or []], rounds=base.get("DurationRound") or 3,

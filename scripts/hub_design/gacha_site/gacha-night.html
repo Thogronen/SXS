@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relic gacha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;family=Asap+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+.sbar{position:absolute;left:40px;right:40px;top:22px;height:126px;border-radius:18px;background:#2a2a2a;color:#ededea;box-shadow:0 4px 16px rgba(12,16,22,.34)}.sbar>div{display:flex;align-items:center;padding:0 16px;height:58px}.sbar>div+div{border-top:1px solid #3b3b39;height:67px}
+.sbar .hm{width:38px;height:38px;border-radius:50%;margin-right:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.13)}.sbar .tb{padding:0 20px;font:800 17px/58px 'M PLUS Rounded 1c';color:#c4c4bf}.sbar .tb.on{color:#e4e793;background:linear-gradient(#dfe55a,#dfe55a) 0 100%/100% 4px no-repeat}
+.sbar .en{margin-left:auto;display:flex;align-items:center;gap:22px;font:700 14.5px/34px 'Asap Condensed'}.sbar .en i{display:inline-block;width:32px;height:18px;border-radius:9px;background:#55554f;vertical-align:-4px;margin-right:9px;position:relative}.sbar .en i:after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#ededea}.sbar .en button{padding:0 16px;border-radius:9px;background:#434343}
+.sbar .ic{display:flex;align-items:center;height:44px;padding:0 6px;border-radius:10px}.sbar .ic .im{width:34px;height:34px;border-radius:50%}.sbar .ic.on{background:#e4e793;color:#2a2a2a;padding:0 12px 0 6px;gap:8px;font:800 14px/17px 'Asap Condensed'}.sbar .ic small{display:block;font:600 13px/15px 'Asap Condensed'}.sbar .ln{width:1px;height:28px;background:#4a4a47;margin:0 18px}
+.sbar .sg{display:flex;gap:2px;height:40px;border-radius:10px;background:#3a3a38;font:700 14.5px/40px 'Asap Condensed'}.sbar .sg span{padding:0 15px;border-radius:9px;display:flex;align-items:center;gap:6px;white-space:nowrap}.sbar .sg .on{background:#e4e793;color:#2a2a2a}
+.sbar .fx{display:flex;gap:4px;margin-left:0}.sbar .fx button{height:42px;padding:0 15px;border-radius:10px;font:600 15px/42px 'Asap Condensed';color:#c4c4bf;transition:background-color .2s}.sbar .fx button:hover{background:#3b3b38}.sbar .fx .on,.sbar .fx .on:hover{background:#e4e793;color:#2a2a2a;font-weight:700}.sbar .fx .off{color:#85857f;pointer-events:none}.sbar .fx .off small{font:600 13px/42px 'Asap Condensed';margin-left:5px}.sbar .exm{margin-left:auto;font:600 14.5px/20px 'Asap Condensed';color:#ffd98a}
+.sbar .ic i.im{width:34px;height:34px;border-radius:50%}
+.pry{--panel:#f6f5f0;--txt:#23252b;--mu:#5d606a;--hr:rgba(40,44,60,.14)}.pry.n{--panel:#262a36;--txt:#f1f1ee;--mu:#b4b8c4;--hr:rgba(220,226,255,.15)}.clp.pry{background:#26305a}.pry canvas{position:absolute;inset:0;width:100%;height:100%}.pry .sbar{z-index:4}
+.sbar .pks{margin-left:auto;display:flex;gap:4px}.sbar .pks button{height:42px;padding:0 16px;border-radius:10px;font:600 15px/42px 'Asap Condensed';color:#c4c4bf}.sbar .pks button:hover{background:#3b3b38}.sbar .pks .on,.sbar .pks .on:hover{background:#e4e793;color:#2a2a2a;font-weight:700}.sbar .psp{width:1px;height:30px;margin:0 8px;background:rgba(255,255,255,.16)}.pem{display:inline-block;width:34px;height:34px;border-radius:50%;background:none 0 0/2000% auto}
+.sbar .prs{margin-left:auto;height:36px;padding:0 16px;border-radius:10px;font:700 15px/36px 'Asap Condensed';background:#3b3b38;color:#f2f2ea}.sbar .prs:hover{background:#4a4a46}
+.pry .phs{position:absolute;inset:0;z-index:20;background:rgba(14,16,28,.55);display:grid;place-items:center}.pry .phw{width:900px;max-height:800px;box-sizing:border-box;display:flex;flex-direction:column;background:var(--panel);color:var(--txt);border-radius:18px;padding:22px 28px 18px;box-shadow:0 18px 50px rgba(10,12,28,.45)}.pry .phh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.pry .phh h2{margin:0;font:900 22px/30px 'M PLUS Rounded 1c'}.pry .phh button,.pry .phf button{height:34px;padding:0 15px;border-radius:10px;background:var(--hr);color:var(--txt);font:700 14.5px/34px 'Asap Condensed'}
+.pry .phl{overflow-y:auto;scrollbar-width:thin}.pry .phr{display:grid;grid-template-columns:104px 1fr 64px 44px;gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--hr);font:600 15.5px/36px 'Asap Condensed'}.pry .phr>b{font:800 16px/36px 'M PLUS Rounded 1c'}.pry .phr>strong{text-align:right;font:800 17px/36px 'M PLUS Rounded 1c'}.pry .phr>span{text-align:right;color:var(--mu)}.pry .phg{display:flex;flex-wrap:wrap;gap:7px 9px}.pry .phg>em{font-style:normal;color:var(--mu)}.pry .psk{position:relative;width:40px;height:40px}.pry .psk i{display:block;width:40px;height:40px;background:none 0 0/2000% auto}.pry .psk.no i{filter:grayscale(1);opacity:.32}.pry .psk u{position:absolute;right:-5px;bottom:-3px;padding:0 5px;border-radius:7px;background:#2a2a2a;color:#e4e793;font:700 12px/15px 'Asap Condensed';text-decoration:none}.pry .psk u:empty{display:none}
+.pry .phf{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:34px;padding-top:12px;border-top:1px solid var(--hr);font:500 15px/20px 'Asap Condensed';color:var(--mu)}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2038}
+#dc-root{width:var(--W,1440px);height:var(--H,900px);position:relative;overflow:hidden;font-family:'Asap Condensed',sans-serif;background:#1b2038;color:#f4f4f0}
+[hidden]{display:none!important}
+#dc-root button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+#dc-root .sbar .prs{margin-left:auto;padding:0 16px;background:#3b3b38;color:#f2f2ea;font:700 15px/36px 'Asap Condensed'}
+#dc-root .sbar .ic{padding:0 6px}#dc-root .sbar .ic.on{padding:0 12px 0 6px;background:#e4e793;color:#2a2a2a;font:800 14px/17px 'Asap Condensed'}
+#dc-root .sbar .pks button{padding:0 16px;font:600 15px/42px 'Asap Condensed';color:#c4c4bf}#dc-root .sbar .pks .on{background:#e4e793;color:#2a2a2a;font-weight:700}
+.sbar .im{display:block;background-size:contain;background-position:50%;background-repeat:no-repeat}
+.sbar a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #dfe55a;outline-offset:3px}
+#scene{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#left,#odds,#go{transition:opacity .2s,translate .25s}.off{opacity:0;pointer-events:none!important}.off *{pointer-events:none!important}
+#left{position:absolute;left:44px;bottom:30px;z-index:3;width:414px}#left.off{translate:0 30px}
+#els{display:flex;justify-content:space-between;padding:0 4px;margin-bottom:26px}
+#dc-root .st{position:relative;width:66px;height:69px;background:url(gacha/stone.avif) 50%/contain no-repeat;transition:translate .15s,filter .15s}
+.st i{position:absolute;left:15px;top:12px;width:36px;height:36px;background:50%/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(60,50,30,.45))}.st i+i{opacity:0}
+.st:hover{translate:0 -4px}.st.on{translate:0 -8px;filter:drop-shadow(0 0 10px #fffbe0) brightness(1.1)}.st.on i{opacity:0}.st.on i+i{opacity:1;filter:none}
+#cards{display:flex;justify-content:space-between;align-items:flex-end}
+#dc-root .cd{position:relative;width:96px;transition:translate .16s}
+.cd img{display:block;width:100%;transition:rotate .16s,filter .16s;transform-origin:50% 100%;filter:drop-shadow(0 5px 7px rgba(12,14,30,.45))}.cd span{display:block;margin:7px auto 0;width:max-content;padding:0 11px;border-radius:11px;background:#2a2a2a;font:700 14px/22px 'Asap Condensed'}
+.cd:hover{translate:0 -6px}.cd:hover img{rotate:-1.5deg}.cd.on{translate:0 -16px}.cd.on img{rotate:-3deg;filter:drop-shadow(0 0 13px #fff2a8) drop-shadow(0 8px 9px rgba(12,14,30,.5))}#dc-root .cd.on span{background:#e4e793;color:#2a2a2a}
+#odds{position:absolute;right:44px;bottom:30px;z-index:3;width:300px;box-sizing:border-box;padding:10px 20px 12px;border-radius:18px;background:rgba(42,42,42,.93);box-shadow:0 4px 16px rgba(12,16,22,.34)}#odds.off{translate:0 30px}
+#odds>div{display:flex;align-items:center;height:42px;font:700 17px/42px 'Asap Condensed'}#odds>div+div+div{border-top:1px solid #3b3b39}#odds .oh{height:26px;font-size:14px;color:#b5b5af}#odds img{width:32px;height:32px;margin-right:11px;object-fit:contain}#odds span{flex:1}#odds b{width:66px;text-align:right;font:800 17px/42px 'M PLUS Rounded 1c'}#odds .oh b{font:600 14px/26px 'Asap Condensed'}
+#go{position:absolute;left:50%;bottom:26px;z-index:3;translate:-50% 0;display:flex;gap:14px}
+#dc-root .gb{width:170px;height:58px;border-radius:29px;background:#2a2a2a;color:#f4f4f0;font:800 18px/22px 'M PLUS Rounded 1c';box-shadow:0 5px 16px rgba(10,14,30,.45)}#dc-root .gb small{display:flex;align-items:center;justify-content:center;gap:5px;font:700 15px/18px 'Asap Condensed'}.gb small img{height:20px;margin:-2px 0}#dc-root .gb:hover{background:#3a3a38}.gb:active{transform:translateY(1px)}#dc-root .gb.s1{background:#f4f4f0;color:#2a2a2a}#dc-root .gb.s1:hover{background:#fff}#dc-root .gb.cl{width:110px;background:rgba(255,255,255,.16)}
+#panel .phw{width:980px}#dc-root #panel button{height:34px;padding:0 15px;border-radius:10px;background:var(--hr);color:var(--txt);font:700 14.5px/34px 'Asap Condensed'}#rows{scrollbar-color:auto}.gr{display:grid;grid-template-columns:128px 1fr 84px;gap:14px;padding:13px 0;border-top:1px solid var(--hr)}.gr>b{display:flex;align-items:center;gap:9px;height:44px;font:800 16px/20px 'M PLUS Rounded 1c'}.gr>b img{width:30px}.gr>div{display:flex;flex-wrap:wrap;gap:6px}.gr em{font:600 15px/21px 'Asap Condensed';text-align:right;color:var(--mu);padding-top:2px}
+.gk{position:relative;width:46px;height:46px}.gk i{display:block;width:46px;height:46px}.gk.no i{filter:grayscale(1);opacity:.3}.gk u::before{content:'';display:inline-block;width:10px;height:10px;margin-right:2px;background:#e4e793;-webkit-mask:url(gacha/piece.avif) 50%/contain no-repeat;mask:url(gacha/piece.avif) 50%/contain no-repeat;vertical-align:-1px}.gk u{position:absolute;right:-3px;bottom:-2px;padding:0 5px;border-radius:7px;background:#2a2a2a;color:#e4e793;font:700 12px/15px 'Asap Condensed';text-decoration:none}.gk u.p::before{display:none}.gk u.s{color:#ffe27a}.gk u.s::before{width:13px;height:13px;background:url(gacha/rstar.avif) 50%/contain no-repeat;-webkit-mask:none;mask:none;vertical-align:-2.5px}
+</style>
+</head>
+<body>
+<div id="dc-root" class="sh pry n">
+  <canvas id="scene" aria-label="The capsule machine"></canvas>
+  <div class="sbar"><div><a class="hm" href="index-night.html" aria-label="Back to the home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"></path><path d="M6.5 10.5V19h11v-8.5"></path></svg></a><span class="tb on">Relic gacha</span><a class="tb" href="relics-night.html">Relics</a><a class="tb" href="prayer-night.html">Prayer</a><button class="prs" id="inside"></button></div><div><div id="isl" style="display:flex"></div><div class="pks" id="sets"></div></div></div>
+  <div id="left"><div id="els"></div><div id="cards"></div></div>
+  <div id="odds"></div>
+  <div id="go"><button class="gb s1" data-n="1"></button><button class="gb" data-n="10"></button><button class="gb" data-n="100"></button><button class="gb cl" id="close" hidden>Back</button></div>
+  <div class="phs" id="panel" hidden><section class="phw" role="dialog" aria-labelledby="ph"><div class="phh"><h2 id="ph"></h2><button id="shut">Close</button></div><div class="phl" id="rows"></div><div class="phf"><span>Practice draws. Shards go straight into stars. Your own badges and relics stay as they are.</span><button id="again">Start over</button></div></section></div>
+</div>
+<script src="gacha.js"></script>
+</body>
+</html>

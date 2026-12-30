@@ -1,5 +1,6 @@
 // SXS fast build simulation in Rust: line-for-line port of sim_port/js/engine.mjs (itself a port of sim_fast).
 // No external crates. Model data comes from sim_port/export_data.py (sxs_sim.json).
+pub mod pool;
 pub mod json;
 pub mod battle;
 pub mod game;
@@ -74,6 +75,7 @@ pub struct KindSkill { id: i32, cd: i32, last0: i32, near: bool, shape: usize, g
 pub struct Kind { stats: HashMap<String, f64>, body: Vec<(i32, i32)>, centre: (f64, f64), interval: f64, resil: bool, mv: i32, prio: (i32, i32), skills: Vec<KindSkill> }
 pub struct Stage { pub name: String, kinds: Vec<Kind>, units: Vec<(usize, i32, i32, usize)>, level: f64 }
 pub struct Model {
+    id: u64,
     pub data: Json, ground: Vec<u8>, prio: HashMap<i32, Vec<u8>>, shapes: Vec<Shape>, geos: Vec<[Geo; 4]>,
     pub skills: HashMap<i32, SkillDef>, pub stages: Vec<Stage>, pub stage_ix: HashMap<String, usize>, procs: HashMap<i32, (f64, f64)>,
     player_body: Vec<(i32, i32)>, player_centre: (f64, f64), player_pos: (i32, i32), player_face: usize, player_move: i32,
@@ -177,7 +179,9 @@ impl Model {
             stages.push(Stage { name: name.clone(), kinds, units, level: st.get("level").f() });
         }
         let ai = data.get("ai");
-        Model { ground, prio, shapes, geos, skills, stages, stage_ix, procs, player_body, player_centre, player_pos: player.get("pos").pair(),
+        static NEXT_MODEL_ID: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let id = NEXT_MODEL_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        Model { id, ground, prio, shapes, geos, skills, stages, stage_ix, procs, player_body, player_centre, player_pos: player.get("pos").pair(),
             player_face: face_of(player.get("face").pair()), player_move: player.get("move").i(), ai_player: (ai.get("PlayerAiPriorityId").i(), ai.get("PlayerLastAiPriorityId").i()),
             ai_near: ai.get("MonsterNearAiPriorityId").i(), ids, names, status_per: data.get("formula").get("status_per").f(), fixed_limit: data.get("formula").get("FIXED_LIMIT").f(), data }
     }
@@ -252,12 +256,12 @@ pub struct Scratch {
     gen: i32, taken: Vec<i32>, enemy: Vec<i32>, seen: Vec<i32>, mval: Vec<u32>, area_mark: Vec<i32>, agen: i32, touched: Vec<usize>,
     rpx: Vec<i32>, rpy: Vec<i32>, rst: Vec<i32>, bx: Vec<i32>, by: Vec<i32>, bs: Vec<i32>,
     cp: Vec<i32>, cc: Vec<i32>, ch: Vec<u32>, cv: Vec<f64>, sm: Vec<f64>, ss: Vec<f64>,
-    ctx_cache: HashMap<String, Rc<Ctx>>, pub fights: u64,
+    model_id: u64, ctx_cache: HashMap<String, Rc<Ctx>>, pub fights: u64,
 }
 impl Scratch {
     pub fn new() -> Scratch {
         Scratch { gen: 0, taken: vec![0; GN], enemy: vec![0; GN], seen: vec![0; GN], mval: vec![0; GN], area_mark: vec![0; GN], agen: 0, touched: Vec::new(),
-            rpx: vec![], rpy: vec![], rst: vec![], bx: vec![], by: vec![], bs: vec![], cp: vec![], cc: vec![], ch: vec![], cv: vec![], sm: vec![], ss: vec![], ctx_cache: HashMap::new(), fights: 0 }
+            rpx: vec![], rpy: vec![], rst: vec![], bx: vec![], by: vec![], bs: vec![], cp: vec![], cc: vec![], ch: vec![], cv: vec![], sm: vec![], ss: vec![], model_id: 0, ctx_cache: HashMap::new(), fights: 0 }
     }
 }
 
@@ -423,6 +427,7 @@ fn new_unit(side: u8, x: i32, y: i32, face: usize, interval: f64, body: Vec<(i32
 }
 
 pub fn get_ctx(m: &Model, sc: &mut Scratch, charms: &[i32], order: &[i32]) -> Rc<Ctx> {
+    if sc.model_id != m.id { sc.ctx_cache.clear(); sc.model_id = m.id; }
     let hid = m.data.get("player").get("harmony_id").i();
     let mut key: Vec<i32> = charms.to_vec(); key.sort();
     let mut ks = key.iter().map(|c| c.to_string()).collect::<Vec<_>>().join(",");

@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import graph as g
 import desc as DS
+import functools
 import layout as LY
 import mechanics as MC
 ROOT = g.ROOT
@@ -348,7 +349,13 @@ def active_row(sid, name, rank=None):
         row["mech_unsupported"] = mech["unsupported"]
         KIT.active_kit(sid, ec, row, row["rank"]["v"], CURVES)
         if sid in KIT.ACTIVE_OK: row["mech_unsupported"] = []
-        if row["shape"]["v"] and re.match(r"Leaps to any empty", DS.func(sid) or ""): row["leap"] = P(True, "desc", "item_%d text: leaps to the target grid; the area is laid out from there" % sid)
+        func_txt = DS.func(sid) or ""
+        if row["shape"]["v"] and re.match(r"(?:Leaps|Moves) to any empty", func_txt): row["leap"] = P(True, "desc", "item_%d text: moves/leaps to the target grid; the area is laid out from there" % sid)
+        m_dash = re.search(r"(?:Dashes|Charges)[^.]*?(\d+)\s*grids", func_txt)
+        if m_dash: row["dash"] = P(int(m_dash.group(1)), "desc", "item_%d text: straight-line dash/charge distance" % sid)
+        m_back = re.search(r"moves back\s+(\d+)\s*grids", func_txt)
+        if m_back: row["step_back"] = P(int(m_back.group(1)), "desc", "item_%d text: steps back after striking" % sid)
+        if re.search(r"(?:Leaps|Teleports) to an empty grid (?:adjacent to|next to)", func_txt): row["tp_adj"] = P(True, "desc", "item_%d text: lands on an empty grid adjacent to target" % sid)
         # "1 enemy within 1 grid of the caster" after the leap: the hit entity only marks the landing square, so the reach comes from the text
         if row.get("leap") and row["shape"]["v"]["areas"] == [[[0, 0]]] and re.search(r"1 enemy within 1 grid of the caster", DS.func(sid) or ""):
             row["shape"]["v"]["areas"] = [[[-1, 0], [0, -1], [0, 1], [1, 0]]]
@@ -560,12 +567,20 @@ def add_break(skills):
             if v: row["break"] = P(v * BREAK_SCALE, "user-measured", "TbEntityProp(%d).PropFactors.BreakResilience = %s (raw table value) x %s (rate x skillFactor, calibrated on ONE in-game observation: Frosty Nova needs 7 hits on a bar of 120, 3 hits ~ 45-50%%); per hit the bar loses (int) max(1, value x (1 + BreakResiliencePercent)); whether the scale is the same for every skill is not verified" % (row["entity"], v, BREAK_SCALE))
             if v: row["break"]["raw"] = v
 
-def monster_resil():
+def _monster_groups(col, only):
+    """(key, monster id, the column's values): `only` = [(key, monster, group)], else every monster by its name, groups 0 and 1"""
+    if only is not None:
+        for key, mid, group in only: yield key, mid, g.q("select %s from TbMonsterGroupInfo where MonsterId=? and GroupNo=?" % col, mid, group)
+        return
+    for mid, nm in g.q("select Id, Memo_en from TbMonsterInfo"):
+        yield nm, mid, g.q("select %s from TbMonsterGroupInfo where MonsterId=? and GroupNo in (0,1) order by GroupNo" % col, mid)
+
+def monster_resil(only=None):
     """monster name -> what happens when its resilience bar breaks (TbMonsterGroupInfo.ResilienceInfo): refill after reset_round own turns; damage min(hp_pct x its max HP, atk_pct x the breaker's ATK)"""
     out = {}
-    for mid, nm in g.q("select Id, Memo_en from TbMonsterInfo"):
+    for nm, mid, found in _monster_groups("ResilienceInfo", only):
         if not nm: continue
-        for (ri,) in g.q("select ResilienceInfo from TbMonsterGroupInfo where MonsterId=? and GroupNo in (0,1) order by GroupNo", mid):
+        for (ri,) in found:
             try: v = json.loads(ri or "null")
             except Exception: v = None
             if not v or not v.get("SkillMaxHpPercent") and not v.get("ResetRound"): continue
@@ -637,12 +652,12 @@ def monster_skill_rows():
     return out
 
 ELN_ID = {100: "Wind", 101: "Water", 102: "Fire", 103: "Light", 104: "Dark"}
-def monster_elem():
+def monster_elem(only=None):
     """monster name -> {element: {v: damage-taken multiplier, src, ref}} from the monster's passives (TbMonsterGroupInfo.PassiveSkills ->
     FightStatusDamageElement, ElementInfos Value: >0 = less taken, 1.0 = immune, <0 = more taken). The text of the passive agrees (checked in monster_survey.py)."""
     out = {}
-    for mid, nm in g.q("select Id, Memo_en from TbMonsterInfo"):
-        for (pas,) in g.q("select PassiveSkills from TbMonsterGroupInfo where MonsterId=? and GroupNo in (0,1) order by GroupNo", mid):
+    for nm, mid, found in _monster_groups("PassiveSkills", only):
+        for (pas,) in found:
             for psid in json.loads(pas or "[]"):
                 try: w = g.walk(psid, 3)
                 except Exception: w = None
@@ -835,18 +850,23 @@ CHAR_RANK = 1 + max(i for i, n in enumerate(RANKS) if SUB_RANK.startswith(n))
 CLASS_RANK = {}
 for r, a, b in g.q("select Rank, Skills, FightUsedSkills from TbProfessionBaseInfo where Profession not in ('None')"):
     for i in json.loads(a or "[]") + json.loads(b or "[]"): CLASS_RANK[i] = min(int(r), CLASS_RANK.get(i, 99))
+@functools.lru_cache(4)
+def _level_rows(at):
+    levels = {}
+    with open(os.path.join(ROOT, "data", "level_props.csv"), encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            cid, lv, prop, raw, _ = line.rstrip("\n").split(",")
+            if lv in at: levels[(cid, lv, prop)] = int(raw)
+    return levels
+
 def slot_level_buffs(rules):
     """A built fighter's Techniques (SXS_SLOTS="id:level,...", use_fighter.py): the flat part of a buff comes from the status's own group curve at the
     character's sub rank and that slot's level, fractions dropped after each step like a heal (Void Blessing exact on recordings, facts AF018).
     Without SXS_SLOTS the what-if rows keep curve 1801 at level 38."""
     slots = dict(x.split(":") for x in (os.environ.get("SXS_SLOTS") or "").split(",") if x)
     if not slots: return
-    levels = {}
-    with open(os.path.join(ROOT, "data", "level_props.csv"), encoding="utf-8") as f:
-        next(f)
-        for line in f:
-            cid, lv, prop, raw, _ = line.rstrip("\n").split(",")
-            if lv in slots.values(): levels[(cid, lv, prop)] = int(raw)
+    levels = _level_rows(frozenset(slots.values()))
     for sid, lv in slots.items():
         for buff in rules["skills"].get(sid, {}).get("buffs", []):
             for mod in buff["mods"]:
