@@ -596,8 +596,9 @@ pub type Pulls = Vec<(Spot, u32)>;
 pub type Chosen = Vec<(usize, i32)>;
 /// Chance of holding exactly 0, 1, .. `top - 1` shards when parcels of `size` shards arrive `rate` times on average
 /// (compound Poisson, Panjer's recursion).
-fn shard_odds(parcels: &[(usize, f64)], top: usize) -> Vec<f64> {
-    let mut g = vec![0.0; top];
+fn shard_odds(parcels: &[(usize, f64)], top: usize) -> Vec<f64> { let mut g = vec![]; shard_odds_in(parcels, top, &mut g); g }
+fn shard_odds_in(parcels: &[(usize, f64)], top: usize, g: &mut Vec<f64>) {
+    g.clear(); g.resize(top, 0.0);
     g[0] = (-parcels.iter().map(|x| x.1).sum::<f64>()).exp();
     let by: Vec<(usize, f64)> = parcels.iter().map(|(a, r)| (*a, *a as f64 * r)).collect();
     let most = by.iter().map(|x| x.0).max().unwrap_or(0);
@@ -605,29 +606,39 @@ fn shard_odds(parcels: &[(usize, f64)], top: usize) -> Vec<f64> {
         let sum: f64 = if s < most { by.iter().filter(|x| x.0 <= s).map(|(a, r)| r * g[s - a]).sum() } else { by.iter().map(|(a, r)| r * g[s - a]).sum() };
         g[s] = sum / s as f64;
     }
-    g
 }
 
 /// How many answers each of the stores below holds, per thread, before it starts anew. A search over a year of days asks
 /// for millions of them: without an end they took 10 GB in a minute.
 const HELD: usize = 6_000;
 
-/// The chance of fewer than 0, 1, .. `top` shards, and how many shards short of `top` one is on average.
-struct Odds { up_to: Vec<f64>, short: f64 }
-/// The same for quality `q`, kept: plans that differ in one badge share the rest.
-fn odds_kept(q: usize, parcels: &[(usize, f64)], top: usize) -> std::rc::Rc<Odds> {
-    use std::{cell::RefCell, collections::HashMap, rc::Rc};
-    thread_local!(static KEPT: RefCell<HashMap<(usize, Vec<(usize, u64)>), Rc<Odds>>> = RefCell::new(HashMap::new()));
-    let key = (q, parcels.iter().map(|x| (x.0, x.1.to_bits())).collect::<Vec<_>>());
-    if let Some(g) = KEPT.with(|c| c.borrow().get(&key).cloned()) { return g; }
-    let g = shard_odds(parcels, top);
-    let mut up_to = Vec::with_capacity(top + 1);
-    let mut sum = 0.0;
-    up_to.push(sum);
-    for x in &g { sum += x; up_to.push(sum); }
-    let g = Rc::new(Odds { up_to, short: g.iter().enumerate().map(|(s, x)| (top - s) as f64 * x).sum() });
-    KEPT.with(|c| { let mut c = c.borrow_mut(); if c.len() >= HELD { c.clear(); } c.insert(key, g.clone()); });
-    g
+/// The chance of fewer shards than each of the six star steps takes, and how many shards short of `top` one is on average.
+#[derive(Clone, Copy)]
+struct Odds { under: [f64; 6], short: f64 }
+type Quick = crate::planner::fast::Quick;
+/// The chance of fewer than 0, 1, .. `top` shards.
+fn odds_all(parcels: &[(usize, f64)], top: usize) -> Vec<f64> {
+    let mut up_to = Vec::with_capacity(top + 1); let mut sum = 0.0; up_to.push(sum);
+    for x in &shard_odds(parcels, top) { sum += x; up_to.push(sum); }
+    up_to
+}
+/// The odds for quality `q`, kept: plans that differ in one badge share the rest.
+fn odds_kept(q: usize, parcels: &[(usize, f64)], top: usize) -> Odds {
+    use std::{cell::RefCell, collections::HashMap};
+    /// the answers, a key and a row of numbers used again and again
+    #[derive(Default)]
+    struct Kept { had: HashMap<Vec<u64>, Odds, Quick>, key: Vec<u64>, g: Vec<f64> }
+    thread_local!(static KEPT: RefCell<Kept> = Default::default());
+    KEPT.with(|c| {
+        let c = &mut *c.borrow_mut();
+        c.key.clear(); c.key.push(q as u64); for x in parcels { c.key.push(x.0 as u64); c.key.push(x.1.to_bits()); }
+        if let Some(o) = c.had.get(&c.key) { return *o; }
+        shard_odds_in(parcels, top, &mut c.g);
+        let cost = &tables().cost[q]; let (mut under, mut sum, mut k) = ([0.0; 6], 0.0, 0);
+        for n in 0..=top { while k < 6 && cost[k] as usize == n { under[k] = sum; k += 1; } if n < top { sum += c.g[n]; } }
+        let o = Odds { under, short: c.g.iter().enumerate().map(|(s, x)| (top - s) as f64 * x).sum() };
+        if c.had.len() >= 8 * HELD { c.had.clear(); } c.had.insert(c.key.clone(), o); o
+    })
 }
 
 /// What the relics of one pool add to the raw stats at one slot level: every relic's own part in the order of the pool, and
@@ -705,6 +716,24 @@ impl Pools {
         out.sets = sets;
         out
     }
+    /// Pool `q` has other chances now: only what it touches is made anew, in the order `new` makes it.
+    fn change(&mut self, q: usize, d: std::rc::Rc<Known>, weight: &[f64]) {
+        let part = d.part(q, self.level, weight, self.number); self.dists[q] = d;
+        for (e, l) in self.slots.iter_mut().enumerate() {
+            if self.parts[q].slots[e].is_empty() && part.slots[e].is_empty() { continue; }
+            let mut own = part.slots[e].iter().peekable(); let mut out = Vec::with_capacity(l.len() + part.slots[e].len());
+            for c in l.iter().filter(|c| c.0 != q) { while let Some(o) = own.next_if(|o| o.gain > c.1.gain || (o.gain == c.1.gain && q < c.0)) { out.push((q, *o)); } out.push(*c); }
+            out.extend(own.map(|o| (q, *o))); *l = out;
+        }
+        self.parts[q] = part;
+        for p in q..self.parts.len() { let (a, b) = self.before.split_at_mut(p + 1); b[0].copy_from_slice(&a[p]); for (i, v) in &self.parts[p].adds { b[0][*i] += v; } }
+        let mut old = std::mem::take(&mut self.sets).into_iter().peekable(); let mut sets = vec![];
+        for k in sets_of(q) {
+            while let Some(x) = old.next_if(|x| x.0 < *k) { sets.push(x); } while old.next_if(|x| x.0 == *k).is_some() {}
+            self.set(*k, None, |i, v| sets.push((*k, i, v)));
+        }
+        sets.extend(old); self.sets = sets;
+    }
     /// What set `k` adds, stat by stat; nothing when it cannot be owned.
     fn set(&self, k: usize, swap: Option<(usize, &Known)>, mut put: impl FnMut(usize, f64)) {
         let (si, at) = &pool_sets()[k];
@@ -777,7 +806,7 @@ fn parcels_of(badge: usize, q: usize) -> &'static [(usize, f64)] {
 /// already hold the guarantees), cached.
 fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std::rc::Rc<Known> {
    use std::{cell::RefCell, collections::HashMap, rc::Rc};
-    thread_local!(static DISTS: RefCell<HashMap<(usize, Vec<(Spot, u32)>, Chosen), Rc<Known>>> = RefCell::new(HashMap::new()));
+    thread_local!(static DISTS: RefCell<HashMap<(usize, Vec<(Spot, u32)>, Chosen), Rc<Known>, Quick>> = Default::default());
     // most pools are not open yet: nothing pulled, nothing held
     thread_local!(static EMPTY: RefCell<HashMap<usize, Rc<Known>>> = RefCell::new(HashMap::new()));
     let bare = chosen.is_empty() && !pulls.iter().any(|x| x.0.pool == pool && x.1 > 0);
@@ -795,14 +824,14 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
         let top = cost[5] as usize;
         // relics of one quality differ only by element (the Elemental Badge aims at one)
         let mut spare = 0.0;
-        let stars = |up: &[f64], held: i32| {
+        let stars = |under: [f64; 6]| {
             // at least this many shards: each star, up to 5
             let mut reach = [0.0; 6];
-            for k in 0..6 { reach[k] = (1.0 - up[(cost[k] - held).max(0) as usize]).clamp(0.0, 1.0); }
+            for k in 0..6 { reach[k] = (1.0 - under[k]).clamp(0.0, 1.0); }
             (reach[0], std::array::from_fn::<f64, 6, _>(|k| reach[k] - if k < 5 { reach[k + 1] } else { 0.0 }))
         };
         // per element: its odds, and the stars they give a relic of which nothing is held by name
-        let mut kinds: Vec<(usize, Rc<Odds>, (f64, [f64; 6]))> = Vec::with_capacity(5);
+        let mut kinds: Vec<(usize, Vec<(usize, f64)>, (f64, [f64; 6]))> = Vec::with_capacity(5);
         let of = |e: usize| p.by_q[q].iter().filter(|x| t.relics[p.relics[**x]].e == e).count() as f64;
         for l in &p.by_q[q] {
             let e = t.relics[p.relics[*l]].e;
@@ -821,13 +850,13 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
                 let mean: f64 = parcels.iter().map(|(a, r)| *a as f64 * r).sum();
                 let kept: f64 = top as f64 - g.short;
                 spare += (mean - kept).max(0.0) * of(e);
-                let plain = stars(&g.up_to, 0);
-                kinds.push((e, g, plain));
+                let plain = stars(g.under);
+                kinds.push((e, parcels, plain));
                 kinds.len() - 1
             } };
             // shards held by name count on top of whatever the pulls bring
             let held = key.2.iter().find(|x| x.0 == p.relics[*l]).map_or(0, |x| x.1);
-            let (own, star) = if held == 0 { kinds[at].2 } else { stars(&kinds[at].1.up_to, held) };
+            let (own, star) = if held == 0 { kinds[at].2 } else { let up = odds_all(&kinds[at].1, top); stars(std::array::from_fn(|k| up[(cost[k] - held).max(0) as usize])) };
             d.star[*l][..6].copy_from_slice(&star);
             d.owned += own;
         }
@@ -933,6 +962,22 @@ pub fn plan_slots(pulls: &[(Spot, u32)], named: &[usize], now: &(u32, Vec<f64>),
     for (_, v, _) in &at { for (a, b) in x.iter_mut().zip(v) { *a += b; } }
     for (_, i, v) in &w.sets { x[*i] += v; }
     t.props.iter().cloned().zip(x).filter(|x| x.1 > 0.0).collect()
+}
+/// Pulls made one batch after the other, each where it gains the most, as `plan_choose` and `put` would.
+pub struct Drawer<'a> { pub pulls: Pulls, w: Pools, weight: &'a [f64] }
+impl<'a> Drawer<'a> {
+    pub fn new(pulls: Pulls, level: u32, weight: &'a [f64]) -> Self { let w = plan_pools(&pulls, &[], level, weight); Drawer { pulls, w, weight } }
+    /// Makes the next `n` pulls of a badge; false when it has nowhere to go.
+    pub fn pull(&mut self, badge: usize, n: u32, look: u32, pools: &[usize]) -> bool {
+        let best = spots(badge, pools).into_iter().map(|s| {
+            let had = self.pulls.iter().find(|x| x.0 == s).map_or(0, |x| x.1);
+            let mut then: Pulls = self.pulls.iter().filter(|x| x.0.pool == s.pool && x.0 != s).copied().collect();
+            then.push((s, had + n.max(look)));
+            let d = plan_dist(s.pool, &then, &[]);
+            (self.w.sum(self.weight, Some((s.pool, &d))).iter().zip(self.weight).map(|(a, b)| a * b).sum::<f64>(), s)
+        }).max_by(|a, b| a.0.total_cmp(&b.0));
+        let Some((_, s)) = best else { return false }; put(&mut self.pulls, s, n); let d = plan_dist(s.pool, &self.pulls, &[]); self.w.change(s.pool, d, self.weight); true
+    }
 }
 /// Where the next `n` pulls of a badge gain the most (per stat `weight`, looking `look` pulls ahead), given the pulls made.
 pub fn plan_choose(pulls: &[(Spot, u32)], chosen: &[(usize, i32)], badge: usize, n: u32, look: u32, pools: &[usize], level: u32, weight: &[f64]) -> Option<Spot> {

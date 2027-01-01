@@ -79,7 +79,7 @@ fn line_classes(b: &Build) -> (&'static str, &'static str, (u32, u32)) {
 
 /// Levels held per class. All of them give stats (C: CalcTotalProfessionLevelProps); only the current class's
 /// percentage bonus applies (CS001). The Mage-line schedule is assumed.
-fn class_levels(b: &Build) -> Vec<(String, i64)> {
+pub(super) fn class_levels(b: &Build) -> Vec<(String, i64)> {
     if !b.legacy && !b.classes.is_empty() { return b.classes.clone(); } // tracked from badges
     let clv = class_level(b.level);
     let mut out: Vec<(String, i64)> = if b.idx < 5 { vec![(line_classes(b).0.into(), clv)] }
@@ -96,7 +96,7 @@ fn class_levels(b: &Build) -> Vec<(String, i64)> {
 }
 
 /// The set stats worn, as fractions.
-fn suit_stats(m: &Model, sets: &[(i64, i64)]) -> Stats {
+pub(super) fn suit_stats(m: &Model, sets: &[(i64, i64)]) -> Stats {
     let mut out = Stats::new();
     for (id, pieces) in sets {
         let Some((two, four)) = m.suit_stats.get(id) else { continue };
@@ -505,7 +505,7 @@ fn pet_places(m: &Model, b: &Build) -> Vec<(i64, f64, f64)> {
 }
 
 /// Pet passive stats: the curves are the tables', each at its place's share.
-fn pet_stats(m: &Model, b: &Build) -> Stats {
+pub(super) fn pet_stats(m: &Model, b: &Build) -> Stats {
     let mut out = Stats::new();
     if let Some(t) = &b.team {
         if b.level < 10 { return out; }
@@ -541,7 +541,7 @@ fn pet_stats(m: &Model, b: &Build) -> Stats {
 
 /// Power from the team's skills (CalcPetsSupportCombatRatingToPlayer): the best assist and map skill in full, the
 /// others a tenth; `x` is the skill score base. A: skills at the rank they start with.
-fn pet_skill_rating(m: &Model, b: &Build, x: f64) -> f64 {
+pub(super) fn pet_skill_rating(m: &Model, b: &Build, x: f64) -> f64 {
     let team: Vec<(i64, f64)> = pet_places(m, b).into_iter().filter(|p| p.2 > 0.0).map(|p| (p.0, p.1)).collect();
     let value = |map: bool| {
         let mut v: Vec<(f64, f64)> = team.iter().filter_map(|(c, n)| m.tr.pet_skills.get(c).map(|s| (s, *n)))
@@ -580,7 +580,7 @@ pub fn partner_worths(idx: usize, level: u32, name: &str, top: u32, line: &str) 
     }).collect()
 }
 
-fn partner<'a>(m: &'a Model, name: &str, lv: u32) -> Option<&'a Stats> {
+pub(super) fn partner<'a>(m: &'a Model, name: &str, lv: u32) -> Option<&'a Stats> {
     m.partner_stats.get(name).map(|v| &v[(lv as usize).min(v.len() - 1)])
 }
 
@@ -638,7 +638,7 @@ fn raised(m: &Model, b: &Build) -> [bool; 5] {
     out
 }
 
-fn gear_stats(m: &Model, b: &Build) -> Stats {
+pub(super) fn gear_stats(m: &Model, b: &Build) -> Stats {
     let q: &[&str] = if m.s_rank { &["Orange"] } else { &["Blue", "Purple"] };
     let mut out = Stats::new();
     let lv = b.level as i64;
@@ -668,7 +668,7 @@ fn gear_stats(m: &Model, b: &Build) -> Stats {
     out
 }
 
-fn resonance_scaled(m: &Model, b: &Build, pieces: usize) -> Stats {
+pub(super) fn resonance_scaled(m: &Model, b: &Build, pieces: usize) -> Stats {
     let mut out = Stats::new();
     for (count, lv, effect) in &m.resonance {
         let own = b.off.is_some() as usize; let like = pieces - own.min(pieces);
@@ -719,6 +719,33 @@ fn put(s: &mut Stats, percents: &mut Stats, p: &str, v: f64) {
         None if !p.starts_with("Base") => add1(s, p, v),
         None => {}
     }
+}
+
+/// Charms worn at a rank.
+pub(super) fn charms_of(idx: usize) -> f64 { match idx { 0..=1 => 1.0, 2 => 2.0, 3..=4 => 3.0, _ => 4.0 } }
+/// Elemental Mastery of one Charm, as `account_of` adds it.
+pub(super) fn charm_element(m: &Model, b: &Build) -> f64 {
+    let kind = m.prayer_kinds.iter().rposition(|k| k.2 as i64 <= 1).unwrap_or(0);
+    let rank = (skill_rank(m, kind, b.pulled as f64, b.gifted).1.floor() as i64).max(1);
+    m.raw(1801, b.slot as i64, "ElementMaster") * m.raw(2051, rank, "ElementMaster") / 10000.0
+}
+/// What level, rank and classes alone put on the fight sheet, as `account_of` begins: (sheet, percentages by stat, what those of the four main stats multiply).
+pub(super) fn sheet_start(m: &Model, b: &Build) -> (Stats, Stats, Vec<(String, f64)>) {
+    let lv = b.level as i64;
+    let mut base = m.curve(1, lv);
+    let rank_curve = m.curve(50, b.idx as i64);
+    add(&mut base, &rank_curve, 1.0);
+    let (part, mut percents) = class_part(m, &base, b);
+    let rank = match m.ranks[b.idx].sub.as_str() { "None" => "Norank", x => x };
+    let mut s = m.curve(*m.role.get(&(1, rank.to_string())).unwrap_or_else(|| panic!("no player constants for {rank}")), lv);
+    let rates = &m.prof[current_class(b)].1;
+    let raised = FOUR.iter().map(|k| {
+        let rate = rates.get(&format!("Base{k}Rate")).copied().unwrap_or(0.0) / 10000.0;
+        (k.to_string(), base.get(&format!("Base{k}")).copied().unwrap_or(0.0) * (1.0 + rate))
+    }).collect();
+    for (k, v) in &rank_curve { if !k.starts_with("Base") { s.insert(k.clone(), *v); } }
+    for (p, v) in &part { put(&mut s, &mut percents, p, *v); }
+    (s, percents, raised)
 }
 
 /// planner.sim_account: (sheet stats, skill loadout) for the fight model.
@@ -777,7 +804,7 @@ pub fn account_of(b: &Build, charm_points: bool) -> (Stats, Vec<Skill>) {
     }
     for (p, v) in &pet_stats(m, b) { if b.legacy { add1(&mut s, p, *v); } else { put(&mut s, &mut percents, p, pct(p, *v)); } }
     for (p, v) in &b.relics { if b.legacy { add1(&mut s, p, pct(p, *v)); } else { put(&mut s, &mut percents, p, pct(p, *v)); } }
-    let charms = match b.idx { 0..=1 => 1.0, 2 => 2.0, 3..=4 => 3.0, _ => 4.0 };
+    let charms = charms_of(b.idx);
     let el = m.raw(1801, b.slot as i64, "ElementMaster") * m.raw(2051, rank_of(1), "ElementMaster") / 10000.0;
     if charm_points { add1(&mut s, "ElementMaster", el * charms); }
     // the summed Base percentages: the four main stats take them on the raised base, the rest on their flat total
@@ -821,7 +848,7 @@ fn value(m: &Model, props: &Stats, p: &str) -> f64 {
     if m.rating.cfg[p].float { v / 10000.0 } else { v }
 }
 /// `es`: the level scale of the props that have one (elements); 1.0 for none.
-fn rate_by_props(m: &Model, props: &Stats, base: &Stats, only: Option<&[&str]>, es: f64) -> f64 {
+pub(super) fn rate_by_props(m: &Model, props: &Stats, base: &Stats, only: Option<&[&str]>, es: f64) -> f64 {
     let mut total = 0.0;
     for p in props.keys() {
         let Some(c) = m.rating.cfg.get(p) else { continue };
@@ -847,7 +874,7 @@ fn apply_base_rates(m: &Model, props: &Stats) -> Stats {
     }
     out
 }
-fn common_rating(m: &Model, props: &Stats, pure: &Stats, formate: &Stats, es: f64) -> f64 {
+pub(super) fn common_rating(m: &Model, props: &Stats, pure: &Stats, formate: &Stats, es: f64) -> f64 {
     let empty = Stats::new();
     let mut total = 0.0;
     for (sort, base) in [("Base", &empty), ("NonBase", &empty), ("BaseRate", pure), ("BasePercent", formate), ("Advanced", formate)] {
@@ -887,8 +914,8 @@ pub fn power_parts(b: &Build) -> Vec<(&'static str, f64)> {
 }
 
 /// The part of the rating that level, rank and classes alone decide, kept: most questions of a plan differ in something else.
-struct Ground { pure: Stats, formate: Stats, es: f64, x: f64, own: [f64; 4] }
-type GroundKey = (u32, usize, Vec<(String, i64)>, &'static str, bool);
+pub(super) struct Ground { pub pure: Stats, pub formate: Stats, pub es: f64, pub x: f64, pub own: [f64; 4] }
+pub(super) type GroundKey = (u32, usize, Vec<(String, i64)>, &'static str, bool);
 /// Level curve, sub-rank curve, class level curves, Mage class features.
 fn ground_parts(m: &Model, level: u32, key: &GroundKey) -> [Stats; 4] {
     let raw_row = |cid: i64, lv: i64| m.row(cid, lv).cloned().unwrap_or_default();
@@ -896,7 +923,7 @@ fn ground_parts(m: &Model, level: u32, key: &GroundKey) -> [Stats; 4] {
     for (p, l) in &key.2 { if let Some(c) = m.prof.get(p) { add(&mut cls, &raw_row(c.0, *l), 1.0); } }
     [raw_row(1, level as i64), raw_row(50, key.1 as i64), cls, m.prof[key.3].1.clone()]
 }
-fn ground(m: &Model, key: GroundKey) -> Rc<Ground> {
+pub(super) fn ground(m: &Model, key: GroundKey) -> Rc<Ground> {
     thread_local!(static KEPT: RefCell<HashMap<GroundKey, Rc<Ground>>> = RefCell::new(HashMap::new()));
     if let Some(g) = KEPT.with(|c| c.borrow().get(&key).cloned()) { return g; }
     let now = ground_parts(m, key.0, &key);
@@ -925,8 +952,10 @@ fn slot_base(m: &Model, slot: u32, key: &GroundKey, es: f64) -> f64 {
     x
 }
 
-fn rate(b: &Build, mut parts_out: Option<&mut Vec<(&'static str, f64)>>) -> f64 {
-    let m = model();
+/// The worn gear as the rating counts it: (main and secondary stats with upgrades, extra lines, resonance, the first without upgrades if asked).
+pub(super) fn gear_side(m: &Model, b: &Build, base: &Ground, want_bare: bool) -> (Stats, Stats, Stats, Stats) {
+    let es = base.es;
+    let cr = |x: &Stats| common_rating(m, x, &base.pure, &base.formate, es);
     let quality: &[&str] = if m.s_rank { &["Orange"] } else { &["Blue", "Purple"] };
     let (mc, sc, cap) = tier_spec(b.idx);
     let ilv = b.level.min(cap);
@@ -949,31 +978,6 @@ fn rate(b: &Build, mut parts_out: Option<&mut Vec<(&'static str, f64)>>) -> f64 
     }).collect();
     for (x, more) in gear.iter_mut().zip(raised(m, b)) { x.up += more as u32; }
     if let (Some(off), Some(x)) = (b.off, gear.get_mut(OFF_HAND)) { x.up = off; }
-    let class_levels = class_levels(b);
-
-    let mut extra = pet_stats(m, b);
-    let (lines, roll) = if m.s_rank { (4.0, 0.975) } else { (2.25, 0.85) };
-    for p in ["ElementMaster", "KongFuMaster", "ElementResistance", "KongFuResistance", "WindDamageAdd", "WaterDamageAdd", "FireDamageAdd", "LightDamageAdd", "DarkDamageAdd"] {
-        let raw = m.raw(1100, ilv as i64, p);
-        if b.legacy && raw != 0.0 { add1(&mut extra, p, raw * lines * roll * 0.5); }
-    }
-    if b.level >= 10 {
-        for (i, n) in b.companions.iter().enumerate() {
-            match m.companion_curve.get(n) {
-                Some(cid) => if aff_of(b, i) > 0 { if let Some(r) = m.row(*cid, aff_of(b, i) as i64) { add(&mut extra, r, 1.0); } },
-                None => if let Some(s) = partner(m, n, aff_of(b, i)) { add(&mut extra, s, 1.0); },
-            }
-        }
-    }
-    add(&mut extra, &b.relics, 1.0);
-    add(&mut extra, &b.bonus, 1.0);
-    for (p, v) in suit_stats(m, &worn_sets(b)) { add1(&mut extra, &p, if m.floats.contains(&p) { v * 10000.0 } else { v }); }
-
-    let key: GroundKey = (b.level, b.idx, class_levels, current_class(b), b.legacy);
-    let base = ground(m, key.clone());
-    let es = base.es;
-    let cr = |x: &Stats| common_rating(m, x, &base.pure, &base.formate, es);
-
     // random extra lines of each piece, expected over its pool; upgrades do not raise them
     let mut affix = Stats::new();
     for (i, slot) in b.worn.iter().enumerate().take(gear.len()) {
@@ -1013,16 +1017,21 @@ fn rate(b: &Build, mut parts_out: Option<&mut Vec<(&'static str, f64)>>) -> f64 
         if gear.iter().filter(|x| x.up >= *lv).count() >= *count { add(&mut res, effect, 1.0); }
     }
 
+    let mut bare = Stats::new();
+    if want_bare { for (i, x) in gear.iter().enumerate() { add(&mut bare, &slot_props_of(i, x, false), 1.0); } }
+    (gear_up, affix, res, bare)
+}
+/// The equipped and owned skills as the rating counts them: (by rank, by slot level).
+pub(super) fn skill_side(m: &Model, b: &Build, base: &Ground, key: &GroundKey) -> (f64, f64) {
     // skills: 4 active + 4 passive of one rank in slots of one level
-    let x = base.x;
-    let pet_skill = if b.legacy { 0.0 } else { pet_skill_rating(m, b, x) };
-    let x_slot = slot_base(m, b.slot, &key, es);
+    let es = base.es;
+    let x_slot = slot_base(m, b.slot, key, es);
     let eff_rank = 1 + skill_bonus(b.level) + (b.pulled / 20) as i64;
     let score = m.rating.rank_factor1 * if b.legacy { m.rating.rank_nums[(eff_rank.max(0) as usize).min(m.rating.rank_nums.len() - 1)] }
         else { slot_rank_num(m, b.pulled as f64, b.gifted) };
     let total_slots = (m.rating.active_slots + m.rating.passive_slots) as f64;
     // slots bought a level ahead of the others score at that level
-    let x_next = if b.slot_extra == 0 { x_slot } else { slot_base(m, b.slot + 1, &key, es) };
+    let x_next = if b.slot_extra == 0 { x_slot } else { slot_base(m, b.slot + 1, key, es) };
     let mut n = 0;
     let (mut q_sum, mut l_sum) = (0.0, 0.0);
     for slots in [m.rating.active_slots, m.rating.passive_slots] {
@@ -1050,10 +1059,43 @@ fn rate(b: &Build, mut parts_out: Option<&mut Vec<(&'static str, f64)>>) -> f64 
         // an unequipped skill carries the lowest slot level (U: the inventory shows every skill at it)
         l_sum += m.rating.level_score * rest * x_slot;
     }
+    (q_sum, l_sum)
+}
+fn rate(b: &Build, mut parts_out: Option<&mut Vec<(&'static str, f64)>>) -> f64 {
+    let m = model();
+    let (_, _, cap) = tier_spec(b.idx);
+    let ilv = b.level.min(cap);
+    let class_levels = class_levels(b);
+
+    let mut extra = pet_stats(m, b);
+    let (lines, roll) = if m.s_rank { (4.0, 0.975) } else { (2.25, 0.85) };
+    for p in ["ElementMaster", "KongFuMaster", "ElementResistance", "KongFuResistance", "WindDamageAdd", "WaterDamageAdd", "FireDamageAdd", "LightDamageAdd", "DarkDamageAdd"] {
+        let raw = m.raw(1100, ilv as i64, p);
+        if b.legacy && raw != 0.0 { add1(&mut extra, p, raw * lines * roll * 0.5); }
+    }
+    if b.level >= 10 {
+        for (i, n) in b.companions.iter().enumerate() {
+            match m.companion_curve.get(n) {
+                Some(cid) => if aff_of(b, i) > 0 { if let Some(r) = m.row(*cid, aff_of(b, i) as i64) { add(&mut extra, r, 1.0); } },
+                None => if let Some(s) = partner(m, n, aff_of(b, i)) { add(&mut extra, s, 1.0); },
+            }
+        }
+    }
+    add(&mut extra, &b.relics, 1.0);
+    add(&mut extra, &b.bonus, 1.0);
+    for (p, v) in suit_stats(m, &worn_sets(b)) { add1(&mut extra, &p, if m.floats.contains(&p) { v * 10000.0 } else { v }); }
+
+    let key: GroundKey = (b.level, b.idx, class_levels, current_class(b), b.legacy);
+    let base = ground(m, key.clone());
+    let es = base.es;
+    let cr = |x: &Stats| common_rating(m, x, &base.pure, &base.formate, es);
+
+    let (gear_up, affix, res, bare) = gear_side(m, b, &base, parts_out.is_some());
+    let x = base.x;
+    let pet_skill = if b.legacy { 0.0 } else { pet_skill_rating(m, b, x) };
+    let (q_sum, l_sum) = skill_side(m, b, &base, &key);
 
     if let Some(out) = parts_out.as_deref_mut() {
-        let mut bare = Stats::new();
-        for (i, x) in gear.iter().enumerate() { add(&mut bare, &slot_props_of(i, x, false), 1.0); }
         let mut pets = pet_stats(m, b);
         let mut suits = Stats::new();
         for (p, v) in suit_stats(m, &worn_sets(b)) { add1(&mut suits, &p, if m.floats.contains(&p) { v * 10000.0 } else { v }); }

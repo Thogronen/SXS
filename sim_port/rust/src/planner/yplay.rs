@@ -120,16 +120,22 @@ impl Model {
 pub struct Plan { pub levels: Vec<Vec<f64>>, pub uses: Vec<Vec<(u32, f64)>>, }        // levels[ladder][day]; uses[day] = (use, times)
 /// Relics as drawn so far. `id` names what they are (pulls, weights, islands) and `made` the pulls alone, whatever way they
 /// came about: the same relics are never worked out twice.
-pub struct Relics { id: u64, made: u64, pulls: badges::Pulls, weight: Arc<Vec<f64>>, maps: Vec<i64>, stats: RwLock<HashMap<(usize, super::strength::RelicKey), Stats>> }
+pub struct Relics { id: u64, made: u64, pulls: badges::Pulls, weight: Arc<Vec<f64>>, maps: Vec<i64>, stats: RwLock<HashMap<super::strength::RelicKey, Arc<Vec<(u16, f64)>>>> }
 #[derive(Clone)]
 pub struct State { pub lv: Vec<i32>, pub have: Vec<f64>, came: Vec<f64>, owed: Vec<(u32, f64)>, late: Vec<(u32, f64)>, uw: Vec<f64>, um: Vec<f64>, us: Vec<f64>, uo: Vec<f64>, grp: HashMap<(i32, i32), f64>, tutor: Vec<Option<i32>>, relics: Option<Arc<Relics>>, rkey: (Vec<i64>, [u32; 8]), wk: i32, mo: i32, pub last_p: f64, /** the evening's score: log Power and log real stats, weighed */ pub last_w: f64 }
 pub struct Player<'a> { pub m: &'a Model, /** what the last day threw away: more than may be kept */ pub lost: Vec<(usize, f64)>, /** the least left of an item right after something was paid with it, that day */ pub low: Vec<(usize, f64)>, pub draws: u64, pub powers: u64, pub tw: f64, pub tr: f64, pub tp: f64, /** the draws of relics so far: rank, level, islands, badges */ pub trail: Vec<(i32, i32, Vec<i64>, [u32; 8])>, /** a limit of a day that was passed (`run`) */ over: Option<usize>, kept: Arc<Kept> }
 type Draw = (u64, i32, i32, Vec<i64>, [u32; 8]);
+/// Nanoseconds spent, for measuring: copying a state, relic stats, strength, drawing.
+pub static SPENT: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
 const KEPT: usize = 12_000;       // answers held per shelf before they are thrown away
 /// What has been worked out for a model, for every thread that plays it: relics drawn, their weights, and Power.
-pub struct Kept { hash: RandomState, power: Vec<RwLock<HashMap<(u64, String), (f64, f64)>>>, drawn: RwLock<HashMap<Draw, Arc<Relics>>>, same: RwLock<HashMap<(u64, i32, i32, Vec<i64>), Arc<Relics>>>, made: RwLock<HashMap<badges::Pulls, u64>>, weights: RwLock<HashMap<(i32, i32), Arc<Vec<f64>>>>, ids: AtomicU64 }
+pub struct Kept { hash: RandomState, power: Vec<RwLock<HashMap<(u64, super::fast::Question), (f64, f64)>>>, drawn: RwLock<HashMap<Draw, Arc<Relics>>>, same: RwLock<HashMap<(u64, i32, i32, Vec<i64>), Arc<Relics>>>, made: RwLock<HashMap<badges::Pulls, u64>>, weights: RwLock<HashMap<(i32, i32), Arc<Vec<f64>>>>, ids: AtomicU64 }
 impl Default for Kept { fn default() -> Self { Kept { hash: RandomState::new(), power: (0..64).map(|_| Default::default()).collect(), drawn: Default::default(), same: Default::default(), made: Default::default(), weights: Default::default(), ids: AtomicU64::new(0) } } }
 struct Day { /** the planned one of several offers is not open yet: the evening's upgrades may still open it */ hold: bool, low: Vec<f64>, wait: Vec<(i32, i32)>, ver: u64, pkey: (u64, f64, usize), pval: f64, flow: Vec<f64>, touched: Vec<usize>, made: Vec<f64>, /** per item, what due upgrades need of it: (day due, ladder, amount), earliest first */ claims: Vec<Vec<(i32, usize, f64)>> }
+impl State {
+    /// As much of it as its strength asks for: levels, what came in, tutors and relics.
+    fn light(&self) -> State { State { lv: self.lv.clone(), came: self.came.clone(), tutor: self.tutor.clone(), relics: self.relics.clone(), rkey: self.rkey.clone(), have: vec![], owed: vec![], late: vec![], uw: vec![], um: vec![], us: vec![], uo: vec![], grp: HashMap::new(), wk: self.wk, mo: self.mo, last_p: self.last_p, last_w: self.last_w } }
+}
 impl<'a> Player<'a> {
     pub fn new(m: &'a Model) -> Self { Player::with(m, Default::default()) }
     /// One of several players of the same model that share what they work out.
@@ -156,11 +162,15 @@ impl<'a> Player<'a> {
             let c0 = std::time::Instant::now(); let w = self.kept.weights.read().unwrap().get(&(rk, lv)).cloned(); let w = w.unwrap_or_else(|| { let w = Arc::new(super::strength::weights(rk as usize, lv as u32, false, &self.m.class_line)); self.kept.weights.write().unwrap().entry((rk, lv)).or_insert(w).clone() });
             self.tw += c0.elapsed().as_secs_f64(); let c0 = std::time::Instant::now(); let t = badges::tables(); let open = badges::open_pools(&maps);
             let mut p = s.relics.as_ref().map_or(vec![], |r| r.pulls.clone());
-            for b in [3usize, 2, 4, 1, 0, 7, 6, 5] { loop {
+            let mut drawer = badges::Drawer::new(std::mem::take(&mut p), 10, &w);
+            for b in [3usize, 2, 4, 1, 0, 7, 6, 5] { if b >= t.badges.len() { continue; } loop {
+                let done: u32 = drawer.pulls.iter().filter(|x| x.0.badge == b).map(|x| x.1).sum(); let left = pulls[b].saturating_sub(done); if left == 0 { break; }
+                if !drawer.pull(b, (left / 4).max(10).min(left), left.max(100), &open) { break; }
+            } }
+            p = drawer.pulls;
+            for b in [7usize, 6, 5] { loop {
                 let done: u32 = p.iter().filter(|x| x.0.badge == b).map(|x| x.1).sum(); let left = pulls[b].saturating_sub(done); if left == 0 { break; }
-                if b >= t.badges.len() { let Some(spot) = badges::bought_spot(b, &p, &open) else { break }; badges::put(&mut p, spot, 1); continue; }
-                let k = (left / 4).max(10).min(left);
-                let Some(spot) = badges::plan_choose(&p, &vec![], b, k, left.max(100), &open, 10, &w) else { break }; badges::put(&mut p, spot, k);
+                let Some(spot) = badges::bought_spot(b, &p, &open) else { break }; badges::put(&mut p, spot, 1);
             } }
             p.sort();
             let new = || self.kept.ids.fetch_add(1, Relaxed) + 1;
@@ -174,7 +184,7 @@ impl<'a> Player<'a> {
     /// The score of an evening (`last_w`) had these ladders stood elsewhere. `before`: the evenings of the plan up to it, for with fewer
     /// badges the relics are those of the last evening that had no more of any, and what is drawn from there.
     pub fn with_levels(&mut self, s: &State, day: i32, other: &[(usize, i32)], before: &[State]) -> f64 {
-        let mut n = s.clone(); for (k, l) in other { n.lv[*k] = *l; }
+        let c1 = std::time::Instant::now(); let mut n = s.light(); SPENT[0].fetch_add(c1.elapsed().as_nanos() as u64, Relaxed); for (k, l) in other { n.lv[*k] = *l; }
         let few = |x: &State| self.m.badges.iter().flatten().all(|b| x.lv[*b] <= n.lv[*b]);
         if !few(s) { let e = before.iter().rev().find(|x| few(x)); n.relics = e.and_then(|e| e.relics.clone()); n.rkey = e.map_or((vec![], [u32::MAX; 8]), |e| e.rkey.clone()); }
         self.power(&mut n, day); n.last_w
@@ -185,36 +195,35 @@ impl<'a> Player<'a> {
         for (p, island, from) in &m.late_pools { if day >= *from && maps.contains(island) { maps.push(-p); } }
         let mut pulls = [0u32; 8]; for (k, b) in m.badges.iter().enumerate() { pulls[k] = g(*b).min(60000) as u32; }
         let (rk, lv) = (s.lv[m.rank], s.lv[m.level]);
-        self.draw(s, rk, lv, maps, pulls);
+        let c1 = std::time::Instant::now(); self.draw(s, rk, lv, maps, pulls); SPENT[3].fetch_add(c1.elapsed().as_nanos() as u64, Relaxed);
         let g = |o: Option<usize>| o.map_or(0, |i| s.lv[i]);
         let c0 = std::time::Instant::now(); let prayers = g(m.prayer) * 10;
         let tut = |i: i32| m.tutors.iter().position(|t| t.0 == i).filter(|k| s.lv[m.region] >= m.tutors[*k].1).map_or("-".to_string(), |k| s.tutor[k].unwrap_or(prayers).to_string());
         let top = m.tutors.iter().map(|t| t.0).max().unwrap_or(0);
         let class = format!("{};{};{}", m.class_start, (1..=top).map(tut).collect::<Vec<_>>().join(","), s.came[m.premium] as i64);
-        // a level of slots bought one by one: `12.2` is level 12 with two of them at 13 (strength.py `word`)
-        let word = |o: Option<usize>| { let (l, n) = (g(o), o.map_or(1, |i| m.ladders[i].slots)); if l % n == 0 { (l / n).to_string() } else { format!("{}.{}", l / n, l % n) } };
-        let mut q = format!("P2B 0 {prayers}");
-        for (k, o) in m.core.iter().enumerate() { q.push(' '); if k == 7 { q += &class } else { q += &word(*o) } }
+        // a level of slots bought one by one: (12, 2) is level 12 with two of them at 13
+        let part = |o: Option<usize>| { let (l, n) = (g(o), o.map_or(1, |i| m.ladders[i].slots)); ((l / n) as u32, (l % n) as u32) };
+        let core = |k: usize| part(m.core.get(k).copied().flatten()); let whole = |k: usize| core(k).0;
         let same = if day > m.again.0 { day - m.again.1 } else { day };     // the season after the last one in the tables is that one again (stand_in.py)
-        q += &format!(" {} {same}", g(m.pet_gacha) * 10); for t in &m.trees { q += &format!(" {}", g(*t)); }
-        if !m.dungeons.is_empty() { q.push(' '); q += &m.dungeons.iter().map(|(n, i)| format!("{n}:{}", s.lv[*i])).collect::<Vec<_>>().join(","); }
-        let now = m.seasons.iter().position(|x| x.1 <= day && day <= x.2);
-        let mut held: Vec<String> = now.map_or(vec!["0".into(); 5], |n| m.season_l[n].iter().map(|o| word(*o)).collect()); for (k, x) in m.seasons.iter().enumerate() { if x.2 < same { held.push(g(m.season_l[k][0]).to_string()); } }
-        if held.iter().any(|x| x != "0") { q += " S:"; q += &held.join(","); }
-        let off = now.map_or(0, |n| g(m.offs[n])); if off != 0 { q += &format!(" O:{off}"); }
-        let rolls = now.map_or(0, |n| g(m.refine[n])); if rolls != 0 { q += &format!(" F:{rolls}"); }
-        let gems: Vec<String> = m.sockets.iter().map(|o| g(*o).to_string()).collect(); if gems.iter().any(|x| x != "0") { q += " J:"; q += &gems.join(","); }
-        let v = m.vou.map_or(s.came[m.voucher_item] as i32, |i| s.lv[i]); if v != 0 { q += &format!(" V:{v}"); }
-        let l = g(m.copy); if l != 0 { q += &format!(" L:{l}"); }
-        let y = g(m.mythic); if y != 0 { q += &format!(" Y:{y}"); }
-        let n: u64 = m.prizes.iter().enumerate().filter(|x| g(*x.1) > 0).map(|x| 1u64 << x.0).sum(); if n != 0 { q += &format!(" N:{n}"); }
-        let a = m.comm.iter().map(|(map, i)| (map, (s.came[*i] / 500.0) as i64)).filter(|x| x.1 != 0).map(|(map, n)| format!("{map}={n}")).collect::<Vec<_>>().join(","); if !a.is_empty() { q += " A:"; q += &a; }
+        let now = m.seasons.iter().position(|x| x.1 <= day && day <= x.2); let mut season = super::strength::Season::default();
+        if let Some(n) = now { let l = |k: usize| part(m.season_l[n][k]); (season.player, season.gear, season.skill, season.relic, season.pet) = (l(0).0, l(1), l(2), l(3), l(4).0); }
+        for (to, v) in season.past.iter_mut().zip(m.seasons.iter().enumerate().filter(|x| x.1.2 < same).map(|(k, _)| g(m.season_l[k][0]))) { *to = v as u32; }
+        season.off = now.map_or(0, |n| g(m.offs[n])) as u32; season.refine = now.map_or(0, |n| g(m.refine[n])) as u32;
+        for (to, o) in season.gems.iter_mut().zip(&m.sockets) { *to = g(*o) as u32; }
+        season.vouchers = m.vou.map_or(s.came[m.voucher_item] as i32, |i| s.lv[i]) as u32; season.copies = g(m.copy) as u32; season.mythic = g(m.mythic) as u32;
+        season.prizes = m.prizes.iter().enumerate().filter(|x| g(*x.1) > 0).map(|x| 1u64 << x.0).sum();
+        for (to, x) in season.comm.iter_mut().zip(m.comm.iter().map(|(map, i)| (*map as u32, (s.came[*i] / 500.0) as u32)).filter(|x| x.1 != 0)) { *to = x; }
+        let tree = |k: usize| g(m.trees.get(k).copied().flatten()) as u32;
+        let q = super::fast::Question { prayers: prayers as u32, idx: whole(0) as usize, level: whole(1), gear: core(2), skill: core(3), relic: core(4), pet_lv: whole(5), aff: whole(6), class, astral: whole(8), library: whole(9), dish: whole(11),
+            gacha: (g(m.pet_gacha) * 10) as u32, day: same as u32, trees: [tree(0), tree(1), tree(2)], runs: m.dungeons.iter().filter_map(|(n, i)| Some((n.parse().ok()?, s.lv[*i] as u32))).collect(), season };
         let r = s.relics.clone().unwrap(); let key = (r.id, q); let shelf = self.kept.hash.hash_one(&key) as usize % self.kept.power.len(); let had = self.kept.power[shelf].read().unwrap().get(&key).copied(); if let Some((p, w)) = had { (s.last_p, s.last_w) = (p, w); return p; }
-        self.powers += 1; let q = &key.1; let relic = super::strength::relic_key(q);
-        if !r.stats.read().unwrap().contains_key(&(0, relic.clone())) { let x = super::strength::relic_stats(&r.pulls, &relic, &r.weight); r.stats.write().unwrap().insert((0, relic), x); }
-        let st = r.stats.read().unwrap();
-        let ans = super::strength::eval_p2_line(q, &[(vec![], vec![], r.maps.clone())], &st, &m.class_line, 0); let (p, f) = ans.split_once(' ').unwrap_or((&ans, "1")); let (p, f): (f64, f64) = (p.parse().unwrap_or(0.0), f.parse().unwrap_or(1.0)); let w = m.worth.0 * p.max(1.0).ln() + if m.worth.1 > 0.0 { m.worth.1 * f.max(1.0).ln() } else { 0.0 };
-        self.tp += c0.elapsed().as_secs_f64(); drop(st); { let mut h = self.kept.power[shelf].write().unwrap(); if h.len() > KEPT { h.clear(); } h.insert(key, (p, w)); } (s.last_p, s.last_w) = (p, w); p
+        self.powers += 1; let q = &key.1; let relic = super::strength::relic_key_of(q.idx, q.relic, &q.season);
+        let c1 = std::time::Instant::now(); let had = r.stats.read().unwrap().get(&relic).cloned();
+        let st = had.unwrap_or_else(|| { let x = Arc::new(super::fast::relics(&super::strength::relic_stats(&r.pulls, &relic, &r.weight))); r.stats.write().unwrap().insert(relic, x.clone()); x }); SPENT[1].fetch_add(c1.elapsed().as_nanos() as u64, Relaxed);
+        let c1 = std::time::Instant::now(); let (p, f) = super::fast::answer(q, &r.maps, &st, &m.class_line); SPENT[2].fetch_add(c1.elapsed().as_nanos() as u64, Relaxed);
+        // whole numbers, as the line answers say them
+        let (p, f) = (p.round_ties_even(), f.round_ties_even()); let w = m.worth.0 * p.max(1.0).ln() + if m.worth.1 > 0.0 { m.worth.1 * f.max(1.0).ln() } else { 0.0 };
+        self.tp += c0.elapsed().as_secs_f64(); { let mut h = self.kept.power[shelf].write().unwrap(); if h.len() > KEPT { h.clear(); } h.insert(key, (p, w)); } (s.last_p, s.last_w) = (p, w); p
     }
     /// Is the account strong enough for `u` now: the Power it asks, unless the rank held is past it?
     fn strong(&mut self, s: &mut State, d: &mut Day, day: i32, u: &Use) -> bool { u.power <= 0.0 || (u.outrank > 0 && s.lv[self.m.rank] >= u.outrank) || self.now(s, d, day) >= u.power }
