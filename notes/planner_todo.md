@@ -58,3 +58,13 @@ Next: item 13, the full run from `plans/sorcerer_seasons.json` (ask first; about
 - Result (FG205): the stronger season 1 loses about 1% over days 1-214, so the plan's opening stands and the dip on days 36-46 is saving for season 2.
 - `plans/resource_map.json` and `notes/resource_map.md` redone for `plans/sorcerer_base.json` (1 Jan 2027).
 - Open: seasons 2 to 7 were not tried from nothing; days 81-214 came out 4-5% stronger when worked out only to day 214, which may just be not saving for season 4.
+
+## Planning from any day (measured 1 Jan 2027, evening)
+- User: a full run from zero, and the same from wherever a player is, still as strong as possible.
+- Round trip of the plan's own account typed in as an input (plain fields: player level, rank, areas, gear, skills, relics, prayers, Fantomon pulls, relic boxes, bag): day 60 reads as 2.79M Power instead of 4.25M, day 250 as 26M instead of 100M. Part is the test (Fantomon level, companion affinity and carts have fields that were not filled, or not in the right order).
+- No plain field: statues, Astral Pact, vouchers, season levels and refining, Fantomon aptitudes, gems per slot, island shops, dungeon gates and grades, Demon Battlefield, dishes, achievement counts, bingo, hunt progress, what this week's limits have left. `personal_upgrades` can name any ladder, but charges the bag for it.
+- An update on a saved plan only searches `--refresh-seconds` (15) in the near seasons; later days keep the old plan. A far-off account needs every season from that day worked out again.
+- To do: full account import, missing parts filled from the plan at the same Power and marked as assumed; test = typed account equals the plan's account (Power, stocks, next day); then a new plan from day 60 and 250 against the rest of the full plan.
+
+- Before the next full run: season 6 gap against free players (FG206), first Nightmare, Hell and Abyss dungeons (FG098).
+- Steps from here to the next full run: `notes/planner_search_plan.md` (proposed 1 Jan 2027; not approved yet).

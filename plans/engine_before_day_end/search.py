@@ -1,0 +1,219 @@
+"""The saved day-by-day plan and the Rust search that improves it (sim_port/rust, bin year_plan).
+
+`write_model` puts everything the playback reads into one file, `Search` runs plans through it. frame.py `play` stays the
+reference: planner/yplay.rs gives the same Power on every day (scripts/year_parity.py checks it)."""
+import json, os, random, subprocess, sys, tempfile
+from . import strength as S
+from .systems import region as R
+from .tables import DAWN, GEM_T1, PACT, SHARD_VOUCHER, late_pools, pact
+
+EXE = os.path.join(os.path.dirname(S.EXE), "year_plan.exe")
+PERIODS = ("daily", "weekly", "monthly", "season")
+
+
+def write_model(c, path):
+    names, uses = list(c.ladders), list(c.uses)
+    L, U = {n: i for i, n in enumerate(names)}, {n: i for i, n in enumerate(uses)}
+    awards = [(day, pays.table()) for day, pays in c.awards if c.first <= day <= c.last]
+    items = set(c.base) | set(c.have) | {i for _, i in c.once} | set(c.hold) | {DAWN, SHARD_VOUCHER, "TP_GROSS", "COUNT_premium"}
+    for l in c.ladders.values():
+        for s in l.steps:
+            items |= set(s.cost) | set(s.gives) | set(s.flow)
+    for u in c.uses.values():
+        items |= set(u.cost).union(*u.most())
+    for _day, w in awards:
+        for _need, got in w["grades"]:
+            items |= set(got)
+    items = sorted(items, key=str)
+    I = {i: k for k, i in enumerate(items)}
+    amounts = lambda d: [[I[i], float(v)] for i, v in d.items()]
+    needs = lambda ns: [[L[a], int(b)] for a, b in ns if a in L]
+    zero = {n: 0 for n in names}
+
+    def table(f):
+        """f(levels) as a sum of one column per ladder it reads; checked at random levels."""
+        base, out = f(zero), []
+        for n in ["region", *R.SIDE, *[x for x in names if x.startswith("cart ")]]:
+            if n in c.ladders:
+                col = [f({**zero, n: k}) - base for k in range(len(c.ladders[n].steps) + 1)]
+                if any(abs(x) > 1e-12 for x in col):
+                    out.append([L[n], col])
+        rnd = random.Random(1)
+        for _ in range(30):
+            lv = {n: rnd.randint(0, len(c.ladders[n].steps)) for n in names}
+            got = base + sum(col[lv[names[i]]] for i, col in out)
+            if abs(got - f(lv)) > 1e-9 * max(1.0, abs(got)):
+                raise ValueError("a factor reads a ladder write_model does not know")
+        return [base, out]
+
+    ladders = []
+    for n, l in c.ladders.items():
+        ladders.append(dict(
+            name=n, start=int(l.start), free=bool(l.free), within=L.get(l.within, -1) if l.within else -1, s0=l.season_start, s1=l.season_end,
+            alone=bool(c._alone(n)), factor=table(l.factor) if l.factor else None, pool=[L[q] for q in c.pools.get(n, [])],
+            steps=[[amounts(s.cost), amounts(s.gives), amounts(s.flow), needs(s.needs), min(int(s.day), 10 ** 6), float(s.power)] for s in l.steps]))
+    group, rows = {}, []
+    for n, u in c.uses.items():
+        period = u.group_period or c.group_caps.get(u.group_cap, ("monthly", 0.0))[0]
+        limit = u.group_limit if u.group_limit > 0 else c.group_caps.get(u.group_cap, ("monthly", 0.0))[1]
+        rows.append(dict(
+            name=n, cost=amounts(u.cost), scaled=amounts(u.scaled), flat=amounts(u.flat), needs=needs(u.needs),
+            caps=[u.cap_daily, u.cap_weekly, u.cap_monthly, u.cap_season, u.cap_once], d0=int(u.start_day), d1=min(int(u.end_day), 10 ** 6),
+            group=group.setdefault(u.group_cap, len(group)) if u.group_cap else -1, gper=PERIODS.index(period) if period in PERIODS else 4,
+            glim=float(limit), gw=float(u.group_weight), gown=bool(u.group_limit > 0), sid=int(u.season_id), ur=int(u.until_region), uk=int(u.until_rank), power=float(u.power), outrank=int(u.outrank),
+            versions=[U[v] for v in c.versions.get(n, [])], pact=[[list(PACT).index(name), amounts(sc), amounts(fl)] for name, (sc, fl) in u.pact.items()]))
+    if not set(c.flow_factor) <= {"XP", GEM_T1} or c.max_stock:
+        raise ValueError("yplay.rs knows two flow factors (XP and gems) and no reserve caps")
+    # the side areas' share of the Bed: what the first of them is worth at each region level gives the rest
+    f, regions = c.flow_factor["XP"], len(c.ladders["region"].steps)
+    side = next(iter(R.SIDE))
+    whole, full = R.SIDE[side][-1][0], len(R.SIDE[side]) - 1
+    lost = [(whole / (f({**zero, "region": r, side: full}) - 1.0) - 1.0) * 100 for r in range(regions + 1)]
+    gate = lambda n: L.get(n, -1)
+    # a plan that goes on from an earlier day: what the caps have taken so far, what is still owed, how the relics were drawn
+    wk, mo = (c.first - 1) // 7, (c.first - 1) // 30
+    past = dict(came=amounts({i: v for i, v in c.carry.items() if i in I}) if c.carry else None, wk=wk, mo=mo,
+                day=[[U[n], v] for n, v in c.u0.get("d", {}).items()],
+                week=[[U[n], v] for (n, w), v in c.u0["w"].items() if w == wk], month=[[U[n], v] for (n, m), v in c.u0["m"].items() if m == mo],
+                season=[[U[n], v] for (n, _s), v in c.u0["s"].items()], once=[[U[n], v] for n, v in c.u0["o"].items()],
+                group=[[group[g], int(k), v] for (g, k), v in c.u0["g"].items()], late=[[U[n], v] for (n, _r), v in c.owed0.items()],
+                tutors=[[int(i), int(c.carry[f"TUTOR_{i}"])] for i in sorted(c.tutors) if f"TUTOR_{i}" in c.carry],
+                drawn=[[r, l, [int(x) for x in maps.split(",")], pulls] for r, l, maps, pulls in c.strength.trail()])
+    out = dict(
+        first=c.first, last=c.last, exact=int(c.exact), own=int(c.own), power0=c.power0, past=past, items=[str(i) for i in items], ladders=ladders, uses=rows, have=amounts(c.have), base=amounts(c.base),
+        once=[[int(d), I[i], float(v)] for (d, i), v in c.once.items() if c.first <= d <= c.last],
+        hold=[[I[i], [float(v)] * len(c.mult) if isinstance(v, (int, float)) else [float(x) for x in v]] for i, v in c.hold.items()],
+        materials=[I[i] for i in c.materials if i in I], counted=[I[i] for i in sorted(c.counted, key=str)], mult=[float(x) for x in c.mult],
+        tutors=[[int(k), int(v)] for k, v in sorted(c.tutors.items())], xp=I["XP"], pact=pact("AddFinallyAwardExpPercent"), lost=lost,
+        pacts=list(PACT.values()), gems=[I[GEM_T1], list(PACT).index("gems")] if GEM_T1 in c.flow_factor and GEM_T1 in I else [],
+        awards=[dict(day=day, ranks=w["ranks"], fixed=w["fixed"], demon=w["demon"], grades=[[need, amounts(got)] for need, got in w["grades"]],
+                     dungeons=[[r, gate(hard), a, gate(g), free, b] for r, hard, a, g, free, b in w["dungeons"]]) for day, w in awards],
+        side=[[L[n], [x[0] for x in steps]] for n, steps in R.SIDE.items()], tp=I["TP_GROSS"], premium=I["COUNT_premium"], comm=[[int(m), I[f"COMM_{m}"]] for m, _k in c.strength.maps if f"COMM_{m}" in I], voucher=I[SHARD_VOUCHER],
+        maps=[[int(a), int(b)] for a, b in c.strength.maps], late_pools=[list(x) for x in late_pools()], class_start=c.class_start, class_line=c.strength.class_line,
+        badges=[f"badge_{i}" for i, _ in c.strength.badges], core=S.P2_CORE, trees=S.TREE_LADDERS, dungeons=S.DUNGEON_LADDERS,
+        seasons=[[int(n), int(a), int(b)] for n, (a, b) in S.SEASONS.items()])
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(out, fh)
+
+
+def from_run(c, run):
+    """A finished run as a plan of its own: the levels held each evening and what was used each day."""
+    days = sorted(run["path"])
+    at = {d: k for k, d in enumerate(days)}
+    uses = {(n, None, at[d]): x for n, v in run["used"].items() if n in c.uses for d, x in v.items() if x and d in at}
+    return dict(days=days, levels={n: [run["path"][d]["levels"][n] for d in days] for n in c.ladders}, uses=uses, budget={})
+
+
+def save(plan, path, **more):
+    """By name and server day, so it can be carried on from any later day."""
+    uses = {}
+    for (n, _r, k), x in plan["uses"].items():
+        if x > 1e-9:
+            uses.setdefault(str(plan["days"][k]), []).append([n, x])
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(dict(days=plan["days"], levels={n: list(v) for n, v in plan["levels"].items()}, uses=uses, **more), f)
+
+
+def carry(j, c):
+    """A saved plan from `c.first` on; days it does not reach keep its last levels."""
+    at = {d: k for k, d in enumerate(j["days"])}
+    days = list(range(c.first, c.last + 1))
+    near = [at[min(max(d, j["days"][0]), j["days"][-1])] for d in days]
+    levels = {}
+    for n, l in c.ladders.items():
+        v = j["levels"].get(n)
+        levels[n] = [v[k] for k in near] if v else [l.start] * len(days)       # as wanted: some ladders share what is wanted
+    uses = {}
+    for k, d in enumerate(days):
+        for n, x in j["uses"].get(str(d), []):
+            if n in c.uses:
+                uses[n, None, k] = uses.get((n, None, k), 0.0) + x
+    return dict(days=days, levels=levels, uses=uses, budget={})
+
+
+def solve_from(c, plan, cut):
+    """Play `plan` up to the evening of `cut`, then let the solver plan what comes after it. The whole as one plan."""
+    import copy
+    days = [d for d in plan["days"] if d <= cut]
+    start, have, checking = {n: l.start for n, l in c.ladders.items()}, c.have, c.checking
+    first, c.checking, c.snap_at, c.stop_day = c.first, False, frozenset([cut]), cut
+    head = dict(days=days + [c.last], levels={n: [*plan["levels"][n][:len(days)], plan["levels"][n][len(days) - 1]] if n in plan["levels"] else [start[n]] * (len(days) + 1) for n in c.ladders},
+                uses={k: x for k, x in plan["uses"].items() if k[2] < len(days)}, budget={})
+    c.exact = c.own = True                      # the days so far as they were planned, then a rough draft
+    a = c.play(head)
+    c.exact = c.own = False
+    c.stop_day, c.snap_at = 10 ** 6, frozenset()
+    fresh = dict(u0=c.u0, carry=c.carry, owed0=c.owed0, power0=c.power0, prefix=c.strength.prefix)
+    try:
+        c.start_from(cut + 1, copy.deepcopy(a["states"][cut]))
+        b = c.play(c.solve(c.play(c.spree())["path"]))
+    finally:
+        c.first, c.have, c.checking, c.strength.prefix = first, have, checking, fresh.pop("prefix")
+        for k, v in fresh.items():
+            setattr(c, k, v)
+        for n, v in start.items():
+            c.ladders[n].start = v
+        c.strength.reset()
+    used = {n: {**{d: x for d, x in a["used"].get(n, {}).items() if d <= cut}, **b["used"].get(n, {})} for n in {*a["used"], *b["used"]}}
+    return from_run(c, dict(path={**a["path"], **b["path"]}, used=used))
+
+
+class Search:
+    """The Rust playback of one account, in a folder of its own."""
+
+    def __init__(self, c):
+        if not os.path.exists(EXE):
+            raise SystemExit("build first: cargo build --release --bin year_plan  (in sim_port/rust)")
+        self.c, self.dir = c, tempfile.TemporaryDirectory(prefix="year_plan_")
+        self.model = os.path.join(self.dir.name, "model.json")
+        write_model(c, self.model)
+
+    def close(self):
+        self.dir.cleanup()
+
+    def _write(self, plan, name):
+        path = os.path.join(self.dir.name, name)
+        if len(plan["days"]) != self.c.last - self.c.first + 1:
+            raise ValueError("the search needs a plan with every day in it")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(dict(levels=[[float(x) for x in plan["levels"][n]] for n in self.c.ladders],
+                           uses=[[n, k, float(x)] for (n, _r, k), x in sorted(plan["uses"].items(), key=lambda e: e[0][2]) if x]), f)
+        return path
+
+    def _run(self, *args):
+        got = subprocess.run([EXE, *map(str, args)], capture_output=True, text=True)
+        if got.returncode:                      # once in hours it broke down for no reason found (facts.md FG106): say so, try again
+            print(f"year_plan broke down and is run again: {got.stderr[-600:]}", file=sys.stderr, flush=True)
+            got = subprocess.run([EXE, *map(str, args)], capture_output=True, text=True)
+        if got.returncode:
+            raise RuntimeError(f"year_plan ended with code {got.returncode:#x}: {got.stderr[-2000:]}")
+        return got.stderr
+
+    def play(self, plan):
+        """[(Power, levels)] per day, and what the program said."""
+        out = os.path.join(self.dir.name, "played.json")
+        said = self._run("play", self.model, self._write(plan, "play.json"), out)
+        with open(out, encoding="utf-8") as f:
+            return [(p, dict(zip(self.c.ladders, lv))) for p, lv in json.load(f)], said
+
+    def better(self, plan, seconds, threads, seed=1, undo=0.0, items=()):
+        """The best plan found by editing `plan` for so many seconds; with `undo`, edits that gain nothing are taken back.
+        With `items`, only what they pay for is edited."""
+        out = os.path.join(self.dir.name, "better.json")
+        said = self._run("search", self.model, self._write(plan, "start.json"), out, seconds, threads, seed, undo, ",".join(map(str, items)))
+        return self._read(out, plan["days"]), said
+
+    def one(self, plan, threads, seconds, say, **more):
+        """The plan worked out as one whole (one_plan.py), again and again from what was really played, until it gets no better."""
+        from . import one_plan
+        S.Strength.rest()                       # the fights are over for now, and the memory is needed
+        best, _score = one_plan.improve(EXE, self.dir.name, self.model, self._write(plan, "start.json"), threads, seconds, say, **more)
+        return self._read(best, plan["days"])
+
+    def _read(self, path, days):
+        with open(path, encoding="utf-8") as f:
+            j = json.load(f)
+        uses = {}
+        for n, k, x in j["uses"]:
+            uses[n, None, k] = uses.get((n, None, k), 0.0) + x
+        return dict(days=list(days), levels=dict(zip(self.c.ladders, j["levels"])), uses=uses, budget={})

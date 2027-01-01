@@ -128,3 +128,14 @@ plans/**/*.log
 plans/**/*.bak
 plans/**/*.csv
 plans/**/sorcerer*.txt
+
+# Old planner programs and generated pictures: this computer only
+plans/**/*.exe
+plans/**/*.npz
+scripts/hub_design/out_full/
+scripts/hub_design/out_try/
+scripts/hub_design/n_ev.txt
+scripts/hub_design/n_up.txt
+
+# What the planner runs on, ready made: needed on a computer without the game database
+!plans/current/*.json
