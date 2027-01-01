@@ -91,7 +91,7 @@ class Component extends DCLogic {
   tap(pid, n) { if (val((this.state.done[pid] || {})[n]) < 10) this.addTo(pid, n, 1); else this.setState({ nd: n }); }
   // stats of a pet: level stats, plus the points, times what its place counts for
   points(pid, m) { const p = P[pid], k = [1, 1.1, 1.2][p.q], r = Array(14).fill(0); Object.keys(m).forEach(n => { const l = val(m[n]); if (l) D.st.pats[D.st.idx[p.t][n]][l - 1].forEach((v, i) => { r[i] += v * k; }); }); return r; }
-  stats(pid, lv, m, share) { const raw = D.st.base[P[pid].q][Math.min(250, Math.max(1, lv)) - 1], a = this.points(pid, m); return raw.map((v, i) => (v * (1 + a[4 + i]) + a[i]) * share).concat(a.slice(8).map(v => v * share * 100)); }
+  stats(pid, lv, m, share) { const raw = D.st.base[P[pid].q][Math.min(250, Math.max(1, lv)) - 1], a = this.points(pid, m); return raw.map((v, i) => (v + a[i]) * (1 + a[4 + i]) * share).concat(a.slice(8).map(v => v * share * 100)); }
   // what changes when this pet becomes your main: [kills faster %, lasts longer %]. Same level for both, because levels stay with the place
   swap(pid, k) {
     const s = this.state, L = this.lineup(), M = L[0]; if (!M || M === pid) return null;

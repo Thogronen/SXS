@@ -15,10 +15,10 @@ Needs both programs: `cargo build --release --bin strength --bin year_plan` in `
   limited purchases and runs in whole ones, upgrades in levels. An update may carry `done` in the same form, always the whole list from day 1 on; what is
   missing there was not done (today: only what is checked counts). `marks` compares it with what was taken as done, `remark` gives the price back, takes the goods
   and frees the limit, `due` wants it again. A reported `inventory` or level wins. Without `done` everything planned counts as done.
-- A new plan (`--new`): `draft` plans all seasons one by one with the solver, then `window` searches each season again with the two after it (`AHEAD`; also
-  season 1, user 2026-12-30: strong over the whole plan is the goal, the community chart is a reference). What it finds is kept only if the plan over all days
-  scores better with every fight won. Saved after each season (`stage`); the same command without `--new` goes on where it was cut off.
-  `--start-from <plan>` begins with a saved plan instead of a draft; `--fresh-starts` also plans every stretch of seasons from nothing (slow, never won: FG129).
+- The plan looks one season past the tables: season 7 is played a second time on days 619 to 719 (`stand_in.py`, FG178). Those days count when a plan is judged and are never shown (`REAL_LAST`).
+- A new plan (`--new`): `draft` plans all seasons one by one with the solver; `by_season` then works out every season with the next one behind it, `SEASON_STEPS` steps each, plays the whole plan with every fight won and keeps what is better so (saved after every season; the first season that does not gain ends this part); then all days are worked out together (`planner/yplay/lp.rs`, `year_plan.exe whole`), step by step: pieces that
+  move up to 14, 7 and 3 days side by side, the best one kept, every fight fought, then the next step (facts FG163). Saved after each step (`stage` 0 until it is
+  done); the same command without `--new` goes on where it was cut off. `--start-from <plan>` begins with a saved plan instead of a draft. `--seconds`: no new step after that.
 - Fights are played on `--threads` engines side by side (`Strength.side_by_side`); the answers are those of one engine.
 
 ## How it works
@@ -30,6 +30,10 @@ Needs both programs: `cargo build --release --bin strength --bin year_plan` in `
 4. `sim_port\rust\src\bin\year_plan.rs` improves the plan by edits, each judged by `planner\yplay.rs`, a copy of `play()` in Rust.
    `python scripts\year_parity.py [plan.json]` shows the two are equal: **run it after any change to `play()` or `yplay.rs`.**
 5. `year_calc\search.py` holds the plan file format, the hand-over to Rust and the step from one season to the next.
+
+6. `year_calc\slots.py` `by_slot()` cuts every level of gear (5), skill (8), relic (20) and their Season Levels into one step a slot, after the
+   account is built. Such a ladder counts slots: level 12 with 2 of 5 pieces at 13 is 62. The engines are asked `12.2` for that. The slots ahead are those
+   that add the most Power. Saved plans without `slots` are converted by `search.read()`; always load a plan with it.
 
 A name in `c.uses` must not depend on how many days are planned, or saved plans lose the entry (the Guild Shop did, FG086).
 

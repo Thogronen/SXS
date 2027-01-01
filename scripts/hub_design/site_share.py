@@ -1,7 +1,7 @@
 """Website only: how each page joins the shared memory in me.js. The text runs at the end of the page's own script, so it can use the page's tables (P, D, RKOF ...).
 Pages where you set what is yours (profile, relics, pets, spell book, gear) follow your island, class and fight and change them too; pages you only look around on (map, companions, tier list, prayer) open on them."""
 import json, re, sqlite3
-import released, goals, newstart
+import released, goals, newstart, timers
 import p_setup as PS, p_pets3 as P3, p_growth, p_chest, p_event
 START = [1, 3, 6, 10, 16, 24]
 PETS = {P3.PETS[n]['id']: START[c] + PS.XP[n][0] for n, c in PS.OWN.items()}      # rarity and stars of the example pets, one number like on the profile
@@ -61,14 +61,15 @@ JS = {
       if (ch.length || dn.length || lv.length || ln) ME.save(u => { ch.forEach(x => { const m = mb(x); if (m == null) { u.has['p' + x] = 0; delete u.sk['s' + x]; } else { u.sk['s' + x] = m; if (x in MK0 && !ME.own()) delete u.has['p' + x]; else u.has['p' + x] = 1; } }); dn.forEach(x => { const n = pages(P[x].t, s.done[x]); u.sk['p' + x] = n; }); lv.forEach(j => { u.sl['p' + j] = +s.lv[j]; }); if (ln && s.line.length === 4) ME.wear(u, 'p', s.line); }); } }); }""",
     'skills': """
 { const L2C = [0, 1, 3, 2]; ME.join(Component, { on: ['view', 'skills'],      // the spell book's classes run Sorcerer, Sage, Duelist, Knight
-    read(s, how) { const v = ME.view(), no = LSN(), on = ONS().map(l => l.map(x => no.includes(x) ? 0 : x)), o = how === 'first' && s.v === 1 ? {} : { i: v.isl, l: L2C[v.isl ? v.cls : v.cls < 2 ? 0 : 2] };\n      // the book opens on the fight picked elsewhere (its tabs: 1 packs, 2 bosses, 3 events, 4 Arena); Overall and 4v4 are its own\n      if (v.f !== this.__vf) { if (how !== 'first' || s.v !== 1) o.f = [2, 1, 3, 4][v.f]; this.__vf = v.f; } return ME.diff(s, { ...o, no, on, mk: load('sxs.skills.rank', v => v && typeof v === 'object', {}) }); },
+    read(s, how) { const v = ME.view(), no = LSN(), on = ONS().map(l => l.map(x => no.includes(x) ? 0 : x)), o = how === 'first' && (s.v === 1 || s.ed) ? {} : { i: v.isl, l: L2C[v.isl ? v.cls : v.cls < 2 ? 0 : 2] };\n      // the book opens on the fight picked elsewhere (its tabs: 1 packs, 2 bosses, 3 events, 4 Arena); Overall and 4v4 are its own\n      if (v.f !== this.__vf) { if (how !== 'first' || s.v !== 1 && !s.ed) o.f = [2, 1, 3, 4][v.f]; this.__vf = v.f; } return ME.diff(s, { ...o, no, on, mk: load('sxs.skills.rank', v => v && typeof v === 'object', {}) }); },
     write(a, s) { if (a.i !== s.i || a.l !== s.l) ME.look({ isl: s.i, cls: L2C[s.l] });\n      const f = [undefined, 1, 0, 2, 3][s.f]; if (a.f !== s.f && f !== undefined) { this.__vf = f === 3 && !s.i ? 0 : f; ME.look({ f }); }
       if (a.on !== s.on && String(a.on[s.l]) !== String(s.on[s.l])) { const v = ME.view(), k = ME.key({ ...v, isl: s.i, cls: L2C[s.l] }), m = ME.J('sxs.skills.mine', {}), n = s.on[s.l]; ME.put('sxs.skills.mine', { ...m, [k]: [n.slice(0, 4), n.slice(4)] }); } } }); }""",
     'tier-list': "ME.join(Component, { on: ['view'], read(s) { return ME.diff(s, { i: ME.view().isl }); } });",
     'prayer': "ME.join(Component, { on: ['view'], read(s) { const v = ME.view(); return s.busy || s.res ? {} : ME.diff(s, { i: v.isl, l: [0, 1, 3, 2][v.cls] }); } });",
-    'map': """{ const KEEPS = ['show', 'open', 'aim', 'pick', 'bag', 'eat', 'own', 'grp', 'want', 'fav', 'marks', 'used', 'col'], T = () => new Date().toDateString(), sum = e => { const t = { ATK: 0, DEF: 0, HP: 0, SPD: 0 }; D.dish.forEach(d => Object.entries(d.v).forEach(([k, v]) => { t[k] += v * gain(e[d.id] || 0); })); return t; };
-  ME.join(Component, { on: ['view', 'map', 'pw', 'start', 'setup', 'bag'], read(s, how) { const vi = ME.view().isl, go = how === 'first' || vi !== this.vi0; this.vi0 = vi; if (how === 'first') { this.eat0 = s.eat; setTimeout(() => ME.freshPw(), 0); } const o = ME.J('sxs.map', {}), k = {}; KEEPS.forEach(x => { if (o[x] && (o.day === T() || x !== 'marks' && x !== 'used' && x !== 'col')) k[x] = o[x]; }); return ME.diff(s, { ...k, ...(go ? { isl: vi } : {}), rb: hhave(), meK: ME.level() + '|' + ME.pw() }); },
-    write(a, s) { if (a.rb !== s.rb) ME.count(s.rb); if (KEEPS.some(k => a[k] !== s[k])) ME.put('sxs.map', { ...ME.J('sxs.map', {}), isl: s.isl, day: T(), ...Object.fromEntries(KEEPS.map(k => [k, s[k]])) });
+    'map': """{ const AREAS = @AREAS, vals0 = Component.prototype.renderVals; Component.prototype.renderVals = function () { const V = vals0.call(this); V.byPw = () => { this.mark(); const i = this.state.isl, o = ME.byPower(AREAS, i); this.setState(s => ({ open: s.open.map((x, j) => j === i ? o : x), puff: [] })); }; return V; };
+  const KEEPS = ['show', 'aim', 'pick', 'bag', 'eat', 'own', 'grp', 'want', 'fav', 'marks', 'used', 'col'], T = () => new Date().toDateString(), sum = e => { const t = { ATK: 0, DEF: 0, HP: 0, SPD: 0 }; D.dish.forEach(d => Object.entries(d.v).forEach(([k, v]) => { t[k] += v * gain(e[d.id] || 0); })); return t; };
+  ME.join(Component, { on: ['view', 'map', 'pw', 'start', 'setup', 'bag'], read(s, how) { const vi = ME.view().isl, go = how === 'first' || vi !== this.vi0; this.vi0 = vi; if (how === 'first') { this.eat0 = s.eat; setTimeout(() => ME.freshPw(), 0); } const o = ME.J('sxs.map', {}), k = {}; KEEPS.forEach(x => { if (o[x] && (o.day === T() || x !== 'marks' && x !== 'used' && x !== 'col')) k[x] = o[x]; }); return ME.diff(s, { ...k, open: ME.areas(AREAS), ...(go ? { isl: vi } : {}), rb: hhave(), meK: ME.level() + '|' + ME.pw() }); },
+    write(a, s) { if (a.open !== s.open) s.open.forEach((o, i) => { if (o !== a.open[i]) ME.setAreas(AREAS, i, o); }); if (a.rb !== s.rb) ME.count(s.rb); if (KEEPS.some(k => a[k] !== s[k])) ME.put('sxs.map', { ...ME.J('sxs.map', {}), isl: s.isl, day: T(), ...Object.fromEntries(KEEPS.map(k => [k, s[k]])) });
       if (a.eat !== s.eat) { const x = sum(this.eat0), y = sum(s.eat); ME.put('sxs.adds', { ...ME.J('sxs.adds', {}), dish: Object.fromEntries(Object.keys(y).map(k => [k, y[k] - x[k]])) }); } } }); }""",
     'companions': """{ const give = Component.prototype.give, vals = Component.prototype.renderVals, adds = s => ISL.map((_, j) => { const t = Array(14).fill(0); for (const id in s.lv) { const p = C0[id]; if (!p || p.m > j) continue; const e = exLv(id, j), l = j > s.isl ? Math.max(e, s.lv[id]) : s.lv[id]; CUM[p.cv][l].forEach((v, k) => { t[k] += v - CUM[p.cv][e][k]; }); } return t; });
   // a gift you gave leaves the storage chest; Undo puts it back
@@ -76,10 +77,11 @@ JS = {
   Component.prototype.renderVals = function () { const V = vals.call(this), go = V.ungo; V.ungo = () => { if (this.state.undo) { ME.back(this.gave); this.gave = null; } go(); }; return V; };
   ME.join(Component, { on: ['view', 'people', 'bag'], read(s) { const v = ME.view(), p = ME.J('sxs.people', {}); return ME.diff(s, { isl: v.isl, cls: v.cls, bagn: ME.J('sxs.bag', {}), ...(p.lv ? { lv: p.lv, xp: p.xp || {}, jr: p.jr || {} } : {}) }); },
   write(a, s) { if (a.lv !== s.lv || a.xp !== s.xp || a.jr !== s.jr) ME.put('sxs.people', { lv: s.lv, xp: s.xp, jr: s.jr }); if (a.lv !== s.lv) ME.put('sxs.adds', { ...ME.J('sxs.adds', {}), people: adds(s) }); } }); }""",
-    'event': """{ const earn = Component.prototype.earn; Component.prototype.earn = function () { return earn.call(this) - (this.state.day.b ? 50 : 0); };
-  Component.prototype.tick = function (k, i) { ME.quest(k, i, !this.state[k][i]); };      // ticks the same task on the home; the Crests go to your count
-  ME.join(Component, { on: ['event', 'bag'], read(s) { const e = ME.event(); return ME.diff(s, { have: ME.have(3006), once: e.once, list: e.list || s.list, lv: e.lv, day: e.day }); },
-    write(a, s) { if (a.have !== s.have) ME.count({ 3006: s.have }); if (a.list !== s.list || a.lv !== s.lv) ME.put('sxs.event', { ...ME.event(), list: s.list, lv: s.lv }); } }); }""",
+    'event': """{ const FIGHT = D.daily.length - 1, day = d => { const { b, ...r } = d; return b ? { ...r, [FIGHT]: 1 } : r; };      // the Gold Mimic is 'b' in the shared ticks
+  Component.prototype.tick = function (k, i) { ME.quest(k, k === 'day' && i === FIGHT ? 'b' : i, !this.state[k][i]); };      // ticks the same task on the home; the Crests go to your count
+  const KEEP = ['got', 'paid', 'star', 'lv', 'bash'];
+  ME.join(Component, { on: ['event', 'bag'], read(s) { const e = ME.event(); return ME.diff(s, { have: ME.have(3006), once: e.once, day: day(e.day), got: e.got || {}, paid: e.paid || {}, star: e.star || [], lv: e.lv, bash: e.bash || 0 }); },
+    write(a, s) { if (a.have !== s.have) ME.count({ 3006: s.have }); if (KEEP.some(k => a[k] !== s[k])) ME.put('sxs.event', { ...ME.event(), ...Object.fromEntries(KEEP.map(k => [k, s[k]])) }); } }); }""",
     'storage': """{ const P = Component.prototype, build = P.build, draw = P.draw, set = P.set, RK = @RANKS, T0 = T.map(t => ({ g: t.g, m: t.m, b: t.b, w: t.w }));
   const save = () => { const o = {}; T.forEach(t => { if (t.n !== ME.have(t.id)) o[t.id] = t.n; }); ME.count(o); };
   // your counts, and what the next rank costs: you ranked up on the home, then the one after it counts here
@@ -104,8 +106,10 @@ JS['index'] = JS['profile'] = """
   Component.prototype.gvals = function (...a) { const V = gvals.apply(this, a); V.gsteps = V.gsteps.map(x => ({ ...x, it: x.it.map(i => { const m = /^([\\d,]+) (.+)$/.exec(i.t), id = m && ME.NAMES[m[2]]; return id ? { ...i, n: m[2], t: TH(ME.have(id)) + ' / ' + m[1] } : i; }) })); return V; };
   // ranking up uses its items; Undo gives back exactly what it took. Kept under the rank, so two open pages never pay twice
   const pay = (p, n) => { const L = ME.J('sxs.paid', {}); for (let r = p; r < n; r++) if (RK[r] && !L[r]) { L[r] = {}; ME.put('sxs.paid', L); L[r] = ME.take(RK[r].it); ME.put('sxs.paid', L); } for (let r = p - 1; r >= n; r--) if (L[r]) { const t = L[r]; delete L[r]; ME.put('sxs.paid', L); ME.back(t); } };
-  ME.join(Component, { on: ['view', 'bag', 'adds', 'start'], read(s, how) { if (how === 'first') ME.look({ cru: CRU(this) }); const v = ME.view(); return ME.diff(s, { bagn: ME.J('sxs.bag', {}), lvn: ME.J('sxs.start', {}), adds: ME.J('sxs.adds', null), isl: v.isl, cls: v.cls, f: v.f, ev: v.ev, sel: v.isl !== s.isl || v.cls !== s.cls ? '' : s.sel }); },
-    write(a, s) { if (['isl', 'cls', 'f', 'ev', 'srv'].some(k => a[k] !== s[k])) ME.look({ isl: s.isl, cls: s.cls, f: s.f, ev: s.ev, cru: CRU(this) });
+  @TIMERS
+  const LEAD = () => { const o = ME.areas(AREAS); let n = 0; while (n < NUMBERED.length && o[NUMBERED[n][0]][NUMBERED[n][1]]) n++; return n; };      // numbered areas open one after the other: the goals go on from there
+  ME.join(Component, { on: ['view', 'bag', 'adds', 'start', 'map', 'pw', 'ct', 'statues'], read(s, how) { if (how === 'first') ME.look({ cru: CRU(this) }); const ld = LEAD(); const v = ME.view(); return ME.diff(s, { bagn: ME.J('sxs.bag', {}), stu: STGET(), ct: ME.J('sxs.ct', {}), ...(ld > s.gl.m ? { gl: { ...s.gl, m: ld } } : {}), lvn: ME.J('sxs.start', {}), adds: ME.J('sxs.adds', null), isl: v.isl, cls: v.cls, f: v.f, ev: v.ev, sel: v.isl !== s.isl || v.cls !== s.cls ? '' : s.sel }); },
+    write(a, s) { if (a.ct !== s.ct) ME.put('sxs.ct', s.ct); if (['isl', 'cls', 'f', 'ev', 'srv'].some(k => a[k] !== s[k])) ME.look({ isl: s.isl, cls: s.cls, f: s.f, ev: s.ev, cru: CRU(this) });
       if (a.got !== s.got) Object.keys({ ...a.got, ...s.got }).forEach(k => { if (!!a.got[k] !== !!s.got[k]) ME.home(k, !!s.got[k]); });
       if (at(a) !== at(s)) pay(at(a), at(s));
       if (a.mine !== s.mine && this.key(a) === this.key(s)) { const l = SL[s.isl ? s.cls : s.cls < 2 ? 0 : 2], n = this.want(s).flat(); if (n.length === 8) { ME.put('sxs.skills.on', { ...ME.J('sxs.skills.on', {}), [l]: n }); ME.tell('skills'); } } } }); }"""
@@ -113,16 +117,15 @@ JS['recipes'] = JS['gather'] = JS['map']
 
 
 def join(html, page):
-    html = newstart.apply(html, page)
+    html = timers.apply(newstart.apply(html, page), page)
     js = JS.get(page)
     if not js: return html
-    js = js.replace('@STATS', newstart.STATS.strip()).replace('@RANKS', json.dumps(ranks(), ensure_ascii=False))
+    js = js.replace('@TIMERS', timers.JS.strip()).replace('@AREAS', json.dumps(timers.areas()[0], separators=(',', ':'))).replace('@STATS', newstart.STATS.strip()).replace('@RANKS', json.dumps(ranks(), ensure_ascii=False))
     def once(a, b):
         nonlocal html
-        if html.count(a) != 1: raise SystemExit(f'{page}: {html.count(a)} times: {a[:60]}')
+        if html.count(a) < 1 or '/*resp*/' not in html and html.count(a) != 1: raise SystemExit(f'{page}: {html.count(a)} times: {a[:60]}')
         html = html.replace(a, b)
     if page == 'companions': once('this.give(pick, v * 1.25)', 'this.give(pick, v * 1.25, id)'); once("t: `Gave ${p.n} 1 ${n}`", "t: `Gave ${p.n} 1 ${n}` + (window.ME.have(id) ? `, you have ${F(window.ME.have(id))}` : '')")
-    if page in ('index', 'profile'): once("if (localStorage.getItem('sxs.mine') !== '1') return null; ", '')      # the map is kept here for everyone
     a = html.rindex('class Component extends '); b = html.index('</script>', a)
     if page == 'pets': js = js.replace('@PETS', json.dumps(PETS)).replace('@LV0', json.dumps(first()))
     return html[:b] + '(ME => {' + js.strip() + '})(window.ME);\n' + html[b:]      # window.ME: the map has a ME of its own

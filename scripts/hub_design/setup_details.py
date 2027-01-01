@@ -33,7 +33,6 @@ def hit(sid, lv, rk):
     """Damage, heal or nothing: [(what, share of what, fixed)]"""
     e, ve = B.q('select EcEntityId,ViewPropEntities from TbSkillInfo where ClassId=?', sid)[0]; q = lambda x: B.q('select PropFactors,RankPropId from TbEntityProp where EntityId=?', x)
     f = next((r for r in map(q, [e, *json.loads(ve or '[]')]) if r and ('SkillAttack1' in r[0][0] or 'SkillCure' in r[0][0] or 'Shield' in r[0][0])), None)
-    if not f and sid == 10036: f = [(json.dumps(dict(SkillAttack1=1e4 * B.WIND_WAVE, SkillFixedAttack1=1e4 * B.WIND_WAVE)), 2010)]      # share measured in the game's own text
     if not f: return []
     f, rp = json.loads(f[0][0]), f[0][1]; rank = C.get((str(rp), str(rk)), {}); lp = C.get(('1801' if rp in (2010, 3000) else '1901', str(lv)), {}); o = []
     for a, fx, w, by in [(f'SkillAttack{i}', f'SkillFixedAttack{i}', 'Damage per hit' if i == 1 else 'Last hit', 'ATK') for i in (1, 2)] + [('SkillCureByHp', 'SkillFixedCure', 'Heals', 'HP'), ('SkillCureByAttack', 'SkillFixedCure', 'Heals', 'ATK'), ('ShieldByDefence', 'SkillFixedShield', 'Shield', 'DEF')]:
@@ -59,10 +58,11 @@ for s, (q, n, lv) in S.XCH.items():
     def cv(rk, l=lv): return {p: C[(str(lpid[s]), str(l))].get(p, 0) * C.get((str(rp), str(rk)), {}).get(p, 1e4) / 1e4 * f / 1e4 * C.get((str(rf), str(rk)), {}).get(p, 1e4) / 1e4 for p, f in fac.items()}
     if not fac: charm[s] = skill(s, q, n, lv); continue
     p = next(iter(fac)); pv = p + 'Value'
-    if pv in fac:      # Crit Rate and Block Rate: points, turned into a share by the base of an Elite of your level (facts CS004)
-        cv0 = cv; cv = lambda rk, l=lv: {p: cv0(rk, l)[pv] / C[('3', str(LV))]['Base' + pv] * 1e4}
+    F = fmt
+    if pv in fac:      # Crit Rate and Block Rate points, shown as the game gives them
+        cv0 = cv; cv = lambda rk, l=lv: {p: cv0(rk, l)[pv]}; F = lambda _, v: format(int(v + 1e-6), ',')
     names = lambda x: next((S.RARITY[i], x - START[i]) for i in range(5, -1, -1) if x >= START[i]); a, k = names(r + 1)
-    charm[s] = dict(now=[[NAME[p], '+' + fmt(p, cv(r)[p])]], up=[[f'{a}, {k} star' + ('s' if k != 1 else '') if k else a, '+' + fmt(p, cv(r + 1)[p])]] + [[S.RARITY[i], '+' + fmt(p, cv(START[i])[p])] for i in range(q + 1, 6) if START[i] != r + 1])
+    charm[s] = dict(now=[[NAME[p], '+' + F(p, cv(r)[p])]], up=[[f'{a}, {k} star' + ('s' if k != 1 else '') if k else a, '+' + F(p, cv(r + 1)[p])]] + [[S.RARITY[i], '+' + F(p, cv(START[i])[p])] for i in range(q + 1, 6) if START[i] != r + 1])
 rel = {}
 for r in S.RELICS:
     lp, a, b, sc = B.q('select LevelPropId,LevelPropTypes,StarPropTypes,StarScalePropId from TbTreasureInfo where ClassId=?', r)[0]; lv, st = S.STARS_OF[r]; ids = json.loads(lp)
@@ -76,6 +76,6 @@ for n in S.OWN:
     pts = [0] * 14      # the first aptitude page done: as far as an Elite can go (facts PT050)
     for nd, v0 in pm.tree(x['t'] + 1 + 3 * x['q'], range(1, 2)).items():
         pts = [y0 + z0 * (1, 1.1, 1.2)[x['q']] for y0, z0 in zip(pts, PST['pats'][PST['idx'][str(x['t'])][str(nd)]][-1])]
-    pet[p['id']] = dict(now=[[w, format(round(z * (1 + pts[4 + i]) + pts[i]), ',')] for i, (w, z) in enumerate(zip(('HP', 'ATK', 'DEF', 'SPD'), base[x['q']][lv - 1]))] + [[NAME[e], f'{pts[8 + i] * 100:.1f}%'] for i, e in enumerate(PST['ex']) if pts[8 + i]], sk=skill(16000 + p['id'] - 1600, S.OWN[n], st, lv))
+    pet[p['id']] = dict(now=[[w, format(int((z + pts[i]) * (1 + pts[4 + i]) + 1e-6), ',')] for i, (w, z) in enumerate(zip(('HP', 'ATK', 'DEF', 'SPD'), base[x['q']][lv - 1]))] + [[NAME[e], f'{pts[8 + i] * 100:.1f}%'] for i, e in enumerate(PST['ex']) if pts[8 + i]], sk=skill(16000 + p['id'] - 1600, S.OWN[n], st, lv))
 json.dump(dict(gear=gear, tech=tech, charm=charm, rel=rel, pet=pet), open(os.path.join(HERE, 'setup_details.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 for k, v in dict(gear=gear, tech=tech, charm=charm, rel=rel, pet=pet).items(): print(k, len(v), json.dumps(list(v.items())[:4], ensure_ascii=False)[:1500])

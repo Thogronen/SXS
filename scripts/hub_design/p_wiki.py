@@ -2,7 +2,7 @@
 Everything is one "thing" with a card: what it is, its facts, and the things it belongs with, all clickable both ways. Topic pages only list things. Islands, then their regions.
 Reads only released data: data/wiki/public, wiki_links.py (released tables) and map_data.json. Only things with in-game text. The boards hold everything they list."""
 import collections, csv, datetime, hashlib, json, os, re
-import p_setup as S, p_one as ONE, p_shrine, released, wiki_links as W, wiki_scaling as SC
+import p_setup as S, p_one as ONE, p_shrine, released, wiki_links as W, wiki_scaling as SC, game_sources, wiki_news
 from p_relics3 import HOME
 from p_cabinet import F1, F2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); PUB = os.path.join(ROOT, 'data', 'wiki', 'public')
@@ -39,8 +39,11 @@ def sheet(ids):
         if not box: continue
         a = a.crop(box); z = (CELL - 4) / max(a.size); a = a.resize((max(1, round(a.width * z)), max(1, round(a.height * z))), Image.LANCZOS); im.alpha_composite(a, (k % COLS * CELL + (CELL - a.width) // 2, k // COLS * CELL + (CELL - a.height) // 2))
     flat = f'wiki_sheet_{hashlib.sha256(im.tobytes()).hexdigest()[:8]}.webp'; o = os.path.join(ONE.SPRITES, flat)
-    if not os.path.exists(o): im.save(o, quality=70, alpha_quality=75, method=6)
-    return [ONE.url(flat), COLS, im.height // CELL]
+    if not os.path.exists(o):          # the day and night pages are built side by side: never leave a half written sheet to be read
+        t = f'{o}.{os.getpid()}'; im.save(t, 'WEBP', quality=70, alpha_quality=75, method=6)
+        try: os.replace(t, o)
+        except PermissionError: os.remove(t)
+    import strips; u, per = strips.cut(flat, im.height // CELL, 4); return [u, COLS, per]
 
 
 PICS = []      # the picture file behind each cell of the sheet
@@ -119,7 +122,7 @@ def data():
         if l['rel'] == 'drops_in' and l['to'] in idx: link(idx[l['from']], 'Drops in', idx[l['to']], 'Relics that drop here')
 
     # gear: one thing per name; where it drops says which island it belongs to
-    att = lambda i: con.execute('select Type, Desc_en from TbEquipAttributeInfo where Id=?', (i,)).fetchone()
+    att = lambda i: ('', W.text(f'equip_attributes_{i}_desc'))          # the key the game itself uses (LanguageUtils)
     def bonus(i):
         p = con.execute('select Props from TbEquipAttributesPropsInfo where Id=?', (i,)).fetchone()
         if p: return ', '.join(f'{a} {b}' for a, b in props(p[0]))
@@ -129,14 +132,14 @@ def data():
             for n, x in enumerate(json.loads(s[1] or '[]'), 1):
                 v = x['Values'][0]; t = t.replace('{PropValue%d}' % n, f'{v}' if abs(v) < 100 else pct(v))
         return ' '.join(re.sub(r'\s*\{[^}]*\}', '', t).split()).replace('up to time(s)', 'a limited number of times').replace('up to 1 time(s)', 'once').replace('up to 1 times', 'once')
-    suits = {s: (n, json.loads(a)) for s, n, a in con.execute('select SuitId, SuitName_en, SuitAttributes from TbEquipSuitInfo')}; info = {r[0]: r[1:] for r in con.execute('select ClassId, Level, SuitId, MainPropType, SecPropTypes from TbEquipInfo')}
+    suits = {s: (W.text(f'equip_suit_{s}') or n, json.loads(a)) for s, n, a in con.execute('select SuitId, SuitName_en, SuitAttributes from TbEquipSuitInfo') if W.text(f'equip_suit_{s}') or n}; info = {r[0]: r[1:] for r in con.execute('select ClassId, Level, SuitId, MainPropType, SecPropTypes from TbEquipInfo')}
     found = W.gear_found({num(e['key']) for e in of('gear')}); main_stat = W.gear_stats(); G = collections.OrderedDict(); gshard = [basic(e, 'gear', 'Gear shard') for e in of('gear_shard')]
     for e in of('gear'):
         i = num(e['key'])
         if i in info and ty.get(i) in SLOT: G.setdefault((e['name'], ty[i], max(info[i][0], 0)), []).append((Q[e['quality']], i, e))
     gear, gsets, glv = [], [], {}
     for (n, kind, lv), l in G.items():
-        l.sort(key=lambda x: x[0]); ids = [x[1] for x in l]; isl = {next(k for k, c in enumerate(caps) if lv <= c)} if lv > 3 else set().union(*(set().union(*found[i].values()) if i in found else set() for i in ids)); where = {p for i in ids for p in found.get(i, ())} | {p for i in ids for p in W._direct.get(i, ())}
+        l.sort(key=lambda x: x[0]); ids = [x[1] for x in l]; isl = {k for k, c in enumerate(caps) if lv <= c and (not k or lv > caps[k - 1])} if lv > 3 else set().union(*(set().union(*found[i].values()) if i in found else set() for i in ids)); where = {p for i in ids for p in found.get(i, ())} | {p for i in ids for p in W._direct.get(i, ())}
         isl = sorted(isl); top = lv if lv > 3 else caps[isl[-1]] if isl else 0; _, suit, mp, sec = info[ids[-1]]; val = [main_stat(i, top) for i in (ids[0], ids[-1])] if top else [None]; tl = ty[ids[0]]
         show = lambda v: f'{v:,}' if 'Percent' not in mp else pct(v); num2 = '' if None in val else show(val[0]) if val[0] == val[1] else f'{show(val[0])} to {show(val[1])}'
         g = add(f'gear:{n}/{kind}/{lv}', 'gear', {'Clothes': 'Armor', 'Boot': 'Boots'}.get(tl, tl), n, ip(ids[-1]), max(x[0] for x in l), f=[['Slot', SLOTS[SLOTS.index(SLOT[kind])] if SLOT[kind] != {'Clothes': 'Armor', 'Boot': 'Boots'}.get(tl, tl) else ''], ['Level', lv if lv > 0 else ''],
@@ -165,8 +168,8 @@ def data():
     merge = [[r, c, m, rate / 100 if hi else 100, miss + 1 if hi and rate < 10000 else 0] for r, c, m, hi, rate, miss in con.execute('select Rank, RequireCount, NeedMaterialRank, IsHighRankMerge, BaseRate, PercentMininum from TbGemMergeInfo order by Rank')]
 
     # skills, and the effects they name: the game's own glossary
-    theirs = [(m, W.monster_skills(used)) for m, used in hunters]; terms = {}
-    ids = {num(e['key']) for e in of('skill')}; SK, FX = W.skills(ids | {s for _, l in theirs for s, _ in l}); tech, charm = [], []; fx = [add('fx:' + n, 'skills', 'Effect', n, None, u=w) for n, w in sorted(FX.items())]
+    terms = {}
+    ids = {num(e['key']) for e in of('skill')}; SK, FX = W.skills(ids); tech, charm = [], []; fx = [add('fx:' + n, 'skills', 'Effect', n, None, u=w) for n, w in sorted(FX.items())]
     for e in of('skill'):
         i = num(e['key']); k = SK.get(i, {}); el = re.search(r'\b(Fire|Water|Wind|Light|Dark|Physical) (?:\w+ )?DMG', e.get('use', '')); act = ty.get(i) == 'ActiveSkill'
         if ty.get(i) not in ('ActiveSkill', 'PassiveSkill'): continue
@@ -175,20 +178,6 @@ def data():
         for f in k.get('fx', []): link(s, None, idx['fx:' + f], 'Skills that use it')
         w = W.linked(i, terms)
         if w and '{' not in w: T[s]['u'] = tidy(w, names)
-    # what a monster does in the fight: the game's own icon, name and words for each of its skills (kept once, shared)
-    sks, at_sk, art = [], {}, {}
-    for m, l in theirs:
-        said = []
-        for s, passive in l:
-            n, w = W.text(f'item_{s}_name'), W.linked(s, terms); k = SK.get(s, {}); w = w and tidy(w, names)
-            if not n or not w or '{' in w: continue
-            raw = (con.execute('select RawIcon from TbItemInfo where ClassId=?', (s,)).fetchone() or [None])[0]
-            if raw and raw not in art: art[raw] = pic(f'items/{s}.png')
-            row = (n, w, art.get(raw), 'Passive' if passive else f'{k["cd"]} turn' + 's' * (k['cd'] > 1) if k.get('cd') else '')
-            if row not in at_sk: at_sk[row] = len(sks); sks.append(row)
-            if at_sk[row] not in said: said.append(at_sk[row])
-            for f in k.get('fx', []): link(m, None, idx['fx:' + f], 'Monsters that use it')
-        if said: T[m]['x']['sk'] = said
     pets = []
     for e in of('pet'):
         t = words(e); m = re.match(r'(DPS|Tank|Support|Control)\s+', t); pets.append(add(e['key'], 'pets', 'Pet', e['name'], ip(num(e['key'])), Q[e['quality']], t[m.end():] if m else t, f=[['Role', m[1] if m else '']], r=m[1] if m else ''))
@@ -251,6 +240,11 @@ def data():
         if f'item:{i}' in idx: fact(idx[f'item:{i}'], 'Needed for ranks', ', '.join(f'{r} ({n:,})' for r, n in l))
     for i, d in enumerate(W.COINS):                                             # every monster of an island pays its coin
         if f'item:{d}' in idx: fact(idx[f'item:{d}'], 'Where from', f'Monsters and camps on {ISL[i]["n"]}, ' + ', '.join(sorted(x[0].lower() + x[1:] for x in W.ways(d))))
+    # what the game gives through its own code, which no reward table shows
+    for d, in con.execute("select ClassId from TbItemInfo where ItemType='Badge'"):   # the badge's game text: "Earn more badges as you master ... skills"
+        if f'item:{d}' in idx: fact(idx[f'item:{d}'], 'Where from', f'Learning and upgrading {names[int(d)].removesuffix(" Badge")} skills')
+    for d, w in ((109, 'Refills over time'), (61, 'End of season reward')):   # 109: TbItemInfo regen; 61: seen in game, in no table
+        if f'item:{d}' in idx: fact(idx[f'item:{d}'], 'Where from', w)
     # places in words, for whatever is not a link
     for e in E:
         k = e['key']
@@ -258,12 +252,33 @@ def data():
         i = idx[k]; w = W.ways(num(k)) | ({'Shops'} if 'shop' in e.get('sources', []) and i not in sold else set())
         if e['kind'] == 'relic' and T[i]['x']['i'] != [8]: w -= {'Relic wish'}
         if not any(f[0] == 'Where from' for f in T[i]['f']): fact(i, 'Where from', ', '.join(sorted(w)))
-        T[i]['x']['un'] = not w and i not in sold and not any(x in T[i]['l'] for x in ('Found in', 'Dropped by', 'Merged from', 'Drops in', 'Bought with')) and not any(f[0] in ('How you get it', 'Relic wish') for f in T[i]['f'])
+        T[i]['x']['un'] = not w and i not in sold and not any(x in T[i]['l'] for x in ('Found in', 'Dropped by', 'Merged from', 'Drops in', 'Bought with')) and not any(f[0] in ('How you get it', 'Relic wish', 'Where from') and f[1] for f in T[i]['f'])
     for i in gear: T[i]['x']['un'] = not any(f[0] == 'Where from' for f in T[i]['f']) and not any(x in T[i]['l'] for x in ('Made from 100', 'Found in'))
+    # what the game itself lists under an item, joined to what the reward tables showed
+    for d, places in game_sources.build(con, W.text).items():
+        i = idx.get(f'item:{d}')
+        if i is None: continue
+        old = next((f for f in T[i]['f'] if f[0] == 'Where from'), None)
+        have = [x for x in (old[1].split(', ') if old else []) if x]
+        if 'Quests and commissions' in have: places = places - {'Commissions'}
+        if T[i]['k'] == 'Relic' and T[i]['x'].get('i') != [8]: places = places - {'Relic wish'}
+        new = ', '.join(have + sorted(x for x in places if x.lower() not in {y.lower() for y in have}))
+        if old: old[1] = new
+        elif new: fact(i, 'Where from', new)
+        T[i]['x']['un'] = False
+    # gear with no known source: name the set box it comes in (what hands the box out is in no table)
+    boxes = collections.defaultdict(set)
+    for r, l in con.execute('select Id, IdList from TbRandomRewardInfo'):
+        n = re.match(r'\[\w+\] (.+ Set)$', names.get(r) or (con.execute('select name from items where id=?', (r,)).fetchone() or [''])[0])
+        if n:
+            for x in json.loads(l or '[]'): boxes[x].add(n[1])
+    for g, (l, _) in glv.items():
+        if not T[g]['x']['un']: continue
+        b = sorted(set().union(*(boxes.get(i, set()) for _, i in l)))
+        if b: fact(g, 'Where from', ', '.join(f'{x} box' for x in b)); T[g]['x']['un'] = False
     # what clearing a region pays once (XP and resources, the planner's rule), and what else is found there. A main region counts its side areas
     named = {t['n']: n for n, t in enumerate(T) if t['k'] in ('Material', 'Currency', 'Ingredient')}
-    pay = W.clear_pay(); number = lambda t: js_(con.execute(f'select {t[1]} from {t[0]} where Id=?', (t[2],)).fetchone()[0]); js_ = json.loads
-    base, xpf = number(('TbRewardRuleInfo', 'CountList', 1))[0], number(('TbLevelNumber', 'Nums', 2)); ranks = ['None', 'Norank'] + [t + n for t in W.TIERS[:7] for n in '123'] + [f'Godtouched{a}_{b}' for a in '123' for b in '123']
+    pay = W.clear_pay()
     FIRST = ['Rolla', 'Battle Essence', 'Alloy Gear', 'Abundance Leaf', 'Shimmer Scale', 'Blade Coin', 'Aethyrine Crest', 'Points', 'Frostflame Coin', 'Raw Ore', 'Refined Ore', 'Chrono Sand', 'Dawnium', 'Stone', 'Wood']
     short = lambda v: f'{v / 1e6:.3g}M' if v >= 1e6 else f'{v / 1e3:.3g}k' if v >= 1e3 else f'{v:.0f}'
     def thing_of(d):
@@ -274,33 +289,50 @@ def data():
         ore = {r: [w for k, w in (('gold', 'Rolla'), ('iron', 'Raw Ore'), ('sand', 'Chrono Sand')) if any(str(p[2]) == r for p in I['pins'].get(k, []))] for r in I['areas']}
         grow = collections.defaultdict(list)
         for _, _, kind, r in I['nodes']: grow[str(r)] += M['kind'][i][kind]
-        total = collections.Counter()
+        total, vague = collections.Counter(), set()          # vague: things whose amount is not certain somewhere on the island
         for main, sub in ISL[i]['r']:
             for group in ([[main, *sub]] if main is not None else []) + [[s] for s in sub]:
                 areas = [str(T[r]['x']['at']) for r in group]; mo = list(dict.fromkeys(m for r in group for m in T[r]['l'].get('Monsters here', {})))
-                xp, got, at_rank = 0, collections.Counter(), None
+                got, maybe, at_rank = collections.Counter(), set(), None
                 for a in areas:
-                    n, items, rank = pay.get((MAPS[i], int(a)), (0, {}, None))
-                    if rank: xp += base * xpf[min(ranks.index(rank), len(xpf) - 1)] * n; got.update(items); at_rank = at_rank or rank
+                    n, items, rank, unsure = pay.get((MAPS[i], int(a)), (0, {}, None, set()))
+                    if rank: got.update(items); maybe |= unsure; at_rank = at_rank or rank
                 rows = []
                 for d, v in got.items():
-                    t = thing_of(d) if v >= 1 and d != 50 else None
-                    if t is not None and T[t]['k'] != 'Ingredient': rows.append((FIRST.index(T[t]['n']) if T[t]['n'] in FIRST else len(FIRST), -v, t, short(v)))
+                    t = thing_of(d) if (v >= 1 or d in maybe) and d != 50 else None          # EXP: which objects pay it is in no table
+                    if t is not None and T[t]['k'] != 'Ingredient': rows.append((FIRST.index(T[t]['n']) if T[t]['n'] in FIRST else len(FIRST), -v, t, '' if d in maybe else short(v)))
+                    if t is not None and d in maybe: vague.add(t)
                 rows.sort()
-                if group[0] == main: total.update({t: -v for _, v, t, _ in rows}); total[thing_of(50)] += xp
-                for t, v in ([(thing_of(50), short(xp))] if xp else []) + [(t, v) for _, _, t, v in rows]: link(group[0], 'Reward for clearing', t, None, v)
+                if group[0] == main: total.update({t: -v for _, v, t, _ in rows})
+                for _, _, t, v in rows: link(group[0], 'Reward for clearing', t, None, v)
                 also = dict.fromkeys(named[w] for r in areas for w in ore[r] + grow[r] if w in named); also.update(dict.fromkeys(d for m in mo for d in T[m]['l'].get('Drops', {})))
                 for d in also:
                     if d not in T[group[0]]['l'].get('Reward for clearing', {}): link(group[0], 'Also found here', d)
                 if at_rank: T[group[0]]['f'].insert(1, ['Rank', W.GAME[('rank', at_rank)]]); T[group[0]]['x']['rk'] = W.GAME[('rank', at_rank)]
         ISL[i]['r'] = [[m, []] for m, _ in ISL[i]['r'] if m is not None]
-        ISL[i]['tot'] = [[t, short(v)] for t, v in sorted(total.items(), key=lambda x: (FIRST.index(T[x[0]]['n']) if T[x[0]]['n'] in FIRST else len(FIRST), -x[1])) if v]
-        # the columns of the island's table: XP and the resources most of its regions pay
+        t_ok = lambda t: t not in vague
+        ISL[i]['tot'] = [[t, short(v)] for t, v in sorted(total.items(), key=lambda x: (FIRST.index(T[x[0]]['n']) if T[x[0]]['n'] in FIRST else len(FIRST), -x[1])) if v and t_ok(t)]
+        # the columns of the island's table: what most of its regions pay, where at least one amount is certain
         often = collections.Counter(t for m, _ in ISL[i]['r'] for t in T[m]['l'].get('Reward for clearing', {}))
-        ISL[i]['rc'] = sorted((t for t in often if (T[t]['n'] == 'EXP' or T[t]['n'] in FIRST) and often[t] * 2 >= len(ISL[i]['r'])), key=lambda t: -1 if T[t]['n'] == 'EXP' else FIRST.index(T[t]['n']))[:10]
+        known = {t for m, _ in ISL[i]['r'] for t, v in T[m]['l'].get('Reward for clearing', {}).items() if v}
+        ISL[i]['rc'] = sorted((t for t in often if t in known and T[t]['n'] in FIRST and often[t] * 2 >= len(ISL[i]['r'])), key=lambda t: FIRST.index(T[t]['n']))[:10]
     for i, t in enumerate(T): t['l'] = [[w, [[r, c] if c else r for r, c in l.items()]] for w, l in t['l'].items()]; t['x'] = {k: v for k, v in t['x'].items() if v is not None and v is not False and v != ''}
     mine = lambda keep: {int(k.split(':')[1]): i for k, i in idx.items() if k.startswith('item:') and i in keep}
     scale = SC.build(mine({i for i, t in enumerate(T) if t['k'] == 'Relic'}), mine(set(tech) | set(charm)), glv, {T[i]['n']: i for i in pets}, lambda x: tidy(x, names))
+    # a relic's numbers: each stat at level 1, level 25 and level 25 with all stars, under the name the game's own line gives it ("Base HP", not "HP").
+    # What fills it up bit by bit ("For every Boots x2 dismantled") is one fact on the card (user, 1 Jan)
+    odd = []
+    for i, (kind, *l) in scale['by'].items():
+        if kind != 'r': continue
+        u = T[i]['u']; grow = re.match(r'At max: (.*?)\. (?:For every|Every time you spend) (.*), [^,]*? \+[\d.,]+%?\.?$', u); names_ = [x[0].strip() for x in re.findall(r'(?:^|, )([^+,]+?) \+([\d.,]+%?)', grow[1] if grow else u)]
+        main_ = [r for r in l[0] if r[0].split()[-1] not in ('Affinity', 'Aegis')]
+        if len(main_) == len(names_):
+            for r, n in zip(main_, names_): r[0] = n
+        else: odd.append((T[i]['n'], u, [r[0] for r in l[0]])); continue
+        top = next((int(b.split()[-1]) for a, b in T[i]['f'] if a == 'Stars'), 6); val = lambda r, k, s: scale['cv'][r[2]][k] * scale['cv'][r[3]][s]
+        T[i]['x']['rs'] = [[r[0], r[1], *[round(val(r, k, s), 4) for k, s in ((0, 0), (24, 0), (24, top))]] for r in l[0]]; T[i]['x']['st'] = top
+        T[i]['u'] = ''; T[i]['f'] = ([['Grows for every', grow[2].replace('ascension s', 'ascensions') + (' spent' if 'Every time you spend' in u else '')]] if grow else []) + [f for f in T[i]['f'] if f[0] not in ('At slot level 1', 'Stars')]
+    print('relics shown in numbers', sum('rs' in t['x'] for t in T), 'of', sum(t['k'] == 'Relic' for t in T), 'stars', collections.Counter(t['x'].get('st') for t in T if 'rs' in t['x']), 'not matched', odd[:12], len(odd))
     # where a text says "base chance" without the game linking it (relic effects and the like), it is the same word
     base = (W.text('entry_58_name'), W.text('entry_58_desc'))
     def say(s):
@@ -312,20 +344,22 @@ def data():
     day = datetime.date.fromisoformat(rd(PUB, 'meta.json')['built'][:10]); gear.sort(key=lambda i: (T[i]['x']['i'][0], T[i]['x']['sl'], T[i]['n'])); gsets.sort(key=lambda i: T[i]['n'])
     KIND = sorted({t['k'] for t in T}); print('things', len(T), 'links', sum(len(l[1]) for t in T for l in t['l']), 'areas without a name left out', unnamed, 'no source', collections.Counter(t['k'] for t in T if t['x'].get('un')))
     print('scaling tables', len(scale['by']), collections.Counter(T[i]['k'] for i in scale['by']), 'curves', len(scale['cv']))
-    _D = dict(sks=sks, gl=[list(k) for k in terms], ci=ci, ei=ei, sc=scale, rar=S.RARITY, sh=(PICS.clear(), PICS.extend(imgs), sheet(imgs))[2], day=f'{day.day} {day:%B %Y}', K=KIND, T=[[t['n'], t['t'], KIND.index(t['k']), t['a'], t['q'], t['u'], t['f'], t['l'], t['x']] for t in T], isl=ISL, shops=shops, coin=coin, mons=mons, sets=sets, gear=gear, gsets=gsets, gshard=gshard, slots=SLOTS, gems=gems, merge=merge,
+    _D = dict(sks=[], gl=[list(k) for k in terms], ci=ci, ei=ei, sc=scale, rar=S.RARITY, sh=(PICS.clear(), PICS.extend(imgs), sheet(imgs))[2], day=f'{day.day} {day:%B %Y}', K=KIND, T=[[t['n'], t['t'], KIND.index(t['k']), t['a'], t['q'], t['u'], t['f'], t['l'], t['x']] for t in T], isl=ISL, shops=shops, coin=coin, mons=mons, sets=sets, gear=gear, gsets=gsets, gshard=gshard, slots=SLOTS, gems=gems, merge=merge,
               tech=tech, charm=charm, fx=fx, pets=pets, dishes=dishes, ing=ing, mats=sorted((i for i in mats if i not in set(ing)), key=lambda i: (T[i]['a'] is None, not T[i]['u'])), cur=cur, tools=tools, box=sorted(box.values(), key=lambda i: T[i]['a'] is None), boxes=[b for b, _ in BOX] + ['Other'])
+    news = wiki_news.build(T, idx)
+    if news: _D['news'] = news
     return _D
 
 
 def page(theme='', start=None, phone=False):
-    D = data(); u, c, n = D['sh']; art = ''.join(f'.wk .isle{k}{{background-image:url({ONE.url("map_isle%d_%s.webp" % (m, "night" if theme else "day"))})}}' for k, m in enumerate(MAPS)); css = art + S.kit.images() + p_shrine_bar() + open(os.path.join(HERE, 'wiki.css'), encoding='utf-8').read(); css = css.replace('F1', F1).replace('F2', F2) + f'.wk .pic{{background-image:url({u});background-size:{c * 100}% {n * 100}%}}'
+    D = data(); u, c, n = D['sh']; art = ''.join(f'.wk .isle{k}{{background-image:url({ONE.url("map_isle%d_%s.webp" % (m, "night" if theme else "day"))})}}' for k, m in enumerate(MAPS)); css = art + S.kit.images() + p_shrine_bar() + open(os.path.join(HERE, 'wiki.css'), encoding='utf-8').read(); css = css.replace('F1', F1).replace('F2', F2) + f'.wk .pic{{background-size:{c * 100}% {n * 100}%}}'
     import wiki_looks; css += wiki_looks.css(lambda p: art_of(D, p), theme).replace('F1', F1).replace('F2', F2)
     if phone: import p_phonehome as H; css += open(os.path.join(HERE, 'wiki_phone.css'), encoding='utf-8').read().replace('F1', F1).replace('F2', F2) + H.shell_css(theme)
     lens = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg>'
     surprise = '<button class="any" data-any="1">Surprise me</button>' if not phone else '<button class="any" data-any="1" aria-label="Surprise me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.200 4-2.800M13.500 9.800c1-1.600 2.200-2.800 4-2.800H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>'
     home = '' if phone else f'<a class="hm" href="#" aria-label="Back to the home">{HOME}</a>'; back = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' if phone else ''
     head = f'<div class="sbar one"><div>{home}<button class="tb" data-go="front">{back}Wiki</button><label class="fnd">{lens}<input type="search" placeholder="Search the wiki" aria-label="Search the wiki"></label>{surprise}</div></div>'
-    return f'<style>{css}</style><div class="R {theme} wk{" ph fh" if phone else ""}">{head}<div class="in" ref="{{{{root}}}}"></div>{H.rest("", "Wiki_Phone", theme) if phone else ""}</div><!--SCRIPT-->{H.FACEJS if phone else ""}const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))}, START = {json.dumps(start or {})};\n' + open(os.path.join(HERE, 'wiki.js'), encoding='utf-8').read()
+    return f'<style>{css}</style><div class="R {theme} wk{" ph fh" if phone else ""}">{head}<div class="in" ref="{{{{root}}}}"></div>{H.rest("", "Wiki_Phone", theme) if phone else ""}</div><!--SCRIPT-->{H.FACEJS if phone else ""}const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))}, START = {json.dumps(start or {})};\n' + __import__("strips").JS + open(os.path.join(HERE, 'wiki.js'), encoding='utf-8').read()
 
 
 def art_of(D, p):

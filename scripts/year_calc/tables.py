@@ -1,5 +1,5 @@
 """The decoded tables the systems read, as the builder extracts them, and the items the calculator follows."""
-import json, os, re
+import contextlib, functools, json, os, re, sqlite3
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -170,6 +170,9 @@ for _box_id in (53000, 53001, 53002):
         if _fp > 0:
             GIFT_BOX_FP[_box_id] = _fp
 
+# What an evening counts for in a plan's score: its Power once, its real stats (toughness and damage) twice. U: user, 2027-01-01
+WORTH = (1.0, 2.0)
+
 FOLLOWED = {
     ROLLA, DAWN, AFFECTION_TOKEN, SHARD_VOUCHER, GUILD_TOKEN, ARENA_TOKEN,
     LUMINIUM, HUNT_ENERGY, STARFALL_ECHO, FATUM_SIGIL, CONTRIBUTION, STAMINA,
@@ -193,6 +196,9 @@ def amounts(pairs, k=1.0, extra=()):
             continue
         i = int(i)
         v = float(v) * k
+        if i in extra and i in PRIZES:
+            out[i] = out.get(i, 0.0) + v
+            continue
         if i in DISH_ITEM_PTS:
             out[DISH_PTS] = out.get(DISH_PTS, 0.0) + v * DISH_ITEM_PTS[i]
             continue
@@ -241,6 +247,7 @@ def bag(inventory):
     return amounts({i: v for i, v in (inventory or {}).items() if int(i) not in OWNED}, extra=range(43000, 43100))
 
 
+PRIZES = [int(x[0]) for x in M.get("prizes", [])]        # relics and journals an event gacha lets you pick, each counted for itself
 BOXES = {}              # chest with a real choice: [what each choice gives]; it stays in the bag until one is chosen (systems/economy.py)
 _OPENED = {}
 
@@ -252,7 +259,7 @@ def chest(i, extra=()):
         c, options = CHESTS[i], []
         out = amounts(c.get("give") or {}, extra=extra)
         for o in c.get("choose") or []:
-            got = amounts(o, float(c.get("picks") or 0), extra=extra)
+            got = amounts(o, float(c.get("picks") or 0), extra=(*extra, *PRIZES) if i >= 90_000_000 else extra)      # a picked event prize
             if got and got not in options: options.append(got)
         if len(options) > 1:
             BOXES[i] = options
@@ -265,6 +272,24 @@ def chest(i, extra=()):
 
 def era_day(era):
     return M["era_start"].get(ERAS[era], 10 ** 6) if era < len(ERAS) else 10 ** 6
+
+
+def _stand_in():
+    """The season after the last one with Season Levels in the tables, where the tables have its day: which season is played again
+    for it, and how many days later (stand_in.py). Empty if that day is not known."""
+    dates = M.get("era_start", {})
+    old = max((s for s in M.get("seasons", []) if s["exp"]), key=lambda s: int(s["season"]))
+    start = int(dates[old["rank"]])
+    after = min((int(d) for d in dates.values() if start < int(d) < 10 ** 6), default=None)
+    return {} if after is None else dict(old=int(old["season"]), new=int(old["season"]) + 1, start=start, end=after - 1, shift=after - start, last=2 * after - start - 1)
+
+
+STAND_IN = _stand_in()
+
+
+def same_day(day):
+    """The day the fight and Power engine is asked for: in the repeated season, that day of the first time."""
+    return day - STAND_IN["shift"] if STAND_IN and day > STAND_IN["end"] else day
 
 
 def season_bounds():
@@ -283,6 +308,22 @@ def season_bounds():
         if en is None:
             en = (raw[idx + 1][1] - 1) if idx + 1 < len(raw) and raw[idx + 1][1] < 10 ** 6 else 10 ** 6
         out[snum] = (int(st), int(en))
+    if STAND_IN:
+        out[STAND_IN["new"]] = (STAND_IN["end"] + 1, STAND_IN["last"])
+    return out
+
+
+@functools.cache
+def late_pools():
+    """Relic pools that open later than their island: [(pool, island, first day)] (TbTreasureGachaInfo.Condition: so many days after
+    the first rank of a season opens)."""
+    out = []
+    with contextlib.closing(sqlite3.connect(f"file:{os.path.join(ROOT, 'data', 'sxs.db')}?mode=ro", uri=True)) as db:
+        for pool, island, cond in db.execute("SELECT ChestGachaId, MapClassId, Condition FROM TbTreasureGachaInfo ORDER BY ChestGachaId").fetchall():
+            for i in json.loads(cond).get("Ids") or []:
+                c = json.loads(db.execute("SELECT Condition FROM TbConditionInfo WHERE ClassId=?", (i,)).fetchone()[0])
+                if c.get("Days"):
+                    out.append((pool, island, era_day(RANKS[first_rank(c["Rank"])]["era"]) + int(c["Days"])))
     return out
 
 
@@ -308,3 +349,20 @@ def rank_for_level(level):
 def BLOCK(level):
     """Levels the solver takes together: single tens later on, where one level is little."""
     return 5 if level <= 60 else 10
+
+
+def trade(c, row):
+    """What one of a Trading Post offer (M["market"]["items"]) trades at, and when the Trading Post takes it: from its rank on, or
+    only at it, and so many days after that rank opened (C: TradingPostItemInfo.IsRankLimit)."""
+    price = float(row[{"low": 4, "standard": 3, "high": 5}.get(str(c.config.get("market_band", "standard")).lower(), 3)])
+    tier, when = row[10], dict(start_day=c.first)
+    if tier in M["era_start"]:
+        opened, last = int(M["era_start"][tier]), max((i for i, r in enumerate(RANKS) if rank_tier(r["sub"]) == tier), default=None)
+        if last is None:
+            return price, dict(start_day=10 ** 6)          # a rank beyond those in the tables
+        when["needs"], when["start_day"] = [("rank", first_rank(tier))], max(c.first, opened + int(row[6]))
+        if row[7]:
+            when["until_rank"] = last + 1
+        if row[9]:
+            when["end_day"] = opened + int(row[9]) - 1
+    return price, when

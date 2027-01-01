@@ -186,7 +186,11 @@ pub fn sand_achievements(w: &World) -> Val {
     achievements(w, "TreasureTimeSandCostItem", "Count:")
 }
 pub fn power_achievements(w: &World) -> Val {
-    achievements(w, "MaxCombatRating", "CombatRating:")
+    // the second: the Power of the server's best player, who is never behind this account
+    let mut all = achievements(w, "MaxCombatRating", "CombatRating:").arr().to_vec();
+    all.extend(achievements(w, "CombatRatingTop", "CombatRating:").arr().iter().cloned());
+    all.sort_by(|a, b| a.at(0).f().total_cmp(&b.at(0).f()));
+    Val::Arr(all)
 }
 
 /// price x the mean of the discount list (the discount odds are not in the tables: assumed equal)
@@ -248,7 +252,8 @@ pub fn vault_offers(w: &World) -> Val {
     Val::Obj(out)
 }
 
-/// Trading Post: [item, name, type, price per unit std/min/max, server day it opens, rank locked, fixed price]
+/// Trading Post: [item, name, type, price per unit std/min/max, days after its rank opens, rank locked, fixed price, days after
+/// which it is taken off (0 = never), its rank, the most one listing holds]; listings at a time: (free, with the privilege)
 pub fn market(w: &World) -> Val {
     let mut items = Vec::new();
     for t in &w.d.t("TbTradingPostItemInfo").rows {
@@ -262,7 +267,7 @@ pub fn market(w: &World) -> Val {
         let n = if n.truthy() { n.f() } else { 1.0 };
         let lock = t.get("RankLimitOp");
         items.push(arr![id, &item.name, t.get("Type"), t.get("StandardPrice").f() / n, t.get("MinPrice").f() / n,
-            t.get("MaxPrice").f() / n, t.get("DaysLimit"), (lock.s() == "=") as i64, t.get("IsFixedPrice")]);
+            t.get("MaxPrice").f() / n, t.get("DaysLimit"), (lock.s() == "=") as i64, t.get("IsFixedPrice"), t.get("RemoveDays"), w.d.t("TbItemInfo").one("ClassId", Val::Int(id)).get("LimitRank").clone(), t.get("SellCountMaxLimit").f() * n]);
     }
     let rates = w.d.t("TbTradeTaxRateInfo");
     let mut tax: Vec<&Val> = rates
@@ -275,7 +280,9 @@ pub fn market(w: &World) -> Val {
         .iter()
         .map(|r| arr![r.get("IncomeStart"), r.get("IncomeEnd"), r.get("NormalTaxRate"), r.get("PrivilegeTaxRate")])
         .collect();
-    obj! {"items" => items, "tax" => tax}
+    let shelf = w.d.t("TbGameSettings").rows[0].get("TradingPostSetting").clone();
+    let free = shelf.get("DefaultOpenShelfCount").i();
+    obj! {"items" => items, "tax" => tax, "shelves" => arr![free, free + shelf.get("AdditionalUnlockShelfCount").i()]}
 }
 
 /// Daily award at rank 51-100, the weekly Arena shop's fixed lines, and its groups that show a few goods of many:
@@ -714,10 +721,21 @@ pub fn gear_sources(w: &World) -> Val {
                 let ore = run_materials(w, start, &mut HashMap::new());
                 let ore = Val::Obj(ore.iter().map(|(i, n)| (i.to_string(), Val::Float(runs.f() * n))).collect());
                 let pieces: Vec<Val> = pieces.into_iter().flatten().collect();
-                // a piece more than is worn is melted: its shards' own recycle reward (TbItemInfo)
-                let shard = w.d.t("TbItemInfo").one("ClassId", ids[1].clone()).clone();
-                let lots = need.get("PieceMergeCount").f() / shard.get("RecycleGroupCount").f().max(1.0);
-                let melt = Val::Obj(shard.get("RecycleReward").obj().iter().map(|(k, v)| (k.clone(), Val::Float(v.f() * lots))).collect());
+                // a piece more than is worn is melted: into set shards, fewer than it takes to merge one, and those into stones (TbItemInfo).
+                // `loose`: what shards enough for a piece give more than the piece does; whole pieces are worn first
+                let recycled = |id: &Val| { let x = w.d.t("TbItemInfo").one("ClassId", id.clone()).clone(); (x.get("RecycleReward").obj().to_vec(), x.get("RecycleGroupCount").f().max(1.0)) };
+                let stones = |shard: &Val, n: f64| -> Vec<(String, f64)> { let (got, lot) = recycled(shard); got.iter().map(|(k, v)| (k.clone(), v.f() * n / lot)).collect() };
+                let whole_of = |piece: &Val| -> Vec<(String, f64)> { let (got, lot) = recycled(piece); got.iter().flat_map(|(k, v)| stones(&Val::Int(k.parse().expect("an item id")), v.f() / lot)).collect() };
+                let all: Vec<_> = need.get("EquipIdList").arr().iter().map(&whole_of).collect();
+                assert!(all.windows(2).all(|x| x[0] == x[1]), "the pieces of one dungeon set melt into different amounts");
+                let (whole, shards) = (all[0].clone(), stones(&ids[1], need.get("PieceMergeCount").f()));
+                let melt = Val::Obj(whole.iter().map(|(k, v)| (k.clone(), Val::Float(*v))).collect());
+                // `share`: how much of a run's rating reward comes as shards
+                let loose = |share: f64| Val::Obj(shards.iter().map(|(k, v)| (k.clone(), Val::Float(share * (v - whole.iter().find(|x| x.0 == *k).map_or(0.0, |x| x.1))))).collect());
+                // the same in shards: what one of this set gives, and into how many a whole piece breaks
+                let (broken, lot) = recycled(&need.get("EquipIdList").arr()[0]); assert!(broken.len() == 1 && broken[0].0 == ids[1].i().to_string(), "a piece breaks into other shards than its own");
+                let broken = broken[0].1.f() / lot; let extra = need.get("PieceMergeCount").f() - broken;
+                let as_shards = (1.0 - p) * counts[1].f() / need.get("PieceMergeCount").f() / each;
                 // what opens the Normal run, where the table asks for more than the island (T: entry condition)
                 let gate = b.get("EntryConditionIdDict").get("Normal");
                 let gate = if gate.truthy() { or_json(w.d.t("TbConditionInfo").one("ClassId", gate.clone()).get("Condition"), "{}") } else { or_json(&Val::Str("{}".into()), "{}") };
@@ -737,6 +755,11 @@ pub fn gear_sources(w: &World) -> Val {
                 // the Hard run of the same dungeon: the same set, more of it, behind a Power of its own (a Divine piece counts as a Mythic one)
                 let hard = g.get("DifficultyGradeAndRewardRulesDict").get("Hard").get("S");
                 let hard = if hard.truthy() { rule_t.first("Id", hard.at(0)) } else { None };
+                let hard_shards = hard.map_or(0.0, |row| {
+                    let (ids, weights, counts) = (row.get("IdList").arr(), row.get("WeightList").arr(), row.get("CountList").arr());
+                    let of = |i: usize, shard: bool| { let n = weights[i].f() * counts[i].f(); let s = merges.first("Id", &ids[i]).is_some(); if s != shard { 0.0 } else if s { n / need.get("PieceMergeCount").f() } else { n } };
+                    let (a, b): (f64, f64) = ((0..ids.len()).map(|i| of(i, true)).sum(), (0..ids.len()).map(|i| of(i, false)).sum()); a / (a + b)
+                });
                 let hard = hard.map_or(Val::Arr(vec![]), |row| {
                     let (ids, weights, counts) = (row.get("IdList").arr(), row.get("WeightList").arr(), row.get("CountList").arr());
                     let total = pysum(weights).f();
@@ -762,7 +785,8 @@ pub fn gear_sources(w: &World) -> Val {
                     let set: Vec<Val> = set_of(&gear_slots(w, &line)).into_iter().map(|p| p.unwrap_or_else(|| panic!("a dungeon set without a piece for {line}"))).collect();
                     (line, Val::Arr(set))
                 }).collect();
-                let mut row = obj! {"rooms" => rooms, "score" => score, "hard" => hard, "level" => level, "days" => days, "map" => entry, "pieces" => pieces, "per_day" => runs.f() * each, "ore" => ore, "melt" => melt,
+                let mut row = obj! {"rooms" => rooms, "score" => score, "hard" => hard, "level" => level, "days" => days, "map" => entry, "pieces" => pieces, "per_day" => runs.f() * each, "ore" => ore, "melt" => melt, "loose" => arr![loose(as_shards), loose(hard_shards)],
+                    "shard" => ids[1].i(), "broken" => broken, "extra" => arr![as_shards * extra, hard_shards * extra], "shard_pays" => Val::Obj(stones(&ids[1], 1.0).into_iter().map(|(k, v)| (k, Val::Float(v))).collect()),
                     "rating" => rating, "rank" => rank, "runs" => runs.f(), "hold" => settings.rows[0].get("DailyDungeonSetting").get("DailyDungeonMaxLimitCount").f()};
                 if let (Val::Obj(o), false) = (&mut row, w.parity) { o.push(("lines".into(), Val::Obj(lines))); }
                 dungeons.push(row);
@@ -968,6 +992,20 @@ fn mop_up_damage(w: &World, dungeon: &Val) -> f64 {
     prop("AttackProp") * (1.0 + prop("CritRateProp") * prop("CritPowerProp"))
 }
 
+/// {tool: paid ore broken by one hit of it}: its damage over the Durability of what spawns (MU001; overkill ignored).
+pub fn ore_broken(w: &World) -> Val {
+    let (rules, mines) = (w.d.t("TbRewardRuleInfo"), w.d.t("TbMopUpMaterialInfo"));
+    Val::Obj(w.d.t("TbMopUpDungeonInfo").rows.iter().map(|d| {
+        let spawn = rules.one("Id", d.get("GenerateMaterialRuleId").i());
+        let (mut n, mut durability) = (0.0, 0.0);
+        for (m, wt) in spawn.get("IdList").arr().iter().zip(spawn.get("WeightList").arr()) {
+            let mine = mines.one("ClassId", m.i());
+            if mine.get("NeedCost").truthy() && mine.get("CanCount").truthy() { n += wt.f(); durability += wt.f() * mine.get("Durability").f(); }
+        }
+        (d.get("CostDict").obj().iter().next().expect("realm without a tool").0.clone(), Val::Float(mop_up_damage(w, d) * n / durability))
+    }).collect())
+}
+
 pub fn mop_up(w: &World) -> Val {
     struct Rule {
         items: Val,
@@ -1016,6 +1054,23 @@ pub fn mop_up(w: &World) -> Val {
                 for (k, item) in r.items.arr().iter().enumerate() {
                     let p = r.pc * r.weights.at(k).f() / sum;
                     let got = s / total * p.min(1.0) * r.counts.at(k).f() * times;
+                    let flat = !(k < r.scale.arr().len() && r.scale.at(k).f() == 6.0);
+                    pays.entry(item.i(), || [0.0, 0.0])[flat as usize] += got;
+                }
+            }
+        }
+        // A node that costs no tool is opened as it spawns: its break reward, once per `total` damage for each unit of
+        // its spawn weight (a paid node takes weight x durability of `total`). MU003.
+        for (m, wt) in spawn.items.arr().iter().zip(spawn.weights.arr()) {
+            let mine = &mines[&m.i()];
+            if w.parity || mine.2 {
+                continue;
+            }
+            for rid in mine.3.arr() {
+                let r = &rules[&rid.i()];
+                let sum = pysum(r.weights.arr()).f();
+                for (k, item) in r.items.arr().iter().enumerate() {
+                    let got = wt.f() / total * damage * (r.pc * r.weights.at(k).f() / sum).min(1.0) * r.counts.at(k).f();
                     let flat = !(k < r.scale.arr().len() && r.scale.at(k).f() == 6.0);
                     pays.entry(item.i(), || [0.0, 0.0])[flat as usize] += got;
                 }
@@ -1381,4 +1436,19 @@ mod tests {
         assert!((hard.at(0).get("41301").f() - 20.0).abs() < 1e-9);
         assert!((d.get("rooms").at(0).at(2).f() - 1.0).abs() < 1e-9);
     }
+}
+
+/// Affection Prayers: tokens a week at most, the rank they open at, tokens a prayer, and what one pays: [item, amount, grows with the rank].
+pub fn affection(w: &World) -> Val {
+    let (settings, gachas, chests) = (w.d.t("TbGameSettings"), w.d.t("TbGachaInfo"), w.d.t("TbChestInfo"));
+    let set = &settings.rows[0];
+    let gacha = gachas.rows.iter().find(|r| r.get("GachaType").key() == "Friend").expect("no Affection Prayer");
+    let chest = chests.one("ClassId", gacha.get("ChestId").i());
+    let token = set.get("FriendCoinItemId").i();
+    let limits = w.d.t("TbFunctionLimitInfo");
+    let gate = limits.rows.iter().find(|r| r.get("Type").key() == "Friend").expect("friends have no gate");
+    let gives: Vec<Val> = chest.get("RewardRules").arr().iter().flat_map(|rule| crate::regions::rule_rewards(w, rule))
+        .filter_map(|r| r.item.map(|i| arr![i, r.value, r.ranked as i64])).collect();
+    obj! {"token" => token, "week" => set.get("FriendCoinWeeklyLimit").clone(), "rank" => gate.get("Condition").get("SubRank").clone(),
+        "cost" => chest.get("CostItems").get(&token.to_string()).clone(), "gives" => gives}
 }

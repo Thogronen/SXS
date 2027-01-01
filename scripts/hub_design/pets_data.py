@@ -10,7 +10,7 @@ SHEET, _ = b.character('Shushi')
 PAGES = {1: [1], 2: [2, 3], 3: [4, 5], 4: [6, 7], 5: [8], 6: [9], 7: [10]}
 trees = {}
 for typ, abil in (('Attacker', 4), ('Tank', 5), ('Assistance', 6)):
-    rows = b.q("select NodeId,NextNodes,PageCode,json_extract(NodeShowParamsObj,'$.Prop') from TbPetAbilityInfo where ClassId=?", abil)
+    rows = b.q("select NodeId,NextNodes,PageCode,json_extract(NodeShowParamsObj,'$.Prop') from TbPetAbilityInfo where ClassId=?", abil); rows = [r for r in rows if any(r[2] in p for p in PAGES.values())]      # pages of islands not listed above stay out
     grid = {}
     for pg, r, g in b.q("select PageNum,RowNum,GraphArray from TbPetAbilityGraphInfo where Id=?", abil):
         for c, n in enumerate(json.loads(g)):

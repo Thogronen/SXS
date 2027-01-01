@@ -7,7 +7,7 @@ def sheet(k):
     return SH[k]
 def stack(g, items):
     I = Image.new('RGBA', (450, 585)); L = sorted([(l, x['s']) for x in items for l in x['l']], key=lambda q: q[0][0])
-    for (z, x, y, w, h, sx, sy), s in L: I.alpha_composite(sheet(g + s).crop((sx, sy, sx + w, sy + h)), (x, y))
+    for (z, x, y, w, h, sx, sy, *k), s in L: I.alpha_composite(sheet(g + s + (str(k[0]) if k else '')).crop((sx, sy, sx + w, sy + h)), (x, y))
     return I
 def base(g): return [next(x for x in J[g] if x['s'] == s) for s in ('base', 'ears', 'eye', 'brow', 'mouth')]
 if __name__ == '__main__':

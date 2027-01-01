@@ -58,7 +58,7 @@ struct Skill { cd: i32, limit: i32, range: Vec<P>, own: bool, pos: bool, moves: 
 
 #[derive(Default)]
 struct StatusDef {
-    id: i32, rounds: i32, stacks: i32, pct: f64, to_self: bool, mods: Vec<(String, f64)>, start: Vec<usize>, start_times: i32,
+    id: i32, rounds: i32, stacks: i32, pct: f64, to_self: bool, mods: Vec<(String, f64)>, start: Vec<usize>, start_times: i32, each: bool,
     on_stack_n: i32, on_stack: Vec<usize>, falloff: f64, falloff_max: i32, counter: Vec<usize>,
     init: i32, only: Vec<i32>, consume: bool, on_block: bool, shed: bool, immobile: bool, seal: bool, shield: f64, delay: f64,
     on_move: Vec<usize>, unlock: Vec<usize>,
@@ -200,6 +200,7 @@ impl Data {
             to_self: j.get("to_self").b(), mods: j.get("mods").obj().iter().map(|(k, v)| (k.clone(), v.f())).collect(), ..Default::default() };
         let start = j.get("start");
         s.start_times = start.get("times").i();
+        s.each = j.get("each").b();
         s.start = start.get("skills").arr().iter().map(|x| self.skill(x)).collect();
         let st = j.get("on_stack");
         s.on_stack_n = st.get("n").i();
@@ -273,12 +274,12 @@ impl Rules {
 
 // ---------------------------------------------------------------- fight state
 #[derive(Clone)]
-struct Active { def: usize, stacks: i32, left: i32, times: i32, by: usize }
+struct Active { def: usize, stacks: i32, left: i32, times: i32, by: usize, own: bool }    // own: put on oneself during one's own turn
 
 struct Unit {
     m: i32, side: usize, pos: P, face: usize, hp: f64, next: f64, turns: i32, last: Vec<i32>, used: Vec<i32>, st: Vec<Active>,
     alive: bool, owner: Option<usize>, life: i32, end: Vec<usize>, soul_round: i32, replay_turn: i32, form: i32,
-    shield: f64, guard: f64, guard_left: i32,        // lasting shield, and one that runs out after some turns
+    shield: f64, guard: f64, guard_left: i32, guard_own: bool,        // lasting shield, and one that runs out after some turns
     evade: f64, evade_left: i32, void_used: bool, eye: i32, marks: i32, dodges: i32, cut: Option<usize>,
     skills: Vec<usize>, lost: f64, fired: Vec<i32>, phase: u8, casts: i32,
 }
@@ -293,7 +294,7 @@ impl Trap {
 pub struct Outcome { pub winner: usize, pub rounds: i32, pub left: [usize; 2], pub hp: [f64; 2] }
 
 struct Fight<'a> {
-    d: &'a Data, rules: &'a Rules, rng: Rng, units: Vec<Unit>, traps: Vec<Trap>, round: i32, occ: Vec<u16>,
+    d: &'a Data, rules: &'a Rules, rng: Rng, units: Vec<Unit>, traps: Vec<Trap>, round: i32, occ: Vec<u16>, acting: usize,
     log: Option<Vec<String>>, falls: HashMap<(usize, usize), i32>,
     later: Vec<(f64, Later)>,          // effects waiting while the segments of an attack land
     now: Option<f64>,                  // time of the segment landing
@@ -347,7 +348,7 @@ impl<'a> Fight<'a> {
         let u = self.units.len();
         self.units.push(Unit { m: mid, side, pos, face: 0, hp: m.hp, next: now + 100000.0 / m.speed.max(1.0).sqrt(), turns: 0,
             last: vec![0; n], used: vec![0; n], st: vec![], alive: true, owner, life, end, soul_round: 0, replay_turn: 0, form: 1,
-            shield: 0.0, guard: 0.0, guard_left: 0, evade: 0.0, evade_left: 0, void_used: false, eye: 0, marks: 0, dodges: 0, cut: None,
+            shield: 0.0, guard: 0.0, guard_left: 0, guard_own: false, evade: 0.0, evade_left: 0, void_used: false, eye: 0, marks: 0, dodges: 0, cut: None,
             skills: m.skills.clone(), lost: 0.0, fired: vec![0; m.passives.len()], phase: 0, casts: 0 });
         if self.rules.get(1116).is_some() {
             // the technique with the longest cool-down waits one turn less
@@ -834,10 +835,12 @@ impl<'a> Fight<'a> {
         let t = if s.to_self { by } else { t };
         if !self.units[t].alive || (s.pct < 1.0 && self.rng.random() >= s.pct) { return; }
         let left = if s.rounds < 0 { i32::MAX } else { s.rounds };
-        let again = self.units[t].st.iter().any(|a| self.d.statuses[a.def].id == s.id);
-        let stacks = match self.units[t].st.iter_mut().find(|a| self.d.statuses[a.def].id == s.id) {
-            Some(a) => { a.stacks = (a.stacks + s.init.max(1)).min(s.stacks.max(1)); a.left = left; a.by = by; a.stacks }
-            None => { let n = s.init.max(1).min(s.stacks.max(1)); self.units[t].st.push(Active { def, stacks: n, left, times: s.start_times, by }); n }
+        let own = by == t && self.acting == t;
+        let again = !s.each && self.units[t].st.iter().any(|a| self.d.statuses[a.def].id == s.id);
+        // `each`: every hit adds its own copy, with its own ticks; otherwise the new one replaces the old
+        let stacks = match self.units[t].st.iter_mut().find(|a| !s.each && self.d.statuses[a.def].id == s.id) {
+            Some(a) => { a.stacks = (a.stacks + s.init.max(1)).min(s.stacks.max(1)); a.left = left; a.by = by; a.times = s.start_times; a.own = own; a.stacks }
+            None => { let n = s.init.max(1).min(s.stacks.max(1)); self.units[t].st.push(Active { def, stacks: n, left, times: s.start_times, by, own }); n }
         };
         if s.shield > 0.0 {
             let max = self.mon(t).hp;
@@ -846,6 +849,7 @@ impl<'a> Fight<'a> {
             let n = s.shield * max * SHIELD_SCALE;
             self.units[t].guard = if again { self.units[t].guard.max(n) } else { self.units[t].guard + n };
             self.units[t].guard_left = if s.rounds < 0 { i32::MAX } else { s.rounds };
+            self.units[t].guard_own = own;
         }
         if s.delay > 0.0 { let m = self.mon(t); self.units[t].next += s.delay * 100000.0 / m.speed.max(1.0).sqrt(); }
         for &k in &s.unlock { self.unlock(t, k); }
@@ -1201,14 +1205,20 @@ impl<'a> Fight<'a> {
         } else {
             self.choose(u, sk, budget)?
         };
+        self.perform(u, sk, pos, target, d);
+        Some(steps)
+    }
+
+    /// The chosen cast, carried out: from `pos` at `target`, facing `d`.
+    fn perform(&mut self, u: usize, sk: &'a Skill, pos: P, target: P, d: usize) {
         self.say(|s| format!("  {} casts {} from {:?} at {:?}", s.label(u), sk.name, pos, target));
         if !self.holds(u, |s| s.seal) && self.roll(1107) { let p = self.units[u].pos; self.burst(u, 1107, p, Src::Proc); }    // Assault: as the action starts
-        if !self.units[u].alive { return Some(steps); }
+        if !self.units[u].alive { return; }
         let from = self.units[u].pos;
         let before = self.host_statuses();
         if pos != from { self.lift(u); self.place(u, pos); self.say_at(u); self.traps_on(u, Some(from)); }
         if self.units[u].alive { self.entered(u, from); }
-        if !self.units[u].alive { return Some(steps); }
+        if !self.units[u].alive { return; }
         let pos = self.units[u].pos;           // a knock-back may have moved it
         self.eyes = if sk.hits.iter().any(|h| h.f > 0.0 || !h.subs.is_empty()) { std::mem::take(&mut self.units[u].eye) } else { 0 };
         self.units[u].face = d;
@@ -1252,23 +1262,32 @@ impl<'a> Fight<'a> {
         self.say_cast(u, sk.id, before);
         // Flaming Heel: after moving on its own
         if self.units[u].alive && self.units[u].pos != from { let p = self.units[u].pos; self.burst(u, 35, p, Src::Proc); }
-        Some(steps)
     }
 
-    fn turn(&mut self, u: usize) {
+    /// Everything before the holder chooses what to do; false when its turn is already over.
+    fn turn_start(&mut self, u: usize) -> bool {
         self.units[u].turns += 1;
         self.falls.clear();
+        // MEASURED (AR057): what a unit put on itself lasts until its own turn comes round again, through every
+        // turn in between, so it is counted down as the turn starts; what others put on it counts down at its end
+        self.acting = u;
+        for a in &mut self.units[u].st { if a.own && a.left != i32::MAX { a.left -= 1; } }
+        self.units[u].st.retain(|a| a.left > 0);
+        let x = &mut self.units[u];
+        if x.guard_own && x.guard_left > 0 && x.guard_left != i32::MAX { x.guard_left -= 1; if x.guard_left == 0 { x.guard = 0.0; } }
         // statuses that fire at the start of the holder's turn
-        let due: Vec<(usize, usize, usize)> = self.units[u].st.iter().filter(|a| a.times != 0)
-            .flat_map(|a| self.d.statuses[a.def].start.iter().map(move |&k| (a.by, k, a.def))).collect();
-        for (by, k, def) in due {
-            if let Some(a) = self.units[u].st.iter_mut().find(|a| a.def == def) { a.times -= 1; }
+        let d = self.d;
+        let mut due: Vec<(usize, usize)> = vec![];
+        for a in self.units[u].st.iter_mut().filter(|a| a.times != 0) {
+            for &k in &d.statuses[a.def].start { due.push((a.by, k)); a.times -= 1; }
+        }
+        for (by, k) in due {
             let p = self.units[u].pos;
             self.proc(by, k, p, 1);
-            if !self.units[u].alive { return; }
+            if !self.units[u].alive { return false; }
         }
         self.traps_on(u, None);
-        if !self.units[u].alive { return; }
+        if !self.units[u].alive { return false; }
         // passives at the start of the turn: the holder's own, and its aura on whoever is inside
         let m = self.mon(u);
         for (i, x) in m.passives.iter().enumerate() {
@@ -1280,12 +1299,13 @@ impl<'a> Fight<'a> {
             }
         }
         self.drain();
-        if !self.units[u].alive { return; }
+        if !self.units[u].alive { return false; }
+        let m = self.mon(u);
         let copy = self.units[u].owner.is_some() && (!self.units[u].end.is_empty() || m.skills.is_empty());
         if self.units[u].owner.is_some() && !copy {
             // a real minion fights until its time is up
             self.units[u].life -= 1;
-            if self.units[u].life < 0 { self.units[u].alive = false; self.lift(u); return; }
+            if self.units[u].life < 0 { self.units[u].alive = false; self.lift(u); return false; }
         }
         if copy {
             // a summoned copy only waits; when its time is up it strikes around itself and vanishes
@@ -1296,8 +1316,13 @@ impl<'a> Fight<'a> {
                 self.units[u].alive = false;
                 self.lift(u);
             }
-            return;
+            return false;
         }
+        true
+    }
+
+    fn turn(&mut self, u: usize) {
+        if !self.turn_start(u) { return; }
         let m = self.mon(u);
         let turns = self.units[u].turns;
         let skills = self.units[u].skills.clone();
@@ -1327,14 +1352,20 @@ impl<'a> Fight<'a> {
         }
         // MEASURED on Hot Spring Crabs (124 of 142 turns): after a hop back, with a ready skill unused, it walks in again
         if (!cast || (hopped && missed)) && !ready.is_empty() && self.units[u].alive { self.approach(u, budget); }
+        self.turn_end(u);
+    }
+
+    fn turn_end(&mut self, u: usize) {
+        let m = self.mon(u);
         for (i, x) in m.passives.iter().enumerate() { if x.on == On::TurnEnd && self.units[u].alive && self.active(u, x) { self.fire(u, i, None); } }
         self.drain();
         self.scorch.retain(|k, _| k.0 != u);
-        for a in &mut self.units[u].st { if a.left != i32::MAX { a.left -= 1; } }
+        for a in &mut self.units[u].st { if !a.own && a.left != i32::MAX { a.left -= 1; } }
         self.units[u].st.retain(|a| a.left > 0);
         let x = &mut self.units[u];
-        if x.guard_left > 0 { x.guard_left -= 1; if x.guard_left == 0 { x.guard = 0.0; } }
+        if !x.guard_own && x.guard_left > 0 { x.guard_left -= 1; if x.guard_left == 0 { x.guard = 0.0; } }
         if x.evade_left > 0 { x.evade_left -= 1; if x.evade_left == 0 { x.evade = 0.0; } }
+        self.acting = usize::MAX;
     }
 
     /// A bomb that asks for no target (its priority list has no hit count) and can be laid anywhere.
@@ -1395,6 +1426,49 @@ impl<'a> Fight<'a> {
         }
     }
 
+    /// Let the fight run from where it stands to its end; the winning side.
+    fn finish(&mut self, window: f64) -> usize {
+        loop {
+            let (n, _) = self.standing();
+            if n[0] == 0 || n[1] == 0 { return if n[0] > 0 { 0 } else { 1 }; }
+            let mut best: Vec<usize> = vec![];
+            let mut t = f64::INFINITY;
+            for (i, u) in self.units.iter().enumerate() {
+                if !u.alive { continue; }
+                if u.next < t - 1e-9 { t = u.next; best.clear(); }
+                if (u.next - t).abs() <= 1e-9 { best.push(i); }
+            }
+            // MEASURED (109 recorded Deep Water Bombs): an item that goes off takes its own place in the turn order, one of
+            // its layer's turn intervals after laying (ASSUMED: before a unit due at the same moment)
+            if let Some(i) = (0..self.traps.len()).filter(|&i| self.traps[i].at.map_or(false, |a| a <= t + 1e-9))
+                .min_by(|&a, &b| self.traps[a].at.partial_cmp(&self.traps[b].at).unwrap()) {
+                let x = self.traps.remove(i);
+                for k in x.fuse { self.falls.clear(); self.proc(x.by, k, x.cell, 1); }
+                self.drain();
+                let (n, _) = self.standing();
+                if n[0] == 0 || n[1] == 0 { return if n[0] > 0 { 0 } else { 1 }; }
+                continue;
+            }
+            // units due at the same moment act in random order
+            let u = best[self.rng.int(best.len())];
+            let round = ((t / window) - 1e-9).ceil().max(1.0) as i32;
+            if round != self.round { self.round = round; self.say(|s| { let n = s.standing().0; format!("round {} (standing A {}, B {})", s.round, n[0], n[1]) }); self.new_round(); }
+            if round > MAX_ROUND { let (_, hp) = self.standing(); return if hp[0] >= hp[1] { 0 } else { 1 }; }
+            self.turn(u);
+            self.after_turn(u, t);
+            let (n, _) = self.standing();
+            if n[0] == 0 || n[1] == 0 { return if n[0] > 0 { 0 } else { 1 }; }
+        }
+    }
+
+    /// The holder's next turn comes one of its turn intervals after `t`.
+    fn after_turn(&mut self, u: usize, t: f64) {
+        let m = self.mon(u);
+        self.units[u].next = t + 100000.0 / (m.speed * (1.0 + self.modsum(u, "SpeedScale")).max(0.1)).max(1.0).sqrt();
+        let next = self.units[u].next;
+        for x in self.traps.iter_mut().filter(|x| x.by == u && x.at.is_none() && !x.fuse.is_empty()) { x.at = Some(next); }
+    }
+
     fn standing(&self) -> ([usize; 2], [f64; 2]) {
         let (mut n, mut hp, mut max) = ([0usize; 2], [0.0; 2], [0.0; 2]);
         for u in &self.units {
@@ -1409,7 +1483,7 @@ impl<'a> Fight<'a> {
 
 /// One fight. Group `a` stands as team key 0 (bottom), `b` as team key 127 (top, turned half a circle). Winner 0 = a, 1 = b.
 pub fn fight(d: &Data, rules: &Rules, a: i32, b: i32, seed: u32, log: Option<&mut Vec<String>>) -> Outcome {
-    let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN],
+    let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN], acting: usize::MAX,
         log: log.as_ref().map(|_| vec![]), falls: HashMap::new(), later: vec![], now: None, scorch: HashMap::new(), eyes: 0,
         el: 0, sid: 0, pending: vec![], affix: false, tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0, sink: None, events: vec![], mv_over: None };
     for (side, g) in [a, b].into_iter().enumerate() {
@@ -1432,39 +1506,7 @@ pub fn fight(d: &Data, rules: &Rules, a: i32, b: i32, seed: u32, log: Option<&mu
     f.water();
     f.drain();
     let window = f.units.iter().map(|u| u.next).fold(0.0, f64::max);   // one combat round of the slowest unit
-    let winner;
-    loop {
-        let mut best: Vec<usize> = vec![];
-        let mut t = f64::INFINITY;
-        for (i, u) in f.units.iter().enumerate() {
-            if !u.alive { continue; }
-            if u.next < t - 1e-9 { t = u.next; best.clear(); }
-            if (u.next - t).abs() <= 1e-9 { best.push(i); }
-        }
-        // MEASURED (109 recorded Deep Water Bombs): an item that goes off takes its own place in the turn order, one of
-        // its layer's turn intervals after laying (ASSUMED: before a unit due at the same moment)
-        if let Some(i) = (0..f.traps.len()).filter(|&i| f.traps[i].at.map_or(false, |a| a <= t + 1e-9))
-            .min_by(|&a, &b| f.traps[a].at.partial_cmp(&f.traps[b].at).unwrap()) {
-            let x = f.traps.remove(i);
-            for k in x.fuse { f.falls.clear(); f.proc(x.by, k, x.cell, 1); }
-            f.drain();
-            let (n, _) = f.standing();
-            if n[0] == 0 || n[1] == 0 { winner = if n[0] > 0 { 0 } else { 1 }; break; }
-            continue;
-        }
-        // units due at the same moment act in random order
-        let u = best[f.rng.int(best.len())];
-        let round = ((t / window) - 1e-9).ceil().max(1.0) as i32;
-        if round != f.round { f.round = round; f.say(|s| { let n = s.standing().0; format!("round {} (standing A {}, B {})", s.round, n[0], n[1]) }); f.new_round(); }
-        if round > MAX_ROUND { let (_, hp) = f.standing(); winner = if hp[0] >= hp[1] { 0 } else { 1 }; break; }
-        f.turn(u);
-        let m = f.mon(u);
-        f.units[u].next = t + 100000.0 / (m.speed * (1.0 + f.modsum(u, "SpeedScale")).max(0.1)).max(1.0).sqrt();
-        let next = f.units[u].next;
-        for x in f.traps.iter_mut().filter(|x| x.by == u && x.at.is_none() && !x.fuse.is_empty()) { x.at = Some(next); }
-        let (n, _) = f.standing();
-        if n[0] == 0 || n[1] == 0 { winner = if n[0] > 0 { 0 } else { 1 }; break; }
-    }
+    let winner = f.finish(window);
     let (left, hp) = f.standing();
     let rounds = f.round.min(MAX_ROUND);
     if let Some(out) = log { out.extend(f.log.take().unwrap_or_default()); }
@@ -1475,10 +1517,14 @@ pub fn fight(d: &Data, rules: &Rules, a: i32, b: i32, seed: u32, log: Option<&mu
 /// health, the recording has it before each attack, so only what an attack does is the engine's.
 /// Script lines: `R round` | `M key x y` (moved) | `U key monster x y` | `S key x y hp` (hp <= 0: fallen) | `C key skill x y n`
 pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) -> Vec<String> {
-    let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN],
+    let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN], acting: usize::MAX,
         log: Some(vec![]), falls: HashMap::new(), later: vec![], now: None, scorch: HashMap::new(), eyes: 0,
         el: 0, sid: 0, pending: vec![], affix: false, tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0, sink: None, events: vec![], mv_over: None };
     let mut keys: HashMap<i32, usize> = HashMap::new();
+    // whole-fight replay: whose turn is open, and what each unit had left when the recording says it fell
+    let (mut open, mut fell): (Option<usize>, HashMap<usize, f64>) = (None, HashMap::new());
+    // `H n`: copy the recording for n combat rounds only, then the engine finishes the fight by itself
+    let (mut hand, mut window, mut now): (Option<i64>, f64, f64) = (None, 0.0, 0.0);
     for line in script.lines() {
         let mut it = line.split_whitespace();
         let Some(kind) = it.next() else { continue };
@@ -1487,11 +1533,21 @@ pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) 
             "U" => {
                 let side = n.get(4).map_or_else(|| if d.groups[&a].iter().any(|g| g.0 == n[1] as i32) { 0 } else { debug_assert!(d.groups[&b].iter().any(|g| g.0 == n[1] as i32)); 1 }, |&x| (x != 0) as usize);
                 if !d.monsters.contains_key(&(n[1] as i32)) { continue; }
+                // a summon the engine has already made itself answers to the recording's key
+                if let Some(u) = (0..f.units.len()).find(|&u| f.units[u].owner.is_some() && f.units[u].alive && f.units[u].m == n[1] as i32 && !keys.values().any(|&v| v == u)) {
+                    keys.insert(n[0] as i32, u);
+                    continue;
+                }
                 let u = f.spawn(n[1] as i32, side, (n[2] as i32, n[3] as i32), None, 0, vec![]);
                 f.open(u);
                 keys.insert(n[0] as i32, u);
             }
-            "R" => { f.round = n[0] as i32; f.new_round(); }
+            "H" => hand = Some(n[0]),
+            "R" => {
+                if hand.map_or(false, |h| n[0] > h) { break; }
+                f.round = n[0] as i32;
+                f.new_round();
+            }
             "S" => {
                 let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
                 f.lift(u);
@@ -1550,6 +1606,73 @@ pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) 
                 f.lift(u);
                 f.place(u, from);
             }
+            // Whole-fight lines: recorded turns, moves and aims; damage, statuses and deaths are the engine's.
+            // `G` the fight starts | `T key` its turn | `P key x y` put | `W key x y` walks | `D key skill x y` casts |
+            // `B x y` a ground item goes off | `X key` fell in the recording | `Z` what everyone has left
+            "G" => {
+                window = f.units.iter().map(|u| u.next).fold(0.0, f64::max);
+                if let Some(share) = rules.get(29).map(|b| b.val("share")) {
+                    for u in &mut f.units { u.shield = u.hp * share; u.hp -= u.shield; }
+                }
+                f.water();
+                f.drain();
+            }
+            "T" => {
+                if let Some(u) = open.take() { if f.units[u].alive { f.turn_end(u); let t = f.units[u].next; f.after_turn(u, t); } }
+                let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
+                if f.units[u].alive { now = now.max(f.units[u].next); if f.turn_start(u) { open = Some(u); } else if f.units[u].alive { let t = f.units[u].next; f.after_turn(u, t); } }
+            }
+            "P" | "W" => {
+                let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
+                let p = (n[1] as i32, n[2] as i32);
+                if !f.units[u].alive || f.units[u].pos == p { continue; }
+                if kind == "W" { f.walk(u, p); f.drain(); } else { f.lift(u); f.place(u, p); }
+            }
+            "D" => {
+                let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
+                if !f.units[u].alive { f.say(|_| "lost cast".into()); continue; }
+                let id = n[1] as i32;
+                let found = f.units[u].skills.iter().copied().find_map(|k| if d.skills[k].id == id { Some(k) } else { d.skills[k].alts.iter().map(|a| a.0).find(|&v| d.skills[v].id == id) });
+                let Some(k) = found else { f.say(|_| "lost cast".into()); continue };
+                // the cast uses up the Technique as in a fight: its cooldown and its uses carry on after a hand-over
+                if let Some(i) = f.units[u].skills.iter().position(|&s| s == k || d.skills[s].alts.iter().any(|a| a.0 == k)) {
+                    f.units[u].last[i] = f.units[u].turns;
+                    f.units[u].used[i] += 1;
+                }
+                let sk = &d.skills[k];
+                if sk.switch { f.units[u].form = 3 - f.units[u].form; }
+                let (pos, target) = (f.units[u].pos, (n[2] as i32, n[3] as i32));
+                let facing = if target == pos { f.units[u].face } else { f.facing(u, (target.0 - pos.0, target.1 - pos.1)) };
+                f.falls.clear();
+                if !sk.switch { f.perform(u, sk, pos, target, facing); }
+            }
+            "B" => {
+                let c = (n[0] as i32, n[1] as i32);
+                if let Some(i) = (0..f.traps.len()).find(|&i| f.traps[i].cell == c && !f.traps[i].fuse.is_empty()) {
+                    let x = f.traps.remove(i);
+                    for k in x.fuse { f.falls.clear(); f.proc(x.by, k, x.cell, 1); }
+                    f.drain();
+                }
+            }
+            "X" => {
+                if hand.is_some() { continue; }      // then only the engine's own damage may kill
+                let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
+                if open == Some(u) { open = None; }
+                let left = if f.units[u].alive { f.units[u].hp + f.units[u].shield + f.units[u].guard } else { 0.0 };
+                fell.insert(u, left);
+                f.lift(u);
+                f.units[u].alive = false;
+            }
+            "Z" => {
+                let mut got: Vec<(i32, usize)> = keys.iter().map(|(&k, &u)| (k, u)).collect();
+                got.sort();
+                for (k, u) in got {
+                    let x = &f.units[u];
+                    let now = if x.alive { x.hp + x.shield + x.guard } else { 0.0 };
+                    let line = format!("Z {} {} {:.0} {:.0} {}", k, x.side, d.monsters[&x.m].hp, fell.get(&u).copied().unwrap_or(now), fell.contains_key(&u) as u8);
+                    f.say(|_| line);
+                }
+            }
             "C" => {
                 let Some(&u) = keys.get(&(n[0] as i32)) else { continue };
                 if !f.units[u].alive { continue; }
@@ -1565,6 +1688,13 @@ pub fn replay(d: &Data, rules: &Rules, a: i32, b: i32, script: &str, seed: u32) 
             }
             _ => {}
         }
+    }
+    if hand.is_some() {
+        if let Some(u) = open.take() { if f.units[u].alive { f.turn_end(u); let t = f.units[u].next; f.after_turn(u, t); } }
+        // a unit the game killed and the engine kept had no turns meanwhile: it does not get them back
+        for u in 0..f.units.len() { while f.units[u].alive && f.units[u].next < now - 1e-9 { let t = f.units[u].next; f.after_turn(u, t); } }
+        let w = f.finish(window);
+        f.say(|_| format!("W {w}"));
     }
     f.log.take().unwrap_or_default()
 }

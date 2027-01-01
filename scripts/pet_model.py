@@ -238,9 +238,9 @@ def _stats(self, name, level):
     base = dict(_orig(self, name, level))
     if APT[0]:
         flat, pct = APT[0]
-        raw = dict(base)
         for k, v in flat.items(): base[k] = base.get(k, 0) + v
-        for k, v in pct.items(): base[k] = base.get(k, 0) + raw.get(k, 0) * v        # System*Percent: x(1+p) on the raw pet stat (BattleFormulaHandler.HandleSystemPercentProps)
+        raw = dict(base)                                                            # HN001: the percentage is on level stat + aptitude points
+        for k, v in pct.items(): base[k] = base.get(k, 0) + raw.get(k, 0) * v        # System*Percent: x(1+p) on that sum (BattleFormulaHandler.HandleSystemPercentProps)
     out = {k: v * SHARE[0] * GS[0] for k, v in base.items()}
     if comp.PETS.get(name, {}).get("on") == "buff" and not comp.PETS[name].get("guardian"):      # Aegiswing: Power Unsealed arrives when Guardian Angel ends (fx)
         for k, v in buff_stats(self, name, SKL[0]).items():

@@ -1,20 +1,20 @@
 """Export class emblems (TbProfessionBaseInfo.Icon3) to data\\icons\\classes\\<Profession>.png. Read-only on game files."""
+import game_files
 import json, os, re, sys, zipfile, sqlite3
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import yoo_manifest, UnityPy
 
-apk = os.path.join(ROOT, "apk_pull", "split_UnityDataAssetPack.apk")
-man = os.path.join(ROOT, "data", "manifests", "PackageManifest_DefaultPackage_160_157112.v3.bytes")
+man = game_files.MAN
 out = os.path.join(ROOT, "data", "icons", "classes")
 os.makedirs(out, exist_ok=True)
 
-db = sqlite3.connect("file:%s?mode=ro" % os.path.join(ROOT, "data", "sxs.db").replace("\\", "/"), uri=True)
+db = sqlite3.connect("file:%s?mode=ro" % game_files.DB.replace("\\", "/"), uri=True)
 paths = [x["path"] for x in yoo_manifest.parse(man)[0] if x["path"].lower().endswith(".png")]
 bundles = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(
     rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(man, "rb").read())}
-z = zipfile.ZipFile(apk)
+z = game_files.Pack()
 done = 0
 for prof, icon in db.execute("select Profession, Icon3 from TbProfessionBaseInfo where Profession<>'None'"):
     found = sorted(p for p in paths if p.lower().endswith("/" + icon.lower() + ".png")

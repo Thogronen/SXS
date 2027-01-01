@@ -14,11 +14,16 @@ def main_rank(sub):
     return sub.split("_")[0] if "_" in sub else sub.rstrip("0123456789")
 
 
+def _odyssey(snum):
+    """[(Power, score)]: what the season's stages of the Odyssey add to its score; the last one won counts."""
+    return [(float(need), float(score)) for season, need, _rank, score, _pays in M.get("odyssey", []) if int(season) == snum]
+
+
 def season_score(lv, power, snum, days):
     """The Gameplay season score of what has been cleared (TbAstrologicalSeasonConfig.GamePlayRecordTypes).
     A: every Daily Dungeon entered is cleared at grade S, the season's island is fully explored, Arena and Team
-    Challenges rank last, and the Crucible takes the boss down to the Stellatie tier. Adventures (season 3 on) are not
-    counted."""
+    Challenges rank last, and the Crucible takes the boss down to the Stellatie tier, and a stage of the Odyssey is won at its
+    recommended Power."""
     src = M["destiny_sources"]
     types = next((t for s, t in src["types"] if int(s) == snum), [])
     parts = {}
@@ -44,6 +49,8 @@ def season_score(lv, power, snum, days):
             if row:
                 total += row[3] + (row[4] - row[3]) * (passed - row[1]) / max(row[2] - row[1], 1)
         parts["DemonBattle"] = total
+    if "NPCAdventure" in types:
+        parts["NPCAdventure"] = max((score for need, score in _odyssey(snum) if need <= power), default=0.0)
     if "SecretArea" in types:
         tier = main_rank(RANKS[lv.get("rank", 0)]["sub"])
         if tier in src["crucible"]:
@@ -74,6 +81,9 @@ def _award_table(grades, snum, days):
         for entry in dict.fromkeys(r[0] for r in src["demon"]):
             demon.append(([float(need) for track, need, _rew in M["demon"]["layers"] if track == entry],
                           [[float(x) for x in r[1:5]] for r in src["demon"] if r[0] == entry]))
+    if "NPCAdventure" in types:
+        rows = _odyssey(snum)
+        demon.append(([need for need, _ in rows], [[n + 1.0, n + 1.0, score, score] for n, (_, score) in enumerate(rows)]))
     ranks = []
     for r in RANKS:
         phase = src["crucible"].get(main_rank(r["sub"])) if "SecretArea" in types else None
@@ -113,7 +123,7 @@ def add(c, start):
     for s in seasons:
         snum = int(s["season"])
         s_start, s_end = bounds.get(snum, (10 ** 6, 10 ** 6))
-        if s_end < c.first or s_start > c.last or s_end >= 10 ** 6:
+        if s_end < c.first or s_start > c.last or s_end >= 10 ** 6 or not s["exp"]:       # no levels in the tables: stand_in.py
             continue
         cfg = cfg_by_s.get(snum, {})
         base_stars = float(cfg.get("base_award", s.get("base", 10)))
@@ -138,11 +148,21 @@ def add(c, start):
             continue
         r, sc = RANKS[top], s["score"]
         name = f"season {snum} level"
-        ladder = lambda key, steps, block: c.ladders.__setitem__(
-            f"season {snum} {key}", Ladder(f"season {snum} {key}", 0, steps, block=block, free=key == "level", strength=True, season_start=s_start, season_end=s_end))
+        ladder = lambda key, steps, block, slots=1: c.ladders.__setitem__(
+            f"season {snum} {key}", Ladder(f"season {snum} {key}", 0, steps, block=block, free=key == "level", strength=True, season_start=s_start, season_end=s_end, slots=slots))
         exp = [0.0] + [float(x) for x in s["exp"]]
         ladder("level", [Step(cost={XP: exp[i + 1] - exp[i]}, gives={sc_item: float(sc["player"])}, needs=[("rank", top), ("level", r["level_limit"])])
                          for i in range(len(exp) - 1)], 10)
+        # past the cap the bar fills towards the next Season Level, which can ask more than one day brings (PL026, FG147)
+        if name in c.ladders and len(exp) > 1:
+            c.hold[XP][top] = max(c.hold[XP][top], *(exp[i + 1] - exp[i] for i in range(len(exp) - 1)))
+            # When the season ends the started part of a level counts for its part of the score and the bar is empty again (game text:
+            # "any Blessing EXP beyond your current level will award proportional points"). A: at the price of the last level, the dearest.
+            if s_end <= c.last:
+                c.counted.add(XP)
+                c.uses[f"season {snum} started level"] = Use(
+                    f"Season {snum} EXP past the last whole Season Level -> Season Score", cost={XP: 1.0}, flat={sc_item: float(sc["player"]) / (exp[-1] - exp[-2])},
+                    needs=[("rank", top), ("level", r["level_limit"])], start_day=s_end, end_day=s_end, season_id=snum)
         # the others open at their own cap and go as far as the player's Season Level allows
         def rows(costs, caps, base, slots, weight):
             out = []
@@ -153,9 +173,11 @@ def add(c, start):
                 out.append(Step(cost=amounts(cost, slots), gives={sc_item: float(weight) * slots}, needs=[("rank", top), base, (name, at)]))
             return out
         pet = [0.0] + [float(x) for x in s["pet_exp"]]
-        ladder("skill", rows([{ESSENCE: v} for v in s["skill_cost"]], s["skill_cap"], ("skill", r["skill_cap"]), CONSTS["skill_slots"], sc["skill"]), 30)
-        ladder("gear", rows(s["equip_cost"], s["equip_cap"], ("gear", r["equip_cap"]), len(s["equip_poses"]), sc["equip"]), 60)
-        ladder("relic", rows(s["relic_cost"], s["relic_cap"], ("relic", r["relic_cap"]), RELIC_SLOTS, sc["relic"]), 3)
+        ladder("skill", rows([{ESSENCE: v} for v in s["skill_cost"]], s["skill_cap"], ("skill", r["skill_cap"]), CONSTS["skill_slots"], sc["skill"]), 30, int(CONSTS["skill_slots"]))
+        # no piece waits for another once Season Levels are open, and the Off-Hand gives 0.4 of what the others do: it is bought apart
+        for key, pieces in (("gear", len(s["equip_poses"]) - 1), ("offhand", 1)):
+            ladder(key, rows(s["equip_cost"], s["equip_cap"], ("gear", r["equip_cap"]), pieces, sc["equip"]), 60, pieces)
+        ladder("relic", rows(s["relic_cost"], s["relic_cap"], ("relic", r["relic_cap"]), RELIC_SLOTS, sc["relic"]), 3, RELIC_SLOTS)
         ladder("pet", rows([{BASIC_TREATS: (pet[i + 1] - pet[i]) / treat_xp} for i in range(len(pet) - 1)], s["pet_cap"], ("pet", r["pet_cap"]), 1, sc["pet"]), 30)
         # Refinement: the extra lines of this season's Mythic gear rolled again. A step is one roll with nothing locked;
         # which lines to lock at what price is chosen inside the engine (refine.rs). It opens with the season's first rank.
@@ -172,7 +194,7 @@ def add(c, start):
     for s in seasons:
         snum = int(s["season"])
         _s_start, s_end = bounds.get(snum, (10 ** 6, 10 ** 6))
-        if s_end < c.first or s_end > c.last:
+        if s_end < c.first or s_end > c.last or not s["exp"]:
             continue
         # only the grade reached pays (C: PlayerSeasonRecordDataWrapExtra.GetGamePlayGradeAward), and the score is what
         # the player has cleared by then

@@ -19,8 +19,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 30072,Runic Edge,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_100_G_108/pWeapon_100_G_108,equip_20072,1,0,
 30076,Whitebark Blade,Main weapon look,White,Male/Female,Comes with the gear,20,0,pWeapon_100_G_130/pWeapon_100_G_130,equip_20076,1,0,
 30080,Obsidian Sword,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_100_G_131/pWeapon_100_G_131,equip_20080,1,0,
-30084,,Main weapon look,White,Male/Female,Comes with the gear,20,0,pWeapon_100_G_160/pWeapon_100_G_160,,1,0,no English name
-30088,,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_100_G_161/pWeapon_100_G_161,,1,0,no English name
 30100,Soulflare Blade,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_009/pWeapon_100_G_009,equip_20100,1,0,
 30102,Valiant Sakura Blade,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_013/pWeapon_100_G_013,equip_20102,1,0,
 30104,Blightbane Blade,Main weapon look,Orange,Male/Female,Comes with the gear,100,0,pWeapon_100_G_012/pWeapon_100_G_012,equip_20104,1,0,
@@ -63,14 +61,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 30185,Nightfall Reaver,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_134/pWeapon_100_G_134,equip_20185,1,0,
 30186,Spellscar Cleaver,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_132/pWeapon_100_G_132,equip_20186,1,0,
 30187,Evershine Oathblade,Main weapon look,Orange,Male/Female,Comes with the gear,100,0,pWeapon_100_G_139/pWeapon_100_G_139,equip_20187,1,0,
-30200,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_158/pWeapon_100_G_158,,1,0,no English name
-30201,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_156/pWeapon_100_G_156,,1,0,no English name
-30202,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_165/pWeapon_100_G_165,,1,0,no English name
-30203,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_157/pWeapon_100_G_157,,1,0,no English name
-30204,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_164/pWeapon_100_G_164,,1,0,no English name
-30205,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_159/pWeapon_100_G_159,,1,0,no English name
-30206,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_100_G_162/pWeapon_100_G_162,,1,0,no English name
-30207,,Main weapon look,Orange,Male/Female,Comes with the gear,100,0,pWeapon_100_G_163/pWeapon_100_G_163,,1,0,no English name
 30500,Novice Staff,Main weapon look,White,Male/Female,Comes with the gear,20,0,pWeapon_200_G_007/pWeapon_200_G_007,equip_20500,1,0,
 30504,Seeker's Staff,Main weapon look,White,Male/Female,Comes with the gear,20,0,pWeapon_200_G_001/pWeapon_200_G_001,equip_20504,1,0,
 30508,Beasttamer's Rod,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_200_G_003/pWeapon_200_G_003,equip_20508,1,0,
@@ -91,8 +81,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 30572,Runic Spire,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_200_G_108/pWeapon_200_G_108,equip_20572,1,0,
 30576,Benediction Staff,Main weapon look,White,Male/Female,Comes with the gear,20,0,pWeapon_200_G_130/pWeapon_200_G_130,equip_20576,1,0,
 30580,Prismglow Staff,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_200_G_131/pWeapon_200_G_131,equip_20580,1,0,
-30584,,Main weapon look,White,Male/Female,Comes with the gear,20,0,pWeapon_200_G_160/pWeapon_200_G_160,,1,0,no English name
-30588,,Main weapon look,Blue,Male/Female,Comes with the gear,40,0,pWeapon_200_G_161/pWeapon_200_G_161,,1,0,no English name
 30600,Rubywind Scepter,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_009/pWeapon_200_G_009,equip_20600,1,0,
 30602,Serene Sakura Staff,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_013/pWeapon_200_G_013,equip_20602,1,0,
 30604,Sinpurge Staff,Main weapon look,Orange,Male/Female,Comes with the gear,100,0,pWeapon_200_G_012/pWeapon_200_G_012,equip_20604,1,0,
@@ -135,14 +123,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 30685,Netherpath Scepter,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_134/pWeapon_200_G_134,equip_20685,1,0,
 30686,Aethercore Staff,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_132/pWeapon_200_G_132,equip_20686,1,0,
 30687,Haloprism Scepter,Main weapon look,Orange,Male/Female,Comes with the gear,100,0,pWeapon_200_G_139/pWeapon_200_G_139,equip_20687,1,0,
-30700,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_158/pWeapon_200_G_158,,1,0,no English name
-30701,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_156/pWeapon_200_G_156,,1,0,no English name
-30702,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_165/pWeapon_200_G_165,,1,0,no English name
-30703,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_157/pWeapon_200_G_157,,1,0,no English name
-30704,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_164/pWeapon_200_G_164,,1,0,no English name
-30705,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_159/pWeapon_200_G_159,,1,0,no English name
-30706,,Main weapon look,Purple,Male/Female,Comes with the gear,70,0,pWeapon_200_G_162/pWeapon_200_G_162,,1,0,no English name
-30707,,Main weapon look,Orange,Male/Female,Comes with the gear,100,0,pWeapon_200_G_163/pWeapon_200_G_163,,1,0,no English name
 32504,Explorer's Light Armor,Outfit,White,Male/Female,,20,1,body_0_M_002/body_0_F_002,equip_22504,1,1,no known way to get it
 32508,Beasthide Armor,Outfit,Blue,Male/Female,,40,1,body_0_M_003/body_0_F_003,equip_22508,1,1,no known way to get it
 32516,Crystal Stone Armor,Outfit,White,Male/Female,,20,1,body_0_M_004/body_0_F_004,equip_22516,1,1,no known way to get it
@@ -167,8 +147,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 33472,Runemarked Bulwark,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_11_087/sWeapon_11_087,equip_23472,1,0,
 33476,Totemroot Shield,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_11_104/sWeapon_11_104,equip_23476,1,0,
 33480,Onyx Shield,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_11_105/sWeapon_11_105,equip_23480,1,0,
-33484,,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_11_127/sWeapon_11_127,,1,0,no English name
-33488,,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_11_128/sWeapon_11_128,,1,0,no English name
 33500,Scorchstone Rock Shield,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_009/sWeapon_11_009,equip_23500,1,0,
 33502,Brave Sakura Shield,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_013/sWeapon_11_013,equip_23502,1,0,
 33504,Storm Aegis,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_11_012/sWeapon_11_012,equip_23504,1,0,
@@ -211,14 +189,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 33585,Abyssal Rampart,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_108/sWeapon_11_108,equip_23585,1,0,
 33586,Mana Greatshield,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_106/sWeapon_11_106,equip_23586,1,0,
 33587,Everprism Aegis,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_11_112/sWeapon_11_112,equip_23587,1,0,
-33600,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_125/sWeapon_11_125,,1,0,no English name
-33601,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_123/sWeapon_11_123,,1,0,no English name
-33602,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_132/sWeapon_11_132,,1,0,no English name
-33603,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_124/sWeapon_11_124,,1,0,no English name
-33604,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_131/sWeapon_11_131,,1,0,no English name
-33605,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_126/sWeapon_11_126,,1,0,no English name
-33606,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_11_129/sWeapon_11_129,,1,0,no English name
-33607,,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_11_130/sWeapon_11_130,,1,0,no English name
 33904,Trailblazer's Gauntlets,Off-hand look,White,Male/Female,,20,0,sWeapon_12_001/sWeapon_12_001,equip_23904,1,0,no known way to get it
 33908,Savage Beast Gauntlets,Off-hand look,Blue,Male/Female,,40,0,sWeapon_12_003/sWeapon_12_003,equip_23908,1,0,no known way to get it
 33916,Rockbreak Gauntlets,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_12_008/sWeapon_12_008,equip_23916,1,0,
@@ -238,8 +208,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 33972,Sigil Crushers,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_12_087/sWeapon_12_087,equip_23972,1,0,
 33976,Ironwood Grips,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_12_104/sWeapon_12_104,equip_23976,1,0,
 33980,Starfall Gauntlet,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_12_105/sWeapon_12_105,equip_23980,1,0,
-33984,,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_12_127/sWeapon_12_127,,1,0,no English name
-33988,,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_12_128/sWeapon_12_128,,1,0,no English name
 34000,Scarlet Star Knuckles,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_009/sWeapon_12_009,equip_24000,1,0,
 34002,Wild Sakura Fists,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_013/sWeapon_12_013,equip_24002,1,0,
 34004,Thunder Pulverizers,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_12_012/sWeapon_12_012,equip_24004,1,0,
@@ -282,14 +250,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 34085,Umbral Starshatter,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_108/sWeapon_12_108,equip_24085,1,0,
 34086,Arcaneflare Crusher,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_106/sWeapon_12_106,equip_24086,1,0,
 34087,Gloryreign Grasp,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_12_112/sWeapon_12_112,equip_24087,1,0,
-34100,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_125/sWeapon_12_125,,1,0,no English name
-34101,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_123/sWeapon_12_123,,1,0,no English name
-34102,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_132/sWeapon_12_132,,1,0,no English name
-34103,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_124/sWeapon_12_124,,1,0,no English name
-34104,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_131/sWeapon_12_131,,1,0,no English name
-34105,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_126/sWeapon_12_126,,1,0,no English name
-34106,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_12_129/sWeapon_12_129,,1,0,no English name
-34107,,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_12_130/sWeapon_12_130,,1,0,no English name
 34404,Explorer's Grimoire,Off-hand look,White,Male/Female,,20,0,sWeapon_22_001/sWeapon_22_001,equip_24404,1,0,no known way to get it
 34408,Bestiary Tome,Off-hand look,Blue,Male/Female,,40,0,sWeapon_22_003/sWeapon_22_003,equip_24408,1,0,no known way to get it
 34416,Lithograph Tome,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_22_008/sWeapon_22_008,equip_24416,1,0,
@@ -309,8 +269,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 34472,Runemarked Grimoire,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_22_087/sWeapon_22_087,equip_24472,1,0,
 34476,Ritewood Codex,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_22_104/sWeapon_22_104,equip_24476,1,0,
 34480,Sableglyph Grimoire,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_22_105/sWeapon_22_105,equip_24480,1,0,
-34484,,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_22_127/sWeapon_22_127,,1,0,no English name
-34488,,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_22_128/sWeapon_22_128,,1,0,no English name
 34500,Vermilion Grimoire,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_009/sWeapon_22_009,equip_24500,1,0,
 34502,Blazing Sakura Tome,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_013/sWeapon_22_013,equip_24502,1,0,
 34504,Tome of Thunder Pack,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_22_012/sWeapon_22_012,equip_24504,1,0,
@@ -353,14 +311,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 34585,Gloomhex Codex,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_108/sWeapon_22_108,equip_24585,1,0,
 34586,Matrix Codex,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_106/sWeapon_22_106,equip_24586,1,0,
 34587,Fateprism Codex,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_22_112/sWeapon_22_112,equip_24587,1,0,
-34600,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_125/sWeapon_22_125,,1,0,no English name
-34601,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_123/sWeapon_22_123,,1,0,no English name
-34602,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_132/sWeapon_22_132,,1,0,no English name
-34603,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_124/sWeapon_22_124,,1,0,no English name
-34604,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_131/sWeapon_22_131,,1,0,no English name
-34605,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_126/sWeapon_22_126,,1,0,no English name
-34606,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_22_129/sWeapon_22_129,,1,0,no English name
-34607,,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_22_130/sWeapon_22_130,,1,0,no English name
 34904,Seeker's Orb,Off-hand look,White,Male/Female,,20,0,sWeapon_21_001/sWeapon_21_001,equip_24904,1,0,no known way to get it
 34908,Beast Summoner's Orb,Off-hand look,Blue,Male/Female,,40,0,sWeapon_21_003/sWeapon_21_003,equip_24908,1,0,no known way to get it
 34916,Mountain Peak Core,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_21_008/sWeapon_21_008,equip_24916,1,0,
@@ -380,8 +330,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 34972,Runic Sigil,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_21_087/sWeapon_21_087,equip_24972,1,0,
 34976,Woodwrought Sigil,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_21_104/sWeapon_21_104,equip_24976,1,0,
 34980,Obsidian Sigil,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_21_105/sWeapon_21_105,equip_24980,1,0,
-34984,,Off-hand look,White,Male/Female,Comes with the gear,20,0,sWeapon_21_127/sWeapon_21_127,,1,0,no English name
-34988,,Off-hand look,Blue,Male/Female,Comes with the gear,40,0,sWeapon_21_128/sWeapon_21_128,,1,0,no English name
 35000,Flawed Ruby Orb,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_009/sWeapon_21_009,equip_25000,1,0,
 35002,Crystal Sakura Orb,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_013/sWeapon_21_013,equip_25002,1,0,
 35004,Orb of Thunder Wielder,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_21_012/sWeapon_21_012,equip_25004,1,0,
@@ -424,14 +372,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 35085,Voidmoon Sphere,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_108/sWeapon_21_108,equip_25085,1,0,
 35086,Hexprism Orb,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_106/sWeapon_21_106,equip_25086,1,0,
 35087,Iridescent Genesis,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_21_112/sWeapon_21_112,equip_25087,1,0,
-35100,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_125/sWeapon_21_125,,1,0,no English name
-35101,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_123/sWeapon_21_123,,1,0,no English name
-35102,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_132/sWeapon_21_132,,1,0,no English name
-35103,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_124/sWeapon_21_124,,1,0,no English name
-35104,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_131/sWeapon_21_131,,1,0,no English name
-35105,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_126/sWeapon_21_126,,1,0,no English name
-35106,,Off-hand look,Purple,Male/Female,Comes with the gear,70,0,sWeapon_21_129/sWeapon_21_129,,1,0,no English name
-35107,,Off-hand look,Orange,Male/Female,Comes with the gear,100,0,sWeapon_21_130/sWeapon_21_130,,1,0,no English name
 35500,Warrior's Uniform,Outfit,White,Male,,20,1,body_100_M_01,item_35500,1,1,no known way to get it
 35501,Mage's Uniform,Outfit,White,Male,,20,1,body_200_M_01,item_35501,1,1,no known way to get it
 35502,Knight's Uniform,Outfit,Blue,Male,,40,1,body_100_M_02,item_35502,1,1,no known way to get it
@@ -591,9 +531,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 35740,Aureate Whim,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_153/pWeapon_200_G_153,item_35740,1,0,
 35741,Scarlet Dreamtail,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_95,item_35741,1,1,
 35742,Scarlet Dreamtail,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_95,item_35742,1,1,
-35743,,Main weapon look,Blue,Male/Female,Mailed gift,40,0,pWeapon_100_G_150/pWeapon_100_G_150,,1,0,no English name
-35744,,Main weapon look,Blue,Male/Female,Mailed gift,40,0,pWeapon_200_G_150/pWeapon_200_G_150,,1,0,no English name
-35745,,Headwear,Blue,Male/Female,Given by the game,40,0,headOrnament_2_G_097/headOrnament_2_G_097,,1,1,no English name
 35746,Moonveil Howl,Outfit,Purple,Male,Shop,70,1,body_0_M_074,item_35746,1,1,
 35747,Moonveil Howl,Outfit,Purple,Female,Shop,70,1,body_0_F_075,item_35747,1,1,
 35748,Nightwolf Ears,Headwear,Purple,Male/Female,Shop,70,0,headOrnament_2_G_090/headOrnament_2_G_090,item_35748,1,1,
@@ -799,7 +736,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36048,Whimsy Parade,Outfit,Orange,Male,Paid outfit pack,100,1,body_0_M_073,item_36048,1,1,
 36049,,Outfit,Orange,Male,Paid outfit pack,100,1,body_0_M_083,item_36049,1,1,no English name
 36050,,Outfit,Orange,Male,Paid outfit pack,100,1,body_0_M_076,item_36050,1,1,no English name
-36052,,Outfit,Orange,Male,Paid outfit pack,100,1,body_0_M_085,,1,1,no English name
 36100,Bravery's Accolade,Outfit,Orange,Female,,100,1,body_0_F_007,item_36100,1,1,no known way to get it
 36101,Pristine Formal Attire,Outfit,Gold,Female,Total spending reward (paid),250,1,body_0_F_008,item_36101,1,1,
 36102,Summer Breeze,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_009,item_36102,1,1,
@@ -848,7 +784,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36148,Whimsy Parade,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_074,item_36148,1,1,
 36149,,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_084,item_36149,1,1,no English name
 36150,,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_077,item_36150,1,1,no English name
-36152,,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_086,,1,1,no English name
 36200,Bravery's Accolade,Main weapon look,Orange,Male/Female,,100,0,pWeapon_100_G_016/pWeapon_100_G_016,,1,0,no known way to get it
 36201,Feathered Divinity,Main weapon look,Gold,Male/Female,Total spending reward (paid),250,0,pWeapon_100_G_015/pWeapon_100_G_015,item_36201,1,0,
 36202,Inflatable Hammer,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_100_G_017/pWeapon_100_G_017,item_36202,1,0,
@@ -898,7 +833,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36248,Haunted Whispers,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_100_G_145/pWeapon_100_G_145,item_36248,1,0,
 36249,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_100_G_154/pWeapon_100_G_154,item_36249,1,0,no English name
 36250,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_100_G_147/pWeapon_100_G_147,item_36250,1,0,no English name
-36252,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_100_G_166/pWeapon_100_G_166,,1,0,no English name
 36300,Bravery's Accolade,Main weapon look,Orange,Male/Female,,100,0,pWeapon_200_G_016/pWeapon_200_G_016,,1,0,no known way to get it
 36301,Feathered Authority,Main weapon look,Gold,Male/Female,Total spending reward (paid),250,0,pWeapon_200_G_015/pWeapon_200_G_015,item_36301,1,0,
 36302,Inflatable Lollipop,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_017/pWeapon_200_G_017,item_36302,1,0,
@@ -948,7 +882,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36348,Starwick Staff,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_145/pWeapon_200_G_145,item_36348,1,0,
 36349,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_154/pWeapon_200_G_154,item_36349,1,0,no English name
 36350,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_147/pWeapon_200_G_147,item_36350,1,0,no English name
-36352,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_166/pWeapon_200_G_166,,1,0,no English name
 36400,Bravery's Accolade,Off-hand look,Orange,Male/Female,,100,0,sWeapon_11_016/sWeapon_11_016,,1,0,no known way to get it
 36401,Divine Winguard,Off-hand look,Gold,Male/Female,Total spending reward (paid),250,0,sWeapon_11_015/sWeapon_11_015,item_36401,1,0,
 36402,Sharky Surfboard,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_11_017/sWeapon_11_017,item_36402,1,0,
@@ -997,7 +930,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36448,Hollow Belfry,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_11_115/sWeapon_11_115,item_36448,1,0,
 36449,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_11_121/sWeapon_11_121,item_36449,1,0,no English name
 36450,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_11_117/sWeapon_11_117,item_36450,1,0,no English name
-36452,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_11_133/sWeapon_11_133,,1,0,no English name
 36500,Bravery's Accolade,Off-hand look,Orange,Male/Female,,100,0,sWeapon_12_016/sWeapon_12_016,,1,0,no known way to get it
 36501,Skybreaker Plume,Off-hand look,Gold,Male/Female,Total spending reward (paid),250,0,sWeapon_12_015/sWeapon_12_015,item_36501,1,0,
 36502,Crab Gloves,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_12_017/sWeapon_12_017,item_36502,1,0,
@@ -1046,7 +978,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36548,Macabre Revelry,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_12_115/sWeapon_12_115,item_36548,1,0,
 36549,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_12_121/sWeapon_12_121,item_36549,1,0,no English name
 36550,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_12_117/sWeapon_12_117,item_36550,1,0,no English name
-36552,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_12_133/sWeapon_12_133,,1,0,no English name
 36600,Bravery's Accolade,Off-hand look,Orange,Male/Female,,100,0,sWeapon_22_016/sWeapon_22_016,,1,0,no known way to get it
 36601,Feathered Hymnal,Off-hand look,Gold,Male/Female,Total spending reward (paid),250,0,sWeapon_22_015/sWeapon_22_015,item_36601,1,0,
 36602,Beach News,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_22_017/sWeapon_22_017,item_36602,1,0,
@@ -1095,7 +1026,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36648,Candy Haul,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_22_115/sWeapon_22_115,item_36648,1,0,
 36649,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_22_121/sWeapon_22_121,item_36649,1,0,no English name
 36650,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_22_117/sWeapon_22_117,item_36650,1,0,no English name
-36652,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_22_133/sWeapon_22_133,,1,0,no English name
 36700,Bravery's Accolade,Off-hand look,Orange,Male/Female,,100,0,sWeapon_21_016/sWeapon_21_016,,1,0,no known way to get it
 36701,Feathered Star,Off-hand look,Gold,Male/Female,Total spending reward (paid),250,0,sWeapon_21_015/sWeapon_21_015,item_36701,1,0,
 36702,Octopus Balloon,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_21_017/sWeapon_21_017,item_36702,1,0,
@@ -1144,7 +1074,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36748,Batwing Lantern,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_21_115/sWeapon_21_115,item_36748,1,0,
 36749,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_21_121/sWeapon_21_121,item_36749,1,0,no English name
 36750,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_21_117/sWeapon_21_117,item_36750,1,0,no English name
-36752,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_21_133/sWeapon_21_133,,1,0,no English name
 36801,Listen to the World,Hair,Gold,Male,Total spending reward (paid),250,0,hair_M_15,item_36801,1,1,
 36802,Summer's Radiance,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_14,item_36802,1,1,
 36803,Golden Legend,Hair,Blue,Male,Chest,40,0,hair_M_16,item_36803,1,1,
@@ -1194,7 +1123,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36848,Candlewick Tousle,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_88,item_36848,1,1,
 36849,,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_96,item_36849,1,1,no English name
 36850,,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_90,item_36850,1,1,no English name
-36852,,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_98,,1,1,no English name
 36901,Listen to the World,Hair,Gold,Female,Total spending reward (paid),250,0,hair_F_15,item_36901,1,1,
 36902,Summer's Radiance,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_14,item_36902,1,1,
 36903,Golden Legend,Hair,Blue,Female,Chest,40,0,hair_F_16,item_36903,1,1,
@@ -1243,7 +1171,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 36948,Candlewick Tousle,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_88,item_36948,1,1,
 36949,,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_96,item_36949,1,1,no English name
 36950,,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_90,item_36950,1,1,no English name
-36952,,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_98,,1,1,no English name
 37001,Radiant Plume,Headwear,Gold,Male,Total spending reward (paid),250,0,headOrnament_2_G_002,item_37001,1,1,
 37002,Colorful Summertime,Headwear,Orange,Male,Paid outfit pack,100,0,headOrnament_2_G_004,item_37002,1,1,
 37003,Ultimate Culinary Crown,Headwear,Blue,Male,Chest,40,0,headOrnament_2_G_007,item_37003,1,1,
@@ -1349,8 +1276,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 38005,All-Seeing Eye,Headwear,Blue,Male/Female,Shop,40,0,headOrnament_2_G_066/headOrnament_2_G_066,item_38005,1,1,
 38006,Crimson Sandmark,Headwear,Blue,Male/Female,Shop,40,0,headOrnament_2_G_092/headOrnament_2_G_092,item_38006,1,1,
 38007,Emerald Facet,Headwear,Blue,Male/Female,Shop,40,0,headOrnament_2_G_093/headOrnament_2_G_093,item_38007,1,1,
-38008,,Headwear,Blue,Male/Female,Shop,40,0,headOrnament_2_G_099/headOrnament_2_G_099,,1,1,no English name
-38009,,Headwear,Blue,Male/Female,Shop,40,0,headOrnament_1_G_010/headOrnament_1_G_010,,1,1,no English name
 38100,Azure Butterfly,Face,Blue,Male/Female,Shop,40,0,faceDecoration_1_G_009/faceDecoration_1_G_009,item_38100,1,1,
 38101,Translucent Shades,Face,Blue,Male/Female,Shop,40,0,faceDecoration_2_G_004/faceDecoration_2_G_004,item_38101,1,1,
 38102,Monocle,Face,Blue,Male/Female,Shop,40,0,faceDecoration_2_G_005/faceDecoration_2_G_005,item_38102,1,1,
@@ -1368,8 +1293,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 38114,Warrior Totem,Face paint,Blue,Male/Female,Shop,40,0,facePaint_G_007/facePaint_G_007,item_38114,1,1,
 38115,Moonshell Gleam,Face,Blue,Male/Female,Shop,40,0,faceDecoration_2_G_027/faceDecoration_2_G_027,item_38115,1,1,
 38116,Amethyst Plume,Face,Blue,Male/Female,Shop,40,0,faceDecoration_1_G_021/faceDecoration_1_G_021,item_38116,1,1,
-38117,,Face,Blue,Male/Female,Shop,40,0,faceDecoration_2_G_028/faceDecoration_2_G_028,,1,1,no English name
-38118,,Face,Blue,Male/Female,Shop,40,0,faceDecoration_1_G_022/faceDecoration_1_G_022,,1,1,no English name
 38200,Chalk Hammer,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_100_M_001/pWeapon_100_M_001,item_38200,1,0,
 38201,Golem's Greatsword,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_100_M_002/pWeapon_100_M_002,item_38201,1,0,
 38202,Broken Sword,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_100_M_003/pWeapon_100_M_003,item_38202,1,0,
@@ -1386,8 +1309,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 38213,Sovereign Sword,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_100_M_007/pWeapon_100_M_007,item_38213,1,0,
 38214,Tidal Staff,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_200_M_010/pWeapon_200_M_010,item_38214,1,0,
 38215,Searing Hexblade,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_100_M_008/pWeapon_100_M_008,item_38215,1,0,
-38216,,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_100_M_009/pWeapon_100_M_009,,1,0,no English name
-38217,,Main weapon look,Purple,Male/Female,Chest,70,0,pWeapon_200_M_011/pWeapon_200_M_011,,1,0,no English name
 38300,Titan Shield,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_11_M_001/sWeapon_11_M_001,item_38300,1,0,
 38301,Cactus Knuckles,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_12_M_001/sWeapon_12_M_001,item_38301,1,0,
 38302,Primeval Grimoire,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_22_M_001/sWeapon_22_M_001,item_38302,1,0,
@@ -1408,10 +1329,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 38317,Moonglow Orb,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_21_M_005/sWeapon_21_M_005,item_38317,1,0,
 38318,Flameblade Gauntlets,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_12_M_005/sWeapon_12_M_005,item_38318,1,0,
 38319,Adamant Shield,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_11_M_005/sWeapon_11_M_005,item_38319,1,0,
-38320,,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_11_M_006/sWeapon_11_M_006,,1,0,no English name
-38321,,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_12_M_006/sWeapon_12_M_006,,1,0,no English name
-38322,,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_22_M_006/sWeapon_22_M_006,,1,0,no English name
-38323,,Off-hand look,Purple,Male/Female,Chest,70,0,sWeapon_21_M_006/sWeapon_21_M_006,,1,0,no English name
 38400,Zephyr's Feeler,Headwear,Purple,Male/Female,Chest,70,0,headOrnament_2_G_011/headOrnament_2_G_011,item_38400,1,1,
 38401,Fish Clip,Headwear,Purple,Male/Female,Chest,70,0,headOrnament_2_G_012/headOrnament_2_G_012,item_38401,1,1,
 38402,Chalky Headdress,Headwear,Purple,Male/Female,Chest,70,0,headOrnament_2_G_010/headOrnament_2_G_010,item_38402,1,1,
@@ -1445,8 +1362,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 38508,Frosthelm Mask,Face,Purple,Male/Female,Chest,70,0,faceDecoration_3_G_004/faceDecoration_3_G_004,item_38508,1,1,
 38509,Dova's Mask,Face,Purple,Male/Female,Chest,70,0,faceDecoration_1_G_018/faceDecoration_1_G_018,item_38509,1,1,
 38510,Darkcrystal Mask,Face,Purple,Male/Female,Chest,70,0,faceDecoration_1_G_020/faceDecoration_1_G_020,item_38510,1,1,
-38511,,Face,Purple,Male/Female,Chest,70,0,faceDecoration_3_G_006/faceDecoration_3_G_006,,1,1,no English name
-38512,,Face,Purple,Male/Female,Chest,70,0,faceDecoration_1_G_023/faceDecoration_1_G_023,,1,1,no English name
 39000,Reina's Sword,Main weapon look,Red,Male/Female,,400,0,pWeapon_100_G_058/pWeapon_100_G_058,,1,0,no known way to get it
 39001,Akane's Staff,Main weapon look,Red,Male/Female,,400,0,pWeapon_200_G_058/pWeapon_200_G_058,,1,0,no known way to get it
 39002,Budding Staff,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_200_8404/pWeapon_200_8404,item_39002,1,0,
@@ -1510,11 +1425,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 39060,Jade Microphone,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_200_10805/pWeapon_200_10805,item_39060,1,0,
 39061,Tidewater Staff,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_200_10803/pWeapon_200_10803,item_39061,1,0,
 39062,Grim Requiem,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_100_10114/pWeapon_100_10114,item_39062,1,0,
-39064,,Main weapon look,Orange,Male/Female,Companion bond,100,0,pWeapon_100_10901/pWeapon_100_10901,,1,0,no English name
-39065,,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_100_10902/pWeapon_100_10902,,1,0,no English name
-39066,,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_100_10904/pWeapon_100_10904,,1,0,no English name
-39067,,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_200_10903/pWeapon_200_10903,,1,0,no English name
-39068,,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_200_10905/pWeapon_200_10905,,1,0,no English name
 39063,,Main weapon look,Purple,Male/Female,Companion bond,70,0,pWeapon_200_10306/pWeapon_200_10306,item_39063,1,0,no English name
 39102,Dewdrop Orb,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_21_8404/sWeapon_21_8404,item_39102,1,0,
 39103,Arcane Formulary,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_22_8406/sWeapon_22_8406,item_39103,1,0,
@@ -1575,13 +1485,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 39159,Monster Hood,Headwear,Purple,Male/Female,Companion bond,70,0,headOrnament_2_G_089/headOrnament_2_G_089,item_39159,1,1,
 39160,Jade Camera,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_21_10805/sWeapon_21_10805,item_39160,1,0,
 39161,Tidal Conch,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_21_10803/sWeapon_21_10803,item_39161,1,0,
-39163,,Off-hand look,Orange,Male/Female,Companion bond,100,0,sWeapon_11_10901/sWeapon_11_10901,,1,0,no English name
-39164,,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_11_10902/sWeapon_11_10902,,1,0,no English name
-39165,,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_12_10904/sWeapon_12_10904,,1,0,no English name
-39166,,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_22_10903/sWeapon_22_10903,,1,0,no English name
-39167,,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_21_10905/sWeapon_21_10905,,1,0,no English name
-39168,,Headwear,Purple,Male/Female,Companion bond,70,0,headOrnament_1_G_009/headOrnament_1_G_009,,1,1,no English name
-39169,,Headwear,Purple,Male/Female,Companion bond,70,0,headOrnament_2_G_100/headOrnament_2_G_100,,1,1,no English name
 39162,,Off-hand look,Purple,Male/Female,Companion bond,70,0,sWeapon_22_10306/sWeapon_22_10306,item_39162,1,0,no English name
 39600,Nether Sovereign,Title,Red,Anyone,Season rank reward,1000,0,,,,0,
 39601,Hellfire Asura,Title,Gold,Anyone,Season rank reward,800,0,,,,0,
@@ -1607,10 +1510,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 39626,Silvercrest Master,Title,Gold,Anyone,Season rank reward,800,0,,,,0,
 39627,Starflare Elite,Title,Orange,Anyone,Season rank reward,600,0,,,,0,
 39628,Top 10 Tamer,Title,Purple,Anyone,Season rank reward,400,0,,,,0,
-39630,,Title,Red,Anyone,Season rank reward,1000,0,,,,0,no English name
-39631,,Title,Gold,Anyone,Season rank reward,800,0,,,,0,no English name
-39632,,Title,Orange,Anyone,Season rank reward,600,0,,,,0,no English name
-39633,,Title,Purple,Anyone,Season rank reward,400,0,,,,0,no English name
 39700,Guiding Hand,Title,Purple,Anyone,Quest,400,0,,,,0,
 39701,Master Guide,Title,Orange,Anyone,Quest,600,0,,,,0,
 39702,Trailblazer,Title,Gold,Anyone,Quest,800,0,,,,0,
@@ -1695,34 +1594,6 @@ item_id,name,slot,rarity,who,obtained,collection_points,dye,skin,icon,art,on_wal
 39872,,Headwear,Orange,Female,Event draw,100,0,headOrnament_2_F_023,item_39872,1,1,no English name
 39873,,Face paint,Purple,Male/Female,Shop,70,0,facePaint_G_011/facePaint_G_011,item_39873,1,1,no English name
 39874,,Back,Orange,Male/Female,Battle pass,100,0,backDecoration_14/backDecoration_14,item_39874,1,1,no English name
-39875,,Outfit,Orange,Male,Paid outfit pack,100,1,body_0_M_079,,1,1,no English name
-39876,,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_080,,1,1,no English name
-39877,,Outfit,Purple,Male/Female,Shop,70,1,body_0_M_078/body_0_F_079,,1,1,no English name
-39878,,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_92,,1,1,no English name
-39879,,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_92,,1,1,no English name
-39880,,Hair,Purple,Male/Female,Shop,70,0,hair_G_18/hair_G_18,,1,1,no English name
-39881,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_100_G_149/pWeapon_100_G_149,,1,0,no English name
-39882,,Main weapon look,Orange,Male/Female,Paid outfit pack,100,0,pWeapon_200_G_149/pWeapon_200_G_149,,1,0,no English name
-39883,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_11_119/sWeapon_11_119,,1,0,no English name
-39884,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_12_119/sWeapon_12_119,,1,0,no English name
-39885,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_22_119/sWeapon_22_119,,1,0,no English name
-39886,,Off-hand look,Orange,Male/Female,Paid outfit pack,100,0,sWeapon_21_119/sWeapon_21_119,,1,0,no English name
-39887,,Headwear,Purple,Male/Female,,70,0,headOrnament_2_G_091/headOrnament_2_G_091,,1,1,no English name; no known way to get it
-39888,,Outfit,Orange,Male/Female,Battle pass,100,1,body_0_G_019/body_0_G_019,,1,1,no English name
-39889,,Outfit,Orange,Male,Paid outfit pack,100,1,body_0_M_087,,1,1,no English name
-39890,,Outfit,Orange,Female,Paid outfit pack,100,1,body_0_F_088,,1,1,no English name
-39891,,Hair,Orange,Male/Female,Battle pass,100,0,hair_G_19/hair_G_19,,1,1,no English name
-39892,,Hair,Orange,Male,Paid outfit pack,100,0,hair_M_100,,1,1,no English name
-39893,,Hair,Orange,Female,Paid outfit pack,100,0,hair_F_100,,1,1,no English name
-39894,,Hair,Purple,Female,Shop,70,0,hair_F_101,,1,1,no English name
-39895,,Hair,Purple,Female,Shop,70,0,hair_F_102,,1,1,no English name
-39896,,Headwear,Orange,Male/Female,Paid event pack,100,0,headOrnament_2_G_103/headOrnament_2_G_103,,1,1,no English name
-39897,,Headwear,Purple,Male/Female,Event sign-in,70,0,headOrnament_2_G_101/headOrnament_2_G_101,,1,1,no English name
-39898,,Headwear,Orange,Male/Female,Paid event pack,100,0,headOrnament_2_G_105/headOrnament_2_G_105,,1,1,no English name
-39899,,Headwear,Orange,Male/Female,Paid event pack,100,0,headOrnament_2_G_102/headOrnament_2_G_102,,1,1,no English name
-39900,,Headwear,Orange,Male/Female,Paid event pack,100,0,headOrnament_2_G_104/headOrnament_2_G_104,,1,1,no English name
-39901,,Headwear,Purple,Male/Female,Event milestone,70,0,headOrnament_2_G_106/headOrnament_2_G_106,,1,1,no English name
-39902,,Back,Purple,Male/Female,Battle pass,70,0,backDecoration_15/backDecoration_15,,0,0,no English name; picture missing
 ,Face shape choice 1,Face shape,,Male,Character creator,,0,faceShape_M_01,,1,1,
 ,Face shape choice 1,Face shape,,Female,Character creator,,0,faceShape_F_01,,1,1,
 ,Outfit choice 1,Outfit,,Male,Character creator,,1,body_0_M_01,,1,1,

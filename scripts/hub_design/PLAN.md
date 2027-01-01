@@ -431,3 +431,66 @@ Event page on the phone, shop rows once more (30 Dec, replaces the box that took
 - Tested at 320x568 up to 1024x1366 (phone pages) and 1024x768 up to 3440x1440 (computer pages). A phone held sideways works, but the bar at the bottom is a short scroll away.
 - **Ledger on the phone:** `phone()` in `p_market.py`, `market_phone.js`, `market_phone.css`, boards `Ledger_Phone_L/D`. Same data as the computer page, as rows; tap one and its page slides up. Shops: your coins on top, Bought / how many now / Buy as on the event page, prices that rise per piece (`STEPS`, from the shop tables), planned top to bottom as far as your coins go. Coins you have are examples.
 - `gen_many.py` builds several boards side by side.
+
+**Event page on the computer (30 Dec):** drawn by `desk()` in `p_eventphone.py` with `event_desk.css`: the same pieces and the same script as the phone, so both always do the same. Left: the painting, your Crests, what they buy and "All this gets you, roughly". Right: Today, Shop (two side by side), Boss with the setup; what a piece does stands beside it. The old Dates card, "8 January", "Your list" and the boss card are gone. `p_event.py` keeps the facts. Test: `eventtest.js` (fetch and eval on the board). The website shares its ticks, Crests, Bought and stars (`site_share.py`, 'event').
+
+## Event pages from the tables (30 Dec 2026)
+
+`p_eventpages.py` builds Grand Treasure Hunt and the season goals (Witching Hours) from the game's tables; phone and computer, day and night, on the canvas.
+
+- A new Hunt week or season needs only a data rebuild and a board build. A goal it cannot word stops the build (`words_hunt` / `words_goal`).
+- Seasons 2 to 6 read fine but have no event name in the tables: add one to `NAMES`, else the page says "Season N goals".
+- Wording of ours, not checked in the game: "Clear island stages", "Days in Joint Expulsion".
+- Assumed: the Hunt changes every 7 server days; each good once a week; spent total resets with it.
+- Linked from home and calendar, phone and computer, while the event runs. `links.json`: a page with `events` (calendar icons) and a door gets its links by itself (`links.event_links`); an event page without a door stops the build.
+- The phone home's event list now comes from the calendar's dates (was fixed text). "New boss in the Crucible, from 2 January" there is still fixed text.
+- Built in, so a rebuild is needed: this week's Hunt and the 7 after it, and the season that runs on the day of the build.
+- After a game update (not automatic yet): `update_game.py` brings tables and planner, not pictures; the art scripts name game version 160_157112; no command rebuilds the website pages.
+- Not yet: other event kinds (Lucky Bingo, Lucky Scratch, Puzzle Game, Crossed Paths, Whaleback, Pilgrimage Pass).
+- Backgrounds pick themselves (`event_backdrop.py`): it opens the game's own screen for the event, takes its best background and its character, and colours the page's paper to match. A themed event without such a screen is found by its name in the art folders. No picture found stops the build. Tried on the Hunt, seasons 1, 2 and 6, Bingo, Scratch Card and Christmas.
+
+## Updating the website (31 Dec)
+`python scripts\update_hub.py` (options at the top of the file). Run it after a game update and after a release; time passing needs no run: every Hunt week and every released season is in the pages, which pick today's.
+- Works in `work\hub_try` (`scripts\hub_try.py`): what scripts write is copied, what they only read is a folder link. NEVER let a script that runs there write into a linked folder (`data\entities`, `site`, `sim_port` ...): that is the real one.
+- Steps: phone -> data makers and pictures (pictures only when the released version changed, or `--all`) -> `build_site.py` -> `site_check.mjs` opens every page and follows every link -> `release_gate.check` -> results copied back, old site kept in `out_site_before`. Any problem: nothing is copied back.
+- Pictures follow the released version by themselves (`scripts\game_files.py`): every game package says which version it is, all kept packages are searched.
+- `hub_known.json` = what existed at the last update. New kinds of event stay in the report until added there.
+- Not in it, by hand: releasing; a page for a new kind of event; a new island (draw the map, add it to the island lists in `map_data.py` and `pets_data.py`); everything measured in fights (relic, Fantomon and gear ratings, tier list, best sets).
+- The canvas is not touched by it: it is the drawing board.
+
+## Keeping the website light (31 Dec)
+- A big picture sheet goes through `strips.py` on the website (cut into strips, only the ones on screen are fetched); the canvas keeps one sheet. New sheet: use `strips.cut` + `cellAt` from the start.
+- Pictures are AVIF quality 45 (checked magnified against 55: same; 36 smears).
+- Fonts: `fonts_all.css` (Google's listing) is cut down per build to the pieces with letters the site uses.
+- Wings move on the live character; `wings.py` only makes a still of each.
+- Wardrobe sheets are small files named by content.
+- Phone home, 1 Jan: setups sheet behind island and class, calendar beside the events; on the canvas (version 1798802562-015f). Gear pictures in the sheet are the `.yN` classes: `icons()` must keep them. The Skills phone boards on the canvas do not have the "Make your own" fix of spell_phone.js yet.
+- The fight against groups on the map is called **Map** on every page (user, 1 Jan), never Packs; `newstart.py` no longer renames it. Your relics are always shown as all 20 slots, four per element.
+- Home card on the computer and the phone setups sheet: all 20 relics, 2 x 2 per element, no element icons (user, 1 Jan). Order everywhere = the game's relic page: Wind, Water, Fire, Light, Dark; inside an element rarity, stars, newest (`shown` in p_setup.py, `BESTR` in quick_swap.py). What a player arranged themselves keeps its place.
+- Calendar button (user chose A, 1 Jan): the game's own 'what is coming' hourglass (Activity_ServerPreview, extract_event_art.py). Computer: a pill left of Today with the next event and when it starts (`NX` in p_setup.py); phone: round button with the days left. The telescope stays as the second way in. No stock calendar page.
+
+**Setup scores (user, 1 Jan: no note about examples, everything X 0 for now).** One file, `setup_scores.json` (format in `setup_scores.py`), feeds the Skills page, the tier list and the phone home. What is not in it shows X 0; the invented numbers and the note are gone. A wrong name in the file stops the build. Real scores: the fight engine writes the file, then `update_hub.py`. Which eight skills a setup has is separate (`sets.json` / p_class.py) and not final either. The engine side does not write the file yet.
+
+**Level and server day on the home (user, 1 Jan).** Both can be changed where you see them: on the home card (computer) and on top of the setups sheet (phone). Same memory as the profile (`sxs.start`, `sxs.server.start`); goals, Power, events and calendar follow. Server day = pick the day your server opened. Boards show them as fixed text for the level; `newstart.py` makes it a field on the website.
+
+**Simulators (user, 1 Jan: idea, after the page protection).** More fights to watch, such as Guild Clash while it runs. Proposal: one simulator room off the home (Arena, Guild Clash, Royale, bosses); an event that runs links to it from the event pills and the calendar with itself chosen. Guild Clash in the game's texts: 3 Premium and 6 Elite Strongholds and several Common ones, each captured up to 3 times, 3 attacks per member, once per stronghold; fight rules inferred the same as the Arena, 25 turns (ue_mode_rules.md). Draft first.
+
+**Pages hold no whole tables (user, 1 Jan: every page before anything goes online).** `parts.py` takes the tables out when the website is built, `parts.js` fetches one part at a time (one island, class and fight; one relic, skill or market item) and `serve_site.py` / `hub_server\serve.py` hand them out. The page scripts and the canvas do not change: a table keeps its shape and its places are fetched when looked at.
+- A new big table on a page: add it to `PAGES` in `parts.py` (`tree` = nested, by its keys; `fields` = some fields of each row). `hub_server\package.py` stops when a page holds a larger table than it may.
+- After a change here: `node parts_check.mjs <old site> <new site> 30 gear:mine pets:phone ...` makes the same clicks on both and compares what shows (out_full = a site built before).
+- Never loop over all islands or fights in a page: that fetches everything. Your stats for the gear page are worked out per island now (`GTELL`).
+- Names, pictures, descriptions of set bonuses and short facts of what a page lists stay in the page.
+- The first question of a page brings along everything it needs at the start (`parts.js`: `FIRST`, and what it remembers per page, island, class and fight; `p/_/family~key,...`). A page that asks one by one is slow over the internet (1 Jan: the map asked 8 times in a row).
+- Shared scripts carry a mark of their content in the address and stay in the browser; unchanged pages answer "not changed" (`serve_site.py`, `stamp()` in build_site.py).
+
+**Collecting from Bed and Cart (user, 1 Jan, draft shown, not built).** A Collect button without opening the panel, how long ago it was (tap to change), and a timer that says when to collect and what for. That needs: XP within the level, the time a new server day starts (game setting 08:00 server time; your own time differs per server), when you last collected as a real time (today the hours never count up), Stamina now. One screen "Your progress" for all of it. What is missing from it is assumed.
+**Calendar rewards (user, 1 Jan, not built).** No reward shown on an event when nothing is bought this round. Open: what decides it. Free energy pays for the top prize of the Grand Treasure Hunt in about 2 of 3 rounds (GH011).
+**Ring timers (user, 1 Jan; replaces the cards, the pill at the bed and the "Your progress" screen of the draft above; draft shown, not built).** Three rings: Stamina, XP (Bed), Cart, each with the time until you need to act. In two places: on the home itself, and as one row on top of your list when you pull it up. No floating windows in the scene. A tap opens a small card: what it brings, "Collected 19 h ago" with - and +, and Collect. What is in the cart shows there, not on the home. XP within the level and the server's clock go where level and server day already are (You, and your setup on the phone).
+Server day: the player enters the server's time now; that gives the zone, and every page's "today" then changes at 08:00 server time (facts AH014b).
+Ring timers, second draft (1 Jan): the user likes the principle; the dark bar was off style and out of line. Now the home's own white pill, lined up with the buttons, two lines each: when to act (Stamina: what you have) and when it is full (Stamina 300; Bed and Cart 36 hours). A mark on the ring is the moment to act. Same tiles as the events in the list; on the computer they replace the Stamina line of the Today panel.
+
+## 1 Jan 2027: timers, areas by Power, light/dark
+- timers.py: Stamina, XP and Cart tiles on the home and as one row in the to-do list, each with when to act and when full. New day = 08:00 server time (sxs.zone).
+- Map: areas your Power can beat are open by default (an open area = its statue is active); item-locked ones are opened by hand (me.js areas()).
+- Light/dark: build_site.mode() puts a button beside Home on every page, by name under More on the phone; the choice is one key for all pages (sxs.night, site.js).
+- Wiki relics (built, on the test version): the list gives each stat at level 1, level 25 and level 25 with 6 stars; the card has a level slider and stars. No "At max", no slot line, no "for all of it". Skills, gear and pets have the same card (wiki.js lyr): exact values for every level 1-250, checked equal to the old tables.

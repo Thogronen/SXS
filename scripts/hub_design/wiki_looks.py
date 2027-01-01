@@ -59,7 +59,7 @@ def css(art, dark):
     for t in TOP:
         f, p = room(t); put(f'.wk[data-t={t}],.cd[data-t={t}]', cut('full_' + t, f, page, p))
     for e in ELS: put(f'.cd.cd[data-t][data-el={e}]', cut('el_' + e, s('Bg' + {'Physical': 'Nor'}.get(e, e)), (840, 360), .5))
-    put('.wk.front', cut('front', os.path.join(GR, 'NpcAdventureMap_17_1.png'), page, .55))
+    put('.wk.front,.wk[data-t=news]', cut('front', os.path.join(GR, 'NpcAdventureMap_17_1.png'), page, .55))
     out += [f'.wpc-{t}{{background-image:url({piece(t, art(PIECE[t]))})}}' for t in PIECE]
     return ''.join(out) + PAGE + FRONT + BAR
 

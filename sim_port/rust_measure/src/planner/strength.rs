@@ -197,8 +197,8 @@ fn bless_relics(relics: &mut Stats, idx: usize, level: u32) {
 
 /// Equipment Cabinet (BattleFormulaHandler.GetEquipCabinetProp): every season keeps the grades its gear scored. The gear
 /// is what expected_worn gives, for past seasons at their last day, top rank and Season Level. A piece scores by its
-/// level and season level together; its gems score nothing yet (T: TbEquipCabinetGemScoreInfo is all 0).
-fn cabinet_bonus(idx: usize, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs: &[(i64, u32)], past: &[u32; 7], class: &str) -> Stats {
+/// level and season level together (`over`: the season of the player's rank has ended); its gems score nothing yet (T: TbEquipCabinetGemScoreInfo is all 0).
+fn cabinet_bonus(idx: usize, over: bool, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs: &[(i64, u32)], past: &[u32; 7], class: &str) -> Stats {
     let m = model();
     let mut out = Stats::new();
     let now = m.ranks[idx].era;
@@ -207,17 +207,34 @@ fn cabinet_bonus(idx: usize, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs
         let Some(top) = m.ranks.iter().rposition(of) else { continue };
         let era = m.ranks[top].era;
         if era > now { continue; }
-        let score = if era == now { cabinet_score(cab, worn) } else {
+        let score = if era == now && !over { cabinet_score(cab, worn) } else {
             let last = m.ranks.get(top + 1).and_then(|r| m.era_start.iter().find(|(k, _)| r.sub.starts_with(k.as_str()))).map_or(0, |(_, d)| d - 1);
             let cap = m.ranks[top].level_limit as i64;
-            let then: Vec<(i64, u32)> = runs.iter().copied().filter(|(map, _)| m.gear_dungeons.iter().any(|d| d.map == map % 100 && d.pieces.iter().all(|p| p.level <= cap))).collect();
-            cabinet_score(cab, &combat::expected_worn(m, top, cap as u32, last, open_maps, &then, season_of(top).map_or(0, |k| past[k as usize]), class))
+            let then: Vec<(i64, u32)> = runs.iter().copied().filter(|(map, _)| early_dungeons(cap).contains(&(map % 100))).collect();
+            // a season that is over keeps its score as long as nothing it is made of changes
+            type Key = (usize, Vec<i64>, Vec<(i64, u32)>, u32, String);
+            thread_local! { static SCORED: std::cell::RefCell<HashMap<Key, f64>> = Default::default(); }
+            crate::meter::register("dungeon scores", || SCORED.with(|c| drop(c.take())));
+            let key: Key = (top, open_maps.to_vec(), then, season_of(top).map_or(0, |k| past[k as usize]), class.to_string());
+            let had = SCORED.with(|c| c.borrow().get(&key).copied());
+            had.unwrap_or_else(|| {
+                let x = cabinet_score(cab, &combat::expected_worn(m, top, cap as u32, last, open_maps, &key.2, key.3, class));
+                SCORED.with(|c| { let mut c = c.borrow_mut(); if c.len() > 6_000 { c.clear(); } c.insert(key, x); });
+                x
+            })
         };
         for (need, stat, v) in &cab.grades {
             if score >= *need { *out.entry(stat.clone()).or_insert(0.0) += *v; }
         }
     }
     out
+}
+
+/// Islands with a gear dungeon whose pieces are all of level `cap` or lower.
+fn early_dungeons(cap: i64) -> std::sync::Arc<Vec<i64>> {
+    thread_local! { static KEPT: std::cell::RefCell<HashMap<i64, std::sync::Arc<Vec<i64>>>> = Default::default(); }
+    crate::meter::register("cabinet", || KEPT.with(|c| drop(c.take())));
+    KEPT.with(|c| c.borrow_mut().entry(cap).or_insert_with(|| std::sync::Arc::new(model().gear_dungeons.iter().filter(|d| d.pieces.iter().all(|p| p.level <= cap)).map(|d| d.map).collect())).clone())
 }
 
 fn cabinet_score(cab: &super::model::Cabinet, worn: &[Vec<combat::Worn>]) -> f64 {
@@ -272,8 +289,8 @@ fn share_points(idx: usize, level: u32, companions: &[String], own: &[f64], poin
     type Key = (usize, u32, Vec<String>, u64, Vec<u64>, String);
     thread_local! {
         static SHARED: std::cell::RefCell<HashMap<Key, Vec<u32>>> = Default::default();
-        crate::meter::register("affinity points", || SHARED.with(|c| drop(c.take())));
     }
+    crate::meter::register("affinity points", || SHARED.with(|c| drop(c.take())));
     let m = model();
     let level = (level / 5 * 5).max(10); // the order hardly moves within five levels
     let key: Key = (idx, level, companions.to_vec(), points.to_bits(), own.iter().map(|x| x.to_bits()).collect(), line.to_string());
@@ -431,8 +448,9 @@ fn full_build(
         })
         .collect();
     let runs: Vec<(i64, u32)> = dungeon_runs.split(',').filter_map(|x| { let (map, n) = x.split_once(':')?; Some((map.parse().ok()?, n.parse().ok()?)) }).collect();
+    let over = combat::past_season(m, idx_clamped, server_day);
     let worn = combat::expected_worn(m, idx_clamped, lv_clamped, server_day, open_maps, &runs, season.player, class_line);
-    combat::add(&mut bonus, &cabinet_bonus(idx_clamped, &worn, open_maps, &runs, &season.past, class_line), 1.0);
+    combat::add(&mut bonus, &cabinet_bonus(idx_clamped, over, &worn, open_maps, &runs, &season.past, class_line), 1.0);
     Build {
         idx: idx_clamped,
         level: lv_clamped + season.player,
@@ -453,7 +471,7 @@ fn full_build(
         classes,
         line: class_line.into(),
         bonus,
-        sets: if idx >= 5 { None } else { Some(vec![]) },
+        sets: if idx >= 5 && !over { None } else { Some(vec![]) },
         ..Default::default()
     }
 }
@@ -629,16 +647,16 @@ pub fn serve(input: impl BufRead, mut out: impl Write) -> std::io::Result<()> {
                     n(8) as u32, n(9) as u32, w.get(10).copied().unwrap_or(""), n(11) as u32, n(12) as u32, n(13) as u32, n(14) as u32,
                     pet_gacha, sday.max(0) as u32, trees, w.get(24).copied().unwrap_or(""), &held[h].2, &class_line, season,
                 );
+                if what == "W" {
+                    writeln!(out, "{}", grid_gate::pve_won(&b, sid, mlevel, msub, rcmd, 6) as u8)?;
+                    continue;
+                }
                 let power = combat::power(&b);
                 let ev = if sid > 0 {
                     grid_gate::eval_pve_cached(&b, sid, mlevel, msub, rcmd, 6)
                 } else {
                     grid_gate::GridEval::default()
                 };
-                if what == "W" {
-                    writeln!(out, "{power:.0} {:.4}", ev.win_rate)?;
-                    continue;
-                }
                 let req_mult = if sid > 0 && ev.win_rate < 0.5 {
                     grid_gate::required_power_mult(&b, sid, mlevel, msub, rcmd)
                 } else {
@@ -684,6 +702,17 @@ mod tests {
     }
 
     #[test]
+    fn a_rank_left_behind_loses_its_season() {
+        let m = model();
+        let at = |sub: &str| m.ranks.iter().position(|r| r.sub == sub).unwrap();
+        let idx = at("Gold3");
+        let last = m.era_start["Saint"] - 1;
+        assert!(!combat::past_season(m, idx, last) && combat::past_season(m, idx, last + 1) && !combat::past_season(m, at("Saint1"), last + 1) && !combat::past_season(m, idx, 0));
+        let bless = |day: u32| combat::expected_worn(m, idx, 130, day, &[12, 13, 14], &[(414, 60)], 0, "Shushi").iter().flatten().map(|w| w.bless).sum::<i64>();
+        assert!(bless(last) > 0 && bless(last + 1) == 0);
+    }
+
+    #[test]
     fn a_season_keeps_only_the_grades_its_gear_scored() {
         let cab = &model().cabinet["Silver"];
         let top = cab.grades.iter().map(|g| g.0).fold(0.0, f64::max);
@@ -693,7 +722,7 @@ mod tests {
         // nothing before the first season, and never less with more dungeon runs
         let m = model();
         let at = |sub: &str| m.ranks.iter().position(|r| r.sub == sub).unwrap();
-        assert!(cabinet_bonus(at("Bronze3"), &[], &[], &[], &[0; 7], "Shushi").is_empty());
+        assert!(cabinet_bonus(at("Bronze3"), false, &[], &[], &[], &[0; 7], "Shushi").is_empty());
         let score = |n: u32| cabinet_score(cab, &combat::expected_worn(m, at("Silver3"), 100, 46, &[12, 13], &[(13, n)], 0, "Shushi"));
         assert!(score(40) > score(1));
         // season levels on the pieces count: five Mythics of the last season 2 tier (130 + 120) are 17,350, grade SS, and
@@ -701,12 +730,12 @@ mod tests {
         let gold = &m.cabinet["Gold"];
         assert_eq!((5.0 * gold.piece("Gold", 250), 5.0 * gold.piece("Gold", 130)), (17350.0, 5750.0));
         assert_eq!(gold.piece("Gold", 9999), gold.piece("Gold", 360));
-        let kept = |map: i64| cabinet_bonus(at("Saint1"), &[], &[12, 13, 14], &[(map, 60)], &[0; 7], "Shushi");
+        let kept = |map: i64| cabinet_bonus(at("Saint1"), false, &[], &[12, 13, 14], &[(map, 60)], &[0; 7], "Shushi");
         let stat = |b: &Stats, k: &str| b.get(k).copied().unwrap_or(0.0);
         assert_eq!(stat(&kept(414), "BaseSpeedPercent") - stat(&kept(14), "BaseSpeedPercent"), 500.0);
         assert!(stat(&kept(414), "DmgReducePercent") > stat(&kept(14), "DmgReducePercent"));
         // so do those the Bed dropped at the Season Level the season ended on
-        let bed = cabinet_bonus(at("Saint1"), &[], &[12, 13, 14], &[(14, 60)], &[0, 47, 0, 0, 0, 0, 0], "Shushi");
+        let bed = cabinet_bonus(at("Saint1"), false, &[], &[12, 13, 14], &[(14, 60)], &[0, 47, 0, 0, 0, 0, 0], "Shushi");
         assert!(stat(&bed, "BaseSpeedPercent") > stat(&kept(14), "BaseSpeedPercent"));
     }
 

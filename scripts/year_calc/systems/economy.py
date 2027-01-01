@@ -10,6 +10,7 @@ from ..tables import (
     STELLATIE, FRUIT, COVENITE, XP, MERCH_TOKEN, MYST_TOKEN, DISH_PTS, FRUIT_THROWN_TODAY,
     DISH_ITEM_PTS, DISH_TIERS, TREE_MERGES, FOLLOWED, SANDS, SAND, INGREDIENTS, RECIPES, CHESTS, amounts,
 )
+from ..tables import GEM_COST, GEM_T1, trade
 from .region import FIRST, reach, BED_HOURS
 from ..strength import guild_days
 
@@ -28,7 +29,7 @@ def _merchant_offers(path):
     name, price, what it gives, level asked). A visit opens one shop by weight (TbShopGroupInfo 55); shop 55 shows relics and
     Fantomons, shop 56 one named skill. The price is the mean of the discounts he asks (odds not in the tables: assumed equal).
     A relic is one of its colour (badge 99902..99904), a skill the shards a drawn one of its tier gives, told in vouchers.
-    The Mythic Fantomon (one visit in a thousand of shop 55) is left out: the engine has no Mythic Fantomons."""
+    The Mythic Fantomon (one visit in a thousand of shop 55) is left out: too rare to plan with."""
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
         ids, weights = db.execute("SELECT ShopIdList, ShopWeights FROM TbShopGroupInfo WHERE GroupId = 55").fetchone()
@@ -404,6 +405,9 @@ def add(c, start):
 
     # Dawnium Offers: aggregate identical daily/visit discount tiers; keep merchant and escalating quick-buys
     daily_lv = int(CONSTS.get("daily_level", 10))
+    # homes whose shop can be looked at each day: the guild's other members and the friends outside it (they change daily after
+    # the reset: user, 2027-01-01). The best offers among them are bought, up to the week's limit.
+    homes = max(0, int(c.config.get("guild_members", 40)) - 1) + max(0, int(c.config.get("unique_friends", 0)))
     agg_dv = {}
     for k, o in enumerate(M.get("dawnium_offers", [])):
         item = int(o["item"])
@@ -414,7 +418,7 @@ def add(c, start):
             continue
         if kind in ("daily", "visit"):
             price = float(o["price"])
-            chance = float(o.get("chance", 1.0 if kind == "daily" else 0.0))
+            chance = float(o.get("chance", 1.0 if kind == "daily" else 0.0)) * (homes if kind == "visit" else 1)
             if price <= 0 or chance <= 0:
                 continue
             item_key = tuple(sorted(str(gi) for gi in got.keys()))
@@ -597,6 +601,7 @@ def add(c, start):
             needs=needs,
         )
 
+    TRADED_TIER = 5         # T: TbTradingPostItemInfo has only the gems of this tier; checked below
     # Piecewise progressive monthly Trading Post sales factored through TP_GROSS (TbTradeTaxRateInfo)
     # & optional CookingMaterial purchases
     brackets = _tax_brackets("TradingPost", privilege=privilege)
@@ -627,16 +632,19 @@ def add(c, start):
         allow_mkt_buy = not bool(c.config.get("no_market_buy"))
         TP_GROSS = "TP_GROSS"
         c.hold[TP_GROSS] = 0.0
+        # Listings stand for a day at most and hold so many of an item. A: each is filled once a day
+        SHELF = "SHELVES"
+        c.hold[SHELF] = 0.0
+        c.income(SHELF, float(M["market"]["shelves"][1 if privilege else 0]))
         for row in tradable:
             item_id = int(row[0])
             kind_m = str(row[2])
-            gross = float(row[price_idx])
-            opens = int(row[6])
+            gross, when = trade(c, row)
             c.uses[f"sell {item_id}"] = Use(
                 f"Sell {item_id} (@{gross:.0f}D gross)",
-                cost=amounts([(item_id, 1.0)]),
+                cost={**amounts([(item_id, 1.0)]), SHELF: 1.0 / float(row[11])},
                 flat={TP_GROSS: gross},
-                start_day=max(c.first, opens),
+                **when,
             )
             # Fantomon tree materials trade as their top tier; the plan holds them merged down (TbItemMergeInfo)
             if allow_mkt_buy and item_id in TREE_MERGES:
@@ -644,8 +652,7 @@ def add(c, start):
                     f"Trading Post Buy {item_id} @{gross:.0f}D",
                     cost={DAWN: gross},
                     flat=amounts([(item_id, 1.0)]),
-                    start_day=max(c.first, opens),
-                    needs=[("level", 30)],
+                    **{**when, "needs": [("level", 30)] + when.get("needs", [])},
                 )
             # Allow buying missing cooking ingredients on Trading Post at real Dawnium market price (never assumed free)
             if allow_mkt_buy and kind_m == "CookingMaterial" and item_id in INGREDIENTS:
@@ -656,10 +663,19 @@ def add(c, start):
                     f"Trading Post Buy {item_id} @{gross:.0f}D",
                     cost={DAWN: gross},
                     flat={item_id: 1.0},
-                    start_day=max(c.first, opens),
                     cap_daily=30.0,
-                    needs=buy_needs,
+                    **{**when, "needs": buy_needs + when.get("needs", [])},
                 )
+        # Gems trade as tier 5 ones of any kind, and are counted in the tier 1 gems they are merged from
+        gems = [trade(c, row) for row in M.get("market", {}).get("items", []) if row[2] == "Gem"]
+        if gems and not c.config.get("no_gems"):
+            if any(g != gems[0] for g in gems) or any(int(row[0]) % 100 != TRADED_TIER for row in M["market"]["items"] if row[2] == "Gem"):
+                raise ValueError("the gem kinds trade differently: one price no longer stands for all of them")
+            (gross, when), merged = gems[0], GEM_COST[TRADED_TIER - 1]
+            when = {**when, "needs": [("level", int(M["gems"]["level"]))] + when.get("needs", [])}
+            c.uses["sell gem"] = Use(f"Sell a tier {TRADED_TIER} gem (@{gross:.0f}D gross)", cost={GEM_T1: merged, SHELF: 1.0 / float(next(r[11] for r in M["market"]["items"] if r[2] == "Gem"))}, flat={TP_GROSS: gross}, **when)
+            if allow_mkt_buy:
+                c.uses["buy gem"] = Use(f"Trading Post Buy a tier {TRADED_TIER} gem @{gross:.0f}D", cost={DAWN: gross}, flat={GEM_T1: merged}, **when)
         for bi, (_lo, _hi, width, rate) in enumerate(brackets):
             if 1.0 - rate <= 0:
                 continue

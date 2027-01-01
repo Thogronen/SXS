@@ -2,6 +2,7 @@
 Everything seen is the game's own draw screen: the capsule machine, its ten capsules (rig and movements), island scenery, goddess cards, element stones and the timings of a draw.
 Practice draws only: nothing in your counts changes. Odds and pools: the released aeonic_gacha.json. Page: gacha.tpl.html, scene: gacha.js.
 python gacha.py [data]   data: only the page and its script, keeping the pictures"""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import json, os, re, shutil, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -28,7 +29,7 @@ def bundle(name):
     import UnityPy
     global raw, apk
     if raw is None:
-        raw = open(os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes'), 'rb').read(); apk = zipfile.ZipFile(os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk'))
+        raw = open(game_files.MAN, 'rb').read(); apk = game_files.Pack()
     h = re.search(re.escape(name.encode()) + rb' \x00([0-9a-f]{32})', raw)[1].decode(); return UnityPy.load(apk.read(f'assets/yoo/DefaultPackage/{h}.bundle'))
 
 

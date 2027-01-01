@@ -1,4 +1,4 @@
-"""Does the Rust playback of the year plan (planner/yplay.rs) still equal the reference (year_calc/frame.py `play`)?
+"""Does the Rust playback of the year plan (planner/yplay.rs) still equal the reference (year_calc/frame.py `play_draft`)?
 
 python scripts/year_parity.py [plan.json ...]     # own plans, and any saved plan given; exit code 1 on a difference
 Every level and the Power of every evening, for whole plans and for plans that go on from a later day."""
@@ -12,7 +12,7 @@ CFG = dict(rank_bracket=100, bounties_per_day=0.0, plot_helps_per_day=0.0, marke
 
 
 def compare(c, plan, what):
-    run, s = c.play(plan), search.Search(c)
+    run, s = c.play_draft(plan), search.Search(c)
     try:
         rows, _said = s.play(plan)
     finally:
@@ -28,6 +28,7 @@ def compare(c, plan, what):
 
 
 def later(c, plan, cut, what):
+    plan = search.from_run(c, c.play(plan))         # what was really done: a wish long overdue does not know its day after a cut
     j = dict(days=plan["days"], levels=plan["levels"], uses={})
     for (n, _r, k), x in plan["uses"].items():
         j["uses"].setdefault(str(plan["days"][k]), []).append([n, x])
@@ -49,6 +50,7 @@ def main():
     for days, cut in ((60, 20), (120, 90)):         # with one and with two season ends
         c = year.build({"day": 1}, {**CFG, "days": days})
         plan = search.from_run(c, c.play(c.spree()))
+        year.planned(c)
         wrong += compare(c, plan, f"plain spending, {days} days")
         s = search.Search(c)
         plan, _said = s.better(plan, 6, 4)
@@ -57,10 +59,10 @@ def main():
         c.strength.close()
     for f in sys.argv[1:]:
         with open(f, encoding="utf-8") as fh:
-            old = json.load(fh)
+            old = search.read(fh)
         first = old["base"].get("day", 1)
         c = year.build(old["base"], {**old["cfg"], "days": old["last"] - first + 1})
-        year.raise_gates(c, old["asks"])
+        year.raise_gates(year.planned(c), old["asks"])
         year.go_to(c, old, first)
         wrong += compare(c, search.carry(old, c), f) or later(c, search.carry(old, c), (first + old["last"]) // 2, f)
         c.strength.close()

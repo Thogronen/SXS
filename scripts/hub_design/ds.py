@@ -64,7 +64,7 @@ class Component extends DCLogic {
       { n: 'Barrier gear set', im: 'ge3', l1: '2 pieces: base HP, SPD +20%', l2: '4 pieces: Wind Shield', kind: 'gear', q: 2, own: s.gear, rates: null, where: [['', 'Expert gear']], pick: flip }].map(o => ({ ...base, ...o }));
     const cls = ['Sorcerer', 'Sage', 'Knight', 'Duelist'], isl = [['Cinder Ridge', 70], ['Aqualis', 100], ['Loong Haven', 130], ['Aethyris', 160], ['Harpadia', 190], ['Ignis', 220], ['Aeperis', 250]];
     return { islands: isl.map((x, k) => ({ n: x[0], max: 'max ' + x[1], im: 'ki' + (k + 1), cls: on(s.isl, k + 1), go: set('isl', k + 1) })), classes: cls.map((n, c) => ({ n, im: 'kc' + c, cls: on(s.cls, c), go: set('cls', c) })),
-      fights: ['Bosses', 'Packs', 'Events', 'Arena'].map((n, f) => ({ n, cls: on(s.f, f), go: set('f', f) })), views: ['As they come', 'As I have them', 'Fully upgraded'].map((n, v) => ({ n, cls: on(s.view, v), go: set('view', v) })),
+      fights: ['Bosses', 'Map', 'Events', 'Arena'].map((n, f) => ({ n, cls: on(s.f, f), go: set('f', f) })), views: ['As they come', 'As I have them', 'Fully upgraded'].map((n, v) => ({ n, cls: on(s.view, v), go: set('view', v) })),
       one: kitCard(C[0]), shut: C.map(o => kitCard(o)), open: [C[0], C[2], C[3], C[4]].map(o => kitCard({ ...o, edit: true })) };
   }
 }"""

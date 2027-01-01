@@ -1,8 +1,9 @@
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import re, zipfile, UnityPy, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-man = open(ROOT + '/data/manifests/PackageManifest_DefaultPackage_160_157112.v3.bytes', 'rb').read()
+man = open(game_files.MAN, 'rb').read()
 B = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(rb'([\x20-\x7e]{3,400}\.bundle) \x00([0-9a-f]{32})', man)}
-z = zipfile.ZipFile(ROOT + '/apk_pull/split_UnityDataAssetPack.apk')
+z = game_files.Pack()
 P = 'defaultpackage_assets_appearanceassets_character_'
 load = lambda n: UnityPy.load(z.read(f'assets/yoo/DefaultPackage/{B[n]}.bundle'))
 

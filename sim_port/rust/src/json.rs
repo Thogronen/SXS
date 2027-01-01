@@ -2,20 +2,33 @@
 use std::collections::{BTreeMap, HashMap};
 
 #[derive(Debug, Clone)]
-pub enum Json { Null, Bool(bool), Num(f64), Str(String), Arr(Vec<Json>), Obj(Vec<(String, Json)>) }
+pub enum Json { Null, Bool(bool), Num(f64), Str(String), Arr(Vec<Json>), Obj(Vec<(String, Json)>), /// a list or object that copies share (`share`); reads like the thing itself
+    Shared(std::sync::Arc<Json>) }
 
 impl Json {
+    /// the value itself, also behind `Shared`: what to match on
+    #[inline] pub fn own(&self) -> &Json { let mut j = self; while let Json::Shared(x) = j { j = x; } j }
+    /// The same value with every list and object in it, down to `depth` levels, shared by its copies. The value itself stays as it is.
+    pub fn share(self, depth: u32) -> Json {
+        let wrap = |x: Json| match x { Json::Arr(_) | Json::Obj(_) => Json::Shared(std::sync::Arc::new(x.share(depth - 1))), x => x };
+        match self {
+            _ if depth == 0 => self,
+            Json::Arr(v) => Json::Arr(v.into_iter().map(wrap).collect()),
+            Json::Obj(v) => Json::Obj(v.into_iter().map(|(k, x)| (k, wrap(x))).collect()),
+            x => x,
+        }
+    }
     pub fn get(&self, k: &str) -> &Json {
-        if let Json::Obj(v) = self { for (a, b) in v { if a == k { return b; } } }
+        if let Json::Obj(v) = self.own() { for (a, b) in v { if a == k { return b; } } }
         &Json::Null
     }
-    pub fn has(&self, k: &str) -> bool { if let Json::Obj(v) = self { v.iter().any(|(a, _)| a == k) } else { false } }
+    pub fn has(&self, k: &str) -> bool { if let Json::Obj(v) = self.own() { v.iter().any(|(a, _)| a == k) } else { false } }
     pub fn f(&self) -> f64 { match self { Json::Num(n) => *n, Json::Bool(b) => *b as i32 as f64, _ => 0.0 } }
     pub fn i(&self) -> i32 { self.f() as i32 }
     pub fn b(&self) -> bool { match self { Json::Bool(b) => *b, Json::Num(n) => *n != 0.0, _ => false } }
     pub fn s(&self) -> &str { if let Json::Str(s) = self { s } else { "" } }
-    pub fn arr(&self) -> &[Json] { if let Json::Arr(v) = self { v } else { &[] } }
-    pub fn obj(&self) -> &[(String, Json)] { if let Json::Obj(v) = self { v } else { &[] } }
+    pub fn arr(&self) -> &[Json] { if let Json::Arr(v) = self.own() { v } else { &[] } }
+    pub fn obj(&self) -> &[(String, Json)] { if let Json::Obj(v) = self.own() { v } else { &[] } }
     pub fn is_null(&self) -> bool { matches!(self, Json::Null) }
     pub fn pair(&self) -> (i32, i32) { let a = self.arr(); (a[0].i(), a[1].i()) }
     pub fn pairs(&self) -> Vec<(i32, i32)> { self.arr().iter().map(|p| p.pair()).collect() }

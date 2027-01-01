@@ -183,7 +183,7 @@ def phone(th=''):
     """The same storage on a phone (29 Dec): groups as pictures on top, three tiles in a row, tap one and it slides up with the bowl. Same data and logic; the bar and More come from p_phonehome."""
     import p_phonehome as P
     rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read(); d = data(); st = room(th)
-    d['ic'] = [S.trim(f'items/{i}') for i in (1, 41300, 110, 1500, 721, 103)]
+    d['ic'] = [S.trim(f'items/{i}') for i in (1, 41300, 110, 1500, 721, 103, 40501)]      # the seventh: Ranking up, on the website
     css = (CSS + rd('chest_phone.css')).replace('F1', F1).replace('F2', F2)
     js = rd('chest.js').replace('class Component extends', 'class Chest extends') + rd('chest_phone.js')
     return (f'<style>{css}{P.shell_css(th)}</style><div class="cst sh fh ph {th}"><div class="pbg" style="background-image:url({st})"></div><div class="tp"><h1>Storage</h1><div class="en"></div></div><div class="gps"></div>'

@@ -46,6 +46,17 @@ fn owe(a: &mut Vec<(u32, f64)>, u: u32, v: f64) { match a.iter_mut().find(|x| x.
 fn needs(j: &Json) -> Vec<(usize, i32)> { j.arr().iter().map(|p| { let a = p.arr(); (a[0].f() as usize, a[1].f() as i32) }).collect() }
 impl Model {
     pub fn give(&mut self, item: &str, x: f64, day: i32) { let i = self.items.iter().position(|n| n == item).expect("item"); self.once[(day - self.first) as usize].push((i, x)); }
+    /// Whether use `u` is open on this day with these levels.
+    pub fn is_open(&self, u: usize, day: i32, lv: &[i32]) -> bool {
+        let u = &self.uses[u]; day >= u.d0 && day <= u.d1 && (u.ur <= 0 || lv[self.region] < u.ur) && (u.uk <= 0 || lv[self.rank] < u.uk) && u.needs.iter().all(|(a, b)| lv[*a] >= *b)
+    }
+    /// How much of item `i` one use brings at these levels (without the Astral Pact's bonus).
+    pub fn brings(&self, u: usize, i: usize, lv: &[i32]) -> f64 {
+        let u = &self.uses[u]; let of = |a: &Amt| a.iter().filter(|x| x.0 == i).map(|x| x.1).sum::<f64>(); of(&u.flat) + of(&u.scaled) * self.mult[lv[self.rank] as usize]
+    }
+    /// The most that can be kept of each item overnight, and what comes in each day by itself.
+    pub fn kept_most(&self) -> Vec<f64> { let mut out = vec![f64::INFINITY; self.items.len()]; for (i, x) in &self.hold { out[*i] = x.iter().copied().fold(0.0, f64::max); } out }
+    pub fn daily(&self) -> Vec<f64> { let mut out = vec![0.0; self.items.len()]; for (i, v) in &self.base { out[*i] += v; } out }
     pub fn load(j: &Json) -> Model {
         let ladders: Vec<Ladder> = j.get("ladders").arr().iter().map(|l| {
             let steps: Vec<Step> = l.get("steps").arr().iter().map(|s| { let s = s.arr(); Step { cost: amt(&s[0]), gives: amt(&s[1]), flow: amt(&s[2]), needs: needs(&s[3]), day: s[4].f() as i32, power: s[5].f() } }).collect();
@@ -91,21 +102,24 @@ impl Model {
 /// Levels wanted and uses made, per day from the first.
 #[derive(Clone)]
 pub struct Plan { pub levels: Vec<Vec<f64>>, pub uses: Vec<Vec<(u32, f64)>>, }        // levels[ladder][day]; uses[day] = (use, times)
-/// Relics as drawn so far. `id` names the way they came about, so the same draws are never worked out twice.
-pub struct Relics { id: u64, pulls: badges::Pulls, weight: Arc<Vec<f64>>, maps: Vec<i64>, stats: RwLock<HashMap<(usize, u32), Stats>> }
+/// Relics as drawn so far. `id` names what they are (pulls, weights, islands) and `made` the pulls alone, whatever way they
+/// came about: the same relics are never worked out twice.
+pub struct Relics { id: u64, made: u64, pulls: badges::Pulls, weight: Arc<Vec<f64>>, maps: Vec<i64>, stats: RwLock<HashMap<(usize, u32), Stats>> }
 #[derive(Clone)]
 pub struct State { pub lv: Vec<i32>, pub have: Vec<f64>, came: Vec<f64>, owed: Vec<(u32, f64)>, late: Vec<(u32, f64)>, uw: Vec<f64>, um: Vec<f64>, us: Vec<f64>, uo: Vec<f64>, grp: HashMap<(i32, i32), f64>, tutor: Vec<Option<i32>>, relics: Option<Arc<Relics>>, rkey: (Vec<i64>, [u32; 8]), wk: i32, mo: i32, pub last_p: f64 }
 pub struct Player<'a> { pub m: &'a Model, pub draws: u64, pub powers: u64, pub tw: f64, pub tr: f64, pub tp: f64, kept: Arc<Kept> }
 type Draw = (u64, i32, i32, Vec<i64>, [u32; 8]);
 const KEPT: usize = 12_000;       // answers held per shelf before they are thrown away
 /// What has been worked out for a model, for every thread that plays it: relics drawn, their weights, and Power.
-pub struct Kept { hash: RandomState, power: Vec<RwLock<HashMap<(u64, String), f64>>>, drawn: RwLock<HashMap<Draw, Arc<Relics>>>, weights: RwLock<HashMap<(i32, i32), Arc<Vec<f64>>>>, ids: AtomicU64 }
+pub struct Kept { hash: RandomState, power: Vec<RwLock<HashMap<(u64, String), f64>>>, drawn: RwLock<HashMap<Draw, Arc<Relics>>>, same: RwLock<HashMap<(u64, i32, i32, Vec<i64>), Arc<Relics>>>, made: RwLock<HashMap<badges::Pulls, u64>>, weights: RwLock<HashMap<(i32, i32), Arc<Vec<f64>>>>, ids: AtomicU64 }
 impl Kept { pub fn release(&self) {
     crate::meter::note("shared: relic sets drawn", || *self.drawn.write().unwrap() = Default::default());
     crate::meter::note("shared: Power answers", || for s in &self.power { *s.write().unwrap() = Default::default(); });
+    crate::meter::note("shared: relic sets same", || *self.same.write().unwrap() = Default::default());
+    crate::meter::note("shared: relic draw ids", || *self.made.write().unwrap() = Default::default());
     crate::meter::note("shared: relic weights", || *self.weights.write().unwrap() = Default::default());
 } }
-impl Default for Kept { fn default() -> Self { Kept { hash: RandomState::new(), power: (0..64).map(|_| Default::default()).collect(), drawn: Default::default(), weights: Default::default(), ids: AtomicU64::new(0) } } }
+impl Default for Kept { fn default() -> Self { Kept { hash: RandomState::new(), power: (0..64).map(|_| Default::default()).collect(), drawn: Default::default(), same: Default::default(), made: Default::default(), weights: Default::default(), ids: AtomicU64::new(0) } } }
 struct Day { wait: Vec<(i32, i32)>, ver: u64, pkey: (u64, f64, usize), pval: f64, flow: Vec<f64>, touched: Vec<usize>, made: Vec<f64> }
 impl<'a> Player<'a> {
     pub fn new(m: &'a Model) -> Self { Player::with(m, Default::default()) }
@@ -126,7 +140,7 @@ impl<'a> Player<'a> {
     /// The relics with these pulls made, from those held before.
     fn draw(&mut self, s: &mut State, rk: i32, lv: i32, maps: Vec<i64>, pulls: [u32; 8]) {
         if s.relics.is_none() || s.rkey != (maps.clone(), pulls) {
-            let draw: Draw = (s.relics.as_ref().map_or(0, |r| r.id), rk, lv, maps.clone(), pulls);
+            let draw: Draw = (s.relics.as_ref().map_or(0, |r| r.made), rk, lv, maps.clone(), pulls);
             let had = self.kept.drawn.read().unwrap().get(&draw).cloned(); if let Some(r) = had { s.relics = Some(r); s.rkey = (maps, pulls); } else {
             self.draws += 1;
             let c0 = std::time::Instant::now(); let w = self.kept.weights.read().unwrap().get(&(rk, lv)).cloned(); let w = w.unwrap_or_else(|| { let w = Arc::new(super::strength::weights(rk as usize, lv as u32, false, &self.m.class_line)); self.kept.weights.write().unwrap().entry((rk, lv)).or_insert(w).clone() });
@@ -138,7 +152,10 @@ impl<'a> Player<'a> {
                 let k = (left / 4).max(10).min(left);
                 let Some(spot) = badges::plan_choose(&p, &vec![], b, k, left.max(100), &open, 10, &w) else { break }; badges::put(&mut p, spot, k);
             } }
-            let r = Arc::new(Relics { id: self.kept.ids.fetch_add(1, Relaxed) + 1, pulls: p, weight: w, maps: maps.clone(), stats: Default::default() });
+            p.sort();
+            let new = || self.kept.ids.fetch_add(1, Relaxed) + 1;
+            let made = { let mut d = self.kept.made.write().unwrap(); if d.len() > KEPT { d.clear(); } *d.entry(p.clone()).or_insert_with(new) };
+            let r = { let mut d = self.kept.same.write().unwrap(); if d.len() > KEPT { d.clear(); } d.entry((made, rk, lv, maps.clone())).or_insert_with(|| Arc::new(Relics { id: new(), made, pulls: p, weight: w, maps: maps.clone(), stats: Default::default() })).clone() };
             // two threads may have drawn the same at once: the first in the store is the one all use
             let r = { let mut d = self.kept.drawn.write().unwrap(); if d.len() > KEPT { d.clear(); } d.entry(draw).or_insert(r).clone() };
             s.relics = Some(r); s.rkey = (maps, pulls); self.tr += c0.elapsed().as_secs_f64(); }

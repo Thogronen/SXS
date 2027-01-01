@@ -186,6 +186,8 @@ def status(sid, owner, depth):
                     out["on_block"] = True
         else:
             note(owner, "status effect %s (%s)" % (short, sid))
+    if "start" in out and not base.get("ActionBehOfSameStatus"):
+        out["each"] = True      # table + recordings: every hit adds its own copy, each with its own ticks
     if len(out) == 3 and out["rounds"] < 0:
         return None
     return out

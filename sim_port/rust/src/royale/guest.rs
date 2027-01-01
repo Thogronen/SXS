@@ -63,7 +63,7 @@ impl<'a> Guest<'a> {
 
     /// The same with several players: units 0.. stand in for them, the monsters follow.
     pub fn party(d: &'a Data, rules: &'a Rules, seed: u32, hosts: &[P], monsters: &[(i32, i32, i32, usize)]) -> Guest<'a> {
-        let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN],
+        let mut f = Fight { d, rules, rng: Rng::new(seed), units: vec![], traps: vec![], round: 1, occ: vec![0; GN], acting: usize::MAX,
             log: None, falls: HashMap::new(), later: vec![], now: None, scorch: HashMap::new(), eyes: 0,
             el: 0, sid: 0, pending: vec![], affix: false, tag: String::new(), probe: None, probed: (None, [0; 8], vec![]), ties: vec![], nbest: 0,
             sink: Some(hosts.len()), events: vec![], mv_over: None };

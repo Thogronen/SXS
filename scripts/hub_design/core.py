@@ -52,7 +52,7 @@ QCLS = {'White': 'q0', 'Blue': 'q1', 'Purple': 'q2', 'Orange': 'q3', 'Gold': 'q4
         'Common': 'q0', 'Rare': 'q1', 'Epic': 'q2', 'Legendary': 'q3', 'Mythic': 'q4', 'Divine': 'q5', 'Chroma': 'q6'}
 CLASSES = [('Mage', 'Fashi'), ('Warrior', 'Zhanshi'), ('Sorcerer', 'Shushi'), ('Sage', 'Xianzhe'), ('Duelist', 'Doushi'), ('Knight', 'Huwei')]
 ISLANDS = ['Verdantglade', 'Cinder Ridge', 'Aqualis', 'Loong Haven', 'Aethyris', 'Harpadia', 'Ignis', 'Aeperis']
-MODES = [('Packs', 'Packs'), ('Bosses', 'Bosses'), ('Events_DPS', 'Events'), ('PvP_Arena', 'Arena')]
+MODES = [('Packs', 'Map'), ('Bosses', 'Bosses'), ('Events_DPS', 'Events'), ('PvP_Arena', 'Arena')]
 ELEMENTS = ['Fire', 'Water', 'Wind', 'Light', 'Dark']
 
 def item_name(i):

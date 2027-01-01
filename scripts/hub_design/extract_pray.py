@@ -1,13 +1,14 @@
 """The Goddess Statue's prayer scene from the APK (UI/Pray + the prefabs SkillGachaPanel and GachaResultPanel) into sprites\\pray_*. Read-only on game files.
 Timings and positions used by pray.js come from the same prefabs: GachaStarsFly (ten stars), GachaResultPanel_OneGacha, _OneGacha_Pieces and GachaResultPanelQuality (one prayer)."""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import collections, json, os, re, sys, zipfile
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); SP = os.path.join(HERE, 'sprites')
 import UnityPy
 import p_class as C
-raw = open(os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes'), 'rb').read()
+raw = open(game_files.MAN, 'rb').read()
 h = re.search(rb'defaultpackage_assets_image_ui_pray\.bundle \x00([0-9a-f]{32})', raw)[1].decode()
-env = UnityPy.load(zipfile.ZipFile(os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')).read(f'assets/yoo/DefaultPackage/{h}.bundle'))
+env = UnityPy.load(game_files.Pack().read(f'assets/yoo/DefaultPackage/{h}.bundle'))
 T, best = {}, {}
 for p, o in env.container.items():
     n = p.split('/')[-1].rsplit('.', 1)[0]

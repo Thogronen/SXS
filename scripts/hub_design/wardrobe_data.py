@@ -1,6 +1,6 @@
 """Every wearable cut into layers that can be mixed in the page: sprites/wd_<m|f>_<slot>.webp + wardrobe.json (names, where each layer sits, sets, what is limited).
 One still pose (map/idle_01, first frame). A layer's depth is the game's own draw order. python wardrobe_data.py"""
-import released
+import hashlib, released
 import csv, json, os, re, sqlite3, collections, sys
 from multiprocessing import Pool
 import numpy as np
@@ -68,11 +68,11 @@ def rows():
             if k in by and not by[k]['lent']: by[k].setdefault('same', []).append(it['id']); continue
             by[k] = it
         # hair, ears or hats that only come with another piece: not in any list, but drawn with it
-        c = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); S = {i: n for i, n in c.execute('select Id, SkinName from TbSpineSkinInfo')}; B = {n: json.loads(b or '[]') for n, b in c.execute('select SkinName, BindingIdList from TbSpineSkinInfo')}
+        c = sqlite3.connect('file:' + released.path('data/sxs.db') + '?mode=ro', uri=True); S = {i: n for i, n in c.execute('select Id, SkinName from TbSpineSkinInfo')}; own = {k['name'] for k in rig(g)[0]['skins']}; B = {n: json.loads(b or '[]') for n, b in c.execute('select SkinName, BindingIdList from TbSpineSkinInfo')}
         for x in list(by.values()):
             for i in B.get(x['sk'], []):
                 s = S[i]; k = (KIND[s.split('_')[0]], s)
-                if k not in by: by[k] = dict(id=f'b{i}', n=s, s=k[0], q='', how='', sk=s, ic='', lent=False, free=False, p=0, extra=1)
+                if k not in by and s in own: by[k] = dict(id=f'b{i}', n=s, s=k[0], q='', how='', sk=s, ic='', lent=False, free=False, p=0, extra=1)
         out[g] = list(by.values())
     return out
 
@@ -100,14 +100,19 @@ def main():
         for slot in dict.fromkeys(SLOT.values()):
             L = [(x, l) for x in P[g] if x['s'] == slot for l in lay[g, x['sk']]]
             if not L: continue
-            L.sort(key=lambda q: -q[1][3].height); W = 2048 if sum(l[3].width * l[3].height for _, l in L) < 3.4e6 else 4000; x = y = h = 0; pos = []
+            L.sort(key=lambda q: -q[1][3].height); W = 2048; x = y = h = 0; pos = []; part = []
             for it, l in L:
                 w0, h0 = l[3].size
-                if x + w0 + 2 > W: x = 0; y += h + 2; h = 0
+                if x + w0 + 2 > W:
+                    x = 0; y += h + 2; h = 0
+                    if y + h0 > 900: part.append((pos, W, y)); pos = []; y = 0      # a new file: a page fetches only those with something it shows
                 pos.append((it, l, x, y)); x += w0 + 2; h = max(h, h0)
-            S = Image.new('RGBA', (W if y else x, y + h))
-            for it, l, x, y in pos: S.paste(l[3], (x, y)); it.setdefault('l', []).append([l[0], l[1], l[2], l[3].width, l[3].height, x, y])
-            f = f'wd_{g}_{slot}.webp'; S.save('sprites/' + f, quality=86, alpha_quality=90, method=5); J['sheets'][g + slot] = [f, *S.size]; print(f, S.size, os.path.getsize('sprites/' + f) // 1024, 'KB', flush=True)
+            part.append((pos, W if y else x, y + h))
+            for k, (pos, w, h) in enumerate(part):
+                S = Image.new('RGBA', (w, h)); t = str(k) if k else ''
+                for it, l, x, y in pos: S.paste(l[3], (x, y)); it.setdefault('l', []).append([l[0], l[1], l[2], l[3].width, l[3].height, x, y] + ([k] if k else []))
+                f = f'wd_{g}_{slot}{t}_{hashlib.md5(S.tobytes()).hexdigest()[:6]}.webp'; S.save('sprites/' + f, quality=86, alpha_quality=90, method=5);      # named by content: a browser never mixes an old sheet with new positions
+                J['sheets'][g + slot + t] = [f, *S.size]; print(f, S.size, os.path.getsize('sprites/' + f) // 1024, 'KB', flush=True)
     # icons in one sheet
     ics = sorted({x['ic'] for g in 'mf' for x in P[g] if x['ic']}); N, Z = 22, 96; S = Image.new('RGBA', (N * Z, -(-len(ics) // N) * Z))
     for i, n in enumerate(ics):

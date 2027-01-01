@@ -9,8 +9,9 @@ is when nothing differs from what it expected, and otherwise only moves where th
 import argparse, copy, hashlib, json, math, os, sys, threading, time
 from collections import defaultdict
 from year_calc.frame import Calc
-from year_calc.strength import Strength
-from year_calc import search, tables
+from year_calc.strength import Strength, whole
+from year_calc.slots import by_slot
+from year_calc import search, stand_in, tables
 from year_calc.systems import INSIDE, OUTSIDE
 from year_calc.systems.region import FIGHTS, FIRST, ORDER
 
@@ -18,7 +19,9 @@ GOAL_DAY = max(
     (tables.era_day(r["era"] + 1) - 1 for r in tables.RANKS if tables.era_day(r["era"] + 1) < 10 ** 6),
     default=618,
 )
-CHECKPOINTS = (12, 15, 46, 113, 214, 315, 416, 517, 618)
+REAL_LAST = GOAL_DAY                            # the last day the tables can plan; what comes after it only judges the days before
+GOAL_DAY = tables.STAND_IN.get("last", GOAL_DAY)
+CHECKPOINTS = (12, 15, *[e for _s, e in sorted(tables.season_bounds().values()) if e <= REAL_LAST])
 
 # In-game item IDs to highlight in the actionable Buy / Max Walk-Away / Sell-Above price guide.
 PRICE_GUIDE_ITEMS = [
@@ -72,7 +75,8 @@ _CART_NAMES = ["Wood", "Stone", "Rolla", "Raw Ore", "Chrono Sand", "Battle Essen
 _LADDER_ALIASES = {
     "slot": "skill",
     "astral_level": "astral",
-    "gem_tier": "gem",
+    "gem_tier": "gem 1",
+    "gem": "gem 1",
     "pet_lv": "pet",
     "relic_level": "relic",
     "prayers": "prayer",
@@ -217,7 +221,9 @@ def build(given, cfg):
 
     for s in INSIDE:
         s.add(c, start)
+    stand_in.add(c)
     apply_personal_upgrades(c, given, cfg.get("upgrades"))
+    by_slot(c)
     c.strength = Strength(
         sorted(((m, k) for m, k in FIRST.items() if m >= 11), key=lambda x: x[1]),
         objective=cfg.get("objective", "cp"),
@@ -229,6 +235,7 @@ def build(given, cfg):
         reached = c.ladders["power reached"]
         has = max(float(given.get("power") or 0.0), c.strength.power({n: l.start for n, l in c.ladders.items()}, {}, first))
         reached.start = sum(s.power <= has for s in reached.steps)
+        c.ladders["odyssey"].start = sum(s.power <= has and s.day < first for s in c.ladders["odyssey"].steps)
     return c
 
 
@@ -240,7 +247,7 @@ def walked(engine, path, days):
     engine.reset()
     out = {}
     for d in days:
-        engine.relics(path[d]["levels"], path[d]["passive"])
+        engine.relics(path[d]["levels"], path[d]["passive"], d)
         out[d] = engine.held, engine.key
     return out
 
@@ -261,12 +268,12 @@ def verify_fights(c, run, calibrate=True):
             todo[moved.get(f"{n}:{sid}", n)].append((n, sid, way))
     asks, lost, waiting, fought, behind = {}, [], [], 0, []
 
-    days, held, known = sorted({d for d, _n in entered}), {}, {}
+    known, held = {}, walked(c.strength, path, sorted({d for d, _n in entered}))
 
     def fight(n, sid, day, engine):
-        if engine not in held: held[engine] = walked(engine, path, days)
-        engine.held, engine.key = held[engine][day]
+        engine.held, engine.key = held[day]
         r, st = by_key[ORDER[n]], path[day]
+        if engine.wins(st["levels"], st["passive"], sid, float(r["level"]), r["sub"], float(r.get("rcmd") or 0.0), day): return 1.0, 0.0
         got = engine.combat(st["levels"], st["passive"], sid, float(r["level"]), r["sub"], float(r.get("rcmd") or 0.0), day, duel=False)
         return got[3], got[0] * got[4]
 
@@ -293,7 +300,7 @@ def verify_fights(c, run, calibrate=True):
         r = by_key[ORDER[k]]
         for d in sorted(path):
             st = path[d]
-            c.strength.relics(st["levels"], st["passive"])
+            c.strength.relics(st["levels"], st["passive"], d)
             if d > day and st["power"] > steps[k].power and c.strength.wins(st["levels"], st["passive"], sid, float(r["level"]), r["sub"], float(r.get("rcmd") or 0.0), d):
                 needs = st["power"]
                 break
@@ -313,13 +320,12 @@ def open_areas(c, run):
     is not won in the run, fights nobody comes to."""
     region, path, when = c.ladders["region"], run["path"], run["when"].get("region", {})
     by_key, moved, days = _region_lookup(), getattr(c, "moved", {}), sorted(run["path"])
-    relics, known = {}, {}
+    relics, known = walked(c.strength, path, days), {}
 
     def won(engine, n, sid, d):
         if (n, sid, d) not in known:
             r, st = by_key[ORDER[n]], path[d]
-            if engine not in relics: relics[engine] = walked(engine, path, days)
-            engine.held, engine.key = relics[engine][d]
+            engine.held, engine.key = relics[d]
             known[n, sid, d] = engine.wins(st["levels"], st["passive"], sid, float(r["level"]), r["sub"], float(r.get("rcmd") or 0.0), d)
         return known[n, sid, d]
 
@@ -371,15 +377,95 @@ def open_areas(c, run):
     return {k: x for got in c.strength.side_by_side(work, FIGHTERS) for k, x in got.items()}
 
 
-def settle(c, plan):
+DUNGEON = "dungeon run "         # the uses that are a Daily Dungeon run
+ANY_RANK = "any rank: "                        # + a dungeon run: its Power is needed whatever the rank
+
+
+def dungeon_asks(c, run, every=""):
+    """The Power each Daily Dungeon asks so that a team of four like the account clears it (`Strength.clears`: whole runs, room after
+    room), found along the run: halfway between the highest Power seen to fail and the least above it seen to clear it, and never
+    less than the tables ask. A planned run nobody has proven yet is fought (`every`), so a bar too low is found out. One that no evening of the run
+    clears asks for more than the run has. A rank past the dungeon's is not asked for Power by the game; those runs are only looked at
+    with `every`: "new" plays each planned run no weaker build of the same rank has cleared yet, "all" plays every one. Returns ({"dungeon run ...": Power} where that differs from now,
+    [(dungeon, day)] of the planned runs that fail, how many were played)."""
+    path, seen = run["path"], c.__dict__.setdefault("cleared", {})          # dungeon -> {(rank, Power): cleared}; Hard is fought like Normal (`grid_gate.play_dungeon`)
+    fight = lambda n: n[len(DUNGEON):].split(" ")[0]
+    names = [n for n in c.uses if n.startswith(DUNGEON)]
+    floor = c.entry_power           # what the tables ask
+    days = sorted(path)
+    relics, fought = walked(c.strength, path, days), []
+
+    def clears(engine, n, d):
+        st, facts = path[d], seen.setdefault(fight(n), {})
+        key = st["levels"]["rank"], round(st["power"])
+        if key not in facts:
+            engine.held, engine.key = relics[d]
+            facts[key] = engine.clears(st["levels"], st["passive"], n[len(DUNGEON):], d)
+            fought.append((n, d))
+        return facts[key]
+
+    def sure(n, d):
+        rank, power = path[d]["levels"]["rank"], path[d]["power"]
+        same = [(p, won) for (r, p), won in seen.get(fight(n), {}).items() if r == rank]
+        return any(won and p <= power for p, won in same) and not any(not won and p >= power for p, won in same)
+
+    def asked(d, u):
+        return not (u.outrank and path[d]["levels"]["rank"] >= u.outrank)
+
+    def one(n, engine):
+        """First evening it is cleared, among those on which the tables let the account in; and the planned runs that fail."""
+        u, new = c.uses[n], []
+        rows = [d for d in days if asked(d, u) and path[d]["power"] >= floor[n] and all(path[d]["levels"].get(a, 0) >= b for a, b in u.needs)]
+        rows.sort(key=lambda d: path[d]["power"])
+        if rows: _first(lambda d: clears(engine, n, d), rows)
+        if every:
+            new = [d for d, x in run["used"].get(n, {}).items() if x > 1e-9 and d in path and not (every == "new" and sure(n, d)) and not clears(engine, n, d)]
+        return new
+
+    failed = [(n, d) for n, new in zip(names, c.strength.side_by_side([lambda e, n=n: one(n, e) for n in names], FIGHTERS)) for d in new]
+    out = {}
+    for n in names:
+        facts = {p: won for (rank, p), won in seen.get(fight(n), {}).items() if not (c.uses[n].outrank and rank >= c.uses[n].outrank)}
+        lost = max((p for p, won in facts.items() if not won), default=0.0)
+        need = min((p for p, won in facts.items() if won and p > lost), default=lost * 1.01)
+        need = max(math.sqrt(lost * need), floor[n])    # halfway between the two; what was never lost asks only what the tables ask
+        if facts and abs(need - c.uses[n].power) > 1: out[n] = need
+    for n, d in failed:                         # the game lets a high rank in at any Power, but the run is lost: from now on it needs the Power too
+        if not asked(d, c.uses[n]): out[ANY_RANK + n] = 1
+    return out, failed, len(fought)
+
+
+def _first(good, rows):
+    """Place of the first of `rows` that is good, looking ever further ahead and then back; None if there is none."""
+    if good(rows[0]): return 0
+    lost, step = 0, 1
+    while True:
+        to = min(lost + step, len(rows) - 1)
+        if to == lost: return None
+        if good(rows[to]): break
+        lost, step = to, step * 2
+    while to - lost > 1:
+        mid = (lost + to) // 2
+        if good(rows[mid]): to = mid
+        else: lost = mid
+    return to
+
+
+def up_to(run, day):
+    """The run as the fights see it, without the days after `day`."""
+    return run if day is None else {**run, "path": {d: p for d, p in run["path"].items() if d <= day}}
+
+
+def settle(c, plan, until=None):
     """Lets the fights say when areas open, along `plan`: what opens sooner makes the account stronger sooner, so again until the
-    plan gets no better by it. Returns (the plan played, {what the fights ask})."""
+    plan gets no better by it. Only fights to day `until`. Returns (the plan played, {what the fights ask})."""
     checking, c.checking = c.checking, False
     asks, run = {}, c.play(plan)
     before, moved = [s.power for s in c.ladders["region"].steps], dict(getattr(c, "moved", {}))
     first = score = c.score(run)
     while True:
-        more = open_areas(c, run)
+        seen = up_to(run, until)
+        more = {**open_areas(c, seen), **dungeon_asks(c, seen)[0]}
         if not more: break
         raise_gates(c, more)
         run = c.play(plan)
@@ -543,9 +629,9 @@ def report(c, plan, run, cp_rows, gate_results, given, show_price_guide=False):
     name = lambda i: names.get(str(i), str(i))
     cp_map = {r[0]: r for r in cp_rows}
     L = ["rank", "level", "region", "gear", "skill", "relic"] + [n for n in c.ladders if n.startswith("cart")]
-    extra = [n for n in ("pet", "affinity", "astral", "library", "gem", "dish") if n in c.ladders]
+    extra = [n for n in ("pet", "affinity", "astral", "library", "gem 1", "dish") if n in c.ladders]
 
-    print("# Unified Progression Plan (Days {}-{})\n".format(c.first, c.last))
+    print("# Unified Progression Plan (Days {}-{})\n".format(c.first, min(c.last, REAL_LAST)))
     print("| Day | Rank | Level | Regions | Gear | Skill | Relic | " + " | ".join(extra) + " | Server CP | EHP | DPS | PvE % | 1v1 PvP % |")
     print("|" + "---|" * (12 + len(extra)))
     show_days = sorted({
@@ -553,7 +639,7 @@ def report(c, plan, run, cp_rows, gate_results, given, show_price_guide=False):
         *[d for d in run["when"].get("rank", {}).values()],
     })
     for d in show_days:
-        if d not in path:
+        if d not in path or d > REAL_LAST:
             continue
         lv = path[d]["levels"]
         cp_s = cp_map.get(d)
@@ -565,7 +651,7 @@ def report(c, plan, run, cp_rows, gate_results, given, show_price_guide=False):
             c_cols = f"{p:,.0f} | - | - | - | -"
         print(
             f"| {d} | {tables.RANKS[lv['rank']]['name']} | {lv['level']} | {lv['region']} | "
-            f"{lv['gear']} | {lv['skill']} | {lv['relic']} | "
+            f"{whole('gear', lv['gear'])} | {whole('skill', lv['skill'])} | {whole('relic', lv['relic'])} | "
             + " | ".join(str(lv.get(n, 0)) for n in extra)
             + f" | {c_cols} |"
         )
@@ -586,7 +672,7 @@ def report(c, plan, run, cp_rows, gate_results, given, show_price_guide=False):
     print("\n## In and Out (Core Currencies)\n\n| Item | Came in | Spent | Left |\n|---|---:|---:|---:|")
     for i in (1, 2, 3, 5, 7, 17, 31, 57, 61, 107, 110, 115, 118, 301, 302, 303, 304, 311, 1500, 41300, 41301, 41400, 42000, 42001, 42200):
         if i in run["came"] or i in run["spent"]:
-            print(f"| {name(i)} | {run['came'].get(i, 0.0):,.0f} | {run['spent'].get(i, 0.0):,.0f} | {path[c.last]['have'].get(i, 0.0):,.0f} |")
+            print(f"| {name(i)} | {run['came'].get(i, 0.0):,.0f} | {run['spent'].get(i, 0.0):,.0f} | {path[min(c.last, REAL_LAST)]['have'].get(i, 0.0):,.0f} |")
 
     print_shop_list(c, plan, run)
     if show_price_guide:
@@ -761,6 +847,12 @@ def put(c, news):
         c.have[key(i)] = v
 
 
+def planned(c, on=True):
+    """What the plan says is what is done, and materials belong to the upgrade due first. Off for a rough draft, which only wishes."""
+    c.exact = c.own = on
+    return c
+
+
 def go_to(c, old, day):
     """Bring a fresh account to the morning of `day` along the saved plan, with every update on its own day."""
     stops = [n for n in old["news"] if n["day"] <= day] + [None]
@@ -774,6 +866,7 @@ def go_to(c, old, day):
             st = run["states"][to - 1]
             c.checking, c.snap_at, c.stop_day = True, frozenset(), 10 ** 6
             c.start_from(to, st)
+            c.owed0 = {}                        # the plan names every purchase on its day: none waits from before
         if news:
             put(c, news)
 
@@ -782,6 +875,12 @@ def raise_gates(c, asks):
     """What the fights ask (open_areas, verify_fights): the Power an area opens at, and the area a fight's loot is paid with."""
     steps, c.moved = c.ladders["region"].steps, getattr(c, "moved", {})
     for what, x in asks.items():
+        if str(what).startswith(DUNGEON):
+            c.uses[what].power = x
+            continue
+        if str(what).startswith(ANY_RANK):
+            c.uses[what[len(ANY_RANK):]].outrank = 0
+            continue
         if ":" not in str(what):
             steps[int(what)].power = x
             continue
@@ -795,28 +894,31 @@ def raise_gates(c, asks):
 
 
 def improve(c, plan, a, seconds, undo=0.0, items=()):
-    """Search from `plan`, then play it with every check on. What the real fights ask holds from then on, and the search goes
-    on with that when the plan is worse for it. Returns (plan, run, {what the fights ask})."""
+    """Work `plan` out as one whole (planner/yplay/lp.rs) until it gets no better, or for `seconds`; with `undo`, a short search around it
+    instead. Then play it with every check on. What the real fights ask holds from then on, and it goes on with that when the plan
+    is worse for it. Returns (plan, run, {what the fights ask})."""
     asks, checking, c.checking = {}, c.checking, False     # the finished plan is checked, not every step on the way to it
     while True:
         s = search.Search(c)
         try:
-            plan, said = s.better(plan, seconds, a.threads, undo=undo, items=items)
+            if undo:
+                plan, said = s.better(plan, seconds, a.threads, undo=undo, items=items)
+            else:
+                plan, said = s.one(plan, a.threads, seconds, say), ""
         finally:
             s.close()
-        say("  " + "; ".join(x for x in said.strip().splitlines() if x.startswith(("start", "best", "undo"))))
+        if said:
+            say("  " + "; ".join(x for x in said.strip().splitlines() if x.startswith(("start", "best", "undo"))))
         run = c.play(plan)
-        if not undo:        # a new plan keeps what was really done, without wishes that never came true
-            done = search.from_run(c, run)
-            again = c.play(done)
-            if c.score(again) >= c.score(run) - 1e-9:
-                plan, run = done, again
         if not (a.no_grid_check or undo or asks):       # the better plan may win some fights sooner; once, after that areas only wait longer
             run, asks = settle(c, plan)
         while not a.no_grid_check:          # loot that has to wait: played again; an area that has to wait: searched again
             more, lost, fought = verify_fights(c, run)
             areas = sum(":" not in str(k) for k in more)
-            say(f"  {fought} fights, {len(lost)} lost at first; {areas} areas ask for more Power, {len(more) - areas} fights put off")
+            runs, failed, played = dungeon_asks(c, run, every="new")
+            raise_gates(c, runs)
+            more.update(runs)
+            say(f"  {fought} fights, {len(lost)} lost at first; {areas} areas ask for more Power, {len(more) - areas - len(runs)} fights put off; {played} dungeon runs played, {len(failed)} planned ones fail")
             asks.update(more)
             if areas or not more:
                 break
@@ -828,17 +930,25 @@ def improve(c, plan, a, seconds, undo=0.0, items=()):
             return plan, c.play(plan) if checking else run, asks
 
 
-def proven(c, plan):
-    """The plan played, and every fight of it won: an area it cannot win yet waits, and the plan is played again.
-    Returns (run, {what the fights ask})."""
-    run, asks = c.play(plan), {}
+def proven(c, plan, run, until=None):
+    """The plan as played (`run`), and every fight of it won: an area it cannot win yet waits, and the plan is played again.
+    Only fights to day `until`. Returns (run, {what the fights ask})."""
+    asks, every, first = {}, "new", True        # only what a weaker build has not cleared yet, until nothing moves any more; then every planned run
     while True:
-        more, lost, fought = verify_fights(c, run)
-        say(f"  whole plan: {fought} fights, {len(lost)} lost at first")
-        if not more:
+        seen = up_to(run, until)
+        more, lost, fought = verify_fights(c, seen)
+        runs, failed, played = dungeon_asks(c, seen, every=every)
+        if not first:                           # from here on a demand only goes up, as an area's always does, so this ends; `settle` may lower it again
+            runs = {k: x for k, x in runs.items() if not str(k).startswith(DUNGEON) or x > c.uses[k].power}
+        raise_gates(c, runs)
+        more.update(runs)
+        say(f"  {'whole plan' if until is None else f'to day {until}'}: {fought} fights, {len(lost)} lost at first; {played} dungeon runs, {len(failed)} fail")
+        if not more and every == "all":
             return run, asks
-        asks.update(more)
-        run = c.play(plan)
+        every = "new" if more else "all"
+        if more:
+            asks.update(more)
+            run, first = c.play(plan), False
 
 
 def worth(c, run):
@@ -874,7 +984,7 @@ def extend(account, plan, first, cut):
         c = account()
         try:
             found = search.solve_from(c, plan, day)
-            tried[day] = (c.score(c.play(found)), found)
+            tried[day] = (c.score(planned(c).play(found)), found)
         except Exception as e:                  # the other days may still give a plan
             say(f"  from day {day + 1}: {e}")
         finally:
@@ -891,9 +1001,7 @@ def extend(account, plan, first, cut):
     return max(sorted(tried.items()), key=lambda x: x[1][0])[1][1]
 
 
-# Seasons after its own that every season is searched with: what is spent now is missed, and what is earned pays, later on. What is
-# found is kept only if the whole plan gets better by it (`new_plan`). Also for the first season: being strong over the whole plan
-# is the goal, the community chart is not (user, 2026-12-30).
+# Seasons after its own that an update is searched with (`refresh`): what is spent now is missed, and what is earned pays, later on.
 AHEAD = 2
 
 
@@ -912,78 +1020,107 @@ def draft(given, cfg, a, plan, asks, cut, first, last):
             plan = search.from_run(c, c.play(c.solve(c.play(c.spree())["path"])))
         else:
             plan = extend(account, plan, first, cut)
-        run = c.play(plan)
+        run = planned(c).play(plan)
         if not a.no_grid_check:
             run, more = settle(c, plan)
             asks = {**asks, **more}
-        say(f"draft to day {end}: average Power {math.exp(c.score(run)):,.0f}")
+        say(f"draft to day {end}: average Power {c.average(run):,.0f}")
         store(a, plan, run, asks, {"days": [end], "shadow": {}}, given, cfg, end, [], stage=0)
         c.strength.close()
         cut = end
     return plan, asks
 
 
-def window(given, cfg, a, plan, asks, start, until):
-    """The days from `start` to `until` worked out again: the plan so far searched further. New plans from there are made too when
-    that is one season (or with --fresh-starts): over more seasons at once the solver never beat the plan `extend` had built season
-    by season. Days before `start` stay. Returns (those days' plan, what the fights ask)."""
-    def account():
-        x = build(given, {**cfg, "days": until - int(given.get("day", 1)) + 1})
-        raise_gates(x, asks)
-        if start > x.first:
-            go_to(x, {**as_saved(plan), "news": []}, start)
-        return x
+# Solver steps a season gets on its own, before all days are worked out together, and how often a season may be worked out
+# again with what its fights asked.
+# A season is worked out until a step gains less than SEASON_LEAST (mean log score): no step is known to be the last before it
+# is made, and the ones after a small one were smaller (facts FG191)
+SEASON_STEPS, SEASON_TRIES, SEASON_LEAST = 8, 2, 0.01
 
-    found = {}
 
-    def anew(name):
-        c = account()
+def season_anew(account, a, now, first, cut, own, end):
+    """The days after `cut` up to `end` worked out on their own along the plan `now` (as `played` in `new_plan` gives it), and put
+    back into it: `own` is the end of the season itself; `account(day)`: the account from `first` to that day. Returns the whole
+    plan that plays best, and its score, before any fight."""
+    _score, plan, _run, asks, c = now
+    n, w, old = cut - first + 1, account(end), as_saved(plan)
+    raise_gates(w, asks)
+    w.checking = False
+    try:
+        if n:
+            w.snap_at, w.stop_day = frozenset([cut]), cut
+            st = w.play(search.carry(old, w))["states"][cut]
+            w.snap_at, w.stop_day = frozenset(), 10 ** 6
+            w.start_from(cut + 1, copy.deepcopy(st))
+            w.owed0 = {}                        # the plan names every purchase on its day, as in `go_to`
+        s = search.Search(w)
         try:
-            c.checking = False
-            base = c.play(search.carry(as_saved(plan), c) if name == "around the plan" else c.spree())
-            p = search.from_run(c, c.play(c.solve(base["path"])))
-            found[name] = (c.score(c.play(p)), p)
-        except Exception as e:                  # the plan so far is there in any case
-            say(f"  {name}: {e}")
+            got = s.one(search.carry(old, w), a.threads, 1e9, lambda _x: None, rounds=SEASON_STEPS, least=SEASON_LEAST)
         finally:
-            c.strength.close()
-
-    c = account()
-    checking, c.checking = c.checking, False
-    kept = search.carry(as_saved(plan), c)
-    if a.no_grid_check:
-        run = c.play(kept)
-    else:                               # with what the plan so far can win, before anything is planned with it
-        run, more = settle(c, kept)
-        asks = {**asks, **more}
-    found["as it was"] = (c.score(run), kept)
-    alone = not any(start <= e < until for _s, e in tables.season_bounds().values())
-    jobs = [threading.Thread(target=anew, args=(x,)) for x in ("around the plan", "from nothing") if alone or a.fresh_starts]
-    for j in jobs:
-        j.start()
-    for j in jobs:
-        j.join()
-    say("  " + ", ".join(f"{n} {x:.4f}" for n, (x, _p) in found.items()))
-    best = max(found.values(), key=lambda x: x[0])[1]
-    if best is not kept and not a.no_grid_check:
-        asks = {**asks, **settle(c, best)[1]}
-    c.checking = checking
-    best, run, more = improve(c, best, a, a.seconds)
-    say(f"  days {start}-{until}: {c.score(run):.4f}")
-    c.strength.close()
-    return best, {**asks, **more}
+            s.close()
+    finally:
+        w.strength.close()
+    tried, judge = [], search.Search(c)
+    try:
+        for upto in sorted({own, end}):
+            m = upto - cut
+            near = {q: v[:m] for q, v in got["levels"].items()}
+            uses = {k: x for k, x in plan["uses"].items() if not n <= k[2] < n + m}
+            uses.update({(q, None, k + n): x for (q, _r, k), x in got["uses"].items() if k < m})
+            for catch_up in (True, False):
+                after = then(near, {q: v[n:] for q, v in plan["levels"].items()}, m, catch_up)
+                p = {**plan, "levels": {q: v[:n] + after[q] for q, v in plan["levels"].items()}, "uses": uses}
+                _rows, said = judge.play(p)
+                tried.append((float(said.split("score ")[1].split(",")[0]), p))
+    finally:
+        judge.close()
+    score, plan = max(tried, key=lambda x: x[0])
+    return plan, score
 
 
-def merged(plan, start, best, end):
-    """`plan` with the days from `start` to `end` of `best` in it."""
-    m = sum(d <= end for d in best["days"])
-    whole = join(as_saved(plan), start, dict(days=best["days"][:m], levels={q: v[:m] for q, v in best["levels"].items()},
-                                             uses={k: x for k, x in best["uses"].items() if k[2] < m}))
-    n = len(whole["days"])
-    whole["levels"] = then(whole["levels"], plan["levels"], n)
-    whole["uses"].update({k: x for k, x in plan["uses"].items() if k[2] >= n})
-    whole["days"] = list(plan["days"])
-    return whole
+def by_season(account, a, best, first, last, played, done=0, keep=None):
+    """Every season worked out with the next one behind it, one after another along the plan as it then is: a far smaller problem
+    than all days at once. After each the whole plan is played with every fight won (`played`), fought to the end of the season
+    behind it: the days after that are worked out anew later, and all are fought at the end. It is kept only if it is better
+    so, and if not, the season is worked out once more with what the fights asked. `done`: so many seasons were worked out
+    before; `keep(plan as played, seasons done)` is told after each. Returns the plan as `played` gives it. A season that nothing new reaches costs one step and no fights."""
+    ends, t0, start, fought = season_ends(first, last), time.time(), best, last      # fought: the day to which every fight of `best` is won
+    for i, own in enumerate(ends):
+        if i < done:
+            continue
+        cut, end, now, better = ends[i - 1] if i else first - 1, ends[min(i + 1, len(ends) - 1)], best, False
+        if cut >= REAL_LAST or time.time() - t0 >= a.seconds:          # the repeated season is not played by anyone
+            break
+        for _again in range(SEASON_TRIES):
+            plan, hoped = season_anew(account, a, now, first, cut, own, end)
+            if hoped <= best[0] + 1e-5:
+                say(f"  [{time.time() - t0:.0f} s] days {cut + 1}-{end}: nothing better than {best[0]:.4f}")
+                break
+            got = played(plan, now[3], opened=True, until=None if end == last else end)
+            if now is not best:
+                now[4].strength.close()
+            now, better = got, got[0] > best[0]
+            say(f"  [{time.time() - t0:.0f} s] days {cut + 1}-{end}, with every fight won: {got[0]:.4f}" + ("" if better else f", no better than {best[0]:.4f}"))
+            if better:
+                break
+        if better:
+            if best is not start:
+                best[4].strength.close()
+            best, fought = now, end
+        elif now is not best:
+            now[4].strength.close()
+        if keep:
+            keep(best, i + 1)
+    if fought != last:
+        best[4].strength.close()
+        best = played(best[1], best[3], opened=True)
+        say(f"  [{time.time() - t0:.0f} s] all days fought: {best[0]:.4f}")
+    if best is not start and best[0] <= start[0]:
+        best[4].strength.close()
+        return start
+    if best is not start:
+        start[4].strength.close()
+    return best
 
 
 def then(near, far, n, catch_up=True):
@@ -993,6 +1130,23 @@ def then(near, far, n, catch_up=True):
         by = 0.0 if catch_up or not n else near[q][-1] - v[n - 1]
         return [max(x + by, near[q][-1]) for x in v[n:]]
     return {q: near[q] + after(q, v) if q in near else v for q, v in far.items()}
+
+
+def player(account, a, last):
+    def played(plan, asks, opened=False, until=None):
+        """(score, plan, run, asks, account) over all days with every fight (to day `until`) won; `opened`: areas may also open sooner."""
+        c = account(last)
+        raise_gates(c, asks)
+        c.checking = False
+        run = c.play(plan)
+        if not a.no_grid_check:
+            if opened:
+                run, more = settle(c, plan, until)
+                asks = {**asks, **more}
+            run, more = proven(c, plan, run, until)
+            asks = {**asks, **more}
+        return c.score(run), plan, run, asks, c
+    return played
 
 
 def as_saved(plan):
@@ -1005,66 +1159,77 @@ def as_saved(plan):
 
 
 def new_plan(given, cfg, a):
-    """A draft of the whole span first, or the plan of `--start-from`. Then each season in turn, from its first day on, searched
-    together with the seasons after it (`AHEAD`). What that finds is kept only if the whole plan is better for it, with every
-    fight of it won. A plan file that was left half way is taken further."""
+    """A draft of the whole span first, or the plan of `--start-from`. Then all days are worked out together, step by step
+    (planner/yplay/lp.rs), and after every step every fight is fought: what the fights ask holds for the next step. The best plan with all
+    its fights won is kept and saved after each step; a plan file that was left half way is taken further."""
     span = build(given, cfg)
     first, last = span.first, span.last
-    plan, asks, cut, stage = None, {}, 0, 0
+    plan, asks, cut, done = None, {}, 0, 0
     if os.path.exists(a.plan) and not a.new:
         with open(a.plan, encoding="utf-8") as f:
-            old = json.load(f)
-        plan, asks, cut, stage = join(old, 10 ** 6, dict(days=[], levels={n: [] for n in old["levels"]}, uses={})), old["asks"], old["last"], old.get("stage", 0)
+            old = search.read(f)
+        plan, asks, cut = join(old, 10 ** 6, dict(days=[], levels={n: [] for n in old["levels"]}, uses={})), old["asks"], old["last"]
+        done = old.get("stage", 0) if cut == last else 0
+        if cut == REAL_LAST < last:             # from before plans looked a season past the tables
+            plan, cut = search.carry(old, span), last
     elif a.start_from:
         with open(a.start_from, encoding="utf-8") as f:
-            old = json.load(f)
-        if old["base"].get("day", 1) != first or old["last"] != last or old["cfg"].get("class_line", "Shushi") != cfg["class_line"]:
+            old = search.read(f)
+        if old["base"].get("day", 1) != first or old["last"] not in (last, min(last, REAL_LAST)) or old["cfg"].get("class_line", "Shushi") != cfg["class_line"]:
             raise SystemExit("--start-from: that plan is for other days or another class")
         plan, asks, cut = search.carry(old, span), old["asks"], last
     span.strength.close()
     if cut < last:
-        (plan, asks), stage = draft(given, cfg, a, plan, asks, cut, first, last), 0
+        plan, asks = draft(given, cfg, a, plan, asks, cut, first, last)
+    ends = season_ends(first, last)
+    t0, bare = time.time(), {"days": [last], "shadow": {}}
 
-    def played(plan, asks, floor=-math.inf):
-        """(score, plan, run, asks, account) over all days with every fight won; None if it is no better than `floor`."""
-        c = build(given, {**cfg, "days": last - first + 1})
-        raise_gates(c, asks)
-        c.checking = False
-        run = c.play(plan)
-        if not a.no_grid_check and c.score(run) > floor + 1e-9:
-            run, more = proven(c, plan)
-            asks = {**asks, **more}
-        if c.score(run) > floor + 1e-9:
-            return c.score(run), plan, run, asks, c
-        c.strength.close()
+    def keep(x, seasons):
+        """Saved after every season, so that a run that is cut off goes on from there; the stage of a finished plan is higher."""
+        store(a, x[1], x[2], x[3], bare, given, cfg, last, [], stage=min(seasons, len(ends) - 1))
+
+    account = lambda end: planned(build(given, {**cfg, "days": end - first + 1}))
+    played = player(account, a, last)
+
+    def tell(what, x):
+        say(f"[{time.time() - t0:.0f} s] {what}: {x[0]:.4f}, average Power {x[4].average(x[2]):,.0f}, day {min(last, REAL_LAST)} {x[2]['path'][min(last, REAL_LAST)]['power']:,.0f}"
+            + (f", to that day {sum(p['worth'] for d, p in x[2]['path'].items() if d <= REAL_LAST) / sum(d <= REAL_LAST for d in x[2]['path']):.4f}" if last > REAL_LAST else ""))
 
     best = played(plan, asks)
-    say(f"whole plan to begin with: average Power {math.exp(best[0]):,.0f}, last day {best[2]['path'][last]['power']:,.0f}")
-    ends = season_ends(first, last)
-    for k, end in enumerate(ends):
-        if k < stage:
-            continue
-        start = first if k == 0 else ends[k - 1] + 1
-        until = ends[min(k + AHEAD, len(ends) - 1)]
-        t0 = time.time()
-        say(f"season {k + 1} of {len(ends)}, days {start}-{end}, searched to day {until}")
-        near, more = window(given, cfg, a, best[1], best[3], start, until)
-        old, wins = best, []
-        for upto in sorted({end, until}):       # all that was found, or only this season's days of it
-            got = played(merged(old[1], start, near, upto), {**old[3], **more}, best[0])
-            if got:
-                best[4].strength.close()
-                best, wins = got, [upto]
-        say(f"  over all days: {old[0]:.4f} to {best[0]:.4f}, " + (f"days {start}-{wins[0]} are new" if wins else "the plan stays as it was"))
-        prices = {"days": [last], "shadow": {}}
-        if k == len(ends) - 1:                  # as after a report: what things are worth is asked for this season and the next
-            near = build(given, {**cfg, "days": ends[min(1, len(ends) - 1)] - first + 1})
-            raise_gates(near, best[3])
-            prices = worth(near, near.play(search.carry(as_saved(best[1]), near)))
-            near.strength.close()
-        store(a, best[1], best[2], best[3], prices, given, cfg, last, [], stage=k + 1)
-        say(f"  saved after {time.time() - t0:.0f} s, average Power over all days {math.exp(best[0]):,.0f}, last day {best[2]['path'][last]['power']:,.0f}")
+    tell("whole plan to begin with", best)
+    keep(best, done)
+    if len(ends) > 2:                           # else a season and the next are as much as all days together
+        best = by_season(account, a, best, first, last, played, done, keep)
+    now = best
+    tell("season by season", best)
+    known, idle = {}, 0
+    while idle < 2 and time.time() - t0 < a.seconds:
+        s = search.Search(now[4])
+        try:
+            found = s.one(now[1], a.threads, a.seconds, say, rounds=1, known=known)
+        finally:
+            s.close()
+        if found["levels"] == now[1]["levels"] and found["uses"] == now[1]["uses"]:
+            break                               # no width gains anything: once more would be the same question
+        got = played(found, now[3], opened=True)
+        tell("  with every fight won", got)
+        idle = 0 if got[0] > best[0] + search.SMALL else idle + 1      # the fights may ask more than a step gains: one more try with that known
+        if now is not best:
+            now[4].strength.close()
+        now = got
+        if got[0] > best[0] + 1e-9:
+            best[4].strength.close()
+            best = got
+            store(a, best[1], best[2], best[3], bare, given, cfg, last, [], stage=len(ends) - 1)
+            say("  saved")
+    if now is not best:
+        now[4].strength.close()
     _score, plan, run, asks, c = best
+    near = build(given, {**cfg, "days": ends[min(1, len(ends) - 1)] - first + 1})     # as after a report: what things are worth, this season and the next
+    raise_gates(near, asks)
+    prices = worth(near, near.play(search.carry(as_saved(plan), near)))
+    near.strength.close()
+    store(a, plan, run, asks, prices, given, cfg, last, [], stage=len(ends))
     c.checking = True
     run = c.play(plan)                          # every rule checked, once, on the plan as it is handed over
     fights = [] if a.no_grid_check else entrance_fights(c, run, _combat_gates())
@@ -1079,16 +1244,51 @@ def join(old, first, plan):
                       **{(q, r, k + n): x for (q, r, k), x in plan["uses"].items()}})
 
 
+def new_tables(a, old, account, c, news, changes, first, last, cfg):
+    """The game itself has changed (an event, a patch): what it brings can move any later day. Every season from today on is worked
+    out again along the plan, one after another, so what one leaves behind reaches the next; one that is not touched takes a step."""
+    put(c, news)
+    news["marks"] = changes
+    plan = due(c, search.carry(old, c), changes)
+    c.strength.close()
+
+    def today(end):
+        c = account(end)
+        put(c, news)
+        return c
+
+    def after(end):
+        """Without what the fights ask: `played` and the seasons bring that themselves, and it may be more by then."""
+        return planned(today(end))
+
+    played = player(after, a, last)
+    start = played(plan, old["asks"])
+    say(f"the game tables have changed: every season from day {first} on once more; as it was: {start[0]:.4f}, average Power {start[4].average(start[2]):,.0f}")
+    _score, plan, run, asks, c = by_season(after, a, start, first, last, played)
+    say(f"now: {_score:.4f}, average Power {c.average(run):,.0f}")
+    ends = season_ends(first, last)
+    near = after(ends[min(1, len(ends) - 1)])
+    raise_gates(near, asks)
+    prices = worth(near, near.play(search.carry(as_saved(plan), near)))
+    near.strength.close()
+    c.checking = True
+    run = c.play(plan)
+    done = [] if a.no_grid_check else entrance_fights(c, run, _combat_gates())
+    store(a, join(old, first, plan), run, {**old["asks"], **asks}, prices, old["base"], cfg, last, [x for x in old["news"] if x["day"] <= first] + [news],
+          past={d: p for d, p in old["power"].items() if int(d) < first})
+    return c, {**plan, **prices}, run, done
+
+
 def refresh(given, cfg, a):
     with open(a.plan, encoding="utf-8") as f:
-        old = json.load(f)
+        old = search.read(f)
     first, last = int(given.get("day", 1)), old["last"]
     if not old["base"].get("day", 1) <= first <= last:
         raise SystemExit(f"the saved plan covers days {old['base'].get('day', 1)}-{last}: make a new one with --new")
     cfg = {**old["cfg"], **{k: v for k, v in cfg.items() if k == "upgrades"}}
 
     def account(until):
-        c = build(old["base"], {**cfg, "upgrades": [], "days": until - old["base"].get("day", 1) + 1})
+        c = planned(build(old["base"], {**cfg, "upgrades": [], "days": until - old["base"].get("day", 1) + 1}))
         raise_gates(c, old["asks"])
         go_to(c, old, first)
         return c
@@ -1110,6 +1310,8 @@ def refresh(given, cfg, a):
     if changes:
         say(f"{sum(1 for x in changes if x[2] < 0)} thing(s) not done after all, {sum(1 for x in changes if x[2] > 0)} done beyond the plan")
     say("differs from the plan: " + ", ".join([f"{n} {v}" for n, v in news["levels"].items()] + [f"{tables.M['items'].get(i, i)} {v:,.0f}" for i, v in news["have"].items()][:12]))
+    if old["tables"] != tables_mark():
+        return new_tables(a, old, account, c, news, changes, first, last, cfg)
     # what came in today is spent within the seasons a new plan would judge this day by; the days after that keep their plan
     ends, box = season_ends(first, last), {}
     near, side = account(ends[min(AHEAD, len(ends) - 1)]), account(ends[min(1, len(ends) - 1)])
@@ -1131,7 +1333,7 @@ def refresh(given, cfg, a):
     fresh = [{**plan, "levels": then(found["levels"], plan["levels"], n, x), "uses": uses} for x in ((True, False) if n < len(plan["days"]) else (True,))]
     (kept, plan, run), *new = [(c.score(r), p, r) for p in (plan, *fresh) for r in (c.play(p),)]
     new = max(new, key=lambda x: x[0])
-    say(f"average Power {math.exp(kept):,.0f} with the old plan, {math.exp(new[0]):,.0f} with the new one")
+    say(f"average Power {c.average(run):,.0f} with the old plan, {c.average(new[2]):,.0f} with the new one")
     if new[0] > kept:
         _score, plan, run = new
     job.join()
@@ -1150,8 +1352,7 @@ def main():
     ap.add_argument("--plan", help="the saved plan (default: <input>_plan.json)")
     ap.add_argument("--new", action="store_true", help="make the plan afresh even if there is one")
     ap.add_argument("--start-from", metavar="PLAN", help="a new plan that begins with this saved one instead of a draft")
-    ap.add_argument("--fresh-starts", action="store_true", help="also plan every stretch of seasons from nothing (slow)")
-    ap.add_argument("--seconds", type=float, default=120.0, help="search time for each season of a new plan")
+    ap.add_argument("--seconds", type=float, default=4 * 3600.0, help="no new step of a new plan is begun after this; it ends sooner once nothing gets better")
     ap.add_argument("--refresh-seconds", type=float, default=15.0, help="search time after an inventory update")
     ap.add_argument("--threads", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     ap.add_argument("--rank-bracket", type=int, default=100)
@@ -1167,7 +1368,8 @@ def main():
     ap.add_argument("--no-cooking", action="store_true")
     ap.add_argument("--no-gems", action="store_true")
     ap.add_argument("--no-prayers", action="store_true")
-    ap.add_argument("--guild-members", type=int, default=40)
+    ap.add_argument("--guild-members", type=int, default=None, help="members of the guild, you included (default: the input's guild_members, else 40)")
+    ap.add_argument("--unique-friends", type=int, default=None, help="friends who are not in the guild: their home shops are visited too (default: the input's unique_friends, else 0)")
     ap.add_argument("--objective", choices=("cp", "combat"), default="cp")
     ap.add_argument("--class", dest="cls", choices=("knight", "duelist", "sorcerer", "sage"), default=None)
     ap.add_argument("--upgrade", action="append", default=[], metavar="LADDER=LEVEL", help="personal upgrade done since inventory snapshot (repeatable)")
@@ -1197,25 +1399,28 @@ def main():
         no_cooking=a.no_cooking,
         no_gems=a.no_gems,
         no_prayers=a.no_prayers,
-        guild_members=a.guild_members,
+        guild_members=int(a.guild_members if a.guild_members is not None else given.get("guild_members", 40)),
+        unique_friends=int(a.unique_friends if a.unique_friends is not None else given.get("unique_friends", 0)),
         monthly_budget=a.monthly_budget,
         objective=a.objective,
         class_line=class_line,
         upgrades=a.upgrade,
     )
     given = {**given, "region_power": a.region_power}
+    first = int(given.get("day", 1))
+    if first + int(a.days or given.get("days", GOAL_DAY)) - 1 == REAL_LAST:          # to the last day the tables know: judged a season further too
+        a.days = cfg["days"] = GOAL_DAY - first + 1
     if not a.plan:
         a.plan = os.path.splitext(a.input)[0] + "_plan.json"
     unfinished = False
     if os.path.exists(a.plan) and not a.new:
         with open(a.plan, encoding="utf-8") as f:
-            old = json.load(f)
+            old = search.read(f)
         if (a.cls or given.get("class")) and class_line != old["cfg"].get("class_line", "Shushi"):
             raise SystemExit("the saved plan is for another class: make a new one with --new, or name another file with --plan")
-        first = int(given.get("day", 1))
         goal = min(first + int(a.days or given.get("days", GOAL_DAY)) - 1, GOAL_DAY)
         unfinished = given == old["base"] and not old["news"] and old["tables"] == tables_mark() and (old["last"] < goal or old.get("stage", 99) < len(season_ends(first, old["last"])))
-        if old["last"] < goal and not unfinished:
+        if old["last"] < min(goal, REAL_LAST) and not unfinished:
             say(f"NOTE: the saved plan ends on day {old['last']}, not day {goal}: only those days are brought up to date; --new plans the rest")
     c, plan, run, fights = (new_plan if a.new or unfinished or not os.path.exists(a.plan) else refresh)(given, cfg, a)
     try:
@@ -1228,16 +1433,16 @@ def main():
                     {
                         "days": {
                             str(d): {
-                                "levels": p["levels"],
+                                "levels": {n: whole(n, v) for n, v in p["levels"].items()},
                                 "power": p.get("power"),
                                 "have": {str(k): round(v, 1) for k, v in p["have"].items()},
                             }
-                            for d, p in run["path"].items()
+                            for d, p in run["path"].items() if d <= REAL_LAST
                         },
-                        "when": run["when"],
-                        "todo": {str(d): x for d, x in sorted(todo(c, run).items())},
+                        "when": {n: {k: d for k, d in v.items() if d <= REAL_LAST} for n, v in run["when"].items()},
+                        "todo": {str(d): x for d, x in sorted(todo(c, run).items()) if d <= REAL_LAST},
                         "shop": shop_list(c, plan, run),
-                        "used": {k: {str(d): round(n, 3) for d, n in v.items()} for k, v in run["used"].items()},
+                        "used": {k: {str(d): round(n, 3) for d, n in v.items() if d <= REAL_LAST} for k, v in run["used"].items() if min(v, default=REAL_LAST + 1) <= REAL_LAST},
                         "checkpoints": [
                             {"day": d, "cp": cp, "ehp": ehp, "dps": dps, "pve_win": pve, "pvp_win": pvp}
                             for d, cp, ehp, dps, pve, pvp in cp_rows

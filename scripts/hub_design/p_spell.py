@@ -1,5 +1,6 @@
 """Spell book (user, 26 Dec): My skills as the book, the equipped skills at the statue, and a Setups side with every setup of the class and your own. Replaces Skills_Page once agreed. Behaviour in spell.js. Scores are examples until the unified engine runs.
 Keeps: sxs.skills.no (not learned, shared with the class pages), sxs.skills.on (equipped, per class line), sxs.skills.sets (your own setups)."""
+import setup_scores as SS
 import own as OW
 import hashlib, json, os, re, sqlite3
 from PIL import Image, ImageDraw
@@ -94,7 +95,7 @@ def board(th='', view=0, phone=False):
     D, one, isl, cap, used, glos = C.data(); ids = [u[0] for u in used]; sh, rows = sheet(ids); bg, gd = A.scene(); js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     db = sqlite3.connect('file:' + os.path.join(HERE, '..', '..', 'data', 'sxs.db').replace('\\', '/') + '?mode=ro', uri=True); qual = {k: S.QI[q] for k, q in db.execute('select ClassId, Quality from TbItemInfo where ClassId between 10000 and 10999')}; db.close()
     el = {i: S.ELEM[e[0]] for i, e in A.elements([x for x in ids if x < 10500]).items() if e}
-    bar = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a><a class="tb" href="#" aria-label="Prayer">Prayer</a><span class="tb on">Spell book</span><a class="tb" href="#" aria-label="Tier list">Tier list</a><span class="exm">Scores and sets are examples for now</span></div><div>'
+    bar = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a><a class="tb" href="#" aria-label="Prayer">Prayer</a><span class="tb on">Spell book</span><a class="tb" href="#" aria-label="Tier list">Tier list</a></div><div>'
            + each('isl', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" title="{{x.n}}" aria-label="{{x.n}}"><i class="{{x.im}}"></i>' + when('x.sel', '<span>{{x.n}}<small>{{x.lv}}</small></span>') + '</button>') + '<u class="ln"></u>'
            + each('cls', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" title="{{x.n}}" aria-label="{{x.n}}"><i class="em9" style="{{x.st}}"></i>' + when('x.sel', '<span>{{x.n}}</span>') + '</button>')
            + '<u class="ln"></u><div class="sg">' + each('fi', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '</div></div></div>')
@@ -112,7 +113,7 @@ def board(th='', view=0, phone=False):
            + when('b.nrm', '<div class="act"><button class="btn" onClick="{{b.sv}}">Save</button><button class="{{b.sc}}" onClick="{{b.se}}">Save and equip</button><button class="btn rd mla" onClick="{{b.del}}">Delete</button></div>') + when('b.ask', '<div class="act"><span>Delete this setup?</span><button class="btn o mla" onClick="{{b.kp}}">Keep</button><button class="btn rd" onClick="{{b.dl}}">Delete</button></div>')
            + when('b.lv', '<div class="act"><span>Save it first?</span><button class="btn o mla" onClick="{{b.ln}}">Do not save</button><button class="btn" onClick="{{b.ls}}">Save</button></div>') + '</div>').replace(' style=""', '').replace('em9 wm', 'im kc0 wm')
     book = ('<div class="bok"><u class="c1"></u><u class="c2"></u><u class="c3"></u><u class="c4"></u>' + when('skl', pg('l', '<h2>Techniques</h2>', lib('T'))) + when('skl', pg('r', '<h2>Charms</h2>', lib('C')))
-            + when('lst', pg('l', '<h2>Setups</h2><span>Best first</span>')) + when('lst', pg('r', kh('kh'))) + when('lst', '<div class="lst">' + line('me', 'rl me2', '<small>What you use now</small>') + full('rows') + when('hasM', '<div class="hdg">Your own</div>') + full('mine') + when('add', '<button class="mk1" onClick="{{addG}}">+ Make your own</button>') + '</div>') + when('lst', '<div class="spn"></div>')
+            + when('lst', pg('l', '<h2>Setups</h2><span>{{bst}}</span>')) + when('lst', pg('r', kh('kh'))) + when('lst', '<div class="lst">' + line('me', 'rl me2', '<small>What you use now</small>') + full('rows') + when('hasM', '<div class="hdg">Your own</div>') + full('mine') + when('add', '<button class="mk1" onClick="{{addG}}">+ Make your own</button>') + '</div>') + when('lst', '<div class="spn"></div>')
             + when('own', pg('l', each('tabs', 'x', '<button class="tt {{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>'), lib('lib'))) + when('own', pg('r', '', own)) + '</div>')
     side = ('<div class="gd"></div><div class="zne"><div>' + slot('eT') + '</div><div>' + slot('eC') + '</div></div><div class="eq">' + when('shw', '<button class="hh" onClick="{{swG}}" aria-expanded="{{swX}}"><b>{{en}}</b><em>{{ef}}</em>' + NR('ev') + when('ev.has', '<span>{{ev.v}}</span>') + when('can', '<svg viewBox="0 0 24 24" fill="none" stroke="#c9c9c4" stroke-width="3.500"><path d="M4 8l8 8 8-8"/></svg>') + '</button>')
             + when('mk', '<div class="hh"><label class="nme" title="Rename"><input value="{{m.n}}" onChange="{{m.nm}}" onBlur="{{m.nb}}" onKeyDown="{{m.nk}}" maxlength="20" spellcheck="false" aria-label="Name of this setup">' + PEN + '</label><em>{{ef}}</em>' + NR('ev') + when('ev.has', '<span>{{ev.v}}</span>') + '</div>') + '<div class="cc"><span>Techniques</span><span>Charms</span></div>'
@@ -127,7 +128,8 @@ def board(th='', view=0, phone=False):
     c += ''.join(f'.ki{k}{{background-image:url({url(f"kit_isl_{n}.png")})}}' for k, n in enumerate((1, 2, 3, 4, 7, 9, 11, 12))) + ''.join(f'.qr{i}{{background-image:url({url(f"q_ring{i}.webp")})}}.qs{i}{{background-image:url({url(f"q_star{i}.webp")})}}' for i in range(6)) + OW.STARS(url) + ''.join(f'.z{e}{{background-image:url({trim(f"elements/{e}", 96)})}}' for e in S.ELEM)
     owned = {x: v[:2] for x, v in {**S.XT, **S.XCH}.items() if v[0] < 3}
     j = open(os.path.join(HERE, 'spell.js'), encoding='utf-8').read()
-    for k, o in (('@DATA', D), ('@ONE', one), ('@ISL', isl), ('@CAP', cap), ('@USED', used), ('@OWN', owned), ('@QUAL', {x: qual[x] for x in ids}), ('@GLOS', glos), ('@ELEM', el), ('@START', start(D)), ('@VIEW', view)): assert k in j, k; j = j.replace(k, js(o), 1)
+    SS.check(D + one)
+    for k, o in (('@DATA', SS.bare(D)), ('@ONE', SS.bare(one)), ('@SCORES', SS.scores()), ('@ISL', isl), ('@CAP', cap), ('@USED', used), ('@OWN', owned), ('@QUAL', {x: qual[x] for x in ids}), ('@GLOS', glos), ('@ELEM', el), ('@START', start(D)), ('@VIEW', view)): assert k in j, k; j = j.replace(k, js(o), 1)
     own_em = '<i class="im kc0 wm"></i>'
     if phone: return phone_page(th, c, j, eig, slot, sh)
     html = f'<div class="sh{" n" if th else ""}">{bar}{rib}{book}{side}</div>'.replace(own_em, '<i class="em9 wm" style="{{b.em}}"></i>')

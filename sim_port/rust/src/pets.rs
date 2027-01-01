@@ -58,8 +58,8 @@ impl Game {
         let g = |m: &Stats, k: &str| *m.get(k).unwrap_or(&0.0);
         let mut base = self.pet_stats(&c.name, c.level);
         if let Some((flat, pct)) = &c.apt {
-            let raw = base.clone();
             for (k, v) in flat { *base.entry(k.clone()).or_insert(0.0) += v; }
+            let raw = base.clone();   // HN001: the percentage is on level stat + aptitude points
             for (k, v) in pct { let add = g(&raw, k) * v; *base.entry(k.clone()).or_insert(0.0) += add; }
         }
         let mut out: Stats = base.iter().map(|(k, v)| (k.clone(), v * c.share * c.gs)).collect();

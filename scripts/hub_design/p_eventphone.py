@@ -1,6 +1,6 @@
 """Event page on a phone (30 Dec), the template for every event: what to do today, what to buy, the fight. First one: Starfrost Fete, with the facts of p_event.py.
 The top always answers one question: how far do my Crests go by the last day. The buying order is by value; a star puts something first. A tab without content is left out. It closes on 8 January at 07:00 (503 hours), so 7 January is the last day to spend."""
-import json, re
+import json, os, re
 import p_event as E, p_setup as S, phonelist as L, p_phonehome as P
 from p_one import css, trim, url
 from p_relics3 import each, when
@@ -51,7 +51,7 @@ class Component extends DCLogic {
   // a field keeps what you type until you leave it
   field(id, v, save) { const d = this.state.dr; return { v: d && d.id === id ? d.v : String(v), ch: e => this.setState({ dr: { id, v: e.target.value.replace(/\\D/g, '').slice(0, 3) } }), bl: e => { const x = this.state.dr; if (x && x.id === id) { x.v === '' ? this.setState({ dr: null }) : save(+x.v); } }, fo: e => e.target.select(), ky: e => { if (e.key === 'Enter') e.target.blur(); } }; }
   renderVals() {
-    const s = this.state, V = {}, end = s.have + this.earn(), R = this.reach(end), now = this.reach(s.have), go = pg => () => { this.setState({ pg, tip: null }); setTimeout(() => { const e = document.querySelector('.scp'); if (e) e.scrollTop = 0; }, 0); };
+    const s = this.state, V = {}, end = s.have + this.earn(), R = this.reach(end), now = this.reach(s.have), go = pg => () => { this.setState({ pg, tip: null }); setTimeout(() => { const e = document.querySelector('.scp,.evq'); if (e) e.scrollTop = 0; }, 0); };
     V.pages = ['Today', 'Shop', 'Boss'].map((n, i) => ({ n, cls: s.pg === i ? 'on' : '', go: go(i) })); [V.p0, V.p1, V.p2] = [0, 1, 2].map(i => s.pg === i);
     V.left = LEFTS[0].toUpperCase() + LEFTS.slice(1); V.have = String(s.have); V.setHave = e => this.setState({ have: num(e.target.value, 99999) }); V.end = N(end);
     // what that buys, in pictures
@@ -96,25 +96,50 @@ def good(l):
                 + when('g.row', '<span class="row2">' + when('g.many', had) + when('g.one', f'<button class="{{{{g.bc}}}}" onClick="{{{{g.flip}}}}" aria-pressed="{{{{g.bp}}}}"><i class="bx"></i>Bought</button>') + when('g.step', step) + when('g.hb', '<button class="{{g.by}}" onClick="{{g.buy}}" disabled="{{g.dis}}" aria-label="Buy {{g.n}}">Buy</button>') + '</span>') + '</div>')
 
 
-def board(th=''):
+def parts(th):
+    """What the phone and the computer share: the pictures' css, every piece of the page and the script."""
     F = data(); ST = setup(); im = S.images()
     def rule(k): m = re.search(r'\.' + k + r'\{background[^}]*\}', im); assert m, k; return m[0]
     ic = ''.join(f'.i{i}{{background-image:url({trim(f"items/{i}")})}}' for i in sorted({g[1] for g in F['goods']} | {x[0] for x in F['sign'][7:]} | {x[0] for x in F['sign'][:7]} | {x[0] for x in WHAT} | {3006})) + rule('m3651') + ''.join(rule(x[0]) for _, R in ST for x in R)
-    head = ('<div class="epc"></div><div class="tpp">' + BACK + '<span class="gr1"></span></div>' + L.TABS
-            + '<div class="ent"><h2>Starfrost Fete</h2><span>{{left}}</span></div>'
-            + f'<section class="prs"><div class="pr2"><label><span class="pnw">{CR}<input inputmode="numeric" value="{{{{have}}}}" onChange="{{{{setHave}}}}" aria-label="Your Starfrost Crests"></span><small>Your Crests now</small></label>{AR.format("M4 12h15M13 6l6 6-6 6")}<div><b>{CR}{{{{end}}}}</b><small>If you do it all</small></div></div>'
-            + '<button class="buy" onClick="{{goShop}}" aria-label="What that buys"><span>Buys you</span>' + each('buys', 'b', '<span class="by1" title="{{b.n}}"><i class="{{b.im}}"></i><b>{{b.k}}</b></span>') + when('hr', '<span class="by1">{{rest}}</span>') + '</button></section>')
-    warn = '<p class="wrn">{{warnT}}</p>'
-    today = (f'<div class="scp">' + when('warn', warn) + '<h3>Today<span>{{dS}}</span></h3>' + TICK('daily')
-             + when('hasS', '<h3>Sign-in gifts</h3><div class="sgs">' + each('sign', 'g', '<div class="{{g.c}}"><small>{{g.d}}</small><i class="{{g.im}}"></i><b>{{g.n}}</b></div>') + '</div>')
-             + '<h3>One time</h3>' + when('bOn', f'<div class="tkr bsh"><span class="cx1"><b>Win Crests in Starfrost Bash</b><small>{{{{bW}}}}</small></span><label>{CR}<input inputmode="numeric" value="{{{{bV}}}}" onChange="{{{{bSet}}}}" aria-label="Crests you won in Starfrost Bash">{{{{bM}}}}</label></div>') + TICK('once') + '</div>')
-    shop = ('<div class="scp esh">' + when('warn', warn) + good('goods') + when('hg', '<section class="gts"><h4>All this gets you, roughly</h4><div>' + each('gets', 'w', '<span><i class="{{w.im}}"></i><b>{{w.v}}</b><small>{{w.n}}</small></span>') + '</div></section>') + good('later') + good('rolla') + when('hb', '<h3>Bought</h3>' + good('bought')) + '</div>')
+    js = JS.replace('@DATA', json.dumps(F, ensure_ascii=False, separators=(',', ':'))).replace('@DAYS', S.DAYS).replace('@SET', json.dumps(ST, ensure_ascii=False, separators=(',', ':')))
     gives = '</em><em><i class="im i3007"></i>1</em><em><i class="im i23"></i>1</em>'
-    boss = ('<div class="{{bsC}}">' + TICK('fgt').replace('</em>', gives).replace('<i class="bx"></i>', '<i class="bx"></i><i class="im m3651"></i>') + '<h3>Levels beaten<span>{{lvT}}</span></h3><div class="lv7">' + each('levels', 'l', '<button class="{{l.cls}}" onClick="{{l.go}}" aria-label="{{l.al}}">{{l.n}}</button>') + f'</div><div class="rwt"><b>Each new level</b><em>{CR}100{gives}</div>'
-            + '<h3>Setup</h3><section class="sup">' + each('sets', 'q', '<h4>{{q.t}}</h4><div class="{{q.c}}">' + each('q.l', 'z', '<button class="{{z.c}}" onClick="{{z.go}}" aria-label="{{z.n}}"><i class="{{z.im}}"></i>' + when('z.big', '<span>{{z.n}}</span>') + '</button>') + '</div>') + '<a class="stp1" href="#" aria-label="Open your profile">Change it</a></section></div>')
-    tip = when('tip', '<div class="wht"><i class="{{tI}}"></i><div><b>{{tN}}</b><p>{{tT}}</p></div><button onClick="{{tX}}" aria-label="Close">×</button></div>')
-    c = L.css('event_phone.css', th, EPIC=url('event_209_head.jpg'), ESNOW=url('event_209_snow.png')); js = JS.replace('@DATA', json.dumps(F, ensure_ascii=False, separators=(',', ':'))).replace('@DAYS', S.DAYS).replace('@SET', json.dumps(ST, ensure_ascii=False, separators=(',', ':')))
-    return css() + f'<style>{ic}{c}</style><div class="R {th or "lt"} fh phl evp">{head}' + when('p0', today) + when('p1', shop) + when('p2', boss) + tip + P.rest('', 'Event_Phone', th) + '</div><!--SCRIPT-->' + P.FACEJS + js
+    return dict(ic=ic, js=js,
+        prs=f'<section class="prs"><div class="pr2"><label><span class="pnw">{CR}<input inputmode="numeric" value="{{{{have}}}}" onChange="{{{{setHave}}}}" aria-label="Your Starfrost Crests"></span><small>Your Crests now</small></label>{AR.format("M4 12h15M13 6l6 6-6 6")}<div><b>{CR}{{{{end}}}}</b><small>If you do it all</small></div></div>'
+            + '<button class="buy" onClick="{{goShop}}" aria-label="What that buys"><span>Buys you</span>' + each('buys', 'b', '<span class="by1" title="{{b.n}}"><i class="{{b.im}}"></i><b>{{b.k}}</b></span>') + when('hr', '<span class="by1">{{rest}}</span>') + '</button></section>',
+        warn=when('warn', '<p class="wrn">{{warnT}}</p>'), day='<h3>Today<span>{{dS}}</span></h3>' + TICK('daily'),
+        sign=when('hasS', '<h3 class="m">Sign-in gifts</h3><div class="sgs">' + each('sign', 'g', '<div class="{{g.c}}"><small>{{g.d}}</small><i class="{{g.im}}"></i><b>{{g.n}}</b></div>') + '</div>'),
+        once='<h3>One time</h3>' + when('bOn', f'<div class="tkr bsh"><span class="cx1"><b>Win Crests in Starfrost Bash</b><small>{{{{bW}}}}</small></span><label>{CR}<input inputmode="numeric" value="{{{{bV}}}}" onChange="{{{{bSet}}}}" aria-label="Crests you won in Starfrost Bash">{{{{bM}}}}</label></div>') + TICK('once'),
+        gets=when('hg', '<section class="gts"><h4>All this gets you, roughly</h4><div>' + each('gets', 'w', '<span><i class="{{w.im}}"></i><b>{{w.v}}</b><small>{{w.n}}</small></span>') + '</div></section>'),
+        fight=TICK('fgt').replace('</em>', gives).replace('<i class="bx"></i>', '<i class="bx"></i><i class="im m3651"></i>') + '<h3 class="m">Levels beaten<span>{{lvT}}</span></h3><div class="lv7">' + each('levels', 'l', '<button class="{{l.cls}}" onClick="{{l.go}}" aria-label="{{l.al}}">{{l.n}}</button>') + f'</div><div class="rwt"><b>Each new level</b><em>{CR}100{gives}</div>',
+        setup='<h3>Setup</h3><section class="sup">' + each('sets', 'q', '<h4>{{q.t}}</h4><div class="{{q.c}}">' + each('q.l', 'z', '<button class="{{z.c}}" onClick="{{z.go}}" aria-label="{{z.n}}"><i class="{{z.im}}"></i>' + when('z.big', '<span>{{z.n}}</span>') + '</button>') + '</div>') + '<a class="stp1" href="#" aria-label="Open your profile">Change it</a></section>',
+        tip=when('tip', '<div class="wht"><i class="{{tI}}"></i><div><b>{{tN}}</b><p>{{tT}}</p></div><button onClick="{{tX}}" aria-label="Close">×</button></div>'))
+
+
+def board(th=''):
+    A = parts(th)
+    head = '<div class="epc"></div><div class="tpp">' + BACK + '<span class="gr1"></span></div>' + L.TABS + '<div class="ent"><h2>Starfrost Fete</h2><span>{{left}}</span></div>' + A['prs']
+    today = '<div class="scp">' + A['warn'] + A['day'] + A['sign'] + A['once'] + '</div>'
+    shop = '<div class="scp esh">' + A['warn'] + good('goods') + A['gets'] + good('later') + good('rolla') + when('hb', '<h3>Bought</h3>' + good('bought')) + '</div>'
+    boss = '<div class="{{bsC}}">' + A['fight'] + A['setup'] + '</div>'
+    c = L.css('event_phone.css', th, EPIC=url('event_209_head.jpg'), ESNOW=url('event_209_snow.png'))
+    return css() + f'<style>{A["ic"]}{c}</style><div class="R {th or "lt"} fh phl evp">{head}' + when('p0', today) + when('p1', shop) + when('p2', boss) + A['tip'] + P.rest('', 'Event_Phone', th) + '</div><!--SCRIPT-->' + P.FACEJS + A['js']
+
+
+HOME = '<nav class="tools"><div class="tl"><a class="find" href="#" aria-label="Back to the home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"></path><path d="M6.5 10.5V19h11v-8.5"></path></svg></a><em>Home</em></div></nav>'
+
+
+def desk(th=''):
+    """The same page on a computer: the painting with your Crests and what they get you on the left, the tabs on the right. p_event.py makes the boards from it."""
+    import kit, p_pets3 as P3
+    A = parts(th); read = lambda f: open(os.path.join(L.HERE, f), encoding='utf-8').read(); sc = lambda t: f'<div class="sc evq">{t}</div>'; shp = lambda t: f'<div class="shp">{t}</div>'
+    c = read('event_phone.css') + read('event_desk.css')
+    for a, b in (('EPIC', url('event_209_head.jpg')), ('ESNOW', url('event_209_snow.png')), ('EVB', url('event_209_bg.jpg')), ('F1', L.F1), ('F2', L.F2)): c = c.replace(a, b)
+    body = (HOME + '<div class="evn"><h1>Starfrost Fete</h1><p>{{left}}</p></div><div class="lc">' + A['prs'] + A['gets'] + '</div><section class="pn"><nav class="bar2 tb3">' + each('pages', 'x', '<button class="{{x.cls}}" onClick="{{x.go}}">{{x.n}}</button>') + '</nav>'
+            + when('p0', sc(A['warn'] + '<div class="two"><div>' + A['day'] + '</div><div>' + A['once'] + '</div></div>' + A['sign']))
+            + when('p1', sc(A['warn'] + shp(good('goods')) + shp(good('later') + good('rolla')) + when('hb', '<h3 class="m">Bought</h3>' + shp(good('bought')))))
+            + when('p2', sc('<div class="two ebs"><div>' + A['fight'] + A['tip'] + '</div><div>' + A['setup'] + '</div></div>')) + '</section>')
+    new = P3.NEW.replace('FXS', '').replace('SHT', '1').replace('SKY', '#22404d')
+    return css() + P3.OLD.replace('REEL', '') + f'<style>{kit.CSS}{new}{A["ic"]}{c}</style><div class="R {th or "lt"} evp evd" style="width:1440px;height:900px"><div class="ebg"></div>{body}</div><!--SCRIPT-->' + A['js'].replace('tip: null }; }', "tip: '0.0' }; }").replace('tip: null }); setTimeout', "tip: '0.0' }); setTimeout")      # there is room, so the first piece of the setup is open
 
 
 BOARDS = [(f'Event_Phone_{s}.dc.html', f'Event page · phone · {n} (new)', (lambda th=th: board(th)), 390, 844) for th, s, n in (('', 'L', 'day'), ('dk', 'D', 'night'))]

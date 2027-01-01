@@ -233,7 +233,9 @@ pub fn curves(w: &World, ids: &BTreeSet<i64>) -> Val {
         if props.is_empty() {
             continue;
         }
-        let top = (*levels.keys().last().unwrap()).min(w.max_lv as i64);
+        // the whole curve: Season Levels go on past the last ordinary level (facts FG147)
+        let last = *levels.keys().last().unwrap();
+        let top = if w.parity { last.min(w.max_lv as i64) } else { last };
         let cols: Vec<(String, Val)> = props
             .iter()
             .map(|p| {

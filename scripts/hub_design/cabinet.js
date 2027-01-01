@@ -62,6 +62,7 @@ class Component extends DCLogic {
   }
   steps(q, lo) { return ['All four', 'All at 3 stars', 'All at 6 stars'].map((t, i) => ({ t, b: q.b[i].join(', '), cls: 'sstp' + (lo >= [0, 3, 6][i] ? ' ok' : '') })); }
   detail(x, I, set) {
+    if (D.see) D.see(x);      // website: this relic over all islands at once (parts.py)
     const s = this.state, p = P[x], own = s.own[x], base = own == null ? 0 : own, k = s.pv == null ? base : s.pv, on = this.four(p.e).includes(x), ORD = ['–', 'C', 'B', 'A', 'S', 'SS'], g = this.gives(x, s.isl, k), g0 = this.gives(x, s.isl, base), v = q => this.val(x, s.isl, s.f, s.cls, q), pw = q => this.power(x, s.isl, s.cls, q), ch = k !== base;
     const co = D.cost[p.q], from = own == null ? -1 : own, need = k > from ? [Math.min(k, 5) > from ? fmt(co[Math.min(k, 5)] - (from < 0 ? 0 : co[from])) + ' shards' : '', k === 6 ? D.uni[p.q] + ' ' + QN[p.q] + ' Universal Shards' : ''].filter(Boolean).join(' and ') : '', num = q => p.pc ? q.toFixed(1) + '%' : big(q), up = (a, b, f) => ch && a !== b ? (a > b ? '+' : '−') + f(Math.abs(a - b)) : '';
     const S = D.sets.find(q => q.p.includes(x)), C = D.coll[p.g], sel = i => i === s.isl ? ' me2' : '', ro = [0, 1, s.f > 1 && s.f < ARENA ? s.f : s.ev, ARENA];

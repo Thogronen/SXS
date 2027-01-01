@@ -2,10 +2,9 @@
 const D = @DATA, ONE = @ONE, ISL = @ISL, CAP = @CAP, SK = @USED, QUAL = @QUAL, F = ['Overall', 'Map', 'Bosses', 'Events', 'Arena', '4v4'], SET = [0, 0, 1, 2, 4, 3];
 const AT = Object.fromEntries(SK.map((x, j) => [x[0], j])), ROWS = Math.ceil((SK.length + 32) / 20), icon = x => `background-position:${AT[x] % 20 * 100 / 19}% ${Math.floor(AT[x] / 20) * 100 / (ROWS - 1)}%`;
 const ID = Object.fromEntries(SK.map(x => [x[1], x[0]]));
-const tier = v => v == null ? '' : v >= 90 ? 'S' : v >= 80 ? 'A' : v >= 70 ? 'B' : v >= 45 ? 'C' : 'F';
-// EXAMPLE ratings until the engine runs: the same ones as the spell book, and made-up ones for Arena and 4v4
-const EX = [[81, 72, 66], [58, 61, 55], [70, 66, 62], [64, 69, 60]], PVP = [[74, 83], [66, 71], [82, 64], [61, 78], [93, 88], [79, 95], [68, 92]];
-const five = (d, k, i) => { const w = d.w[k], s = w.s[i]; return [...(s && s[0] != null ? s : EX[(k + 2) % 4]), ...PVP[(d.a * 3 + k * 2 + i) % 7]]; };
+const tier = v => v == null ? '' : v <= 0 ? 'X' : v >= 90 ? 'S' : v >= 80 ? 'A' : v >= 70 ? 'B' : v >= 45 ? 'C' : 'F';
+// measured ratings only (setup_scores.json); a setup without one is X 0
+const SC = @SCORES, five = (d, k, i) => SC[d.n + '|' + d.w[k].n + '|' + i] || [0, 0, 0, 0, 0];
 const rate = (d, k, i, f) => { if (!d.w[k].b[i]) return null; const s = five(d, k, i); return f ? s[f - 1] : Math.round(s.reduce((a, b) => a + b) / 5); };
 // What the class is like, chosen by its stats (the same lines as on the old class page)
 function about(L, d, i) {
@@ -23,7 +22,7 @@ class Component extends DCLogic {
     V.tabs = ['Tier list', 'Across islands'].map((n, v) => ({ n, c: 'tb' + (s.v === v ? ' on' : ''), on: String(s.v === v), go: set({ v, o: null }) }));
     V.isl = ISL.map((n, k) => ({ n, im: 'im ki' + k, sel: i === k, lv: k ? `Level ${CAP[k - 1]}+` : 'From the start', c: 'ic' + (i === k ? ' on' : ''), go: set({ i: k, o: null }) }));
     V.fi = F.map((n, f) => ({ n, c: s.a === f ? 'on' : '', on: String(s.a === f), go: set({ a: f }) }));
-    V.cols = (one ? F : ISL.slice(1)).map(n => ({ n, st: one ? '' : 'font-size:13px;letter-spacing:-.2px' })); const O = s.o, id = (d, k) => d.a + '-' + k;
+    V.cols = (one ? F : ISL.slice(1)).map(n => ({ n, st: one ? '' : 'font-size:13px;letter-spacing:-.2px' })); const id = (d, k) => d.a + '-' + k, O = s.o && L.some(d => d.w.some((w, k) => id(d, k) === s.o.q && w.b[s.o.z])) ? s.o : null;      // another tab can change the island: what is not there is closed
     // tapping a rating shows the set of that fight on the statue; tapping the name takes the fight it is best at; tapping again puts it down
     const cell = (v, on, go) => ({ v: v == null ? '–' : String(v), t: tier(v), k: 'lt' + (tier(v) === 'F' ? 'C' : tier(v)), has: v != null, c: 'tlv' + (on ? ' on' : ''), go }), pick = (q, f, z = i) => e => { e.stopPropagation(); this.setState({ o: O && O.q === q && O.f === f && O.z === z ? null : { q, f, z } }); };
     const rows = L.map(d => { const R = d.w.map((w, k) => ({ w, k })).filter(q => !one || q.w.b[i]).map(({ w, k }) => { const q = id(d, k), top = z => [1, 2, 3, 4, 5].reduce((a, f) => rate(d, k, z, f) > rate(d, k, z, a) ? f : a, 1);

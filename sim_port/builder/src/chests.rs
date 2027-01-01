@@ -94,6 +94,7 @@ pub fn chests(w: &World) -> Val {
         let give = Val::Obj(give.keys.iter().zip(&give.vals).map(|(k, v)| (k.to_string(), Val::Float(*v))).collect());
         out.insert(id, obj! {"give" => give, "choose" => choose, "picks" => picks});
     }
+    out.extend(crate::events::prize_chests(w));
     Val::Obj(out.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
 }
 

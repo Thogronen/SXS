@@ -8,3 +8,4 @@ body{margin:0}
 @keyframes sbar{from{background-position:-70% 0}to{background-position:170% 0}}
 @media (prefers-reduced-motion:reduce){#sbar.on{animation:none;background:#dfe55a}}
 .hm.bkh,.vhm.bkh{margin-right:6px!important}
+.hm.mdb,.vhm.mdb{margin-left:6px}.hm.mdb+*,.vhm.mdb+*{margin-left:10px}

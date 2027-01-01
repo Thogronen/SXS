@@ -1,15 +1,16 @@
 """Bed and Cart 'ready' art: puffed quilt, bubbles, gold-pile sparkles. Writes data\\icons\\home\\ready\\*.png + placement.json.
 Usage: python extract_ready_fx.py Bed|Cart"""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import sys, re, zipfile, os, json, math
 import UnityPy
 SXS = 'C:/Github/SXS'
 OUT = SXS + '/data/icons/home/ready'; os.makedirs(OUT, exist_ok=True)
 k = sys.argv[1]
-B = {m.group(1).decode('utf8', 'ignore'): m.group(2).decode() for m in re.finditer(rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(SXS + '/data/manifests/PackageManifest_DefaultPackage_160_157112.v3.bytes', 'rb').read())}
-z = zipfile.ZipFile(SXS + '/apk_pull/split_UnityDataAssetPack.apk')
+B = {m.group(1).decode('utf8', 'ignore'): m.group(2).decode() for m in re.finditer(rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(game_files.MAN, 'rb').read())}
+z = game_files.Pack()
 env = UnityPy.Environment()
 env.load_file(z.read(f"assets/yoo/DefaultPackage/{B[f'defaultpackage_assets_prefabs_home_dynamic_furniture_{k.lower()}.bundle']}.bundle"))
-CAB = json.load(open(SXS + '/work/cab_index.json')) if os.path.exists(SXS + '/work/cab_index.json') else json.load(open(SXS + '/scripts/work/cab_index.json'))
+CAB = json.load(open(game_files.CAB))
 
 
 def rd(ptr):

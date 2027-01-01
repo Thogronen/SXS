@@ -4,7 +4,7 @@
 //!
 //! An event is released when the released game version (data\release.json) has it and it has started. Its entry then
 //! comes from that version's own snapshot (data\releases\<version>), so nothing newer can show through it.
-use crate::events::{civil, dated_events, Part, SERVER_DAY_1, SERVER_REGION};
+use crate::events::{civil, dated_events, server_day_1, Part, SERVER_REGION};
 use crate::val::Val;
 use crate::world::World;
 use crate::{arr, obj};
@@ -12,7 +12,7 @@ use std::collections::BTreeSet;
 
 /// The calendar date of a server day.
 fn date(day: i64) -> String {
-    let z = civil(SERVER_DAY_1.0, SERVER_DAY_1.1, SERVER_DAY_1.2) + day - 1 + 719468;
+    let z = server_day_1() + day - 1 + 719468;
     let (era, doe) = (z.div_euclid(146097), z.rem_euclid(146097));
     let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
     let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
@@ -185,10 +185,10 @@ pub fn export(w: &World, released: &World, version: &str, today: &str) -> Val {
 /// Today's date (UTC), for the release flags.
 pub fn today() -> String {
     let days = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).expect("clock").as_secs() / 86400;
-    date(days as i64 - civil(SERVER_DAY_1.0, SERVER_DAY_1.1, SERVER_DAY_1.2) + 1)
+    date(days as i64 - server_day_1() + 1)
 }
 
 fn server_day_of(today: &str) -> i64 {
     let n: Vec<i64> = today.split('-').map(|x| x.parse().expect("today is yyyy-mm-dd")).collect();
-    civil(n[0], n[1], n[2]) - civil(SERVER_DAY_1.0, SERVER_DAY_1.1, SERVER_DAY_1.2) + 1
+    civil(n[0], n[1], n[2]) - server_day_1() + 1
 }

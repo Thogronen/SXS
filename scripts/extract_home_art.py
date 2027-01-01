@@ -3,16 +3,17 @@ Usage (from the project root): python scripts\extract_home_art.py [apk] [manifes
 Read-only on game files. Writes data\icons\home\<folder>\<name>.png (folder = the asset's directory with Assets/ and
 the common prefixes removed, / -> _) plus data\icons\home\index.csv (file, asset path, width, height) and a contact sheet
 data\icons\home\_sheet_<n>.png for a quick look."""
+import game_files
 import sys, os, re, csv, zipfile, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import yoo_manifest, UnityPy, json
-CAB = json.load(open(os.path.join(ROOT, 'work', 'cab_index.json')))  # CAB name -> bundle hash (scripts\yoo_cab_index.py)
+CAB = json.load(open(game_files.CAB))  # CAB name -> bundle hash (scripts\yoo_cab_index.py)
 from PIL import Image, ImageDraw
 
 args = sys.argv[1:]
-apk = args[0] if args else os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')
-man = args[1] if len(args) > 1 else os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+apk = args[0] if args else None
+man = args[1] if len(args) > 1 else game_files.MAN
 out = os.path.join(ROOT, 'data', 'icons', 'home')
 
 PAT = re.compile(r'/home|furniture', re.I)
@@ -36,7 +37,7 @@ def folder(p):
         if d.startswith(pre): d = d[len(pre):]; break
     return d.replace('/', '_')
 
-z = zipfile.ZipFile(apk)
+z = (zipfile.ZipFile(apk) if apk else game_files.Pack())
 names = set(z.namelist())
 rows, missing = [], []
 for h, want in todo.items():

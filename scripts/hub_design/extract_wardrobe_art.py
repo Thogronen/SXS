@@ -1,8 +1,9 @@
 """Wardrobe page art and icons from the APK into data\\icons\\wardrobe. Read-only on game files."""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import os, re, sys, collections, charlib, UnityPy
 sys.path.insert(0, os.path.join(charlib.ROOT, 'scripts')); import yoo_manifest
 out = os.path.join(charlib.ROOT, 'data', 'icons', 'wardrobe'); B = charlib.B
-P = [x['path'] for x in yoo_manifest.parse(charlib.ROOT + '/data/manifests/PackageManifest_DefaultPackage_160_157112.v3.bytes')[0]]
+P = [x['path'] for x in yoo_manifest.parse(game_files.MAN)[0]]
 RX = sys.argv[1] if len(sys.argv) > 1 else r'UI/Appearance/(Appearance_Atlas/|ImgBg)|IconAppearance|TryDress|Equiptype_Clothes|itemtype_(Appearance|Fashion)|ItemFashion|BtnFashion|_IconClothes|IconClothes|ImgBgAppearance|Building_HalloweenMirror\.png|(wardrobe|mirror|closet|yigui|jingzi|CrossDress|dresser)[^/]*\.png$'
 want = [p for p in P if re.search(RX, p, re.I) and re.search(r'\.(png|jpg)$', p)]
 by = collections.defaultdict(list)

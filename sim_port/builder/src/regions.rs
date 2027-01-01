@@ -56,10 +56,10 @@ fn cells(w: &World, map: i64) -> Cells {
     cm
 }
 
-struct Reward {
-    item: Option<i64>,
-    value: f64,
-    ranked: bool,
+pub struct Reward {
+    pub item: Option<i64>,
+    pub value: f64,
+    pub ranked: bool,
 }
 
 /// planner._ev for one row; None where the row is skipped.
@@ -86,6 +86,51 @@ fn ev(rows: &[&Reward]) -> OMap<i64, [f64; 2]> {
     for r in rows {
         if let Some(item) = r.item {
             out.entry(item, || [0.0, 0.0])[r.ranked as usize] += r.value;
+        }
+    }
+    out
+}
+
+/// What one reward rule pays, as `reward` reads a row of it: rows with a condition left out, rank-scaled ones apart.
+pub fn rule_rewards(w: &World, rule: &Val) -> Vec<Reward> {
+    let mut out = Vec::new();
+    for r in w.d.t("TbRewardRuleInfo").by("Id", rule) {
+        if r.get("Condition").truthy() { continue; }
+        let (weights, scales) = (r.get("WeightList").arr(), r.get("SubRankCountId").arr());
+        let total: f64 = weights.iter().map(|x| x.f()).sum();
+        for (k, ((i, wt), n)) in r.get("IdList").arr().iter().zip(weights).zip(r.get("CountList").arr()).enumerate() {
+            let value = r.get("Percent").f() * wt.f() / total * n.f();
+            if value > 0.0 { out.push(Reward { item: Some(i.i()), value, ranked: scales.get(k).is_some_and(|x| x.i() == 6) }); }
+        }
+    }
+    out
+}
+
+/// The floors of a ruin (TbRuinInfo), one entry per fight on the way down: (stage, what is taken once it is won). A floor's
+/// chests pay; where one thing may be chosen from rules, the first. A floor without monsters belongs to the fight before it.
+/// Not counted: the Techniques and Charms to choose from, and gear by rank.
+fn ruin_floors(w: &World, ruin: i64) -> Vec<(i64, OMap<i64, [f64; 2]>)> {
+    let (ruins, awards) = (w.d.t("TbRuinInfo"), w.d.t("TbAppendEntityAwardInfo"));
+    let mut floors: Vec<&Val> = ruins.rows.iter().filter(|r| r.get("Id").i() == ruin).collect();
+    floors.sort_by_key(|r| r.get("Layer").i());
+    let mut out: Vec<(i64, OMap<i64, [f64; 2]>)> = Vec::new();
+    for f in floors {
+        let sid = f.get("StageId");
+        if w.d.t("TbStageInfo").one("Id", sid.clone()).get("WaveMonsterIds").arr().iter().any(|x| !x.arr().is_empty()) { out.push((sid.i(), OMap::new())); }
+        let Some((_, loot)) = out.last_mut() else { continue };
+        for placed in w.d.t("TbStagePartInfoAppendEntity").by("Id", sid) {
+            for id in placed.get("AppendIdList").arr() {
+                let award = awards.one("Id", id.clone());
+                let rules = award.get("AwardRuleIdList").arr();
+                let rules = if award.get("Type").s() == "Chest" { rules } else { &rules[..rules.len().min(1)] };
+                for rule in rules {
+                    for (k, v) in ev(&rule_rewards(w, rule).iter().collect::<Vec<_>>()).iter() {
+                        let o = loot.entry(*k, || [0.0, 0.0]);
+                        o[0] += v[0];
+                        o[1] += v[1];
+                    }
+                }
+            }
         }
     }
     out
@@ -249,6 +294,14 @@ fn build_static_of(w: &World, maps: &[i64]) -> Vec<Region> {
                 d.lost += 1;
             }
             continue;
+        }
+        let ruin = p.get("comps").get("LoStageBehRuinStageComponent").at(0);
+        if !w.parity && ruin.truthy() {
+            for (sid, loot) in ruin_floors(w, ruin.i()) {
+                let f = d.fights.entry(sid, || Fight { n: 0, kind: "ruin".into(), loot: OMap::new() });
+                f.n += 1;
+                f.loot = loot;
+            }
         }
         let fight = (path_kind(c).is_some() || extra_kind(c).is_some()) && sid != 0;
         let (pr, wt) = prog.get(&c).map(|(a, b)| (*a, b.as_str())).unwrap_or((0, ""));
@@ -599,7 +652,7 @@ pub fn side_areas(w: &World) -> Val {
                 o[1] += v[1] * n as f64;
             }
         }
-        for (_, f) in d.fights.iter() { objs += f.n; }
+        for (_, f) in d.fights.iter().filter(|(_, f)| f.kind != "ruin") { objs += f.n; }
         if objs == 0 && loot.iter().next().is_none() { continue; }
         let loot = Val::Arr(loot.sorted().iter().map(|(k, v)| arr![**k, v[0], v[1]]).collect());
         out.push((*days, asked as i64, obj! {"map" => m, "rank" => rank.as_str(), "days" => *days, "sub" => r.get("SubRank").clone(), "power" => asked, "objs" => objs, "loot" => loot}));

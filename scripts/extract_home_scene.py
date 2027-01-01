@@ -8,14 +8,14 @@ at the slot transforms of HomeRoot in the Main scene.
 Usage (project root): python scripts\\extract_home_scene.py [--ppu 100] [--skin ""]
 Output: data\\icons\\home_scene\\  panorama.png, pieces\\<Name>.png, layout.json, layers.csv
 """
+import game_files
 import sys, os, re, json, math, zipfile, collections, csv
 import UnityPy
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APK = os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')
-MAN = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
-CAB = json.load(open(os.path.join(ROOT, 'work', 'cab_index.json')))
+MAN = game_files.MAN
+CAB = json.load(open(game_files.CAB))
 OUT = os.path.join(ROOT, 'data', 'icons', 'home_scene')
 args = sys.argv[1:]
 PPU = float(args[args.index('--ppu') + 1]) if '--ppu' in args else 100.0
@@ -25,7 +25,7 @@ HEAP = args[args.index('--heap') + 1] if '--heap' in args else ''   # cart ore p
 
 BARE = '--bare' in args    # scene without the furniture (so a page can move the objects itself); also saves the owl and the piled cart alone
 
-z = zipfile.ZipFile(APK)
+z = game_files.Pack()
 man = open(MAN, 'rb').read()
 BUNDLES = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(
     rb'([\x20-\x7e]{3,400}\.bundle) \x00([0-9a-f]{32})', man)}

@@ -1,6 +1,6 @@
 """Exact Power and real grid combat evaluation via sim_port/rust/target/release/strength.exe."""
 import os, subprocess, threading
-from .tables import M, STELLATIE, season_bounds
+from .tables import M, STELLATIE, late_pools, same_day, season_bounds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXE = os.path.join(ROOT, "sim_port", "rust", "target", "release", "strength.exe")
@@ -12,16 +12,51 @@ P2_CORE = [
 TREE_LADDERS = ["pet_tree_0", "pet_tree_1", "pet_tree_2"]
 # 99902..99904: a relic of one colour bought from the Mysterious Merchant, counted as a badge that draws just that
 BADGE_LADDERS = ["badge_301", "badge_302", "badge_303", "badge_304", "badge_311", "badge_99902", "badge_99903", "badge_99904"]
-BOUGHT_LADDERS = ["voucher", "pet_copy"]       # Skill Shard Vouchers put to use and Legendary Fantomons bought
-ANSWERED = {"B", "G", "H", "P", "P2", "P2S", "PP", "C", "W"}      # the commands strength.rs writes a line for
+PRIZE_LADDERS = [f"prize {x[0]}" for x in M.get("prizes", [])]       # picked event prizes (`N:` word), in the model's order
+BOUGHT_LADDERS = ["voucher", "pet_copy", "pet_mythic", *PRIZE_LADDERS]       # Skill Shard Vouchers put to use, Legendary and Mythic Fantomons bought
+ANSWERED = {"B", "G", "H", "P", "P2", "P2S", "P2B", "PP", "C", "W", "D"}      # the commands strength.rs writes a line for
 _MAPS = [int(d["map"]) for d in M["gear_sources"]["dungeons"]]
 DUNGEON_LADDERS = [f"dungeon_{m + 100 * _MAPS[:i].count(m)}" for i, m in enumerate(_MAPS)]      # runs made in each tier (map + 100 x tier)
 SEASONS = season_bounds()
 SEASON_KEYS = ["level", "gear", "skill", "relic", "pet"]                # the order of the engine's `S:` word
-SEASON_LADDERS = [f"season {n} {k}" for n in SEASONS for k in SEASON_KEYS]
+SEASON_LADDERS = [f"season {n} {k}" for n in SEASONS for k in SEASON_KEYS + ["offhand"]]     # the Off-Hand's own (`O:` word)
 REFINE_LADDERS = [f"season {n} refine" for n in SEASONS]     # Refinement rolls on the running season's gear (`F:` word)
-LADDERS = P2_CORE + ["prayer", "pet_gacha"] + BOUGHT_LADDERS + TREE_LADDERS + DUNGEON_LADDERS + BADGE_LADDERS + SEASON_LADDERS + REFINE_LADDERS
+GEM_LADDERS = [f"gem {k}" for k in range(1, max(int(s["gems"]) for s in M["season_config"]) + 1)]     # the first gem of every piece, the second, ... (`J:` word)
+LADDERS = P2_CORE + GEM_LADDERS + ["prayer", "pet_gacha"] + BOUGHT_LADDERS + TREE_LADDERS + DUNGEON_LADDERS + BADGE_LADDERS + SEASON_LADDERS + REFINE_LADDERS
 MAX_PULLS = 60000
+# What is known for the whole run of the program, whichever engine worked it out. A relic state is named by the draws that led to
+# it, so it is the same one for every engine and account of a class; an engine draws it only once a question needs it.
+_STATES, _CAME, _SAID, _BADGES, _LOCK = {}, [], {}, [], threading.Lock()    # draws: state; state: (who, the state before, rank, level, (maps, pulls)); question: answer
+
+
+def _state(who, before, rank, level, key):
+    k = (who, before, rank, level, key)
+    if k not in _STATES:
+        with _LOCK:
+            if k not in _STATES:
+                _CAME.append(k)
+                _STATES[k] = len(_CAME) - 1
+    return _STATES[k]
+
+
+ONE_BY_ONE = {"gear": 5, "skill": 8, "relic": 20}       # slots that hold a level of their own; slots.py checks them against the tables
+
+
+def slots_of(name):
+    if name.startswith("season ") and name.endswith(" gear"):
+        return ONE_BY_ONE["gear"] - 1          # Season Levels: the Off-Hand has a ladder of its own
+    return ONE_BY_ONE.get(name.split(" ")[-1], 1) if name in ONE_BY_ONE or name.startswith("season ") else 1
+
+
+def whole(name, level):
+    """The level all its slots have."""
+    return int(level) // slots_of(name)
+
+
+def word(name, level):
+    """A ladder's level in a question to the engine: `12.2` is level 12 with two of the slots at 13."""
+    lv, more = divmod(int(level), slots_of(name))
+    return f"{lv}.{more}" if more else str(lv)
 
 
 def guild_days(members, last):
@@ -39,17 +74,31 @@ class Strength:
         self.objective = objective
         self.class_line = class_line
         self.class_start, self.tutors = class_start, tutors or {}
-        self.p = subprocess.Popen([EXE], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-        self.ask([f"O {self.objective}", f"K {self.class_line}"])
-        self.badges = [(int(a), float(b)) for a, b in (w.split(":") for w in self.ask(["B"])[0].split())]
-        self.prefix, self.at, self.hmemo, self.memo = None, None, {}, {}
-        self.twins, self.same = [], None        # more engines with the same account, for fights side by side (`side_by_side`)
-        self.came_by = {}               # state: (the state before it, rank, level, (maps, pulls))
+        self.p, self.who = None, (self.objective, self.class_line)      # the engine is started with the first question
+        with _LOCK:
+            if not _BADGES:
+                _BADGES.extend((int(a), float(b)) for a, b in (w.split(":") for w in self.ask(["B"])[0].split()))
+        self.badges = _BADGES
+        self.prefix, self.at, self.mine = None, None, {}    # `at`: the state this engine draws on from; `mine`: its numbers for states
+        self.twins = []                 # more engines with the same account, for fights side by side (`side_by_side`)
         self.reset()
+
+    crowd = None                        # the account whose engines are open side by side: over a GB each once they have fought, so one account at a time
+
+    @classmethod
+    def rest(cls):
+        """Close the engines opened for fights side by side; they start again when there is a fight."""
+        if cls.crowd is not None:
+            for x in cls.crowd.twins:
+                x.close()
+            cls.crowd.twins, cls.crowd = [], None
 
     def close(self):
         for x in self.twins:
             x.close()
+        self.twins = []
+        if self.p is None:
+            return
         try:
             self.p.stdin.close()
             self.p.terminate()
@@ -57,28 +106,19 @@ class Strength:
             pass
 
     def side_by_side(self, work, count):
-        """[f(engine) for f in work], on up to `count` engines at once. Every engine starts from this one's relics (`prefix`); its
-        own numbers for relic states mean nothing to another engine."""
+        """[f(engine) for f in work], on up to `count` engines at once, each with this one's relics to begin with (`prefix`)."""
         count = max(1, min(count, len(work)))
+        if Strength.crowd is not self:
+            Strength.rest()
+            Strength.crowd = self
         while len(self.twins) < count:
             self.twins.append(Strength(self.maps, self.objective, self.class_line, self.class_start, self.tutors))
-        trail, out, todo, broke = self.trail(), [None] * len(work), iter(range(len(work))), []
-        lock = threading.Lock()
+        out, todo, broke, lock = [None] * len(work), iter(range(len(work))), [], threading.Lock()
 
         def run(x):
             try:
-                if x.same != trail:
-                    x.prefix = None
-                    x.reset()
-                    for rank, level, maps, pulls in trail:
-                        key = (maps, *pulls)
-                        k = (x.held, rank, level, key)
-                        if k not in x.hmemo:
-                            back = [] if x.at == x.held else ["J" if x.held is None else f"J {x.held}"]
-                            x.hmemo[k] = x.at = int(x.ask(back + [f"H {rank} {level} {maps} {' '.join(map(str, pulls))}"])[0])
-                            x.came_by[x.at] = k
-                        x.held, x.key = x.hmemo[k], key
-                    x.prefix, x.same = (x.held, x.key) if trail else None, trail
+                x.prefix = self.prefix
+                x.reset()
                 while not broke:
                     with lock:
                         n = next(todo, None)
@@ -97,13 +137,25 @@ class Strength:
             raise broke[0]
         return out
 
+    def _write(self, text):
+        try:
+            self.p.stdin.write(text)
+            self.p.stdin.flush()
+        except OSError:                     # the engine is gone: `ask` finds its answer empty and says so
+            pass
+
     def ask(self, lines):
+        if self.p is None:
+            self.p = subprocess.Popen([EXE], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            lines = [f"O {self.objective}", f"K {self.class_line}", *lines]
         out = []
         for i in range(0, len(lines), 4096):
             part = lines[i:i + 4096]
-            self.p.stdin.write("\n".join(part) + "\n.\n")
-            self.p.stdin.flush()
+            # written beside the reading: the engine answers as it goes, and with both pipes full each would wait for the other
+            pen = threading.Thread(target=self._write, args=("\n".join(part) + "\n.\n",))
+            pen.start()
             out += [self.p.stdout.readline().strip() for w in part if w.split(None, 1)[0] in ANSWERED]
+            pen.join()
             if out and not out[-1]:          # an empty answer: the engine is gone
                 raise RuntimeError(f"the strength engine ended with code {self.p.wait(10):#x} within {len(part)} questions, the last: {part[-1][:300]}")
         return out
@@ -118,37 +170,54 @@ class Strength:
             return [min(int(lv.get(f"badge_{i}", 0)), MAX_PULLS) for i, _per in self.badges]
         return [min(int(came.get(i, 0.0) / per), MAX_PULLS) for i, per in self.badges]
 
-    def _maps_str(self, lv):
-        return ",".join(str(m) for m, k in self.maps if lv.get("region", 0) > k) or "0"
+    def _maps_str(self, lv, day):
+        """The islands reached, and below zero the relic pools that open later than their island (badges.rs open_pools)."""
+        maps = [m for m, k in self.maps if lv.get("region", 0) > k]
+        return ",".join(map(str, maps + [-p for p, island, start in late_pools() if day >= start and island in maps])) or "0"
 
-    def relics(self, lv, came):
-        maps = self._maps_str(lv)
+    def relics(self, lv, came, day):
+        maps = self._maps_str(lv, day)
         pulls = self._badge_pulls(lv, came)
         key = (maps, *pulls)
         if key != self.key:
-            k = (self.held, lv["rank"], lv["level"], key)
-            if k not in self.hmemo:
-                back = [] if self.at == self.held else ["J" if self.held is None else f"J {self.held}"]
-                self.hmemo[k] = int(self.ask(back + [f"H {lv['rank']} {lv['level']} {maps} {' '.join(map(str, pulls))}"])[0])
-                self.at = self.hmemo[k]
-                self.came_by[self.at] = k
-            self.held, self.key = self.hmemo[k], key
+            self.held, self.key = _state(self.who, self.held, lv["rank"], lv["level"], key), key
         return self.held
+
+    def number(self, state):
+        """This engine's own number for a relic state; what it has not drawn yet of the way there is drawn now."""
+        way, at = [], state
+        while at is not None and at not in self.mine:
+            way.append(at)
+            at = _CAME[at][1]
+        if way:
+            draws = [f"H {rank} {level} {maps} {' '.join(map(str, pulls))}" for _who, _at, rank, level, (maps, *pulls) in (_CAME[x] for x in reversed(way))]
+            self.mine.update(zip(reversed(way), map(int, self.ask(([] if self.at == at else [self.back(at)]) + draws))))
+            self.at = state
+        return self.mine[state]
+
+    def back(self, state):
+        return "J" if state is None else f"J {self.mine[state]}"
 
     def trail(self):
         """The draws that led to the state a plan goes on from, oldest first: (rank, level, maps, pulls)."""
         out, at = [], self.prefix[0] if self.prefix else None
         while at is not None:
-            at, rank, level, (maps, *pulls) = self.came_by[at]
+            _who, at, rank, level, (maps, *pulls) = _CAME[at]
             out.append((rank, level, maps, pulls))
         return out[::-1]
+
+    def known(self, question, state):
+        """The answer to a question about relic state `state`, written `s<state>` in it: asked once in the whole run."""
+        if question not in _SAID:
+            _SAID[question] = self.ask([question.replace(f" s{state} ", f" {self.number(state)} ", 1)])[0]
+        return _SAID[question]
 
     def _p2_args(self, h, lv, came):
         if "prayer" in lv:
             prayers = int(lv.get("prayer", 0)) * 10
         else:
             prayers = int(came.get(STELLATIE, 0.0) // 10 * 10)
-        words = [self._classes(lv, came, prayers) if k == "class" else str(int(lv.get(k, 0))) for k in P2_CORE]
+        words = [self._classes(lv, came, prayers) if k == "class" else word(k, lv.get(k, 0)) for k in P2_CORE]
         return f"{h} {prayers} " + " ".join(words)
 
     def _classes(self, lv, came, prayers):
@@ -166,46 +235,62 @@ class Strength:
     def _season_args(self, lv, day):
         """The Season Levels held on that day, which end with their season, and the player's own at the end of each past one."""
         now = next((n for n, (a, b) in SEASONS.items() if a <= day <= b), None)
-        held = [int(lv.get(f"season {now} {k}", 0)) for k in SEASON_KEYS] if now is not None else []
-        past = [int(lv.get(f"season {n} level", 0)) for n in sorted(SEASONS) if SEASONS[n][1] < day]
-        held = (held or [0] * len(SEASON_KEYS)) + past
+        held = [word(f"season {now} {k}", lv.get(f"season {now} {k}", 0)) for k in SEASON_KEYS] if now is not None else []
+        past = [str(int(lv.get(f"season {n} level", 0))) for n in sorted(SEASONS) if SEASONS[n][1] < same_day(day)]
+        held = (held or ["0"] * len(SEASON_KEYS)) + past
         rolls = int(lv.get(f"season {now} refine", 0)) if now is not None else 0
-        return (" S:" + ",".join(map(str, held)) if any(held) else "") + (f" F:{rolls}" if rolls else "")
+        gems = [int(lv.get(k, 0)) for k in GEM_LADDERS]
+        off = int(lv.get(f"season {now} offhand", 0)) if now is not None else 0
+        return (" S:" + ",".join(held) if any(x != "0" for x in held) else "") + (f" O:{off}" if off else "") + (f" F:{rolls}" if rolls else "") + (" J:" + ",".join(map(str, gems)) if any(gems) else "")
 
     def _bought_args(self, lv, came):
         """Skill Shard Vouchers (item 4) had so far (`V:`), Legendary Fantomons bought (`L:`) and the affection commissions paid
         so far, by island, in 500 points (`A:`)."""
         v = int(lv["voucher"] if "voucher" in lv else came.get(4, 0.0))
-        p = int(lv.get("pet_copy", 0))
+        p, y = int(lv.get("pet_copy", 0)), int(lv.get("pet_mythic", 0))
+        n = sum(1 << k for k, name in enumerate(PRIZE_LADDERS) if lv.get(name, 0) > 0)
         a = [(m, int(came.get(f"COMM_{m}", 0.0) / 500.0)) for m, _k in self.maps]
         a = ",".join(f"{m}={n}" for m, n in a if n)
-        return (f" V:{v}" if v else "") + (f" L:{p}" if p else "") + (f" A:{a}" if a else "")
+        return (f" V:{v}" if v else "") + (f" L:{p}" if p else "") + (f" Y:{y}" if y else "") + (f" N:{n}" if n else "") + (f" A:{a}" if a else "")
 
-    def line(self, h, lv, came, day=0):
+    def both(self, lv, came, day=0):
+        """(Power, real stats: the root of toughness times damage) from one question."""
+        h = self.relics(lv, came, day)
+        return tuple(map(float, self.known(self.line(f"s{h}", lv, came, day=day, cmd="P2B"), h).split()))
+
+    def line(self, h, lv, came, day=0, cmd=None):
         pet_gacha = int(lv.get("pet_gacha", 0)) * 10
-        cmd = "P2S" if self.objective == "combat" else "P2"
-        return f"{cmd} {self._p2_args(h, lv, came)} {pet_gacha} {int(day)} {self._tree_args(lv, came)}{self._season_args(lv, day)}{self._bought_args(lv, came)}"
+        cmd = cmd or ("P2S" if self.objective == "combat" else "P2")
+        return f"{cmd} {self._p2_args(h, lv, came)} {pet_gacha} {int(same_day(day))} {self._tree_args(lv, came)}{self._season_args(lv, day)}{self._bought_args(lv, came)}"
 
     def power(self, lv, came, day=0):
-        q = self.line(self.relics(lv, came), lv, came, day=day)
-        if q not in self.memo:
-            self.memo[q] = float(self.ask([q])[0])
-        return self.memo[q]
+        h = self.relics(lv, came, day)
+        return float(self.known(self.line(f"s{h}", lv, came, day=day), h))
 
     def wins(self, lv, came, sid, mlevel, msub, rcmd, server_day):
         """Is this fight won in at least half of the tries? Without working out what a lost one needs (`combat`), so much quicker."""
-        return float(self.ask([self._fight_line("W", lv, came, sid, mlevel, msub, rcmd, -int(server_day))])[0].split()[1]) >= 0.5
+        return self.known(*self._fight_line("W", lv, came, sid, mlevel, msub, rcmd, -int(server_day))) == "1"
 
     def combat(self, lv, came, sid, mlevel, msub, rcmd, server_day, duel=True):
         """Return (power, ehp, dps, win_rate, req_mult, pvp_win) from the unified grid combat engine."""
         q = self._fight_line("C", lv, came, sid, mlevel, msub, rcmd, int(server_day) if duel else -int(server_day))
-        return tuple(float(x) for x in self.ask([q])[0].split())
+        return tuple(float(x) for x in self.known(*q).split())
+
+    def dungeon(self, lv, came, run, server_day):
+        """Daily Dungeon `run` ("23", "123 Hard") for a team of four builds like this: (share of tries cleared, team HP left, rooms got through)."""
+        tier, _, hard = run.partition(" ")
+        return tuple(float(x) for x in self.known(*self._fight_line("D", lv, came, tier, 0, "-", 1.0 if hard else 0.0, int(server_day))).split())
+
+    def clears(self, lv, came, run, server_day):
+        """Is this Daily Dungeon cleared in at least half of the tries? Quicker than `dungeon`."""
+        tier, _, hard = run.partition(" ")
+        return self.known(*self._fight_line("D", lv, came, tier, 0, "-", 1.0 if hard else 0.0, -int(server_day))) == "1"
 
     def _fight_line(self, cmd, lv, came, sid, mlevel, msub, rcmd, day):
-        """`day` below zero: that day without the duel."""
-        h = self.relics(lv, came)
+        """The question and its relic state. `day` below zero: that day without the duel."""
+        h = self.relics(lv, came, abs(day))
         pet_gacha = int(lv.get("pet_gacha", 0)) * 10
-        return f"{cmd} {self._p2_args(h, lv, came)} {int(sid)} {float(mlevel):.1f} {msub} {float(rcmd):.1f} {day} {pet_gacha} {self._tree_args(lv, came)}{self._season_args(lv, abs(day))}{self._bought_args(lv, came)}"
+        return f"{cmd} {self._p2_args(f's{h}', lv, came)} {int(sid)} {float(mlevel):.1f} {msub} {float(rcmd):.1f} {same_day(day) if day > 0 else -same_day(-day)} {pet_gacha} {self._tree_args(lv, came)}{self._season_args(lv, abs(day))}{self._bought_args(lv, came)}", h
 
     def gains(self, calc, ref, days, span, early=None, active_blocks=None):
         """Per period: (Power of the reference, [(ladder, block, what the block adds, share reference has)])."""
@@ -216,7 +301,7 @@ class Strength:
         ask = []
         for ti, d in enumerate(days):
             lv, came = ref[d]["levels"], ref[d]["passive"]
-            h = self.relics(lv, came)
+            h = self.number(self.relics(lv, came, d))
             ask.append(self.line(h, lv, came, day=d))
             for name in p2_ladders:
                 lad = calc.ladders[name]
@@ -237,7 +322,6 @@ class Strength:
         unique_cmds = list(dict.fromkeys(ask))
         ans_list = [float(x) for x in self.ask(unique_cmds)]
         ans_map = dict(zip(unique_cmds, ans_list))
-        self.memo.update(ans_map)
         got = iter(ans_map[q] for q in ask)
         out = []
         for ti, d in enumerate(days):
@@ -256,7 +340,7 @@ class Strength:
             badge_cache = {}
             for ti, d in enumerate(days):
                 lv, came = ref[d]["levels"], ref[d]["passive"]
-                maps = self._maps_str(lv)
+                maps = self._maps_str(lv, d)
                 base_pulls = self._badge_pulls(lv, came)
                 for b_name in badge_ladders:
                     bid = int(b_name.split("_")[1])
@@ -287,13 +371,14 @@ class Strength:
                         probe_pts = [p for p in probe_pts if p <= max_pt]
                         if max_pt not in probe_pts:
                             probe_pts.append(max_pt)
-                        cmds = ["J" if self.held is None else f"J {self.held}"]
+                        if self.held is not None: self.number(self.held)
+                        cmds = [self.back(self.held)]
                         for pv in probe_pts:
                             pulls = list(base_pulls)
                             pulls[bi] = min(pv, MAX_PULLS)
                             cmds.append(f"H {lv['rank']} {lv['level']} {maps} {' '.join(map(str, pulls))}")
                         hs = self.ask(cmds)
-                        self.at = -1
+                        self.at = -1            # no state of ours
                         p_cmds = [self.line(int(h_i), lv, came, day=d) for h_i in hs]
                         vals = [float(x) for x in self.ask(p_cmds)]
                         badge_cache[cache_key] = (probe_pts, vals)

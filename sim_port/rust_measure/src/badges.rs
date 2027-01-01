@@ -592,7 +592,12 @@ pub type Chosen = Vec<(usize, i32)>;
 fn shard_odds(parcels: &[(usize, f64)], top: usize) -> Vec<f64> {
     let mut g = vec![0.0; top];
     g[0] = (-parcels.iter().map(|x| x.1).sum::<f64>()).exp();
-    for s in 1..top { g[s] = parcels.iter().filter(|x| x.0 <= s).map(|(a, r)| *a as f64 * r * g[s - a]).sum::<f64>() / s as f64; }
+    let by: Vec<(usize, f64)> = parcels.iter().map(|(a, r)| (*a, *a as f64 * r)).collect();
+    let most = by.iter().map(|x| x.0).max().unwrap_or(0);
+    for s in 1..top {
+        let sum: f64 = if s < most { by.iter().filter(|x| x.0 <= s).map(|(a, r)| r * g[s - a]).sum() } else { by.iter().map(|(a, r)| r * g[s - a]).sum() };
+        g[s] = sum / s as f64;
+    }
     g
 }
 
@@ -600,30 +605,186 @@ fn shard_odds(parcels: &[(usize, f64)], top: usize) -> Vec<f64> {
 /// for millions of them: without an end they took 10 GB in a minute.
 const HELD: usize = 6_000;
 
+/// The chance of fewer than 0, 1, .. `top` shards, and how many shards short of `top` one is on average.
+struct Odds { up_to: Vec<f64>, short: f64 }
 /// The same for quality `q`, kept: plans that differ in one badge share the rest.
-fn odds_kept(q: usize, parcels: &[(usize, f64)], top: usize) -> std::rc::Rc<Vec<f64>> {
+fn odds_kept(q: usize, parcels: &[(usize, f64)], top: usize) -> std::rc::Rc<Odds> {
     use std::{cell::RefCell, collections::HashMap, rc::Rc};
-    thread_local!(static KEPT: RefCell<HashMap<(usize, Vec<(usize, u64)>), Rc<Vec<f64>>>> = RefCell::new(HashMap::new()));
+    thread_local!(static KEPT: RefCell<HashMap<(usize, Vec<(usize, u64)>), Rc<Odds>>> = RefCell::new(HashMap::new()));
     crate::meter::register("relic odds (odds)", || KEPT.with(|c| drop(c.take())));
     let key = (q, parcels.iter().map(|x| (x.0, x.1.to_bits())).collect::<Vec<_>>());
     if let Some(g) = KEPT.with(|c| c.borrow().get(&key).cloned()) { return g; }
-    let g = Rc::new(shard_odds(parcels, top));
+    let g = shard_odds(parcels, top);
+    let mut up_to = Vec::with_capacity(top + 1);
+    let mut sum = 0.0;
+    up_to.push(sum);
+    for x in &g { sum += x; up_to.push(sum); }
+    let g = Rc::new(Odds { up_to, short: g.iter().enumerate().map(|(s, x)| (top - s) as f64 * x).sum() });
     KEPT.with(|c| { let mut c = c.borrow_mut(); if c.len() >= HELD { c.clear(); } c.insert(key, g.clone()); });
     g
 }
 
+/// What the relics of one pool add to the raw stats at one slot level: every relic's own part in the order of the pool, and
+/// per element those that gain by a slot, best first.
+struct Part { adds: Vec<(usize, f64)>, slots: [Vec<Cand>; 5] }
+#[derive(Clone, Copy)]
+struct Cand { gain: f64, own: f64, a: f64, b: f64, main: usize, star: usize, more: f64, more_star: f64 }
+/// A pool's chances, and the last two `Part`s made of them with the level and the stat weights (by number) they were made for.
+struct Known { d: Dist, part: std::cell::RefCell<[Option<(u32, u64, std::rc::Rc<Part>)>; 2]> }
+impl std::ops::Deref for Known { type Target = Dist; fn deref(&self) -> &Dist { &self.d } }
+impl Known {
+    fn part(&self, pool: usize, level: u32, weight: &[f64], number: u64) -> std::rc::Rc<Part> {
+        if let Some((_, _, p)) = self.part.borrow().iter().flatten().find(|x| (x.0, x.1) == (level, number)) { return p.clone(); }
+        let t = tables();
+        let mut out = Part { adds: Vec::with_capacity(2 * self.d.star.len()), slots: Default::default() };
+        for (star, i) in self.d.star.iter().zip(&t.pools[pool].relics) {
+            let own: f64 = star.iter().sum();
+            if own <= 0.0 { continue; }
+            let rel = &t.relics[*i];
+            let (mut a, mut b) = (0.0, 0.0);
+            for k in 0..7 { if star[k] > 0.0 { a += star[k] * t.stars[k][rel.main]; b += star[k] * t.stars[k][rel.star]; } }
+            let (m, s) = (t.stat(rel, level, rel.main), t.stat(rel, level, rel.star));
+            out.adds.push((rel.main, a * m));
+            out.adds.push((rel.star, b * s));
+            let (more, more_star) = ((1.0 + t.slot_add) * m - m, (1.0 + t.slot_add) * s - s);
+            let gain = (weight[rel.main] * a * more + weight[rel.star] * b * more_star) / own;
+            if gain > 0.0 { out.slots[rel.e].push(Cand { gain, own, a: a / own, b: b / own, main: rel.main, star: rel.star, more, more_star }); }
+        }
+        for l in out.slots.iter_mut() { l.sort_by(|a, b| b.gain.total_cmp(&a.gain)); }
+        let p = std::rc::Rc::new(out);
+        let mut had = self.part.borrow_mut();
+        had.swap(0, 1);
+        had[0] = Some((level, number, p.clone()));
+        p
+    }
+}
+/// A number for these weights, the same as long as they are the same.
+fn weight_number(weight: &[f64]) -> u64 {
+    use std::{cell::RefCell, collections::HashMap};
+    thread_local!(static SEEN: RefCell<(HashMap<Vec<u64>, u64>, u64)> = RefCell::new((HashMap::new(), 0)));
+    crate::meter::register("relic odds (seen ids)", || SEEN.with(|c| drop(c.take())));
+    let key: Vec<u64> = weight.iter().map(|x| x.to_bits()).collect();
+    SEEN.with(|c| { let c = &mut *c.borrow_mut(); if let Some(n) = c.0.get(&key) { return *n; } if c.0.len() >= HELD { c.0.clear(); } c.1 += 1; c.0.insert(key, c.1); c.1 })
+}
+/// The sets whose pieces all lie in pools: (set, its (pool, place in that pool's sets)). A set with a piece no pool holds is never
+/// owned here and adds nothing.
+fn pool_sets() -> &'static Vec<(usize, Vec<(usize, usize)>)> {
+    static S: OnceLock<Vec<(usize, Vec<(usize, usize)>)>> = OnceLock::new();
+    S.get_or_init(|| { let t = tables(); t.sets.iter().enumerate().filter(|(_, s)| s.parts.iter().all(|p| p.is_some()))
+        .map(|(si, s)| (si, s.parts.iter().flatten().map(|p| (*p, t.pools[*p].sets.iter().position(|x| x.0 == si).unwrap())).collect())).collect() })
+}
+/// The places in `pool_sets` of the sets with a piece in this pool, rising.
+fn sets_of(pool: usize) -> &'static [usize] {
+    static S: OnceLock<Vec<Vec<usize>>> = OnceLock::new();
+    &S.get_or_init(|| (0..tables().pools.len()).map(|p| (0..pool_sets().len()).filter(|k| pool_sets()[*k].1.iter().any(|x| x.0 == p)).collect()).collect())[pool]
+}
+/// `World::stats` of badge pools alone with every slot at one level, for many worlds that differ in one pool: only what the
+/// changed pool touches is worked out again. The sums run in the same order, so the answers are the same to the last bit.
+struct Pools { level: u32, number: u64, dists: Vec<std::rc::Rc<Known>>, parts: Vec<std::rc::Rc<Part>>, before: Vec<Vec<f64>>,
+    /// per element every pool's relics that gain by a slot, best first, with their pool
+    slots: [Vec<(usize, Cand)>; 5],
+    /// what the sets with any chance add: (place in `pool_sets`, stat, amount)
+    sets: Vec<(usize, usize, f64)> }
+impl Pools {
+    fn new(dists: Vec<std::rc::Rc<Known>>, level: u32, weight: &[f64]) -> Pools {
+        let (level, number) = (level.max(1), weight_number(weight));
+        let parts: Vec<std::rc::Rc<Part>> = dists.iter().enumerate().map(|(p, d)| d.part(p, level, weight, number)).collect();
+        // the relics' own parts of the pools before each pool
+        let mut before = vec![vec![0.0; tables().props.len()]];
+        for p in &parts { let mut x = before.last().unwrap().clone(); for (i, v) in &p.adds { x[*i] += v; } before.push(x); }
+        let mut slots: [Vec<(usize, Cand)>; 5] = Default::default();
+        for (e, l) in slots.iter_mut().enumerate() { for (p, x) in parts.iter().enumerate() { l.extend(x.slots[e].iter().map(|c| (p, *c))); } l.sort_by(|a, b| b.1.gain.total_cmp(&a.1.gain)); }
+        let mut out = Pools { level, number, dists, parts, before, slots, sets: vec![] };
+        let mut sets = vec![];
+        for k in 0..pool_sets().len() { out.set(k, None, |i, v| sets.push((k, i, v))); }
+        out.sets = sets;
+        out
+    }
+    /// What set `k` adds, stat by stat; nothing when it cannot be owned.
+    fn set(&self, k: usize, swap: Option<(usize, &Known)>, mut put: impl FnMut(usize, f64)) {
+        let (si, at) = &pool_sets()[k];
+        let ch = self.chance(at, swap);
+        if ch[0] == 0.0 { return; }
+        for (s, step) in tables().sets[*si].steps.iter().enumerate() { for (p, v) in step { put(*p, ch[s] * v); } }
+    }
+    fn chance(&self, at: &[(usize, usize)], swap: Option<(usize, &Known)>) -> [f64; 3] {
+        let mut ch = [1.0; 3];
+        for (p, j) in at { let d = match swap { Some((q, d)) if q == *p => &d.d, _ => &self.dists[*p].d }; for s in 0..3 { ch[s] *= d.sets[*j][s]; } }
+        ch
+    }
+    fn sum(&self, weight: &[f64], swap: Option<(usize, &Known)>) -> Vec<f64> {
+        let t = tables();
+        let new = swap.map(|(q, d)| (q, d.part(q, self.level, weight, self.number)));
+        let (q, new) = new.as_ref().map_or((usize::MAX, None), |x| (x.0, Some(&*x.1)));
+        let mut x = self.before[q.min(self.parts.len())].clone();
+        if let Some(n) = new { for (i, v) in n.adds.iter().chain(self.parts[q + 1..].iter().flat_map(|p| &p.adds)) { x[*i] += v; } }
+        for e in 0..5 {
+            // two sorted lists: the other pools' relics and the changed pool's; on a tie the first pool goes first
+            let mut old = self.slots[e].iter().filter(|c| c.0 != q).peekable();
+            let mut own = new.map_or(&[][..], |n| &n.slots[e][..]).iter().peekable();
+            let mut full = [1.0, 0.0, 0.0, 0.0];
+            loop {
+                let c = match (old.peek(), own.peek()) {
+                    (None, None) => break,
+                    (Some(a), Some(b)) if a.1.gain < b.gain || (a.1.gain == b.gain && a.0 > q) => own.next().unwrap(),
+                    (None, _) => own.next().unwrap(),
+                    _ => &old.next().unwrap().1,
+                };
+                let (mut m, mut s) = (x[c.main], 0.0);
+                let same = c.main == c.star;
+                if !same { s = x[c.star]; }
+                for k in 0..4 {
+                    let pr = full[k] * c.own;
+                    if pr <= 0.0 { continue; }
+                    m += pr * c.a * c.more;
+                    if same { m += pr * c.b * c.more_star; } else { s += pr * c.b * c.more_star; }
+                }
+                x[c.main] = m;
+                if !same { x[c.star] = s; }
+                for k in (0..4).rev() { full[k] = full[k] * (1.0 - c.own) + if k > 0 { full[k - 1] * c.own } else { 0.0 }; }
+                if full.iter().sum::<f64>() < 1e-9 { break; }
+            }
+        }
+        let mut z = vec![0.0; t.props.len()];
+        if new.is_none() { for (_, i, v) in &self.sets { z[*i] += v; } } else {
+            let mut old = self.sets.iter().peekable();
+            for k in sets_of(q) {
+                while let Some((_, i, v)) = old.next_if(|x| x.0 < *k) { z[*i] += v; }
+                while old.next_if(|x| x.0 == *k).is_some() {}
+                self.set(*k, swap, |i, v| z[i] += v);
+            }
+            for (_, i, v) in old { z[*i] += v; }
+        }
+        for (a, b) in x.iter_mut().zip(&z) { *a += b; }
+        x
+    }
+}
+/// How the published odds of one badge fall on one quality: (shards a time, chance), in the table's order.
+fn parcels_of(badge: usize, q: usize) -> &'static [(usize, f64)] {
+    static P: OnceLock<Vec<[Vec<(usize, f64)>; 4]>> = OnceLock::new();
+    &P.get_or_init(|| { let t = tables(); (0..t.badges.len()).map(|b| std::array::from_fn(|q| t.published[b].iter().filter(|x| x.1 == q).map(|(piece, dq, chance)| {
+        let count = t.badges[b].draws.iter().find(|x| x.piece == *piece && x.q == *dq).map_or(1, |x| x.count);
+        ((if *piece { count } else { t.cost[q][0] * count }) as usize, *chance)
+    }).collect())).collect() })[badge][q]
+}
+
 /// One pool's chances after these pulls from an empty collection, straight from the game's published odds (they
 /// already hold the guarantees), cached.
-fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std::rc::Rc<Dist> {
-    use std::{cell::RefCell, collections::HashMap, rc::Rc};
-    thread_local!(static DISTS: RefCell<HashMap<(usize, Vec<(Spot, u32)>, Chosen), Rc<Dist>>> = RefCell::new(HashMap::new()));
+fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std::rc::Rc<Known> {
+   use std::{cell::RefCell, collections::HashMap, rc::Rc};
+    thread_local!(static DISTS: RefCell<HashMap<(usize, Vec<(Spot, u32)>, Chosen), Rc<Known>>> = RefCell::new(HashMap::new()));
     crate::meter::register("relic odds (dists)", || DISTS.with(|c| drop(c.take())));
+    // most pools are not open yet: nothing pulled, nothing held
+    thread_local!(static EMPTY: RefCell<HashMap<usize, Rc<Known>>> = RefCell::new(HashMap::new()));
+    crate::meter::register("relic odds (empty)", || EMPTY.with(|c| drop(c.take())));
+    let bare = chosen.is_empty() && !pulls.iter().any(|x| x.0.pool == pool && x.1 > 0);
+    if bare { if let Some(d) = EMPTY.with(|c| c.borrow().get(&pool).cloned()) { return d; } }
     let mut here: Vec<(Spot, u32)> = pulls.iter().filter(|x| x.0.pool == pool && x.1 > 0).copied().collect();
     here.sort();
     let held: Chosen = chosen.iter().filter(|x| tables().relics[x.0].pool == Some(pool)).copied().collect();
     let key = (pool, here, held);
     if let Some(d) = DISTS.with(|c| c.borrow().get(&key).cloned()) { return d; }
-    let t = tables();
+   let t = tables();
     let p = &t.pools[pool];
     let mut d = Dist::zero(p);
     for q in 0..4 {
@@ -631,38 +792,41 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
         let top = cost[5] as usize;
         // relics of one quality differ only by element (the Elemental Badge aims at one)
         let mut spare = 0.0;
-        let mut kinds: Vec<(usize, std::rc::Rc<Vec<f64>>)> = vec![];
+        let stars = |up: &[f64], held: i32| {
+            // at least this many shards: each star, up to 5
+            let mut reach = [0.0; 6];
+            for k in 0..6 { reach[k] = (1.0 - up[(cost[k] - held).max(0) as usize]).clamp(0.0, 1.0); }
+            (reach[0], std::array::from_fn::<f64, 6, _>(|k| reach[k] - if k < 5 { reach[k + 1] } else { 0.0 }))
+        };
+        // per element: its odds, and the stars they give a relic of which nothing is held by name
+        let mut kinds: Vec<(usize, Rc<Odds>, (f64, [f64; 6]))> = Vec::with_capacity(5);
+        let of = |e: usize| p.by_q[q].iter().filter(|x| t.relics[p.relics[**x]].e == e).count() as f64;
         for l in &p.by_q[q] {
             let e = t.relics[p.relics[*l]].e;
-            if !kinds.iter().any(|k| k.0 == e) {
+            let at = match kinds.iter().position(|k| k.0 == e) { Some(k) => k, None => {
                 let mut parcels: Vec<(usize, f64)> = vec![];
                 for (s, n) in &key.1 {
                     if s.element.is_some_and(|x| x != e) { continue; }
-                    let among = p.by_q[q].iter().filter(|x| s.element.is_none_or(|e| t.relics[p.relics[**x]].e == e)).count() as f64;
+                    let among = s.element.map_or(p.by_q[q].len() as f64, of);
                     if s.badge >= t.badges.len() {          // bought: one whole relic of its colour
                         if BOUGHT[s.badge - t.badges.len()].1 == q { parcels.push((cost[0] as usize, *n as f64 / among)); }
                         continue;
                     }
-                    for (piece, dq, chance) in t.published[s.badge].iter().filter(|x| x.1 == q) {
-                        let count = t.badges[s.badge].draws.iter().find(|x| x.piece == *piece && x.q == *dq).map_or(1, |x| x.count);
-                        parcels.push(((if *piece { count } else { cost[0] * count }) as usize, *n as f64 * chance / among));
-                    }
+                    for (size, chance) in parcels_of(s.badge, q) { parcels.push((*size, *n as f64 * chance / among)); }
                 }
                 let g = odds_kept(q, &parcels, top);
                 let mean: f64 = parcels.iter().map(|(a, r)| *a as f64 * r).sum();
-                let kept: f64 = top as f64 - g.iter().enumerate().map(|(s, x)| (top - s) as f64 * x).sum::<f64>();
-                let same = p.by_q[q].iter().filter(|x| t.relics[p.relics[**x]].e == e).count() as f64;
-                spare += (mean - kept).max(0.0) * same;
-                kinds.push((e, g));
-            }
-            let g = &kinds.iter().find(|k| k.0 == e).unwrap().1;
+                let kept: f64 = top as f64 - g.short;
+                spare += (mean - kept).max(0.0) * of(e);
+                let plain = stars(&g.up_to, 0);
+                kinds.push((e, g, plain));
+                kinds.len() - 1
+            } };
             // shards held by name count on top of whatever the pulls bring
             let held = key.2.iter().find(|x| x.0 == p.relics[*l]).map_or(0, |x| x.1);
-            // at least this many shards: each star, up to 5
-            let mut reach = [0.0; 6];
-            for k in 0..6 { reach[k] = (1.0 - g[..(cost[k] - held).max(0) as usize].iter().sum::<f64>()).clamp(0.0, 1.0); }
-            for k in 0..6 { d.star[*l][k] = reach[k] - if k < 5 { reach[k + 1] } else { 0.0 }; }
-            d.owned += reach[0];
+            let (own, star) = if held == 0 { kinds[at].2 } else { stars(&kinds[at].1.up_to, held) };
+            d.star[*l][..6].copy_from_slice(&star);
+            d.owned += own;
         }
         // shards past 5 stars are dismantled for star 6 of a relic that has 5
         let full: f64 = p.by_q[q].iter().map(|l| d.star[*l][5]).sum();
@@ -674,14 +838,18 @@ fn plan_dist(pool: usize, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> std
     for (j, (_, local)) in p.sets.iter().enumerate() {
         for (s, need) in [0, STAR3, 6].into_iter().enumerate() { d.sets[j][s] = local.iter().map(|l| d.star[*l][need..].iter().sum::<f64>()).product(); }
     }
-    let d = Rc::new(d);
+    let d = Rc::new(Known { d, part: Default::default() });
+    if bare { EMPTY.with(|c| c.borrow_mut().insert(pool, d.clone())); }
     DISTS.with(|c| { let mut c = c.borrow_mut(); if c.len() >= HELD { c.clear(); } c.insert(key, d.clone()); });
     d
 }
+/// Are all these in badge pools? Then `Pools` can add them up.
+fn pooled(chosen: &[(usize, i32)]) -> bool { chosen.iter().all(|x| tables().relics[x.0].pool.is_some()) }
+fn plan_pools(pulls: &[(Spot, u32)], chosen: &[(usize, i32)], level: u32, weight: &[f64]) -> Pools { Pools::new((0..tables().pools.len()).map(|p| plan_dist(p, pulls, chosen)).collect(), level, weight) }
 fn plan_rules(level: u32, weight: &[f64]) -> Rules { Rules { slots: [[level.max(1); 4]; 5], sets: true, slotting: true, weight: weight.to_vec() } }
 fn plan_world<'a>(c: &'a Collection, pulls: &[(Spot, u32)], chosen: &[(usize, i32)]) -> World<'a> {
     let loose = (0..c.shards.len()).filter(|i| tables().relics[*i].pool.is_none() && c.star(*i).is_some()).collect();
-    World { c, dists: (0..tables().pools.len()).map(|p| (*plan_dist(p, pulls, chosen)).clone()).collect(), loose }
+    World { c, dists: (0..tables().pools.len()).map(|p| plan_dist(p, pulls, chosen).d.clone()).collect(), loose }
 }
 /// Relics held by name that no badge pool holds: they are only in the collection.
 fn plan_collection(chosen: &[(usize, i32)]) -> Collection {
@@ -691,6 +859,10 @@ fn plan_collection(chosen: &[(usize, i32)]) -> Collection {
 }
 /// Expected raw stats and relics owned after these pulls, all 20 slots at `level`.
 pub fn plan_stats(pulls: &[(Spot, u32)], chosen: &[(usize, i32)], level: u32, weight: &[f64]) -> (crate::battle::Stats, f64) {
+    if pooled(chosen) {
+        let w = plan_pools(pulls, chosen, level, weight);
+        return (tables().props.iter().cloned().zip(w.sum(weight, None)).filter(|x| x.1 > 0.0).collect(), w.dists.iter().map(|d| d.owned).sum());
+    }
     let c = plan_collection(chosen);
     let w = plan_world(&c, pulls, chosen);
     let x = sum(&w.stats(&plan_rules(level, weight)));
@@ -698,6 +870,16 @@ pub fn plan_stats(pulls: &[(Spot, u32)], chosen: &[(usize, i32)], level: u32, we
 }
 /// Where the next `n` pulls of a badge gain the most (per stat `weight`, looking `look` pulls ahead), given the pulls made.
 pub fn plan_choose(pulls: &[(Spot, u32)], chosen: &[(usize, i32)], badge: usize, n: u32, look: u32, pools: &[usize], level: u32, weight: &[f64]) -> Option<Spot> {
+    if pooled(chosen) {
+        let w = plan_pools(pulls, chosen, level, weight);
+        return spots(badge, pools).into_iter().map(|s| {
+            let had = pulls.iter().find(|x| x.0 == s).map_or(0, |x| x.1);
+            let mut then: Pulls = pulls.iter().filter(|x| x.0.pool == s.pool && x.0 != s).copied().collect();
+            then.push((s, had + n.max(look)));
+            let d = plan_dist(s.pool, &then, chosen);
+            (w.sum(weight, Some((s.pool, &d))).iter().zip(weight).map(|(a, b)| a * b).sum::<f64>(), s)
+        }).max_by(|a, b| a.0.total_cmp(&b.0)).map(|x| x.1);
+    }
     let c = plan_collection(chosen);
     let w = plan_world(&c, pulls, chosen);
     let r = plan_rules(level, weight);
@@ -705,7 +887,7 @@ pub fn plan_choose(pulls: &[(Spot, u32)], chosen: &[(usize, i32)], badge: usize,
         let mut then: Pulls = pulls.to_vec();
         put(&mut then, s, n.max(look));
         let d = plan_dist(s.pool, &then, chosen);
-        (sum(&w.stats_with(&r, Some((s.pool, &d)))).iter().zip(weight).map(|(a, b)| a * b).sum::<f64>(), s)
+        (sum(&w.stats_with(&r, Some((s.pool, &d.d)))).iter().zip(weight).map(|(a, b)| a * b).sum::<f64>(), s)
     }).max_by(|a, b| a.0.total_cmp(&b.0)).map(|x| x.1)
 }
 /// Chances of holding relic `i` at 0..6 stars after these pulls and picks (the rest: not held).
@@ -965,6 +1147,34 @@ mod tests {
             let sim = &simulate(s, &c, true, &streams(1, &luck, 1, 200_000, false, 5), &[], &[1], 5)[0];
             assert!((d.owned - sim.owned).abs() < 0.004, "{} {}", d.owned, sim.owned);
             assert!((new - if due == 9 { 1.0 } else { 0.06 }).abs() < 1e-9, "{new}");
+        }
+    }
+}
+
+#[cfg(test)]
+mod plan_pool_tests {
+    use super::*;
+    /// `Pools` gives what `World` gives, bit for bit, for many collections, levels and weights, with and without a changed pool.
+    #[test]
+    fn pools_add_up_like_the_world() {
+        let t = tables();
+        let mut r = Rng::new(7);
+        for round in 0..400 {
+            let mut pulls: Pulls = vec![];
+            let open: Vec<usize> = (0..1 + r.below(t.pools.len())).collect();
+            for _ in 0..r.below(12) { let b = r.below(t.badges.len()); let s = spots(b, &open); let s = s[r.below(s.len())]; put(&mut pulls, s, [1, 10, 100, 2000][r.below(4)] * (1 + r.below(9) as u32)); }
+            let weight: Vec<f64> = (0..t.props.len()).map(|_| if r.below(5) == 0 { 0.0 } else { r.unit() }).collect();
+            let level = 1 + r.below(30) as u32;
+            let c = plan_collection(&[]);
+            let (w, rules, p) = (plan_world(&c, &pulls, &[]), plan_rules(level, &weight), plan_pools(&pulls, &[], level, &weight));
+            let bits = |v: Vec<f64>| v.iter().map(|x| x.to_bits()).collect::<Vec<_>>();
+            assert_eq!(bits(sum(&w.stats(&rules))), bits(p.sum(&weight, None)), "round {round}");
+            for s in spots(r.below(t.badges.len()), &open) {
+                let mut then = pulls.clone();
+                put(&mut then, s, 100);
+                let d = plan_dist(s.pool, &then, &[]);
+                assert_eq!(bits(sum(&w.stats_with(&rules, Some((s.pool, &d.d))))), bits(p.sum(&weight, Some((s.pool, &d)))), "round {round} {s:?}");
+            }
         }
     }
 }

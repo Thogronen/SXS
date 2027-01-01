@@ -1,10 +1,50 @@
 """Events, Grand Treasure Hunt (with cross-week energy carryover), Daily Dungeons,
 Demon Battlefield, Crucible/Split Mirage, Side Islands, Bounties, Team Challenges, Demon King, and Arena."""
-import datetime, json, math, os, sqlite3
+import datetime, json, math, os, sqlite3, functools
 from ..frame import Ladder, Step, Use
-from ..tables import M, RANKS, SUB, ROOT, ARENA_TICKET, HUNT_ENERGY, ROLLA, AFFECTION_TOKEN, FRUIT_THROWN_TODAY, XP, amounts, first_rank, season_bounds
+from ..tables import M, RANKS, SUB, ROOT, ARENA_TICKET, HUNT_ENERGY, ROLLA, AFFECTION_TOKEN, FRUIT_THROWN_TODAY, XP, amounts, first_rank, rank_tier, season_bounds, trade
 from .region import FIRST, ORDER
 from .stamina import STAMINA_SPENT_TODAY
+
+
+@functools.cache
+def _ship_rows():
+    """{planet: {item: amount}}: what a layer of the spaceship maps pays once its planet is done: the pages of its story book,
+    its eggs (each of its kinds as likely) and the achievements for that many layers (TbMapGalaxyLayerInfo, TbMapGalaxyEggInfo)."""
+    out, path = {}, os.path.join(ROOT, "data", "sxs.db")
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        rules = {}
+        for rid, pct, ids, wts, cnts in db.execute("SELECT Id, Percent, IdList, WeightList, CountList FROM TbRewardRuleInfo"):
+            rules.setdefault(rid, []).append((float(pct or 0.0), json.loads(ids or "[]"), json.loads(wts or "[]"), json.loads(cnts or "[]")))
+
+        def pays(rule):
+            got = {}
+            for pct, ids, wts, cnts in rules[int(rule)]:
+                for i, w, n in zip(ids, wts, cnts):
+                    got[int(i)] = got.get(int(i), 0.0) + pct * float(w) / (float(sum(wts)) or 1.0) * float(n)
+            return got
+
+        eggs = {int(e): [int(x) for x in json.loads(r)] for e, r in db.execute("SELECT EggId, RuleIds FROM TbMapGalaxyEggInfo")}
+        done = {}
+        for group, need, reward in db.execute("SELECT GroupParams, CompleteParams, Reward FROM TbAchievementRawInfo WHERE AchievementType='MapGalaxyLayer'"):
+            number = lambda x: int(x.strip("{}").split(":")[1])
+            done[number(group), number(need)] = json.loads(reward)
+        for group, layer, planet, story, n, kinds in db.execute("SELECT MapGroupId, GalaxyLayer, PlantMapId, ReadStoryBookAward, CountEgg, EggRange FROM TbMapGalaxyLayerInfo"):
+            parts = [(x, 1.0) for x in map(pays, json.loads(story or "[]"))] + [(done.get((group, layer), {}), 1.0)]
+            kinds = json.loads(kinds or "[]")
+            parts += [(pays(x), float(n) / len(kinds)) for e in kinds for x in eggs[int(e)]]
+            for got, k in parts:
+                row = out.setdefault(int(planet), {})
+                for i, v in got.items():
+                    row[int(i)] = row.get(int(i), 0.0) + float(v) * k
+    finally:
+        db.close()
+    return out
+
+
+def _ship_layers():
+    return {planet: dict(got) for planet, got in _ship_rows().items() if got}
 
 
 def add(c, start):
@@ -82,10 +122,16 @@ def add(c, start):
                            for k in M["era_start"] if r["sub"].startswith(k)) for mp, dg in entry.items()}
         before = {mp: int(float(dg["runs"]) * max(0, min([c.first] + [d for d in opened.values() if d > opened[mp]]) - opened[mp]))
                   for mp, dg in entry.items() if FIRST[mp] < start.get("region", 0)}
-        # Each tier of an island, and its Hard version, costs the same run and pays the same materials. They open behind a
-        # Power, a level and a day of their own (free ladders). A tier's Mythic has a season level of its own; Hard pays more pieces.
+        # Each tier of an island, and its Hard version, costs the same run and pays the same materials. They open behind a level and a
+        # day of their own (free ladders) and ask a Power on every run, which nobody asks of a higher rank than the dungeon's
+        # (C: CombatRatingOrRankSuppressCondition, from TbGameSettings.SuppressUnlockRank on). The real fights ask more (year.dungeon_asks). A tier's Mythic has a season level of its own; Hard pays more pieces.
         opened_rank = lambda dg: int(M["era_start"].get(dg["rank"], 1)) + int(dg.get("days", 0))
+        with sqlite3.connect(f"file:{os.path.join(ROOT, 'data', 'sxs.db')}?mode=ro", uri=True) as db:
+            tier_of = dict(db.execute("select EntryMapClassId, Rank from TbDailyDungeonBattleInfo"))
+            suppress = first_rank(db.execute("select SuppressUnlockRank from TbGameSettings").fetchone()[0])
+        c.entry_power = {}
         for mp, own in entry.items():
+            past = max(i for i, r in enumerate(RANKS) if rank_tier(r["sub"]) == tier_of[mp]) + 1
             versions, worn, reach = [], [], ("region", FIRST[mp] + 1)
             for n, dg in enumerate(d for d in src["dungeons"] if int(d["map"]) == mp):
                 tier = mp + 100 * n
@@ -94,23 +140,33 @@ def add(c, start):
                     power, a_day = dg["hard"] if hard else (float(dg["rating"]), dg["per_day"])
                     name, needs = f"{tier} Hard" if hard else f"{tier}", [reach]
                     if float(power) > 0:
-                        c.ladders[f"gate {name}"] = Ladder(f"gate {name}", 0, [Step(needs=[reach, ("level", int(dg.get("level", 0)))], day=opened_rank(dg), power=float(power))], free=True)
+                        c.ladders[f"gate {name}"] = Ladder(f"gate {name}", 0, [Step(needs=[reach, ("level", int(dg.get("level", 0)))], day=opened_rank(dg))], free=True)
                         needs.append((f"gate {name}", 1))
                     # the rooms' ore and the pieces their monsters drop, melted; the Pact's bonuses: a piece one quality higher
                     # (a boss's Legendary becomes the dungeon's Mythic), the rating reward twice
                     got, up, mythic = dg["rooms"][int(hard)]
                     rating = float(a_day) / float(dg["per_day"])
-                    c.uses[f"dungeon run {name}"] = Use(f"Daily Dungeon {name}", cost={"DUNGEON_RUN": 1.0}, needs=needs,
-                                                        flat={f"DUNGEON_{tier}": rating, **amounts(got)},
+                    # what comes as shards is more of them than a whole piece breaks into; the whole ones are worn first
+                    shard = f"SHARD_{dg['shard']}"
+                    more = {shard: float(dg["extra"][int(hard)]) * a_run * rating}
+                    plus = lambda *ds: {i: sum(d.get(i, 0.0) for d in ds) for i in {k: None for d in ds for k in d}}
+                    c.uses[f"dungeon run {name}"] = Use(f"Daily Dungeon {name}", cost={"DUNGEON_RUN": 1.0}, needs=needs, power=float(power), outrank=max(past, suppress) if past < len(RANKS) else 0,
+                                                        flat={f"DUNGEON_{tier}": rating, **plus(amounts(got), more)},
                                                         pact={"ascend": ({}, {f"DUNGEON_{tier}": float(mythic) / a_run, **amounts(up)}),
-                                                              "twice": ({}, {f"DUNGEON_{tier}": rating})})
+                                                              "twice": ({}, {f"DUNGEON_{tier}": rating, **more})})
+                    c.entry_power[f"dungeon run {name}"] = float(power)
                     versions.append(f"dungeon run {name}")
                 wear = math.ceil(len(dg["pieces"]) / a_run)         # runs until every slot has its piece
                 c.ladders[f"dungeon_{tier}"] = Ladder(f"dungeon_{tier}", min(before.get(mp, 0), wear) if n == 0 else 0,
                                                       [Step(cost={f"DUNGEON_{tier}": 1.0}) for _ in range(wear)], block=5, strength=True)
                 worn.append(f"dungeon_{tier}")
-                # a piece that is not worn is melted
-                c.uses[f"dungeon melt {tier}"] = Use(f"Melt spare dungeon pieces ({tier})", cost={f"DUNGEON_{tier}": 1.0}, flat=amounts(own.get("melt", {}), a_run))
+                # a piece that is not worn is broken into shards of its set; those are melted, or sold while the Trading Post takes them
+                c.uses[f"dungeon melt {tier}"] = Use(f"Break spare dungeon pieces ({tier})", cost={f"DUNGEON_{tier}": 1.0}, flat={shard: float(dg["broken"]) * a_run})
+                c.uses[f"shard melt {dg['shard']}"] = Use(f"Melt {dg['shard']}", cost={shard: 1.0}, flat=amounts(dg["shard_pays"]))
+                offer = next((r for r in M.get("market", {}).get("items", []) if int(r[0]) == int(dg["shard"])), None)
+                if offer:
+                    price, when = trade(c, offer)
+                    c.uses[f"sell {dg['shard']}"] = Use(f"Sell {dg['shard']} (@{price:.0f}D gross)", cost={shard: 1.0}, flat={"TP_GROSS": price}, **when)
             c.versions.update({v: versions for v in versions})
             c.pools.update({w: worn for w in worn})
 
@@ -202,6 +258,7 @@ def add(c, start):
                 c.limit(f"Side island {_entry} opens day {open_day} ({rk}+{off}d) + finish reward", "TbMapWorldAloneInfo")
 
     # ---- What the side islands' areas pay once: open on their day, for the rank asked, at the Power for a quick clear
+    ship = _ship_layers()
     for r in M.get("side_areas", []):
         if r["sub"] not in SUB: raise ValueError(f"a side island's area asks for a rank the planner does not know: {r['sub']}")
         name, k = f"side areas {r['rank']}", RANKS[SUB[r["sub"]]]
@@ -211,6 +268,7 @@ def add(c, start):
             steps.append(Step(gives={}, needs=needs, day=day, power=r["power"]))
         got = amounts([(i, flat + scaled * k["mult"]) for i, flat, scaled in r["loot"]])
         got[XP] = got.get(XP, 0.0) + M["table_rules"]["object_xp"] * k["xpf"] * r["objs"]
+        for i, v in amounts(ship.pop(int(r["map"]), {})).items(): got[i] = got.get(i, 0.0) + v
         for i, v in got.items(): steps[-1].gives[i] = steps[-1].gives.get(i, 0.0) + v
     c.limit("Side islands' areas pay once: on their day, at their rank and the Power for a quick clear", "TbMapRegionInfo / map placements")
 
@@ -757,12 +815,13 @@ def add(c, start):
             db.close()
         if lb_rows:
             n_lv = len(c.ladders["level"].steps)
+            c.conquest = [min(max(15, 15 + int(n / len(lb_rows) * 245)), n_lv) for n in range(len(lb_rows))]
             for idx_lb, (_layer, rew_raw) in enumerate(lb_rows):
                 if not rew_raw:
                     continue
                 rew = json.loads(rew_raw)
                 # Spread first-pass layers monotonically across Lv 15..260 (exact table totals, zero double-count)
-                est_lv = min(max(15, 15 + int(idx_lb / max(len(lb_rows), 1) * 245)), n_lv)
+                est_lv = c.conquest[idx_lb]
                 for i, v in amounts(rew).items():
                     c.ladders["level"].steps[est_lv - 1].gives[i] = c.ladders["level"].steps[est_lv - 1].gives.get(i, 0.0) + v
             c.limit(f"Legion Boss HP-layer first-pass awards ({len(lb_rows)} layers)", "TbStagePartInfoLegionBoss")

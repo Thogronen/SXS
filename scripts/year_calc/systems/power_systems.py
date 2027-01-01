@@ -8,7 +8,8 @@ from ..tables import (
     GEM_LINES, GEM_COST, GEM_T1, PACT, INGREDIENTS, SEASONINGS, RECIPES, DISH_PTS, DISH_TIERS, amounts,
 )
 from .region import FIRST, ORDER
-from ..strength import guild_days
+from ..strength import GEM_LADDERS, guild_days
+from ..tables import first_rank, season_bounds
 
 
 def add(c, start):
@@ -34,47 +35,53 @@ def add(c, start):
             pxp = float(start["pet_xp"])
             start_pet = max(1, sum(1 for x in pet_exp[:top_pet + 1] if float(x) <= pxp) - 1)
         start_pet_gacha = max(0, int(real.get("pet_pulls", start.get("pet_pulls", 0))) // 10)
-        # TbRewardRuleInfo 20400 side-drops per 10 Fantomon Chest 6003 pulls:
-        # 50% x 3 Rare mats (5.0 each of 1530/1540/1550) + 16% x 1 Epic mat (1.6/3 each of 1531/1541/1551 = 2.1333 blue-eq)
-        gacha_tree_mats = amounts([
-            (1530, 5.0), (1540, 5.0), (1550, 5.0),
-            (1531, 1.6 / 3.0), (1541, 1.6 / 3.0), (1551, 1.6 / 3.0),
-        ])
+        # What else ten pulls give at the published odds: tree materials and Summon Crystals
+        roll, shop = M["pet_roll"], M["pet_shop"]
+        crystal = int(shop["coin"])
+        side = amounts([(int(i), 10.0 * float(n)) for i, n in roll["stuff"] if int(i) != crystal])
+        side[crystal] = 10.0 * sum(float(n) for i, n in roll["stuff"] if int(i) == crystal)
+        chest_open = [("level", int(roll["level"]))]
         c.ladders["pet"] = Ladder("pet", start_pet, steps, block=10, strength=True)
         size, end = blocks(10, 8000)
         c.ladders["pet_gacha"] = Ladder(
             "pet_gacha",
             min(start_pet_gacha, end),
-            [Step(cost={BOND_TRINKET: 10.0}, gives=dict(gacha_tree_mats)) for _ in range(end)],
+            [Step(cost={BOND_TRINKET: 10.0}, gives=dict(side), needs=chest_open) for _ in range(end)],
             block=size,
             strength=True,
         )
         # Legendary Fantomons bought as such (the Mysterious Merchant, economy.py)
         c.ladders["pet_copy"] = Ladder("pet_copy", 0, [Step(cost={"FANTOMON_LEG": 1.0}) for _ in range(50)], block=blocks(1, 50)[0], strength=True)
-        # Fantomon Ability Trees (M["standard_trees"]: 3 families 1530 Essence / 1540 Wool / 1550 Egg, 1 step = 10-level node)
+        # The Fantomon shop: a Legendary one or its shards once a week, Mythic ones of a kind each
+        bounds, mythic = season_bounds(), {}
+        for item, n, price, stock, share, quality, merge, pieces, season, day in shop["goods"]:
+            if quality == "Gold":                               # sold twice under two release stages: the later day counts
+                mythic[int(item)] = (float(price), max(mythic.get(int(item), (0, 1))[1], bounds.get(int(season), (10 ** 6,))[0] + int(day) - 1 if season else 1))
+                continue
+            what = {"FANTOMON_LEG": n * pieces / merge} if quality == "Orange" else amounts([(int(item), float(n))]) if not quality else {}
+            if what:                                            # Epic ones come with the first pulls
+                name = "crystal Legendary" if pieces == merge else f"crystal {item}"
+                c.uses[name] = Use(f"Summon Crystals: {name[8:]}", cost={crystal: float(price)}, flat=what, needs=chest_open, cap_weekly=float(stock))
+        for item, (price, day) in mythic.items():
+            c.uses[f"crystal {item}"] = Use(f"Summon Crystals: {M['items'].get(str(item), item)}", cost={crystal: price}, flat={"FANTOMON_MYT": 1.0}, needs=chest_open, cap_once=1.0, start_day=max(c.first, day))
+        c.ladders["pet_mythic"] = Ladder("pet_mythic", 0, [Step(cost={"FANTOMON_MYT": 1.0}) for _ in mythic], block=1, strength=True)
+        # Fantomon Ability Trees (M["standard_trees"]: 3 families 1530 Essence / 1540 Wool / 1550 Egg, 1 step = one node)
         std_trees = M.get("standard_trees", [])
         raw_start_trees = real.get("pet_tree_nodes", start.get("pet_tree_nodes")) or [0, 0, 0]
         for ti, t_rows in enumerate(std_trees[:3]):
             t_steps = []
-            for ni in range(0, len(t_rows), 10):
-                chunk = t_rows[ni:ni + 10]
-                c_pairs = []
-                max_rk = 0
-                for rk_s, cost_arr, _add in chunk:
-                    if rk_s and rk_s in SUB:
-                        max_rk = max(max_rk, SUB[rk_s])
-                    for j in range(0, len(cost_arr), 2):
-                        c_pairs.append((int(cost_arr[j]), float(cost_arr[j + 1])))
+            for rk_s, cost_arr, _add in t_rows:
+                c_pairs = [(int(cost_arr[j]), float(cost_arr[j + 1])) for j in range(0, len(cost_arr), 2)]
                 t_needs = [("level", 10)]
-                if max_rk > 0:
-                    t_needs.append(("rank", max_rk))
+                if rk_s in SUB and SUB[rk_s] > 0:
+                    t_needs.append(("rank", SUB[rk_s]))
                 t_steps.append(Step(cost=amounts(c_pairs), needs=t_needs))
             st_i = int(raw_start_trees[ti]) if ti < len(raw_start_trees) else 0
             c.ladders[f"pet_tree_{ti}"] = Ladder(
                 f"pet_tree_{ti}",
                 max(0, min(st_i, len(t_steps))),
                 t_steps,
-                block=10,
+                block=100,
                 strength=True,
             )
         c.limit("Fantomon level ladder (Basic Treats equiv, rank-capped)", "TbPetLevelInfo / TbSystemLevelLimitInfo")
@@ -98,20 +105,35 @@ def add(c, start):
             "TbNpcFriendshipLevelInfo / TbNpcUnlockItemInfo",
         )
 
-    # Vista Dispatch (Companion Adventures)
+    # Bond Odyssey: every stage is won once, from the day its season begins (T: TbFunctionLimitInfo NpcAdventure, the server's rank).
+    # A: a stage is won at its recommended Power. Ten stages are one step (ten tries a day; the achievements go by ten),
+    # the first is a step of its own: it opens the Vista Dispatch
+    rows, steps, bounds = M.get("odyssey", []), [], season_bounds()
+    for n, (season, rating, rank, _score, pays) in enumerate(rows):
+        if int(season) not in bounds:
+            break
+        if n < 2 or n % 10 == 0:
+            steps.append(Step(day=bounds[int(season)][0]))
+        steps[-1].power = float(rating)
+        for i, v in amounts([(i, flat + scaled * RANKS[SUB[rank]]["mult"]) for i, flat, scaled in pays]).items():
+            steps[-1].gives[i] = steps[-1].gives.get(i, 0.0) + v
+    c.ladders["odyssey"] = Ladder("odyssey", 0, steps, block=4, free=True)
+    c.limit(f"Bond Odyssey: {len(rows)} stages, each won once at its recommended Power", "TbNpcAdventureInfo / TbStageInfo")
+
+    # Vista Dispatch (Companion Adventures): open once the first stage of the Odyssey is won (T: TbFunctionLimitInfo NpcAdventureTravel)
     tr = M.get("travel", {})
     if tr and tr.get("trips", 0) > 0:
         trips = float(tr["trips"])
         base_item = int(tr.get("base_item", BASIC_TREATS))
         base_cnt = float(tr.get("base_count", 0.0)) * trips
         for i, v in amounts([(base_item, base_cnt)]).items():
-            c.income(i, v, ("level", 40))
+            c.income(i, v, ("odyssey", 1))
         for q in tr.get("qualities", []):
             share = float(q.get("share", 0.0)) * trips
             chance = float(q.get("chance", 0.0))
             for item, cnt in q.get("items", []):
                 for i, v in amounts([(int(item), float(cnt) * share * chance)]).items():
-                    c.income(i, v, ("level", 40))
+                    c.income(i, v, ("odyssey", 1))
         c.limit("Companion Vista Dispatch expected daily yields", "TbNpcAdventureInfo")
 
     # ---- Classes: badges come with the prayers and buy levels, the next class needs its levels and its tutor (classes.rs)
@@ -151,19 +173,26 @@ def add(c, start):
                 else:
                     c.income(i, v, ("level", gem_lv))
         c.flow_factor[GEM_T1] = lambda lv: 1.0 + PACT["gems"][int(lv.get("astral", 0))]
-        # Each gem tier costs the exact marginal Tier-1 merge cost across 1 socket set (up to 8 active gem lines)
-        n_lines = min(8, len(GEM_LINES))
-        max_tier = min(8, len(GEM_COST), max(len(ln.get("tiers", [])) for ln in GEM_LINES))
-        steps = []
-        for t in range(1, max_tier + 1):
-            prev_c = GEM_COST[t - 2] if t >= 2 else 0.0
-            delta_t1 = max(1.0, (GEM_COST[t - 1] - prev_c) * n_lines)
-            steps.append(Step(cost={GEM_T1: delta_t1}, needs=[("level", gem_lv)]))
-        start_gem = max(0, min(int(real.get("gem_tier", start.get("gem_tier", 0))), len(steps)))
-        c.ladders["gem"] = Ladder("gem", start_gem, steps, block=1, strength=True)
+        # One ladder per gem a piece can hold: the first gem of all five pieces, the second, ... A step is one gem one tier higher, at
+        # the tier 1 gems its merge takes on average. Season by season a piece holds more (T: InlayGemCount); the gear level each
+        # socket asks for is checked by the engine (strength.rs `gem_stats`), which also says which kind goes where
+        high = min(int(t) for t, high in M["gems"]["high_merge"] if high)       # from this tier on the merge has a rank of its own
+        pieces = len({slot for slot, _lv in M["gems"]["sockets"]})
+        bounds, holds = season_bounds(), {int(s["season"]): int(s["gems"]) for s in M["season_config"]}
+        worth = len(GEM_LINES) * GEM_COST[int(real.get("gem_tier", start.get("gem_tier", 0))) - 1] if int(real.get("gem_tier", start.get("gem_tier", 0))) > 0 else 0.0
+        for k, name in enumerate(GEM_LADDERS, 1):
+            opens = min((bounds[n][0] for n, g in holds.items() if n in bounds and g >= k), default=None)
+            steps, had = [], 0
+            for t in range(1, min(len(GEM_COST), len(GEM_LINES[0]["tiers"])) + 1):
+                price = GEM_COST[t - 1] - (GEM_COST[t - 2] if t > 1 else 0.0)
+                for _piece in range(pieces):
+                    steps.append(Step(cost={GEM_T1: price}, needs=[("level", gem_lv)] + ([("rank", first_rank(M["gems"]["high_rank"]))] if t >= high else []), day=opens or 10 ** 6))
+                    if worth >= price - 1e-9 and had == len(steps) - 1 and t <= int(real.get("gem_tier", start.get("gem_tier", 0))):
+                        worth, had = worth - price, len(steps)
+            c.ladders[name] = Ladder(name, had, steps, block=pieces, strength=True)
         c.limit(
-            f"Gems use real merge-costed Tier-1 economy (TbGemMergeInfo, {n_lines} lines) funded by Joint Strike + Team Challenge gem boxes",
-            "TbGemInfo / TbGemMergeInfo / TbTeamChallengeAwardInfo",
+            "Gems: every socket by itself, at what the merges take on average",
+            "TbGemInfo / TbGemMergeInfo / TbEquipInlaySiteInfo / TbAstrologicalSeasonConfig",
         )
 
     # ---- Cooking (real recipes from commissions/Shop 58/Auction, General Shop Rolla seasonings,
@@ -353,5 +382,15 @@ def add(c, start):
     plot_helps = float(c.config.get("plot_helps_per_day", 0.0))
     if plot_helps > 0:
         c.income(3, plot_helps * 1.0, ("level", 15))  # Affection Token (3): 1 per help (AF032)
+
+    # ---- Affection Prayers. A: user, 2027-01-01: the week's most tokens come in, so much a day
+    love = M.get("affection")
+    if love:
+        gate = ("rank", next(i for i, r in enumerate(RANKS) if r["sub"] == love["rank"]))
+        token = int(love["token"])
+        c.income(token, float(love["week"]) / 7.0, gate)
+        c.uses["affection prayer"] = Use("Affection Prayer", cost={token: float(love["cost"])}, flat=amounts([(i, v) for i, v, grows in love["gives"] if not grows]),
+                                         scaled=amounts([(i, v) for i, v, grows in love["gives"] if grows]), needs=[gate])
+        c.limit("Affection Prayers: 1,000 tokens a week, 25 a prayer", "TbGameSettings.FriendCoinWeeklyLimit / TbGachaInfo / TbChestInfo 6001")
 
     c.limit(f"Guild work/free donate/boss (2x/day)/war (bracket={rank_bracket})", "TbLegionDonateInfo / TbGameSettings / TbLegionFightResultAwardInfo")

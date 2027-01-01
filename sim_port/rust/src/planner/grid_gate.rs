@@ -9,7 +9,7 @@ use super::model::{model, Model as PModel};
 use crate::battle::Stats;
 use crate::json::{parse, Json};
 use crate::royale::Data;
-use crate::rules_engine::{duel_stage, run_duel, run_fight_full, suit4_stats, Duelist, Model as RModel, RankSpec, Scratch, DUEL_GAP};
+use crate::rules_engine::{duel_stage, run_duel, run_fight_full, run_party_from, Seat, suit4_stats, Duelist, Model as RModel, RankSpec, Scratch, DUEL_GAP};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -38,12 +38,23 @@ fn read(path: &str) -> Json {
 }
 
 impl Pack {
-    fn file(&self, path: String) -> Rc<Json> { self.files.borrow_mut().entry(path).or_insert_with_key(|p| Rc::new(read(p))).clone() }
+    fn file(&self, path: String) -> Rc<Json> {
+        self.files.borrow_mut().entry(path).or_insert_with_key(|p| Rc::new(if p.contains("/rows_") { rows(read(p)) } else if p.contains("/stages_") { read(p).share(2) } else { read(p) })).clone()
+    }
+}
+
+/// Skill rows with their fields shared; the rows themselves are changed for each build (rules_engine::rank_overlay).
+fn rows(of: Json) -> Json {
+    let Json::Obj(v) = of else { return of };
+    Json::Obj(v.into_iter().map(|(k, x)| match x {
+        Json::Obj(rows) if k == "skills" || k == "charms" => (k, Json::Obj(rows.into_iter().map(|(id, r)| (id, r.share(3))).collect())),
+        x => (k, Json::Shared(std::sync::Arc::new(x))),
+    }).collect())
 }
 
 fn with_pack<T>(f: impl FnOnce(&Pack) -> T) -> T {
     thread_local!(static PACK: Pack = Pack {
-        sim: read("planner_fights/sim.json"), rules: read("planner_fights/rules.json"), floors: read("planner_fights/floors.json"), files: RefCell::new(HashMap::new()),
+        sim: read("planner_fights/sim.json").share(1), rules: read("planner_fights/rules.json").share(3), floors: read("planner_fights/floors.json").share(2), files: RefCell::new(HashMap::new()),
     });
     PACK.with(f)
 }
@@ -186,7 +197,7 @@ fn rules_for(p: &Pack, rows: &Json, b: &Build, load: &Loadout, stage: Option<(&J
     let own = group.get("1").i().to_string();
     let mut first = vec![(slot.clone(), r.get("first").get(&own).get(&slot).clone())];
     if pet != slot { first.push((pet, r.get("first").get(&own).get(&b.pet_lv.max(1).to_string()).clone())); }
-    let mut monsters = Json::Obj(vec![]);
+    let (mut monsters, mut falloff) = (Json::Obj(vec![]), Json::Obj(vec![]));
     if let Some((st, msub)) = stage {
         // the engine reads the monsters' flat part on "1801" at the stage's level: give it their own rank's curve
         let lv = st.get("level").i().to_string();
@@ -195,24 +206,140 @@ fn rules_for(p: &Pack, rows: &Json, b: &Build, load: &Loadout, stage: Option<(&J
         let mut ids: Vec<String> = vec![];
         for k in st.get("kinds").arr() {
             let (mid, g) = k.get("name").s()[1..].split_once('_').expect("monster_variant");
-            if let Some(x) = pm.groups.get(&(mid.parse().unwrap(), g.parse().unwrap())) { ids.extend(x.skills.iter().map(|i| i.to_string())); }
+            if r.has("kind_skills") { ids.extend(r.get("kind_skills").get(k.get("name").s()).arr().iter().map(|i| i.i().to_string())); }
+            else if let Some(x) = pm.groups.get(&(mid.parse().unwrap(), g.parse().unwrap())) { ids.extend(x.skills.iter().map(|i| i.to_string())); }
             let brk = r.get("monster_resil").get(k.get("name").s()).get("self_skill");
             if !brk.is_null() { ids.push(brk.i().to_string()); }
         }
         ids.sort();
         ids.dedup();
         monsters = keep(r.get("monster_skills"), &ids);
+        falloff = keep(r.get("pow_table_m"), &ids);
     }
     curves.push(("1801".into(), Json::Obj(first)));
     let names = |v: &[(String, i32)]| v.iter().map(|x| x.0.clone()).collect::<Vec<_>>();
-    let skip = ["curves", "flat", "first", "group", "kits", "first_rank", "monster_skills", "pow_table", "pet"];
+    let skip = ["curves", "flat", "first", "group", "kits", "first_rank", "monster_skills", "kind_skills", "pow_table", "pow_table_m", "pet"];
     let shared = Json::Obj(r.obj().iter().filter(|(k, _)| !skip.contains(&k.as_str())).cloned().collect());
     with(&shared, vec![
         ("slot_level", num(b.slot.max(1) as f64)), ("sub_rank", Json::Str(sub.into())), ("char_rank", rows.get("char_rank").clone()), ("group_curve", group.clone()),
         ("curves", Json::Obj(curves)), ("skills", keep(rows.get("skills"), &names(&load.ranks))), ("charms", keep(rows.get("charms"), &names(&load.charm_ranks))),
-        ("units", rows.get("units").clone()), ("monster_skills", monsters), ("pow_table", keep(r.get("pow_table"), &names(&load.ranks))),
+        ("units", rows.get("units").clone()), ("monster_skills", monsters), ("pow_table_m", falloff), ("pow_table", keep(r.get("pow_table"), &names(&load.ranks))),
         ("pet", with(r.get("pet"), vec![("level", num(b.pet_lv.max(1) as f64)), ("slot_level", num(b.pet_lv.max(1) as f64))])),
     ])
+}
+
+/// What the Daily Dungeons add to the pack: their rooms and routes, and the shared rules with the rows of their own monsters.
+struct Dungeons { rooms: Json, pack: Pack }
+
+fn with_dungeons<T>(f: impl FnOnce(&Dungeons) -> T) -> T {
+    thread_local!(static D: Dungeons = with_pack(|p| {
+        let d = read("planner_fights/dungeons.json").share(3);
+        let own = ["monster_elem", "monster_resil", "monster_skills", "kind_skills"].map(|k| (k, d.get(k).clone())).to_vec();
+        Dungeons { pack: Pack { sim: p.sim.clone(), rules: with(&p.rules, own), floors: d.get("floors").clone(), files: RefCell::new(HashMap::new()) }, rooms: d }
+    }));
+    D.with(f)
+}
+
+/// How a Daily Dungeon goes for a team: you and the others, each as strong (user's rule) and by themselves of another class (assumed).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct DungeonEval { pub cleared: f64, pub hp_left: f64, pub rooms: f64 }
+
+/// The rooms of a run as the game picks them by itself (C: DailyDungeonMapGroupInfoParser.TryGetNextStageId, FindBestRoom): the campfire
+/// when the team is at `bonfire_below` of its HP or less, else the way with the most bosses, then elites, then ordinary monsters.
+fn next_room(d: &Json, room: i64, hp: f64) -> Option<i64> {
+    fn tiers(d: &Json, room: i64) -> [i32; 4] {
+        let r = d.get("rooms").get(&room.to_string());
+        let mut best = r.get("next").arr().iter().map(|x| tiers(d, x.i() as i64)).max().unwrap_or_default();
+        if let Some(i) = ["FinalBoss", "Boss", "EliteMonster", "NormalMonster"].iter().position(|t| *t == r.get("type").s()) { best[i] += 1; }
+        best
+    }
+    let r = d.get("rooms").get(&room.to_string());
+    if r.get("type").s() == "FinalBoss" { return None; }
+    let next: Vec<i64> = r.get("next").arr().iter().map(|x| x.i() as i64).collect();
+    let fire = next.iter().find(|x| hp <= d.get("bonfire_below").f() && d.get("rooms").get(&x.to_string()).get("type").s() == "Bonfire");
+    if let Some(&x) = fire { return Some(x); }
+    let mut best: Option<(i64, [i32; 4])> = None;
+    for x in next { let t = tiers(d, x); if best.is_none_or(|b| t > b.1) { best = Some((x, t)); } }
+    best.map(|b| b.0)
+}
+
+/// Dungeon `run` ("<island + 100 x tier>", with " Hard" for the Hard run) played whole, `runs` times: every room of the way won one after the
+/// other, HP carried along (a player who falls stays down until a campfire, which heals everyone: assumed). `decide`: as in `play`.
+/// Hard has Normal's rooms and monsters in the tables, and recorded Normal runs show no factor for the Power gap: none is used (Hard: assumed).
+fn play_dungeon(d: &Dungeons, run: &str, team: &[(&Build, &Stats)], want: &str, runs: u32, decide: bool) -> DungeonEval {
+    let p = &d.pack;
+    let who: Vec<_> = team.iter().map(|&(b, stats)| {
+        let rows = p.file(format!("planner_fights/rows_{}.json", sub_of(b)));
+        let load = loadout(p, &rows, b, want);
+        (b, stats, rows, load)
+    }).collect();
+    let offsets: Vec<(i32, i32)> = p.rules.get("team_pos").arr().iter().map(|v| (v.arr()[0].i(), v.arr()[1].i())).collect();
+    let b = team[0].0;
+    let pet = b.level >= 10 && b.pet_lv > 0 && b.pets.is_none_or(|x| x.iter().sum::<f64>() >= 1.0);
+    let mut built: HashMap<i64, (Vec<RModel>, i32)> = HashMap::new();
+    let mut sc = Scratch::new();
+    let (mut wins, mut left, mut rooms) = (0u32, 0.0, 0.0);
+    let start = d.rooms.get("runs").get(run).get("start").i() as i64;
+    for i in 0..runs.max(1) {
+        let mut hp: Option<Vec<f64>> = None;          // none: everyone is at full HP
+        let mut share = 1.0;
+        let mut room = Some(start);
+        while let Some(at) = room {
+            let r = d.rooms.get("rooms").get(&at.to_string());
+            if r.get("type").s() == "Bonfire" { hp = None; share = 1.0; }
+            let sid = r.get("stage").i().to_string();
+            let st = d.rooms.get("stages").get(&sid);
+            if !st.is_null() {
+                let (rms, limit) = built.entry(at).or_insert_with(|| {
+                    let spots: Vec<(i32, i32, i32)> = st.get("spots").arr().iter().map(|s| { let v = s.arr(); (v[0].i(), v[1].i(), v[2].i()) }).collect();
+                    let mut ids: Vec<i32> = spots.iter().map(|s| s.0).collect();
+                    ids.extend(st.get("summons").obj().iter().map(|x| x.0.parse::<i32>().unwrap()));
+                    let behaviour = p.file(format!("royale_pve/g{}.json", st.get("group").i()));
+                    let rms = who.iter().map(|(b, stats, rows, load)| {
+                        let mut rm = character(p, b, stats, load, rows, Some(("fight", st, st.get("sub").s())));
+                        rm.use_arena_monsters("fight", Data::of(&behaviour, Some(&ids)), &spots).unwrap_or_else(|e| panic!("{e}"));
+                        rm
+                    }).collect();
+                    (rms, if st.get("limit").i() > 0 { st.get("limit").i() } else { NO_LIMIT })
+                });
+                let seats: Vec<Seat> = rms.iter().zip(&who).map(|(m, w)| Seat { m, order: &w.3.order, charms: &w.3.charms }).collect();
+                let got = run_party_from(&seats, &mut sc, &offsets, rms[0].stage_ix["fight"], 100 + i, *limit, hp.as_deref(), pet).unwrap_or_else(|e| panic!("dungeon {run}, room {at}: {e}"));
+                share = got.members.iter().map(|m| m.hp).sum::<f64>() / got.members.iter().map(|m| m.max_hp).sum::<f64>().max(1.0);
+                hp = Some(got.members.iter().map(|m| m.hp).collect());
+                if !got.cleared || share <= 0.0 { share = 0.0; break; }
+            }
+            rooms += 1.0;
+            room = next_room(&d.rooms, at, share);
+        }
+        if room.is_none() { wins += 1; }
+        left += share;
+        if decide && (2 * wins >= runs.max(1) || 2 * (i + 1 - wins) > runs.max(1)) { break; }
+    }
+    let n = runs.max(1) as f64;
+    DungeonEval { cleared: wins as f64 / n, hp_left: left / n, rooms: rooms / n }
+}
+
+/// The team with each worn-set choice: the player's sets, with every other player on their own set of the same number.
+fn team_stats(team: &[Build]) -> Vec<Vec<Stats>> {
+    let all: Vec<Vec<Stats>> = team.iter().map(fight_stats).collect();
+    (0..all[0].len()).map(|i| all.iter().map(|s| s[i.min(s.len() - 1)].clone()).collect()).collect()
+}
+
+/// The dungeon with the worn sets and Technique sets that do best in it. `team`: you first.
+pub fn eval_dungeon(team: &[Build], run: &str, runs: u32) -> DungeonEval {
+    with_dungeons(|d| {
+        let mut best = DungeonEval::default();
+        for stats in team_stats(team) { for want in ["packs", "boss"] {
+            let got = play_dungeon(d, run, &team.iter().zip(&stats).collect::<Vec<_>>(), want, runs, false);
+            if (got.cleared, got.hp_left, got.rooms) > (best.cleared, best.hp_left, best.rooms) { best = got; }
+        } }
+        best
+    })
+}
+
+/// Is this dungeon cleared in at least half of the tries? What `eval_dungeon` says, sooner.
+pub fn dungeon_won(team: &[Build], run: &str, runs: u32) -> bool {
+    with_dungeons(|d| team_stats(team).iter().any(|s| ["packs", "boss"].iter().any(|w| play_dungeon(d, run, &team.iter().zip(s).collect::<Vec<_>>(), w, runs, true).cleared >= 0.5)))
 }
 
 /// A build as a character of the engine, with its monsters when a stage is given.
@@ -233,8 +360,9 @@ fn character(p: &Pack, b: &Build, stats: &Stats, load: &Loadout, rows: &Json, st
     RModel::build_json(sim, rules_for(p, rows, b, load, stage.map(|(_, st, sub)| (st, sub))), Some(&spec))
 }
 
-/// One fight `fights` times, with the set `want`.
-fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, sup: (f64, f64), fantasia_mult: f64, fights: u32) -> GridEval {
+/// One fight `fights` times, with the set `want`. `decide`: only until it is sure whether half of them are won; then the win rate is
+/// at least a half or below it as it would be in the end, and the other numbers mean nothing.
+fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, sup: (f64, f64), fantasia_mult: f64, fights: u32, decide: bool) -> GridEval {
     let rows = p.file(format!("planner_fights/rows_{}.json", sub_of(b)));
     let load = loadout(p, &rows, b, want);
     let behaviour = p.file(format!("royale_pve/g{}.json", st.get("group").i()));
@@ -274,6 +402,7 @@ fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, s
         }
         if won { wins += 1; }
         left += (hp / max_hp).clamp(0.0, 1.0);
+        if decide && (2 * wins >= fights.max(1) || 2 * (i + 1 - wins) > fights.max(1)) { break; }
     }
     let n = fights.max(1) as f64;
     GridEval { win_rate: wins as f64 / n, ehp: analytical_ehp(stats, mon_atk), dps: dealt / turns.max(1.0), avg_turns: turns / n, hp_left_ratio: left / n }
@@ -281,6 +410,28 @@ fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, s
 
 /// The fight with these stats; a fight not won every time is tried with the class's other set too, and the better one counts.
 fn eval_with_stats(stats: &Stats, b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, fantasia_mult: f64, fights: u32) -> GridEval {
+    with_sets(b, sid, mlevel, msub, rcmd, |p, st, sup, sets| {
+        let mut best = play(p, st, b, stats, sets[0], msub, sup, fantasia_mult, fights, false);
+        if best.win_rate < 1.0 {
+            let other = play(p, st, b, stats, sets[1], msub, sup, fantasia_mult, fights, false);
+            if (other.win_rate, other.hp_left_ratio) > (best.win_rate, best.hp_left_ratio) { best = other; }
+        }
+        best
+    })
+}
+
+/// Whether `eval_with_stats` would give a win rate of at least a half for any of these stats, without playing on once that is sure.
+fn wins_half(all: &[Stats], b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, fights: u32) -> bool {
+    with_sets(b, sid, mlevel, msub, rcmd, |p, st, sup, sets| all.iter().any(|s| sets.iter().any(|w| play(p, st, b, s, w, msub, sup, 1.0, fights, true).win_rate >= 0.5)))
+}
+
+/// Is this area fight won in at least half of the tries? What `eval_pve_stage` says, sooner.
+pub fn pve_won(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, fights: u32) -> bool {
+    wins_half(&fight_stats(b), b, sid, mlevel, msub, rcmd, fights)
+}
+
+/// The fight's stage, what the gap to its recommended Power does, and the class's sets in the order they are tried.
+fn with_sets<T>(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, f: impl FnOnce(&Pack, &Json, (f64, f64), [&str; 2]) -> T) -> T {
     with_pack(|p| {
         let key = format!("{sid}@{}@{msub}", mlevel as i64);
         let file = islands(sid).into_iter().map(|m| p.file(format!("planner_fights/stages_{m}.json"))).find(|f| f.has(&key))
@@ -288,12 +439,7 @@ fn eval_with_stats(stats: &Stats, b: &Build, sid: i64, mlevel: f64, msub: &str, 
         let st = file.get(&key);
         let sup = gap_suppression(b, rcmd, mlevel + model().stages.get(&sid).map_or(0.0, |s| s.add), msub);
         let sets = if st.get("units").arr().len() == 1 { ["boss", "packs"] } else { ["packs", "boss"] };
-        let mut best = play(p, st, b, stats, sets[0], msub, sup, fantasia_mult, fights);
-        if best.win_rate < 1.0 {
-            let other = play(p, st, b, stats, sets[1], msub, sup, fantasia_mult, fights);
-            if (other.win_rate, other.hp_left_ratio) > (best.win_rate, best.hp_left_ratio) { best = other; }
-        }
-        best
+        f(p, st, sup, sets)
     })
 }
 
@@ -345,7 +491,7 @@ pub fn eval_pve_stage(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, f
 /// For a fight won less than half the time: how much larger the four main stats have to be (1 to 4) to win half of them.
 pub fn required_power_mult(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64) -> f64 {
     let all = fight_stats(b);
-    let wins = |k: f64| all.iter().any(|s| eval_with_stats(&scale_stats(s, k), b, sid, mlevel, msub, rcmd, 1.0, 4).win_rate >= 0.5);
+    let wins = |k: f64| wins_half(&all.iter().map(|s| scale_stats(s, k)).collect::<Vec<_>>(), b, sid, mlevel, msub, rcmd, 4);
     if wins(1.0) { return 1.0; }
     let (mut lo, mut hi) = (1.0f64, 4.0f64);
     for _ in 0..6 {
@@ -405,6 +551,26 @@ pub fn eval_pve_cached(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The short way to a yes or no says the same as the whole number of tries.
+    #[test]
+    fn won_or_not_is_the_same_sooner() {
+        let m = model();
+        let (mut yes, mut no) = (0, 0);
+        for r in m.regions.iter().filter(|r| r.rcmd > 0.0).step_by(23) {
+            let idx = m.ranks.iter().position(|x| x.sub == r.sub).unwrap();
+            for (lv, up) in [(0.8, 0.5), (1.0, 1.0), (1.0, 1.6)] {
+                let level = (r.level * lv).max(1.0) as u32;
+                let b = Build { idx, level, slot: (level as f64 * up) as u32, up: (level as f64 * up).min(200.0) as u32, ..Build::default() };
+                for f in r.fights.iter().take(2) {
+                    let whole = eval_pve_stage(&b, f.sid, r.level, &r.sub, r.rcmd, 1.0, 6).win_rate >= 0.5;
+                    assert_eq!(whole, pve_won(&b, f.sid, r.level, &r.sub, r.rcmd, 6), "fight {} at level {level}", f.sid);
+                    if whole { yes += 1 } else { no += 1 }
+                }
+            }
+        }
+        assert!(yes > 5 && no > 5, "{yes} won, {no} lost");
+    }
 
     /// Every fight of every area can be set up: monsters, their behaviour, the floor and this rank's skill rows are there.
     #[test]

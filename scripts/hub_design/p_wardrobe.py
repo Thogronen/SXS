@@ -1,7 +1,7 @@
 """The wardrobe: make your own character. Three layouts of the same working page. A: on a stage, pieces beside it. B: a line-up of yourself, each in the next piece. C: inside your profile, where the gear was.
 Data and layers: wardrobe_data.py. Backdrops, the shirt icon and the piece icons are the game's own (extract_wardrobe_art.py). Owned pieces and saved looks are examples."""
 import json, os
-import core
+import core, strips
 from core import SPRITES
 from rigcut import live, txt
 from p_one import url
@@ -56,7 +56,7 @@ CSS = """
 .you{position:absolute;width:450px;height:585px;transform-origin:50% 549px}.you:before,.lf:before{content:"";position:absolute;left:125px;top:530px;width:200px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(24,16,40,.5),transparent)}
 .you .fin{transform-origin:50% 549px}
 .fig{position:relative;display:block;overflow:hidden}.fig.full .fin{left:50%;top:50%;transform:scale(var(--k)) translate(-225px,-318px)}.fig.bust .fin{left:50%;top:60%;transform:scale(var(--k)) translate(var(--hx),var(--hy))}
-.pc,.sp2{position:relative;display:flex;align-items:center;justify-content:center}.ico{display:block;background-image:url(@ICONS);background-size:@ICZ}
+.pc,.sp2{position:relative;display:flex;align-items:center;justify-content:center}.ico{display:block}
 .fig.near .fin{top:40%;transform:scale(calc(var(--k)*2.1)) translate(var(--hx),var(--hy))}.lk .fig.bust .fin{top:54%}
 .hnt{margin-left:10px;font-weight:700;color:var(--mu,inherit);opacity:.85}.sl.hidden .pc,.sl.hidden .fig,.sl.hidden .ico{opacity:.35}
 .wx.C .sl:not(.on){background:#2c2e2fee}.dk .wx.C .sl:not(.on){background:#242927ee}
@@ -106,15 +106,15 @@ CSS = """
 
 def board(lay, th='', room=True, start=''):
     s = 'D' if th else 'L'; css = CSS
-    v = {'@SHIRT': url('wd_shirt.png'), '@ICONS': url('wd_icons.webp'), '@ICZ': f"{J['icons'][0] * 100}% {J['icons'][1] * 100}%", '@ME': url(f'wd_me_{s}.jpg'), '@SHEETS': ''.join(f'.w{k}{{background-image:url({url(f[0])});background-size:{f[1]}px {f[2]}px}}' for k, f in J['sheets'].items()) + ''.join(f'.wg{w}{{background-image:url({url(f"wd_back_{w}.webp")})}}.ws{w}{{background-image:url({url(f"wd_still_{w}.webp")})}}' for w in J['wings'])}
+    v = {'@SHIRT': url('wd_shirt.png'), '@ME': url(f'wd_me_{s}.jpg'), '@SHEETS': ''.join(f'.w{k}{{background-image:url({url(f[0])});background-size:{f[1]}px {f[2]}px}}' for k, f in J['sheets'].items()) + ''.join(f'.ws{w}{{background-image:url({url(f"wd_still_{w}.webp")})}}' for w in J['wings'])}
     for b in ('garden', 'carpet', 'picnic', 'blossom', 'hall', 'snow', 'stage'): v['@' + b] = url(f'wd_bg_{b}.jpg')
     for k in sorted(v, key=len, reverse=True): css = css.replace(k, v[k])
     css = css.replace('F1', F1).replace('F2', F2)
     body = {'A': A, 'B': B.replace('{{stgB}}', 'bhall' if th else 'bcarpet'), 'C': C}[lay]
     body = body.replace('@BACK', '#')      # links.json
-    data = {k: J[k] for k in ('m', 'f', 'msets', 'fsets', 'icons')}
+    data = {k: J[k] for k in ('m', 'f', 'msets', 'fsets')}; u, per = strips.cut('wd_icons.webp', J['icons'][1], 2); data['icons'] = [u, J['icons'][0], per]
     js = JS.replace('@DATA', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('@LAY', lay).replace('@NIGHT', str(bool(th)).lower()).replace('@BG', '3' if th else '0').replace('@ROOM', str(room).lower()).replace(', @START', ', ' + start if start else '')
-    return f'<style>{css}</style><div class="R {th}" style="width:1440px;height:900px;min-height:0">{body}</div><!--SCRIPT-->' + live() + txt('stage.js') + 'const LIVEID = ' + txt('live_ids.json') + ';\n' + js.strip()
+    return f'<style>{css}</style><div class="R {th}" style="width:1440px;height:900px;min-height:0">{body}</div><!--SCRIPT-->' + strips.JS + live() + txt('stage.js') + 'const LIVEID = ' + txt('live_ids.json') + ';\n' + js.strip()
 
 
 PJS = """

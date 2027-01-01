@@ -6,6 +6,7 @@ Image used: the full-canvas Texture2D (untrimmed, as laid out in a UI slot), Spr
   pet_head: ItemIcon/GameHeadIcon/Pet/G_<adult FightEntityClassId> (round-ish head; adult stage only; link inferred from matching numbers).
   partner: TbNpcInfo.Icon (square list avatar), FigureImage (full-body) where Icon is empty. MapExploreBoss rows are skipped.
 Bundles are found by the asset's directory name (the manifest's bundle_id does not index the bundle list reliably)."""
+import game_files
 import sys, os, re, csv, json, zipfile, sqlite3, hashlib, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -13,11 +14,11 @@ import yoo_manifest, UnityPy
 from PIL import Image, ImageDraw
 
 args = sys.argv[1:]
-apk = args[0] if args else os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')
-man = args[1] if len(args) > 1 else os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+apk = args[0] if args else None
+man = args[1] if len(args) > 1 else game_files.MAN
 out = args[2] if len(args) > 2 else os.path.join(ROOT, 'data', 'icons')
 
-db = sqlite3.connect(os.path.join(ROOT, 'data', 'sxs.db'))
+db = sqlite3.connect(game_files.DB)
 q = lambda s: db.execute(s).fetchall()
 keys = json.load(open(os.path.join(ROOT, 'data', 'text', 'resolved_keys.json'), encoding='utf-8'))['keys']
 items = {r[0]: r[1:] for r in q('select ClassId,Name_en,Quality,ElementType,RawIcon from TbItemInfo')}
@@ -67,7 +68,7 @@ for icon in {r[7] for r in rows}:
     todo[bundles[bn]].add(p)
 
 images = {}  # asset path -> RGBA image
-z = zipfile.ZipFile(apk)
+z = (zipfile.ZipFile(apk) if apk else game_files.Pack())
 for h, paths in todo.items():
     env = UnityPy.load(z.read(f'assets/yoo/DefaultPackage/{h}.bundle'))
     want = {p.lower(): p for p in paths}

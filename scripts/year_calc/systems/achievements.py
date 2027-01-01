@@ -3,10 +3,41 @@
 What the plan does is counted as a stock of its own: every step or use that pulls, prays or spends also gives the count.
 Thresholds paid once are a free ladder on that stock. What repeats for ever is a use of it at the average of one full turn."""
 from collections import defaultdict
+import json
+import os
 
 from ..frame import Ladder, Step, Use, blocks
-from ..tables import M, SAND, BASIC_TREATS, TREATS_XP, amounts
+from ..strength import GEM_LADDERS
+from ..tables import DAWN, GEM_COST, M, SAND, BASIC_TREATS, ROOT, TREATS_XP, amounts
 from .region import FIRST, ORDER
+
+
+SERVER_TEAMS = 7    # A (user, 2027-01-01): within a week of a dungeon opening 4, 40 and 100 teams of the server have cleared it at S
+TOURNAMENT = 14     # A: a tournament every two weeks, with a guess in each of its rounds that pays one (TbTeamChallengeAwardInfo)
+
+
+def skill_points(n):
+    """Skill Quality Pts after `n` prayers (T: a skill's points are the shards of its rank; the shards in between, half a rank on average, do not count yet)."""
+    p = M["prayer"]
+    pieces, kinds, total = p["pieces"], p["kinds"], 0.0
+    loose = n * (1.0 - sum(k[0] for k in kinds)) * p["shard_drop"] / sum(k[1] for k in kinds)
+    for rate, count, first in kinds:
+        each = n * rate / count * pieces[first] + loose
+        low = max((x for x in pieces if x <= each), default=0)
+        high = min((x for x in pieces if x > each), default=low)
+        total += count * max(each - (high - low) / 2.0, 0.0)
+    return total
+
+
+def relic_stars():
+    """{badge: stars one pull is worth}: its shards (a whole relic is its first star cost) over what five stars of that quality cost.
+    A: no credit for the cheap first stars, nor for the sixth."""
+    t = json.load(open(os.path.join(ROOT, "sim_port", "data", "relic_pulls.json"), encoding="utf-8"))
+    out = {}
+    for b, odds in zip(t["badges"], t["published"]):
+        loose = {q: n for piece, q, _w, _p, n in b["draws"] if piece}
+        out[int(b["item"])] = sum(v * 5.0 * (loose[int(k[1:])] if k[0] == "1" else t["cost"][int(k[1:])][0]) / t["cost"][int(k[1:])][5] for k, v in odds.items())
+    return out
 
 
 def add(c, start):
@@ -22,13 +53,51 @@ def add(c, start):
         "element_pulls": {"badge_311": 1.0},
         "pet_rolls": {"pet_gacha": 10.0},
         "pet_points": {"pet_gacha": 10.0},
+        "skill_points": {"prayer": lambda n: skill_points(10 * n + 10) - skill_points(10 * n)},
+        "relic_stars": {f"badge_{i}": v for i, v in relic_stars().items()},
     }
-    use_counts = {"prayers": {"standard prayer": 1.0}, "premium": {"covenite premium prayer": 1.0}}
-    a_day = {"trips": (float(M.get("travel", {}).get("trips", 0) or 0), ("level", 40)), "dungeon_days": (1.0, ("level", 10))}
+    use_counts = {"prayers": {"standard prayer": 1.0}, "premium": {"covenite premium prayer": 1.0}, "affection": {"affection prayer": 1.0}}
+    # Gem merges: what one step of a gem ladder, or one gem sold, takes; each tier is the merges of the gems in it and one more
+    made = [0.0]
+    for low, high in zip(GEM_COST, GEM_COST[1:]):
+        made.append(made[-1] * high / low + 1.0)
+    for name in GEM_LADDERS:
+        if name in c.ladders:
+            pieces = len({slot for slot, _lv in M["gems"]["sockets"]})
+            for n, s in enumerate(c.ladders[name].steps):
+                t = n // pieces
+                s.gives["COUNT_gem_merges"] = made[t] - (made[t - 1] if t else 0.0)
+    by = M.get("counted_by", {})
+    if by:
+        level, each = by["aptitude"]        # a node of an ability tree counts once it is at that level; a step is one level of one node
+        ladder_counts["aptitude"] = {f"pet_tree_{n}": each / level for n in range(3)}
+        for tool, n in by["broken"].items():
+            use_counts[f"broken:{tool}"] = {f"tool {tool}": float(n)}
+        use_counts["dishes"] = {f"unlock rec {rec}": float(n) for rec, n in by["dishes"]["recipe"]}
+        for mp, n in by["dishes"]["island"]:
+            if int(mp) in FIRST and "region" in c.ladders:
+                s = c.ladders["region"].steps[FIRST[int(mp)]]
+                s.gives["COUNT_dishes"] = s.gives.get("COUNT_dishes", 0.0) + float(n)
+    # A: what the Vendor Booth, the quick buy, visits and the Mysterious Merchant take counts as spent in a shop; the Trading Post and the guild do not
+    use_counts["shop_score"] = {n: float(by["shop_score"]) * u.cost[DAWN] for n, u in c.uses.items() if DAWN in u.cost and n.startswith(("dawn ", "myst "))} if by else {}
+    use_counts["gem_merges"] = {"sell gem": made[4]} if "sell gem" in c.uses else {}
+    a_day = {**({"conquest": (float(by["conquest"]), ("level", 15)), "arena_fights": (float(by["arena_fights"]), ("region", FIRST[12] + 1))} if by else {}),
+             "trips": (float(M.get("travel", {}).get("trips", 0) or 0), ("odyssey", 1)), "dungeon_days": (1.0, ("level", 10))}
+    if by:
+        guesses = len({typ for _rank, mode, typ, _pays in M["team_challenges"]["regular"] if mode == "TeamChallenge2v2" and typ.startswith("Guess")})
+        cup = ("region", FIRST[12] + 1)         # T: TbFunctionLimitInfo TeamChallenge
+        a_day |= {"rifts": (by["rifts_a_week"] / 7.0, ("level", 50)), "clash_attacks": (by["clash_attacks_a_week"] / 7.0, ("level", 15)),
+                  "tournaments": (1.0 / TOURNAMENT, cup), "guesses": (guesses / TOURNAMENT, cup),
+                  "melted": (24.0 * float(M["gear_sources"]["per_hour"]), ("level", 12))}      # A: what the Bed's hours bring is melted
+        for name, (gates, _phases) in zip(("crucible_days", "mirage_days"), M.get("daily_events", [])):
+            opens = min((ORDER.index((int(mp), int(r))) for mp, r in gates if (int(mp), int(r)) in ORDER), default=None)
+            if opens is not None:
+                a_day[name] = (1.0, ("region", opens + 1))
+
 
     # What was counted before the first day. A: which prayers were Covenite is not known, so neither kind's first rewards are paid again
     prayed = 10.0 * c.ladders["prayer"].start if "prayer" in c.ladders else 0.0
-    before = {"prayers": prayed, "premium": prayed, **{k: a * (c.first - 1) for k, (a, _) in a_day.items()}}
+    before = {"prayers": prayed, "premium": prayed, "dishes": float(by["dishes"]["start"]) if by else 0.0, **{k: a * (c.first - 1) for k, (a, _) in a_day.items()}}
 
     # Pre-index steps once instead of rescanning all 209,304 steps per achievement counter
     steps_by_ladder = {}
@@ -67,7 +136,8 @@ def add(c, start):
             if key_s in seen_steps:
                 continue
             seen_steps.add(key_s)
-            k = (by_ladder or {}).get(name, 0.0) + (s.cost.get(spent, 0.0) if spent else 0.0) + (s.gives.get(given, 0.0) if given else 0.0)
+            each = (by_ladder or {}).get(name, 0.0)
+            k = (each(n) if callable(each) else each) + (s.cost.get(spent, 0.0) if spent else 0.0) + (s.gives.get(given, 0.0) if given else 0.0)
             if k > 0:
                 s.gives[token] = s.gives.get(token, 0.0) + k
                 held += k if n < l.start else 0.0
@@ -122,6 +192,25 @@ def add(c, start):
             count(counter, rows, given=f"SEASON_SCORE_{rest}")
         elif counter in ladder_counts or counter in use_counts or counter in a_day:
             count(counter, rows, by_ladder=ladder_counts.get(counter))
+        elif kind == "odyssey":         # ten stages are a step there, after the first; A: the server's best is never behind
+            for first, turn, items in rows:
+                for at in range(int(first), len(M.get("odyssey", [])) + 1, int(turn) or 10 ** 6):
+                    if (k := (at + 9) // 10) < len(steps("odyssey")):
+                        for i, v in amounts(items).items():
+                            steps("odyssey")[k].gives[i] = steps("odyssey")[k].gives.get(i, 0.0) + v
+        elif kind == "conquest_floor":  # with the floor itself, as events_modes.py spreads them over the levels
+            floors = getattr(c, "conquest", [])      # the level each floor is counted at
+            for first, turn, items in rows:
+                for at in range(int(first), len(floors) + 1, int(turn) or 10 ** 6):
+                    s = steps("level")[floors[at - 1] - 1]
+                    for i, v in amounts(items).items():
+                        s.gives[i] = s.gives.get(i, 0.0) + v
+        elif kind == "demon":           # with the layer itself
+            for at, _, items in rows:
+                if 0 < at <= len(steps(f"demon {rest}")):
+                    s = steps(f"demon {rest}")[int(at) - 1]
+                    for i, v in amounts(items).items():
+                        s.gives[i] = s.gives.get(i, 0.0) + v
         elif kind == "map":             # A: paid when the island's last region is done
             last = max((n for n, (mp, _) in enumerate(ORDER) if mp == int(rest)), default=None)
             if last is not None and last < len(steps("region")):
@@ -142,13 +231,20 @@ def add(c, start):
     count("sand", [(float(at), 0.0, items) for at, items in M.get("sand_ach", [])], spent=SAND)
 
     # Dungeon grades: S on Normal (A), once per tier, when the tier opens
-    grades = defaultdict(lambda: defaultdict(float))
+    teams = {kind: defaultdict(lambda: defaultdict(float)) for kind in ("grade", "hard", "grade_teams", "hard_teams")}
+    grades, hards = teams["grade"], teams["hard"]
+
+    def server_teams(name, got, needs, gate):
+        """What the server's teams earn everyone: SERVER_TEAMS days after the dungeon is open here."""
+        if got:
+            c.income(f"DAYS {name}", 1.0, gate)
+            c.ladders[f"teams {name}"] = Ladder(f"teams {name}", 0, [Step(cost={f"DAYS {name}": float(SERVER_TEAMS)}, gives=dict(got), needs=needs)], free=True)
     for counter, rows in kinds.items():
-        if counter.startswith("grade:"):
-            _, mp, rating = counter.split(":")
+        if counter.startswith(("grade", "hard")):
+            kind, mp, rating = counter.split(":")
             for _, _, items in rows:
                 for i, v in amounts(items).items():
-                    grades[int(mp), int(rating)][i] += v
+                    teams[kind][int(mp), int(rating)][i] += v
     tiers = defaultdict(list)
     for dg in M.get("gear_sources", {}).get("dungeons", []):
         tiers[int(dg["map"])].append(int(float(dg["rating"])))
@@ -163,6 +259,11 @@ def add(c, start):
         elif rating:
             continue
         c.ladders[f"grade {mp} {rating}"] = Ladder(f"grade {mp} {rating}", 0, [Step(gives=dict(got), needs=needs)], free=True)
+        server_teams(f"{mp} {rating}", teams["grade_teams"].get((mp, rating)), needs, (gate, 1) if gate in c.ladders else needs[0])
+        # Hard once it is open
+        if hards.get((mp, rating)) and f"{gate} Hard" in c.ladders and c.ladders[f"{gate} Hard"].steps[0].day <= c.last:
+            c.ladders[f"grade {mp} {rating} Hard"] = Ladder(f"grade {mp} {rating} Hard", 0, [Step(gives=dict(hards[mp, rating]), needs=needs + [(f"{gate} Hard", 1)])], free=True)
+            server_teams(f"{mp} {rating} Hard", teams["hard_teams"].get((mp, rating)), needs + [(f"{gate} Hard", 1)], (f"{gate} Hard", 1))
 
     # Power reached for the first time; year.py build() marks what an account that starts later has behind it
     c.ladders["power reached"] = Ladder("power reached", 0, [Step(gives=amounts(items), power=float(at)) for at, items in M.get("power_ach", [])], block=8, free=True)

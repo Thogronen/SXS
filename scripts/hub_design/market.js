@@ -1,4 +1,4 @@
-const T = D.T, th = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ','), [, SC, SR] = D.sh, im = k => `<i class="im pic" style="background-position:${k % SC / (SC - 1) * 100}% ${Math.floor(k / SC) / (SR - 1) * 100}%"></i>`, cu = (v, c) => `${im(D.cu[c])}${th(v)}`, usd = v => '$' + v.toFixed(2);
+const T = D.T, th = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ','), im = k => `<i class="im pic" style="${cellAt(D.sh, k)}"></i>`, cu = (v, c) => `${im(D.cu[c])}${th(v)}`, usd = v => '$' + v.toFixed(2);
 class Component extends DCLogic {
   s = { t: 0, l: 0, c: 0, k: 0, i: 0, h: null, f: '', p: {} };
   renderVals() { return { root: e => { if (e && e !== this.el) { this.el = e; this.build(); } } }; }

@@ -23,7 +23,7 @@ fn kind(size: usize) -> (usize, usize) {
 }
 
 use std::sync::atomic::Ordering::Relaxed;
-fn count(by: isize) { crate::meter::LIVE.fetch_add(by, Relaxed); let _ = crate::meter::NET.try_with(|n| n.set(n.get() + by)); }
+fn count(by: isize) { let now = crate::meter::LIVE.fetch_add(by, Relaxed) + by; crate::meter::PEAK.fetch_max(now, Relaxed); let _ = crate::meter::NET.try_with(|n| n.set(n.get() + by)); }
 
 pub struct Pool;
 unsafe impl GlobalAlloc for Pool {

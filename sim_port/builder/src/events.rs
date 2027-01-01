@@ -139,8 +139,14 @@ impl Claims {
     }
 }
 
-/// A: the server's day 1 (facts PL036) and its release region; neither is in the tables.
-pub(crate) const SERVER_DAY_1: (i64, i64, i64) = (2026, 12, 12);
+/// The server's day 1: `--opened yyyy-mm-dd`. Without it, A: the user's server (facts PL036). Not in the tables, nor is the region.
+pub(crate) static OPENED: std::sync::OnceLock<(i64, i64, i64)> = std::sync::OnceLock::new();
+/// `--dated none` or ids (209,226): only these holiday events. Without it every one that falls on this server.
+pub(crate) static DATED: std::sync::OnceLock<Vec<i64>> = std::sync::OnceLock::new();
+pub(crate) fn server_day_1() -> i64 {
+    let (y, m, d) = *OPENED.get_or_init(|| (2026, 12, 12));
+    civil(y, m, d)
+}
 pub(crate) const SERVER_REGION: &str = "US";
 
 /// Days from 1970-01-01 to a calendar date.
@@ -170,7 +176,7 @@ pub(crate) fn server_day(w: &World, group: i64) -> Option<i64> {
     crate::val::write(row.get("Date"), &mut text);
     let n: Vec<i64> = text.split(|c: char| !c.is_ascii_digit()).filter(|x| !x.is_empty()).take(3).map(|x| x.parse().unwrap()).collect();
     assert!(n.len() == 3 && n[0] >= 2000, "unreadable date {text}");
-    Some(civil(n[0], n[1], n[2]) - civil(SERVER_DAY_1.0, SERVER_DAY_1.1, SERVER_DAY_1.2) + 1)
+    Some(civil(n[0], n[1], n[2]) - server_day_1() + 1)
 }
 
 /// Is a condition (T: TbConditionInfo) that names servers or releases met on this server? Conditions made of others (`Ids`):
@@ -233,23 +239,105 @@ pub(crate) fn dated_events(w: &World) -> Vec<(Part, Vec<Part>)> {
     out
 }
 
-/// Expected (item, count) of one box (T: TbSpecialGachaInfo). A: guarantees are not counted.
-fn box_items(w: &World, id: i64) -> (i64, Vec<(i64, f64)>) {
+/// The boxes one ticket opens (T: TbSpecialGachaInfo): per prize group the chance a draw, the draw by which it comes at the
+/// latest (0: never sure) and its prizes as (share of the group, items); how many of the first group's prizes may be picked.
+struct Box {
+    ticket: i64,
+    groups: Vec<(f64, i64, Vec<(f64, Vec<(i64, f64)>)>)>,
+    big: usize,
+    big_id: i64,
+    picks: f64,
+}
+
+fn read_box(w: &World, id: i64, picks: f64) -> Box {
     let gacha = w.d.t("TbSpecialGachaInfo");
     let r = gacha.rows.iter().find(|r| r.get("GachaId").i() == id).unwrap_or_else(|| panic!("no box {id}"));
-    let cost: i64 = r.get("Cost").obj().iter().next().unwrap().0.parse().unwrap();
+    let ticket: i64 = r.get("Cost").obj().iter().next().unwrap().0.parse().unwrap();
     let groups = w.d.t("TbSpecialGachaAwardGroupInfo");
     let (odds, total) = (r.get("Weight"), pysum(r.get("Weight").arr()).f());
-    let mut out = Vec::new();
-    for (g, gid) in r.get("AwardGroups").arr().iter().enumerate() {
+    let (sure, big) = (r.get("HardGuaranteeds").arr(), r.get("BigAwardGroupId").i());
+    let ids = r.get("AwardGroups").arr();
+    let list = ids.iter().enumerate().map(|(g, gid)| {
         let group = groups.first("GachaAwardGroupId", gid).unwrap_or_else(|| panic!("no award group {}", gid.i()));
         let inside = pysum(group.get("Weight").arr()).f();
-        for (k, rid) in group.get("Awards").arr().iter().enumerate() {
-            let p = odds.at(g).f() / total * group.get("Weight").at(k).f() / inside;
-            out.extend(rule_items(w, rid).into_iter().map(|(i, n)| (i, n * p)));
-        }
+        let prizes = group.get("Awards").arr().iter().enumerate()
+            .map(|(k, rid)| (group.get("Weight").at(k).f() / inside, rule_items(w, rid).into_iter().collect())).collect();
+        (odds.at(g).f() / total, sure.get(g).map_or(0, |x| x.i()), prizes)
+    }).collect();
+    Box { ticket, groups: list, big: ids.iter().position(|x| x.i() == big).unwrap_or(0), big_id: big, picks }
+}
+
+/// Our own item numbers for a prize still to be picked: this plus its prize group.
+const PRIZE_CHEST: i64 = 90_000_000;
+
+/// The prize groups an event gacha lets you pick from (T: TbActivitySpecialGachaInfo.CanOptionAwardGroupId), as chests with a choice.
+pub fn prize_chests(w: &World) -> Vec<(i64, Val)> {
+    let groups = w.d.t("TbSpecialGachaAwardGroupInfo");
+    let ids: std::collections::BTreeSet<i64> = w.d.t("TbActivitySpecialGachaInfo").rows.iter().flat_map(|r| r.get("CanOptionAwardGroupId").arr().iter().map(|x| x.i())).collect();
+    ids.into_iter().filter_map(|id| groups.first("GachaAwardGroupId", &Val::Int(id)).map(|g| (id, g))).map(|(id, g)| {
+        let choose: Vec<Val> = g.get("Awards").arr().iter()
+            .map(|r| Val::Obj(rule_items(w, r).into_iter().map(|(i, n)| (i.to_string(), Val::Float(n))).collect())).collect();
+        (PRIZE_CHEST + id, crate::obj! {"give" => Val::Obj(vec![]), "choose" => choose, "picks" => 1i64})
+    }).collect()
+}
+
+/// What of those prizes is counted for itself: a relic as [item], a journal that brings its Companion as [item, Companion, stat
+/// curve, liked gift] (T: TbNpcInfo.CanMeetCondition asks one journal).
+pub fn prizes(w: &World) -> Val {
+    let mut items: Vec<i64> = prize_chests(w).iter().flat_map(|c| c.1.get("choose").arr().iter().flat_map(|o| o.obj().iter().map(|x| x.0.parse::<i64>().unwrap())).collect::<Vec<_>>()).collect();
+    items.sort();
+    items.dedup();
+    let npcs = w.d.t("TbNpcInfo");
+    Val::Arr(items.into_iter().filter_map(|i| {
+        if w.items.get(&i).is_some_and(|x| x.kind.s() == "Treasure") { return Some(Val::Arr(vec![Val::Int(i)])); }
+        let npc = npcs.rows.iter().find(|r| { let c = r.get("CanMeetCondition"); c.get("ClassId").i() == i && c.get("Count").i() == 1 && r.get("LevelPropId").i() > 0 })?;
+        Some(Val::Arr(vec![Val::Int(i), Val::Str(format!("prize {i}")), npc.get("LevelPropId").clone()]))
+    }).collect())
+}
+
+/// An item's quality as the game ranks it (T: what a relic of that quality is worth to a companion, TbGameSettings).
+fn quality_place(w: &World, item: i64) -> i64 {
+    w.items.get(&item).map_or(0, |x| w.d.t("TbGameSettings").rows[0].get("TreasureNpcFriendshipQuality").get(&x.quality.key()).i())
+}
+
+/// How often a prize of `p` a draw comes in `n` draws when it is sure by the `sure`th draw without one.
+fn hits(p: f64, sure: i64, n: i64) -> f64 {
+    if sure <= 0 { return p * n as f64; }
+    let mut dry = vec![0.0; sure as usize];     // chance of so many draws without one
+    dry[0] = 1.0;
+    let mut out = 0.0;
+    for _ in 0..n {
+        let hit: f64 = dry.iter().enumerate().map(|(k, x)| if k as i64 + 1 >= sure { *x } else { x * p }).sum();
+        for k in (1..dry.len()).rev() { dry[k] = dry[k - 1] * (1.0 - p); }
+        dry[0] = hit;
+        out += hit;
     }
-    (cost, out)
+    out
+}
+
+impl Box {
+    /// Expected items of `n` draws. A picked prize that is sure comes as a chest with that choice (`prize_chests`), which the plan
+    /// opens for what adds the most. A: one that is not sure is the one of the highest quality (T: item quality; the same: the first).
+    fn open(&self, w: &World, n: i64) -> Vec<(i64, f64)> {
+        let mut times: Vec<f64> = self.groups.iter().map(|g| if g.1 > 0 { hits(g.0, g.1, n) } else { 0.0 }).collect();
+        let left = (n as f64 - times.iter().sum::<f64>()).max(0.0);
+        let common: f64 = self.groups.iter().filter(|g| g.1 <= 0).map(|g| g.0).sum();
+        for (t, g) in times.iter_mut().zip(&self.groups) { if g.1 <= 0 && common > 0.0 { *t = left * g.0 / common; } }
+        let mut out = Vec::new();
+        for (k, (g, t)) in self.groups.iter().zip(&times).enumerate() {
+            let sure = if k == self.big && g.2.len() > 1 { (t + 1e-9).min(self.picks).floor() } else { 0.0 };
+            if sure > 0.0 { out.push((PRIZE_CHEST + self.big_id, sure)); }
+            let picked = if k == self.big { t.min(self.picks) } else { 0.0 };
+            if picked > sure {
+                let worth = |x: &Vec<(i64, f64)>| x.iter().map(|y| quality_place(w, y.0)).max().unwrap_or(0);
+                let best = g.2.iter().map(|x| worth(&x.1)).max().unwrap();
+                let it = g.2.iter().find(|x| worth(&x.1) == best).unwrap();
+                out.extend(it.1.iter().map(|&(i, c)| (i, c * (picked - sure))));
+            }
+            for (share, items) in &g.2 { out.extend(items.iter().map(|&(i, c)| (i, c * share * (t - picked)))); }
+        }
+        out
+    }
 }
 
 /// A pass's free track over `days` days (T: TbBattlePassInfo, TbBattlePassLevelInfo; its tasks' points). A: every
@@ -298,7 +386,7 @@ fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
     };
     let sign = w.d.t("TbActivitySignDaysInfo");
     let tasks = w.d.t("TbTaskInfo");
-    let mut boxes: Vec<(i64, Vec<(i64, f64)>)> = Vec::new();
+    let mut boxes: Vec<Box> = Vec::new();
     for p in parts {
         let mut add = |day: i64, item: i64, n: f64| *claims.0.entry((0, day)).or_default().entry(item).or_insert(0.0) += n;
         match p.kind.as_str() {
@@ -361,10 +449,12 @@ fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
             }
             "ActivityGacha" => {
                 for r in rows("TbActivitySpecialGachaInfo", p.id) {
-                    for g in r.get("GachaIds").arr() {
-                        let b = box_items(w, g.i());
+                    for (k, g) in r.get("GachaIds").arr().iter().enumerate() {
+                        // below zero: a pick every time
+                        let picks = r.get("OptionAwardTimes").arr().get(k).map_or(0.0, |x| if x.i() < 0 { f64::INFINITY } else { x.f() });
+                        let b = read_box(w, g.i(), picks);
                         // A: boxes that take the same ticket share their common pool
-                        if !boxes.iter().any(|x| x.0 == b.0) {
+                        if !boxes.iter().any(|x| x.ticket == b.ticket) {
                             boxes.push(b);
                         }
                     }
@@ -383,7 +473,7 @@ fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
 
     // everything handed out in the event's own currencies is spent on the last day
     let shop = rows("TbActivityFestivalShopInfo", event.id).first().map(|r| (r.get("ShopId").i(), r.get("ItemId").i()));
-    let spent: Vec<i64> = boxes.iter().map(|b| b.0).chain(shop.map(|s| s.1)).collect();
+    let spent: Vec<i64> = boxes.iter().map(|b| b.ticket).chain(shop.map(|s| s.1)).collect();
     let mut held: BTreeMap<i64, f64> = BTreeMap::new();
     for (key, items) in claims.0.iter_mut() {
         if key.0 == 0 && key.1 >= event.day0 && key.1 < event.day0 + event.days {
@@ -424,12 +514,12 @@ fn dated_event(w: &World, claims: &mut Claims, event: &Part, parts: &[Part]) {
             }
         }
     }
-    for (cost, items) in &boxes {
-        let opened = held.get(cost).copied().unwrap_or(0.0);
+    for b in &boxes {
+        let opened = held.get(&b.ticket).copied().unwrap_or(0.0);
         if opened > 0.0 {
             let out = claims.0.entry((0, last)).or_default();
-            for (i, n) in items {
-                *out.entry(*i).or_insert(0.0) += n * opened;
+            for (i, n) in b.open(w, opened.floor() as i64) {
+                *out.entry(i).or_insert(0.0) += n;
             }
         }
     }
@@ -598,6 +688,7 @@ pub fn events(w: &World, seasons: &[Season]) -> Val {
 
     // dated events have no server day in the tables, only a calendar date per region
     for (event, parts) in if w.parity { Vec::new() } else { dated_events(w) } {
+        if DATED.get().is_some_and(|ids| !ids.contains(&event.id)) { continue; }
         dated_event(w, &mut claims, &event, &parts);
     }
 

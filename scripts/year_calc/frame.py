@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix, vstack
-from .tables import PACT
+from .tables import PACT, WORTH
 
 try:
     import highspy
@@ -84,6 +84,8 @@ class Ladder:
     factor: object = None       # f(levels) -> multiplier on every flow of this ladder
     season_start: int = 0       # if > 0, active only during [season_start, season_end]
     season_end: int = 0         # if > 0, resets after this server day (0 Power after)
+    slots: int = 1              # pieces or slots that hold a level of their own: after `by_slot` a step is one of them, one level up
+    paid: object = None         # per step, how many of the slots still have to pay for it (an account whose slots differ)
 
     def ends(self):
         size = self.block if callable(self.block) else lambda e: self.block
@@ -119,7 +121,13 @@ class Use:
     season_id: int = 0          # for cap_season grouping
     until_region: int = 0       # if > 0, active only while lv["region"] < until_region
     until_rank: int = 0         # the same for the rank held
+    power: float = 0.0          # Power it asks every time, not once: a fight that is fought again on every run
+    outrank: int = 0            # from this rank on `power` is not asked (0 = always asked)
     pact: dict = field(default_factory=dict)    # bonus of the Astral Pact (tables.PACT): (scaled, flat) it adds a use at 100%
+
+    def strong(self, rank, power):
+        """Is `power()` enough for it at this rank?"""
+        return not self.power or bool(self.outrank and rank >= self.outrank) or power() >= self.power
 
     def most(self):
         """(scaled, flat) of one use with every bonus the Pact can reach."""
@@ -129,6 +137,38 @@ class Use:
                 for i, v in extra.items():
                     d[i] = d.get(i, 0.0) + max(0.0, v) * PACT[name][-1]
         return out
+
+
+def _wanted(x):
+    """Whole times to do now of a wish of `x`: the nearest, and what it is off by stays in the wish for the days after."""
+    return math.floor(x + 0.5)
+
+
+def _whole(x):
+    """The whole times in `x`; parts that add up to one within rounding count as one."""
+    return math.floor(x + 1e-9 * max(1.0, x))
+
+
+def _luck(name):
+    """Where in its turn a chance offer starts, 0 to 1, from its name alone (FNV-1a): so they do not all come on one day."""
+    h = 0xcbf29ce484222325
+    for b in name.encode():
+        h = (h ^ b) * 0x100000001b3 & 0xffffffffffffffff
+    return h / 2.0 ** 64
+
+
+def _offered(cap, luck, period):
+    """How many are there in this period: a whole limit is always there, one of 0.3 a day comes whole on 3 days in 10."""
+    return cap if cap == math.floor(cap) else math.floor(cap * (period + 1) + luck) - math.floor(cap * period + luck)
+
+
+def _waiting(late, owed):
+    """What still waits in the evening, in the order the next morning would put it: `play` does what comes first, first."""
+    out = {k: v for k, v in late.items() if abs(v) > 1e-9}
+    for k, v in owed.items():
+        if abs(v) > 1e-9:
+            out[k] = out.get(k, 0.0) + v
+    return out
 
 
 class Calc:
@@ -152,6 +192,8 @@ class Calc:
         self.min_season_score = 0.0             # optional CLI constraint on season score
         self.season_score_items = []            # [(season_num, end_day, score_item)]
         self.tutors = {}                        # class number in its line: region level its tutor's area needs
+        self.own = False                        # materials belong to the upgrades that are due for them, the earliest due first
+        self.exact = False                      # a use the plan names is the one that is done, as long as it can be; only else the best version of it
         self.versions = {}                      # use: [the same run at the same price, worst first]
         self.class_start = "-@0"                # class levels held at the start @ prayers made by then
         self.config = {}                        # CLI flags (rank_bracket, bounties_per_day, etc.)
@@ -253,8 +295,30 @@ class Calc:
         return {d: self.targets.get(d, 0.0) + self.every_day * n / lens.sum() for d, n in zip(days, lens)}
 
     # ------------------------------------------------------------ solve
-    def solve(self, ref):
-        """One LP solve. `ref`: {day: {"levels", "passive"}} around which Power gains are linearized."""
+    def solve_earned(self, ref, rounds=8, say=None, near=None):
+        """`solve` with every gate shut until it is really reached: in the path `ref` itself, or in full in the answer before.
+        In one solve a gate can stand open in part, and what comes through it then helps to pay for the gate. Here an answer
+        never pays for a gate with what is behind it. Each round only opens more, so the rounds end by themselves."""
+        days = self.grid()
+        reached = {n: [ref[d]["levels"].get(n, l.start) for d in days] for n, l in self.ladders.items()}
+        power, gain, out = [ref[d]["power"] for d in days], {}, None
+        for k in range(rounds):
+            out = self.solve(ref, (reached, power), gain, near)
+            if say:
+                say(k, out)
+            lv = {n: [max(a, b) for a, b in zip(v, out["levels"][n])] for n, v in reached.items()}
+            pw = [max(a, out["power"][d]) for a, d in zip(power, days)]
+            if out["opened"](lv, pw) == out["opened"](reached, power):
+                break
+            reached, power = lv, pw
+        return out
+
+    def solve(self, ref, earned=None, gain=None, near=None):
+        """One LP solve. `ref`: {day: {"levels", "passive"}} around which Power gains are linearized.
+        `earned`: (levels per ladder, Power) per period that count as reached; without it gates open in part (`solve_earned`).
+        `gain`: a dict that keeps the gains of `ref` from one solve to the next.
+        `near`: how many periods earlier or later than in `ref` a level may come (None: any). The gains hold only near
+        `ref`; a level it never takes may come within as much progress as `ref` makes in that time, at least two blocks."""
         days = self.grid()
         T = len(days)
         lens = np.diff([self.first - 1] + days)
@@ -546,8 +610,8 @@ class Calc:
                 name not in gate_targets
                 and not l.free
                 and (
-                    name in {"dish", "prayer", "pet_gacha", "pet_copy", "voucher", "astral"}
-                    or name.startswith("badge_")
+                    name in {"dish", "prayer", "pet_gacha", "pet_copy", "pet_mythic", "voucher", "astral"}
+                    or name.startswith(("badge_", "prize "))
                     or name.endswith(" refine")
                 )
             )
@@ -612,6 +676,58 @@ class Calc:
                         if wv >= 0:
                             row([(v, 1), (wv, -1)], -np.inf, 0)
                 prev_need_bk = {q: max(prev_need_bk.get(q, -1), bk) for q, bk in cur_need_bk.items()}
+
+        # ---- gates that count as reached (`solve_earned`): a Power gate from the period that Power is there, a use once
+        # every level it needs is there in full
+        asked = {(name, k): p for name, l in self.ladders.items() for k, (a, b) in enumerate(span[name])
+                 if (p := max((s.power for s in l.steps[a:b]), default=0.0)) > 0}
+        needed = sorted({(q, lv) for u in self.uses.values() for q, lv in u.needs if q in self.ladders and lv > self.ladders[q].start})
+
+        def opened(lvs, pws):
+            """Which gates are open in which period; what decides whether another round can change anything. Power is asked
+            once: a gate stays open when a new season takes Power away again."""
+            now = frozenset((n, t) for n, u in self.uses.items() if u.power for t in range(T) if u.strong(lvs["rank"][t], lambda: pws[t]))
+            pws = np.maximum.accumulate(pws)
+            return (frozenset((g, t) for g, p in asked.items() for t in range(T) if pws[t] >= p * (1 - 1e-6) or lvs[g[0]][t] >= span[g[0]][g[1]][1]),
+                    frozenset((g, t) for g in needed for t in range(T) if lvs[g[0]][t] >= g[1] - 1e-3), now)
+
+        is_open = opened(*earned) if earned else None
+        if is_open:
+            for (name, k) in asked:
+                for t in range(T):
+                    if x[name][k][t] >= 0 and ((name, k), t) not in is_open[0]:
+                        # the areas of a block that ask less can still be done
+                        a, b = span[name][k]
+                        n_ok = max(earned[0][name][t] - a, 0)
+                        for j, s_ in enumerate(self.ladders[name].steps[a:b], 1):
+                            if s_.power > max(earned[1][:t + 1]):
+                                break
+                            n_ok = max(n_ok, j)
+                        upper[x[name][k][t]] = min(upper[x[name][k][t]], n_ok / (b - a))
+
+        kept = set()        # what the levels of `ref` that must stay cost: periods are coarser than days, see `loan`
+        if near:
+            for name, l in self.ladders.items():
+                at = [ref[d]["levels"].get(name, l.start) for d in days]
+                for t, d in enumerate(days):
+                    if l.season_end and d > l.season_end:
+                        continue
+                    low, now = at[max(t - near, 0)] if t >= near else l.start, at[t]
+                    if l.season_start and days[max(t - near, 0)] < l.season_start:
+                        low = l.start
+                    top = max(at[min(t + near, T - 1)], 2 * now - low)
+                    more = 0
+                    for k, (a, b) in enumerate(span[name]):
+                        v = x[name][k][t]
+                        if v < 0:
+                            continue
+                        if b <= low:
+                            lower[v] = upper[v]
+                            kept.update(i for i, g in tot[name, k][0].items() if g < 0)
+                        elif a >= top:
+                            more += 1
+                            if more > 2:
+                                upper[v] = 0.0
 
         # ---- stocks & uses (include period inflows in size[i, t] so flow currencies are properly scaled)
         size, most = {}, {}
@@ -684,12 +800,12 @@ class Calc:
                 if active_days <= 0:
                     continue
                 # Prune unreachable uses (gate impossible, until_* already passed at start, or zero supply of a cost item)
-                impossible = False
+                impossible = bool(is_open and u.power and (uname, t) not in is_open[2])
                 for q, lv in u.needs:
                     if q in self.ladders and lv > self.ladders[q].start:
                         bk = block_of(q, lv)
                         vg = x[q][bk][t - 1] if t else -1
-                        if vg < 0 or upper[vg] == 0.0:
+                        if vg < 0 or upper[vg] == 0.0 or (is_open and ((q, lv), t - 1) not in is_open[1]):
                             impossible = True
                             break
                 if impossible:
@@ -884,6 +1000,7 @@ class Calc:
             for t in range(T)
         }
         balance_rows = {}
+        loan = {(i, t): var() for i in kept for t in range(T)}     # dear: only where keeping `ref` does not add up in periods
         for i in items:
             u_list = uses_by_item.get(i, ())
             item_blocks = blocks_by_item.get(i, ())
@@ -918,6 +1035,8 @@ class Calc:
                             y += PACT[name][int(ref[days[t - 1] if t else self.first]["levels"].get("astral", 0))] * (sc.get(i, 0.0) * (pays(r, t) if sc else 0.0) + fl.get(i, 0.0))
                         if y:
                             now.append((q, y / z))
+                if (i, t) in loan:
+                    now.append((loan[i, t], 1.0))
                 ridx = row(now, -rhs / z, np.inf)
                 balance_rows[(i, t)] = ridx
                 cap = self.hold.get(i)
@@ -947,7 +1066,9 @@ class Calc:
                         row([(stock[sc_item, t_end], z)], self.min_season_score, np.inf)
 
         # ---- Power around the reference path, its gates (via one Power[t] var per period), and the goal
-        gain = self.strength.gains(self, ref, days, span, early=early, active_blocks=x)
+        gain = {} if gain is None else gain
+        if not gain:
+            gain.update(enumerate(self.strength.gains(self, ref, days, span, early=early, active_blocks=x)))
         value = np.zeros(n)
         weight = np.array(list(self.weights().values()))
         price, stretch = 5.0, {}
@@ -969,6 +1090,13 @@ class Calc:
                 value[v] += g * weight[t] / p0
             p_var = var()
             row([(p_var, -1.0)] + [(v, g / p0) for v, g in live], -const / p0, np.inf)
+            if is_open:
+                for (name, k), p in asked.items():
+                    if x[name][k][t] >= 0 and ((name, k), t) in is_open[0] and not (t and ((name, k), t - 1) in is_open[0]) \
+                            and ref[days[t]]["levels"].get(name, 0) < span[name][k][1]:
+                        stretch[t, name, k] = var()
+                        row([(stretch[t, name, k], 1.0), (p_var, 1.0), (int(x[name][k][t]), -p / p0)], 0.0, np.inf)
+                continue
             for name in gate_ladders:
                 was, need = 0.0, []
                 for k, p in gates_by_name.get(name, ()):
@@ -984,7 +1112,7 @@ class Calc:
                     row([(st_v, 1.0)], 0.0, np.inf)
 
         value = np.concatenate([value, np.zeros(n - len(value))])
-        for v in stretch.values():
+        for v in [*stretch.values(), *loan.values()]:
             value[v] = -price
 
         A = csr_matrix((vals, (rows, cols)), shape=(len(hi), n))
@@ -1053,6 +1181,8 @@ class Calc:
             "stretch": max([s[v] for v in stretch.values()] + [0.0]),
             "status": msg,
             "shadow": shadow,
+            "opened": opened,
+            "loan": {(i, days[t]): s[v] * size[i, t] for (i, t), v in loan.items() if s[v] > 1e-6},
         }
 
     def spree(self):
@@ -1098,11 +1228,22 @@ class Calc:
 
     # ------------------------------------------------------------ play the plan back
     def play(self, plan):
-        """Whole levels, day by day, with exact stock, gate, and resetting cap checks."""
+        """Whole levels, day by day, with exact stock, gate, and resetting cap checks (year_plan.exe `run`). Only the solver's rough
+        draft, which wishes in parts of levels and in stretches of days, is played by `play_draft`."""
+        end, days = min(self.last, self.stop_day), plan["days"]
+        daily = list(days[:end - self.first + 1]) == list(range(self.first, end + 1))
+        if daily and not plan.get("budget") and not plan.get("even") and not self.max_stock and not any(r for _n, r, _k in plan["uses"]):
+            from .search import run
+            return run(self, plan)
+        return self.play_draft(plan)
+
+    def play_draft(self, plan):
+        """The same rules in Python: for the solver's rough draft, and what scripts/year_parity.py holds the Rust playback to."""
         days = plan["days"]
         if not hasattr(self, "_static"):
             self._static = ({name for name in self.ladders if self._alone(name)}, {name: self._chain(name) for name in self.ladders})
         alone, chain = self._static
+        self.lucks = {n: _luck(n) for n, u in self.uses.items() if any(c != math.floor(c) for c in (u.cap_daily, u.cap_weekly, u.cap_monthly, u.cap_season, u.cap_once))}
         budget = plan.get("budget") or {}
         paid = defaultdict(float)
         have = defaultdict(float, self.have)
@@ -1185,6 +1326,7 @@ class Calc:
             return s
 
         firsts = [(n_, l_) for n_, l_ in self.ladders.items() if l_.free or n_ == "rank"]
+        claims, place = {}, {n_: k for k, n_ in enumerate(self.ladders)}         # item: what due upgrades need of it, (day due, ladder, amount)
 
         def _first_things(day):
             moved = True
@@ -1243,14 +1385,66 @@ class Calc:
             p_start = (days[t - 1] + 1) if t else self.first
             if day == p_start:
                 # what the plan wants now comes first; what it could not do before gets what is left
-                for k in [k for k, v in late.items() if v <= 1e-9]:
+                for k in [k for k, v in late.items() if abs(v) <= 1e-9]:
                     del late[k]
                 for k, v in owed.items():
-                    if v > 1e-9:
+                    if abs(v) > 1e-9:
                         late[k] += v
                 owed.clear()
                 for (uname, r), v in planned.get(t, {}).items():
+                    if (uname, r) in late:              # parts of one wish on several days add up to whole ones
+                        part = late[uname, r] - _wanted(late[uname, r])
+                        late[uname, r] -= part
+                        v += part
                     owed[uname, r] += v
+            claims.clear()
+
+            def _due(name, k):
+                """The day (its place in the plan) on which the plan wants step `k` of a ladder."""
+                q, levels = t, plan["levels"][name]
+                while q > 0 and math.floor(levels[q - 1] + 1e-3) > k:
+                    q -= 1
+                return q
+
+            def _claim():
+                """Whose the materials are: every upgrade that is due and lacks nothing else claims what it costs."""
+                claims.clear()
+                if not self.own:
+                    return
+                for at, (name, l) in enumerate(self.ladders.items()):
+                    if l.free or name in self.pools or (l.season_start and day < l.season_start) or (l.season_end and day > l.season_end):
+                        continue
+                    top = min(rank_goal[t] if name == "rank" else math.floor(plan["levels"][name][t] + 1e-3), len(l.steps))
+                    for k in range(lv[name], top):
+                        s = l.steps[k]
+                        if day < s.day or any(a in ladders and lv[a] < b for a, b in s.needs) or (l.within and l.within in self.ladders and k >= lv[l.within]):
+                            break
+                        q = _due(name, k)
+                        for i, v in s.cost.items():
+                            claims.setdefault(i, []).append((q, at, v))
+                for x in claims.values():
+                    x.sort(key=lambda y: y[:2])
+
+            def _claimed(i, q, at):
+                """What upgrades due before `q` (the same day: of an earlier ladder) still need of an item."""
+                return sum(v for a, b, v in claims.get(i, ()) if (a, b) < (q, at))
+
+            def _helps(u):
+                """The first due upgrade a use helps: one that lacks something the use gives."""
+                best = (math.inf, math.inf)
+                for i in [*u.scaled, *u.flat]:
+                    total = 0.0
+                    for a, b, v in claims.get(i, ()):
+                        if (a, b) >= best:
+                            break
+                        total += v
+                        if total > have[i]:
+                            best = (a, b)
+                            break
+                return best
+
+            upgrades_first = [self.exact]
+
             def _drain_uses(owed):
                 """Do what can be done of `owed` {(use, rank or None): times}."""
                 did_use = False
@@ -1260,8 +1454,14 @@ class Calc:
                         continue
                     # the same run at the same price: the last version that is open
                     made = uname
-                    if uname in self.versions:
-                        made = next((v for v in reversed(self.versions[uname]) if all(lv[a] >= b for a, b in self.uses[v].needs)), uname)
+                    named = self.exact and uname in self.versions.get(uname, ()) and u.start_day <= day <= u.end_day \
+                        and not (u.until_region > 0 and lv.get("region", 0) >= u.until_region) and not (u.until_rank > 0 and lv.get("rank", 0) >= u.until_rank) \
+                        and all(lv[a] >= b for a, b in u.needs) and u.strong(lv.get("rank", 0), lambda: pw(day))
+                    if upgrades_first[0] and uname in self.versions and not named and u.start_day <= day <= u.end_day \
+                            and not (u.until_region > 0 and lv.get("region", 0) >= u.until_region) and not (u.until_rank > 0 and lv.get("rank", 0) >= u.until_rank):
+                        continue                # not open yet, but it may be after this evening's upgrades: an older one only once nothing moves any more
+                    if uname in self.versions and not named:
+                        made = next((v for v in reversed(self.versions[uname]) if all(lv[a] >= b for a, b in self.uses[v].needs) and self.uses[v].strong(lv.get("rank", 0), lambda: pw(day))), uname)
                         u = self.uses[made]
                     if day < u.start_day or day > u.end_day:
                         continue
@@ -1271,30 +1471,34 @@ class Calc:
                         continue
                     if any(lv[a] < b for a, b in u.needs if a in self.ladders):
                         continue
+                    if not u.strong(lv.get("rank", 0), lambda: pw(day)):
+                        continue
                     kept = not any(isinstance(self.hold.get(i), (int, float)) or i in self.max_stock for i in u.cost)
                     if kept and r and lv["rank"] < r:
                         continue
                     if plan.get("even") and u.scaled and u.cost:
                         first_cost = next(iter(u.cost.items()))
                         owed[uname, r] = min(owed[uname, r], self.base.get(first_cost[0], 1e9) / 4 / max(first_cost[1], 1e-9))
-                    caps = [owed[uname, r]] + [max(0.0, have[i]) / c for i, c in u.cost.items() if c > 0]
+                    of = _helps(u) if claims else (0, 0)
+                    luck = self.lucks.get(uname, 0.0)
+                    caps = [_wanted(owed[uname, r])] + [_whole(max(0.0, have[i] - (_claimed(i, *of) if claims else 0.0)) / c) for i, c in u.cost.items() if c > 0]
                     if u.cap_daily > 0:
-                        caps.append(max(0.0, u.cap_daily - used_daily[uname]))
+                        caps.append(max(0.0, _offered(u.cap_daily, luck, day) - used_daily[uname]))
                     if u.cap_weekly > 0:
-                        caps.append(max(0.0, u.cap_weekly - used_weekly[uname, wk]))
+                        caps.append(max(0.0, _offered(u.cap_weekly, luck, wk) - used_weekly[uname, wk]))
                     if u.cap_monthly > 0:
-                        caps.append(max(0.0, u.cap_monthly - used_monthly[uname, mo]))
+                        caps.append(max(0.0, _offered(u.cap_monthly, luck, mo) - used_monthly[uname, mo]))
                     if u.cap_season > 0:
-                        caps.append(max(0.0, u.cap_season - used_season[uname, u.season_id]))
+                        caps.append(max(0.0, _offered(u.cap_season, luck, u.season_id) - used_season[uname, u.season_id]))
                     if u.cap_once > 0:
-                        caps.append(max(0.0, u.cap_once - used_once[uname]))
+                        caps.append(max(0.0, _offered(u.cap_once, luck, 0) - used_once[uname]))
                     if u.group_cap:
                         period = u.group_period or self.group_caps.get(u.group_cap, ("monthly", 0.0))[0]
                         limit = u.group_limit if u.group_limit > 0 else self.group_caps.get(u.group_cap, ("monthly", 0.0))[1]
                         if limit > 0:
                             gkey = day if period == "daily" else wk if period == "weekly" else mo if period == "monthly" else u.season_id if period == "season" else 0
-                            caps.append(max(0.0, limit - group_used[u.group_cap, gkey]) / u.group_weight)
-                    k = min(caps)
+                            caps.append(_whole(max(0.0, limit - group_used[u.group_cap, gkey]) / u.group_weight))
+                    k = float(min(caps))
                     if k <= 1e-9:
                         continue
                     pay(u.cost, k)
@@ -1331,9 +1535,10 @@ class Calc:
                 for uname, u in gather:
                     n_ = max(((need[i] - have[i]) / v for i, v in u.flat.items() if v > 0 and need.get(i, 0.0) > have[i]), default=0.0)
                     if n_ > 0:
-                        want = {(uname, None): n_ + 1e-6}
+                        n_ = math.ceil(n_ - 1e-9)
+                        want = {(uname, None): n_}
                         _drain_uses(want)
-                        done = n_ + 1e-6 - want[uname, None]
+                        done = n_ - want[uname, None]
                         for q in (owed, late):          # the plan may have asked for the same gathering
                             less = min(done, q.get((uname, None), 0.0))
                             if less > 0:
@@ -1372,6 +1577,10 @@ class Calc:
                             s = open_(name, day)
                             if s is None:
                                 break
+                            if self.own:
+                                q = _due(name, lv[name])
+                                if any(have[i] - _claimed(i, q, place[name]) < v - 1e-9 * max(1.0, v) for i, v in s.cost.items()):
+                                    break
                             pay(s.cost)
                             for i, v in s.cost.items():
                                 paid[chain[name], i] += v
@@ -1379,6 +1588,8 @@ class Calc:
                             lv[name] += 1; ver[0] += 1
                             moved = True
                             when[name].setdefault(lv[name], day)
+                            if self.own:
+                                _claim()
 
             def _promote_rank_only():
                 did_r = False
@@ -1423,57 +1634,68 @@ class Calc:
                 return _drain_uses(late) or did
 
             _promote_rank_only()
+            _claim()
             for _ in range(4):
                 if not _drain_all():
                     break
                 _first_things(day)
             _advance_ladders()
             _rollover_frontier_owed()
-            # Drain any residual TP_GROSS produced by sub-day owed rounding before hold["TP_GROSS"]=0 clips it
-            if have.get("TP_GROSS", 0.0) > 1e-9:
-                for uname in sorted(k for k in self.uses if k.startswith("tp tax band ")):
-                    u = self.uses[uname]
-                    surplus = have.get("TP_GROSS", 0.0)
-                    if surplus <= 1e-9:
+            # what comes back from a purchase the same evening is spent the same evening: again until nothing moves (`exact`), else once
+            for _again in range(16 if self.exact else 1):
+                if _again == 8:
+                    upgrades_first[0] = False
+                # Drain any residual TP_GROSS produced by sub-day owed rounding before hold["TP_GROSS"]=0 clips it
+                if have.get("TP_GROSS", 0.0) > 1e-9:
+                    for uname in sorted(k for k in self.uses if k.startswith("tp tax band ")):
+                        u = self.uses[uname]
+                        surplus = have.get("TP_GROSS", 0.0)
+                        if surplus <= 1e-9:
+                            break
+                        k_lim = surplus
+                        if u.cap_monthly > 0:
+                            k_lim = min(k_lim, max(0.0, u.cap_monthly - used_monthly[uname, mo]))
+                        if k_lim > 1e-9:
+                            pay(u.cost, k_lim)
+                            add(u.flat, k_lim)
+                            used_monthly[uname, mo] += k_lim
+                            used[uname][day] += k_lim
+                # Auto-spend any reserve-capped items if configured
+                for r_item, r_cap in [*self.max_stock.items(), *((i, 0.0) for i in sorted(self.counted, key=str))]:
+                    surplus = have[r_item] - float(r_cap)
+                    if surplus <= 1e-6:
+                        continue
+                    best_u = None
+                    for uname, u in self.uses.items():
+                        if u.cost == {r_item: 1.0} and not u.cap_daily and not u.cap_weekly and not u.cap_monthly and not u.cap_once and not (u.group_cap and u.group_limit > 0):
+                            if day < u.start_day or day > u.end_day:
+                                continue
+                            if u.until_region > 0 and lv.get("region", 0) >= u.until_region:
+                                continue
+                            if any(lv[a] < b for a, b in u.needs if a in self.ladders):
+                                continue
+                            if best_u is None or (u.until_region > 0 and best_u.until_region == 0):
+                                best_u = u
+                    if best_u is not None:
+                        pay(best_u.cost, surplus)
+                        add({i: v * self.mult[lv["rank"]] for i, v in best_u.scaled.items()}, surplus)
+                        add(best_u.flat, surplus)
+                # Re-drain multi-hop uses (e.g. fruit -> bingo task -> bingo board -> wheel of destiny) after promotions
+                any_post = False
+                for _ in range(4):
+                    if _drain_all():
+                        any_post = True
+                        _first_things(day)
+                    else:
                         break
-                    k_lim = surplus
-                    if u.cap_monthly > 0:
-                        k_lim = min(k_lim, max(0.0, u.cap_monthly - used_monthly[uname, mo]))
-                    if k_lim > 1e-9:
-                        pay(u.cost, k_lim)
-                        add(u.flat, k_lim)
-                        used_monthly[uname, mo] += k_lim
-                        used[uname][day] += k_lim
-            # Auto-spend any reserve-capped items if configured
-            for r_item, r_cap in [*self.max_stock.items(), *((i, 0.0) for i in sorted(self.counted, key=str))]:
-                surplus = have[r_item] - float(r_cap)
-                if surplus <= 1e-6:
-                    continue
-                best_u = None
-                for uname, u in self.uses.items():
-                    if u.cost == {r_item: 1.0} and not u.cap_daily and not u.cap_weekly and not u.cap_monthly and not u.cap_once and not (u.group_cap and u.group_limit > 0):
-                        if day < u.start_day or day > u.end_day:
-                            continue
-                        if u.until_region > 0 and lv.get("region", 0) >= u.until_region:
-                            continue
-                        if any(lv[a] < b for a, b in u.needs if a in self.ladders):
-                            continue
-                        if best_u is None or (u.until_region > 0 and best_u.until_region == 0):
-                            best_u = u
-                if best_u is not None:
-                    pay(best_u.cost, surplus)
-                    add({i: v * self.mult[lv["rank"]] for i, v in best_u.scaled.items()}, surplus)
-                    add(best_u.flat, surplus)
-            # Re-drain multi-hop uses (e.g. fruit -> bingo task -> bingo board -> wheel of destiny) after promotions
-            any_post = False
-            for _ in range(4):
-                if _drain_all():
-                    any_post = True
-                    _first_things(day)
-                else:
+                before = ver[0]
+                if any_post or self.exact:          # what the last sale or refund pays for is taken the same evening too
+                    _advance_ladders()
+                if not any_post and ver[0] == before:
+                    if upgrades_first[0]:
+                        upgrades_first[0] = False
+                        continue
                     break
-            if any_post:
-                _advance_ladders()
             for i, cap in self.hold.items():
                 have[i] = min(have[i], cap if isinstance(cap, (int, float)) else cap[lv["rank"]])
             if self.checking: self.check(day, lv, have, used_daily, used_weekly, used_monthly, used_once, wk, mo)
@@ -1481,9 +1703,10 @@ class Calc:
                 if lv.get("region", 0) >= need:
                     came.setdefault(f"TUTOR_{i}", 10 * lv.get("prayer", 0))
             path[day] = {"levels": dict(lv), "passive": dict(came), "have": dict(have)}
-            path[day]["power"] = self.strength.power(lv, came, day)
+            path[day]["power"], stats = self.strength.both(lv, came, day)
+            path[day]["worth"] = sum(w * math.log(max(x, 1.0)) for w, x in zip(WORTH, (path[day]["power"], stats))) / sum(WORTH)
             if day in self.snap_at:
-                states[day] = dict(lv=dict(lv), have=dict(have), carry=dict(came), owed={k: late.get(k, 0.0) + owed.get(k, 0.0) for k in [*late, *(q for q in owed if q not in late)] if late.get(k, 0.0) + owed.get(k, 0.0) > 1e-9},
+                states[day] = dict(lv=dict(lv), have=dict(have), carry=dict(came), owed=_waiting(late, owed),
                                    u0=dict(w={k: v for k, v in used_weekly.items() if v}, m={k: v for k, v in used_monthly.items() if v}, s=dict(used_season), o=dict(used_once), g=dict(group_used)),
                                    h=(self.strength.held, self.strength.key), power=path[day]["power"])
         return {"path": path, "when": when, "came": came, "spent": spent, "used": used, "states": states}
@@ -1501,19 +1724,25 @@ class Calc:
                 raise AssertionError(f"day {day}: {name} above {l.within}")
         if used_daily is not None:
             for uname, u in self.uses.items():
-                if u.cap_daily > 0 and used_daily[uname] > u.cap_daily + 1e-6:
+                if u.cap_daily > 0 and used_daily[uname] > math.ceil(u.cap_daily) + 1e-6:
                     raise AssertionError(f"day {day}: {uname} exceeded daily cap {used_daily[uname]} > {u.cap_daily}")
-                if u.cap_weekly > 0 and used_weekly[uname, wk] > u.cap_weekly + 1e-6:
+                if u.cap_weekly > 0 and used_weekly[uname, wk] > math.ceil(u.cap_weekly) + 1e-6:
                     raise AssertionError(f"day {day}: {uname} exceeded weekly cap")
-                if u.cap_monthly > 0 and used_monthly[uname, mo] > u.cap_monthly + 1e-6:
+                if u.cap_monthly > 0 and used_monthly[uname, mo] > math.ceil(u.cap_monthly) + 1e-6:
                     raise AssertionError(f"day {day}: {uname} exceeded monthly cap")
-                if u.cap_once > 0 and used_once[uname] > u.cap_once + 1e-6:
+                if u.cap_once > 0 and used_once[uname] > math.ceil(u.cap_once) + 1e-6:
                     raise AssertionError(f"day {day}: {uname} exceeded lifetime cap")
 
+    def average(self, run):
+        """Average Power over the days played (the mean of its logarithm)."""
+        p = [math.log(max(run["path"][d]["power"], 1.0)) for d in range(self.first, self.last + 1)]
+        return math.exp(sum(p) / len(p))
+
     def score(self, run):
-        """Judged on every day played, never on the solver's dates: plans made on different grids compare."""
+        """Judged on every day played, never on the solver's dates: plans made on different grids compare. A day counts for its Power
+        and its real stats (`WORTH`)."""
         def lp(d):
-            return math.log(max(run["path"][d]["power"], 1.0))
+            return run["path"][d]["worth"]
 
         days = range(self.first, self.last + 1)
         aimed = sum(w * lp(d) for d, w in self.targets.items() if self.first <= d <= self.last)

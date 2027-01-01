@@ -142,7 +142,7 @@ def goals(s, th='', open_=False):
     s = once(s, 'return { gcs, swPage', "return { gcs, ...this.gvals(s, N, 'im ' + W[0].cls), rankN: s.col.up ? GL.ranks[s.gl.r].n : 'Elite III', swPage")
     s = once(s, '<span>Level 70, Elite III</span>', '<span>Level 70, {{rankN}}</span>' if site else '<span>Level {{lvN}}, {{rankN}}</span>')
     if not site:      # the level is yours to tick on a board too: shown on both cards and counted in the stats
-        s = once(s, '<span>Level 70, server day {{srvD}}</span>', '<span>Level {{lvN}}, server day {{srvD}}</span>')
+        s = once(s, 'Level <b>70</b>', 'Level <b>{{lvN}}</b>'); s = s.replace('<small>Level</small><b>70</b>', '<small>Level</small><b>{{lvN}}</b>')
         assert s.rstrip().endswith('}'), s[-80:]; s = s.rstrip() + LVSTAT
     if site and not open_:       # the profile over the home is a place you can go back from
         s = once(s, "openMe: () => this.setState({ me: true, open: '', old: null, sel: '', sh: false })", "openMe: () => { this.setState({ me: true, open: '', old: null, sel: '', sh: false }); window.SITE && SITE.panel(true); }")

@@ -52,8 +52,17 @@ class Kick {
   spr(k, cx, cy, s, a = 1, rot = 0, sy = 1) { if (a <= 0 || s <= 0) return; const x = this.x, q = SUM.fx[k]; x.save(); x.globalAlpha *= Math.min(1, a); x.translate(cx, cy); if (rot) x.rotate(rot); if (sy !== 1) x.scale(1, sy); x.drawImage(this.fxs, q[0], q[1], 128, 128, -s / 2, -s / 2, s, s); x.restore(); }
   view(W, H, t) {
     // the picture always covers the screen. For ten the menus go away and the view moves in, like in the game (1.22x there), as far as his jump and all ten prizes still fit
-    const s = Math.max(W / 1016, H / 1344), k = Math.min(1, Math.max(0, (t - this.zoom[0]) / .133)), e = k * k * (3 - 2 * k), q = this.zoom[1] + (this.zoom[2] - this.zoom[1]) * e, z = 1 + Math.max(0, Math.min(.22, (H - 24) / (s * 536) - 1)) * q;
+    const s = Math.max(W / 3048, H / 1344, Math.min(W / 1016, H / 800)), k = Math.min(1, Math.max(0, (t - this.zoom[0]) / .133)), e = k * k * (3 - 2 * k), q = this.zoom[1] + (this.zoom[2] - this.zoom[1]) * e, z = 1 + Math.max(0, Math.min(.22, (H - 24) / (s * 536) - 1)) * q;
     const half = H / 2 / (s * z), base = Math.max(H / 2 / s, Math.min(1344 - H / 2 / s, Math.max(752, 1004 - (H / 2 - 104) / s))), f = Math.max(half, Math.min(1344 - half, base + (738 - base) * q)); return { s: s * z, x: W / 2 - 508 * s * z, y: H / 2 - f * s * z };
+  }
+  // a screen wider than the picture: it runs on to both sides, mirrored and out of focus, so nobody sees it repeat
+  wide() {
+    if (this.wd) return this.wd; const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), sc = this.scene, far = mk(1524, 672), f = far.getContext('2d');
+    // the whole row first and the blur over it once: part by part it shows a line where they meet. No blur in the browser: a tiny copy drawn large looks much the same
+    const row = mk(1524, 672), g0 = row.getContext('2d'); g0.scale(.5, .5); [[2031, -1], [1, -1], [0, 1]].forEach(([at, d]) => { g0.save(); g0.translate(1016 + at, 0); g0.scale(d, 1); g0.drawImage(sc, 0, 0); g0.restore(); });
+    f.imageSmoothingQuality = 'high'; if ('filter' in f) { f.drawImage(row, 0, 0); f.filter = 'blur(9px)'; f.drawImage(row, 0, 0); } else { const a = mk(381, 168), b = mk(95, 42); a.getContext('2d').drawImage(row, 0, 0, 381, 168); b.getContext('2d').drawImage(a, 0, 0, 95, 42); f.drawImage(b, 0, 0, 1524, 672); }
+    const mid = mk(1016, 1344), m = mid.getContext('2d'), g = m.createLinearGradient(0, 0, 1016, 0); m.drawImage(sc, 0, 0); [[0, 0], [.13, 1], [.87, 1], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(0,0,0,${a})`)); m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, 1016, 1344);
+    const all = mk(3048, 1344), o = all.getContext('2d'); o.imageSmoothingQuality = 'high'; o.drawImage(far, 0, 0, 3048, 1344); o.drawImage(mid, 1016, 0); return this.wd = all;
   }
   draw() {
     const cv = this.cv, W = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!W || !this.ready) return;
@@ -63,7 +72,7 @@ class Kick {
     let sh = 0; if (A) A.shake.forEach(([p, v]) => { const d = Math.abs(at - p); if (d < .05) sh = v * UK * (.5 + .5 * Math.cos(d / .05 * Math.PI)); });
     x.setTransform(r, 0, 0, r, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.imageSmoothingQuality = 'high';
     x.setTransform(r * V.s, 0, 0, r * V.s, r * V.x, r * V.y);
-    const sc = this.scene; x.save(); x.translate(sh, 0); x.save(); x.translate(2031, 0); x.scale(-1, 1); x.drawImage(sc, 0, 0); x.restore(); x.save(); x.translate(1, 0); x.scale(-1, 1); x.drawImage(sc, 0, 0); x.restore(); x.drawImage(sc, 0, 0); x.restore();
+    x.save(); x.translate(sh, 0); if (W > 1016 * V.s + 1) x.drawImage(this.wide(), -1016, 0, 3048, 1344); else x.drawImage(this.scene, 0, 0); x.restore();
     if (this.night) { x.globalCompositeOperation = 'multiply'; x.fillStyle = '#5a66a8'; x.fillRect(-1016, 0, 3048, 1344); x.globalCompositeOperation = 'source-over'; }
     // the hero, standing on the big root
     const hx = ux(-99), hy = uy(-97.2); x.fillStyle = 'rgba(24,12,30,.34)'; x.beginPath(); x.ellipse(hx + 4, hy - 1, 46, 7, 0, 0, 7); x.fill();

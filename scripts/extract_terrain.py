@@ -13,7 +13,8 @@ Player character 3001/3002 GridMoverComponent WalkableGroundTypeKey 3 -> TbEntit
 (server override key 1 = Around).
 Writes data\entities\terrain\<map>.png (1 px per cell, minimap tile colour, transparent = no tile; image row 0 = highest y = H-1,
 so north is up), <map>.json (ground rows, minimap rows, legends) and terrain_index.json.
-Read-only on game files. Needs work\cab_index.json (scripts\yoo_cab_index.py) to resolve Tile assets in shared bundles."""
+Read-only on game files. Uses game_files.CAB to resolve Tile assets in shared bundles."""
+import game_files
 import sys, os, re, json, zipfile, struct, collections, msgpack, UnityPy
 GT = ['None', 'Wall', 'Block', 'Water', 'Tree', 'Hill', 'Shallow', 'Around', 'HyalineBlock']
 GT_CHAR = {'None': '.', 'Wall': 'W', 'Block': '#', 'Water': '~', 'Tree': 'T', 'Hill': '^', 'Shallow': ',', 'Around': 'a', 'HyalineBlock': 'h'}
@@ -30,16 +31,14 @@ def lite(mid):
     return hdr, u.unpack()
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APK = os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')
-BASE = os.path.join(ROOT, 'apk_pull', 'base.apk')
-MAN = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+MAN = game_files.MAN
 OUT = os.path.join(ROOT, 'data', 'entities', 'terrain')
 maps = [a for a in sys.argv[1:]] or ['10', '11', '12', '13', '14', '16', '17', '19', '21', '23']
 
 bundles = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(
     rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(MAN, 'rb').read())}
-CAB = json.load(open(os.path.join(ROOT, 'work', 'cab_index.json')))
-zips = [zipfile.ZipFile(APK), zipfile.ZipFile(BASE)]
+CAB = json.load(open(game_files.CAB))
+zips = [game_files.Pack()]
 def load_hash(h):
     p = f'assets/yoo/DefaultPackage/{h}.bundle'
     for z in zips:

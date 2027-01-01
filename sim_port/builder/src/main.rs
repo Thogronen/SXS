@@ -1,6 +1,6 @@
 //! Data builder: the Rust port of scripts\export_planner_model.py and what it pulls in.
 //!
-//!   sxs-builder build <data root> <out model.json> [--rules <out rules.json>] [--cached-regions] [--python-parity]
+//!   sxs-builder build <data root> <out model.json> [--rules <out rules.json>] [--cached-regions] [--python-parity] [--opened yyyy-mm-dd] [--dated none|ids]
 //!   sxs-builder compare <a.json> <b.json>
 mod account;
 mod achievements;
@@ -207,6 +207,7 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
     put("journals", economy::journals(w));
     put("vault", economy::vault_offers(w));
     put("market", economy::market(w));
+    put("affection", economy::affection(w));
     put("relics", account::relics(w));
     put("commissions", events::commissions(w));
     put("appearance", account::appearance(w));
@@ -223,10 +224,12 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
         put("side_areas", regions::side_areas(w));
         put("gap", fight_rules::gap(w));
         put("chests", chests::chests(w));
+        put("prizes", events::prizes(w));
         put("worth", chests::worth(w, events::prayer(w).get("voucher_shards").i()));
         put("home_rewards", chests::home_rewards(w));
         put("crops", chests::crops(w));
         put("pet_roll", pet_roll::pet_roll(w));
+        put("pet_shop", pet_roll::pet_shop(w));
         let names: Vec<(i64, String)> = partners.iter().map(|p| (p.1, p.2.clone())).collect();
         put("partner_rewards", partner_rewards::partner_rewards(w, &names));
         let mut awards = achievements::level_achievements(w).arr().to_vec();
@@ -234,6 +237,15 @@ fn build(w: &World, cached_regions: bool) -> (Val, Val) {
         put("level_achievements", Val::Arr(awards));
         put("counter_achievements", achievements::counter_achievements(w));
         put("box_points", achievements::box_points(w));
+        let set = &w.d.t("TbGameSettings").rows[0];
+        put("counted_by", obj! {"shop_score" => set.get("ShopScoreByCostOneDiamondItem").clone(), "conquest" => set.get("LegionBossDailyChallengeTimes").clone(),
+            "arena_fights" => crate::or_json(set.get("ArenaSetting"), "{}").get("InitChallengeCount").clone(),
+            "broken" => economy::ore_broken(w), "dishes" => achievements::dishes_known(w),
+            "rifts_a_week" => set.get("VoidFissureWeeklyRewardTimes").clone(),
+            "clash_attacks_a_week" => w.d.t("TbLegionFightPeriodInfo").rows.iter().filter(|r| r.get("PhaseStatus").key() == "Start").count() as i64
+                * crate::or_json(set.get("LegionFightSettings"), "{}").get("MemberAttackCount").i(),
+            "aptitude" => { let p = crate::or_json(set.get("PetSetting"), "{}"); arr![p.get("PetAbilityPowerLevel").i(), p.get("PetAbilityPowerCount").i()] }});
+        put("odyssey", achievements::odyssey(w));
         put("demon", economy::demon_battlefield(w));
         put("daily_events", economy::daily_events(w));
         put("home_visitors", economy::home_visitors(w));
@@ -537,6 +549,10 @@ fn gems(w: &World) -> Val {
         (r.get("Id").i().to_string(), Val::Obj(items))
     }).collect();
     let conditions = w.d.t("TbConditionInfo");
+    // merges of a high tier have a door of their own
+    let door = w.d.t("TbFunctionLimitInfo").rows.iter().find(|r| r.get("Type").s() == "HighRankGemMerge").expect("the door of the high merges").get("Condition").clone();
+    let door = crate::world::or_json(&door, "{}");
+    let high: Vec<Val> = w.d.t("TbGemMergeInfo").rows.iter().map(|r| Val::Arr(vec![Val::Int(r.get("Rank").i()), Val::Int((r.get("IsHighRankMerge").i() != 0) as i64)])).collect();
     let level = |id: i64| conditions.rows.iter().find(|x| x.get("ClassId").i() == id).expect("socket condition").get("Condition").get("Level").i();
     let sockets: Vec<Val> = w.d.t("TbEquipInlaySiteInfo").rows.iter().map(|r| {
         Val::Arr(vec![Val::Str(r.get("EquipPos").s().into()), Val::Int(level(r.get("CondtionId").i()))])
@@ -544,6 +560,8 @@ fn gems(w: &World) -> Val {
     Val::Obj(vec![
         ("lines".into(), Val::Arr(lines.into_values().map(|(pos, tiers)| Val::Obj(vec![("slots".into(), Val::Arr(pos)), ("tiers".into(), Val::Arr(tiers))])).collect())),
         ("merge".into(), Val::Arr(merge)),
+        ("high_merge".into(), Val::Arr(high)),
+        ("high_rank".into(), Val::Str(crate::world::RANKS[door.get("Rank").i() as usize].into())),
         ("sockets".into(), Val::Arr(sockets)),
         ("level".into(), Val::Int(level(700))),
         ("pools".into(), Val::Obj(pools)),
@@ -606,9 +624,20 @@ fn relic_fight(w: &World) -> Val {
 }
 
 fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(k) = args.iter().position(|a| a == "--opened") {
+        let n: Vec<i64> = args.get(k + 1).map(|x| x.split('-').filter_map(|x| x.parse().ok()).collect()).unwrap_or_default();
+        assert!(n.len() == 3 && n[0] >= 2000, "--opened asks for a date: yyyy-mm-dd");
+        events::OPENED.set((n[0], n[1], n[2])).unwrap();
+        args.drain(k..k + 2);
+    }
+    if let Some(k) = args.iter().position(|a| a == "--dated") {
+        let ids = args.get(k + 1).expect("--dated asks for event ids or none");
+        events::DATED.set(if ids == "none" { Vec::new() } else { ids.split(',').map(|x| x.parse().expect("an event id")).collect() }).unwrap();
+        args.drain(k..k + 2);
+    }
     let usage = || {
-        eprintln!("usage: sxs-builder build <data root> <out.json> [--rules <rules.json>] [--cached-regions] [--python-parity]\n       sxs-builder events <data root> <today yyyy-mm-dd> <out.json>\n       sxs-builder fighter <data root> <account.json> [unit.json]\n       sxs-builder compare <a.json> <b.json>");
+        eprintln!("usage: sxs-builder build <data root> <out.json> [--rules <rules.json>] [--cached-regions] [--python-parity] [--opened yyyy-mm-dd] [--dated none|ids]\n       sxs-builder events <data root> <today yyyy-mm-dd> <out.json>\n       sxs-builder fighter <data root> <account.json> [unit.json]\n       sxs-builder compare <a.json> <b.json>");
         ExitCode::from(2)
     };
     match args.first().map(|s| s.as_str()) {

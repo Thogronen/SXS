@@ -33,7 +33,7 @@ pub struct TeamResult { pub cleared: bool, pub turns: i32, pub members: Vec<Memb
 /// everything in a Fight that belongs to one player rather than to the map
 macro_rules! swap_player { ($a:expr, $b:expr, $($f:ident),*) => { $(std::mem::swap(&mut $a.$f, &mut $b.$f);)* } }
 fn swap_state<'a>(a: &mut Fight<'a>, b: &mut Fight<'a>) {
-    swap_player!(a, b, ramp_n, ally, conv, in_stance, anchor, ctx, burst, counters, was_gap, mines, marks, stored, fcnt, energy, fnext, frosted, surged, again, fire,
+    swap_player!(a, b, m, ramp_n, ally, conv, in_stance, anchor, ctx, burst, counters, was_gap, mines, marks, stored, fcnt, energy, fnext, frosted, surged, again, fire,
         immo, phoenix_used, dealt, btabs, taken, hl, pet_uses, summons, turn, counter_state, kcnt, low, burst_on, cel, heal_charge, had_shield, charge, spent,
         hp_bonus, cast_add, basis, def_diff, diff_spd, cast_dmg, casts, used_once, suppression, mon_suppression, fantasia_mult, ons, mods, reds, on_st, orbs, orb_more, crown, single, suck,
         n_units, by, strike_vul, dot_tick, first_unit, unit_rank, shadow, shadow_done, deaths, fiend_done, next_cast, totem, cast_flat, ward, guard, ustats,
@@ -231,11 +231,23 @@ impl<'a> Fight<'a> {
 /// there is more than one (TbGamePlayModeInfo.TeamPosOffset). `turns` is the stage's limit, counted as in a solo fight.
 #[allow(clippy::too_many_arguments)]
 pub fn run_party(m: &Model, sc: &mut Scratch, players: &[(Vec<i32>, Vec<i32>)], offsets: &[(i32, i32)], stage: usize, seed: u32, turns: i32) -> Result<TeamResult, String> {
+    let seats: Vec<Seat> = players.iter().map(|p| Seat { m, order: &p.0, charms: &p.1 }).collect();
+    run_party_from(&seats, sc, offsets, stage, seed, turns, None, false)
+}
+
+/// One player of a team: their character (each with the same stage in the same place), Techniques in slot order and Charms.
+#[derive(Clone, Copy)]
+pub struct Seat<'a> { pub m: &'a Model, pub order: &'a [i32], pub charms: &'a [i32] }
+
+/// The same with the HP each player comes in with (`from`; 0 = fallen in an earlier room, takes no part) and with or without their Fantomons.
+#[allow(clippy::too_many_arguments)]
+pub fn run_party_from(players: &[Seat], sc: &mut Scratch, offsets: &[(i32, i32)], stage: usize, seed: u32, turns: i32, from: Option<&[f64]>, pet: bool) -> Result<TeamResult, String> {
+    let m = players[0].m;
     if !m.surv || !m.guests.contains_key(&stage) { return Err("team fights need a stage with arena monster behaviour and survival rules".into()); }
     let count = players.len();
     sc.fights += 1;
-    let mut f = Fight::new(m, sc, &players[0].0, &players[0].1, stage, seed);
-    let mut spare: Vec<Fight> = players.iter().map(|p| Fight::new(m, sc, &p.0, &p.1, stage, seed)).collect();
+    let mut f = Fight::new(m, sc, players[0].order, players[0].charms, stage, seed);
+    let mut spare: Vec<Fight> = players.iter().map(|p| Fight::new(p.m, sc, p.order, p.charms, stage, seed)).collect();
     let mut slot = vec![0usize];
     if count > 1 {
         let at = |o: (i32, i32)| (m.player_pos.0 + o.0, m.player_pos.1 + o.1);
@@ -256,11 +268,18 @@ pub fn run_party(m: &Model, sc: &mut Scratch, players: &[(Vec<i32>, Vec<i32>)], 
     for p in 0..count {
         f.activate(p);
         f.anchor = f.ctx.kit.anchor.map_or(0, |a| a.0);
-        f.stage_start(&players[p].0, &players[p].1);
+        f.stage_start(players[p].order, players[p].charms);
         f.effect_start(&[], m.stages[stage].stype.as_str());
         f.kit_start();
+        if let Some(hp) = from { f.units[0].hp = hp[p].min(f.units[0].mx).max(0.0); }
     }
     f.activate(0);
+    for p in 0..count {
+        if from.is_none_or(|hp| hp[p] > 0.0) { continue; }
+        let i = f.unit_of(p);
+        f.park(i);
+        if let Some(g) = f.guest.as_mut() { g.player_gone(p); }
+    }
     let mut n = vec![0i32; count];
     let own_turns = m.stages[stage].own_turns;
     let mut missed = 0;
@@ -308,7 +327,7 @@ pub fn run_party(m: &Model, sc: &mut Scratch, players: &[(Vec<i32>, Vec<i32>)], 
         let p = f.me();
         f.guest_host_turn();
         if f.units[0].hp > 0.0 {
-            f.my_turn_play(sc, ready, budget, round, n[p], &mut missed, false);
+            f.my_turn_play(sc, ready, budget, round, n[p], &mut missed, pet);
             n[p] += 1;
             if f.me() == p && f.calm.0 > 0 { f.calm.0 -= 1; }
         }

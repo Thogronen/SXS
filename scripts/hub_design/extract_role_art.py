@@ -1,5 +1,6 @@
 """Full-body class art (UI/Role ImgNan = male, ImgNv = female) and a portrait cut from it for the profile card. Read-only on the game files.
 Which picture is which class: the off-hand in the art (book Sorcerer, orb Sage, shield Knight; TbEquipTypeInfo)."""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import os, re, zipfile
 import UnityPy
 from PIL import Image
@@ -11,9 +12,9 @@ FACE = {'Fashi_m': (.6, .1), 'Zhanshi_m': (.565, .13), 'Doushi_m': (.515, .13), 
         'Fashi_f': (.46, .29), 'Zhanshi_f': (.625, .2), 'Doushi_f': (.7, .17), 'Huwei_f': (.53, .31), 'Shushi_f': (.45, .31), 'Xianzhe_f': (.5, .16)}
 
 if __name__ == '__main__':
-    b = open(os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes'), 'rb').read()
+    b = open(game_files.MAN, 'rb').read()
     B = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(rb'([\x20-\x7e]{3,400}\.bundle) \x00([0-9a-f]{32})', b)}
-    z = zipfile.ZipFile(os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk'))
+    z = game_files.Pack()
     for g, s in (('nan', 'm'), ('nv', 'f')):
         for n, c in CLS.items():
             env = UnityPy.load(z.read('assets/yoo/DefaultPackage/%s.bundle' % B[f'defaultpackage_assets_image_ui_role_img{g}_{n}.bundle']))

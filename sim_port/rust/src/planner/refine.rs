@@ -4,7 +4,7 @@
 //! Odds (C: EquipPurifyPercentRuleContent): every line type of the slot equally likely, the value between the two ends of
 //! TbEquipRankInfo.RankOtherPropRange. A: the value is spread evenly over that range.
 use std::collections::HashMap;
-use std::rc::Rc;
+use std::sync::{Arc, Mutex, RwLock};
 
 const LINES: usize = 4;
 /// Line values are sorted into this many equally likely classes.
@@ -39,10 +39,52 @@ fn draws(n: usize) -> Vec<(Vec<u8>, f64)> {
     out
 }
 
+/// Every set of lines with its chance, and by number of locked lines: stones in units, and for the sets that share those lines (they
+/// stand next to each other) what they can turn into and how likely.
+/// `order`: the sets as `draws` gives them, the order they are added up in.
+struct Odds { sets: Vec<(Set, f64)>, order: Vec<usize>, moves: Vec<(usize, Vec<(std::ops::Range<usize>, Vec<(usize, f64)>)>)> }
+
+/// The odds hang on the stone costs only: worked out once.
+fn odds(costs: &[f64]) -> Arc<Odds> {
+    static KEPT: Mutex<Vec<(Vec<f64>, Arc<Odds>)>> = Mutex::new(Vec::new());
+    let mut kept = KEPT.lock().unwrap();
+    if let Some(x) = kept.iter().find(|x| x.0 == costs) { return x.1.clone(); }
+    let mut sets: Vec<(Set, f64)> = draws(LINES).into_iter().map(|(s, p)| (sorted([s[0], s[1], s[2], s[3]]), p)).collect();
+    let drawn: Vec<Set> = sets.iter().map(|s| s.0).collect();
+    sets.sort_by(|a, b| a.0.cmp(&b.0));
+    let at: HashMap<Set, usize> = sets.iter().enumerate().map(|(i, s)| (s.0, i)).collect();
+    let order = drawn.iter().map(|s| at[s]).collect();
+    let moves = (0..costs.len().min(LINES)).filter_map(|locked| {
+        let units = (costs[locked] / costs[0]).round() as usize;
+        if units == 0 || units > MOST { return None; }
+        let rolled = draws(LINES - locked);
+        let mut groups = vec![];
+        let mut from = 0;
+        while from < sets.len() {
+            let same = &sets[from].0[..locked];
+            let to = from + sets[from..].iter().take_while(|s| &s.0[..locked] == same).count();
+            let into = rolled.iter().map(|(new, p)| {
+                let mut s = [0u8; LINES];
+                s[..locked].copy_from_slice(same);
+                s[locked..].copy_from_slice(new);
+                (at[&sorted(s)], *p)
+            }).collect();
+            groups.push((from..to, into));
+            from = to;
+        }
+        Some((units, groups))
+    }).collect();
+    let made = Arc::new(Odds { sets, order, moves });
+    kept.push((costs.to_vec(), made.clone()));
+    made
+}
+
 /// Worth of the lines of a piece after `k` units of stones, against a piece as it drops (1.0 at k = 0).
 /// `weights`: Power of one average line of each type; `lo`, `hi`: the roll range; `costs`: stones by number of locked
 /// lines; one unit = `costs[0]` stones.
-pub fn curve(weights: &[f64], lo: f64, hi: f64, costs: &[f64]) -> Vec<f64> {
+pub fn curve(weights: &[f64], lo: f64, hi: f64, costs: &[f64]) -> Vec<f64> { curve_to(weights, lo, hi, costs, MOST) }
+/// The first `most` units of it: no point hangs on a later one.
+fn curve_to(weights: &[f64], lo: f64, hi: f64, costs: &[f64], most: usize) -> Vec<f64> {
     if weights.is_empty() || costs.is_empty() || costs[0] <= 0.0 { return vec![1.0]; }
     // the classes: every type at evenly spaced rolls, sorted, cut into equal parts
     let mut atoms: Vec<f64> = weights.iter()
@@ -56,53 +98,52 @@ pub fn curve(weights: &[f64], lo: f64, hi: f64, costs: &[f64]) -> Vec<f64> {
         atoms.iter().enumerate().map(|(j, v)| v * (b.min(j as f64 + 1.0) - a.max(j as f64)).max(0.0)).sum::<f64>() / width
     }).collect();
 
-    let sets: Vec<(Set, f64)> = draws(LINES).into_iter().map(|(s, p)| (sorted([s[0], s[1], s[2], s[3]]), p)).collect();
-    let at: HashMap<Set, usize> = sets.iter().enumerate().map(|(i, s)| (s.0, i)).collect();
-    // by lines locked: for every set, what it can turn into and how likely
-    let moves: Vec<(usize, Vec<Vec<(usize, f64)>>)> = (0..costs.len().min(LINES)).filter_map(|locked| {
-        let units = (costs[locked] / costs[0]).round() as usize;
-        if units == 0 || units > MOST { return None; }
-        let rolled = draws(LINES - locked);
-        let to = sets.iter().map(|(set, _)| rolled.iter().map(|(new, p)| {
-            let mut s = [0u8; LINES];
-            s[..locked].copy_from_slice(&set[..locked]);
-            s[locked..].copy_from_slice(new);
-            (at[&sorted(s)], *p)
-        }).collect()).collect();
-        Some((units, to))
-    }).collect();
-
+    let odds = odds(costs);
+    let Odds { sets, order, moves } = &*odds;
     let now: Vec<f64> = sets.iter().map(|(s, _)| s.iter().map(|c| value[*c as usize]).sum()).collect();
-    let start: f64 = sets.iter().zip(&now).map(|((_, p), v)| p * v).sum();
+    let sum = |row: &[f64]| order.iter().map(|&i| sets[i].1 * row[i]).sum::<f64>();
+    let start = sum(&now);
     if start <= 0.0 { return vec![1.0]; }
     let mut table: Vec<Vec<f64>> = vec![now];
-    for k in 1..=MOST {
-        let row: Vec<f64> = (0..sets.len()).map(|s| {
-            let mut best = table[k - 1][s];
-            for (units, to) in &moves {
-                if *units > k { continue; }
-                let after = &table[k - units];
-                let keep = after[s];
-                let v: f64 = to[s].iter().map(|(n, p)| p * after[*n].max(keep)).sum();
-                if v > best { best = v; }
+    let mut worth = vec![0.0; sets.len()];
+    for k in 1..=most {
+        let mut best = table[k - 1].clone();
+        for (units, groups) in moves {
+            if *units > k { continue; }
+            let after = &table[k - units];
+            for (of, to) in groups {
+                // all sets with the same locked lines at once; each keeps its old lines when the new ones are worse
+                let (keep, sum) = (&after[of.clone()], &mut worth[of.clone()]);
+                sum.fill(0.0);
+                for (n, p) in to {
+                    let new = after[*n];
+                    for (v, k) in sum.iter_mut().zip(keep) { *v += p * if new > *k { new } else { *k }; }
+                }
+                for (b, v) in best[of.clone()].iter_mut().zip(sum.iter()) { if *v > *b { *b = *v; } }
             }
-            best
-        }).collect();
-        table.push(row);
+        }
+        table.push(best);
     }
-    table.iter().map(|row| sets.iter().zip(row).map(|((_, p), v)| p * v).sum::<f64>() / start).collect()
+    table.iter().map(|row| sum(row) / start).collect()
 }
 
-/// `curve`, worked out once for each set of line worths (to two places, against their mean).
-pub fn cached(weights: &[f64], lo: f64, hi: f64, costs: &[f64]) -> Rc<Vec<f64>> {
-    thread_local!(static SEEN: std::cell::RefCell<HashMap<(Vec<i64>, i64, i64), Rc<Vec<f64>>>> = Default::default());
+/// `curve`, worked out once for each set of line worths (to two places, against their mean), for all threads; at least as far as
+/// `at` needs it for `units`.
+pub fn cached(weights: &[f64], lo: f64, hi: f64, costs: &[f64], units: f64) -> Arc<Vec<f64>> {
+    type Seen = HashMap<(Vec<i64>, i64, i64), Arc<Vec<f64>>>;
+    static SEEN: std::sync::OnceLock<RwLock<Seen>> = std::sync::OnceLock::new();
+    let seen = SEEN.get_or_init(Default::default);
     let mean = weights.iter().sum::<f64>() / weights.len().max(1) as f64;
     let mut key: Vec<i64> = weights.iter().map(|w| if mean > 0.0 { (100.0 * w / mean).round() as i64 } else { 0 }).collect();
     key.sort_unstable();
     let full = (key.clone(), (lo * 1000.0) as i64, (hi * 1000.0) as i64);
-    if let Some(c) = SEEN.with(|s| s.borrow().get(&full).cloned()) { return c; }
-    let made = Rc::new(curve(&key.iter().map(|k| *k as f64 / 100.0).collect::<Vec<_>>(), lo, hi, costs));
-    SEEN.with(|s| { let mut s = s.borrow_mut(); if s.len() >= 6_000 { s.clear(); } s.insert(full, made.clone()); });
+    let need = (units.max(0.0).min(MOST as f64).floor() as usize + 1).min(MOST);
+    if let Some(c) = seen.read().unwrap().get(&full) { if c.len() > need || c.len() == 1 { return c.clone(); } }
+    let most = [5, 15, 50].into_iter().find(|n| *n >= need).unwrap_or(MOST);
+    let made = Arc::new(curve_to(&key.iter().map(|k| *k as f64 / 100.0).collect::<Vec<_>>(), lo, hi, costs, most));
+    let mut s = seen.write().unwrap();
+    if s.len() >= 20_000 { s.clear(); }
+    s.insert(full, made.clone());
     made
 }
 
@@ -128,6 +169,14 @@ mod tests {
         assert!(c[1] > 1.0 && c[20] > c[1]);
         // four of the best line at the top roll is the most there can be: against the average piece that is 5 x 1.25 / 3
         assert!(c[MOST] < 5.0 * 1.25 / (3.0 * 1.025));
+    }
+
+    #[test]
+    fn a_short_curve_is_the_start_of_the_long_one() {
+        let w = [1.1, 0.4, 0.9, 1.6];
+        let all = curve(&w, 0.8, 1.25, &COSTS);
+        for most in [1, 5, 50] { assert_eq!(curve_to(&w, 0.8, 1.25, &COSTS, most), all[..=most]); }
+        for units in [3.4, 0.0, 14.0, 4.0, 260.0, 60.2] { assert_eq!(at(&cached(&w, 0.8, 1.25, &COSTS, units), units), at(&curve(&[0.4, 0.9, 1.1, 1.6], 0.8, 1.25, &COSTS), units)); }
     }
 
     #[test]

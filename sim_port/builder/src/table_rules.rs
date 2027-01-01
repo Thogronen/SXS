@@ -29,7 +29,7 @@ pub fn table_rules(w: &World) -> Val {
     }
     let by_rank: Vec<i64> = subranks().iter().map(|s| group.get(s).copied().unwrap_or(0)).collect();
     let used: BTreeSet<i64> = by_rank.iter().copied().filter(|&i| i != 0).collect();
-    let nums = Val::Obj(used.iter().map(|&i| (i.to_string(), Val::Arr(w.level_numbers(i).arr().iter().take(w.max_lv + 1).cloned().collect()))).collect());
+    let nums = Val::Obj(used.iter().map(|&i| (i.to_string(), Val::Arr(w.level_numbers(i).arr().iter().take(if w.parity { w.max_lv + 1 } else { usize::MAX }).cloned().collect()))).collect());
     let score_scale = obj! {"props" => props, "by_rank" => by_rank, "nums" => nums};
 
     let settings = d.t("TbGameSettings");

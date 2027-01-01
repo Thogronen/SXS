@@ -1,6 +1,7 @@
 """Website only: everybody starts as a level 1 character with nothing invested (user, 28 Dec). The example player belongs to the canvas boards, never to the site.
 Level and rank live in me.js (ME.level, ME.ri, ME.base4) and every page reads them there. This file makes the tables me.js needs and changes the pages that carry an example.
 python newstart.py   fetches the rank emblems that are missing (released game files only)"""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import csv, json, os, re, sqlite3
 import released
 HERE = os.path.dirname(os.path.abspath(__file__)); ICONS = os.path.join(released.SXS, 'data', 'icons'); OWNS = '(window.ME && window.ME.own())'
@@ -109,9 +110,10 @@ def gear_ids(): return {p['id'] for L in gear()['p'].values() for p in L}
 
 
 def apply(html, page):
+    joined = '/*resp*/' in html          # both arrangements on one page (responsive.py): a text may stand in each
     def once(a, b, n=1):
         nonlocal html
-        if html.count(a) != n: raise SystemExit(f'{page}: {html.count(a)} times: {a[:70]}')
+        if html.count(a) < n or not joined and html.count(a) != n: raise SystemExit(f'{page}: {html.count(a)} times: {a[:70]}')
         html = html.replace(a, b)
     if page in ('gear', 'index', 'profile'):
         # one character, one bag: the Archmage on Aqualis keeps it too; slots go as high as your rank allows
@@ -165,17 +167,11 @@ def apply(html, page):
         once("bdT = { t: col.up ? LEFT_H(col.b) : 'Rank up first', k: col.up && col.b < 36, c: 'tmr' + (col.up && col.b >= 36", "bdT = { t: UP ? LEFT_H(col.b) : RUF, k: UP && col.b < 36, c: 'tmr' + (UP && col.b >= 36"); once("bdE: col.up ? 'Expert I' : 'The limit for Elite III'", 'bdE: UP ? ME.cap()[2] : \'The limit for \' + ME.cap()[2]')
         once("bdS: col.up ? to > now", 'bdS: UP ? to > now')
         # your level is a number you can type
-        once('<span>Level 70, server day {{srvD}}</span>', '<span>Level {{myLv}}, server day {{srvD}}</span>')
+        LVI = '<input type="text" inputmode="numeric" maxlength="3" aria-label="Your level" value="{{lvT}}" onChange="{{lvCh}}" onFocus="{{lvFo}}" onBlur="{{lvBl}}" onKeyDown="{{lvKey}}">'
+        once('Level <b>70</b>', 'Level ' + LVI)      # the computer's home card
+        if page == 'index': once('<small>Level</small><b>70</b>', '<small>Level</small>' + LVI)      # the phone's sheet
         once('<span>Level 70, {{rankN}}</span>', '<span><label class="lvn">Level <input type="text" inputmode="numeric" maxlength="3" value="{{lvT}}" onChange="{{lvCh}}" onFocus="{{lvFo}}" onBlur="{{lvBl}}" onKeyDown="{{lvKey}}"></label>, {{rankN}}</span>')
         once('</head>', '<style>.im.e0{background:none!important;border-radius:50%;outline:2px dashed #9a988f;outline-offset:-5px}.sma .rgi.emp{box-sizing:border-box;width:34px!important;height:34px!important;padding:0!important;margin:0!important;border-radius:50%;outline:2px dashed #9a988f;outline-offset:-3px}.wl .rd2.wrd{top:128px}.wl .rd2.trn{top:184px}.sid .mns.mns{font-size:20px;gap:0 6px}.whl .gsl .im.e0{outline:0}.whl .gsl .gq0:before{background:none;border:3px solid #a9a9a4;border-radius:50%}.whl .gsl .gq0:has(.e0),.whl .gsl .gq0:has(.e0):hover{background:rgba(20,20,24,.35);box-shadow:none}.whl .gsl .gq0:has(.e0):before{border:2px dashed #8e8c84}.gsl .off{visibility:hidden}.nxi{position:absolute;left:0;top:0;width:430px;height:187px;background-size:cover;background-position:50%}.lvn{display:inline;cursor:text}.lvn input{width:34px;height:24px;padding:0;border:0;border-bottom:2px dotted currentColor;background:none;color:inherit;font:inherit;text-align:center}.lvn input:focus{outline:0;border-bottom-style:solid}</style></head>')
-    # the fight "Map" is called Packs, as on home, profile and gear
-    PACKS = {'skills': (("['Overall', 'Map',", "['Overall', 'Packs',"), ("'', 'the map', 'bosses'", "'', 'packs', 'bosses'"), ("' for the map'", "' for packs'"), ("'on the map', 'against bosses'", "'against packs', 'against bosses'")),
-             'tier-list': (("['Overall', 'Map',", "['Overall', 'Packs',"),),
-             'pets': (("'On the map'", "'Against packs'"), ("['Bosses', 'Map',", "['Bosses', 'Packs',"), ("'on the map'", "'against packs'")),
-             'relics': (("['Map', V.goF1", "['Packs', V.goF1"), ('goF1}}">Map</button>', 'goF1}}">Packs</button>'), ("['Map', 'on the map']", "['Packs', 'against packs']"), ("s.f === 1 ? 'Map'", "s.f === 1 ? 'Packs'"))}
-    for a, b in PACKS.get(page, ()):
-        if a not in html: raise SystemExit(f'{page}: not found: {a}')
-        html = html.replace(a, b)
     if page == 'index': once('<a href="#" style="left:0px;top:231px;width:404px;height:288px"', '<a href="map.html" style="left:0px;top:231px;width:404px;height:288px"')
     if page == 'gear':
         once("+(v / 100).toFixed(1) + '%' : th(v)", "+(v / 100).toFixed(1) + '%' : v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : th(v)")
@@ -240,7 +236,7 @@ def clothes(out):
 
 if __name__ == '__main__':
     import UnityPy, gacha
-    raw = open(os.path.join(gacha.ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes'), 'rb').read(); want = {r['icon'] for r in ladder()} - {f[:-4] for f in os.listdir(os.path.join(ICONS, 'skills'))}
+    raw = open(game_files.MAN, 'rb').read(); want = {r['icon'] for r in ladder()} - {f[:-4] for f in os.listdir(os.path.join(ICONS, 'skills'))}
     for b in sorted({x.decode() for x in re.findall(rb'defaultpackage_assets_(?:image|prefabs_ui)_[\w-]*(?:rank|common|skill|icon)[\w-]*\.bundle', raw)}, key=lambda b: 'rank' not in b):
         if not want: break
         try: T = gacha.images(b, {w.lower() for w in want})

@@ -1,0 +1,21 @@
+/* what the event pages built from the tables add to event_phone.css and event_desk.css */
+.evg.evp .scp,.evg.evd .pn .evq{background:linear-gradient(var(--str),var(--pap) 260px)}
+.evg .epc{background-size:cover;background-position:50% 0}
+.evg .ebg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(18,30,44,.62) 56%,rgba(18,30,44,.7))}
+.evg .scp h3.m{padding-top:16px}
+.evg .shp .gdr{margin-bottom:7px}
+.evd.evg .shp .gdr{margin:0;min-height:92px}
+.gwt{margin:12px 0 0!important;padding:11px 14px;border-radius:12px;background:var(--crd);box-shadow:inset 0 0 0 1.5px var(--lin);text-align:center;font:700 15px/20px F2;color:var(--in2)}
+.evd.evg .gwt{margin:0 0 6px!important;font:700 15px/20px F2;color:var(--in2)}
+.gl{margin-bottom:7px;padding:9px 10px 11px;border-radius:13px;background:var(--crd);box-shadow:0 1px 3px rgba(70,50,20,.14)}
+.evd.evg .gl{margin:0}
+.gl h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 8px;font:700 15px/20px F2}.gl h4 span{display:flex;align-items:center;gap:4px;flex:none;font:700 14px/20px F2;color:var(--in2)}.gl h4 .im{width:20px;height:20px}
+.lad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.lad.wide{grid-template-columns:repeat(3,1fr)}
+.evp .lad button{height:38px;min-width:0;border-radius:9px;background:var(--str);box-shadow:inset 0 0 0 1.5px var(--lin);font:800 14px/38px F1;text-align:center;white-space:nowrap}
+.evp .lad .on{background:#2f7d5b;color:#fff;box-shadow:none}.evp .lad .nx{box-shadow:inset 0 0 0 2.5px var(--red)}.evp .lad .no{opacity:.55;cursor:default}
+.rws{display:grid;gap:7px}.evd.evg .rws{grid-template-columns:1fr 1fr;gap:10px 14px}
+.rwd{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:13px;background:var(--crd);box-shadow:0 1px 3px rgba(70,50,20,.14)}
+.rwd>b{display:flex;align-items:center;gap:5px;flex:none;width:76px;font:800 16px/22px F1}.rwd>b .im{width:22px;height:22px}.rwd>span{display:flex;align-items:center;gap:8px;min-width:0;font:700 15px/19px F2}.rwd>span .im{width:40px;height:40px}
+.rwd.nx{box-shadow:0 0 0 2.5px var(--red)}.rwd.far{background:none;box-shadow:inset 0 0 0 1.5px var(--lin)}.rwd.far .im{opacity:.6}.rwd.dn{background:none;box-shadow:none;color:var(--in2)}.rwd.dn .im{opacity:.7}
+.evd.evg .evn h1{font-size:38px;white-space:nowrap}
+.evg h3>.sc-interp:first-child{font:inherit;color:inherit}

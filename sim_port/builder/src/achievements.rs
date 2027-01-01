@@ -104,6 +104,36 @@ pub fn box_points(w: &World) -> Val {
     Val::Obj(out.into_iter().collect())
 }
 
+/// How many dishes are known from the start, on each island, and by each recipe (TbCookingInfo.Condition; C: GetLearnedCount).
+pub fn dishes_known(w: &World) -> Val {
+    let (mut start, mut island, mut recipe) = (0i64, std::collections::BTreeMap::<i64, i64>::new(), std::collections::BTreeMap::<i64, i64>::new());
+    for r in &w.d.t("TbCookingInfo").rows {
+        let c = crate::or_json(r.get("Condition"), "{}");
+        if c.get("MapClassId").truthy() { *island.entry(c.get("MapClassId").i()).or_insert(0) += 1; }
+        else if c.get("ClassId").truthy() { *recipe.entry(c.get("ClassId").i()).or_insert(0) += 1; }
+        else { start += 1; }
+    }
+    let rows = |m: std::collections::BTreeMap<i64, i64>| Val::Arr(m.into_iter().map(|(k, n)| arr![k, n]).collect());
+    crate::obj! {"start" => start, "island" => rows(island), "recipe" => rows(recipe)}
+}
+
+/// The stages of the Bond Odyssey in order: [season, recommended Power, rank, season score, [[item, flat, times the rank]]]
+/// (TbNpcAdventureInfo; each is won once and pays its stage's awards).
+pub fn odyssey(w: &World) -> Val {
+    let (table, stages) = (w.d.t("TbNpcAdventureInfo"), w.d.t("TbStageInfo"));
+    let mut rows: Vec<&Val> = table.rows.iter().collect();
+    rows.sort_by_key(|r| (r.get("MapGroupId").i(), r.get("RegionId").i(), r.get("NodeId").i()));
+    Val::Arr(rows.into_iter().map(|r| {
+        let mut pays = Vec::new();
+        for rule in stages.one("Id", r.get("StageId").clone()).get("Awards").arr() {
+            for x in crate::regions::rule_rewards(w, rule) {
+                if let Some(i) = x.item { pays.push(if x.ranked { arr![i, 0.0f64, x.value] } else { arr![i, x.value, 0.0f64] }); }
+            }
+        }
+        arr![r.get("Season").i(), r.get("SeasonStageCombatRating").i(), r.get("SeasonSubRank").clone(), r.get("SeasonScore").i(), Val::Arr(pays)]
+    }).collect())
+}
+
 /// The number after `name:` in a params string such as `{ItemId:115,SourceOperate:'x'}`; None when absent.
 fn field(row: &Val, column: &str, name: &str) -> Option<i64> {
     let s = row.get(column).s();
@@ -115,7 +145,7 @@ fn field(row: &Val, column: &str, name: &str) -> Option<i64> {
 /// planner counts. Repeating rows follow the level awards' claim rule. A: a daily dungeon is taken to reach grade S
 /// on Normal once its island is entered (as the gear source assumes); the higher difficulties are not claimed.
 pub fn counter_achievements(w: &World) -> Val {
-    const KINDS: [(&str, &str, &str); 17] = [
+    const KINDS: [(&str, &str, &str); 40] = [
         ("SkillGacha", "prayers", "Count"),
         ("SkillGachaScoreCount", "prayers", "Count"),
         ("TotalProfessionLevel", "class_levels", "Level"),
@@ -134,6 +164,34 @@ pub fn counter_achievements(w: &World) -> Val {
         ("OpenElementChestCount", "element_pulls", "Count"),
         ("PetGachaScoreCount", "pet_points", "Count"),
         ("AstrologicalScoreCount", "season_score", "Score"),
+        // Dawnium spent, gem merges, Conquest and Arena attempts; and what the whole server has to reach. A: the best of the
+        // server is never behind this account, so those are paid when the account itself is there
+        ("ShopScoreCount", "shop_score", "Count"),
+        ("GemMergeCount", "gem_merges", "Count"),
+        ("LegionBossBattleCount", "conquest", "Count"),
+        ("ArenaChallengeCount", "arena_fights", "Count"),
+        ("AllMapGroupProgressTop", "map", "MapGroupProgress"),
+        ("DemonBattlefieldTop", "demon", "Layer"),
+        // ore broken with a tool, by the tool; gear melted; dishes and skill quality known; relic stars; aptitude of all Fantomons
+        ("MopUpBreak", "broken", "Count"),
+        ("EquipSplitCount", "melted", "Count"),
+        ("CookingLearnedCount", "dishes", "Count"),
+        ("SkillScoreCount", "skill_points", "Count"),
+        ("TreasureStarCount", "relic_stars", "Count"),
+        ("PetMaxAbility", "aptitude", "Count"),
+        // days and attempts of what is played daily or weekly
+        ("JoinSecretAreaDayCount", "crucible_days", "Count"),
+        ("JoinJointStrikeDayCount", "mirage_days", "Count"),
+        ("VoidFissureAwardCount", "rifts", "Count"),
+        ("LegionFightJoinBattleCount", "clash_attacks", "Count"),
+        ("TeamChallengeJoin", "tournaments", "Count"),
+        ("TeamChallengeGuess", "guesses", "Count"),
+        ("FriendGacha", "affection", "Count"),
+        ("FriendGachaScoreCount", "affection", "Count"),
+        // stages of the Odyssey, and the server's best there and in Conquest
+        ("NpcAdventureNode", "odyssey", "Count"),
+        ("NpcAdventureNodeTop", "odyssey", "Count"),
+        ("LegionBossProgressTop", "conquest_floor", "Layer"),
     ];
     let table = w.d.t("TbAchievementRawInfo");
     let mut out = Vec::new();
@@ -149,6 +207,12 @@ pub fn counter_achievements(w: &World) -> Val {
                 "map" => format!("map:{}", field(r, "GroupParams", "MapGroupId").expect("map achievement without a map")),
                 "season_score" => format!("season_score:{}", field(r, "GroupParams", "SeasonId").expect("season score without a season")),
                 "demon" => format!("demon:{}", field(r, "GroupParams", "EntryIndex").expect("layer achievement without a track")),
+                "broken" => {
+                    let of = r.get("GroupParams").s();
+                    let realms = w.d.t("TbMopUpDungeonInfo");
+                    let realm = realms.rows.iter().find(|d| of.contains(&format!("'{}'", d.get("Type").s()))).expect("ore achievement without a realm");
+                    format!("broken:{}", realm.get("CostDict").obj().iter().next().expect("realm without a tool").0)
+                }
                 c => c.to_string(),
             };
             // a repeating row with no threshold of its own comes one increment after the group's last single step
@@ -170,8 +234,10 @@ pub fn counter_achievements(w: &World) -> Val {
         }
     }
     let battles = w.d.t("TbDailyDungeonBattleInfo");
-    for r in rows_of(&table.rows, "DailyDungeonPersonalGrade") {
-        if !r.get("GroupParams").s().contains("'Normal'") {
+    // the server's milestones (4, 40 and 100 teams at S) pay everyone to whom the dungeon is open (C: DailyDungeonCountryAchievementRedDotItem)
+    for r in rows_of(&table.rows, "DailyDungeonPersonalGrade").into_iter().chain(rows_of(&table.rows, "DailyDungeonGradeTop")) {
+        let hard = r.get("GroupParams").s().contains("'Hard'");
+        if !hard && !r.get("GroupParams").s().contains("'Normal'") {
             continue;
         }
         let id = field(r, "GroupParams", "DungeonId").expect("grade achievement without a dungeon");
@@ -182,7 +248,8 @@ pub fn counter_achievements(w: &World) -> Val {
             let c = crate::or_json(w.d.t("TbConditionInfo").one("ClassId", gate.clone()).get("Condition"), "{}");
             if c.get("CombatRating").truthy() { c.get("CombatRating").f() } else { 0.0 }
         } else { 0.0 };
-        out.push(arr![format!("grade:{}:{}", b.get("EntryMapClassId").i(), rating as i64), 1i64, 0i64, 1i64, items(r)]);
+        let of = if r.get("AchievementType").s() == "DailyDungeonGradeTop" { "_teams" } else { "" };
+        out.push(arr![format!("{}{of}:{}:{}", if hard { "hard" } else { "grade" }, b.get("EntryMapClassId").i(), rating as i64), 1i64, 0i64, 1i64, items(r)]);
     }
     Val::Arr(out)
 }

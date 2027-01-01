@@ -6,8 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirna
 import released, wiki_links as W, pet_model as pm, p_setup as S, p_pets3 as P3, battle_sim as B
 
 TOP = 250
-LV = [1, 50, 100, 150, 200, 250]; RLV = list(range(1, 26)); START = [1, 3, 6, 10, 16, 24, 35]
-FOE = dict(Silver='4', Gold='5', Saint='6', Legend='7', Angel='8', Godtouched='9')
+LV = list(range(1, TOP + 1)); RLV = list(range(1, 26)); START = [1, 3, 6, 10, 16, 24, 35]
 
 
 def build(relics, skills, gear, pets, words):
@@ -33,7 +32,6 @@ def build(relics, skills, gear, pets, words):
         if sid not in SKI: return []
         e, ve = SKI[sid][:2]
         f = next((PROP[x] for x in [e, *json.loads(ve or '[]')] if x in PROP and any(k in (PROP[x][0] or '') for k in ('SkillAttack1', 'SkillCure', 'Shield'))), None)
-        if not f and sid == 10036: f = (json.dumps(dict(SkillAttack1=1e4 * B.WIND_WAVE, SkillFixedAttack1=1e4 * B.WIND_WAVE)), 2010)
         if not f: return []
         f, rp = json.loads(f[0]), f[1]
         return [(w, by, f[a], a, f.get(x, 0), x, rp) for a, x, w, by in [('SkillAttack1', 'SkillFixedAttack1', 'Damage', 'ATK'), ('SkillAttack2', 'SkillFixedAttack2', 'Last hit', 'ATK'), ('SkillCureByHp', 'SkillFixedCure', 'Heals', 'HP'), ('SkillCureByAttack', 'SkillFixedCure', 'Heals', 'ATK'), ('ShieldByDefence', 'SkillFixedShield', 'Shield', 'DEF')] if a in f]
@@ -43,7 +41,7 @@ def build(relics, skills, gear, pets, words):
     PHIT = {n: hits(16000 + i - 1600) for n, i in petid.items()}
     CH = {s: SKI[s][2:] for s in skills if s in SKI and json.loads(SKI[s][5] or '{}')}
 
-    ids = {'1200', '3', *FOE.values()} | {str(v) for g in grp.values() for v in g.values()} | {str(x) for c in CH.values() for x in (c[0], c[2])} | {str(json.loads(r[0]).get('0', 0)) for r in REL.values()} | {str(r[3]) for r in REL.values()} | {str(x) for r in GEAR.values() for x in r[1:]} | {str(h[6]) for v in [*HIT.values(), *PHIT.values()] for h in v}
+    ids = {'1200', '3',} | {str(v) for g in grp.values() for v in g.values()} | {str(x) for c in CH.values() for x in (c[0], c[2])} | {str(json.loads(r[0]).get('0', 0)) for r in REL.values()} | {str(r[3]) for r in REL.values()} | {str(x) for r in GEAR.values() for x in r[1:]} | {str(h[6]) for v in [*HIT.values(), *PHIT.values()] for h in v}
     C = {}
     for l in open(released.path('data/level_props.csv'), encoding='utf-8'):
         a = l.split(',')
@@ -61,7 +59,7 @@ def build(relics, skills, gear, pets, words):
         for p in json.loads(a or '[]') + json.loads(b or '[]'):
             if p not in C.get((lp, 1), {}): continue
             pct = p in B.FLOAT
-            l.append([stat.get(p, p), int(pct), curve([C.get((lp, n), {}).get(p, 0) * 1.2 / (100 if pct else 1) for n in RLV]), curve([C.get((str(sc), k), {}).get(p, 1e4) / 1e4 for k in range(7)])])
+            l.append([stat.get(p, p), int(pct), curve([C.get((lp, n), {}).get(p, 0) / (100 if pct else 1) for n in RLV]), curve([C.get((str(sc), k), {}).get(p, 1e4) / 1e4 for k in range(7)])])
         if l: by[relics[r]] = ['r', l]
 
     def lines(hs):
@@ -73,17 +71,11 @@ def build(relics, skills, gear, pets, words):
     for s, t in skills.items():
         if HIT[s]: by[t] = ['s', lines(HIT[s])]
     for s, (rp, g, rf, fac) in CH.items():
-        fac = json.loads(fac); p = next(iter(fac)); pv = p + 'Value'; u = pv if pv in fac else p; k_ = fac[u] / 1e4 * (100 if u == pv else 1 / 100 if p in B.FLOAT else 1)
+        fac = json.loads(fac); p = next(iter(fac)); pv = p + 'Value'; u = pv if pv in fac else p; k_ = fac[u] / 1e4 * (1 / 100 if u == p and p in B.FLOAT else 1)
         base = [C.get((str(grp.get(g, {}).get(rank[n - 1])), n), {}).get(u, 0) for n in LV]
         ranks = [C.get((str(rp), k), {}).get(u, 1e4) / 1e4 * C.get((str(rf), k), {}).get(u, 1e4) / 1e4 for k in range(1, 35)]
-        foe = []
-        if u == pv:      # points that turn into a share against an Elite of your level (facts CS004)
-            for n in LV:
-                fid, fl = ('3', n) if n <= 70 else (next((v for k, v in FOE.items() if rank[n - 1].startswith(k)), '3'), n)
-                foe.append(C.get((fid, fl), {}).get('Base' + pv, 0))
-            if not all(foe): continue
         if not any(base): continue
-        spec = ['c', stat.get(p, p), int(u == pv or p in B.FLOAT), curve([k_ * b / (foe[i] if foe else 1) for i, b in enumerate(base)]), curve(ranks)]
+        spec = ['c', stat.get(p, p), int(u == p and p in B.FLOAT), curve([k_ * b for b in base]), curve(ranks)]
         t = skills[s]
         if t in by: by[t].append(spec)      # a skill can hit and also raise a stat
         else: by[t] = spec
@@ -95,11 +87,11 @@ def build(relics, skills, gear, pets, words):
             if i not in GEAR or not level: continue
             mp, mc, rc = GEAR[i]; base = C.get((str(mc), level), {}).get(mp)
             if base is None: continue
-            rows.append([quality, int(base * (1 + C.get((str(rc), 1), {}).get(mp, 0) / 1e4))])
+            rows.append([quality, round(base * (1 + C.get((str(rc), 1), {}).get(mp, 0) / 1e4), 4)])          # rounded down only after the upgrade, as the game does
             up[t] = (mp, level)
         if rows:
             mp, level = up[t]
-            by[t] = ['g', stat.get(mp, mp), int('Percent' in mp), level, rows, curve([1] + [1 + C.get(('1200', n), {}).get(mp, 0) / 1e4 for n in LV[1:]])]
+            by[t] = ['g', stat.get(mp, mp), int('Percent' in mp), level, rows, curve([1] + [1 + C.get(('1200', n), {}).get(mp, 0) / 1e4 for n in LV])]
 
     pt = json.load(open(os.path.join(HERE, 'pets_stats.json'), encoding='utf-8')); PD = {y['n']: y for y in P3.data()['pets']}
     seen = {}
@@ -108,12 +100,14 @@ def build(relics, skills, gear, pets, words):
         q0, kind = PD[n]['q'], PD[n]['t']; key = f'{kind}{q0}'
         if key not in seen:
             tree = pm.tree(kind + 1 + 3 * q0, range(1, 11)); pages = []
-            for g in (0, 5, 10):
-                a = [0] * 14
-                for nd, d in tree.items():
-                    if d['page'] <= g: a = [x + y * [1, 1.1, 1.2][q0] for x, y in zip(a, pt['pats'][pt['idx'][str(kind)][str(nd)]][-1])]
-                pages.append(a)
+            for g in (0, 5, 10):          # the game's own order (CalculatePetPropsAsOrnament): level stats plus points, then the percentages on that whole
+                flat, pct = [0] * 4, [0] * 4
+                for d in tree.values():
+                    if d['page'] <= g:
+                        _, f, p = d['levels'][-1]
+                        flat = [x + int(f.get(n_, 0) + 1e-6) for x, n_ in zip(flat, ('MaxHp', 'Attack', 'Defence', 'Speed'))]; pct = [x + p.get(n_, 0) for x, n_ in zip(pct, ('MaxHp', 'Attack', 'Defence', 'Speed'))]
+                pages.append((flat, pct))
             # stats in the order of the base table: HP, ATK, DEF, SPD
-            seen[key] = [[curve([pt['base'][q0][lv - 1][s] * (1 + p[4 + s]) + p[s] for lv in LV]) for p in pages] for s in range(4)]
+            seen[key] = [[curve([int((pt['base'][q0][lv - 1][s] + f[s]) * (1 + p[s]) + 1e-6) for lv in LV]) for f, p in pages] for s in range(4)]
         by[pets[n]] = ['p', seen[key], lines(PHIT[n])]
     return dict(lv=LV, cv=cv, by=by)

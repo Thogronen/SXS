@@ -36,8 +36,11 @@ def sheet(pics):
         a = Image.open(os.path.join(ONE.SPRITES, f'trim_items_{i}.png')).convert('RGBA'); z = min((CELL - 4) / a.width, (CELL - 4) / a.height); a = a.resize((max(1, round(a.width * z)), max(1, round(a.height * z))), Image.LANCZOS)
         im.alpha_composite(a, (k % COLS * CELL + (CELL - a.width) // 2, k // COLS * CELL + (CELL - a.height) // 2))
     flat = f'ledger_sheet_{hashlib.sha256(im.tobytes()).hexdigest()[:8]}.webp'; o = os.path.join(ONE.SPRITES, flat)
-    if not os.path.exists(o): im.save(o, quality=90, method=6)
-    return ONE.url(flat), im.height // CELL
+    if not os.path.exists(o):               # pages build side by side: nobody may see a half-written sheet
+        t = f'{o}.{os.getpid()}'; im.save(t, 'WEBP', quality=90, method=6)
+        try: os.replace(t, o)
+        except PermissionError: os.remove(t)
+    import strips; return strips.cut(flat, im.height // CELL, 3)
 
 
 class Book:
@@ -178,16 +181,16 @@ def page(th=''):
     I = S.P3.data()['isl']; D = data(); u, c, n = D['sh']; css = S.kit.images() + C.CSS.replace('F1', F1).replace('F2', F2) + open(os.path.join(HERE, 'market.css'), encoding='utf-8').read().replace('F1', F1).replace('F2', F2)
     ic = lambda i: f'<div class="ic{" on" if i == ISL else ""}"><i class="im ki{i}"></i>' + (f'<span>{I[i]["n"]}<small>Level {I[i]["cap"]}</small></span>' if i == ISL else '') + '</div>'
     head = f'<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">{HOME}</a><div class="tbs"></div><div class="en"><input class="fnd" type="search" placeholder="Find an item" aria-label="Find an item"></div></div><div>{"".join(map(ic, range(8)))}<u class="ln"></u><div class="sg lsts"></div></div></div>'
-    css += f'.mkt .im.pic{{background-image:url({u});background-size:{c * 100}% {n * 100}%}}'
-    return f'<style>{css}</style><div class="cst sh mkt {th}"><div class="lrm" style="background-image:url({room(th)})"></div>{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + open(os.path.join(HERE, 'market.js'), encoding='utf-8').read()
+    css += f'.mkt .im.pic{{background-size:{c * 100}% {n * 100}%}}'
+    return f'<style>{css}</style><div class="cst sh mkt {th}"><div class="lrm" style="background-image:url({room(th)})"></div>{head}<div class="in" ref="{{{{root}}}}"></div></div><!--SCRIPT-->const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + __import__('strips').JS + open(os.path.join(HERE, 'market.js'), encoding='utf-8').read()
 
 
 def phone(th=''):
     """The Ledger on a phone (30 Dec): the same lists as rows, tap one and its ledger page slides up. In the shops you tick off what you bought, with the row of the event shop."""
     import p_phonehome as P
     rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read(); D = data(); u, c, n = D['sh']; D['have'] = HAVE
-    css = S.kit.images() + (C.CSS + rd('market.css') + rd('market_phone.css')).replace('F1', F1).replace('F2', F2) + f'.mkt .im.pic{{background-image:url({u});background-size:{c * 100}% {n * 100}%}}' + P.shell_css(th)
-    js = rd('market.js').replace('class Component extends', 'class Ledger extends') + rd('market_phone.js')
+    css = S.kit.images() + (C.CSS + rd('market.css') + rd('market_phone.css')).replace('F1', F1).replace('F2', F2) + f'.mkt .im.pic{{background-size:{c * 100}% {n * 100}%}}' + P.shell_css(th)
+    js = __import__('strips').JS + rd('market.js').replace('class Component extends', 'class Ledger extends') + rd('market_phone.js')
     find = '<label class="fdl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><input class="fnd" type="search" placeholder="Find an item" aria-label="Find an item" enterkeyhint="search"></label>'
     return (f'<style>{css}</style><div class="cst sh fh mkt mkp {th}"><div class="pbg" style="background-image:url({room(th)})"></div><div class="tp"><h1>Ledger</h1>{find}</div><div class="tbs"></div><div class="lsts"></div>'
             f'<div class="in" ref="{{{{root}}}}"></div>{P.rest("", "Ledger_Phone", th)}</div><!--SCRIPT-->{P.FACEJS}const D = {json.dumps(D, ensure_ascii=False, separators=(",", ":"))};\n' + js)

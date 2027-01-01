@@ -75,7 +75,7 @@ def gear_found(ids):
     grade = {}                                                          # reward rule -> island of its Daily Dungeon, by the highest level it drops
     caps = [40, 70, 100, 130, 160, 190, 220, 250]
     for lv, rules in con.execute('select DifficultyEquipDropLevelDict, DifficultyGradeAndRewardRulesDict from TbDailyDungeonMapGroupInfo'):
-        top = max(x for v in js(lv, '{}').values() for x in v); k = next(n for n, c in enumerate(caps) if top <= c)
+        top = max(x for v in js(lv, '{}').values() for x in v); k = next((n for n, c in enumerate(caps) if top <= c), None)          # above the last cap: an island the hub does not draw yet
         for g in js(rules, '{}').values():
             for l in g.values():
                 for r in l: grade.setdefault(r, set()).add(k)
@@ -153,8 +153,8 @@ def monster_drops(used, maps):
 
 
 def clear_pay(public=False):
-    """-> {(map, region): [things that give XP, {item: how many}, region rank]}: what clearing a region once pays. The planner's own rule (builder/src/regions.rs):
-    every one-time object and fight, its fixed rewards times their chance, rank-scaled ones at the region's rank. Nodes that grow back are left out."""
+    """-> {(map, region): [things that give XP, {item: how many}, region rank, items whose amount is not certain]}: what clearing a region once pays.
+    Every one-time object and fight. An amount is certain only when nothing about it is chance, a range, a condition or a rank multiplier. Nodes that grow back are left out."""
     M = json.load(open(os.path.join(HERE, 'out', 'mapref', 'MAPS.json'), encoding='utf-8')); ent = sqlite3.connect('file:' + os.path.join(ROOT, 'data', 'entities', 'entities.db').replace('\\', '/') + '?mode=ro', uri=True)
     ranks = ['None', 'Norank'] + [t + n for t in TIERS[:7] for n in '123'] + [f'Godtouched{a}_{b}' for a in '123' for b in '123']; mult = js(con.execute('select Nums from TbLevelNumber where Id=6').fetchone()[0])
     tap = {r['class_id']: r['stage_type'] for r in cs('data/entities/entity_caps.csv')}; byclass, bystage = collections.defaultdict(list), collections.defaultdict(list)
@@ -171,12 +171,14 @@ def clear_pay(public=False):
             if not at or not (fight or obj): continue
             grows = '公' in (name or '')
             if grows and not public: continue
-            key = (m, ids[at]); rank = ranks.index(sub[key]); o = out.setdefault(key, [0, collections.Counter(), sub[key]]); o[0] += not grows
+            key = (m, ids[at]); rank = ranks.index(sub[key]); o = out.setdefault(key, [0, collections.Counter(), sub[key], set()]); o[0] += not grows
             for r in byclass[c] + (bystage[c, sid] if sid else []):
                 cond = js(r['condition'], '{}') if r['condition'] else {}
                 if not r['item_id'] or (cond and cond.get('MapGroupId') != m): continue
                 try: v = float(r['prob']) * float(r['count'])
                 except ValueError: continue
+                if float(r['prob']) < 1 or (r['roll_min'] and r['roll_max'] and r['roll_min'] != r['roll_max']) or 'subrank' in r['mult'] or any(b for a, b in cond.items() if a != 'MapGroupId'):
+                    o[3].add(int(r['item_id']))
                 if r['roll_min'] and r['roll_max']: v *= (float(r['roll_min']) + float(r['roll_max'])) / 2
                 o[1][int(r['item_id'])] += v * (mult[min(rank, len(mult) - 1)] if 'subrank:6' in r['mult'] else 1)
     return out

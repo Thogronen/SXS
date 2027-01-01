@@ -2,6 +2,16 @@
 The site should read the same file: door -> page -> address ('site')."""
 import json, os, re
 D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'links.json'), encoding='utf-8'))
+# the event pages: [(door, icons of its calendar events)]; home and calendar make their links from this
+EVENTS = [(next(d for d, q in D['doors'].items() if q == k), p['events']) for k, p in D['pages'].items() if p.get('events')]
+EVJS = 'const EVP = ' + json.dumps({i: 'p%d' % n for n, (_, ics) in enumerate(EVENTS) for i in ics}) + ', EVPG = (im, on = true) => { const k = on && EVP[im.replace("im ", "")]; return { ' + ', '.join(f'p{n}: k === "p{n}"' for n in range(len(EVENTS))) + ', np: !k }; };\n'
+
+
+def event_links(row, inner, attrs=''):
+    """The link of a row to its event page; the row carries ...EVPG(icon, running). An address cannot be chosen while the page runs, so there is one link per page and one of them shows."""
+    return ''.join(f'<sc-if value="{{{{{row}.p{n}}}}}"><a {attrs} href="#" aria-label="{door}">{inner}</a></sc-if>' for n, (door, _) in enumerate(EVENTS))
+
+
 DOOR = re.compile(r'href="#"([^>]*? aria-label="([^"]+)")')
 
 

@@ -1,5 +1,6 @@
 """Calendar on a phone (30 Dec): the month, what is coming up, and the whole plan season by season. Dates, bars and levels are p_calendar.py's own, so the phone and the home panel agree.
 Six seasons and the first days. A season that is not out yet is not here at all: it comes with the release (notes/release_gate.md)."""
+import links
 import json, os
 import kit, p_calendar as K, p_setup as S, phonelist as L, p_phonehome as P
 from p_one import css, trim, url
@@ -57,7 +58,7 @@ class Component extends DCLogic {
     // one day
     V.dOn = !!s.day; V.rows = [];
     if (s.day) { const d = s.day, r = C.day.filter(e => e.big ? e.a === d : e.a <= d && e.b >= d).sort((a, b) => !!b.big - !!a.big || !!b.lv - !!a.lv || a.b - b.b); V.dN = FMT(d, { weekday: 'long', day: 'numeric', month: 'long' }); V.dS = d >= s0 ? 'Server day ' + (d - s0 + 1) : ''; V.dT = d === TODAY_; V.dE = !r.length && !C.more.some(e => e.a <= d && e.b >= d);
-      V.rows = [...r, ...C.more.filter(e => e.a <= d && e.b >= d)].map(e => ({ im: e.im, n: e.big ? e.n + ' opens' : e.n, d: e.big || e.lv || e.a === e.b ? '' : e.b === d ? 'Last day' : e.a === d ? 'Starts, until ' + SHD(e.b) : 'Until ' + SHD(e.b), s: e.lv ? 'The target ' + e.tip : e.tip || '', hs: !!(e.tip), lk: e.n === 'Starfrost Fete' && !e.big, nl: e.n !== 'Starfrost Fete' || !!e.big }));
+      V.rows = [...r, ...C.more.filter(e => e.a <= d && e.b >= d)].map(e => ({ im: e.im, n: e.big ? e.n + ' opens' : e.n, d: e.big || e.lv || e.a === e.b ? '' : e.b === d ? 'Last day' : e.a === d ? 'Starts, until ' + SHD(e.b) : 'Until ' + SHD(e.b), s: e.lv ? 'The target ' + e.tip : e.tip || '', hs: !!(e.tip), ...EVPG(e.im, !e.big && !e.lv && e.a <= TODAY_ && e.b >= TODAY_) }));
       const lim = [M1(lo), M1(hi + 1) - 1], mv = n => () => { const q = d + n; if (q >= lim[0] && q <= lim[1]) this.setState({ day: q, m: YM(q) }); }; V.dP = mv(-1); V.dNx = mv(1); }
     // what comes next, every event once
     const seen = {}, soon = V.p1 ? [...[...C.big.map(b => ({ ...b, tip: b.s })), ...C.ev].filter(e => e.a > TODAY_).sort((a, b) => a.a - b.a).filter(e => !seen[e.n] && (seen[e.n] = 1)), ...C.more.filter(e => e.a > TODAY_)].sort((a, b) => a.a - b.a) : [], ms = [...new Set(soon.map(e => YM(e.a)))];
@@ -89,7 +90,7 @@ def board(th=''):
                   + when('q.hx', '<h4>New to play</h4><div class="snw">' + each('q.xs', 'x', '<span><i class="{{x.im}}"></i>{{x.n}}</span>') + '</div>')
                   + when('q.hl', '<h4>Levels to reach</h4>' + each('q.lv', 'l', '<div class="{{l.c}}"><i class="{{l.im}}"></i><b>{{l.n}}</b><small>{{l.s}}</small><em>{{l.d}}</em></div>'))
                   + when('q.he', '<h4>Before it ends</h4>' + each('q.end', 'x', '<div class="sen"><i class="pi" style="{{x.st}}"></i><span class="cx1"><b>{{x.n}}</b><small>{{x.w}}</small></span></div>')) + '</div>') + '</section>') + '</div>')
-    day = when('dOn', f'<aside class="crd cdc">{X}<div class="chd"><h2>{{{{dN}}}}</h2><small>{{{{dS}}}}</small></div><div class="cdl">' + when('dT', '<a class="ctd" href="#" aria-label="Back to the home">Today’s list</a>') + each('rows', 'r', when('r.lk', '<a class="crw" href="#" aria-label="Event page">' + row('r') + AR('M9 5l7 7-7 7') + '</a>') + when('r.nl', '<div class="crw">' + row('r') + '</div>')) + when('dE', '<p>Nothing special. Your daily list as usual.</p>')
+    day = when('dOn', f'<aside class="crd cdc">{X}<div class="chd"><h2>{{{{dN}}}}</h2><small>{{{{dS}}}}</small></div><div class="cdl">' + when('dT', '<a class="ctd" href="#" aria-label="Back to the home">Today’s list</a>') + each('rows', 'r', links.event_links('r', row('r') + AR('M9 5l7 7-7 7'), 'class="crw"') + when('r.np', '<div class="crw">' + row('r') + '</div>')) + when('dE', '<p>Nothing special. Your daily list as usual.</p>')
                + f'</div><div class="cnv"><button onClick="{{{{dP}}}}" aria-label="The day before">{AR("M15 5l-7 7 7 7")}</button><button onClick="{{{{dNx}}}}" aria-label="The day after">{AR("M9 5l7 7-7 7")}</button></div></aside>')
     pick = when('pick', '<section class="sht pks"><h4>Your plan is for</h4>' + L.IC('oC') + '<h4>Your server opened on</h4><input type="date" value="{{srvV}}" max="{{srvM}}" ref="{{srvR}}" aria-label="The day your server opened"></section>')
     c = L.css('cal_phone.css', th)

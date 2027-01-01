@@ -13,6 +13,9 @@ JS = """<meta name="viewport" content="width=device-width,initial-scale=1">
 """
 
 
+JS_ONLY = JS.split('<script>\n', 1)[1].rsplit('</script>', 1)[0]      # the same, for a page that has the viewport line already (responsive.py)
+
+
 def css():
     return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phonefit.css'), encoding='utf-8').read()
 

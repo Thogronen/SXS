@@ -1,4 +1,5 @@
 """Skill icons and rank emblems for the profile card, from the APK into data\\icons\\skills. Read-only on game files."""
+import os, sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import game_files
 import os, re, sys, zipfile, sqlite3, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -7,9 +8,9 @@ import yoo_manifest, UnityPy
 
 SKILLS = [10006, 10035, 10028, 10005, 10512, 10555, 10583, 10550]     # the game's recommended Mage set (TbSkillRecommendInfo 5)
 EXTRA = sys.argv[1:]                                                  # more asset paths, e.g. a rank emblem
-man = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+man = game_files.MAN
 out = os.path.join(ROOT, 'data', 'icons', 'skills')
-db = sqlite3.connect('file:' + os.path.join(ROOT, 'data', 'sxs.db') + '?mode=ro', uri=True)
+db = sqlite3.connect('file:' + game_files.DB + '?mode=ro', uri=True)
 want = {i: db.execute('select RawIcon from TbItemInfo where ClassId=?', (i,)).fetchone()[0] for i in SKILLS}
 want.update({os.path.basename(p): p for p in EXTRA})
 
@@ -19,7 +20,7 @@ for x in yoo_manifest.parse(man)[0]:
         assets[os.path.basename(x['path'])[:-4].lower()].append(x['path'])
 bundles = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(
     rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(man, 'rb').read())}
-z = zipfile.ZipFile(os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk'))
+z = game_files.Pack()
 os.makedirs(out, exist_ok=True)
 for name, icon in want.items():
     cands = assets.get(os.path.basename(icon).lower(), [])

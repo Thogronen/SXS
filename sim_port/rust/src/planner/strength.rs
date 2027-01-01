@@ -3,6 +3,7 @@
 //!   B                                            the relic badges: item:badges a pull, ...
 //!   G <members> <last day>                       the guild at each day's end: hall:shop:library:glyph levels, ...
 //!   R                                            forget every relic pull
+//!   P2B as P2, both answers: <power> <real stats, sqrt(toughness * damage)>
 //!   O <cp|combat>                                set objective used by H's relic weight()
 //!   K <Huwei|Doushi|Shushi|Xianzhe>              set class line (all 9 tiers) used by P2/P2S/C
 //!   H <rank> <level> <maps 11,12> <pulls ...>    relics after so many pulls of each badge in all (keeps earlier picks) -> its number
@@ -84,10 +85,8 @@ fn tree_prefixes() -> &'static [Vec<Stats>; 3] {
             let mut acc = Stats::new();
             out.push(acc.clone());
             if let Some(steps) = m.standard_trees.get(ti) {
-                for chunk in steps.chunks(10) {
-                    for st in chunk {
-                        combat::add(&mut acc, &st.add, 1.0);
-                    }
+                for st in steps {
+                    combat::add(&mut acc, &st.add, 1.0);
                     out.push(acc.clone());
                 }
             }
@@ -117,11 +116,13 @@ fn combat_stat_score(b: &Build) -> f64 {
     let spd_mult = g("Speed").max(1.0).sqrt();
     // Skill-multiplier scaling from exact table curve combat::slot_rank_num (prayers) + slot level
     let rank_q = combat::slot_rank_num(m, b.pulled as f64, b.gifted).max(1.0);
-    let slot_mult = 1.0 + (b.slot.saturating_sub(1) as f64) * 0.015;
+    let slot_mult = 1.0 + (b.slot.saturating_sub(1) as f64 + b.slot_extra as f64 / SKILLS as f64) * 0.015;
     let skill_mult = rank_q * slot_mult;
     let dps = atk * (1.0 + crit * crit_dmg) * (1.0 + elem) * (1.0 + dmg_add) * skill_mult * spd_mult;
     // Reference enemy attack from bare player baseline so raising Attack doesn't shrink Defence value in EHP
-    let ref_atk = combat::account(&Build { line: b.line.clone(), ..bare(b.idx, b.level) }).0.get("Attack").copied().unwrap_or(atk).max(1.0);
+    thread_local!(static REF: std::cell::RefCell<HashMap<(usize, u32, String), f64>> = Default::default());
+    let ref_atk = REF.with(|r| *r.borrow_mut().entry((b.idx, b.level, b.line.clone())).or_insert_with(||
+        combat::account(&Build { line: b.line.clone(), ..bare(b.idx, b.level) }).0.get("Attack").copied().unwrap_or(atk).max(1.0)));
     let ehp = grid_gate::analytical_ehp(&stats, ref_atk);
     (ehp.max(1.0) * dps.max(1.0)).sqrt()
 }
@@ -129,10 +130,16 @@ fn combat_stat_score(b: &Build) -> f64 {
 /// Marginal strength a raw unit of each relic stat adds at this level and rank (used to place pulls).
 /// Uses `combat_stat_score` when `use_combat` is set (`--objective combat`), else `combat::power`.
 pub(crate) fn weights(idx: usize, level: u32, use_combat: bool, line: &str) -> Vec<f64> {
+    type Key = (usize, u32, bool, String);
+    static KEPT: OnceLock<std::sync::Mutex<HashMap<Key, Vec<f64>>>> = OnceLock::new();
+    let (kept, key): (_, Key) = (KEPT.get_or_init(Default::default), (idx, level, use_combat, line.to_string()));
+    if let Some(v) = kept.lock().unwrap().get(&key) { return v.clone(); }
     let score = |b: &Build| if use_combat { combat_stat_score(b) } else { combat::power(b) };
     let bare = |idx, level| Build { line: line.into(), ..bare(idx, level) };
     let zero = score(&bare(idx, level));
-    badges::tables().props.iter().map(|p| (score(&Build { relics: [(p.clone(), STEP)].into_iter().collect(), ..bare(idx, level) }) - zero) / STEP).collect()
+    let out: Vec<f64> = badges::tables().props.iter().map(|p| (score(&Build { relics: [(p.clone(), STEP)].into_iter().collect(), ..bare(idx, level) }) - zero) / STEP).collect();
+    kept.lock().unwrap().insert(key, out.clone());
+    out
 }
 
 fn appearance_prefix() -> &'static [Stats] {
@@ -150,55 +157,109 @@ fn appearance_prefix() -> &'static [Stats] {
     })
 }
 
+/// A level of slots bought one by one: `12.2` is level 12 with two of the slots at 13 -> (12, 2).
+fn part_level(w: &str) -> (u32, u32) {
+    let (lv, more) = w.split_once('.').unwrap_or((w, "0"));
+    (lv.parse().unwrap_or(0), more.parse().unwrap_or(0))
+}
+/// Two levels one on top of the other, over `slots` slots.
+fn on_top(a: (u32, u32), b: (u32, u32), slots: u32) -> (u32, u32) {
+    let all = (a.0 + b.0) * slots + a.1 + b.1;
+    (all / slots, all % slots)
+}
+const SKILLS: u32 = 8;
+const FOUR: u32 = 4;       // the gear pieces beside the Off-Hand, which comes last when they are raised in turn
+const RELICS: u32 = 20;
+
 /// Season Levels of one line: `S:player,gear,skill,relic,Fantomon`, anywhere after the fixed words; none = all 0.
 /// Then the Season Level the player ended each past season on, from season 1.
 #[derive(Clone, Copy, Default)]
-struct Season { player: u32, gear: u32, skill: u32, relic: u32, pet: u32, past: [u32; 7], refine: u32, vouchers: u32, copies: u32,
+struct Season { player: u32, gear: (u32, u32), skill: (u32, u32), relic: (u32, u32), pet: u32, past: [u32; 7], refine: u32, vouchers: u32, copies: u32, mythic: u32,
     /// affection paid by commissions so far: (island, times 500 points), filled from the front
-    comm: [(u32, u32); 16] }
+    comm: [(u32, u32); 16],
+    /// gems: of the first socket of every piece how many tiers are in, of the second, ... (`J:`; the pieces take turns)
+    gems: [u32; 8],
+    /// Season Levels of the Off-Hand (`O:`), which is bought apart from the other four
+    off: u32,
+    /// picked event prizes held (`N:`): one bit for each of the model's `prizes`
+    prizes: u64 }
 
 /// The line's words without the season word, and the season.
 fn split_season(line: &str) -> (Vec<&str>, Season) {
     let mut s = Season::default();
     let mut refine = 0;
     let mut vouchers = 0;
-    let mut copies = 0;
+    let (mut copies, mut mythic) = (0, 0);
     let mut comm = [(0, 0); 16];
+    let mut gems = [0; 8];
+    let (mut off, mut prizes) = (0, 0);
     let words: Vec<&str> = line.split_whitespace().filter(|w| {
         if let Some(n) = w.strip_prefix("F:") { refine = n.parse().unwrap_or(0); return false; }
         if let Some(n) = w.strip_prefix("V:") { vouchers = n.parse().unwrap_or(0); return false; }
+        if let Some(n) = w.strip_prefix("O:") { off = n.parse().unwrap_or(0); return false; }
+        if let Some(n) = w.strip_prefix("J:") { for (k, x) in n.split(',').enumerate() { gems[k] = x.parse().unwrap_or(0); } return false; }
+        if let Some(n) = w.strip_prefix("Y:") { mythic = n.parse().unwrap_or(0); return false; }
+        if let Some(n) = w.strip_prefix("N:") { prizes = n.parse().unwrap_or(0); return false; }
         if let Some(n) = w.strip_prefix("L:") { copies = n.parse().unwrap_or(0); return false; }
         if let Some(n) = w.strip_prefix("A:") {
             for (k, x) in n.split(',').enumerate() { let (map, times) = x.split_once('=').expect("A:island=times"); comm[k] = (map.parse().unwrap(), times.parse().unwrap()); }
             return false;
         }
         let Some(x) = w.strip_prefix("S:") else { return true };
-        let v: Vec<u32> = x.split(',').map(|n| n.parse().unwrap_or(0)).collect();
-        let at = |i: usize| v.get(i).copied().unwrap_or(0);
-        s = Season { player: at(0), gear: at(1), skill: at(2), relic: at(3), pet: at(4), past: std::array::from_fn(|i| at(5 + i)), refine: 0, vouchers: 0, copies: 0, comm };
+        let v: Vec<(u32, u32)> = x.split(',').map(part_level).collect();
+        let of = |i: usize| v.get(i).copied().unwrap_or((0, 0));
+        let at = |i: usize| of(i).0;
+        s = Season { player: at(0), gear: of(1), skill: of(2), relic: of(3), pet: at(4), past: std::array::from_fn(|i| at(5 + i)), refine: 0, vouchers: 0, copies: 0, mythic: 0, comm, gems, off, prizes };
         false
     }).collect();
     s.refine = refine;
     s.vouchers = vouchers;
     s.copies = copies;
+    s.mythic = mythic;
     s.comm = comm;
+    s.gems = gems;
+    s.off = off;
+    s.prizes = prizes;
     (words, s)
 }
 
 /// The season a rank belongs to, from 0 (T: TbPlayerSubRankInfo, TreasurePropBless 1301.. and PetPropBless 1351..).
 fn season_of(idx: usize) -> Option<i64> { (idx >= 8).then(|| ((idx as i64 - 8) / 3).min(6)) }
 
-/// Relic season levels multiply every relic stat (C: CalcTreasureLevelPartProps, GetBlessScaleFactor).
-fn bless_relics(relics: &mut Stats, idx: usize, level: u32) {
-    let Some(by) = season_of(idx).filter(|_| level > 0).and_then(|k| model().row(1301 + k, level as i64)) else { return };
-    for (p, v) in relics.iter_mut() { *v *= 1.0 + by.get(p).copied().unwrap_or(0.0) / 10_000.0; }
+/// The picked event prizes of an `N:` word, with their places in the model's list.
+fn held_prizes(bits: u64) -> impl Iterator<Item = (usize, &'static (i64, Option<usize>, Option<String>))> {
+    let list: &'static [_] = if bits == 0 { &[] } else { &model().prizes };
+    list.iter().enumerate().filter(move |x| bits >> x.0 & 1 == 1)
+}
+
+/// What a line says of the relic slots: their level, their Season Level, and the season of the rank.
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub struct RelicKey { level: (u32, u32), bless: (u32, u32), season: Option<i64>, prizes: u64 }
+pub(crate) fn relic_key(line: &str) -> RelicKey {
+    let (w, season) = split_season(line);
+    let idx = w.get(3).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0) as usize;
+    let bless = season_of(idx).map_or((0, 0), |_| season.relic);
+    RelicKey { level: w.get(7).map_or((0, 0), |x| part_level(x)), bless, season: season_of(idx).filter(|_| bless != (0, 0)),
+        prizes: held_prizes(season.prizes).filter(|x| x.1.1.is_some()).map(|x| 1 << x.0).sum() }
+}
+/// Relic Season Levels multiply what the relics themselves give, each slot by its own, and no set
+/// (C: CalcTreasureLevelPartProps, CalcTreasureStarPartProps, GetBlessScaleFactor; CalcTreasureSuitProps has none).
+fn bless_factors(season: Option<i64>, level: u32) -> Vec<f64> {
+    let by = season.filter(|_| level > 0).and_then(|k| model().row(1301 + k, level as i64));
+    badges::tables().props.iter().map(|p| 1.0 + by.and_then(|b| b.get(p)).copied().unwrap_or(0.0) / 10_000.0).collect()
+}
+/// Expected raw stats of these relics, slot by slot.
+pub(crate) fn relic_stats(pulls: &badges::Pulls, k: &RelicKey, weight: &[f64]) -> Stats {
+    let at = |more: bool| (k.level.0 + (more && k.level.1 > 0) as u32, bless_factors(k.season, k.bless.0 + (more && k.bless.1 > 0) as u32));
+    let named: Vec<usize> = held_prizes(k.prizes).filter_map(|x| x.1.1).collect();
+    badges::plan_slots(pulls, &named, &at(false), &at(true), k.level.1.max(k.bless.1).min(RELICS) as usize, weight)
 }
 
 
 /// Equipment Cabinet (BattleFormulaHandler.GetEquipCabinetProp): every season keeps the grades its gear scored. The gear
 /// is what expected_worn gives, for past seasons at their last day, top rank and Season Level. A piece scores by its
-/// level and season level together; its gems score nothing yet (T: TbEquipCabinetGemScoreInfo is all 0).
-fn cabinet_bonus(idx: usize, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs: &[(i64, u32)], past: &[u32; 7], class: &str) -> Stats {
+/// level and season level together (`over`: the season of the player's rank has ended); its gems score nothing yet (T: TbEquipCabinetGemScoreInfo is all 0).
+fn cabinet_bonus(idx: usize, over: bool, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs: &[(i64, u32)], past: &[u32; 7], class: &str) -> Stats {
     let m = model();
     let mut out = Stats::new();
     let now = m.ranks[idx].era;
@@ -207,17 +268,32 @@ fn cabinet_bonus(idx: usize, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs
         let Some(top) = m.ranks.iter().rposition(of) else { continue };
         let era = m.ranks[top].era;
         if era > now { continue; }
-        let score = if era == now { cabinet_score(cab, worn) } else {
+        let score = if era == now && !over { cabinet_score(cab, worn) } else {
             let last = m.ranks.get(top + 1).and_then(|r| m.era_start.iter().find(|(k, _)| r.sub.starts_with(k.as_str()))).map_or(0, |(_, d)| d - 1);
             let cap = m.ranks[top].level_limit as i64;
-            let then: Vec<(i64, u32)> = runs.iter().copied().filter(|(map, _)| m.gear_dungeons.iter().any(|d| d.map == map % 100 && d.pieces.iter().all(|p| p.level <= cap))).collect();
-            cabinet_score(cab, &combat::expected_worn(m, top, cap as u32, last, open_maps, &then, season_of(top).map_or(0, |k| past[k as usize]), class))
+            let then: Vec<(i64, u32)> = runs.iter().copied().filter(|(map, _)| early_dungeons(cap).contains(&(map % 100))).collect();
+            // a season that is over keeps its score as long as nothing it is made of changes
+            type Key = (usize, Vec<i64>, Vec<(i64, u32)>, u32, String);
+            thread_local! { static SCORED: std::cell::RefCell<HashMap<Key, f64>> = Default::default(); }
+            let key: Key = (top, open_maps.to_vec(), then, season_of(top).map_or(0, |k| past[k as usize]), class.to_string());
+            let had = SCORED.with(|c| c.borrow().get(&key).copied());
+            had.unwrap_or_else(|| {
+                let x = cabinet_score(cab, &combat::expected_worn(m, top, cap as u32, last, open_maps, &key.2, key.3, class));
+                SCORED.with(|c| { let mut c = c.borrow_mut(); if c.len() > 6_000 { c.clear(); } c.insert(key, x); });
+                x
+            })
         };
         for (need, stat, v) in &cab.grades {
             if score >= *need { *out.entry(stat.clone()).or_insert(0.0) += *v; }
         }
     }
     out
+}
+
+/// Islands with a gear dungeon whose pieces are all of level `cap` or lower.
+fn early_dungeons(cap: i64) -> std::sync::Arc<Vec<i64>> {
+    thread_local! { static KEPT: std::cell::RefCell<HashMap<i64, std::sync::Arc<Vec<i64>>>> = Default::default(); }
+    KEPT.with(|c| c.borrow_mut().entry(cap).or_insert_with(|| std::sync::Arc::new(model().gear_dungeons.iter().filter(|d| d.pieces.iter().all(|p| p.level <= cap)).map(|d| d.map).collect())).clone())
 }
 
 fn cabinet_score(cab: &super::model::Cabinet, worn: &[Vec<combat::Worn>]) -> f64 {
@@ -317,13 +393,36 @@ fn commission_points(companions: &[String], comm: &[(u32, u32)]) -> Vec<f64> {
     out
 }
 
+/// What the gems in the sockets give. `gems[k]`: tiers put into the (k+1)th socket of the pieces, one piece after the other. A socket
+/// counts from the gear level that opens it. Gems come in of every kind alike and merge only with their own, so the kinds share
+/// the sockets evenly: each takes the kind that fits it and is worn least so far (`InlayEquipPos`).
+fn gem_stats(up: u32, up_extra: u32, off: Option<u32>, gems: &[u32; 8], out: &mut Stats) {
+    let g = &model().gems;
+    static KINDS: OnceLock<Vec<Vec<(u32, usize, bool)>>> = OnceLock::new();  // [socket of a piece][piece]: the level that opens it, the kind in it, is it the Off-Hand
+    let kinds = KINDS.get_or_init(|| {
+        let mut pieces: Vec<&str> = vec![]; for (s, _) in &g.sockets { if !pieces.contains(&s.as_str()) { pieces.push(s); } }
+        let open = |p: &str| { let mut v: Vec<u32> = g.sockets.iter().filter(|x| x.0 == p).map(|x| x.1).collect(); v.sort(); v };
+        let (mut worn, sites) = (vec![0u32; g.lines.len()], pieces.iter().map(|p| open(p)).collect::<Vec<_>>());
+        (0..sites[0].len()).map(|k| pieces.iter().zip(&sites).map(|(p, at)| {
+            let kind = (0..g.lines.len()).filter(|l| g.lines[*l].slots.iter().any(|s| s == p)).min_by_key(|l| worn[*l]).expect("a kind for every piece"); worn[kind] += 1; (at[k], kind, *p == "SecondWeapon") }).collect()).collect()
+    });
+    for (row, held) in kinds.iter().zip(gems) { if *held == 0 { continue; }
+        for (p, (opens, kind, second)) in row.iter().enumerate() {
+            let tier = held / row.len() as u32 + (held % row.len() as u32 > p as u32) as u32;
+            let at = off.filter(|_| *second).unwrap_or(up + (up_extra > p as u32) as u32);
+            if tier == 0 || at < *opens { continue; }
+            let tiers = &g.lines[*kind].tiers; for (s, v) in &tiers[(tier as usize).min(tiers.len()) - 1].1 { *out.entry(s.clone()).or_insert(0.0) += *v; }
+        }
+    }
+}
+
 fn full_build(
     relics: Stats,
     prayers: u32,
     idx: usize,
     level: u32,
-    up: u32,
-    slot: u32,
+    up: (u32, u32),
+    slot: (u32, u32),
     pet_lv: u32,
     comp_aff: u32,
     class_state: &str,
@@ -341,7 +440,9 @@ fn full_build(
 ) -> Build {
     let m = model();
     // slot and skill season levels go on along the ordinary curves
-    let (up, slot) = (up + season.gear, slot + season.skill);
+    // Season Levels open once all five pieces are at the cap of the rank (C: CanUpgradeBlessLevel); then no piece waits for another
+    let off = (season.gear != (0, 0) || season.off > 0).then(|| up.0 + season.off);
+    let ((up, up_extra), (slot, slot_extra)) = (if off.is_some() { on_top(up, season.gear, FOUR) } else { up }, on_top(slot, season.skill, SKILLS));
     let mut bonus = Stats::new();
     // Astral Pact permanent bonuses up to `astral_lv` (O(1) prefix lookup)
     if astral_lv > 0 {
@@ -353,18 +454,7 @@ fn full_build(
     if lib_lv > 0 {
         combat::add(&mut bonus, super::guild::glyph_stats(lib_lv as usize), 1.0);
     }
-    // Permanent gem bonuses (best gem per open socket up to `gem_tier`)
-    if gem_tier > 0 && level >= m.gems.level {
-        let tier_idx = (gem_tier as usize).saturating_sub(1);
-        let sockets = m.gems.sockets.iter().filter(|(_, req)| up >= *req).count();
-        for line in m.gems.lines.iter().take(sockets) {
-            if let Some((_, props)) = line.tiers.get(tier_idx.min(line.tiers.len().saturating_sub(1))) {
-                for (p, v) in props {
-                    *bonus.entry(p.clone()).or_insert(0.0) += *v;
-                }
-            }
-        }
-    }
+    if level >= m.gems.level { gem_stats(up, up_extra, off, &season.gems, &mut bonus); }
     // Permanent dish bonuses (`dish_count` = DISH_PTS, 1 unit = +100 raw Base*Percent points = +1% base stat)
     if dish_count > 0 {
         let raw_total = dish_count as f64 * 100.0;
@@ -400,20 +490,18 @@ fn full_build(
                 .find(|u| u.name == *nm)
                 .map_or(true, |u| level >= u.level && (u.map == 0 || open_maps.is_empty() || open_maps.contains(&u.map)))
         });
+        names.extend(held_prizes(season.prizes).filter_map(|x| x.1.2.clone()));
         names
     } else {
         vec![]
     };
-    // TbChestInfo 6003 / TbRewardRuleInfo 20400 / TbPetInfo (PieceMergeCount):
-    //   Poisson unique-species expectation (no double-counting duplicates toward distinct slots):
-    //   Epic pool (3 pets, merge=30): 0.050 direct + 0.090*3/30 shard = 0.059/pull
-    //   Legendary pool (5 pets, merge=60): 0.008 direct + 0.150*3/60 shard = 0.0155/pull
+    // How many different Fantomons the pulls gave: each is one of its pool (3 Epic, the first one given; 5 Legendary)
     let pets = if pet_lv > 0 {
-        let g = pet_gacha as f64;
-        let epic = (1.0 + 2.0 * (1.0 - (-0.059 * g / 3.0).exp())).min(3.0);
-        // L: Legendary Fantomons bought as such (the Mysterious Merchant) count beside the pulled ones
-        let leg = (5.0 * (1.0 - (-(0.0155 * g + season.copies as f64) / 5.0).exp())).min(5.0);
-        Some([epic, leg, 0.0])
+        let (g, [e, l]) = (pet_gacha as f64, m.pet_roll.worth);
+        let epic = (1.0 + 2.0 * (1.0 - (-e * g / 3.0).exp())).min(3.0);
+        // L: Legendary Fantomons bought as such (the Mysterious Merchant, Summon Crystals) count beside the pulled ones; Y: Mythic ones
+        let leg = (5.0 * (1.0 - (-(l * g + season.copies as f64) / 5.0).exp())).min(5.0);
+        Some([epic, leg, season.mythic as f64])
     } else {
         Some([0.0; 3])
     };
@@ -429,15 +517,19 @@ fn full_build(
         })
         .collect();
     let runs: Vec<(i64, u32)> = dungeon_runs.split(',').filter_map(|x| { let (map, n) = x.split_once(':')?; Some((map.parse().ok()?, n.parse().ok()?)) }).collect();
+    let over = combat::past_season(m, idx_clamped, server_day);
     let worn = combat::expected_worn(m, idx_clamped, lv_clamped, server_day, open_maps, &runs, season.player, class_line);
-    combat::add(&mut bonus, &cabinet_bonus(idx_clamped, &worn, open_maps, &runs, &season.past, class_line), 1.0);
+    combat::add(&mut bonus, &cabinet_bonus(idx_clamped, over, &worn, open_maps, &runs, &season.past, class_line), 1.0);
     Build {
         idx: idx_clamped,
         level: lv_clamped + season.player,
         refine: season.refine,
         pet_bless: season_of(idx_clamped).filter(|_| season.pet > 0).map(|k| (1351 + k, season.pet)),
         up,
+        up_extra,
+        off,
         slot: slot.max(1),
+        slot_extra: if slot == 0 { 0 } else { slot_extra },
         pulled: prayers,
         gifted: season.vouchers as f64 * m.voucher_shards,
         relics,
@@ -451,7 +543,7 @@ fn full_build(
         classes,
         line: class_line.into(),
         bonus,
-        sets: if idx >= 5 { None } else { Some(vec![]) },
+        sets: if idx >= 5 && !over { None } else { Some(vec![]) },
         ..Default::default()
     }
 }
@@ -459,18 +551,19 @@ fn full_build(
 pub(crate) fn eval_p2_line(
     line: &str,
     held: &[(badges::Pulls, Vec<f64>, Vec<i64>)],
-    stats: &HashMap<(usize, u32), Stats>,
+    stats: &HashMap<(usize, RelicKey), Stats>,
     class_line: &str,
     appear_lv: u32,
 ) -> String {
     let (w, season) = split_season(line);
     let n = |i: usize| w.get(i).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0);
-    let (h, relic) = (n(1) as usize, n(7) as u32);
-    let mut relics = stats.get(&(h, relic)).cloned().unwrap_or_default();
+    let h = n(1) as usize;
+    let l = |i: usize| w.get(i).map_or((0, 0), |x| part_level(x));
+    let relics = stats.get(&(h, relic_key(line))).cloned().unwrap_or_default();
     match w.first().copied() {
-        Some("P2" | "PP") => {
+        Some("P2" | "PP" | "P2S" | "P2B") => {
             let mut b = full_build(
-                Stats::new(), n(2) as u32, n(3) as usize, n(4) as u32, n(5) as u32, n(6) as u32,
+                Stats::new(), n(2) as u32, n(3) as usize, n(4) as u32, l(5), l(6),
                 n(8) as u32, n(9) as u32, w.get(10).copied().unwrap_or(""), n(11) as u32, n(12) as u32, n(13) as u32, n(14) as u32,
                 n(15) as u32, n(16) as u32, [n(17) as u32, n(18) as u32, n(19) as u32], w.get(20).copied().unwrap_or(""), &held[h].2, class_line, season,
             );
@@ -479,22 +572,13 @@ pub(crate) fn eval_p2_line(
                 let row = &ap[(appear_lv as usize).min(ap.len().saturating_sub(1))];
                 combat::add(&mut b.bonus, row, 1.0);
             }
-            bless_relics(&mut relics, b.idx, season.relic);
             b.relics = relics;
-            if w[0] == "PP" {
-                combat::power_parts(&b).iter().map(|(k, v)| format!("{}:{v:.0}", k.replace(' ', "_"))).collect::<Vec<_>>().join(" ")
-            } else {
-                format!("{:.0}", combat::power(&b))
+            match w[0] {
+                "PP" => combat::power_parts(&b).iter().map(|(k, v)| format!("{}:{v:.0}", k.replace(' ', "_"))).collect::<Vec<_>>().join(" "),
+                "P2S" => format!("{:.0}", combat_stat_score(&b)),
+                "P2B" => format!("{:.0} {:.0}", combat::power(&b), combat_stat_score(&b)),
+                _ => format!("{:.0}", combat::power(&b)),
             }
-        }
-        Some("P2S") => {
-            bless_relics(&mut relics, n(3) as usize, season.relic);
-            let b = full_build(
-                relics, n(2) as u32, n(3) as usize, n(4) as u32, n(5) as u32, n(6) as u32,
-                n(8) as u32, n(9) as u32, w.get(10).copied().unwrap_or(""), n(11) as u32, n(12) as u32, n(13) as u32, n(14) as u32,
-                n(15) as u32, n(16) as u32, [n(17) as u32, n(18) as u32, n(19) as u32], w.get(20).copied().unwrap_or(""), &held[h].2, class_line, season,
-            );
-            format!("{:.0}", combat_stat_score(&b))
         }
         _ => String::new(),
     }
@@ -503,7 +587,7 @@ pub(crate) fn eval_p2_line(
 fn flush_p2(
     pending: &mut Vec<String>,
     held: &[(badges::Pulls, Vec<f64>, Vec<i64>)],
-    stats: &mut HashMap<(usize, u32), Stats>,
+    stats: &mut HashMap<(usize, RelicKey), Stats>,
     class_line: &str,
     appear_lv: u32,
     out: &mut impl Write,
@@ -514,9 +598,9 @@ fn flush_p2(
     for line in pending.iter() {
         let (w, _) = split_season(line);
         let n = |i: usize| w.get(i).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0);
-        let (h, relic) = (n(1) as usize, n(7) as u32);
+        let (h, relic) = (n(1) as usize, relic_key(line));
         if h < held.len() {
-            stats.entry((h, relic)).or_insert_with(|| badges::plan_stats(&held[h].0, &vec![], relic, &held[h].1).0);
+            stats.entry((h, relic.clone())).or_insert_with(|| relic_stats(&held[h].0, &relic, &held[h].1));
         }
     }
     if pending.len() < 16 {
@@ -532,7 +616,7 @@ fn flush_p2(
             .min(pending.len());
         let chunk_size = (pending.len() + n_threads - 1) / n_threads;
         let held_ref: &[(badges::Pulls, Vec<f64>, Vec<i64>)] = held;
-        let stats_ref: &HashMap<(usize, u32), Stats> = stats;
+        let stats_ref: &HashMap<(usize, RelicKey), Stats> = stats;
         let results: Vec<Vec<String>> = std::thread::scope(|sc| {
             let handles: Vec<_> = pending
                 .chunks(chunk_size)
@@ -560,7 +644,7 @@ fn flush_p2(
 pub fn serve(input: impl BufRead, mut out: impl Write) -> std::io::Result<()> {
     let t = badges::tables();
     let (mut pulls, mut held): (badges::Pulls, Vec<(badges::Pulls, Vec<f64>, Vec<i64>)>) = (vec![], vec![]);
-    let mut stats: HashMap<(usize, u32), Stats> = HashMap::new();
+    let mut stats: HashMap<(usize, RelicKey), Stats> = HashMap::new();
     let mut use_combat_obj = false;
     let mut class_line = String::from("Shushi");
     let mut appear_lv: u32 = 0;
@@ -569,7 +653,8 @@ pub fn serve(input: impl BufRead, mut out: impl Write) -> std::io::Result<()> {
         let line = line?;
         let (w, season) = split_season(&line);
         let n = |i: usize| w.get(i).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0);
-        if matches!(w.first().copied(), Some("P2" | "PP" | "P2S")) {
+        let l = |i: usize| w.get(i).map_or((0, 0), |x| part_level(x));
+        if matches!(w.first().copied(), Some("P2" | "PP" | "P2S" | "P2B")) {
             pending_p2.push(line);
             continue;
         }
@@ -587,7 +672,7 @@ pub fn serve(input: impl BufRead, mut out: impl Write) -> std::io::Result<()> {
             Some("H") => {
                 let (idx, level) = (n(1) as usize, n(2) as u32);
                 let maps: Vec<i64> = w[3].split(',').filter_map(|x| x.parse().ok()).collect();
-                let open: Vec<usize> = (0..t.pools.len()).filter(|p| maps.contains(&t.pools[*p].map)).collect();
+                let open = badges::open_pools(&maps);
                 let weight = weights(idx, level, use_combat_obj, &class_line);
                 // Mythic, Legendary, Elemental, Epic, Rare, each pile where it adds the most Power
                 for b in [3usize, 2, 4, 1, 0, 7, 6, 5] {
@@ -609,34 +694,44 @@ pub fn serve(input: impl BufRead, mut out: impl Write) -> std::io::Result<()> {
                 writeln!(out, "{}", held.len() - 1)?;
             }
             Some("P") => {
-                let (h, relic) = (n(1) as usize, n(7) as u32);
-                let relics = stats.entry((h, relic)).or_insert_with(|| badges::plan_stats(&held[h].0, &vec![], relic, &held[h].1).0).clone();
+                let (h, relic) = (n(1) as usize, relic_key(&line));
+                let relics = stats.entry((h, relic.clone())).or_insert_with(|| relic_stats(&held[h].0, &relic, &held[h].1)).clone();
                 let b = Build { up: n(5) as u32, slot: n(6) as u32, pulled: n(2) as u32, relics, ..bare(n(3) as usize, n(4) as u32) };
                 writeln!(out, "{:.0}", combat::power(&b))?;
             }
-            Some(what @ ("C" | "W")) => {
-                let (h, relic) = (n(1) as usize, n(7) as u32);
-                let relics = stats.entry((h, relic)).or_insert_with(|| badges::plan_stats(&held[h].0, &vec![], relic, &held[h].1).0).clone();
+            Some(what @ ("C" | "W" | "D")) => {
+                let (h, relic) = (n(1) as usize, relic_key(&line));
+                let relics = stats.entry((h, relic.clone())).or_insert_with(|| relic_stats(&held[h].0, &relic, &held[h].1)).clone();
                 let (sid, mlevel, msub, rcmd, sday) = (n(15) as i64, n(16), w.get(17).copied().unwrap_or("Silver1"), n(18), n(19) as i32);
                 // a day below zero: the same day without the duel
                 let (duel, sday) = (sday > 0, sday.abs());
                 let pet_gacha = n(20) as u32;
                 let trees = [n(21) as u32, n(22) as u32, n(23) as u32];
-                let b = full_build(
-                    { let mut r = relics; bless_relics(&mut r, n(3) as usize, season.relic); r }, n(2) as u32, n(3) as usize, n(4) as u32, n(5) as u32, n(6) as u32,
+                // the same state played as class line `line`
+                let made = |line: &str| full_build(
+                    relics.clone(), n(2) as u32, n(3) as usize, n(4) as u32, l(5), l(6),
                     n(8) as u32, n(9) as u32, w.get(10).copied().unwrap_or(""), n(11) as u32, n(12) as u32, n(13) as u32, n(14) as u32,
-                    pet_gacha, sday.max(0) as u32, trees, w.get(24).copied().unwrap_or(""), &held[h].2, &class_line, season,
+                    pet_gacha, sday.max(0) as u32, trees, w.get(24).copied().unwrap_or(""), &held[h].2, line, season,
                 );
+                let b = made(&class_line);
+                if what == "D" {          // a Daily Dungeon: `sid` is the island + 100 x tier, a recommended Power of 1 means the Hard run
+                    let run = format!("{sid}{}", if rcmd > 0.0 { " Hard" } else { "" });
+                    let mut team = vec![b];
+                    team.extend(model().lines.iter().filter(|l| l.0 != class_line).map(|l| made(&l.0)));
+                    if n(19) < 0.0 { writeln!(out, "{}", grid_gate::dungeon_won(&team, &run, 6) as u8)?; }
+                    else { let e = grid_gate::eval_dungeon(&team, &run, 6); writeln!(out, "{} {} {}", e.cleared, e.hp_left, e.rooms)?; }
+                    continue;
+                }
+                if what == "W" {
+                    writeln!(out, "{}", grid_gate::pve_won(&b, sid, mlevel, msub, rcmd, 6) as u8)?;
+                    continue;
+                }
                 let power = combat::power(&b);
                 let ev = if sid > 0 {
                     grid_gate::eval_pve_cached(&b, sid, mlevel, msub, rcmd, 6)
                 } else {
                     grid_gate::GridEval::default()
                 };
-                if what == "W" {
-                    writeln!(out, "{power:.0} {:.4}", ev.win_rate)?;
-                    continue;
-                }
                 let req_mult = if sid > 0 && ev.win_rate < 0.5 {
                     grid_gate::required_power_mult(&b, sid, mlevel, msub, rcmd)
                 } else {
@@ -644,7 +739,7 @@ pub fn serve(input: impl BufRead, mut out: impl Write) -> std::io::Result<()> {
                 };
                 let pvp_win = if duel {
                     let peer = full_build(
-                        Stats::new(), n(2) as u32, n(3) as usize, n(4) as u32, n(5) as u32, n(6) as u32,
+                        Stats::new(), n(2) as u32, n(3) as usize, n(4) as u32, l(5), l(6),
                         n(8) as u32, n(9) as u32, w.get(10).copied().unwrap_or(""), 0, 0, n(13) as u32, 0, 0,
                         sday.max(0) as u32, [0, 0, 0], "", &held[h].2, &class_line, season,
                     );
@@ -682,6 +777,17 @@ mod tests {
     }
 
     #[test]
+    fn a_rank_left_behind_loses_its_season() {
+        let m = model();
+        let at = |sub: &str| m.ranks.iter().position(|r| r.sub == sub).unwrap();
+        let idx = at("Gold3");
+        let last = m.era_start["Saint"] - 1;
+        assert!(!combat::past_season(m, idx, last) && combat::past_season(m, idx, last + 1) && !combat::past_season(m, at("Saint1"), last + 1) && !combat::past_season(m, idx, 0));
+        let bless = |day: u32| combat::expected_worn(m, idx, 130, day, &[12, 13, 14], &[(414, 60)], 0, "Shushi").iter().flatten().map(|w| w.bless).sum::<i64>();
+        assert!(bless(last) > 0 && bless(last + 1) == 0);
+    }
+
+    #[test]
     fn a_season_keeps_only_the_grades_its_gear_scored() {
         let cab = &model().cabinet["Silver"];
         let top = cab.grades.iter().map(|g| g.0).fold(0.0, f64::max);
@@ -691,7 +797,7 @@ mod tests {
         // nothing before the first season, and never less with more dungeon runs
         let m = model();
         let at = |sub: &str| m.ranks.iter().position(|r| r.sub == sub).unwrap();
-        assert!(cabinet_bonus(at("Bronze3"), &[], &[], &[], &[0; 7], "Shushi").is_empty());
+        assert!(cabinet_bonus(at("Bronze3"), false, &[], &[], &[], &[0; 7], "Shushi").is_empty());
         let score = |n: u32| cabinet_score(cab, &combat::expected_worn(m, at("Silver3"), 100, 46, &[12, 13], &[(13, n)], 0, "Shushi"));
         assert!(score(40) > score(1));
         // season levels on the pieces count: five Mythics of the last season 2 tier (130 + 120) are 17,350, grade SS, and
@@ -699,12 +805,12 @@ mod tests {
         let gold = &m.cabinet["Gold"];
         assert_eq!((5.0 * gold.piece("Gold", 250), 5.0 * gold.piece("Gold", 130)), (17350.0, 5750.0));
         assert_eq!(gold.piece("Gold", 9999), gold.piece("Gold", 360));
-        let kept = |map: i64| cabinet_bonus(at("Saint1"), &[], &[12, 13, 14], &[(map, 60)], &[0; 7], "Shushi");
+        let kept = |map: i64| cabinet_bonus(at("Saint1"), false, &[], &[12, 13, 14], &[(map, 60)], &[0; 7], "Shushi");
         let stat = |b: &Stats, k: &str| b.get(k).copied().unwrap_or(0.0);
         assert_eq!(stat(&kept(414), "BaseSpeedPercent") - stat(&kept(14), "BaseSpeedPercent"), 500.0);
         assert!(stat(&kept(414), "DmgReducePercent") > stat(&kept(14), "DmgReducePercent"));
         // so do those the Bed dropped at the Season Level the season ended on
-        let bed = cabinet_bonus(at("Saint1"), &[], &[12, 13, 14], &[(14, 60)], &[0, 47, 0, 0, 0, 0, 0], "Shushi");
+        let bed = cabinet_bonus(at("Saint1"), false, &[], &[12, 13, 14], &[(14, 60)], &[0, 47, 0, 0, 0, 0, 0], "Shushi");
         assert!(stat(&bed, "BaseSpeedPercent") > stat(&kept(14), "BaseSpeedPercent"));
     }
 
@@ -724,6 +830,30 @@ mod tests {
         for cid in [1018, 1518, 1068, 1568] { assert!(m.row(cid, 280).is_some_and(|r| !r.is_empty()), "curve {cid}"); }
     }
 
+    /// One slot after the other goes from a level to the next: every step adds Power, and the last one ends on the whole level.
+    #[test]
+    fn slots_lead_from_one_level_to_the_next() {
+        let line = |gear: &str, skill: &str, relic: &str, s: &str| format!("P2 0 2000 13 130 {gear} {skill} {relic} 100 100 29,14@2000 0 0 0 0 100 100 0 0 0 11:2,12:2,13:2,14:2 S:{s}");
+        let mut lines = vec!["H 13 130 11,12,13,14 400 300 200 40 40".to_string()];
+        let steps = |n: u32, lv: u32| (0..=n).map(move |k| if k == 0 { format!("{lv}") } else if k == n { format!("{}", lv + 1) } else { format!("{lv}.{k}") });
+        for g in steps(5, 110) { lines.push(line(&g, "100", "10", "0")); }
+        for g in steps(8, 100) { lines.push(line("110", &g, "10", "0")); }
+        for g in steps(20, 10) { lines.push(line("110", "100", &g, "0")); }
+        for g in steps(20, 3) { lines.push(line("110", "100", "10", &format!("10,0,0,{g}"))); }
+        for g in steps(4, 7) { lines.push(line("110", "100", "10", &format!("10,{g},0,0"))); }
+        let mut out = vec![];
+        serve(std::io::Cursor::new(lines.join("\n") + "\n.\n"), &mut out).unwrap();
+        let v: Vec<f64> = String::from_utf8(out).unwrap().lines().skip(1).map(|x| x.trim().parse().unwrap()).collect();
+        let mut at = 0;
+        for n in [5, 8, 20, 20, 4] {
+            let part = &v[at..=at + n];
+            assert!(part.windows(2).all(|x| x[1] > x[0]), "{part:?}");
+            let most = part.windows(2).map(|x| x[1] - x[0]).fold(0.0, f64::max);
+            assert!(part[n] - part[n - 1] <= most + 1.0, "{part:?}");
+            at += n + 1;
+        }
+    }
+
     #[test]
     fn more_dungeon_runs_wear_more_mythic() {
         let m = model();
@@ -737,11 +867,10 @@ mod tests {
     fn season_levels_multiply_relics_fantomons_and_dropped_gear() {
         let m = model();
         let (words, s) = split_season("P2 0 1 12:3 S:47,5,6,15,70,25");
-        assert_eq!((words.len(), s.player, s.gear, s.skill, s.relic, s.pet, s.past[0], s.past[1]), (4, 47, 5, 6, 15, 70, 25, 0));
+        assert_eq!((words.len(), s.player, s.gear, s.skill, s.relic, s.pet, s.past[0], s.past[1]), (4, 47, (5, 0), (6, 0), (15, 0), 70, 25, 0));
         // season 2: 15 relic levels are +2,057.15%
-        let mut relics: Stats = [("Attack".to_string(), 100.0)].into_iter().collect();
-        bless_relics(&mut relics, 13, 15);
-        assert!((relics["Attack"] - 2157.15).abs() < 1e-6, "{}", relics["Attack"]);
+        let at = badges::tables().props.iter().position(|p| p == "Attack").unwrap();
+        assert!((bless_factors(season_of(13), 15)[at] * 100.0 - 2157.15).abs() < 1e-6);
         // gear the Bed drops at Season Level 47 of season 2 is season level 95 to 99, and is what gets worn
         let idx = m.ranks.iter().position(|r| r.sub == "Gold3").unwrap();
         let worn = |s: u32| combat::expected_worn(m, idx, 130, 100, &[12, 13, 14], &[(14, 60)], s, "Shushi");

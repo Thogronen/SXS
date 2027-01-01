@@ -4,13 +4,14 @@ Icon path: TbItemInfo.RawIcon (e.g. ItemIcon/Money/Money_57_Tili) -> asset Asset
 derived from the asset folder (defaultpackage_assets_image_itemicon_<folder>.bundle), as in extract_icons.py. Image: the standalone
 Texture2D when the bundle has one (full canvas), else the Sprite (cut from its SpriteAtlas, e.g. ItemIcon/Money). Read-only.
 Images are game art: keep them local, do not publish."""
+import game_files
 import os, re, csv, zipfile, sqlite3, collections, hashlib, UnityPy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys; sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import yoo_manifest
-MAN = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+MAN = game_files.MAN
 OUT = os.path.join(ROOT, 'data', 'icons', 'items')
-zips = [zipfile.ZipFile(os.path.join(ROOT, 'apk_pull', n)) for n in ('split_UnityDataAssetPack.apk', 'base.apk')]
+zips = [game_files.Pack()]
 znames = [set(z.namelist()) for z in zips]
 def load_hash(h):
     p = f'assets/yoo/DefaultPackage/{h}.bundle'
@@ -18,7 +19,7 @@ def load_hash(h):
         if p in n: return UnityPy.load(z.read(p))
     return None
 
-db = sqlite3.connect(os.path.join(ROOT, 'data', 'sxs.db'))
+db = sqlite3.connect(game_files.DB)
 items = db.execute("select ClassId, Name_en, Quality, RawIcon from TbItemInfo where RawIcon is not null and RawIcon != '' order by ClassId").fetchall()
 assets = collections.defaultdict(list)
 for x in yoo_manifest.parse(MAN)[0]:

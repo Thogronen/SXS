@@ -1,12 +1,13 @@
 r"""Export the world-map minimap mark sprites (Assets/Image/MapWorld/MiniMap_Atlas/*.png) to data\icons\minimap\<name>.png.
 Usage: python scripts\extract_minimap_icons.py. Read-only on the APK; game art: keep local."""
+import game_files
 import os, re, zipfile, UnityPy, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import yoo_manifest
-MAN = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+MAN = game_files.MAN
 OUT = os.path.join(ROOT, 'data', 'icons', 'minimap'); os.makedirs(OUT, exist_ok=True)
-zips = [zipfile.ZipFile(os.path.join(ROOT, 'apk_pull', n)) for n in ('split_UnityDataAssetPack.apk', 'base.apk')]
+zips = [game_files.Pack()]
 bundles = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(MAN, 'rb').read())}
 bn = 'defaultpackage_assets_image_mapworld_minimap_atlas.bundle'
 print([b for b in bundles if 'minimap' in b])

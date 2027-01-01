@@ -388,7 +388,7 @@ class Component extends DCLogic {
 def board(th='', view=0):
     D, one, isl, cap, used, glos = data(); sheets(used); js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     each = lambda l, a, h: f'<sc-for list="{{{{{l}}}}}" as="{a}">{h}</sc-for>'; when = lambda c, h: f'<sc-if value="{{{{{c}}}}}">{h}</sc-if>'
-    bar = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a><a class="tb" href="#" aria-label="Prayer">Prayer</a>' + each('tabs', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '<span class="exm">Scores and sets are examples for now</span></div><div>'
+    bar = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a><a class="tb" href="#" aria-label="Prayer">Prayer</a>' + each('tabs', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '</div><div>'
            + when('one', each('isl', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" title="{{x.n}}" aria-label="{{x.n}}"><i class="{{x.im}}"></i>' + when('x.sel', '<span>{{x.n}}<small>{{x.lv}}</small></span>') + '</button>')) + when('ax', '<div class="fx">' + each('fi', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '</div>') + '</div></div>')
     SAY = lambda m, t: '<div class="cme">{{' + m + '}}</div><p>' + each(t, 'w', when('w.p', '{{w.t}}') + when('w.u', '<u>{{w.t}}</u>')) + '</p>'
     GLO = lambda g: '<div class="cgl">' + each(g, 'w', '<p><b>{{w.n}}</b> {{w.w}}</p>') + '</div>'

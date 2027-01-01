@@ -159,9 +159,9 @@ def add(c, start):
         s.gives = defaultdict(float, {XP: one_xp * r["objs"]})
         for i, v in amounts(loot(r["loot"], 1), extra=AREAS).items(): s.gives[i] += v
         fights = {r["ent"]: (True, defaultdict(float))} if r["ent"] else {}
-        for f in r["fights"]:       # ordinary monsters stand in the way (assumed); camps, elites, bosses and caves can wait
+        for f in r["fights"]:       # ordinary monsters stand in the way (assumed); camps, elites, bosses, caves and ruins can wait
             way, pays = fights.get(f["sid"], (f["kind"] == "minion", defaultdict(float)))
-            pays[XP] += one_xp * f["n"]
+            if f["kind"] != "ruin": pays[XP] += one_xp * f["n"]        # a ruin's floors are no objects of the area
             for i, v in amounts(loot(f["loot"], f["n"]), extra=AREAS).items(): pays[i] += v
             fights[f["sid"]] = (way or f["kind"] == "minion", pays)
         for _way, pays in fights.values():

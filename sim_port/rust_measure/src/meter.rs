@@ -1,6 +1,7 @@
 //! Measuring only: what each store holds, from what freeing it gives back.
 use std::{cell::{Cell, RefCell}, collections::BTreeMap, sync::{atomic::{AtomicIsize, AtomicUsize}, Mutex}};
 pub static LIVE: AtomicIsize = AtomicIsize::new(0);
+pub static PEAK: AtomicIsize = AtomicIsize::new(0);
 pub static TAKEN: AtomicUsize = AtomicUsize::new(0);
 pub static HELD_BY: Mutex<BTreeMap<&'static str, isize>> = Mutex::new(BTreeMap::new());
 thread_local!(pub static NET: Cell<isize> = const { Cell::new(0) });

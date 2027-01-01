@@ -5,14 +5,14 @@ Sources (YooAsset DefaultPackage in apk_pull\split_UnityDataAssetPack.apk, bundl
   mTypeToThemes = int count + (enum, int) pairs; mColorTemplates = count + {Memo string, count + (int level, RGBA floats)}).
 - UIColorByLevel components (field mCombatRateColorType = first int of the body) in the prefab bundles named below.
 - Minimap: ground_type_mask tile, minimap camera background, FogMap material in the main-land panel. Read-only."""
+import game_files
 import os, re, json, struct, zipfile, collections, UnityPy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APK = os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')
-MAN = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+MAN = game_files.MAN
 bundles = {m.group(1).decode(): m.group(2).decode() for m in re.finditer(
     rb'([\x20-\x7e\x80-\xff]{3,400}\.bundle) \x00([0-9a-f]{32})', open(MAN, 'rb').read())}
-CAB = json.load(open(os.path.join(ROOT, 'work', 'cab_index.json')))
-z = zipfile.ZipFile(APK)
+CAB = json.load(open(game_files.CAB))
+z = game_files.Pack()
 load_hash = lambda h: UnityPy.load(z.read(f'assets/yoo/DefaultPackage/{h}.bundle'))
 load_bn = lambda bn: load_hash(bundles[bn])
 def raw(o): o.reset(); return o.reader.read_bytes(o.byte_size)

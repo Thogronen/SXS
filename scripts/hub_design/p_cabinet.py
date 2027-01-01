@@ -1,5 +1,7 @@
 """The Relics page as one big cabinet. Logic: cabinet.js. Data and pictures: relics_cab.py. Wood: wood.py. Which relics you own and their stars are examples."""
 import json, os
+import core, strips
+from PIL import Image
 import kit, wood
 from p_one import css, url, trim
 from p_pets3 import OLD
@@ -16,7 +18,9 @@ MAPS = [11, 12, 13, 14, 17, 19, 21, 23]
 def images(P):
     n = max(r['s'] for r in P['relics']) + 1; rows = -(-n // 24); ch = json.load(open(os.path.join(HERE_, 'out', 'chests.json'))); cr = -(-len(ch) // 8)
     o = kit.images() + ''.join(f'.el{i}{{background-image:url({trim("elements/" + e, 96)})}}' for i, e in enumerate(ELEM)) + ''.join(f'.em{i}{{background-image:url({trim("monsters/" + str(e[3]))})}}' for i, e in enumerate(EVS))
-    o += f'.im.rs{{background-image:url({url("relic_sheet2.webp")});background-size:2400% {rows * 100}%}}' + ''.join(f'.r{r["id"]}{{background-position:{r["s"] % 24 / 23 * 100:.3f}% {r["s"] // 24 / (rows - 1) * 100:.3f}%!important}}' for r in P['relics'])
+    if core.MODE.get('site'):      # strips: only the relics on screen are fetched
+        us, per = strips.cut('relic_sheet3.webp', Image.open(os.path.join(strips.SP, 'relic_sheet3.webp')).height // 92, 4); o += f'.im.rs{{background-size:2400% {per * 100}%}}' + ''.join(','.join(f'.im.rs.r{r["id"]}' for r in P['relics'] if r['s'] // 24 // per == k) + f'{{background-image:url({u})}}' for k, u in enumerate(us)) + ''.join(f'.r{r["id"]}{{background-position:{r["s"] % 24 / 23 * 100:.3f}% {r["s"] // 24 % per / (per - 1) * 100:.3f}%!important}}' for r in P['relics'])
+    else: o += f'.im.rs{{background-image:url({url("relic_sheet2.webp")});background-size:2400% {rows * 100}%}}' + ''.join(f'.r{r["id"]}{{background-position:{r["s"] % 24 / 23 * 100:.3f}% {r["s"] // 24 / (rows - 1) * 100:.3f}%!important}}' for r in P['relics'])
     o += f'.chi{{display:block;background:url({url("relic_chests.webp")}) 0 0/800% {cr * 100}%}}' + ''.join(f'.c{c}{{background-position:{i % 8 / 7 * 100:.3f}% {i // 8 / max(1, cr - 1) * 100:.3f}%}}' for i, c in enumerate(ch))
     return o + f'.ban{{background:url({url("relic_banners.jpg")}) 0 0/100% 800%}}' + ''.join(f'.b{m}{{background-position:0 {i / 7 * 100:.3f}%}}' for i, m in enumerate(MAPS))
 
@@ -85,7 +89,7 @@ TOT = ('<div class="tot"><h2>{{t.title}}</h2><p>{{t.sub}}</p>' + when('t.no', '<
 def desk(th):
     bg = url(f'relic_room_{"night" if th else "day"}.jpg')
     IC = lambda l: each(l, 'x', '<button class="{{x.cls}}" onClick="{{x.go}}" title="{{x.n}}"><i class="{{x.im}}"></i>' + when('x.sel', '{{x.n}}') + '</button>')
-    bar = ('<nav class="cbar"><div class="isz">' + IC('isl') + '</div><u></u><div class="clz">' + IC('classes') + '</div><u></u><div><button class="{{f0}}" onClick="{{goF0}}">Bosses</button><button class="{{f1}}" onClick="{{goF1}}">Packs</button><button class="{{f2}}" onClick="{{goF2}}">{{evN}}' + DOWN + '</button><button class="{{f3}}" onClick="{{goF3}}" title="{{f3t}}">Arena</button></div><u></u><div>' + each('views', 'x', '<button class="{{x.cls}}" onClick="{{x.go}}">{{x.n}}</button>') + '</div></nav>'
+    bar = ('<nav class="cbar"><div class="isz">' + IC('isl') + '</div><u></u><div class="clz">' + IC('classes') + '</div><u></u><div><button class="{{f0}}" onClick="{{goF0}}">Bosses</button><button class="{{f1}}" onClick="{{goF1}}">Map</button><button class="{{f2}}" onClick="{{goF2}}">{{evN}}' + DOWN + '</button><button class="{{f3}}" onClick="{{goF3}}" title="{{f3t}}">Arena</button></div><u></u><div>' + each('views', 'x', '<button class="{{x.cls}}" onClick="{{x.go}}">{{x.n}}</button>') + '</div></nav>'
            + when('drop', '<div class="shd" onClick="{{shut}}"></div><div class="evd">' + each('evs', 'x', '<button class="{{x.cls}}" onClick="{{x.go}}"><i class="{{x.im}}"></i><b>{{x.n}}</b><span>{{x.d}}</span></button>') + '</div>'))
     r2 = '<div class="r2">' + each('tabs', 'x', '<button class="eb {{x.cls}}" onClick="{{x.go}}"><i class="{{x.im}}"></i>{{x.n}}</button>') + '<button class="{{mineCls}}" onClick="{{flipMine}}" aria-pressed="{{minePr}}"><i></i>Owned only</button><button class="{{editCls}}" onClick="{{flipEdit}}">{{editT}}</button></div>'
     over = '<div class="caps"><span>{{capA}}</span><span>{{capB}}</span></div>' + each('rows', 'r', '<div class="shf"><i class="ledge"></i><button class="plq" onClick="{{r.go}}"><i class="{{r.im}}"></i><span><b>{{r.n}}</b><em>{{r.t}}</em></span>' + NEXT + '</button>' + each('r.on', 'x', CELL) + each('r.gap', 'x', '<span class="gap9"></span>') + '<i class="div9"></i>' + each('r.get', 'x', CELL) + '</div>')

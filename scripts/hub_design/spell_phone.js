@@ -1,6 +1,7 @@
 
 // the phone: the statue with your eight on top, the book under it with one page at a time, details from the bottom. Same rules as the desktop book
 class Component extends Book {
+  constructor(p) { super(p); if (this.state.ed) this.state.v = 0; }      // sent here with a set to work on: that happens at the statue too
   // a setup of your own is always changed at the statue, never on a page of its own
   edit(m, k) { this.setState({ v: 0, ed: { k, n: m.n, s: [...m.s], ch: k < 0 && m.s.some(x => x) }, tb: 0, x: 0, ask: false, go: null, sw: false }); }
   slot(z, x, j) { const o = super.slot(z, x, j), go = o.go; o.lb = `${j % 4 + 1}`; if (!x) o.go = () => { if (o.c.includes('fit')) go(); else { this.turn(j > 3 ? 1 : 0); } }; return o; }

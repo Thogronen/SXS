@@ -20,7 +20,8 @@ def add(c, start):
     else:
         slot_start = start.get("slot", 1)
         steps = [Step()] + [Step(cost={ESSENCE: M["slot"][str(lv)] * n_slots}) for lv in range(1, top)]
-    c.ladders["skill"] = Ladder("skill", slot_start, steps, block=BLOCK, within="level", strength=True)
+    paid = [0] + [sum(x < lv + 1 for x in slot_lvs) for lv in range(1, top)] if raw_lvs else None
+    c.ladders["skill"] = Ladder("skill", slot_start, steps, block=BLOCK, within="level", strength=True, slots=n_slots, paid=paid)
     # Goddess prayers as an explicit strength=True ladder so LP prices Stellatie (110) and Covenite (118) directly
     if not c.config.get("no_prayers"):
         real = start.get("real") or {}

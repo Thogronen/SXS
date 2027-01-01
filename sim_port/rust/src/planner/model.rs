@@ -113,7 +113,10 @@ pub struct Unlock { pub name: String, pub curve: i64, pub map: i64, pub level: u
 
 /// The Fantomon chest (T: TbChestInfo, TbRewardRuleInfo, TbRandomRewardInfo, TbPetInfo): one `item` a pull from
 /// player `level`. Every `every`th pull has its own guarantees.
-pub struct PetRoll { pub item: i64, pub level: u32, pub every: u32, pub rows: Vec<PetRow> }
+pub struct PetRoll {
+    /// Fantomons of each quality [Epic, Legendary] one pull is worth at the published odds, shards included
+    pub worth: [f64; 2],
+    pub item: i64, pub level: u32, pub every: u32, pub rows: Vec<PetRow> }
 /// `pity`: pulls within which this row is guaranteed (ordinary, every-nth), 0 = not. `quality`: 0 Epic, 1 Legendary,
 /// none otherwise; `pieces` 0 = the whole Fantomon; `pool` how many it may be; `merge` shards that make one.
 pub struct PetRow { pub weight: f64, pub pity: [u32; 2], pub quality: i32, pub pieces: f64, pub pool: f64, pub merge: f64 }
@@ -244,6 +247,8 @@ pub struct Model {
     pub region_index: HashMap<(i64, i64), usize>,
     pub companions: HashMap<i64, Vec<(String, i64)>>,
     pub companion_curve: HashMap<String, i64>,
+    /// picked event prizes: item, the relic it is (its place in badges.rs), or the Companion it brings
+    pub prizes: Vec<(i64, Option<usize>, Option<String>)>,
     pub day1_partners: Vec<String>,
     pub partner_stats: HashMap<String, Vec<Stats>>,
     pub stages: HashMap<i64, Stage>,
@@ -576,6 +581,10 @@ fn load(d: &Json) -> Model {
         companions.insert(num(m), v);
     }
     for u in &unlock { if !d.get("partner_stats").obj().iter().any(|x| *x.0 == u.name) { companion_curve.insert(u.name.clone(), u.curve); } }
+    let prizes: Vec<(i64, Option<usize>, Option<String>)> = d.get("prizes").arr().iter().map(|x| { let a = x.arr(); let item = a[0].f() as i64;
+        if a.len() > 1 { companion_curve.insert(a[1].s().to_string(), a[2].f() as i64); (item, None, Some(a[1].s().to_string())) }
+        else { (item, Some(crate::badges::tables().relic(item).expect("a prize the relic tables have")), None) } }).collect();
+    assert!(prizes.len() <= 64, "more prizes than the `N:` word holds");
     let rt = d.get("rating");
     let cfg = rt.get("cfg").obj().iter().map(|(p, v)| {
         let a = v.arr();
@@ -739,10 +748,12 @@ fn load(d: &Json) -> Model {
             let told = v.get("story").arr().iter().map(move |x| { let a = x.arr(); row(a[0].f(), a[1].f(), a[2].f(), a[3].f(), a[4].f(), a[5].f()) });
             at.chain(told).collect::<Vec<_>>()
         }).collect(),
-        pet_roll: { let p = d.get("pet_roll"); PetRoll { item: p.get("item").f() as i64, level: p.get("level").f() as u32, every: (p.get("every").f() as u32).max(1),
+        pet_roll: { let p = d.get("pet_roll"); PetRoll { worth: std::array::from_fn(|q| p.get("rows").arr().iter().zip(p.get("shown").arr()).filter(|(r, _)| r.arr()[3].f() == q as f64)
+            .map(|(r, x)| { let (pieces, merge) = (r.arr()[4].f(), r.arr()[6].f()); x.f() * if pieces > 0.0 { pieces / merge } else { 1.0 } }).sum()), item: p.get("item").f() as i64, level: p.get("level").f() as u32, every: (p.get("every").f() as u32).max(1),
             rows: p.get("rows").arr().iter().map(|x| { let a = x.arr(); PetRow { weight: a[0].f(), pity: [a[1].f() as u32, a[2].f() as u32], quality: a[3].f() as i32, pieces: a[4].f(), pool: a[5].f(), merge: a[6].f() } }).collect() } },
         companions,
         companion_curve,
+        prizes,
         day1_partners: strs(d.get("day1_partners")),
         partner_stats: d.get("partner_stats").obj().iter().map(|(n, v)| (n.clone(), v.arr().iter().map(|x| x.bmap()).collect())).collect(),
         stages: d.get("stages").obj().iter().map(|(k, v)| (num(k), Stage {

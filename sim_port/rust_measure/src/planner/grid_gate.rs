@@ -233,8 +233,9 @@ fn character(p: &Pack, b: &Build, stats: &Stats, load: &Loadout, rows: &Json, st
     RModel::build_json(sim, rules_for(p, rows, b, load, stage.map(|(_, st, sub)| (st, sub))), Some(&spec))
 }
 
-/// One fight `fights` times, with the set `want`.
-fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, sup: (f64, f64), fantasia_mult: f64, fights: u32) -> GridEval {
+/// One fight `fights` times, with the set `want`. `decide`: only until it is sure whether half of them are won; then the win rate is
+/// at least a half or below it as it would be in the end, and the other numbers mean nothing.
+fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, sup: (f64, f64), fantasia_mult: f64, fights: u32, decide: bool) -> GridEval {
     let rows = p.file(format!("planner_fights/rows_{}.json", sub_of(b)));
     let load = loadout(p, &rows, b, want);
     let behaviour = p.file(format!("royale_pve/g{}.json", st.get("group").i()));
@@ -274,6 +275,7 @@ fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, s
         }
         if won { wins += 1; }
         left += (hp / max_hp).clamp(0.0, 1.0);
+        if decide && (2 * wins >= fights.max(1) || 2 * (i + 1 - wins) > fights.max(1)) { break; }
     }
     let n = fights.max(1) as f64;
     GridEval { win_rate: wins as f64 / n, ehp: analytical_ehp(stats, mon_atk), dps: dealt / turns.max(1.0), avg_turns: turns / n, hp_left_ratio: left / n }
@@ -281,6 +283,28 @@ fn play(p: &Pack, st: &Json, b: &Build, stats: &Stats, want: &str, msub: &str, s
 
 /// The fight with these stats; a fight not won every time is tried with the class's other set too, and the better one counts.
 fn eval_with_stats(stats: &Stats, b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, fantasia_mult: f64, fights: u32) -> GridEval {
+    with_sets(b, sid, mlevel, msub, rcmd, |p, st, sup, sets| {
+        let mut best = play(p, st, b, stats, sets[0], msub, sup, fantasia_mult, fights, false);
+        if best.win_rate < 1.0 {
+            let other = play(p, st, b, stats, sets[1], msub, sup, fantasia_mult, fights, false);
+            if (other.win_rate, other.hp_left_ratio) > (best.win_rate, best.hp_left_ratio) { best = other; }
+        }
+        best
+    })
+}
+
+/// Whether `eval_with_stats` would give a win rate of at least a half for any of these stats, without playing on once that is sure.
+fn wins_half(all: &[Stats], b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, fights: u32) -> bool {
+    with_sets(b, sid, mlevel, msub, rcmd, |p, st, sup, sets| all.iter().any(|s| sets.iter().any(|w| play(p, st, b, s, w, msub, sup, 1.0, fights, true).win_rate >= 0.5)))
+}
+
+/// Is this area fight won in at least half of the tries? What `eval_pve_stage` says, sooner.
+pub fn pve_won(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, fights: u32) -> bool {
+    wins_half(&fight_stats(b), b, sid, mlevel, msub, rcmd, fights)
+}
+
+/// The fight's stage, what the gap to its recommended Power does, and the class's sets in the order they are tried.
+fn with_sets<T>(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, f: impl FnOnce(&Pack, &Json, (f64, f64), [&str; 2]) -> T) -> T {
     with_pack(|p| {
         let key = format!("{sid}@{}@{msub}", mlevel as i64);
         let file = islands(sid).into_iter().map(|m| p.file(format!("planner_fights/stages_{m}.json"))).find(|f| f.has(&key))
@@ -288,12 +312,7 @@ fn eval_with_stats(stats: &Stats, b: &Build, sid: i64, mlevel: f64, msub: &str, 
         let st = file.get(&key);
         let sup = gap_suppression(b, rcmd, mlevel + model().stages.get(&sid).map_or(0.0, |s| s.add), msub);
         let sets = if st.get("units").arr().len() == 1 { ["boss", "packs"] } else { ["packs", "boss"] };
-        let mut best = play(p, st, b, stats, sets[0], msub, sup, fantasia_mult, fights);
-        if best.win_rate < 1.0 {
-            let other = play(p, st, b, stats, sets[1], msub, sup, fantasia_mult, fights);
-            if (other.win_rate, other.hp_left_ratio) > (best.win_rate, best.hp_left_ratio) { best = other; }
-        }
-        best
+        f(p, st, sup, sets)
     })
 }
 
@@ -345,7 +364,7 @@ pub fn eval_pve_stage(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, f
 /// For a fight won less than half the time: how much larger the four main stats have to be (1 to 4) to win half of them.
 pub fn required_power_mult(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64) -> f64 {
     let all = fight_stats(b);
-    let wins = |k: f64| all.iter().any(|s| eval_with_stats(&scale_stats(s, k), b, sid, mlevel, msub, rcmd, 1.0, 4).win_rate >= 0.5);
+    let wins = |k: f64| wins_half(&all.iter().map(|s| scale_stats(s, k)).collect::<Vec<_>>(), b, sid, mlevel, msub, rcmd, 4);
     if wins(1.0) { return 1.0; }
     let (mut lo, mut hi) = (1.0f64, 4.0f64);
     for _ in 0..6 {
@@ -387,10 +406,10 @@ pub fn eval_pvp_4v4(team_a: &[&Build; 4], team_b: &[&Build; 4], server_day: i32,
 
 thread_local! {
     static EVAL_CACHE: RefCell<HashMap<(i64, i64, String), GridEval>> = RefCell::new(HashMap::new());
-    crate::meter::register("fight results", || EVAL_CACHE.with(|c| drop(c.take())));
 }
 
 pub fn clear_eval_cache() {
+    crate::meter::register("fight results", || EVAL_CACHE.with(|c| drop(c.take())));
     EVAL_CACHE.with(|c| c.borrow_mut().clear());
 }
 
@@ -406,6 +425,26 @@ pub fn eval_pve_cached(b: &Build, sid: i64, mlevel: f64, msub: &str, rcmd: f64, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The short way to a yes or no says the same as the whole number of tries.
+    #[test]
+    fn won_or_not_is_the_same_sooner() {
+        let m = model();
+        let (mut yes, mut no) = (0, 0);
+        for r in m.regions.iter().filter(|r| r.rcmd > 0.0).step_by(23) {
+            let idx = m.ranks.iter().position(|x| x.sub == r.sub).unwrap();
+            for (lv, up) in [(0.8, 0.5), (1.0, 1.0), (1.0, 1.6)] {
+                let level = (r.level * lv).max(1.0) as u32;
+                let b = Build { idx, level, slot: (level as f64 * up) as u32, up: (level as f64 * up).min(200.0) as u32, ..Build::default() };
+                for f in r.fights.iter().take(2) {
+                    let whole = eval_pve_stage(&b, f.sid, r.level, &r.sub, r.rcmd, 1.0, 6).win_rate >= 0.5;
+                    assert_eq!(whole, pve_won(&b, f.sid, r.level, &r.sub, r.rcmd, 6), "fight {} at level {level}", f.sid);
+                    if whole { yes += 1 } else { no += 1 }
+                }
+            }
+        }
+        assert!(yes > 5 && no > 5, "{yes} won, {no} lost");
+    }
 
     /// Every fight of every area can be set up: monsters, their behaviour, the floor and this rank's skill rows are there.
     #[test]

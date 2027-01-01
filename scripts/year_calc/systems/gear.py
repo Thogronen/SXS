@@ -22,6 +22,7 @@ def add(c, start):
     else:
         gear_start = start.get("gear", 0)
         steps = [Step(cost=amounts(M["upg"][str(lv)], PIECES), needs=[("rank", need(lv))]) for lv in range(1, top + 1)]
-    c.ladders["gear"] = Ladder("gear", gear_start, steps, block=BLOCK, strength=True)
+    paid = [sum(x < lv for x in piece_lvs) for lv in range(1, top + 1)] if raw_lvs else None
+    c.ladders["gear"] = Ladder("gear", gear_start, steps, block=BLOCK, strength=True, slots=PIECES, paid=paid)
     c.limit("A gear level costs its Raw Ore, Refined Ore and Rolla on each of 5 pieces", "TbEquipUpgradeMatInfo")
     c.limit("Gear level cap of the rank", "TbSystemLevelLimitInfo")

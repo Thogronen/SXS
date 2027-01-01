@@ -50,6 +50,7 @@ def sizes():
     from PIL import Image
     R = {}
     for p in PETS.values():
+        trim(f'companions/pets/{p["id"]}')      # makes the file for a new or redrawn Fantomon
         im = Image.open(os.path.join(SPRITES, f'trim_companions_pets_{p["id"]}.png')).convert('RGBA')
         R[p['id']] = (*im.size, sum(im.getchannel('A').histogram()[41:]))
     w, h, a = R[PETS['Kels']['id']]; t = math.sqrt(a) * 82 / max(w, h)

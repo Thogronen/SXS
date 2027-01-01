@@ -1,5 +1,6 @@
 """Tier list (user, 27 Dec): an overview. All four classes with all their playstyles for one island, every rating in the row, on plain temple stone with a little class art. Click a row or a rating: the card on the right has the ratings per kind of fight as tabs and, apart from them, the whole setup for the open one and why it works. Behaviour in tierlist.js.
 Replaces Classes_Page once agreed. Ratings are examples until the unified engine runs."""
+import setup_scores as SS
 import json, os, re
 import tiers, p_shrine as A, p_book as B, p_class as C, p_spell as P
 from p_one import trim, url
@@ -33,11 +34,11 @@ GX = 1039      # the statue stands in the middle of the altar in the painting
 
 def board(th=''):
     D, one, isl, cap, used, _ = C.data(); ids = [u[0] for u in used]; sh, rows = P.sheet(ids); bg, gd = A.scene(); js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    cut = lambda L: [{k: d[k] for k in ('n', 'c', 'a', 'k', 'p')} | {'w': [dict(n=w['n'], s=w['s'], b=[b and [[t[0], t[1], t[2], [a[:3] for a in (t[3] if len(t) > 3 else [])]] for t in b[0]] for b in w['b']], g=[b and b[1] for b in w['b']]) for w in d['w']]} for d in L]
+    cut = lambda L: [{k: d[k] for k in ('n', 'c', 'a', 'k', 'p')} | {'w': [dict(n=w['n'], b=[b and [[t[0], t[1], t[2], [a[:3] for a in (t[3] if len(t) > 3 else [])]] for t in b[0]] for b in w['b']], g=[b and b[1] for b in w['b']]) for w in d['w']]} for d in L]
     import sqlite3, p_setup as S
     db = sqlite3.connect('file:' + C.released.path('data/sxs.db') + '?mode=ro', uri=True); qual = {k: S.QI[q] for k, q in db.execute('select ClassId, Quality from TbItemInfo where ClassId between 10000 and 10999')}; db.close()
     bar = ('<div class="sbar"><div><a class="hm" href="#" aria-label="Back to the home">' + HOME + '</a><a class="tb" href="#" aria-label="Prayer">Prayer</a><a class="tb" href="Spell_Book_' + ('D' if th else 'L') + '.dc.html">Spell book</a>'
-           + each('tabs', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '<span class="exm">Scores and sets are examples for now</span></div><div>'
+           + each('tabs', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '</div><div>'
            + when('one', each('isl', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" title="{{x.n}}" aria-label="{{x.n}}"><i class="{{x.im}}"></i>' + when('x.sel', '<span>{{x.n}}<small>{{x.lv}}</small></span>') + '</button>'))
            + when('all', '<div class="sg">' + each('fi', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '</div>') + '</div></div>')
     ref = 'Spell_Book_' + ('D' if th else 'L') + '.dc.html'; ring = lambda v: '<span class="rg"><i class="{{' + v + '.q}}"></i><i class="p" style="{{' + v + '.p}}"></i></span>'
@@ -52,7 +53,8 @@ def board(th=''):
     c += ''.join(f'.ki{k}{{background-image:url({url(f"kit_isl_{n}.png")})}}' for k, n in enumerate((1, 2, 3, 4, 7, 9, 11, 12))) + ''.join(f'.rg .qr{i}{{background-image:url({url(f"q_ring{i}.webp")})}}' for i in range(3))
     c += ''.join(f'.a{k}{{--a:{h};--e:url({url(f"trim_classes_{n}.png")})}}' for k, (n, h) in enumerate(zip(('Shushi', 'Xianzhe', 'Doushi', 'Huwei'), ('#59a5de', '#5fc9ad', '#e87476', '#e6a65b'))))
     j = open(os.path.join(P.HERE, 'tierlist.js'), encoding='utf-8').read()
-    for k, o in (('@DATA', cut(D)), ('@ONE', cut(one)), ('@ISL', isl), ('@CAP', cap), ('@USED', [u[:2] for u in used]), ('@QUAL', {x: qual[x] for x in ids})): assert k in j, k; j = j.replace(k, js(o), 1)
+    SS.check(D + one)
+    for k, o in (('@DATA', cut(D)), ('@ONE', cut(one)), ('@SCORES', SS.scores()), ('@ISL', isl), ('@CAP', cap), ('@USED', [u[:2] for u in used]), ('@QUAL', {x: qual[x] for x in ids})): assert k in j, k; j = j.replace(k, js(o), 1)
     return f'<style>{tiers.CSS}{c}</style><div class="sh{" n" if th else ""}">{bar}{body}</div><!--SCRIPT-->' + j.strip()
 
 
@@ -68,7 +70,7 @@ def phone(th=''):
     body = (top + L.TABS + '<section class="{{gC}}">' + when('all', '<div class="fgs">' + each('fgs', 'x', '<button class="{{x.c}}" onClick="{{x.go}}" aria-pressed="{{x.on}}">{{x.n}}</button>') + '</div>')
             + '<div class="hds">' + when('one', each('f6', 'x', '<span>{{x.n}}</span>')) + when('all', each('i7', 'x', '<i class="{{x.im}}" title="{{x.n}}"></i>')) + '</div><div class="lst scp">'
             + each('blocks', 'b', '<section class="cbk" style="{{b.st}}"><header><i style="{{b.pic}}"></i><b>{{b.n}}</b><small>{{b.sub}}</small></header>' + each('b.rows', 'r', '<div class="prw"><button class="pnm" onClick="{{r.go}}"><i style="{{r.ic}}"></i><span>{{r.n}}</span></button><div class="rts">' + each('r.v', 'x', '<button onClick="{{x.go}}" disabled="{{x.no}}" aria-label="{{x.al}}">' + when('x.has', '<b class="{{x.k}}">{{x.t}}</b>') + '<span>{{x.v}}</span></button>') + '</div></div>') + '</section>')
-            + '<p class="exs">Scores and sets are examples for now</p></div></section>')
+            + '</div></section>')
     pick = when('pick', '<section class="sht pks"><h4>Island</h4>' + L.IC('oI') + '</section>')
     return f'<style>{sty}{L.css("tier_phone.css", th).replace("@SH", sh).replace("@CARDS", url("class_faces.webp"))}</style><div class="sh phl tlp fh{" n dk" if th else ""}">{body}{L.VEIL}{pick}{card}{H.rest("", "Tier_Phone", th)}</div><!--SCRIPT-->' + H.FACEJS + js + open(os.path.join(P.HERE, 'tier_phone.js'), encoding='utf-8').read()
 

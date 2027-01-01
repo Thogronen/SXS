@@ -47,6 +47,7 @@ fn facing_idx(vx: f64, vy: f64, def: usize) -> usize {
 fn face_of(p: (i32, i32)) -> usize { FACES.iter().position(|f| *f == p).unwrap() }
 
 // ---------------------------------------------------------------- model
+#[derive(Clone, PartialEq)]
 pub struct Shape { leap: bool, range: Vec<(i32, i32)>, near: bool, anchor: i32, waves: usize, pick: Vec<(i32, i32)>, areas: Vec<Vec<(i32, i32)>> }
 pub struct Geo { c: usize, cells: Vec<i32>, same: Vec<u8>, off: Vec<i32>, k: usize, np: usize, pick: Vec<i32>, r: i32 }
 #[derive(Clone, Copy, PartialEq)]
@@ -349,7 +350,7 @@ pub struct Model {
     id: u64,
     /// Techniques and Charms of a class above the character's rank (rules.char_rank): searches leave them out
     pub locked: std::collections::HashSet<i32>,
-    pub data: Json, ground: Vec<u8>, prio: HashMap<i32, Vec<u8>>, shapes: Vec<Shape>, geos: Vec<[Geo; 4]>,
+    pub data: Json, ground: Vec<u8>, prio: HashMap<i32, Vec<u8>>, shapes: Vec<Shape>, geos: Vec<Rc<[Geo; 4]>>,
     pub skills: HashMap<i32, SkillDef>, pub stages: Vec<Stage>, pub stage_ix: HashMap<String, usize>, charms: HashMap<i32, CharmRow>, n_trig: usize,
     player_body: Vec<(i32, i32)>, player_centre: (f64, f64), player_pos: (i32, i32), player_face: usize, player_move: i32,
     ai_player: (i32, i32), ai_cure: (i32, i32), ai_near: i32, pub ids: HashMap<String, i32>, pub names: HashMap<i32, String>,
@@ -373,6 +374,19 @@ pub struct Model {
 }
 
 fn centre_of(b: &[(i32, i32)]) -> (f64, f64) { (b.iter().map(|c| c.0 as f64).sum::<f64>() / b.len() as f64, b.iter().map(|c| c.1 as f64).sum::<f64>() / b.len() as f64) }
+
+/// `geometry` for the four ways to face, worked out once for every shape: the year planner builds thousands of models with the same few hundred.
+fn geometries(sh: &Shape, id: i32, centre: (f64, f64)) -> Rc<[Geo; 4]> {
+    thread_local!(static KNOWN: std::cell::RefCell<HashMap<(i32, u64, u64), Vec<(Shape, Rc<[Geo; 4]>)>>> = Default::default());
+    KNOWN.with(|known| {
+        let mut known = known.borrow_mut();
+        let same = known.entry((id, centre.0.to_bits(), centre.1.to_bits())).or_default();
+        if let Some((_, g)) = same.iter().find(|(s, _)| s == sh) { return g.clone(); }
+        let g = Rc::new([0, 1, 2, 3].map(|face| geometry(sh, id, centre, face)));
+        same.push((sh.clone(), g.clone()));
+        g
+    })
+}
 
 fn geometry(sh: &Shape, id: i32, centre: (f64, f64), face: usize) -> Geo {
     let c_n = sh.range.len();
@@ -470,13 +484,13 @@ impl Model {
         }
         let mk_shape = |s: &Json| Shape { leap: false, range: s.get("range").pairs(), near: s.get("near").b(), anchor: s.get("anchor").i(), waves: s.get("waves").i() as usize,
             pick: s.get("pick").pairs(), areas: s.get("areas").arr().iter().map(|a| a.pairs()).collect() };
-        let mut shapes: Vec<Shape> = Vec::new(); let mut geos: Vec<[Geo; 4]> = Vec::new();
+        let mut shapes: Vec<Shape> = Vec::new(); let mut geos: Vec<Rc<[Geo; 4]>> = Vec::new();
         let mut shape_of: HashMap<String, usize> = HashMap::new();
         for (id, s) in data.get("shapes").obj() { shape_of.insert(id.clone(), shapes.len()); shapes.push(mk_shape(s)); }
         let player = data.get("player");
         let player_body = player.get("body").pairs(); let player_centre = centre_of(&player_body);
-        let mut add_geo = |shapes: &Vec<Shape>, geos: &mut Vec<[Geo; 4]>, sh: usize, id: i32, c: (f64, f64)| -> usize {
-            geos.push([geometry(&shapes[sh], id, c, 0), geometry(&shapes[sh], id, c, 1), geometry(&shapes[sh], id, c, 2), geometry(&shapes[sh], id, c, 3)]); geos.len() - 1 };
+        let mut add_geo = |shapes: &Vec<Shape>, geos: &mut Vec<Rc<[Geo; 4]>>, sh: usize, id: i32, c: (f64, f64)| -> usize {
+            geos.push(geometries(&shapes[sh], id, c)); geos.len() - 1 };
         let curves = rules.get("curves");
         let rc = |cid: &str, rank: i32, prop: &str| -> f64 { let c = curves.get(cid).get(&rank.to_string()); (if c.has(prop) { c.get(prop).f() } else { 10000.0 }) / 10000.0 };
         // level of the player's skill slots: the flat part of every player skill (extract_rules.py SLOT, facts SL001)
@@ -526,7 +540,7 @@ impl Model {
                 control_each: r.get("on_strike").arr().iter().find(|o| o.get("op").s() == "control").map_or(false, |o| !(o.has("first_only") && o.get("first_only").b())),
                 rank, units: if r.has("units") && rules.has("units") { let u = r.get("units").get("v"); uranks.push(rank); Some(UCast { unit: u.get("unit").i(), n: u.get("n").i(), life: u.get("life").i(), at: match u.get("at").s() { "back" => 1, "foe" => 2, _ => 0 }, stealth: ob(u, "stealth"), wait: ob(u, "wait"), once: ob(u, "once") }) } else { None },
                 hits_rand: if r.has("hits_rand") { r.get("hits_rand").get("v").i() } else { 0 }, fall_skip: if r.has("fall_skip") { r.get("fall_skip").get("v").i() } else { 0 }, ball_r: if r.has("ball_r") { r.get("ball_r").get("v").i() } else { 0 }, hp_bonus: hp_bonus_of(r), hit_f: if r.has("hit_factors") { r.get("hit_factors").get("v").arr().iter().map(|x| x.f()).collect() } else { vec![] }, single: r.has("single"), slices: slices_of(r), zero_cd: r.has("zero_cd"), precast: r.has("precast"), kit, fr2: second * rc(&cv, rank, "SkillAttack1"), fx2: fixed_base * rc(&cv, rank, "SkillFixedAttack1") * second,
-                counter: if r.has("counter") && matches!(r.get("counter").get("v"), Json::Obj(_)) { let c = r.get("counter").get("v"); let cvc = c.get("rank_curve").i().to_string(); let fc = c.get("factor").f();
+                counter: if r.has("counter") && matches!(r.get("counter").get("v").own(), Json::Obj(_)) { let c = r.get("counter").get("v"); let cvc = c.get("rank_curve").i().to_string(); let fc = c.get("factor").f();
                     let nz = |k: &str, d: f64| if c.has(k) && !c.get(k).is_null() { c.get(k).f() } else { d };
                     Some(CounterState { h: KHit { fr: fc * rc(&cvc, rank, "SkillAttack1"), fx: fixed_base * rc(&cvc, rank, "SkillFixedAttack1") * fc, el: el_index(r.get("el").get("v").s()), by_def: c.has("by_def") && c.get("by_def").b() },
                         r: nz("area_r", 0.0) as i32, stun: nz("stun", 0.0), chance: nz("chance", 1.0), charges: nz("charges", 99.0) as i32, turns: nz("turns", 99.0) as i32, live: 1.0, tech: false }) } else { None },
@@ -667,7 +681,7 @@ impl Model {
                 let mut elm = [1.0f64; 6];            // monster element passives: damage taken per attacking element (rules.monster_elem, absent in the baseline variant)
                 for (ei, en) in ELN.iter().enumerate() { let v = rules.get("monster_elem").get(k.get("name").s()).get(en).get("v"); if let crate::json::Json::Num(x) = v { elm[ei] = *x; } }
                 let ri = rules.get("monster_resil").get(k.get("name").s());
-                let rinfo = if matches!(ri, Json::Obj(_)) { Some((ri.get("reset_round").get("v").i(), ri.get("hp_pct").get("v").f(), ri.get("atk_pct").get("v").f(), if ri.has("self_skill") && !ri.get("self_skill").is_null() { ri.get("self_skill").i() } else { 0 })) } else { None };
+                let rinfo = if matches!(ri.own(), Json::Obj(_)) { Some((ri.get("reset_round").get("v").i(), ri.get("hp_pct").get("v").f(), ri.get("atk_pct").get("v").f(), if ri.has("self_skill") && !ri.get("self_skill").is_null() { ri.get("self_skill").i() } else { 0 })) } else { None };
                 kinds.push(Kind { rinfo, bar0: stats.get("Resilience").copied().unwrap_or(0.0), elm, resil: stats.get("Resilience").map_or(false, |v| *v != 0.0), mv: k.get("move").i(), prio: (pr[0].i(), pr[1].i()), interval: turn_time(sp, stats.get("RankScale").copied().unwrap_or(player.get("rank_scale").f()), &speed_scale), stats, body, centre, skills: ks });
             }
             let units = st.get("units").arr().iter().map(|u| { let p = u.get("pos").pair(); (u.get("kind").i() as usize, p.0, p.1, face_of(u.get("face").pair())) }).collect();
@@ -2647,7 +2661,7 @@ pub fn chooser_case(m: &Model, sc: &mut Scratch, c: &Json) -> Option<Vec<[i32; 4
 
 mod duel;
 mod party;
-pub use party::{run_party, Member, TeamResult};
+pub use party::{run_party, run_party_from, Seat, Member, TeamResult};
 pub use duel::{duel_stage, run_duel, DuelResult, Duelist, DUEL_GAP};
 
 // ---------------------------------------------------------------- WASM C ABI of the rules engine (browser / Node). No crates, memory exchanged through sxr_alloc buffers.

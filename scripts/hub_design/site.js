@@ -27,6 +27,8 @@
   };
   const fit = () => {
     if (!innerWidth || !document.body) return;
+    // one page for every screen: on a small or upright one the phone arrangement sizes itself (phonefit)
+    if (me.hasAttribute('data-resp') && matchMedia('(max-width:1023px), (orientation:portrait)').matches) { document.body.style.zoom = ''; return; }
     const k = Math.max(.6, Math.min(innerWidth / W, innerHeight / H)), w = innerWidth / k, h = Math.max(H, innerHeight / k), mx = Math.max(40, (w - 1760) / 2);
     const v = { W: w, H: h, mx, by: 22, cy: 166, cb: 24, side: 480, nar: 366 + Math.min(94, (w - 1440) / 4), ...(LAY[PAGE] ? LAY[PAGE](w, h, mx) : {}) };
     document.body.style.zoom = String(k); for (const q in v) document.body.style.setProperty('--' + q, q === 'hs' ? v[q] : Math.round(v[q] * 100) / 100 + 'px');
@@ -34,6 +36,16 @@
   };
   document.addEventListener('DOMContentLoaded', fit);
   addEventListener('resize', fit);
+
+  // ---- light or dark: one choice for every page (sxs.night). The home turns where it stands, any other page has a twin
+  const dark = () => { const v = localStorage.getItem('sxs.night'); return v === null ? null : v === '1'; }, HOMEP = /^(index|profile)$/.test(PAGE);
+  const sync = () => { const nt = document.getElementById('nt'), d = dark(); if (nt && d !== null) nt.checked = NIGHT !== d; };
+  // the address of the twin you want; the home and the profile keep their own
+  const sided = href => { const u = new URL(href, location.href), d = dark(); if (d !== null && /\.html$/.test(u.pathname) && !/\/(index|profile)(-night)?\.html$/.test(u.pathname)) u.pathname = u.pathname.replace(/(-night)?\.html$/, d ? '-night.html' : '.html'); return u.href; };
+  if (!HOMEP && sided(location.href) !== location.href) location.replace(sided(location.href));
+  const turn_ = () => { const nt = document.getElementById('nt'), now = HOMEP && nt ? NIGHT !== nt.checked : NIGHT; localStorage.setItem('sxs.night', now ? '0' : '1'); if (HOMEP) sync(); else SITE.swap(sided(location.href)); };
+  addEventListener('change', e => { if (e.target.id === 'nt') localStorage.setItem('sxs.night', NIGHT !== e.target.checked ? '1' : '0'); });
+  addEventListener('storage', e => { if (e.key === 'sxs.night' && HOMEP) sync(); });
 
   // ---- a page that is covered draws nothing
   const raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), held = new Map();
@@ -46,7 +58,7 @@
   const ready = (async () => {
     let root;
     while (!((root = document.getElementById('dc-root')) && root.querySelector('.R, .sh, .clp, canvas, header'))) await wait(20);
-    fit(); await wait(30);
+    sync(); fit(); await wait(30);
     const seen = new Set();
     for (const e of root.querySelectorAll('*')) {
       const r = e.getBoundingClientRect(); if (!r.width || r.top > innerHeight || r.bottom < 0) continue;
@@ -58,7 +70,7 @@
   })();
 
   Object.assign(SITE, { ready, sleep, onpanel: null });
-  if (up) { SITE.go = u => up.go(u); SITE.warm = u => up.warm(u); SITE.panel = on => up.panel(on); SITE.back = () => up.back(NIGHT); }
+  if (up) { SITE.go = u => up.go(u); SITE.swap = u => up.swap(u); SITE.warm = u => up.warm(u); SITE.panel = on => up.panel(on); SITE.back = () => up.back(NIGHT); }
   else {
     // ---- the first page carries the others
     const KEEP = 5, path = u => { const x = new URL(u, location.href); return x.pathname.replace(/\/$/, '/index.html') + x.hash; };
@@ -85,7 +97,9 @@
     const tidy = () => { const l = [...views].filter(([, v]) => v.el && v !== cur).sort((a, b) => a[1].at - b[1].at); while (l.length > KEEP) { const [k, v] = l.shift(); v.el.remove(); views.delete(k); } };
     const fade = (el, from, to) => el.animate([{ opacity: from }, { opacity: to }], { duration: still.matches ? 0 : 240, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {});
 
+    SITE.swap = u => { history.replaceState(history.state, '', u); show(u); };
     const show = async href => {
+      if (sided(href) !== new URL(href, location.href).href) { href = sided(href); history.replaceState(history.state, '', href); }
       const t = ++turn, v = open(href);
       if (v !== cur) {
         const slow = setTimeout(() => { if (!bar) { bar = document.createElement('div'); bar.id = 'sbar'; document.documentElement.appendChild(bar); } bar.classList.add('on'); }, 160);
@@ -110,7 +124,7 @@
 
     const push = (s, u) => history.pushState({ n: ((history.state && history.state.n) || 0) + 1, ...s }, '', u);
     SITE.go = u => { if (path(u) === path(location.href)) { if (history.state && history.state.p) history.back(); return; } push({}, u); show(u); };
-    SITE.warm = u => { if (path(u) !== path(location.href)) open(u); };
+    SITE.warm = u => { u = sided(u); if (path(u) !== path(location.href)) open(u); };
     SITE.back = night => { if (history.state && history.state.n > 0) history.back(); else SITE.go(new URL(night ? 'index-night.html' : 'index.html', location.href).href); };
     SITE.panel = on => { const p = !!(history.state && history.state.p); if (on && !p) push({ p: 1 }, location.href); if (!on && p) { history.back(); return true; } return false; };
     addEventListener('popstate', () => show(location.href));
@@ -119,15 +133,16 @@
 
   // ---- links
   // the sun and moon on the home turn the whole page: a link then leads to the page of the same time of day
-  const flip = href => { const u = new URL(href), nt = document.getElementById('nt'); if (nt && nt.checked) u.pathname = /-night\.html$/.test(u.pathname) ? u.pathname.replace('-night.html', '.html') : u.pathname.replace('.html', '-night.html'); return u.href; };
+  const flip = href => { if (dark() !== null) return sided(href); const u = new URL(href), nt = document.getElementById('nt'); if (nt && nt.checked) u.pathname = /-night\.html$/.test(u.pathname) ? u.pathname.replace('-night.html', '.html') : u.pathname.replace('.html', '-night.html'); return u.href; };
   const link = e => { const a = e.target.closest && e.target.closest('a[href]'); return a && a.origin === location.origin && !a.target ? a : null; }, page = a => /\.html$/.test(a.pathname) && a.getAttribute('href')[0] !== '#';
   addEventListener('click', e => {
     if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = link(e); if (!a) return;
     const done = e.defaultPrevented; e.preventDefault(); if (done) return;
+    if (a.dataset.mode) return turn_();
     if (a.dataset.back) SITE.back(); else if (page(a)) SITE.go(flip(a.href));
   });
-  addEventListener('pointerdown', e => { const a = !e.button && link(e); if (a && page(a) && !a.dataset.back) SITE.warm(flip(a.href)); }, { passive: true });
+  addEventListener('pointerdown', e => { const a = !e.button && link(e); if (a && page(a) && !a.dataset.back && !a.dataset.mode) SITE.warm(flip(a.href)); }, { passive: true });
   const seen = new Set();
   addEventListener('pointerover', e => {
     const a = link(e); if (!a || !page(a)) return;

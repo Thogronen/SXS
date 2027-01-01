@@ -2,17 +2,17 @@ r"""Export monster head icons (ItemIcon/GameHeadIcon/Monster/*/G_<id>.png) from 
 Usage (project root): python scripts\extract_monster_icons.py
 Read-only on game files. Writes <out>\<IconId>.png and <out>\index.csv (icon_id, monster_ids, names_en, asset path).
 Same bundle-resolution method as extract_icons.py."""
+import game_files
 import sys, os, re, csv, zipfile, sqlite3, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import yoo_manifest, UnityPy
 
-apk = os.path.join(ROOT, 'apk_pull', 'split_UnityDataAssetPack.apk')
-man = os.path.join(ROOT, 'data', 'manifests', 'PackageManifest_DefaultPackage_160_157112.v3.bytes')
+man = game_files.MAN
 out = os.path.join(ROOT, 'data', 'icons', 'monsters')
 os.makedirs(out, exist_ok=True)
 
-db = sqlite3.connect(os.path.join(ROOT, 'data', 'sxs.db'))
+db = sqlite3.connect(game_files.DB)
 by_icon = collections.defaultdict(list)
 for i, icon, name in db.execute('select Id, IconId, Memo_en from TbMonsterInfo'):
     by_icon[icon].append((i, name))
@@ -32,7 +32,7 @@ for icon, p in paths.items():
         todo[bundles[bn]][p.lower()] = icon
 
 saved = {}
-z = zipfile.ZipFile(apk)
+z = game_files.Pack()
 for h, want in todo.items():
     env = UnityPy.load(z.read(f'assets/yoo/DefaultPackage/{h}.bundle'))
     got = {}

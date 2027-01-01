@@ -8,6 +8,8 @@ Run after export_royale_pve.py and the planner model (sxs-builder); the planner'
   rules.json          the rules without player rows, with every monster skill the area fights use and the flat curves of every rank;
                       "kits": class -> {packs, boss, arena, spare}: the hub's searched sets (scripts\hub_design\sets.json) and what a new account owns
   rows_<rank>.json    the player's Techniques and Charms at that rank's middle slot level, one patch per skill rank (at_rank)
+  dungeons.json       the Daily Dungeons of the planner model: "runs": "<island + 100 x tier>[ Hard]" -> {start, asks}, "rooms", their stages, floors
+                      and the rows of their monsters (python sim_port\export_planner_fights.py dungeons)
 The flat part of a direct hit is read at the real slot level; the flat part of buffs and Charm stats at the rank's middle level."""
 import json, os, sqlite3, subprocess, sys, time
 
@@ -253,6 +255,80 @@ def rules():
     print("monster skills", len(out["monster_skills"]))
 
 
+# ------------------------------------------------------------ the Daily Dungeons
+def dungeons():
+    """Every room of every Daily Dungeon the planner runs. Hard has the same rooms and monsters as Normal in the tables; it only
+    asks more Power, which the damage rule for a Power gap (TbFightCombatRatingSuppressionInfo) turns into harder fights."""
+    sys.path.insert(0, HERE)
+    import export_stage as E
+    db = sqlite3.connect(os.path.join(ROOT, "data", "sxs.db"))
+    rooms = {i: (kind, sid, json.loads(nxt or "[]")) for i, kind, sid, nxt in db.execute("select RoomId, RoomType, StageId, NextRoomIdList from TbDailyDungeonRoomInfo")}
+    begin = dict(db.execute("select GroupId, StartRoomId from TbDailyDungeonMapGroupInfo"))
+
+    def asked(cond, kind):
+        i = json.loads(cond or "{}").get(kind)
+        row = db.execute("select Condition from TbConditionInfo where ClassId=?", (i,)).fetchone() if i else None
+        return float(json.loads(row[0]).get("CombatRating") or 0) if row and row[0] else 0.0
+
+    battles = [(entry, asked(cond, "Normal"), asked(cond, "Hard"), json.loads(maps)) for entry, cond, maps in
+               db.execute("select EntryMapClassId, EntryConditionIdDict, DifficultyMapIdDict from TbDailyDungeonBattleInfo") if "Normal" in json.loads(maps or "{}")]
+    runs, nth = {}, {}
+    for dg in MODEL["gear_sources"]["dungeons"]:
+        mp = int(dg["map"])
+        n = nth[mp] = nth.get(mp, -1) + 1
+        hard = float(dg["hard"][0]) if dg.get("hard") else 0.0
+        found = [b for b in battles if b[0] == mp and b[1] == float(dg["rating"]) and b[2] == hard]
+        if len(found) != 1:
+            raise SystemExit("dungeon %s of island %s: %d rows in the table fit" % (n, mp, len(found)))
+        runs["%d" % (mp + 100 * n)] = {"start": begin[found[0][3]["Normal"]], "asks": float(dg["rating"])}
+        if hard:
+            runs["%d Hard" % (mp + 100 * n)] = {"start": begin[found[0][3]["Hard"]], "asks": hard}
+    todo, out, stages, floors, index = [x["start"] for x in runs.values()], {}, {}, [], {}
+    while todo:
+        i = todo.pop()
+        if str(i) in out or i not in rooms:
+            continue
+        kind, sid, nxt = rooms[i]
+        out[str(i)] = {"type": kind, "stage": sid, "next": nxt}
+        todo += nxt
+        if "Monster" not in kind and "Boss" not in kind:
+            continue
+        st, ground, start = E.stage(sid)          # its own level and rank; an unreadable room stops the export
+        key = json.dumps([ground, start])
+        if key not in index:
+            index[key] = len(floors)
+            floors.append({"ground": ground, "start": start})
+        st["floor"], st["sub"] = index[key], db.execute("select SubRank from TbStageInfo where Id=?", (sid,)).fetchone()[0]
+        ids = {u["kind"]: spot[0] for u, spot in zip(st["units"], st["spots"])}
+        ids.update({k: int(m) for m, k in st.get("summons", {}).items()})
+        for k, one in enumerate(st["kinds"]):
+            one["name"] = "m%d_%d" % (ids[k], st["group"])
+        stages[str(sid)] = st
+    names = sorted({k["name"] for st in stages.values() for k in st["kinds"]})
+    every = [(n, *map(int, n[1:].split("_"))) for n in names]
+    skills = {}
+    for name, mid, group in every:
+        row = db.execute("select ActiveSkills from TbMonsterGroupInfo where MonsterId=? and GroupNo=?", (mid, group)).fetchone() or db.execute("select ActiveSkills from TbMonsterGroupInfo where MonsterId=? and GroupNo=0", (mid,)).fetchone()
+        skills[name] = json.loads(row[0] or "[]") if row else []
+    X = extractor(6, 38, "Bronze1")
+    only(X, wanted(kits())[:1])
+    X.EXPORT["stages"]["planner"] = {"kinds": [{"skills": []}]}
+    X.all_class_rows()
+    elem, resil = X.monster_elem(every), X.monster_resil(every)
+    use = {i for v in skills.values() for i in v} | {v["self_skill"] for v in resil.values() if v.get("self_skill")}
+    X.EXPORT["stages"]["planner"]["kinds"][0]["skills"] = [{"id": i} for i in sorted(use)]
+    rows_ = X.monster_skill_rows()
+    bad = {i: v["error"] for i, v in rows_.items() if v.get("error")}
+    for i in bad:
+        del rows_[i]
+    for v in rows_.values():
+        if isinstance(v.get("mode"), dict) and v["mode"].get("v") is None:
+            v["mode"]["v"] = "once"
+    save(os.path.join(OUT, "dungeons.json"), json.loads(json.dumps({"runs": runs, "rooms": out, "bonfire_below": json.loads(db.execute("select DailyDungeonSetting from TbGameSettings").fetchone()[0])["DailyDungeonTeamHpPercentThreshold"], "stages": stages, "floors": floors, "kind_skills": skills,
+                                                                "monster_elem": elem, "monster_resil": resil, "monster_skills": rows_, "unreadable": bad}, default=str)))
+    print("dungeons", len(runs), "rooms", len(out), "fights", len(stages), "monsters", len(names), "skills", len(rows_), "not readable", bad)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     a = sys.argv[1:]
@@ -260,6 +336,8 @@ def main():
         return stages()
     if a[:1] == ["rules"]:
         return rules()
+    if a[:1] == ["dungeons"]:
+        return dungeons()
     if a[:1] == ["rows"]:
         return rows([int(x) for x in a[1].split(",")])
     n = len(ranks())
@@ -267,7 +345,7 @@ def main():
         todo = [i for i, (sub, _) in enumerate(ranks()) if not os.path.exists(os.path.join(OUT, "rows_%s.json" % sub))]
     else:
         todo = list(range(n))
-    run = [["stages"], ["rules"]] + [["rows", ",".join(str(i) for i in todo[j::JOBS])] for j in range(JOBS)]
+    run = [["stages"], ["rules"], ["dungeons"]] + [["rows", ",".join(str(i) for i in todo[j::JOBS])] for j in range(JOBS)]
     run = [r for r in run if r[-1]]
     live, failed = [], 0
     while run or live:

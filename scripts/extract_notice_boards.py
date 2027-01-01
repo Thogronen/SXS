@@ -1,7 +1,8 @@
+import game_files
 import sys,re,json,zipfile;sys.path.insert(0,'scripts')
 import yoo_manifest as y, UnityPy
-out=sys.argv[1]; a,bu=y.parse('data/manifests/PackageManifest_DefaultPackage_160_157112.v3.bytes');cab=json.load(open('work/cab_index.json'))
-z=zipfile.ZipFile('apk_pull/split_UnityDataAssetPack.apk'); B=lambda h:z.read(f'assets/yoo/DefaultPackage/{h}.bundle')
+out=sys.argv[1]; a,bu=y.parse(game_files.MAN);cab=json.load(open(game_files.CAB))
+z=game_files.Pack(); B=lambda h:z.read(f'assets/yoo/DefaultPackage/{h}.bundle')
 for m in (11,12,13,14,17):
     h=dict(bu)[f'defaultpackage_assets_prefabs_map_map_{m}_entitydisplays_worldbuilding.bundle']; env=UnityPy.load(B(h)); need=set()
     for f in env.files.values():
