@@ -16,7 +16,7 @@ const EVERY: usize = 5;
 pub type Known = HashSet<(u32, u32)>;
 
 /// What a plan really did, and that as a plan of its own.
-pub struct Ledger<'a> { m: &'a Model, nd: usize, /** the score of each evening */ pub log: Vec<f64>, power: Vec<f64>, lv: Vec<Vec<i32>>, have: Vec<Vec<f64>>, used: Vec<Vec<(u32, f64)>>, done: Vec<f64>, hold: HashMap<usize, &'a [f64]>, /** log Power of an evening with one ladder elsewhere: (day, ladder, level) */ asked: RwLock<HashMap<(usize, usize, i32), f64>>, pub canon: Plan }
+pub struct Ledger<'a> { m: &'a Model, nd: usize, /** the score of each evening */ pub log: Vec<f64>, power: Vec<f64>, lv: Vec<Vec<i32>>, have: Vec<Vec<f64>>, used: Vec<Vec<(u32, f64)>>, done: Vec<f64>, hold: HashMap<usize, &'a [f64]>, /** log Power of an evening with one ladder elsewhere: (day, ladder, level) */ asked: RwLock<HashMap<(usize, usize, i32), f64>>, pub canon: Plan, /** edges of the stretches worked out by themselves: no move over one. None = one whole */ pub cuts: Vec<usize> }
 /// The moves a step may make, and for each piece among them the evenings on which its worth is asked.
 struct Moves { all: Vec<(usize, usize, usize, usize)>, span: BTreeMap<(usize, usize), (usize, usize)>, want: Vec<((usize, usize), Vec<usize>)> }
 /// A piece of a ladder: from level, to level, the day it is taken (the number of days = not taken).
@@ -24,7 +24,7 @@ type Piece = (usize, usize, usize);
 /// A change of one piece's day: (column, day it is taken now, day it would be).
 type Move = (usize, usize, usize);
 /// The linear problem: every column a change, every row a stock, a limit or an order of upgrades.
-pub struct Problem { lo: Vec<f64>, hi: Vec<f64>, obj: Vec<f64>, at: Vec<(u32, u32, f64)>, rl: Vec<f64>, ru: Vec<f64>, own: Vec<usize>, nu: usize, uses: Vec<(usize, usize, usize)>, by: HashMap<(usize, usize), Vec<Move>>, pieces: BTreeMap<usize, Vec<Piece>>, pub told: String }
+pub struct Problem { lo: Vec<f64>, hi: Vec<f64>, obj: Vec<f64>, at: Vec<(u32, u32, f64)>, rl: Vec<f64>, ru: Vec<f64>, own: Vec<usize>, nu: usize, uses: Vec<(usize, usize, usize)>, by: HashMap<(usize, usize), Vec<Move>>, pieces: BTreeMap<usize, Vec<Piece>>, pub told: String, nr: usize, nc: usize, no: usize, nd_: usize, moves: usize, list: Vec<(usize, usize)>, carry: Vec<(usize, usize, usize)>, okey: Vec<[u32; 5]>, lkey: Vec<[i64; 3]>, mkey: Vec<[u32; 4]>, mfrom: Vec<usize> }
 impl Problem {
     fn col(&mut self, lo: f64, hi: f64, obj: f64) -> usize { self.lo.push(lo); self.hi.push(hi); self.obj.push(obj); self.lo.len() - 1 }
     fn put(&mut self, row: usize, col: usize, v: f64) { self.at.push((col as u32, row as u32, v)); }
@@ -58,7 +58,7 @@ impl<'a> Ledger<'a> {
         let itself: HashSet<u32> = Self::itself(m);
         let levels = (0..m.ladders.len()).map(|n| (0..nd).map(|d| lv[if n == m.rank { d } else { d + 1 }][n] as f64).collect()).collect();
         let uses = used.iter().map(|us| { let mut day: Vec<(u32, f64)> = vec![]; for (u, k) in us { if !itself.contains(u) { owe(&mut day, *u, *k); } } in_order(m, day) }).collect();
-        Ledger { m, nd, log, power: states[1..].iter().map(|s| s.last_p).collect(), have: states.iter().map(|s| s.have.clone()).collect(), lv, used, done, hold: m.hold.iter().map(|(i, x)| (*i, x.as_slice())).collect(), asked: Default::default(), canon: Plan { levels, uses } }
+        Ledger { m, nd, log, power: states[1..].iter().map(|s| s.last_p).collect(), have: states.iter().map(|s| s.have.clone()).collect(), lv, used, done, hold: m.hold.iter().map(|(i, x)| (*i, x.as_slice())).collect(), asked: Default::default(), canon: Plan { levels, uses }, cuts: vec![] }
     }
     pub fn score(&self) -> f64 { self.log.iter().sum::<f64>() / self.nd as f64 }
     fn itself(m: &Model) -> HashSet<u32> { m.tpbands.iter().chain(m.counted.iter().flat_map(|c| &c.1)).map(|u| *u as u32).collect() }
@@ -130,19 +130,23 @@ impl<'a> Ledger<'a> {
                 if !l.free && *t < nd { for e in LATE { if e <= reach && t + e < nd && (t + e) as i64 <= hi { moves.push((*n, k, *t, t + e)); } } if nd - t <= reach { moves.push((*n, k, *t, nd)); } }
             }
         }
+        if !self.cuts.is_empty() { let of = |d: usize| self.cuts.partition_point(|c| *c <= d.min(nd - 1)); moves.retain(|x| of(x.2) == of(x.3)); }
         let samp: BTreeSet<usize> = (0..nd).step_by(EVERY).chain([nd - 1]).chain(m.seasons.iter().flat_map(|s| [s.1 - m.first, s.2 - m.first]).filter(|x| *x >= 0 && (*x as usize) < nd).map(|x| x as usize)).collect();
         let mut span: BTreeMap<(usize, usize), (usize, usize)> = BTreeMap::new(); for (n, k, t, b) in &moves { let r = span.entry((*n, *k)).or_insert((nd, 0)); r.0 = r.0.min(*t).min(*b); r.1 = r.1.max(*t).max(*b); }
         let want = span.iter().map(|(key, (x, y))| (*key, samp.iter().copied().filter(|d| d + 25 >= *x && *d <= y + 25).collect())).collect(); Moves { all: moves, span, want }
     }
     /// The Power behind every worth a step of this reach asks for, worked out on so many threads; a step that reaches less far
     /// finds its answers here. `states`: the evenings of `canon`. Returns how many were new.
+    pub fn answers(&self) -> Vec<(usize, usize, i32, f64)> { let mut v: Vec<_> = self.asked.read().unwrap().iter().map(|(k, x)| (k.0, k.1, k.2, *x)).collect(); v.sort_by_key(|x| (x.0, x.1, x.2)); v }
     pub fn ask(&self, reach: usize, threads: usize, states: &[State], kept: &Arc<Kept>) -> usize {
         let pieces = self.pieces(); let v = self.moves(&pieces, reach); self.ask_for(&pieces, &v, threads, states, kept)
     }
     fn ask_for(&self, pieces: &BTreeMap<usize, Vec<Piece>>, v: &Moves, threads: usize, states: &[State], kept: &Arc<Kept>) -> usize {
         let m = self.m; let qs: Vec<(usize, usize, i32)> = { let had = self.asked.read().unwrap(); v.want.iter().flat_map(|((n, k), ds)| { let p = pieces[n][*k]; ds.iter().flat_map(move |d| [(*d, *n, p.0 as i32), (*d, *n, p.1 as i32)]) }).filter(|q| !had.contains_key(q)).collect::<BTreeSet<_>>().into_iter().collect() };
+        // one ladder's questions after each other, in lots: they share most of their relic draws, which each thread keeps
+        let mut qs = qs; qs.sort_by_key(|q| (q.1, q.2, q.0)); const LOT: u64 = 400;
         let next = AtomicU64::new(0); let got: Vec<Vec<((usize, usize, i32), f64)>> = std::thread::scope(|sc| { let all: Vec<_> = (0..threads).map(|_| sc.spawn(|| { let mut pl = Player::with(m, kept.clone()); let mut out = vec![];
-            while let Some(q) = qs.get(next.fetch_add(1, Relaxed) as usize) { let (d, n, x) = *q; out.push((*q, pl.with_levels(&states[d + 1], m.first + d as i32, &[(n, x)], &states[..=d]))); } out })).collect(); all.into_iter().map(|h| h.join().unwrap()).collect() });
+            loop { let a = next.fetch_add(LOT, Relaxed) as usize; if a >= qs.len() { break; } for q in &qs[a..qs.len().min(a + LOT as usize)] { let (d, n, x) = *q; out.push((*q, pl.with_levels(&states[d + 1], m.first + d as i32, &[(n, x)], &states[..=d]))); } } out })).collect(); all.into_iter().map(|h| h.join().unwrap()).collect() });
         self.asked.write().unwrap().extend(got.into_iter().flatten()); qs.len()
     }
     /// The linear problem around this ledger, with pieces moving up to `reach` days. `states`: the evenings of `canon`.
@@ -166,7 +170,7 @@ impl<'a> Ledger<'a> {
         loop { let n0 = keep.iter().filter(|x| **x).count(); for (u, us) in m.uses.iter().enumerate() { if keep[u] || gives(us).any(|i| useful[i]) { keep[u] = true; for (i, _) in &us.cost { useful[*i] = true; } } } if keep.iter().filter(|x| **x).count() == n0 { break; } }
         let keep: Vec<usize> = (0..keep.len()).filter(|u| keep[*u]).collect();
         // ---- the uses of each day
-        let mut p = Problem { lo: vec![], hi: vec![], obj: vec![], at: vec![], rl: vec![], ru: vec![], own: vec![], nu: 0, uses: vec![], by: HashMap::new(), pieces, told: String::new() };
+        let mut p = Problem { lo: vec![], hi: vec![], obj: vec![], at: vec![], rl: vec![], ru: vec![], own: vec![], nu: 0, uses: vec![], by: HashMap::new(), pieces, told: String::new(), nr: 0, nc: 0, no: 0, nd_: 0, moves: 0, list: vec![], carry: vec![], okey: vec![], lkey: vec![], mkey: vec![], mfrom: vec![] };
         let mut rows = Rows { of: vec![u32::MAX; nd * items], n: 0, items, list: vec![] };
         // a limit: which, of what, which period -> its columns (column, weight, done now), and how many there are
         type Cap = (usize, usize, i32); let mut caps: HashMap<Cap, (Vec<(usize, f64, f64)>, f64)> = HashMap::new(); let mut cap_order: Vec<Cap> = vec![]; const GROUP: usize = 9;
@@ -198,7 +202,7 @@ impl<'a> Ledger<'a> {
         // ---- the moves
         let mut flows: HashMap<(usize, usize), f64> = HashMap::new(); let mut order: Vec<(usize, usize)> = vec![];
         for (n, k, t, b) in &moves {
-            let (n, k, t, b) = (*n, *k, *t, *b); let l = &m.ladders[n]; let (a0, b0, _) = p.pieces[&n][k]; let w = &worth[&(n, k)]; let j = p.col(0.0, 1.0, w[t] - w[b.min(nd)]);
+            let (n, k, t, b) = (*n, *k, *t, *b); let l = &m.ladders[n]; let (a0, b0, _) = p.pieces[&n][k]; let w = &worth[&(n, k)]; let j = p.col(0.0, 1.0, w[t] - w[b.min(nd)]); p.mkey.push([n as u32, a0 as u32, b0 as u32, b as u32]); p.mfrom.push(t);
             p.by.entry((n, k)).or_insert_with(|| { order.push((n, k)); vec![] }).push((j, t, b)); let (mut cost, mut flow): (Amt, Amt) = (vec![], vec![]);
             for st in &l.steps[a0..b0] { for (i, v) in &st.cost { add(&mut cost, *i, -v); } for (i, v) in &st.gives { add(&mut cost, *i, *v); } for (i, v) in &st.flow { add(&mut flow, *i, *v); } }
             for (i, v) in cost { if v != 0.0 { if b < nd { let r = rows.at(b, i); p.put(r, j, v); } if t < nd { let r = rows.at(t, i); p.put(r, j, -v); } } }
@@ -212,18 +216,18 @@ impl<'a> Ledger<'a> {
         for i in touched { let fin = hold.get(&i);
             for d in 0..nd {
                 let r = rows.at(d, i); let have = self.have[d + 1][i].max(0.0);
-                if !fin.is_some_and(|x| x.1) { let j = p.col(-have, fin.map_or(f64::INFINITY, |x| (x.0[self.lv[d + 1][m.rank] as usize] - have).max(0.0)), 0.0); p.put(r, j, -1.0); if d + 1 < nd { let r = rows.at(d + 1, i); p.put(r, j, 1.0); } }
+                if !fin.is_some_and(|x| x.1) { let j = p.col(-have, fin.map_or(f64::INFINITY, |x| (x.0[self.lv[d + 1][m.rank] as usize] - have).max(0.0)), 0.0); p.carry.push((j, d, i)); p.put(r, j, -1.0); if d + 1 < nd { let r = rows.at(d + 1, i); p.put(r, j, 1.0); } }
                 if fin.is_some() { let j = p.col(-(-rest[d][i]).max(0.0), f64::INFINITY, 0.0); p.put(r, j, -1.0); }
             }
         }
-        let nr = rows.n as usize; p.rl = vec![0.0; nr]; p.ru = vec![0.0; nr]; drop(rows);
+        p.moves = moves.len(); p.list = rows.list.clone(); let nr = rows.n as usize; p.rl = vec![0.0; nr]; p.ru = vec![0.0; nr]; drop(rows);
         // ---- limits
         let of = |a: &Amt, u: usize| a.iter().find(|x| x.0 == u).map_or(0.0, |x| x.1);
         for key in &cap_order {
             let (x, most) = &caps[key]; let (w, u, period) = *key; let past = &m.past;
             let before = if w == GROUP { past.group.iter().find(|g| g.0 as usize == u && g.1 == period).map_or(0.0, |g| g.2) } else if m.first <= 1 { 0.0 }
                 else { match w { 1 if period == past.wk => of(&past.week, u), 2 if period == past.mo => of(&past.month, u), 3 if period == season(m, m.first) => of(&past.season, u), 4 => of(&past.once, u), _ => 0.0 } };
-            let dn: f64 = x.iter().map(|y| y.2).sum(); p.row(&x.iter().map(|y| (y.0, y.1)).collect::<Vec<_>>(), f64::NEG_INFINITY, (most - dn - before).max(0.0));
+            let dn: f64 = x.iter().map(|y| y.2).sum(); p.lkey.push([w as i64, u as i64, period as i64]); p.row(&x.iter().map(|y| (y.0, y.1)).collect::<Vec<_>>(), f64::NEG_INFINITY, (most - dn - before).max(0.0));
         }
         // ---- order: what stands at evening d of a piece is no more than of what it needs
         let mut seen: HashSet<(usize, usize, usize, usize, usize)> = HashSet::new();
@@ -232,7 +236,7 @@ impl<'a> Ledger<'a> {
         let mut behind = |p: &mut Problem, n: usize, k: usize, o: usize, q: usize, d: usize| {
             if d >= nd || !seen.insert((n, k, o, q, d)) { return; }
             let (a, mut x) = stands(p, n, k, d); let (b, y) = stands(p, o, q, d); if (x.is_empty() && a == 0.0) || (y.is_empty() && b == 1.0) { return; }
-            x.extend(y.into_iter().map(|(j, v)| (j, -v))); p.row(&x, f64::NEG_INFINITY, b - a);
+            x.extend(y.into_iter().map(|(j, v)| (j, -v))); p.okey.push([n as u32, p.pieces[&n][k].1 as u32, o as u32, p.pieces[&o][q].1 as u32, d as u32]); p.row(&x, f64::NEG_INFINITY, b - a);
         };
         let n_cap = p.rl.len(); let all: Vec<(usize, Vec<Piece>)> = p.pieces.iter().map(|(n, c)| (*n, c.clone())).collect(); let days = |v: Option<&Vec<Move>>, f: fn(&Move) -> [usize; 4]| -> Vec<usize> { v.into_iter().flatten().flat_map(f).filter(|d| *d < nd).collect() };
         for (n, c) in &all { for (k, (a0, b0, _)) in c.iter().enumerate() {
@@ -266,6 +270,7 @@ impl<'a> Ledger<'a> {
             }
         } }
         let n_door = p.rl.len(); for key in &order { let one: Vec<(usize, f64)> = p.by[key].iter().map(|x| (x.0, 1.0)).collect(); p.row(&one, f64::NEG_INFINITY, 1.0); }
+        (p.nr, p.nc, p.no, p.nd_) = (nr, n_cap, n_ord, n_door);
         p.told = format!("{} moves, {new} more questions ({t_ask:.0} s), {} columns, {} rows ({nr} stock, {} limits, {} order, {} tiers), {} entries, {:.0} s", moves.len(), p.lo.len(), p.rl.len(), n_cap - nr, n_ord - n_cap, n_door - n_ord, p.at.len(), t0.elapsed().as_secs_f64()); p
     }
 
@@ -310,6 +315,14 @@ impl Problem {
         let mut x = vec![0.0; n]; for (k, c) in cols.iter().enumerate() { x[*c] = cv[k] * sc[k]; }
         // the worth of one more of each column at the prices found
         let mut rc = self.obj.clone(); for e in &at { rc[e.0 as usize] -= e.2 * rd[e.1 as usize] * sr[e.1 as usize]; }
+        if std::env::var("LOOK").is_ok() {
+            let kind = |c: usize| if c < self.nu { 0 } else if c < self.nu + self.moves { 1 } else { 2 }; let mut t = [[0usize; 4]; 3];
+            for c in &cols { let k = kind(*c); t[k][0] += 1; if x[*c].abs() > 1e-6 { t[k][1] += 1; } if x[*c].abs() > 1e-3 { t[k][2] += 1; } if rc[*c].abs() < 1e-6 { t[k][3] += 1; } }
+            eprintln!("columns uses/moves/stock: in, moved, moved 0.001, price zero {t:?}");
+            let y = |k: usize| rd[k] * sr[k] / big[k]; let mut u = [[0usize; 3]; 5]; for k in 0..r { let g = if k < self.nr { 0 } else if k < self.nc { 1 } else if k < self.no { 2 } else if k < self.nd_ { 3 } else { 4 }; u[g][0] += 1; if y(k).abs() * big[k] > 1e-5 { u[g][1] += 1; } if y(k).abs() * big[k] > 1e-3 { u[g][2] += 1; } }
+            eprintln!("rows stock/limit/order/tier/once: all, price 1e-5, price 1e-3 {u:?}");
+            let mut it: HashMap<usize, (usize, f64)> = HashMap::new(); for (k, (_, i)) in self.list.iter().enumerate() { let e = it.entry(*i).or_default(); e.0 += 1; e.1 = e.1.max(y(k).abs() * big[k]); } eprintln!("items {}, with a price {}, rows of those {}", it.len(), it.values().filter(|x| x.1 > 1e-5).count(), it.values().filter(|x| x.1 > 1e-5).map(|x| x.0).sum::<usize>());
+        }
         let mut pay: Vec<(f64, usize)> = (0..n).filter(|c| !on[*c] && ((rc[*c] > EPS && self.hi[*c] > 1e-9) || (rc[*c] < -EPS && self.lo[*c] < -1e-9))).map(|c| (rc[c].abs(), c)).collect(); let more = pay.len();
         pay.sort_by(|a, b| b.0.total_cmp(&a.0)); pay.truncate(MORE); let pay: HashSet<usize> = pay.into_iter().map(|x| x.1).collect();
         known.clear(); known.extend(self.uses.iter().filter(|(c, _, _)| pay.contains(c) || x[*c].abs() > 1e-6).map(|(_, d, u)| (*d as u32, *u as u32)));
@@ -317,6 +330,7 @@ impl Problem {
     }
 }
 
+include!("small.rs");
 /// The few calls of the HiGHS library that are needed, loaded from beside the program or from vendor/highs.
 mod highs {
     type Answer = Result<(&'static str, f64, Vec<f64>, Vec<f64>), String>;
@@ -345,7 +359,7 @@ mod highs {
         let run = f!("Highs_run", extern "C" fn(P) -> i32); let status = f!("Highs_getModelStatus", extern "C" fn(P) -> i32); let objective = f!("Highs_getObjectiveValue", extern "C" fn(P) -> f64);
         let solution = f!("Highs_getSolution", extern "C" fn(P, *mut f64, *mut f64, *mut f64, *mut f64) -> i32);
         let (n, r) = (cost.len(), rl.len()); let c = |s: &str| CString::new(s).unwrap(); let h = create();
-        let mut bad = set_bool(h, c("output_flag").as_ptr(), 0) | set_str(h, c("solver").as_ptr(), c("ipm").as_ptr()) | set_str(h, c("run_crossover").as_ptr(), c("off").as_ptr()) | set_num(h, c("ipm_optimality_tolerance").as_ptr(), 1e-5) | set_num(h, c("time_limit").as_ptr(), seconds) | set_int(h, c("threads").as_ptr(), 1);
+        let mut bad = set_bool(h, c("output_flag").as_ptr(), std::env::var("HLOG").is_ok() as i32) | set_str(h, c("solver").as_ptr(), c("ipm").as_ptr()) | set_str(h, c("run_crossover").as_ptr(), c("off").as_ptr()) | set_num(h, c("ipm_optimality_tolerance").as_ptr(), 1e-5) | set_num(h, c("time_limit").as_ptr(), seconds) | set_int(h, c("threads").as_ptr(), 1);
         const COLUMNS: i32 = 1; const MAXIMISE: i32 = -1;
         bad |= i32::from(pass(h, n as i32, r as i32, value.len() as i32, COLUMNS, MAXIMISE, 0.0, cost.as_ptr(), lo.as_ptr(), hi.as_ptr(), rl.as_ptr(), ru.as_ptr(), start.as_ptr(), index.as_ptr(), value.as_ptr()) < 0);
         if bad != 0 { destroy(h); return Err("the solver does not accept the problem".into()); }

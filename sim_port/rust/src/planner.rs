@@ -8,6 +8,7 @@
 
 pub mod combat;
 pub mod decide;
+pub mod fast;
 pub mod grid_gate;
 pub mod guide;
 pub mod classes;

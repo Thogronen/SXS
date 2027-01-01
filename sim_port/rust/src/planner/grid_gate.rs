@@ -104,15 +104,17 @@ fn ensure_required_stats(stats: &mut Stats, fallback: Option<&Json>) {
 }
 
 /// Analytical EHP derived from the exact `rules_engine.rs` mitigation formula against monster attack `mon_atk`.
-pub fn analytical_ehp(stats: &Stats, mon_atk: f64) -> f64 {
-    let max_hp = stats.get("MaxHp").copied().unwrap_or(1.0).max(1.0);
-    let def = stats.get("Defence").copied().unwrap_or(0.0).max(0.0);
+pub fn analytical_ehp(stats: &Stats, mon_atk: f64) -> f64 { ehp_of(&|k: &str| stats.get(k).copied().unwrap_or(if k == "MaxHp" { 1.0 } else { 0.0 }), mon_atk) }
+/// The same from any sheet: `g` gives a stat of it, 0 if it has none.
+pub fn ehp_of(g: &impl Fn(&str) -> f64, mon_atk: f64) -> f64 {
+    let max_hp = g("MaxHp").max(1.0);
+    let def = g("Defence").max(0.0);
     let atk = mon_atk.max(1.0);
     let def_mult = (atk + def) / atk;
-    let dmg_red = (1.0 + stats.get("DmgReducePercent").copied().unwrap_or(0.0)).max(0.1);
-    let mon_red = (1.0 + stats.get("MonsterDmgReduceScale").copied().unwrap_or(0.0)).max(0.1);
-    let block_p = stats.get("BlockPercent").copied().unwrap_or(0.0).clamp(0.0, 0.9);
-    let block_v = stats.get("BlockValuePercent").copied().unwrap_or(0.0).max(0.0);
+    let dmg_red = (1.0 + g("DmgReducePercent")).max(0.1);
+    let mon_red = (1.0 + g("MonsterDmgReduceScale")).max(0.1);
+    let block_p = g("BlockPercent").clamp(0.0, 0.9);
+    let block_v = g("BlockValuePercent").max(0.0);
     let eff_block_mult = block_p / (1.0 + block_v) + (1.0 - block_p);
     max_hp * def_mult * dmg_red * mon_red / eff_block_mult.max(0.1)
 }

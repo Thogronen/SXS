@@ -25,7 +25,7 @@ use std::sync::OnceLock;
 
 const STEP: f64 = 10_000.0;
 
-fn astral_prefix() -> &'static [Stats] {
+pub(super) fn astral_prefix() -> &'static [Stats] {
     static P: OnceLock<Vec<Stats>> = OnceLock::new();
     P.get_or_init(|| {
         let m = model();
@@ -50,7 +50,7 @@ fn astral_prefix() -> &'static [Stats] {
     })
 }
 
-fn dish_stat_shares() -> &'static Vec<(String, f64)> {
+pub(super) fn dish_stat_shares() -> &'static Vec<(String, f64)> {
     static D: OnceLock<Vec<(String, f64)>> = OnceLock::new();
     D.get_or_init(|| {
         let m = model();
@@ -76,7 +76,7 @@ fn dish_stat_shares() -> &'static Vec<(String, f64)> {
     })
 }
 
-fn tree_prefixes() -> &'static [Vec<Stats>; 3] {
+pub(super) fn tree_prefixes() -> &'static [Vec<Stats>; 3] {
     static TP: OnceLock<[Vec<Stats>; 3]> = OnceLock::new();
     TP.get_or_init(|| {
         let m = model();
@@ -95,7 +95,7 @@ fn tree_prefixes() -> &'static [Vec<Stats>; 3] {
     })
 }
 
-fn bare(idx: usize, level: u32) -> Build {
+pub(super) fn bare(idx: usize, level: u32) -> Build {
     Build { idx, level, slot: 1, sets: Some(vec![]), pets: Some([0.0; 3]), ..Default::default() }
 }
 
@@ -106,6 +106,16 @@ fn combat_stat_score(b: &Build) -> f64 {
     let m = model();
     let stats = combat::account(b).0;
     let g = |k: &str| stats.get(k).copied().unwrap_or(0.0);
+    score_of(g, combat::slot_rank_num(m, b.pulled as f64, b.gifted), b.slot, b.slot_extra, ref_attack(b.idx, b.level, &b.line))
+}
+/// Reference enemy attack from bare player baseline so raising Attack doesn't shrink Defence value in EHP
+pub(super) fn ref_attack(idx: usize, level: u32, line: &str) -> f64 {
+    thread_local!(static REF: std::cell::RefCell<HashMap<(usize, u32, String), f64>> = Default::default());
+    REF.with(|r| *r.borrow_mut().entry((idx, level, line.to_string())).or_insert_with(||
+        combat::account(&Build { line: line.into(), ..bare(idx, level) }).0.get("Attack").copied().unwrap_or(1.0).max(1.0)))
+}
+/// `combat_stat_score` of a fight sheet: `g` a stat of it, `rank` the skills' score by rank.
+pub(super) fn score_of(g: impl Fn(&str) -> f64, rank: f64, slot: u32, slot_extra: u32, ref_atk: f64) -> f64 {
     let atk = g("Attack").max(1.0);
     let crit_base = g("BaseCritRatePercentValue").max(1.0);
     let crit = (0.05 + g("CritRatePercent") + g("CritRatePercentValue") / crit_base).clamp(0.0, 1.0);
@@ -115,15 +125,11 @@ fn combat_stat_score(b: &Build) -> f64 {
     let dmg_add = (g("DmgAddPercent") + g("MonsterDmgAddScale")).max(0.0);
     let spd_mult = g("Speed").max(1.0).sqrt();
     // Skill-multiplier scaling from exact table curve combat::slot_rank_num (prayers) + slot level
-    let rank_q = combat::slot_rank_num(m, b.pulled as f64, b.gifted).max(1.0);
-    let slot_mult = 1.0 + (b.slot.saturating_sub(1) as f64 + b.slot_extra as f64 / SKILLS as f64) * 0.015;
+    let rank_q = rank.max(1.0);
+    let slot_mult = 1.0 + (slot.saturating_sub(1) as f64 + slot_extra as f64 / SKILLS as f64) * 0.015;
     let skill_mult = rank_q * slot_mult;
     let dps = atk * (1.0 + crit * crit_dmg) * (1.0 + elem) * (1.0 + dmg_add) * skill_mult * spd_mult;
-    // Reference enemy attack from bare player baseline so raising Attack doesn't shrink Defence value in EHP
-    thread_local!(static REF: std::cell::RefCell<HashMap<(usize, u32, String), f64>> = Default::default());
-    let ref_atk = REF.with(|r| *r.borrow_mut().entry((b.idx, b.level, b.line.clone())).or_insert_with(||
-        combat::account(&Build { line: b.line.clone(), ..bare(b.idx, b.level) }).0.get("Attack").copied().unwrap_or(atk).max(1.0)));
-    let ehp = grid_gate::analytical_ehp(&stats, ref_atk);
+    let ehp = grid_gate::ehp_of(&g, ref_atk);
     (ehp.max(1.0) * dps.max(1.0)).sqrt()
 }
 
@@ -158,7 +164,7 @@ fn appearance_prefix() -> &'static [Stats] {
 }
 
 /// A level of slots bought one by one: `12.2` is level 12 with two of the slots at 13 -> (12, 2).
-fn part_level(w: &str) -> (u32, u32) {
+pub(super) fn part_level(w: &str) -> (u32, u32) {
     let (lv, more) = w.split_once('.').unwrap_or((w, "0"));
     (lv.parse().unwrap_or(0), more.parse().unwrap_or(0))
 }
@@ -173,19 +179,19 @@ const RELICS: u32 = 20;
 
 /// Season Levels of one line: `S:player,gear,skill,relic,Fantomon`, anywhere after the fixed words; none = all 0.
 /// Then the Season Level the player ended each past season on, from season 1.
-#[derive(Clone, Copy, Default)]
-struct Season { player: u32, gear: (u32, u32), skill: (u32, u32), relic: (u32, u32), pet: u32, past: [u32; 7], refine: u32, vouchers: u32, copies: u32, mythic: u32,
+#[derive(Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct Season { pub player: u32, pub gear: (u32, u32), pub skill: (u32, u32), pub relic: (u32, u32), pub pet: u32, pub past: [u32; 7], pub refine: u32, pub vouchers: u32, pub copies: u32, pub mythic: u32,
     /// affection paid by commissions so far: (island, times 500 points), filled from the front
-    comm: [(u32, u32); 16],
+    pub comm: [(u32, u32); 16],
     /// gems: of the first socket of every piece how many tiers are in, of the second, ... (`J:`; the pieces take turns)
-    gems: [u32; 8],
+    pub gems: [u32; 8],
     /// Season Levels of the Off-Hand (`O:`), which is bought apart from the other four
-    off: u32,
+    pub off: u32,
     /// picked event prizes held (`N:`): one bit for each of the model's `prizes`
-    prizes: u64 }
+    pub prizes: u64 }
 
 /// The line's words without the season word, and the season.
-fn split_season(line: &str) -> (Vec<&str>, Season) {
+pub(super) fn split_season(line: &str) -> (Vec<&str>, Season) {
     let mut s = Season::default();
     let mut refine = 0;
     let mut vouchers = 0;
@@ -224,7 +230,7 @@ fn split_season(line: &str) -> (Vec<&str>, Season) {
 }
 
 /// The season a rank belongs to, from 0 (T: TbPlayerSubRankInfo, TreasurePropBless 1301.. and PetPropBless 1351..).
-fn season_of(idx: usize) -> Option<i64> { (idx >= 8).then(|| ((idx as i64 - 8) / 3).min(6)) }
+pub(super) fn season_of(idx: usize) -> Option<i64> { (idx >= 8).then(|| ((idx as i64 - 8) / 3).min(6)) }
 
 /// The picked event prizes of an `N:` word, with their places in the model's list.
 fn held_prizes(bits: u64) -> impl Iterator<Item = (usize, &'static (i64, Option<usize>, Option<String>))> {
@@ -237,9 +243,11 @@ fn held_prizes(bits: u64) -> impl Iterator<Item = (usize, &'static (i64, Option<
 pub struct RelicKey { level: (u32, u32), bless: (u32, u32), season: Option<i64>, prizes: u64 }
 pub(crate) fn relic_key(line: &str) -> RelicKey {
     let (w, season) = split_season(line);
-    let idx = w.get(3).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0) as usize;
+    relic_key_of(w.get(3).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0) as usize, w.get(7).map_or((0, 0), |x| part_level(x)), &season)
+}
+pub(crate) fn relic_key_of(idx: usize, level: (u32, u32), season: &Season) -> RelicKey {
     let bless = season_of(idx).map_or((0, 0), |_| season.relic);
-    RelicKey { level: w.get(7).map_or((0, 0), |x| part_level(x)), bless, season: season_of(idx).filter(|_| bless != (0, 0)),
+    RelicKey { level, bless, season: season_of(idx).filter(|_| bless != (0, 0)),
         prizes: held_prizes(season.prizes).filter(|x| x.1.1.is_some()).map(|x| 1 << x.0).sum() }
 }
 /// Relic Season Levels multiply what the relics themselves give, each slot by its own, and no set
@@ -259,7 +267,7 @@ pub(crate) fn relic_stats(pulls: &badges::Pulls, k: &RelicKey, weight: &[f64]) -
 /// Equipment Cabinet (BattleFormulaHandler.GetEquipCabinetProp): every season keeps the grades its gear scored. The gear
 /// is what expected_worn gives, for past seasons at their last day, top rank and Season Level. A piece scores by its
 /// level and season level together (`over`: the season of the player's rank has ended); its gems score nothing yet (T: TbEquipCabinetGemScoreInfo is all 0).
-fn cabinet_bonus(idx: usize, over: bool, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs: &[(i64, u32)], past: &[u32; 7], class: &str) -> Stats {
+pub(super) fn cabinet_bonus(idx: usize, over: bool, worn: &[Vec<combat::Worn>], open_maps: &[i64], runs: &[(i64, u32)], past: &[u32; 7], class: &str) -> Stats {
     let m = model();
     let mut out = Stats::new();
     let now = m.ranks[idx].era;
@@ -301,7 +309,7 @@ fn cabinet_score(cab: &super::model::Cabinet, worn: &[Vec<combat::Worn>]) -> f64
 }
 
 /// Levels of each class held, from the `<classes>` part of a question.
-fn class_levels(line: &str, state: &str, prayers: u32) -> Vec<(String, i64)> {
+pub(super) fn class_levels(line: &str, state: &str, prayers: u32) -> Vec<(String, i64)> {
     use super::classes::{levels, Held};
     type Key = (String, String, u32);
     thread_local! { static SEEN: std::cell::RefCell<HashMap<Key, Vec<(String, i64)>>> = Default::default(); }
@@ -343,7 +351,7 @@ fn worths(idx: usize, level: u32, companions: &[String], top: u32, line: &str) -
 /// The affinity level of each companion when `points` go where one point adds the most Power. Every companion has its
 /// own bar (TbNpcFriendshipLevelInfo), and the rank caps its level (SubRankLimit). Liked gifts count as plain ones.
 /// `own`: what each has already of its own commissions.
-fn share_points(idx: usize, level: u32, companions: &[String], own: &[f64], points: f64, line: &str) -> Vec<u32> {
+pub(super) fn share_points(idx: usize, level: u32, companions: &[String], own: &[f64], points: f64, line: &str) -> Vec<u32> {
     type Key = (usize, u32, Vec<String>, u64, Vec<u64>, String);
     thread_local! {
         static SHARED: std::cell::RefCell<HashMap<Key, Vec<u32>>> = Default::default();
@@ -381,7 +389,7 @@ fn share_points(idx: usize, level: u32, companions: &[String], own: &[f64], poin
 
 /// Affection each Companion has from the commissions done for it: an island's points are spread as its commissions are dealt
 /// (T: TbTaskInfo NpcFriendshipReward, DelegateTaskRefreshWeights).
-fn commission_points(companions: &[String], comm: &[(u32, u32)]) -> Vec<f64> {
+pub(super) fn commission_points(companions: &[String], comm: &[(u32, u32)]) -> Vec<f64> {
     let mut out = vec![0.0; companions.len()];
     for &(map, times) in comm.iter().filter(|x| x.1 > 0) {
         let groups: Vec<_> = model().commissions.iter().filter(|c| c.map == map as i64).collect();
@@ -396,7 +404,7 @@ fn commission_points(companions: &[String], comm: &[(u32, u32)]) -> Vec<f64> {
 /// What the gems in the sockets give. `gems[k]`: tiers put into the (k+1)th socket of the pieces, one piece after the other. A socket
 /// counts from the gear level that opens it. Gems come in of every kind alike and merge only with their own, so the kinds share
 /// the sockets evenly: each takes the kind that fits it and is worn least so far (`InlayEquipPos`).
-fn gem_stats(up: u32, up_extra: u32, off: Option<u32>, gems: &[u32; 8], out: &mut Stats) {
+pub(super) fn gem_stats(up: u32, up_extra: u32, off: Option<u32>, gems: &[u32; 8], out: &mut Stats) {
     let g = &model().gems;
     static KINDS: OnceLock<Vec<Vec<(u32, usize, bool)>>> = OnceLock::new();  // [socket of a piece][piece]: the level that opens it, the kind in it, is it the Off-Hand
     let kinds = KINDS.get_or_init(|| {
@@ -414,6 +422,58 @@ fn gem_stats(up: u32, up_extra: u32, off: Option<u32>, gems: &[u32; 8], out: &mu
             let tiers = &g.lines[*kind].tiers; for (s, v) in &tiers[(tier as usize).min(tiers.len()) - 1].1 { *out.entry(s.clone()).or_insert(0.0) += *v; }
         }
     }
+}
+
+/// The Companions an account has: from the islands reached (from the rank only without any), and their own level gates.
+pub(super) fn companions_of(m: &super::model::Model, idx: usize, level: u32, open_maps: &[i64], prizes: u64) -> Vec<String> {
+    if level == 0 { return vec![]; }
+    let mut names = m.day1_partners.clone();
+    // Unlock strictly from reached maps passed by `H` (fallback to rank-derived only if empty)
+    let mut maps: Vec<i64> = if !open_maps.is_empty() {
+        m.companions.keys().copied().filter(|mid| open_maps.contains(mid)).collect()
+    } else {
+        let max_map: i64 = match idx {
+            0..=1 => 11, 2..=4 => 12, 5..=7 => 13, 8..=10 => 14,
+            11..=13 => 17, 14..=16 => 19, 17..=19 => 21, 20..=22 => 23, _ => 25,
+        };
+        m.companions.keys().copied().filter(|&mid| mid <= max_map).collect()
+    };
+    maps.sort();
+    for mid in maps {
+        for (cname, _) in &m.companions[&mid] {
+            if !names.contains(cname) {
+                names.push(cname.clone());
+            }
+        }
+    }
+    // Respect level gate in m.unlock for story/level-locked partners (e.g. Qin Lv 38)
+    names.retain(|nm| {
+        m.unlock
+            .iter()
+            .find(|u| u.name == *nm)
+            .map_or(true, |u| level >= u.level && (u.map == 0 || open_maps.is_empty() || open_maps.contains(&u.map)))
+    });
+    names.extend(held_prizes(prizes).filter_map(|x| x.1.2.clone()));
+    names
+}
+/// How many different Fantomons of each quality are expected.
+pub(super) fn pets_of(m: &super::model::Model, pet_lv: u32, pet_gacha: u32, season: &Season) -> Option<[f64; 3]> {
+    if pet_lv > 0 {
+        let (g, [e, l]) = (pet_gacha as f64, m.pet_roll.worth);
+        let epic = (1.0 + 2.0 * (1.0 - (-e * g / 3.0).exp())).min(3.0);
+        // L: Legendary Fantomons bought as such (the Mysterious Merchant, Summon Crystals) count beside the pulled ones; Y: Mythic ones
+        let leg = (5.0 * (1.0 - (-(l * g + season.copies as f64) / 5.0).exp())).min(5.0);
+        Some([epic, leg, season.mythic as f64])
+    } else {
+        Some([0.0; 3])
+    }
+}
+/// Levels of the Off-Hand, the other gear and the skill slots, Season Levels on top.
+#[allow(clippy::type_complexity)]
+pub(super) fn slots(up: (u32, u32), slot: (u32, u32), season: &Season) -> (Option<u32>, (u32, u32), (u32, u32)) {
+    let off = (season.gear != (0, 0) || season.off > 0).then(|| up.0 + season.off);
+    let ((up, up_extra), (slot, slot_extra)) = (if off.is_some() { on_top(up, season.gear, FOUR) } else { up }, on_top(slot, season.skill, SKILLS));
+    (off, (up, up_extra), (slot, slot_extra))
 }
 
 fn full_build(
@@ -441,8 +501,7 @@ fn full_build(
     let m = model();
     // slot and skill season levels go on along the ordinary curves
     // Season Levels open once all five pieces are at the cap of the rank (C: CanUpgradeBlessLevel); then no piece waits for another
-    let off = (season.gear != (0, 0) || season.off > 0).then(|| up.0 + season.off);
-    let ((up, up_extra), (slot, slot_extra)) = (if off.is_some() { on_top(up, season.gear, FOUR) } else { up }, on_top(slot, season.skill, SKILLS));
+    let (off, (up, up_extra), (slot, slot_extra)) = slots(up, slot, &season);
     let mut bonus = Stats::new();
     // Astral Pact permanent bonuses up to `astral_lv` (O(1) prefix lookup)
     if astral_lv > 0 {
@@ -464,47 +523,12 @@ fn full_build(
     }
     let classes = class_levels(class_line, class_state, prayers);
     let companions = if level > 0 {
-        let mut names = m.day1_partners.clone();
-        // Unlock strictly from reached maps passed by `H` (fallback to rank-derived only if empty)
-        let mut maps: Vec<i64> = if !open_maps.is_empty() {
-            m.companions.keys().copied().filter(|mid| open_maps.contains(mid)).collect()
-        } else {
-            let max_map: i64 = match idx {
-                0..=1 => 11, 2..=4 => 12, 5..=7 => 13, 8..=10 => 14,
-                11..=13 => 17, 14..=16 => 19, 17..=19 => 21, 20..=22 => 23, _ => 25,
-            };
-            m.companions.keys().copied().filter(|&mid| mid <= max_map).collect()
-        };
-        maps.sort();
-        for mid in maps {
-            for (cname, _) in &m.companions[&mid] {
-                if !names.contains(cname) {
-                    names.push(cname.clone());
-                }
-            }
-        }
-        // Respect level gate in m.unlock for story/level-locked partners (e.g. Qin Lv 38)
-        names.retain(|nm| {
-            m.unlock
-                .iter()
-                .find(|u| u.name == *nm)
-                .map_or(true, |u| level >= u.level && (u.map == 0 || open_maps.is_empty() || open_maps.contains(&u.map)))
-        });
-        names.extend(held_prizes(season.prizes).filter_map(|x| x.1.2.clone()));
-        names
+        companions_of(m, idx, level, open_maps, season.prizes)
     } else {
         vec![]
     };
     // How many different Fantomons the pulls gave: each is one of its pool (3 Epic, the first one given; 5 Legendary)
-    let pets = if pet_lv > 0 {
-        let (g, [e, l]) = (pet_gacha as f64, m.pet_roll.worth);
-        let epic = (1.0 + 2.0 * (1.0 - (-e * g / 3.0).exp())).min(3.0);
-        // L: Legendary Fantomons bought as such (the Mysterious Merchant, Summon Crystals) count beside the pulled ones; Y: Mythic ones
-        let leg = (5.0 * (1.0 - (-(l * g + season.copies as f64) / 5.0).exp())).min(5.0);
-        Some([epic, leg, season.mythic as f64])
-    } else {
-        Some([0.0; 3])
-    };
+    let pets = pets_of(m, pet_lv, pet_gacha, &season);
     // `comp_aff` counts gift points in units of a companion's first affinity level (TbNpcFriendshipLevelInfo).
     let aff = if companions.is_empty() { vec![] } else { share_points(idx, level, &companions, &commission_points(&companions, &season.comm), comp_aff as f64 * m.friend[1].0, class_line) };
     let idx_clamped = idx.min(m.ranks.len().saturating_sub(1));
@@ -516,7 +540,7 @@ fn full_build(
             tp[ti][k].clone()
         })
         .collect();
-    let runs: Vec<(i64, u32)> = dungeon_runs.split(',').filter_map(|x| { let (map, n) = x.split_once(':')?; Some((map.parse().ok()?, n.parse().ok()?)) }).collect();
+    let runs = runs_of(dungeon_runs);
     let over = combat::past_season(m, idx_clamped, server_day);
     let worn = combat::expected_worn(m, idx_clamped, lv_clamped, server_day, open_maps, &runs, season.player, class_line);
     combat::add(&mut bonus, &cabinet_bonus(idx_clamped, over, &worn, open_maps, &runs, &season.past, class_line), 1.0);
@@ -561,7 +585,7 @@ pub(crate) fn eval_p2_line(
     let l = |i: usize| w.get(i).map_or((0, 0), |x| part_level(x));
     let relics = stats.get(&(h, relic_key(line))).cloned().unwrap_or_default();
     match w.first().copied() {
-        Some("P2" | "PP" | "P2S" | "P2B") => {
+        Some("P2" | "PP" | "P2S" | "P2B" | "P2X") => {
             let mut b = full_build(
                 Stats::new(), n(2) as u32, n(3) as usize, n(4) as u32, l(5), l(6),
                 n(8) as u32, n(9) as u32, w.get(10).copied().unwrap_or(""), n(11) as u32, n(12) as u32, n(13) as u32, n(14) as u32,
@@ -576,12 +600,24 @@ pub(crate) fn eval_p2_line(
             match w[0] {
                 "PP" => combat::power_parts(&b).iter().map(|(k, v)| format!("{}:{v:.0}", k.replace(' ', "_"))).collect::<Vec<_>>().join(" "),
                 "P2S" => format!("{:.0}", combat_stat_score(&b)),
+                "P2X" => format!("{} {}", combat::power(&b).to_bits(), combat_stat_score(&b).to_bits()),
                 "P2B" => format!("{:.0} {:.0}", combat::power(&b), combat_stat_score(&b)),
                 _ => format!("{:.0}", combat::power(&b)),
             }
         }
         _ => String::new(),
     }
+}
+
+/// Daily Dungeon runs by island, `12:14,13:60`.
+fn runs_of(w: &str) -> Vec<(i64, u32)> { w.split(',').filter_map(|x| { let (map, n) = x.split_once(':')?; Some((map.parse().ok()?, n.parse().ok()?)) }).collect() }
+/// A `P2B` line taken apart, for `fast::answer`.
+pub fn question(line: &str) -> super::fast::Question {
+    let (w, season) = split_season(line);
+    let n = |i: usize| w.get(i).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0) as u32;
+    let l = |i: usize| w.get(i).map_or((0, 0), |x| part_level(x));
+    super::fast::Question { prayers: n(2), idx: n(3) as usize, level: n(4), gear: l(5), skill: l(6), relic: l(7), pet_lv: n(8), aff: n(9), class: w.get(10).copied().unwrap_or("").into(), astral: n(11), library: n(12), dish: n(14),
+        gacha: n(15), day: n(16), trees: [n(17), n(18), n(19)], runs: runs_of(w.get(20).copied().unwrap_or("")), season }
 }
 
 fn flush_p2(

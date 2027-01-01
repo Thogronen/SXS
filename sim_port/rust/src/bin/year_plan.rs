@@ -367,6 +367,48 @@ fn whole(m: &Model, start: &Plan, threads: usize, secs: f64, rounds: usize, leas
     }
     Ok((keep, best))
 }
+/// Plans played side by side: the score of each.
+fn plays(m: &Model, kept: &std::sync::Arc<Kept>, qs: &[Plan], n: usize, nd: usize) -> Vec<f64> {
+    let out = Mutex::new(vec![0.0; qs.len()]); let next = std::sync::atomic::AtomicUsize::new(0);
+    std::thread::scope(|sc| { for _ in 0..n.min(qs.len()) { sc.spawn(|| { let mut pl = Player::with(m, kept.clone()); loop { let k = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); if k >= qs.len() { break; } let s0 = pl.start(); let f = play(&mut pl, &qs[k], 0, s0, nd).1.iter().sum::<f64>() / nd as f64; out.lock().unwrap()[k] = f; } }); } }); out.into_inner().unwrap()
+}
+/// Memory of this program now, in GB.
+fn gb() -> f64 { #[repr(C)] #[derive(Default)] struct C { cb: u32, f: u32, v: [usize; 8] } extern "system" { fn K32GetProcessMemoryInfo(h: isize, c: *mut C, n: u32) -> i32; } let mut c = C::default(); unsafe { K32GetProcessMemoryInfo(-1, &mut c, 72); } c.v[1] as f64 / 1e9 }
+/// Step after step, each worked out in stretches of `width` days side by side; the edges lie elsewhere every step.
+#[allow(clippy::too_many_arguments)]
+fn many(m: &Model, start: &Plan, threads: usize, solvers: usize, steps: usize, width: usize, rounds: usize, most: usize, secs: f64, save: &str) -> (Plan, f64) {
+    let (t0, nd) = (Instant::now(), start.uses.len()); let mut hint: Option<lp::Hint> = None; let mut cur = start.clone(); let mut best = (f64::MIN, start.clone()); let mut still = 0;
+    for step in 0..steps {
+        if t0.elapsed().as_secs_f64() > secs { break; }
+        let t1 = Instant::now(); sxs_sim::pool::share(); let kept = std::sync::Arc::new(Kept::default()); let mut pl = Player::with(m, kept.clone()); let s = pl.start(); let (st, lg, us, _) = play_used(&mut pl, &cur, 0, s, nd); let mut led = lp::Ledger::new(m, &st, lg, us); let s = pl.start(); let (states, l2) = play(&mut pl, &led.canon, 0, s, nd); let canon = l2.iter().sum::<f64>() / nd as f64;
+        if led.score() > best.0 { best = (led.score(), cur.clone()); } if canon > best.0 { best = (canon, led.canon.clone()); }
+        let off = [0, width / 2, width / 4, width * 3 / 4][step % 4]; let mut cuts: Vec<usize> = (0..).map(|k| k * width + off).take_while(|x| *x < nd).filter(|x| *x == 0 || (*x >= width / 4 && nd - *x >= width / 4)).collect(); if cuts.first() != Some(&0) { cuts.insert(0, 0); } cuts.push(nd);
+        led.cuts = cuts.clone();
+        let was = best.0; let t_play = t1.elapsed().as_secs_f64(); let g0 = gb(); let asked = led.ask(60, threads, &states, &kept); let t_ask = t1.elapsed().as_secs_f64(); let g1 = gb(); let mut p = led.build(60, threads, &states, &kept); p.tidy(); let t_build = t1.elapsed().as_secs_f64(); let g2 = gb(); drop(pl); drop(kept); sxs_sim::pool::share(); let kept = std::sync::Arc::new(Kept::default()); let g3 = gb();
+        // the longest first: they decide how long the step takes
+        let mut parts: Vec<(usize, usize)> = cuts.windows(2).map(|x| (x[0], x[1])).collect(); parts.sort_by_key(|x| std::cmp::Reverse(x.1 * 1000 - x.0 * 1000 + x.0)); let next = std::sync::atomic::AtomicUsize::new(0); let got: Mutex<Vec<(usize, Vec<f64>, lp::Hint, f64)>> = Mutex::new(vec![]);
+        std::thread::scope(|sc| { for _ in 0..solvers.min(parts.len()) { sc.spawn(|| loop { let k = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); if k >= parts.len() { break; } let t = Instant::now(); let (x, y, _) = p.solve_days(parts[k].0, parts[k].1, hint.as_ref(), rounds, most); let h = p.hint_of(&x, &y); got.lock().unwrap().push((parts[k].0, x, h, t.elapsed().as_secs_f64())); }); } });
+        let mut got = got.into_inner().unwrap(); got.sort_by_key(|x| x.0); let t_solve = t1.elapsed().as_secs_f64(); let g4 = gb(); let mut h = lp::Hint::default(); let took: Vec<String> = got.iter().map(|x| format!("{:.0}", x.3)).collect(); let worth: f64 = got.iter().map(|g| p.worth(&g.1)).sum();
+        let len = got[0].1.len(); let mix = |w: &[f64]| { let mut x = vec![0.0; len]; for (g, s) in got.iter().zip(w) { if *s != 0.0 { for (a, b) in x.iter_mut().zip(&g.1) { *a += b * s; } } } led.plan(&p, &x, 1.0) };
+        // every stretch by itself at every share; then the best first, each added for as long as the whole gets better
+        let g = got.len(); let from = |w: &[f64]| w.iter().position(|x| *x != 0.0).map_or(nd - 1, |k| got[k].0.saturating_sub(1));
+        let score = |ws: &[Vec<f64>]| -> Vec<(f64, Plan)> { let out: Mutex<Vec<(usize, f64, Plan)>> = Mutex::new(vec![]); let next = std::sync::atomic::AtomicUsize::new(0);
+            std::thread::scope(|sc| { for _ in 0..threads.min(ws.len()) { sc.spawn(|| { let mut pl = Player::with(m, kept.clone()); loop { let k = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); if k >= ws.len() { break; } let q = mix(&ws[k]); let lo = from(&ws[k]); let f = (l2[..lo].iter().sum::<f64>() + play(&mut pl, &q, lo, states[lo].clone(), nd).1.iter().sum::<f64>()) / nd as f64; out.lock().unwrap().push((k, f, q)); } }); } });
+            let mut o = out.into_inner().unwrap(); o.sort_by_key(|x| x.0); o.into_iter().map(|x| (x.1, x.2)).collect() };
+        let mut ws: Vec<Vec<f64>> = SHARES.iter().map(|s| vec![*s; g]).collect(); for k in 0..g { for s in SHARES { let mut w = vec![0.0; g]; w[k] = s; ws.push(w); } }
+        let mut list = score(&ws); let sc: Vec<f64> = list.iter().map(|x| x.0).collect();
+        let mut rest: Vec<(f64, usize, f64)> = (0..g).map(|k| (0..SHARES.len()).map(|j| (sc[SHARES.len() * (k + 1) + j] - canon, k, SHARES[j])).max_by(|a, b| a.0.total_cmp(&b.0)).unwrap()).filter(|x| x.0 > 1e-6).collect(); rest.sort_by(|a, b| b.0.total_cmp(&a.0)); let alone: f64 = rest.iter().map(|x| x.0).sum();
+        let (mut top, mut x) = (vec![0.0; g], canon); let mut passes = 0;
+        while !rest.is_empty() { passes += 1;
+            let tries: Vec<Vec<f64>> = (1..=rest.len()).map(|n| { let mut w = top.clone(); for r in &rest[..n] { w[r.1] = r.2; } w }).collect(); let got = score(&tries); let k = (0..got.len()).max_by(|a, b| got[*a].0.total_cmp(&got[*b].0)).unwrap();
+            if got[k].0 > x + 1e-7 { x = got[k].0; top = tries[k].clone(); list.push(got[k].clone()); rest.drain(..(k + 2).min(rest.len())); } else { rest.remove(0); } }
+        let b = list.iter().max_by(|a, b| a.0.total_cmp(&b.0)).unwrap().clone(); for (_, _, o, _) in got { h.join(o); } hint = Some(h);
+        eprintln!("step {}: {canon:.5} -> {:.5} (all at one share {:.5}, added up {x:.5} of {:.5} {top:?}, {passes} passes), worth {worth:.2}; play {t_play:.0}, {asked} questions {:.0}, build {:.0}, solve {:.0} (each {}), replays {:.0}; {:.0} s so far", step + 1, b.0, sc[..SHARES.len()].iter().copied().fold(f64::MIN, f64::max), canon + alone, t_ask - t_play, t_build - t_ask, t_solve - t_build, took.join(" "), t1.elapsed().as_secs_f64() - t_solve, t0.elapsed().as_secs_f64());
+        eprintln!("  GB: play {g0:.1}, questions {g1:.1}, build {g2:.1}, let go {g3:.1}, solved {g4:.1}, replays {:.1}; solver failed {} times, unsure {}", gb(), lp::FAILED.load(std::sync::atomic::Ordering::Relaxed), lp::SHORT.load(std::sync::atomic::Ordering::Relaxed));
+        if b.0 > was + 1e-5 { still = 0; best = b.clone(); cur = b.1; if save != "-" { write_plan(m, &best.1, save); } } else { still += 1; cur = best.1.clone(); if still >= 2 { break; } }
+    }
+    (best.1, best.0)
+}
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect(); let mode = a[0].clone();
     let m = Model::load(&json::parse(&std::fs::read_to_string(&a[1]).unwrap())); let from = 0usize;
@@ -383,6 +425,42 @@ fn main() {
         eprintln!("score {:.6}, {:.2} s; {} answers {:.2} s, {} draws {:.2} s, weights {:.2} s", lg.iter().sum::<f64>() / nd as f64, t0.elapsed().as_secs_f64(), pl.powers, pl.tp, pl.draws, pl.tr, pl.tw);
         let rows: Vec<String> = (0..nd).map(|d| format!("[{},[{}]]", st[d + 1].last_p, st[d + 1].lv.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(","))).collect();
         std::fs::write(&a[3], format!("[{}]", rows.join(","))).unwrap(); return;
+    }
+    if mode == "step" {    // the questions of a real step, timed; the answers written out. step model plan out days threads
+        let (w, n): (usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap());
+        let kept = std::sync::Arc::new(Kept::default()); let mut pl = Player::with(&m, kept.clone()); let s = pl.start(); let t0 = Instant::now(); let (_, lg, us, _) = { let s2 = s.clone(); play_used(&mut pl, &p0, 0, s2, nd) };
+        eprintln!("play {:.2} s, score {:.12}", t0.elapsed().as_secs_f64(), lg.iter().sum::<f64>() / nd as f64); let (st, _) = play(&mut pl, &p0, 0, s, nd);
+        let led = lp::Ledger::new(&m, &st, lg, us); let states = { let s = pl.start(); play(&mut pl, &led.canon, 0, s, nd).0 }; let t0 = Instant::now(); for x in &SPENT { x.store(0, std::sync::atomic::Ordering::Relaxed); }
+        let asked = led.ask(w, n, &states, &kept); let sec = t0.elapsed().as_secs_f64(); eprintln!("{asked} questions, {sec:.2} s on {n} threads, {:.1} microseconds of a thread each; state, relic stats, strength, draw: {:?}", sec * n as f64 * 1e6 / asked as f64, SPENT.iter().map(|x| (x.load(std::sync::atomic::Ordering::Relaxed) as f64 / asked as f64 / 100.0).round() / 10.0).collect::<Vec<_>>());
+        std::fs::write(&a[3], led.answers().iter().map(|x| format!("{} {} {} {:?}", x.0, x.1, x.2, x.3)).collect::<Vec<_>>().join("\n")).unwrap(); return;
+    }
+    if mode == "many" {    // many model plan out threads solvers steps width rounds most seconds
+        let u = |k: usize| a[k].parse::<usize>().unwrap(); let (q, x) = many(&m, &p0, u(4), u(5), u(6), u(7), u(8), u(9), a[10].parse().unwrap(), &a[3]); write_plan(&m, &q, &a[3]); eprintln!("score {x:.6}"); return;
+    }
+    if mode == "small" {    // small model plan out days threads hint_in|- hint_out|- full|small tol rounds
+        let (w, n): (usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap());
+        let kept = std::sync::Arc::new(Kept::default()); let mut pl = Player::with(&m, kept.clone()); let s = pl.start(); let (_, lg, us, _) = { let s2 = s.clone(); play_used(&mut pl, &p0, 0, s2, nd) }; let (st, _) = play(&mut pl, &p0, 0, s, nd);
+        let led = lp::Ledger::new(&m, &st, lg, us); let states = { let s = pl.start(); play(&mut pl, &led.canon, 0, s, nd).0 }; let mut p = led.build(w, n, &states, &kept); eprintln!("start {:.5}; {}", led.score(), p.told); p.tidy();
+        let hint = if a[6] == "-" { None } else { Some(lp::Hint::read(&a[6])) };
+        for how in a[8].split(',') {
+            if let Some(z) = how.strip_prefix('d') {    // d rounds : most : cut.cut.cut (days); stretches side by side, each put in at the share that plays best
+                let v: Vec<&str> = z.split(':').collect(); let cuts: Vec<usize> = v[2].split('.').map(|x| x.parse().unwrap()).collect(); let t = Instant::now(); let parts: Vec<(usize, usize)> = cuts.windows(2).map(|x| (x[0], x[1].min(nd))).collect();
+                let next = std::sync::atomic::AtomicUsize::new(0); let got: Mutex<Vec<(usize, Vec<f64>, f64)>> = Mutex::new(vec![]);
+                std::thread::scope(|sc| { for _ in 0..n.min(parts.len()) { sc.spawn(|| loop { let k = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); if k >= parts.len() { break; } let (x, _, told) = p.solve_days(parts[k].0, parts[k].1, hint.as_ref(), v[0].parse().unwrap(), v[1].parse().unwrap()); eprintln!("  days {:?}: {told}", parts[k]); let w = p.worth(&x); got.lock().unwrap().push((k, x, w)); }); } });
+                let mut got = got.into_inner().unwrap(); got.sort_by_key(|x| x.0); let sec = t.elapsed().as_secs_f64(); let sum: f64 = got.iter().map(|x| x.2).sum();
+                let score = |xs: Vec<Vec<f64>>| -> Vec<(f64, Plan)> { let out: Mutex<Vec<(usize, f64, Plan)>> = Mutex::new(vec![]); let next = std::sync::atomic::AtomicUsize::new(0); std::thread::scope(|sc| { for _ in 0..n.min(xs.len()) { sc.spawn(|| { let mut pl = Player::with(&m, kept.clone()); loop { let k = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); if k >= xs.len() { break; } let q = led.plan(&p, &xs[k], 1.0); let s0 = pl.start(); let f = play(&mut pl, &q, 0, s0, nd).1.iter().sum::<f64>() / nd as f64; out.lock().unwrap().push((k, f, q)); } }); } }); let mut o = out.into_inner().unwrap(); o.sort_by_key(|x| x.0); o.into_iter().map(|x| (x.1, x.2)).collect() };
+                let all = score(SHARES.iter().map(|s| { let mut x = vec![0.0; got[0].1.len()]; for g in &got { for (a, b) in x.iter_mut().zip(&g.1) { *a += b * s; } } x }).collect());
+                let (mut base, mut best) = (vec![0.0; got[0].1.len()], (led.score(), led.canon.clone())); let mut took = vec![];
+                for g in &got { let xs: Vec<Vec<f64>> = SHARES.iter().map(|s| base.iter().zip(&g.1).map(|(a, b)| a + b * s).collect()).collect(); let r = score(xs.clone()); let k = (0..r.len()).max_by(|a, b| r[*a].0.total_cmp(&r[*b].0)).unwrap(); if r[k].0 > best.0 { best = r[k].clone(); base = xs[k].clone(); took.push(SHARES[k]); } else { took.push(0.0); } }
+                eprintln!("{how}: {sec:.1} s ({:.1} with replays), worth {sum:.4}; all at once {}; one by one {:.5} {took:?}", t.elapsed().as_secs_f64(), all.iter().zip(SHARES).map(|(x, s)| format!("{:.5} at {s}", x.0)).collect::<Vec<_>>().join(", "), best.0);
+                if a[3] != "-" { let b = all.into_iter().chain([best]).max_by(|a, b| a.0.total_cmp(&b.0)).unwrap(); write_plan(&m, &b.1, &a[3]); } continue;
+            }
+            let t = Instant::now(); let (x, h) = if how == "full" { p.solve_full(hint.as_ref()) } else if let Some(z) = how.strip_prefix('f') { let v: Vec<&str> = z.split(':').collect();   // f tol : uses 0/1 : rounds : days
+                p.solve_fewer(hint.as_ref(), v[0].parse().unwrap(), v[1] == "1", &v[3].split('.').filter_map(|x| x.parse().ok()).collect::<Vec<i64>>(), v[2].parse().unwrap()) } else { let o: Vec<f64> = how.split(':').map(|x| x.parse().unwrap()).collect(); p.solve_small(hint.as_ref(), o[0], o[1] as usize) }; let sec = t.elapsed().as_secs_f64();
+            let tried: Vec<(f64, Plan)> = SHARES.iter().map(|s| { let q = led.plan(&p, &x, *s); let s0 = pl.start(); (play(&mut pl, &q, 0, s0, nd).1.iter().sum::<f64>() / nd as f64, q) }).collect();
+            eprintln!("{how}: {sec:.1} s, worth {:.4}; {}", p.worth(&x), tried.iter().zip(SHARES).map(|(x, s)| format!("{:.5} at {s}", x.0)).collect::<Vec<_>>().join(", "));
+            if a[7] != "-" { h.write(&a[7]); } if a[3] != "-" { let b = tried.iter().max_by(|a, b| a.0.total_cmp(&b.0)).unwrap(); write_plan(&m, &b.1, &a[3]); }
+        } return;
     }
     if mode == "facts" {    // what the plan really does, day by day: score, levels, stocks in the evening, uses done
         let mut pl = Player::new(&m); let s = pl.start(); let b = play_used(&mut pl, &p0, 0, s, nd); let list = |x: &[f64]| x.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(",");
